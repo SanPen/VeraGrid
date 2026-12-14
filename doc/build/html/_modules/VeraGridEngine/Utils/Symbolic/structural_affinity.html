@@ -1,0 +1,559 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../../../../">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VeraGridEngine.Utils.Symbolic.structural_affinity &mdash; VeraGrid 7.0.0 documentation</title>
+      <link rel="stylesheet" type="text/css" href="../../../../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../../../../_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="../../../../_static/graphviz.css?v=4ae1632d" />
+      <link rel="stylesheet" type="text/css" href="../../../../_static/style.css?v=ba3a54df" />
+
+  
+      <script src="../../../../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../../../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../../../../_static/documentation_options.js?v=efe5be6f"></script>
+      <script src="../../../../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../../../../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../../../../genindex.html" />
+    <link rel="search" title="Search" href="../../../../search.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../../../../index.html" class="icon icon-home">
+            VeraGrid
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../../../../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/installation.html">💽 Installation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/user_interface.html">📊 User interface</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/veragrid_scripting_guide.html">📑 VeraGrid scripting guide</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/grid_analysis.html">🔎 Grid analysis</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/structure.html">🌁 Structure of VeraGrid</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/modelling.html">📐 Grid Modelling</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/device_relationships.html">🌟 Device Relationship Graph</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/model_debugging.html">🪲 Model debugging</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/file_operations.html">💾 File loading and saving</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/topology.html">🌵 Topology</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/clustering.html">🎳 Clustering</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/grid_reduction.html">👾 Grid Reduction</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/procedural_grid.html">🕸️ Procedural Grid Expansion</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/power_flow.html">🔥 Power flow</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/harmonics.html">🌊 Three-phase harmonics</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/linear_analysis.html">📏 Linear analysis</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/optimal_power_flow.html">🏁 Optimal power flow</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/sddp.html">💧🔋 Stochastic Dual Dynamic Programming (SDDP)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/short_circuit.html">⚡ Short-Circuit</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/protection_coordination.html">🛡️ Protection Coordination</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/protection_sequence.html">⚡ Protection Operation Sequences</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/stochastic_power_flow.html">🎲 Stochastic power flow</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/continuation_power_flow.html">➿ Continuation power flow</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/sigma_analysis.html">🌘 Sigma analysis</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/solar_wizard.html">☀️ Solar power wizard</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/contingency_analysis.html">💥 Contingency analysis</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/investment_optimization.html">🏦 Investment optimization</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/cascading.html">🎢 Cascading</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/net_transfer_capacity.html">🚢 Net transfer capacity optimization</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/nodal_hosting_capacity.html">🏭 Nodal hosting capacity</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/reliability.html">🚧 Reliability</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/state_estimation.html">🌀 State estimation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/dynamic_simulations.html">🧲 Dynamic simulations</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/fmu.html">🔌 Functional Mock-up Units (FMUs)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/development.html">💻 Development</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/plugins.html">🧩 Plugins</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/license.html">📜 License</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/data_models.html">Data Models</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../rst_source/api/auto/modules.html">VeraGridEngine</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../../../index.html">VeraGrid</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../../../../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="../../../index.html">Module code</a></li>
+      <li class="breadcrumb-item active">VeraGridEngine.Utils.Symbolic.structural_affinity</li>
+      <li class="wy-breadcrumbs-aside">
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <h1>Source code for VeraGridEngine.Utils.Symbolic.structural_affinity</h1><div class="highlight"><pre>
+<span></span><span class="c1"># This Source Code Form is subject to the terms of the Mozilla Public</span>
+<span class="c1"># License, v. 2.0. If a copy of the MPL was not distributed with this</span>
+<span class="c1"># file, You can obtain one at https://mozilla.org/MPL/2.0/.</span>
+<span class="c1"># SPDX-License-Identifier: MPL-2.0</span>
+
+<span class="sd">"""</span>
+<span class="sd">Conservative structural affinity analysis of symbolic expressions.</span>
+
+<span class="sd">An expression is classified with respect to a set of unknowns as CONSTANT,</span>
+<span class="sd">EXCITATION, AFFINE or NONLINEAR. AFFINE means that every partial derivative</span>
+<span class="sd">with respect to the unknowns depends only on epoch constants (numbers, constant</span>
+<span class="sd">parameters and the step size), so the corresponding Jacobian row is invariant</span>
+<span class="sd">while the step size and the integration method stay fixed. Time and runtime</span>
+<span class="sd">parameters may only enter the unknown-free additive part of an AFFINE</span>
+<span class="sd">expression. Every construct the analyzer cannot prove affine is NONLINEAR.</span>
+<span class="sd">"""</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">__future__</span><span class="w"> </span><span class="kn">import</span> <span class="n">annotations</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">enum</span><span class="w"> </span><span class="kn">import</span> <span class="n">Enum</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">typing</span><span class="w"> </span><span class="kn">import</span> <span class="n">Dict</span><span class="p">,</span> <span class="n">FrozenSet</span><span class="p">,</span> <span class="n">List</span><span class="p">,</span> <span class="n">Set</span><span class="p">,</span> <span class="n">Tuple</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.enumerations</span><span class="w"> </span><span class="kn">import</span> <span class="n">ExpressionAffinity</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.Utils.Symbolic.symbolic</span><span class="w"> </span><span class="kn">import</span> <span class="n">BinOp</span><span class="p">,</span> <span class="n">Comparison</span><span class="p">,</span> <span class="n">Const</span><span class="p">,</span> <span class="n">Expr</span><span class="p">,</span> <span class="n">Func</span><span class="p">,</span> <span class="n">Func2</span><span class="p">,</span> <span class="n">UnOp</span><span class="p">,</span> <span class="n">Var</span>
+
+
+<div class="viewcode-block" id="SymbolRole">
+<a class="viewcode-back" href="../../../../rst_source/api/auto/VeraGridEngine.Utils.Symbolic.html#VeraGridEngine.Utils.Symbolic.structural_affinity.SymbolRole">[docs]</a>
+<span class="k">class</span><span class="w"> </span><span class="nc">SymbolRole</span><span class="p">(</span><span class="n">Enum</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""</span>
+<span class="sd">    Role of a symbolic variable inside the structural affinity analysis.</span>
+<span class="sd">    """</span>
+    <span class="n">UNKNOWN</span> <span class="o">=</span> <span class="s2">"unknown"</span>  <span class="c1"># Solved for by the Newton iteration</span>
+    <span class="n">DIFFERENTIAL</span> <span class="o">=</span> <span class="s2">"differential"</span>  <span class="c1"># Derivative placeholder of an origin variable</span>
+    <span class="n">EPOCH_CONSTANT</span> <span class="o">=</span> <span class="s2">"epoch_constant"</span>  <span class="c1"># Constant parameter or step size</span>
+    <span class="n">EXCITATION</span> <span class="o">=</span> <span class="s2">"excitation"</span>  <span class="c1"># Time or runtime parameter</span>
+    <span class="n">UNRESOLVED</span> <span class="o">=</span> <span class="s2">"unresolved"</span>  <span class="c1"># No known role</span></div>
+
+
+
+<div class="viewcode-block" id="StructuralAffinityAnalyzer">
+<a class="viewcode-back" href="../../../../rst_source/api/auto/VeraGridEngine.Utils.Symbolic.html#VeraGridEngine.Utils.Symbolic.structural_affinity.StructuralAffinityAnalyzer">[docs]</a>
+<span class="k">class</span><span class="w"> </span><span class="nc">StructuralAffinityAnalyzer</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""</span>
+<span class="sd">    Classify symbolic expressions over explicit symbol roles.</span>
+
+<span class="sd">    Affinity results are memoised by node identity across calls, so one</span>
+<span class="sd">    instance is valid for one immutable snapshot of the expressions and roles</span>
+<span class="sd">    only; create a new instance after any expression or uid is rewired.</span>
+<span class="sd">    The analyzer never constructs, substitutes, simplifies or writes any</span>
+<span class="sd">    expression or variable.</span>
+<span class="sd">    """</span>
+
+    <span class="vm">__slots__</span> <span class="o">=</span> <span class="p">(</span>
+        <span class="s2">"_unknown_uids"</span><span class="p">,</span>
+        <span class="s2">"_epoch_constant_uids"</span><span class="p">,</span>
+        <span class="s2">"_excitation_uids"</span><span class="p">,</span>
+        <span class="s2">"_excitation_names"</span><span class="p">,</span>
+        <span class="s2">"_epoch_constant_names"</span><span class="p">,</span>
+        <span class="s2">"_affinity_memo"</span><span class="p">,</span>
+    <span class="p">)</span>
+
+    <span class="n">_DETERMINISTIC_UNARY_FUNCTIONS</span><span class="p">:</span> <span class="n">FrozenSet</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span> <span class="o">=</span> <span class="nb">frozenset</span><span class="p">((</span>
+        <span class="s2">"sin"</span><span class="p">,</span> <span class="s2">"cos"</span><span class="p">,</span> <span class="s2">"tan"</span><span class="p">,</span> <span class="s2">"exp"</span><span class="p">,</span> <span class="s2">"log"</span><span class="p">,</span> <span class="s2">"log10"</span><span class="p">,</span> <span class="s2">"sqrt"</span><span class="p">,</span> <span class="s2">"asin"</span><span class="p">,</span> <span class="s2">"acos"</span><span class="p">,</span> <span class="s2">"atan"</span><span class="p">,</span>
+        <span class="s2">"sinh"</span><span class="p">,</span> <span class="s2">"cosh"</span><span class="p">,</span> <span class="s2">"tanh"</span><span class="p">,</span> <span class="s2">"floor"</span><span class="p">,</span> <span class="s2">"ceil"</span><span class="p">,</span> <span class="s2">"round"</span><span class="p">,</span> <span class="s2">"real"</span><span class="p">,</span> <span class="s2">"imag"</span><span class="p">,</span> <span class="s2">"conj"</span><span class="p">,</span>
+        <span class="s2">"angle"</span><span class="p">,</span> <span class="s2">"abs"</span><span class="p">,</span> <span class="s2">"heaviside"</span><span class="p">,</span>
+    <span class="p">))</span>
+
+    <span class="n">_DETERMINISTIC_BINARY_FUNCTIONS</span><span class="p">:</span> <span class="n">FrozenSet</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span> <span class="o">=</span> <span class="nb">frozenset</span><span class="p">((</span><span class="s2">"atan2"</span><span class="p">,</span> <span class="s2">"min"</span><span class="p">,</span> <span class="s2">"max"</span><span class="p">))</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span>
+                 <span class="n">unknown_uids</span><span class="p">:</span> <span class="n">Set</span><span class="p">[</span><span class="nb">int</span><span class="p">],</span>
+                 <span class="n">epoch_constant_uids</span><span class="p">:</span> <span class="n">Set</span><span class="p">[</span><span class="nb">int</span><span class="p">],</span>
+                 <span class="n">excitation_uids</span><span class="p">:</span> <span class="n">Set</span><span class="p">[</span><span class="nb">int</span><span class="p">],</span>
+                 <span class="n">excitation_names</span><span class="p">:</span> <span class="n">Set</span><span class="p">[</span><span class="nb">str</span><span class="p">],</span>
+                 <span class="n">epoch_constant_names</span><span class="p">:</span> <span class="n">Set</span><span class="p">[</span><span class="nb">str</span><span class="p">])</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""</span>
+<span class="sd">        Create an analyzer for one snapshot of symbol roles.</span>
+
+<span class="sd">        :param unknown_uids: Uids of the unknowns of the solve.</span>
+<span class="sd">        :param epoch_constant_uids: Uids of constant parameters.</span>
+<span class="sd">        :param excitation_uids: Uids of runtime parameters and time variables.</span>
+<span class="sd">        :param excitation_names: Variable names that always denote time.</span>
+<span class="sd">        :param epoch_constant_names: Variable names that always denote the step size.</span>
+<span class="sd">        """</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_unknown_uids</span><span class="p">:</span> <span class="n">FrozenSet</span><span class="p">[</span><span class="nb">int</span><span class="p">]</span> <span class="o">=</span> <span class="nb">frozenset</span><span class="p">(</span><span class="n">unknown_uids</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_epoch_constant_uids</span><span class="p">:</span> <span class="n">FrozenSet</span><span class="p">[</span><span class="nb">int</span><span class="p">]</span> <span class="o">=</span> <span class="nb">frozenset</span><span class="p">(</span><span class="n">epoch_constant_uids</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_excitation_uids</span><span class="p">:</span> <span class="n">FrozenSet</span><span class="p">[</span><span class="nb">int</span><span class="p">]</span> <span class="o">=</span> <span class="nb">frozenset</span><span class="p">(</span><span class="n">excitation_uids</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_excitation_names</span><span class="p">:</span> <span class="n">FrozenSet</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span> <span class="o">=</span> <span class="nb">frozenset</span><span class="p">(</span><span class="n">excitation_names</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_epoch_constant_names</span><span class="p">:</span> <span class="n">FrozenSet</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span> <span class="o">=</span> <span class="nb">frozenset</span><span class="p">(</span><span class="n">epoch_constant_names</span><span class="p">)</span>
+        <span class="c1"># Each entry keeps the node alive so that its identity cannot be reused.</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_affinity_memo</span><span class="p">:</span> <span class="n">Dict</span><span class="p">[</span><span class="nb">int</span><span class="p">,</span> <span class="n">Tuple</span><span class="p">[</span><span class="n">Expr</span> <span class="o">|</span> <span class="n">Comparison</span><span class="p">,</span> <span class="n">ExpressionAffinity</span><span class="p">]]</span> <span class="o">=</span> <span class="nb">dict</span><span class="p">()</span>
+
+    <span class="nd">@staticmethod</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">_rank</span><span class="p">(</span><span class="n">affinity</span><span class="p">:</span> <span class="n">ExpressionAffinity</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">int</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""</span>
+<span class="sd">        Return the lattice rank of an affinity.</span>
+
+<span class="sd">        :param affinity: Affinity to rank.</span>
+<span class="sd">        :return: 0 for CONSTANT, 1 for EXCITATION, 2 for AFFINE and 3 for NONLINEAR.</span>
+<span class="sd">        """</span>
+        <span class="k">if</span> <span class="n">affinity</span> <span class="o">==</span> <span class="n">ExpressionAffinity</span><span class="o">.</span><span class="n">CONSTANT</span><span class="p">:</span>
+            <span class="n">rank</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">0</span>
+        <span class="k">elif</span> <span class="n">affinity</span> <span class="o">==</span> <span class="n">ExpressionAffinity</span><span class="o">.</span><span class="n">EXCITATION</span><span class="p">:</span>
+            <span class="n">rank</span> <span class="o">=</span> <span class="mi">1</span>
+        <span class="k">elif</span> <span class="n">affinity</span> <span class="o">==</span> <span class="n">ExpressionAffinity</span><span class="o">.</span><span class="n">AFFINE</span><span class="p">:</span>
+            <span class="n">rank</span> <span class="o">=</span> <span class="mi">2</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="n">rank</span> <span class="o">=</span> <span class="mi">3</span>
+        <span class="k">return</span> <span class="n">rank</span>
+
+    <span class="nd">@staticmethod</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">_higher</span><span class="p">(</span><span class="n">first</span><span class="p">:</span> <span class="n">ExpressionAffinity</span><span class="p">,</span> <span class="n">second</span><span class="p">:</span> <span class="n">ExpressionAffinity</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">ExpressionAffinity</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""</span>
+<span class="sd">        Return the affinity with the higher lattice rank.</span>
+
+<span class="sd">        :param first: First affinity.</span>
+<span class="sd">        :param second: Second affinity.</span>
+<span class="sd">        :return: Higher-ranked affinity.</span>
+<span class="sd">        """</span>
+        <span class="k">if</span> <span class="n">StructuralAffinityAnalyzer</span><span class="o">.</span><span class="n">_rank</span><span class="p">(</span><span class="n">first</span><span class="p">)</span> <span class="o">&gt;=</span> <span class="n">StructuralAffinityAnalyzer</span><span class="o">.</span><span class="n">_rank</span><span class="p">(</span><span class="n">second</span><span class="p">):</span>
+            <span class="n">result</span><span class="p">:</span> <span class="n">ExpressionAffinity</span> <span class="o">=</span> <span class="n">first</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="n">result</span> <span class="o">=</span> <span class="n">second</span>
+        <span class="k">return</span> <span class="n">result</span>
+
+    <span class="nd">@staticmethod</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">_product</span><span class="p">(</span><span class="n">first</span><span class="p">:</span> <span class="n">ExpressionAffinity</span><span class="p">,</span> <span class="n">second</span><span class="p">:</span> <span class="n">ExpressionAffinity</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">ExpressionAffinity</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""</span>
+<span class="sd">        Combine the affinities of the two factors of a product.</span>
+
+<span class="sd">        :param first: Affinity of the left factor.</span>
+<span class="sd">        :param second: Affinity of the right factor.</span>
+<span class="sd">        :return: Affinity of the product.</span>
+<span class="sd">        """</span>
+        <span class="k">if</span> <span class="n">first</span> <span class="o">==</span> <span class="n">ExpressionAffinity</span><span class="o">.</span><span class="n">NONLINEAR</span> <span class="ow">or</span> <span class="n">second</span> <span class="o">==</span> <span class="n">ExpressionAffinity</span><span class="o">.</span><span class="n">NONLINEAR</span><span class="p">:</span>
+            <span class="n">result</span><span class="p">:</span> <span class="n">ExpressionAffinity</span> <span class="o">=</span> <span class="n">ExpressionAffinity</span><span class="o">.</span><span class="n">NONLINEAR</span>
+        <span class="k">elif</span> <span class="n">first</span> <span class="o">==</span> <span class="n">ExpressionAffinity</span><span class="o">.</span><span class="n">AFFINE</span> <span class="ow">and</span> <span class="n">second</span> <span class="o">==</span> <span class="n">ExpressionAffinity</span><span class="o">.</span><span class="n">CONSTANT</span><span class="p">:</span>
+            <span class="n">result</span> <span class="o">=</span> <span class="n">ExpressionAffinity</span><span class="o">.</span><span class="n">AFFINE</span>
+        <span class="k">elif</span> <span class="n">first</span> <span class="o">==</span> <span class="n">ExpressionAffinity</span><span class="o">.</span><span class="n">CONSTANT</span> <span class="ow">and</span> <span class="n">second</span> <span class="o">==</span> <span class="n">ExpressionAffinity</span><span class="o">.</span><span class="n">AFFINE</span><span class="p">:</span>
+            <span class="n">result</span> <span class="o">=</span> <span class="n">ExpressionAffinity</span><span class="o">.</span><span class="n">AFFINE</span>
+        <span class="k">elif</span> <span class="n">first</span> <span class="o">==</span> <span class="n">ExpressionAffinity</span><span class="o">.</span><span class="n">AFFINE</span> <span class="ow">or</span> <span class="n">second</span> <span class="o">==</span> <span class="n">ExpressionAffinity</span><span class="o">.</span><span class="n">AFFINE</span><span class="p">:</span>
+            <span class="c1"># An unknown multiplied by an unknown, time or a runtime parameter.</span>
+            <span class="n">result</span> <span class="o">=</span> <span class="n">ExpressionAffinity</span><span class="o">.</span><span class="n">NONLINEAR</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="n">result</span> <span class="o">=</span> <span class="n">StructuralAffinityAnalyzer</span><span class="o">.</span><span class="n">_higher</span><span class="p">(</span><span class="n">first</span><span class="p">,</span> <span class="n">second</span><span class="p">)</span>
+        <span class="k">return</span> <span class="n">result</span>
+
+    <span class="nd">@staticmethod</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">_origin_uid</span><span class="p">(</span><span class="n">var</span><span class="p">:</span> <span class="n">Var</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">int</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""</span>
+<span class="sd">        Return the uid of the origin of a derivative placeholder.</span>
+
+<span class="sd">        The base_var chain is walked explicitly because the ``origin_var``</span>
+<span class="sd">        property caches its result into the variable.</span>
+
+<span class="sd">        :param var: Variable with a base_var chain.</span>
+<span class="sd">        :return: Uid of the root of the chain.</span>
+<span class="sd">        """</span>
+        <span class="n">current</span><span class="p">:</span> <span class="n">Var</span> <span class="o">=</span> <span class="n">var</span>
+        <span class="k">while</span> <span class="n">current</span><span class="o">.</span><span class="n">base_var</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="n">current</span> <span class="o">=</span> <span class="n">current</span><span class="o">.</span><span class="n">base_var</span>
+        <span class="k">return</span> <span class="n">current</span><span class="o">.</span><span class="n">uid</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">_resolve_role</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">var</span><span class="p">:</span> <span class="n">Var</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">SymbolRole</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""</span>
+<span class="sd">        Resolve the role of one variable.</span>
+
+<span class="sd">        :param var: Variable to resolve.</span>
+<span class="sd">        :return: Role of the variable.</span>
+<span class="sd">        """</span>
+        <span class="k">if</span> <span class="n">var</span><span class="o">.</span><span class="n">uid</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">_unknown_uids</span><span class="p">:</span>
+            <span class="n">role</span><span class="p">:</span> <span class="n">SymbolRole</span> <span class="o">=</span> <span class="n">SymbolRole</span><span class="o">.</span><span class="n">UNKNOWN</span>
+        <span class="k">elif</span> <span class="n">var</span><span class="o">.</span><span class="n">uid</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">_epoch_constant_uids</span><span class="p">:</span>
+            <span class="n">role</span> <span class="o">=</span> <span class="n">SymbolRole</span><span class="o">.</span><span class="n">EPOCH_CONSTANT</span>
+        <span class="k">elif</span> <span class="n">var</span><span class="o">.</span><span class="n">uid</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">_excitation_uids</span> <span class="ow">or</span> <span class="n">var</span><span class="o">.</span><span class="n">name</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">_excitation_names</span><span class="p">:</span>
+            <span class="n">role</span> <span class="o">=</span> <span class="n">SymbolRole</span><span class="o">.</span><span class="n">EXCITATION</span>
+        <span class="k">elif</span> <span class="n">var</span><span class="o">.</span><span class="n">base_var</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="n">role</span> <span class="o">=</span> <span class="n">SymbolRole</span><span class="o">.</span><span class="n">DIFFERENTIAL</span>
+        <span class="k">elif</span> <span class="n">var</span><span class="o">.</span><span class="n">name</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">_epoch_constant_names</span><span class="p">:</span>
+            <span class="n">role</span> <span class="o">=</span> <span class="n">SymbolRole</span><span class="o">.</span><span class="n">EPOCH_CONSTANT</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="n">role</span> <span class="o">=</span> <span class="n">SymbolRole</span><span class="o">.</span><span class="n">UNRESOLVED</span>
+        <span class="k">return</span> <span class="n">role</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">_is_traversable</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">node</span><span class="p">:</span> <span class="n">Expr</span> <span class="o">|</span> <span class="n">Comparison</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">bool</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""</span>
+<span class="sd">        Tell whether a node belongs to the explicitly supported operator set.</span>
+
+<span class="sd">        :param node: Candidate node.</span>
+<span class="sd">        :return: True for BinOp + - * / **, UnOp '-', and whitelisted Func and Func2.</span>
+<span class="sd">        """</span>
+        <span class="n">node_type</span><span class="p">:</span> <span class="nb">type</span> <span class="o">=</span> <span class="nb">type</span><span class="p">(</span><span class="n">node</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">node_type</span> <span class="ow">is</span> <span class="n">BinOp</span><span class="p">:</span>
+            <span class="n">result</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="n">node</span><span class="o">.</span><span class="n">op</span> <span class="ow">in</span> <span class="p">(</span><span class="s2">"+"</span><span class="p">,</span> <span class="s2">"-"</span><span class="p">,</span> <span class="s2">"*"</span><span class="p">,</span> <span class="s2">"/"</span><span class="p">,</span> <span class="s2">"**"</span><span class="p">)</span>
+        <span class="k">elif</span> <span class="n">node_type</span> <span class="ow">is</span> <span class="n">UnOp</span><span class="p">:</span>
+            <span class="n">result</span> <span class="o">=</span> <span class="n">node</span><span class="o">.</span><span class="n">op</span> <span class="o">==</span> <span class="s2">"-"</span>
+        <span class="k">elif</span> <span class="n">node_type</span> <span class="ow">is</span> <span class="n">Func</span><span class="p">:</span>
+            <span class="n">result</span> <span class="o">=</span> <span class="n">node</span><span class="o">.</span><span class="n">op</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">_DETERMINISTIC_UNARY_FUNCTIONS</span>
+        <span class="k">elif</span> <span class="n">node_type</span> <span class="ow">is</span> <span class="n">Func2</span><span class="p">:</span>
+            <span class="n">result</span> <span class="o">=</span> <span class="n">node</span><span class="o">.</span><span class="n">name</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">_DETERMINISTIC_BINARY_FUNCTIONS</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="n">result</span> <span class="o">=</span> <span class="kc">False</span>
+        <span class="k">return</span> <span class="n">result</span>
+
+    <span class="nd">@staticmethod</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">_children</span><span class="p">(</span><span class="n">node</span><span class="p">:</span> <span class="n">Expr</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">List</span><span class="p">[</span><span class="n">Expr</span><span class="p">]:</span>
+<span class="w">        </span><span class="sd">"""</span>
+<span class="sd">        Return the operands of a traversable node.</span>
+
+<span class="sd">        :param node: Traversable node.</span>
+<span class="sd">        :return: Operands in evaluation order.</span>
+<span class="sd">        """</span>
+        <span class="n">node_type</span><span class="p">:</span> <span class="nb">type</span> <span class="o">=</span> <span class="nb">type</span><span class="p">(</span><span class="n">node</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">node_type</span> <span class="ow">is</span> <span class="n">BinOp</span><span class="p">:</span>
+            <span class="n">children</span><span class="p">:</span> <span class="n">List</span><span class="p">[</span><span class="n">Expr</span><span class="p">]</span> <span class="o">=</span> <span class="p">[</span><span class="n">node</span><span class="o">.</span><span class="n">left</span><span class="p">,</span> <span class="n">node</span><span class="o">.</span><span class="n">right</span><span class="p">]</span>
+        <span class="k">elif</span> <span class="n">node_type</span> <span class="ow">is</span> <span class="n">UnOp</span><span class="p">:</span>
+            <span class="n">children</span> <span class="o">=</span> <span class="p">[</span><span class="n">node</span><span class="o">.</span><span class="n">operand</span><span class="p">]</span>
+        <span class="k">elif</span> <span class="n">node_type</span> <span class="ow">is</span> <span class="n">Func</span><span class="p">:</span>
+            <span class="n">children</span> <span class="o">=</span> <span class="p">[</span><span class="n">node</span><span class="o">.</span><span class="n">arg</span><span class="p">]</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="n">children</span> <span class="o">=</span> <span class="p">[</span><span class="n">node</span><span class="o">.</span><span class="n">arg1</span><span class="p">,</span> <span class="n">node</span><span class="o">.</span><span class="n">arg2</span><span class="p">]</span>
+        <span class="k">return</span> <span class="n">children</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">_leaf_affinity</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">node</span><span class="p">:</span> <span class="n">Const</span> <span class="o">|</span> <span class="n">Var</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">ExpressionAffinity</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""</span>
+<span class="sd">        Classify a Const or Var node.</span>
+
+<span class="sd">        :param node: Const or Var node.</span>
+<span class="sd">        :return: Affinity of the leaf.</span>
+<span class="sd">        """</span>
+        <span class="k">if</span> <span class="nb">type</span><span class="p">(</span><span class="n">node</span><span class="p">)</span> <span class="ow">is</span> <span class="n">Const</span><span class="p">:</span>
+            <span class="k">if</span> <span class="n">node</span><span class="o">.</span><span class="n">value</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+                <span class="c1"># Undefined at compile time; it may be assigned at runtime.</span>
+                <span class="n">result</span><span class="p">:</span> <span class="n">ExpressionAffinity</span> <span class="o">=</span> <span class="n">ExpressionAffinity</span><span class="o">.</span><span class="n">EXCITATION</span>
+            <span class="k">else</span><span class="p">:</span>
+                <span class="n">result</span> <span class="o">=</span> <span class="n">ExpressionAffinity</span><span class="o">.</span><span class="n">CONSTANT</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="n">role</span><span class="p">:</span> <span class="n">SymbolRole</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_resolve_role</span><span class="p">(</span><span class="n">node</span><span class="p">)</span>
+            <span class="k">if</span> <span class="n">role</span> <span class="o">==</span> <span class="n">SymbolRole</span><span class="o">.</span><span class="n">UNKNOWN</span><span class="p">:</span>
+                <span class="n">result</span> <span class="o">=</span> <span class="n">ExpressionAffinity</span><span class="o">.</span><span class="n">AFFINE</span>
+            <span class="k">elif</span> <span class="n">role</span> <span class="o">==</span> <span class="n">SymbolRole</span><span class="o">.</span><span class="n">DIFFERENTIAL</span><span class="p">:</span>
+                <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">_origin_uid</span><span class="p">(</span><span class="n">node</span><span class="p">)</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">_unknown_uids</span><span class="p">:</span>
+                    <span class="c1"># Discretised as an affine function of its origin with h-only coefficients.</span>
+                    <span class="n">result</span> <span class="o">=</span> <span class="n">ExpressionAffinity</span><span class="o">.</span><span class="n">AFFINE</span>
+                <span class="k">else</span><span class="p">:</span>
+                    <span class="n">result</span> <span class="o">=</span> <span class="n">ExpressionAffinity</span><span class="o">.</span><span class="n">NONLINEAR</span>
+            <span class="k">elif</span> <span class="n">role</span> <span class="o">==</span> <span class="n">SymbolRole</span><span class="o">.</span><span class="n">EPOCH_CONSTANT</span><span class="p">:</span>
+                <span class="n">result</span> <span class="o">=</span> <span class="n">ExpressionAffinity</span><span class="o">.</span><span class="n">CONSTANT</span>
+            <span class="k">elif</span> <span class="n">role</span> <span class="o">==</span> <span class="n">SymbolRole</span><span class="o">.</span><span class="n">EXCITATION</span><span class="p">:</span>
+                <span class="n">result</span> <span class="o">=</span> <span class="n">ExpressionAffinity</span><span class="o">.</span><span class="n">EXCITATION</span>
+            <span class="k">else</span><span class="p">:</span>
+                <span class="n">result</span> <span class="o">=</span> <span class="n">ExpressionAffinity</span><span class="o">.</span><span class="n">NONLINEAR</span>
+        <span class="k">return</span> <span class="n">result</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">_power_affinity</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">node</span><span class="p">:</span> <span class="n">BinOp</span><span class="p">,</span> <span class="n">base</span><span class="p">:</span> <span class="n">ExpressionAffinity</span><span class="p">,</span> <span class="n">exponent</span><span class="p">:</span> <span class="n">ExpressionAffinity</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">ExpressionAffinity</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""</span>
+<span class="sd">        Classify a power node.</span>
+
+<span class="sd">        :param node: BinOp node with operator '**'.</span>
+<span class="sd">        :param base: Affinity of the base.</span>
+<span class="sd">        :param exponent: Affinity of the exponent.</span>
+<span class="sd">        :return: Affinity of the power.</span>
+<span class="sd">        """</span>
+        <span class="k">if</span> <span class="n">exponent</span> <span class="o">==</span> <span class="n">ExpressionAffinity</span><span class="o">.</span><span class="n">AFFINE</span> <span class="ow">or</span> <span class="n">exponent</span> <span class="o">==</span> <span class="n">ExpressionAffinity</span><span class="o">.</span><span class="n">NONLINEAR</span><span class="p">:</span>
+            <span class="n">result</span><span class="p">:</span> <span class="n">ExpressionAffinity</span> <span class="o">=</span> <span class="n">ExpressionAffinity</span><span class="o">.</span><span class="n">NONLINEAR</span>
+        <span class="k">elif</span> <span class="n">base</span> <span class="o">==</span> <span class="n">ExpressionAffinity</span><span class="o">.</span><span class="n">NONLINEAR</span><span class="p">:</span>
+            <span class="n">result</span> <span class="o">=</span> <span class="n">ExpressionAffinity</span><span class="o">.</span><span class="n">NONLINEAR</span>
+        <span class="k">elif</span> <span class="n">base</span> <span class="o">==</span> <span class="n">ExpressionAffinity</span><span class="o">.</span><span class="n">AFFINE</span><span class="p">:</span>
+            <span class="n">right</span><span class="p">:</span> <span class="n">Expr</span> <span class="o">=</span> <span class="n">node</span><span class="o">.</span><span class="n">right</span>
+            <span class="k">if</span> <span class="nb">type</span><span class="p">(</span><span class="n">right</span><span class="p">)</span> <span class="ow">is</span> <span class="n">Const</span> <span class="ow">and</span> <span class="n">right</span><span class="o">.</span><span class="n">value</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="ow">and</span> <span class="n">right</span><span class="o">.</span><span class="n">value</span> <span class="o">==</span> <span class="mi">1</span><span class="p">:</span>
+                <span class="n">result</span> <span class="o">=</span> <span class="n">ExpressionAffinity</span><span class="o">.</span><span class="n">AFFINE</span>
+            <span class="k">elif</span> <span class="nb">type</span><span class="p">(</span><span class="n">right</span><span class="p">)</span> <span class="ow">is</span> <span class="n">Const</span> <span class="ow">and</span> <span class="n">right</span><span class="o">.</span><span class="n">value</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="ow">and</span> <span class="n">right</span><span class="o">.</span><span class="n">value</span> <span class="o">==</span> <span class="mi">0</span><span class="p">:</span>
+                <span class="n">result</span> <span class="o">=</span> <span class="n">ExpressionAffinity</span><span class="o">.</span><span class="n">CONSTANT</span>
+            <span class="k">else</span><span class="p">:</span>
+                <span class="n">result</span> <span class="o">=</span> <span class="n">ExpressionAffinity</span><span class="o">.</span><span class="n">NONLINEAR</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="n">result</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_higher</span><span class="p">(</span><span class="n">base</span><span class="p">,</span> <span class="n">exponent</span><span class="p">)</span>
+        <span class="k">return</span> <span class="n">result</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">_combine</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">node</span><span class="p">:</span> <span class="n">Expr</span><span class="p">,</span> <span class="n">operands</span><span class="p">:</span> <span class="n">List</span><span class="p">[</span><span class="n">ExpressionAffinity</span><span class="p">])</span> <span class="o">-&gt;</span> <span class="n">ExpressionAffinity</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""</span>
+<span class="sd">        Classify a traversable node from the affinities of its operands.</span>
+
+<span class="sd">        :param node: Traversable node.</span>
+<span class="sd">        :param operands: Affinities of the operands in evaluation order.</span>
+<span class="sd">        :return: Affinity of the node.</span>
+<span class="sd">        """</span>
+        <span class="n">node_type</span><span class="p">:</span> <span class="nb">type</span> <span class="o">=</span> <span class="nb">type</span><span class="p">(</span><span class="n">node</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">node_type</span> <span class="ow">is</span> <span class="n">BinOp</span><span class="p">:</span>
+            <span class="k">if</span> <span class="n">node</span><span class="o">.</span><span class="n">op</span> <span class="o">==</span> <span class="s2">"+"</span> <span class="ow">or</span> <span class="n">node</span><span class="o">.</span><span class="n">op</span> <span class="o">==</span> <span class="s2">"-"</span><span class="p">:</span>
+                <span class="n">result</span><span class="p">:</span> <span class="n">ExpressionAffinity</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_higher</span><span class="p">(</span><span class="n">operands</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="n">operands</span><span class="p">[</span><span class="mi">1</span><span class="p">])</span>
+            <span class="k">elif</span> <span class="n">node</span><span class="o">.</span><span class="n">op</span> <span class="o">==</span> <span class="s2">"*"</span><span class="p">:</span>
+                <span class="n">result</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_product</span><span class="p">(</span><span class="n">operands</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="n">operands</span><span class="p">[</span><span class="mi">1</span><span class="p">])</span>
+            <span class="k">elif</span> <span class="n">node</span><span class="o">.</span><span class="n">op</span> <span class="o">==</span> <span class="s2">"/"</span><span class="p">:</span>
+                <span class="k">if</span> <span class="n">operands</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span> <span class="o">==</span> <span class="n">ExpressionAffinity</span><span class="o">.</span><span class="n">AFFINE</span> <span class="ow">or</span> <span class="n">operands</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span> <span class="o">==</span> <span class="n">ExpressionAffinity</span><span class="o">.</span><span class="n">NONLINEAR</span><span class="p">:</span>
+                    <span class="n">result</span> <span class="o">=</span> <span class="n">ExpressionAffinity</span><span class="o">.</span><span class="n">NONLINEAR</span>
+                <span class="k">else</span><span class="p">:</span>
+                    <span class="n">result</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_product</span><span class="p">(</span><span class="n">operands</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="n">operands</span><span class="p">[</span><span class="mi">1</span><span class="p">])</span>
+            <span class="k">else</span><span class="p">:</span>
+                <span class="n">result</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_power_affinity</span><span class="p">(</span><span class="n">node</span><span class="p">,</span> <span class="n">operands</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="n">operands</span><span class="p">[</span><span class="mi">1</span><span class="p">])</span>
+        <span class="k">elif</span> <span class="n">node_type</span> <span class="ow">is</span> <span class="n">UnOp</span><span class="p">:</span>
+            <span class="n">result</span> <span class="o">=</span> <span class="n">operands</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="n">result</span> <span class="o">=</span> <span class="n">ExpressionAffinity</span><span class="o">.</span><span class="n">CONSTANT</span>
+            <span class="k">for</span> <span class="n">operand</span> <span class="ow">in</span> <span class="n">operands</span><span class="p">:</span>
+                <span class="n">result</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_higher</span><span class="p">(</span><span class="n">result</span><span class="p">,</span> <span class="n">operand</span><span class="p">)</span>
+            <span class="k">if</span> <span class="n">result</span> <span class="o">==</span> <span class="n">ExpressionAffinity</span><span class="o">.</span><span class="n">AFFINE</span> <span class="ow">or</span> <span class="n">result</span> <span class="o">==</span> <span class="n">ExpressionAffinity</span><span class="o">.</span><span class="n">NONLINEAR</span><span class="p">:</span>
+                <span class="n">result</span> <span class="o">=</span> <span class="n">ExpressionAffinity</span><span class="o">.</span><span class="n">NONLINEAR</span>
+            <span class="k">else</span><span class="p">:</span>
+                <span class="k">pass</span>
+        <span class="k">return</span> <span class="n">result</span>
+
+<div class="viewcode-block" id="StructuralAffinityAnalyzer.classify">
+<a class="viewcode-back" href="../../../../rst_source/api/auto/VeraGridEngine.Utils.Symbolic.html#VeraGridEngine.Utils.Symbolic.structural_affinity.StructuralAffinityAnalyzer.classify">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">classify</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">expr</span><span class="p">:</span> <span class="n">Expr</span> <span class="o">|</span> <span class="n">Comparison</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">ExpressionAffinity</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""</span>
+<span class="sd">        Classify an expression with respect to the unknowns.</span>
+
+<span class="sd">        Unsupported node types, non-whitelisted operators and non-Expr objects</span>
+<span class="sd">        are NONLINEAR. The traversal is iterative.</span>
+
+<span class="sd">        :param expr: Symbolic expression or comparison to classify.</span>
+<span class="sd">        :return: Affinity of the expression.</span>
+<span class="sd">        """</span>
+        <span class="n">pending</span><span class="p">:</span> <span class="n">List</span><span class="p">[</span><span class="n">Tuple</span><span class="p">[</span><span class="n">Expr</span> <span class="o">|</span> <span class="n">Comparison</span><span class="p">,</span> <span class="nb">bool</span><span class="p">]]</span> <span class="o">=</span> <span class="p">[(</span><span class="n">expr</span><span class="p">,</span> <span class="kc">False</span><span class="p">)]</span>
+        <span class="k">while</span> <span class="nb">len</span><span class="p">(</span><span class="n">pending</span><span class="p">)</span> <span class="o">&gt;</span> <span class="mi">0</span><span class="p">:</span>
+            <span class="n">node</span><span class="p">,</span> <span class="n">expanded</span> <span class="o">=</span> <span class="n">pending</span><span class="o">.</span><span class="n">pop</span><span class="p">()</span>
+            <span class="n">key</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="nb">id</span><span class="p">(</span><span class="n">node</span><span class="p">)</span>
+            <span class="n">node_type</span><span class="p">:</span> <span class="nb">type</span> <span class="o">=</span> <span class="nb">type</span><span class="p">(</span><span class="n">node</span><span class="p">)</span>
+            <span class="k">if</span> <span class="n">key</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">_affinity_memo</span><span class="p">:</span>
+                <span class="k">pass</span>
+            <span class="k">elif</span> <span class="n">node_type</span> <span class="ow">is</span> <span class="n">Const</span> <span class="ow">or</span> <span class="n">node_type</span> <span class="ow">is</span> <span class="n">Var</span><span class="p">:</span>
+                <span class="bp">self</span><span class="o">.</span><span class="n">_affinity_memo</span><span class="p">[</span><span class="n">key</span><span class="p">]</span> <span class="o">=</span> <span class="p">(</span><span class="n">node</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">_leaf_affinity</span><span class="p">(</span><span class="n">node</span><span class="p">))</span>
+            <span class="k">elif</span> <span class="ow">not</span> <span class="bp">self</span><span class="o">.</span><span class="n">_is_traversable</span><span class="p">(</span><span class="n">node</span><span class="p">):</span>
+                <span class="bp">self</span><span class="o">.</span><span class="n">_affinity_memo</span><span class="p">[</span><span class="n">key</span><span class="p">]</span> <span class="o">=</span> <span class="p">(</span><span class="n">node</span><span class="p">,</span> <span class="n">ExpressionAffinity</span><span class="o">.</span><span class="n">NONLINEAR</span><span class="p">)</span>
+            <span class="k">elif</span> <span class="n">expanded</span><span class="p">:</span>
+                <span class="n">operands</span><span class="p">:</span> <span class="n">List</span><span class="p">[</span><span class="n">ExpressionAffinity</span><span class="p">]</span> <span class="o">=</span> <span class="nb">list</span><span class="p">()</span>
+                <span class="k">for</span> <span class="n">child</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">_children</span><span class="p">(</span><span class="n">node</span><span class="p">):</span>
+                    <span class="n">operands</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">_affinity_memo</span><span class="p">[</span><span class="nb">id</span><span class="p">(</span><span class="n">child</span><span class="p">)][</span><span class="mi">1</span><span class="p">])</span>
+                <span class="bp">self</span><span class="o">.</span><span class="n">_affinity_memo</span><span class="p">[</span><span class="n">key</span><span class="p">]</span> <span class="o">=</span> <span class="p">(</span><span class="n">node</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">_combine</span><span class="p">(</span><span class="n">node</span><span class="p">,</span> <span class="n">operands</span><span class="p">))</span>
+            <span class="k">else</span><span class="p">:</span>
+                <span class="n">pending</span><span class="o">.</span><span class="n">append</span><span class="p">((</span><span class="n">node</span><span class="p">,</span> <span class="kc">True</span><span class="p">))</span>
+                <span class="k">for</span> <span class="n">child</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">_children</span><span class="p">(</span><span class="n">node</span><span class="p">):</span>
+                    <span class="n">pending</span><span class="o">.</span><span class="n">append</span><span class="p">((</span><span class="n">child</span><span class="p">,</span> <span class="kc">False</span><span class="p">))</span>
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_affinity_memo</span><span class="p">[</span><span class="nb">id</span><span class="p">(</span><span class="n">expr</span><span class="p">)][</span><span class="mi">1</span><span class="p">]</span></div>
+
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">_collect_support</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">expr</span><span class="p">:</span> <span class="n">Expr</span> <span class="o">|</span> <span class="n">Comparison</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Tuple</span><span class="p">[</span><span class="n">FrozenSet</span><span class="p">[</span><span class="nb">int</span><span class="p">],</span> <span class="nb">bool</span><span class="p">]:</span>
+<span class="w">        </span><span class="sd">"""</span>
+<span class="sd">        Collect the unknown support of an expression.</span>
+
+<span class="sd">        :param expr: Symbolic expression or comparison to inspect.</span>
+<span class="sd">        :return: Support (all unknowns when opaque) and the opacity flag.</span>
+<span class="sd">        """</span>
+        <span class="n">visited</span><span class="p">:</span> <span class="n">Set</span><span class="p">[</span><span class="nb">int</span><span class="p">]</span> <span class="o">=</span> <span class="nb">set</span><span class="p">()</span>
+        <span class="n">support</span><span class="p">:</span> <span class="n">Set</span><span class="p">[</span><span class="nb">int</span><span class="p">]</span> <span class="o">=</span> <span class="nb">set</span><span class="p">()</span>
+        <span class="n">opaque</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">False</span>
+        <span class="n">pending</span><span class="p">:</span> <span class="n">List</span><span class="p">[</span><span class="n">Expr</span> <span class="o">|</span> <span class="n">Comparison</span><span class="p">]</span> <span class="o">=</span> <span class="p">[</span><span class="n">expr</span><span class="p">]</span>
+        <span class="k">while</span> <span class="nb">len</span><span class="p">(</span><span class="n">pending</span><span class="p">)</span> <span class="o">&gt;</span> <span class="mi">0</span><span class="p">:</span>
+            <span class="n">node</span><span class="p">:</span> <span class="n">Expr</span> <span class="o">|</span> <span class="n">Comparison</span> <span class="o">=</span> <span class="n">pending</span><span class="o">.</span><span class="n">pop</span><span class="p">()</span>
+            <span class="n">node_type</span><span class="p">:</span> <span class="nb">type</span> <span class="o">=</span> <span class="nb">type</span><span class="p">(</span><span class="n">node</span><span class="p">)</span>
+            <span class="k">if</span> <span class="nb">id</span><span class="p">(</span><span class="n">node</span><span class="p">)</span> <span class="ow">in</span> <span class="n">visited</span><span class="p">:</span>
+                <span class="k">pass</span>
+            <span class="k">elif</span> <span class="n">node_type</span> <span class="ow">is</span> <span class="n">Var</span><span class="p">:</span>
+                <span class="n">visited</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="nb">id</span><span class="p">(</span><span class="n">node</span><span class="p">))</span>
+                <span class="k">if</span> <span class="n">node</span><span class="o">.</span><span class="n">uid</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">_unknown_uids</span><span class="p">:</span>
+                    <span class="n">support</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">node</span><span class="o">.</span><span class="n">uid</span><span class="p">)</span>
+                <span class="k">elif</span> <span class="bp">self</span><span class="o">.</span><span class="n">_resolve_role</span><span class="p">(</span><span class="n">node</span><span class="p">)</span> <span class="o">==</span> <span class="n">SymbolRole</span><span class="o">.</span><span class="n">DIFFERENTIAL</span><span class="p">:</span>
+                    <span class="n">origin_uid</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_origin_uid</span><span class="p">(</span><span class="n">node</span><span class="p">)</span>
+                    <span class="k">if</span> <span class="n">origin_uid</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">_unknown_uids</span><span class="p">:</span>
+                        <span class="n">support</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">origin_uid</span><span class="p">)</span>
+                    <span class="k">else</span><span class="p">:</span>
+                        <span class="k">pass</span>
+                <span class="k">else</span><span class="p">:</span>
+                    <span class="k">pass</span>
+            <span class="k">elif</span> <span class="n">node_type</span> <span class="ow">is</span> <span class="n">Const</span><span class="p">:</span>
+                <span class="n">visited</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="nb">id</span><span class="p">(</span><span class="n">node</span><span class="p">))</span>
+            <span class="k">elif</span> <span class="bp">self</span><span class="o">.</span><span class="n">_is_traversable</span><span class="p">(</span><span class="n">node</span><span class="p">):</span>
+                <span class="n">visited</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="nb">id</span><span class="p">(</span><span class="n">node</span><span class="p">))</span>
+                <span class="n">pending</span><span class="o">.</span><span class="n">extend</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">_children</span><span class="p">(</span><span class="n">node</span><span class="p">))</span>
+            <span class="k">else</span><span class="p">:</span>
+                <span class="n">visited</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="nb">id</span><span class="p">(</span><span class="n">node</span><span class="p">))</span>
+                <span class="n">opaque</span> <span class="o">=</span> <span class="kc">True</span>
+
+        <span class="k">if</span> <span class="n">opaque</span><span class="p">:</span>
+            <span class="n">result</span><span class="p">:</span> <span class="n">FrozenSet</span><span class="p">[</span><span class="nb">int</span><span class="p">]</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_unknown_uids</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="n">result</span> <span class="o">=</span> <span class="nb">frozenset</span><span class="p">(</span><span class="n">support</span><span class="p">)</span>
+        <span class="k">return</span> <span class="n">result</span><span class="p">,</span> <span class="n">opaque</span>
+
+<div class="viewcode-block" id="StructuralAffinityAnalyzer.get_unknown_support">
+<a class="viewcode-back" href="../../../../rst_source/api/auto/VeraGridEngine.Utils.Symbolic.html#VeraGridEngine.Utils.Symbolic.structural_affinity.StructuralAffinityAnalyzer.get_unknown_support">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">get_unknown_support</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">expr</span><span class="p">:</span> <span class="n">Expr</span> <span class="o">|</span> <span class="n">Comparison</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">FrozenSet</span><span class="p">[</span><span class="nb">int</span><span class="p">]:</span>
+<span class="w">        </span><span class="sd">"""</span>
+<span class="sd">        Return the unknown uids an expression references.</span>
+
+<span class="sd">        Derivative placeholders are mapped to their origin. When the expression</span>
+<span class="sd">        contains a node outside the supported operator set, every unknown is</span>
+<span class="sd">        returned.</span>
+
+<span class="sd">        :param expr: Symbolic expression or comparison to inspect.</span>
+<span class="sd">        :return: Unknown uids referenced by the expression.</span>
+<span class="sd">        """</span>
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_collect_support</span><span class="p">(</span><span class="n">expr</span><span class="p">)[</span><span class="mi">0</span><span class="p">]</span></div>
+
+
+<div class="viewcode-block" id="StructuralAffinityAnalyzer.is_opaque">
+<a class="viewcode-back" href="../../../../rst_source/api/auto/VeraGridEngine.Utils.Symbolic.html#VeraGridEngine.Utils.Symbolic.structural_affinity.StructuralAffinityAnalyzer.is_opaque">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">is_opaque</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">expr</span><span class="p">:</span> <span class="n">Expr</span> <span class="o">|</span> <span class="n">Comparison</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">bool</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""</span>
+<span class="sd">        Tell whether an expression contains a node outside the supported operator set.</span>
+
+<span class="sd">        :param expr: Symbolic expression or comparison to inspect.</span>
+<span class="sd">        :return: True when the support of the expression cannot be determined structurally.</span>
+<span class="sd">        """</span>
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_collect_support</span><span class="p">(</span><span class="n">expr</span><span class="p">)[</span><span class="mi">1</span><span class="p">]</span></div>
+</div>
+
+</pre></div>
+
+           </div>
+          </div>
+          <footer>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2025, Santiago Peñate Vera et. al..</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

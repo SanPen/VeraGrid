@@ -14,6 +14,8 @@ if TYPE_CHECKING:
     from VeraGridEngine.IO.sienna.devices.core.common.min_max import SiennaMinMax
 
 from VeraGridEngine.IO.sienna.devices.common import get_required_value
+from VeraGridEngine.IO.sienna.devices.core.common.min_max import parse_sienna_min_max
+from VeraGridEngine.IO.sienna.devices.core.common.min_max import sienna_min_max_to_json
 
 class SiennaEXST1(SiennaSchemaModel):
     """Expose every declared EXST1 property through fixed slots."""
@@ -46,7 +48,6 @@ def parse_sienna_exst1(data: dict[str, Any]) -> SiennaEXST1:
     :return: Typed EXST1 object.
     """
     # concrete-nested-conversion: each declared reference is materialized explicitly.
-    from VeraGridEngine.IO.sienna.devices.core.common.min_max import parse_sienna_min_max
     return SiennaEXST1(id=get_required_value(data, 'id', 'EXST1'), Tr=get_required_value(data, 'Tr', 'EXST1'), Vi_lim=parse_sienna_min_max(get_required_value(data, 'Vi_lim', 'EXST1')), Tc=get_required_value(data, 'Tc', 'EXST1'), Tb=get_required_value(data, 'Tb', 'EXST1'), Ka=get_required_value(data, 'Ka', 'EXST1'), Ta=get_required_value(data, 'Ta', 'EXST1'), Vr_lim=parse_sienna_min_max(get_required_value(data, 'Vr_lim', 'EXST1')), Kc=get_required_value(data, 'Kc', 'EXST1'), Kf=get_required_value(data, 'Kf', 'EXST1'), Tf=get_required_value(data, 'Tf', 'EXST1'), V_ref=data.get('V_ref', None))
 
 def sienna_exst1_to_json(value: SiennaEXST1) -> dict[str, Any]:
@@ -55,5 +56,4 @@ def sienna_exst1_to_json(value: SiennaEXST1) -> dict[str, Any]:
     :param value: Typed EXST1 object.
     :return: JSON object with declared schema properties.
     """
-    from VeraGridEngine.IO.sienna.devices.core.common.min_max import sienna_min_max_to_json
     return {'id': value.id, 'Tr': value.Tr, 'Vi_lim': sienna_min_max_to_json(value.Vi_lim), 'Tc': value.Tc, 'Tb': value.Tb, 'Ka': value.Ka, 'Ta': value.Ta, 'Vr_lim': sienna_min_max_to_json(value.Vr_lim), 'Kc': value.Kc, 'Kf': value.Kf, 'Tf': value.Tf, 'V_ref': value.V_ref}

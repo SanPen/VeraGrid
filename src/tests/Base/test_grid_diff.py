@@ -5,7 +5,10 @@
 import os
 from pathlib import Path
 
+import numpy as np
+import pandas as pd
 import VeraGridEngine.api as vge
+import VeraGridEngine.Devices as dev
 from VeraGridEngine.Devices.multi_circuit import MultiCircuit
 from VeraGridEngine.IO.file_open import FileOpen
 
@@ -47,6 +50,42 @@ def test_add_stuff_roundtrip() -> None:
         comp_logger.print()
 
     assert ok_compare
+
+
+def test_compare_circuits_checks_every_profile_scenario() -> None:
+    """Check circuit comparison detects a difference outside scenario zero.
+
+    :return: None.
+    """
+    grid1: MultiCircuit = MultiCircuit(name="grid 1")
+    grid2: MultiCircuit = MultiCircuit(name="grid 2")
+    time_index: pd.DatetimeIndex = pd.to_datetime(["2024-01-01 00:00:00"])
+    bus1: dev.Bus = dev.Bus(name="bus", idtag="bus")
+    bus2: dev.Bus = dev.Bus(name="bus", idtag="bus")
+    scenario1: dev.StochasticScenario = dev.StochasticScenario(name="alternative", probability=0.5,
+                                                                idtag="alternative")
+    scenario2: dev.StochasticScenario = dev.StochasticScenario(name="alternative", probability=0.5,
+                                                                idtag="alternative")
+
+    grid1.time_profile = time_index
+    grid2.time_profile = time_index
+    grid1.add_bus(obj=bus1)
+    grid2.add_bus(obj=bus2)
+    grid1.ensure_profiles_exist()
+    grid2.ensure_profiles_exist()
+    grid1.add_scenario(scenario=scenario1)
+    grid2.add_scenario(scenario=scenario2)
+    bus1.active_prof.set(np.array([[True, True]], dtype=bool))
+    bus2.active_prof.set(np.array([[True, False]], dtype=bool))
+
+    equal, logger = grid1.compare_circuits(grid2=grid2, skip_internals=True)
+    assert not equal
+    assert logger.error_count() > 0
+
+    bus2.active_prof.set_at(time_index=0, scn_idx=1, value=True)
+    equal, logger = grid1.compare_circuits(grid2=grid2, skip_internals=True)
+    assert equal
+    assert logger.error_count() == 0
 
 
 def test_grid_modifications() -> None:

@@ -11,7 +11,8 @@ from typing import Dict, List, Optional, Sequence
 
 from PySide6 import QtCore, QtGui
 
-from VeraGrid.Gui.Icons.icon_associations import device_type_icons
+from VeraGrid.Gui.Icons.icon_associations import DEV_ICONS_DICT, CATEGORY_ICONS_DICT
+from VeraGrid.Gui.DynamicModelEditor.Editor.interface_port_roles import is_measurement_block_type
 from VeraGridEngine.enumerations import DeviceType, DynamicSimulationMode
 from VeraGridEngine.Devices.types import ALL_DEV_TYPES
 from VeraGridEngine.Devices.Dynamic.emt_template import EmtModelTemplate
@@ -109,7 +110,7 @@ from VeraGridEngine.Templates.device_template_materialization import (
     create_block_of_type,
     create_default_template_builder,
 )
-from VeraGridEngine.Templates.template_catalogue import TemplateDefinition
+from VeraGridEngine.Templates.template_catalogue import TemplateCatalogueEntry, TemplateDefinition
 from VeraGridEngine.Templates.template_catalogue import BASIC_BLOCK_CATALOGUE, get_template_catalogue_entries
 from VeraGridEngine.Templates.device_template_materialization import build_dynamic_library_device_template
 from VeraGridEngine.Utils.Symbolic.block import Block
@@ -548,15 +549,6 @@ class LibraryDeviceTemplateSpec:
         else:
             self.compatible_device_types = compatible_device_types
 
-    def is_compatible_with(self, device_type: DeviceType) -> bool:
-        """Check whether this drawing can model one physical device type.
-
-        :param device_type: Physical editor host under consideration.
-        :return: ``True`` when the registered drawing is compatible.
-        """
-        return device_type in self.compatible_device_types
-
-
 class DynamicsLibraryTreeModel(QtGui.QStandardItemModel):
     __slots__ = ("_block_role", "_mime_type", "_drag_token_role", "_drag_payloads")
 
@@ -707,7 +699,7 @@ class LibraryTreeFilterProxyModel(QtCore.QSortFilterProxyModel):
 
 
 class DynamicEditorLibrary:
-    """Build the mode- and device-specific dynamic block library."""
+    """Build the mode-specific dynamic block library."""
 
     __slots__ = (
         "api_object",
@@ -723,12 +715,15 @@ class DynamicEditorLibrary:
     def __init__(self,
                  api_object: ALL_DEV_TYPES,
                  mode: DynamicSimulationMode = DynamicSimulationMode.RMS,
-                 templates_list: Optional[List[RmsModelTemplate | EmtModelTemplate | FmuTemplate]] = None) -> None:
-        """Create a library definition for one device and simulation mode.
+                 templates_list: Optional[List[RmsModelTemplate | EmtModelTemplate | FmuTemplate]] = None,
+                 include_block_ports: bool = False) -> None:
+        """Create a library definition for one simulation mode.
 
-        :param api_object: Static device associated with the editor.
+        :param api_object: Static device associated with the editor workspace.
         :param mode: RMS or EMT editor mode.
         :param templates_list: Optional catalogue templates exposed as leaves.
+        :param include_block_ports: Whether to offer input and output ports,
+            which only exist inside a composite block.
         :return: None.
         """
 
@@ -739,15 +734,11 @@ class DynamicEditorLibrary:
         self.mime_type: str = "application/x-veragrid-dynamics-block"
         self.LIBRARY_SEARCH_TEXT_ROLE: int = int(QtCore.Qt.ItemDataRole.UserRole) + 502
 
-        # Build one projection of the canonical mode library for the active
-        # physical device. The catalogue uses the same builders without this
-        # device filter, so availability cannot drift between the two views.
-        active_device_type: DeviceType = (
-            self.api_object.device_type if self.api_object is not None else DeviceType.NoDevice
-        )
+        # Build the complete canonical library for the active simulation mode.
+        # Every RMS or EMT editor exposes the same device templates, regardless
+        # of the physical device that owns the workspace.
         self.tree_structure: Dict[str, object] = build_dynamic_library_structure(
             mode=mode,
-            device_type=active_device_type,
         )
 
         self.tree_structure["Tools"] = list((
@@ -756,14 +747,46 @@ class DynamicEditorLibrary:
             LibraryLeafSpec("Generic device", BlockType.GENERIC),
         ))
 
-        if mode == DynamicSimulationMode.RMS:
-            self.tree_structure["Tools"].append(LibraryLeafSpec("Interconnection", BlockType.INTERCONNECTION))
+        if include_block_ports:
+            self.tree_structure["Tools"].append(LibraryLeafSpec("Input port", BlockType.BLOCK_INPUT))
+            self.tree_structure["Tools"].append(LibraryLeafSpec("Output port", BlockType.BLOCK_OUTPUT))
         else:
             pass
 
+        # Both domains exchange signals between device models; each domain
+        # links only models of its own kind.
+        self.tree_structure["Tools"].append(
+            LibraryLeafSpec("Interconnection in", BlockType.INTERCONNECTION_IN)
+        )
+        self.tree_structure["Tools"].append(
+            LibraryLeafSpec("Interconnection out", BlockType.INTERCONNECTION)
+        )
+
         if self.templates_list:
-            self.tree_structure["Templates"] = dict((("Available", [LibraryLeafSpec(template.name, template, template.name) for template in
-                              self.templates_list]),))
+            available_templates: List[LibraryLeafSpec] = list()
+            user_templates: List[LibraryLeafSpec] = list()
+            template: RmsModelTemplate | EmtModelTemplate | FmuTemplate
+
+            # The circuit owns one template collection per simulation mode. The
+            # library projects that collection by provenance without duplicating it.
+            for template in self.templates_list:
+                template_leaf: LibraryLeafSpec = LibraryLeafSpec(template.name, template, template.name)
+                if isinstance(template, (RmsModelTemplate, EmtModelTemplate)):
+                    if template.is_user_defined:
+                        user_templates.append(template_leaf)
+                    else:
+                        available_templates.append(template_leaf)
+                elif isinstance(template, FmuTemplate):
+                    # FMUs keep their current catalogue classification because
+                    # user-template provenance currently belongs only to RMS/EMT.
+                    available_templates.append(template_leaf)
+                else:
+                    raise TypeError(f"Unsupported dynamic template type {type(template)!r}")
+
+            self.tree_structure["Templates"] = dict((
+                ("Available", available_templates),
+                ("User templates", user_templates),
+            ))
         else:
             pass
 
@@ -1431,15 +1454,26 @@ def get_dynamic_library_international_standard_descriptors() -> Sequence[Interna
     international_builders: dict[str, object] = get_international_model_builders()
     family_labels: dict[str, str] = dict()
     family_labels["common"] = "Common"
+    family_labels["converters"] = "Converter controls"
     family_labels["excitation_limiters"] = "Excitation limiters"
     family_labels["excitation_systems"] = "Excitation systems"
     family_labels["governors"] = "Governors"
     family_labels["induction_machines"] = "Induction machines"
     family_labels["load_characteristics"] = "Load characteristics"
     family_labels["power_system_stabilizers"] = "Power system stabilizers"
+    family_labels["protection_relays"] = "Protection relays"
+    family_labels["renewable_controls"] = "Renewable controls"
+    family_labels["solar_pv_generation"] = "Solar PV generation"
     family_labels["synchronous_machines"] = "Synchronous machines"
     family_labels["voltage_compensators"] = "Voltage compensators"
     family_labels["wind_generation"] = "Wind generation"
+    device_types: dict[InternationalStandardModel, DeviceType] = dict()
+    entry: TemplateCatalogueEntry
+    for entry in get_template_catalogue_entries(mode=DynamicSimulationMode.RMS):
+        if isinstance(entry.source, InternationalStandardTemplateDescriptor):
+            device_types[entry.source.model] = entry.device_type
+        else:
+            pass
     model_key: str
     for model_key in sorted(international_builders):
         builder: object = international_builders[model_key]
@@ -1454,6 +1488,7 @@ def get_dynamic_library_international_standard_descriptors() -> Sequence[Interna
                 category_path=(family_label,),
                 module_folder=module_parts[-2],
                 module_name=module_parts[-1],
+                device_type=device_types.get(InternationalStandardModel[model_key], None),
             ))
     return tuple(descriptors)
 
@@ -1475,6 +1510,11 @@ def get_dynamic_library_procedural_descriptors() -> Sequence[ProceduralBlockTemp
                                           ("Sampling and history",), ("u",), ("y",),
                                           (ProceduralBlockParameterSpec("delay", 0.0),
                                            ProceduralBlockParameterSpec("window", 0.01))),
+        ProceduralBlockTemplateDescriptor(ProceduralLogicType.DelayedStepControl,
+                                          "Delayed step control", ("Controls and switching",),
+                                          ("direction",), ("step",),
+                                          (ProceduralBlockParameterSpec("delay", 1.0),
+                                           ProceduralBlockParameterSpec("maximum_step", 1.0)), True),
         ProceduralBlockTemplateDescriptor(ProceduralLogicType.WrappedDerivative, "Wrapped derivative",
                                           ("Measurements and Units", "Frequency measurement"),
                                           ("angle_rad",), ("rate_rad_per_s",),
@@ -1576,10 +1616,12 @@ def build_rms_control_library_branch() -> Dict[str, object]:
         ("Renewable controls", "Renewable controls"),
         ("Protection relays", "Protection"),
         ("Common", "Auxiliary signals"),
+        ("Converter controls", "Current control"),
         ("Induction machines", "Machines and loads"),
         ("Load characteristics", "Machines and loads"),
         ("Synchronous machines", "Machines and loads"),
         ("Wind generation", "Renewable controls"),
+        ("Solar PV generation", "Renewable controls"),
     )
     descriptor: InternationalStandardTemplateDescriptor
     for descriptor in get_dynamic_library_international_standard_descriptors():
@@ -1641,16 +1683,14 @@ def get_international_standard_device_category(
 
 def build_device_library_branch(
         mode: DynamicSimulationMode,
-        device_type: DeviceType | None,
 ) -> Dict[str, object]:
-    """Build the complete or device-filtered canonical ``Devices`` branch.
+    """Build the complete canonical ``Devices`` branch for one domain.
 
     :param mode: Dynamic simulation domain.
-    :param device_type: Physical device filter, or ``None`` for all devices.
-    :return: Nested device branch used by both editor and catalogue.
+    :return: Nested device branch containing every template in the domain.
     """
     branch: Dict[str, object] = dict()
-    entry: object
+    entry: TemplateCatalogueEntry
     for entry in get_template_catalogue_entries(mode=mode):
         spec: LibraryDeviceTemplateSpec = LibraryDeviceTemplateSpec(
             label=entry.label,
@@ -1662,21 +1702,16 @@ def build_device_library_branch(
             search_text=entry.search_text,
             compatible_device_types=entry.compatible_device_types,
         )
-        if device_type is None or spec.is_compatible_with(device_type=device_type):
-            insert_library_leaf(branch, spec.category_path, LibraryLeafSpec(spec.label, spec, spec.search_text))
-        else:
-            pass
+        insert_library_leaf(branch, spec.category_path, LibraryLeafSpec(spec.label, spec, spec.search_text))
     return branch
 
 
 def build_dynamic_library_structure(
         mode: DynamicSimulationMode,
-        device_type: DeviceType,
 ) -> Dict[str, object]:
-    """Build one editor projection from the canonical Library registrations.
+    """Build one domain projection from the canonical Library registrations.
 
     :param mode: Dynamic simulation domain.
-    :param device_type: Physical device whose internal model is edited.
     :return: Ordered top-level Library tree structure.
     """
     structure: Dict[str, object] = dict()
@@ -1692,7 +1727,7 @@ def build_dynamic_library_structure(
         ),))
     else:
         pass
-    structure["Devices"] = build_device_library_branch(mode=mode, device_type=device_type)
+    structure["Devices"] = build_device_library_branch(mode=mode)
     if mode == DynamicSimulationMode.RMS:
         structure["Controls"] = build_rms_control_library_branch()
     elif mode == DynamicSimulationMode.EMT:
@@ -1779,6 +1814,8 @@ def get_basic_procedural_category_path(
         category_path = ("Memory and discrete-time", "Exact time delay")
     elif logic_tpe == ProceduralLogicType.MovingAverage:
         category_path = ("Memory and discrete-time", "Moving average")
+    elif logic_tpe == ProceduralLogicType.DelayedStepControl:
+        category_path = None
     elif logic_tpe == ProceduralLogicType.WrappedDerivative:
         category_path = ("Measurements and conversions", "Electrical measurements")
     elif logic_tpe == ProceduralLogicType.HardSaturation:
@@ -2194,6 +2231,10 @@ def build_block_type_description(block_type: BlockType) -> str:
         description = "Connects bus measurements or external device variables to the dynamic model"
     elif block_type == BlockType.OUTPUT_CONN:
         description = "Maps a dynamic-model signal to an external device variable"
+    elif block_type == BlockType.BLOCK_INPUT:
+        description = "Adds a new input to the block being edited"
+    elif block_type == BlockType.BLOCK_OUTPUT:
+        description = "Adds a new output to the block being edited"
     elif block_type == BlockType.GENERIC:
         description = "Empty dynamic-model template for building a custom device or control"
     elif block_type == BlockType.PLL_TRANSFORM_RMS:
@@ -2237,8 +2278,10 @@ def build_block_type_description(block_type: BlockType) -> str:
     elif block_type == BlockType.SWITCH_EMT:
         description = "Controlled ideal electrical switch for opening or closing an EMT branch"
     elif block_type == BlockType.INTERCONNECTION:
-        description = "Exposes selected variables from another device dynamic model"
-    elif block_type.name.startswith("MEASUREMENTS_"):
+        description = "Imports signals published by Interconnection in blocks in another dynamic model"
+    elif block_type == BlockType.INTERCONNECTION_IN:
+        description = "Publishes one or more local signals for use by other dynamic models"
+    elif is_measurement_block_type(block_type):
         description = f"Exposes the {block_type.value} network measurement as a dynamic-model signal"
     elif block_type == BlockType.CONST:
         description = "Produces a configurable constant signal"
@@ -2327,7 +2370,7 @@ def set_library_branch_icon(item: QtGui.QStandardItem, branch_label: str) -> Non
     :param branch_label: Branch text shown in the library tree.
     :return: None.
     """
-    icon_path: str | None = device_type_icons.get(branch_label, None)
+    icon_path: str | None = CATEGORY_ICONS_DICT.get(branch_label, None)
     if icon_path is None:
         if branch_label == "Basic":
             icon_path = ":/Icons/icons/Catalogue.png"
@@ -2380,19 +2423,19 @@ def set_library_item_icon(item: QtGui.QStandardItem, payload: object) -> None:
         else:
             item.setIcon(derivative_icon)
     elif isinstance(payload, FmuTemplate):
-        item.setIcon(QtGui.QIcon(device_type_icons[DeviceType.FmuTemplateDevice.value]))
+        item.setIcon(QtGui.QIcon(DEV_ICONS_DICT[DeviceType.FmuTemplateDevice]))
     elif isinstance(payload, RmsModelTemplate):
-        item.setIcon(QtGui.QIcon(device_type_icons[DeviceType.RmsModelTemplateDevice.value]))
+        item.setIcon(QtGui.QIcon(DEV_ICONS_DICT[DeviceType.RmsModelTemplateDevice]))
     elif isinstance(payload, InternationalStandardTemplateDescriptor):
-        item.setIcon(QtGui.QIcon(device_type_icons[DeviceType.RmsModelTemplateDevice.value]))
+        item.setIcon(QtGui.QIcon(DEV_ICONS_DICT[DeviceType.RmsModelTemplateDevice]))
     elif isinstance(payload, LibraryDeviceTemplateSpec):
-        icon_path: str | None = device_type_icons.get(payload.device_type.value, None)
+        icon_path: str | None = DEV_ICONS_DICT.get(payload.device_type, None)
         if icon_path is not None:
             item.setIcon(QtGui.QIcon(icon_path))
         elif payload.mode == DynamicSimulationMode.RMS:
-            item.setIcon(QtGui.QIcon(device_type_icons[DeviceType.RmsModelTemplateDevice.value]))
+            item.setIcon(QtGui.QIcon(DEV_ICONS_DICT[DeviceType.RmsModelTemplateDevice]))
         else:
-            item.setIcon(QtGui.QIcon(device_type_icons[DeviceType.EmtModelTemplateDevice.value]))
+            item.setIcon(QtGui.QIcon(DEV_ICONS_DICT[DeviceType.EmtModelTemplateDevice]))
     elif isinstance(
             payload,
             (
@@ -2402,11 +2445,19 @@ def set_library_item_icon(item: QtGui.QStandardItem, payload: object) -> None:
                 ProceduralBlockTemplateDescriptor,
             ),
     ):
-        item.setIcon(QtGui.QIcon(device_type_icons[DeviceType.EmtModelTemplateDevice.value]))
+        item.setIcon(QtGui.QIcon(DEV_ICONS_DICT[DeviceType.EmtModelTemplateDevice]))
     elif isinstance(payload, BlockType):
         if payload == BlockType.FROM_GOTO:
             item.setIcon(QtGui.QIcon(":/Icons/icons/tree.png"))
-        elif payload in (BlockType.INPUT_CONN, BlockType.INTERCONNECTION) or payload.name.startswith("MEASUREMENTS_"):
+        elif payload in (
+                BlockType.INPUT_CONN,
+                BlockType.INTERCONNECTION,
+                BlockType.INTERCONNECTION_IN,
+                BlockType.BLOCK_INPUT,
+                BlockType.BLOCK_OUTPUT,
+        ) or is_measurement_block_type(payload):
+            # Every connection-like entry shares the measurement artwork, so
+            # the library separates signal connections from equation blocks.
             item.setIcon(QtGui.QIcon(":/Icons/icons/measurement.png"))
         elif payload == BlockType.SUM:
             item.setIcon(QtGui.QIcon(":/Icons/icons/plus.png"))

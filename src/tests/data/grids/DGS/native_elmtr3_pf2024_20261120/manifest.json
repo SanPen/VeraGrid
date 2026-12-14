@@ -1,0 +1,106 @@
+{
+  "runs": [
+    {
+      "disturbed": false,
+      "lf_code": 0,
+      "initial": {
+        "v_hv_pu": "1.0",
+        "v_mv_pu": "0.9867233885061976",
+        "v_lv_pu": "0.9873578375102345",
+        "p_hv_mw": "5.50000002143425",
+        "q_hv_mvar": "2.405498000791823",
+        "p_mv_mw": "-5.000000010709888",
+        "q_mv_mvar": "-1.9999999996770739",
+        "p_lv_mw": "-0.500000010723595",
+        "q_lv_mvar": "-0.2000000029543919"
+      },
+      "inc_code": 0,
+      "sim_code": 0,
+      "indices": [
+        6,
+        8,
+        7,
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "samples": 501,
+      "messages": [
+        "info - Element 'External Grid' is local reference in separated area of 'HV Bus'",
+        "info - Calculating load flow...",
+        "info - -------------------------------------------------------------------------------------",
+        "info - Start Newton-Raphson Algorithm...",
+        "info - Load flow iteration: 0",
+        "info - Load flow iteration: 1",
+        "info - Load flow iteration: 2",
+        "info - Load flow iteration: 3",
+        "info - Newton-Raphson converged with 3 iterations.",
+        "info - Load flow calculation successful.",
+        "info - -------------------------------------------------------------------------------------\n            Report of Control Condition for Relevant Controllers\n       -------------------------------------------------------------------------------------",
+        "info - Control conditions for all controllers of interest are fulfilled.",
+        "info - Element 'External Grid' is local reference in separated area of 'HV Bus'",
+        "info - Element 'External Grid' is reference in 50.0 Hz-system",
+        "info - (t=000:000 ms) Initial conditions calculated.",
+        "info - (t=500:000 ms) Simulation successfully executed."
+      ]
+    },
+    {
+      "disturbed": true,
+      "lf_code": 0,
+      "initial": {
+        "v_hv_pu": "1.0",
+        "v_mv_pu": "0.9867233885061976",
+        "v_lv_pu": "0.9873578375102345",
+        "p_hv_mw": "5.50000002143425",
+        "q_hv_mvar": "2.405498000791823",
+        "p_mv_mw": "-5.000000010709888",
+        "q_mv_mvar": "-1.9999999996770739",
+        "p_lv_mw": "-0.500000010723595",
+        "q_lv_mvar": "-0.2000000029543919"
+      },
+      "inc_code": 0,
+      "sim_code": 0,
+      "indices": [
+        6,
+        8,
+        7,
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "samples": 503,
+      "messages": [
+        "info - Element 'External Grid' is local reference in separated area of 'HV Bus'",
+        "info - Calculating load flow...",
+        "info - -------------------------------------------------------------------------------------",
+        "info - Start Newton-Raphson Algorithm...",
+        "info - Load flow iteration: 0",
+        "info - Load flow iteration: 1",
+        "info - Load flow iteration: 2",
+        "info - Load flow iteration: 3",
+        "info - Newton-Raphson converged with 3 iterations.",
+        "info - Load flow calculation successful.",
+        "info - -------------------------------------------------------------------------------------\n            Report of Control Condition for Relevant Controllers\n       -------------------------------------------------------------------------------------",
+        "info - Control conditions for all controllers of interest are fulfilled.",
+        "info - Element 'External Grid' is local reference in separated area of 'HV Bus'",
+        "info - Element 'External Grid' is reference in 50.0 Hz-system",
+        "info - (t=000:000 ms) Initial conditions calculated.",
+        "evt  - (t=100:000 ms) Grid\\MV Bus.ElmTerm:\n                      Short-circuit with Fault Impedance Rf = 0.000000 Ohm Xf = 100.000000 Ohm",
+        "evt  - (t=300:000 ms) Grid\\MV Bus.ElmTerm:\n                      Clear Short-Circuit. ",
+        "info - (t=500:000 ms) Simulation successfully executed."
+      ]
+    }
+  ],
+  "project_copy": "VeraGrid ElmTr3 Validation 20261120",
+  "buses": {
+    "hv": "HV Bus",
+    "mv": "MV Bus",
+    "lv": "LV Bus"
+  }
+}

@@ -405,12 +405,13 @@ class HvdcLine(BranchParent):
         else:
             raise Exception(str(type(val)) + 'not supported to be set into a Pset_prof')
 
-    def get_Pset_at(self, t: int | None) -> float:
+    def get_Pset_at(self, t: int | None, scn_idx: int) -> float:
         """
+        :param scn_idx:
         :param t:
         :return:
         """
-        return get_at(self.Pset, self.Pset_prof, t)
+        return get_at(self.Pset, self.Pset_prof, t, scn_idx)
 
     @property
     def angle_droop_prof(self) -> ProfileFloat:
@@ -429,12 +430,13 @@ class HvdcLine(BranchParent):
         else:
             raise Exception(str(type(val)) + 'not supported to be set into a angle_droop_prof')
 
-    def get_angle_droop_at(self, t: int | None) -> float:
+    def get_angle_droop_at(self, t: int | None, scn_idx: int) -> float:
         """
+        :param scn_idx:
         :param t:
         :return:
         """
-        return get_at(self.angle_droop, self.angle_droop_prof, t)
+        return get_at(self.angle_droop, self.angle_droop_prof, t, scn_idx)
 
     @property
     def Vset_f_prof(self) -> ProfileFloat:
@@ -453,12 +455,13 @@ class HvdcLine(BranchParent):
         else:
             raise Exception(str(type(val)) + 'not supported to be set into a Vset_f_prof')
 
-    def get_Vset_f_at(self, t: int | None) -> float:
+    def get_Vset_f_at(self, t: int | None, scn_idx: int) -> float:
         """
+        :param scn_idx:
         :param t:
         :return:
         """
-        return get_at(self.Vset_f, self.Vset_f_prof, t)
+        return get_at(self.Vset_f, self.Vset_f_prof, t, scn_idx)
 
     @property
     def Vset_t_prof(self) -> ProfileFloat:
@@ -477,12 +480,13 @@ class HvdcLine(BranchParent):
         else:
             raise Exception(str(type(val)) + 'not supported to be set into a Vset_t_prof')
 
-    def get_Vset_t_at(self, t: int | None) -> float:
+    def get_Vset_t_at(self, t: int | None, scn_idx: int) -> float:
         """
+        :param scn_idx:
         :param t:
         :return:
         """
-        return get_at(self.Vset_t, self.Vset_t_prof, t)
+        return get_at(self.Vset_t, self.Vset_t_prof, t, scn_idx)
 
     @property
     def locations(self) -> LineLocations:
@@ -551,23 +555,29 @@ class HvdcLine(BranchParent):
         else:
             return 0, 0, 0
 
-    def get_from_and_to_power_at(self, t, theta_f, theta_t, Sbase, in_pu=False):
+    def get_from_and_to_power_at(self,
+                                 t: int,
+                                 theta_f: float,
+                                 theta_t: float,
+                                 Sbase: float,
+                                 in_pu: bool,
+                                 scn_idx: int):
         """
         Get the power set at both ends accounting for meaningful losses
         :return: power from, power to
         """
-        if self.active_prof[t]:
-            Pf, Pt, losses = getFromAndToPowerAt(Pset=self.Pset_prof[t],
+        if self.active_prof[t, scn_idx]:
+            Pf, Pt, losses = getFromAndToPowerAt(Pset=self.Pset_prof[t, scn_idx],
                                                  theta_f=theta_f,
                                                  theta_t=theta_t,
                                                  Vnf=self.bus_from.Vnom,
                                                  Vnt=self.bus_to.Vnom,
-                                                 v_set_f=self.Vset_f_prof[t],
-                                                 v_set_t=self.Vset_t_prof[t],
+                                                 v_set_f=self.Vset_f_prof[t, scn_idx],
+                                                 v_set_t=self.Vset_t_prof[t, scn_idx],
                                                  Sbase=Sbase,
                                                  r1=self.r,
                                                  angle_droop=self.angle_droop,
-                                                 rate=self.rate_prof[t],
+                                                 rate=self.rate_prof[t, scn_idx],
                                                  free=self.control_mode == HvdcControlType.type_0_free.idx(),
                                                  in_pu=in_pu)
 

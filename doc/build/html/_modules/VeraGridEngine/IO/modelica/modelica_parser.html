@@ -1,0 +1,882 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../../../../">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VeraGridEngine.IO.modelica.modelica_parser &mdash; VeraGrid 7.0.0 documentation</title>
+      <link rel="stylesheet" type="text/css" href="../../../../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../../../../_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="../../../../_static/graphviz.css?v=4ae1632d" />
+      <link rel="stylesheet" type="text/css" href="../../../../_static/style.css?v=ba3a54df" />
+
+  
+      <script src="../../../../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../../../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../../../../_static/documentation_options.js?v=efe5be6f"></script>
+      <script src="../../../../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../../../../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../../../../genindex.html" />
+    <link rel="search" title="Search" href="../../../../search.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../../../../index.html" class="icon icon-home">
+            VeraGrid
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../../../../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/installation.html">💽 Installation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/user_interface.html">📊 User interface</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/veragrid_scripting_guide.html">📑 VeraGrid scripting guide</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/grid_analysis.html">🔎 Grid analysis</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/structure.html">🌁 Structure of VeraGrid</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/modelling.html">📐 Grid Modelling</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/device_relationships.html">🌟 Device Relationship Graph</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/model_debugging.html">🪲 Model debugging</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/file_operations.html">💾 File loading and saving</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/topology.html">🌵 Topology</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/clustering.html">🎳 Clustering</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/grid_reduction.html">👾 Grid Reduction</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/procedural_grid.html">🕸️ Procedural Grid Expansion</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/power_flow.html">🔥 Power flow</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/harmonics.html">🌊 Three-phase harmonics</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/linear_analysis.html">📏 Linear analysis</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/optimal_power_flow.html">🏁 Optimal power flow</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/sddp.html">💧🔋 Stochastic Dual Dynamic Programming (SDDP)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/short_circuit.html">⚡ Short-Circuit</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/protection_coordination.html">🛡️ Protection Coordination</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/protection_sequence.html">⚡ Protection Operation Sequences</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/opendss_benchmarks.html">OpenDSS harmonic and protection benchmarks</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/stochastic_power_flow.html">🎲 Stochastic power flow</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/continuation_power_flow.html">➿ Continuation power flow</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/sigma_analysis.html">🌘 Sigma analysis</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/solar_wizard.html">☀️ Solar power wizard</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/contingency_analysis.html">💥 Contingency analysis</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/investment_optimization.html">🏦 Investment optimization</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/cascading.html">🎢 Cascading</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/net_transfer_capacity.html">🚢 Net transfer capacity optimization</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/nodal_hosting_capacity.html">🏭 Nodal hosting capacity</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/reliability.html">🚧 Reliability</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/state_estimation.html">🌀 State estimation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/dynamic_simulations.html">🧲 Dynamic simulations</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/fmu.html">🔌 Functional Mock-up Units (FMUs)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/development.html">💻 Development</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/plugins.html">🧩 Plugins</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/license.html">📜 License</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/data_models.html">Data Models</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../rst_source/api/auto/modules.html">VeraGridEngine</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../../../index.html">VeraGrid</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../../../../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="../../../index.html">Module code</a></li>
+      <li class="breadcrumb-item active">VeraGridEngine.IO.modelica.modelica_parser</li>
+      <li class="wy-breadcrumbs-aside">
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <h1>Source code for VeraGridEngine.IO.modelica.modelica_parser</h1><div class="highlight"><pre>
+<span></span><span class="c1"># This Source Code Form is subject to the terms of the Mozilla Public</span>
+<span class="c1"># License, v. 2.0. If a copy of the MPL was not distributed with this</span>
+<span class="c1"># file, You can obtain one at https://mozilla.org/MPL/2.0/.</span>
+<span class="c1"># SPDX-License-Identifier: MPL-2.0</span>
+
+<span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">Modelica to VeraGrid XML Parser (Comprehensive AST Transpiler).</span>
+
+<span class="sd">This module provides a strictly typed, zero-dependency XML parser.</span>
+<span class="sd">It translates flattened Modelica AST exported as XML directly into</span>
+<span class="sd">VeraGrid Symbolic Blocks, including variables, advanced math operators,</span>
+<span class="sd">initial equations, and experiment settings.</span>
+
+<span class="sd">Architectural rules applied:</span>
+<span class="sd">- Zero external dependencies (uses native xml.etree.ElementTree).</span>
+<span class="sd">- Strict static typing and structural Pattern Matching (match-case).</span>
+<span class="sd">- No dynamic reflection (no hasattr, no getattr).</span>
+<span class="sd">- Deterministic memory footprint via __slots__.</span>
+<span class="sd">&quot;&quot;&quot;</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">__future__</span><span class="w"> </span><span class="kn">import</span> <span class="n">annotations</span>
+
+<span class="kn">import</span><span class="w"> </span><span class="nn">re</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">xml.etree.ElementTree</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">Element_tree</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">typing</span><span class="w"> </span><span class="kn">import</span> <span class="n">Dict</span><span class="p">,</span> <span class="n">List</span><span class="p">,</span> <span class="n">Tuple</span><span class="p">,</span> <span class="n">Optional</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">pathlib</span><span class="w"> </span><span class="kn">import</span> <span class="n">Path</span>
+
+<span class="c1"># VeraGrid Engine Imports</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.Utils.Symbolic.symbolic</span><span class="w"> </span><span class="kn">import</span> <span class="n">Var</span><span class="p">,</span> <span class="n">Const</span><span class="p">,</span> <span class="n">Func</span><span class="p">,</span> <span class="n">Expr</span><span class="p">,</span> <span class="n">BinOp</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.Utils.Symbolic.block</span><span class="w"> </span><span class="kn">import</span> <span class="n">Block</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_escape_omc_xml_attributes</span><span class="p">(</span><span class="n">match</span><span class="p">:</span> <span class="n">re</span><span class="o">.</span><span class="n">Match</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">    Regex substitution callback to escape invalid XML characters.</span>
+
+<span class="sd">    :param match: The regex match object.</span>
+<span class="sd">    :type match: re.Match</span>
+<span class="sd">    :return: Escaped XML attribute string.</span>
+<span class="sd">    :rtype: str</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+    <span class="n">attr_name</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="n">match</span><span class="o">.</span><span class="n">group</span><span class="p">(</span><span class="mi">1</span><span class="p">)</span>
+    <span class="n">attr_val</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="n">match</span><span class="o">.</span><span class="n">group</span><span class="p">(</span><span class="mi">2</span><span class="p">)</span>
+
+    <span class="n">attr_val</span> <span class="o">=</span> <span class="n">attr_val</span><span class="o">.</span><span class="n">replace</span><span class="p">(</span><span class="s2">&quot;&lt;&quot;</span><span class="p">,</span> <span class="s2">&quot;&amp;lt;&quot;</span><span class="p">)</span>
+    <span class="n">attr_val</span> <span class="o">=</span> <span class="n">attr_val</span><span class="o">.</span><span class="n">replace</span><span class="p">(</span><span class="s2">&quot;&gt;&quot;</span><span class="p">,</span> <span class="s2">&quot;&amp;gt;&quot;</span><span class="p">)</span>
+    <span class="n">attr_val</span> <span class="o">=</span> <span class="n">re</span><span class="o">.</span><span class="n">sub</span><span class="p">(</span><span class="sa">r</span><span class="s1">&#39;&amp;(?![A-Za-z0-9#]+;)&#39;</span><span class="p">,</span> <span class="s1">&#39;&amp;amp;&#39;</span><span class="p">,</span> <span class="n">attr_val</span><span class="p">)</span>
+
+    <span class="k">return</span> <span class="sa">f</span><span class="s1">&#39;</span><span class="si">{</span><span class="n">attr_name</span><span class="si">}</span><span class="s1">=&quot;</span><span class="si">{</span><span class="n">attr_val</span><span class="si">}</span><span class="s1">&quot;&#39;</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_sanitize_xml_content</span><span class="p">(</span><span class="n">xml_string</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">    Pre-processes the XML string to fix OpenModelica formatting bugs.</span>
+
+<span class="sd">    :param xml_string: The raw XML content.</span>
+<span class="sd">    :type xml_string: str</span>
+<span class="sd">    :return: Sanitized XML string.</span>
+<span class="sd">    :rtype: str</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+    <span class="c1"># 1. Clean attributes where OpenModelica injects raw illegal code</span>
+    <span class="n">sanitized</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="n">re</span><span class="o">.</span><span class="n">sub</span><span class="p">(</span><span class="sa">r</span><span class="s1">&#39;(description|info|revisions|message)=&quot;([^&quot;]*)&quot;&#39;</span><span class="p">,</span> <span class="n">_escape_omc_xml_attributes</span><span class="p">,</span> <span class="n">xml_string</span><span class="p">)</span>
+
+    <span class="c1"># 2. Fix unescaped ampersands globally (e.g., &#39;&amp;&amp;&#39; -&gt; &#39;&amp;amp;&amp;amp;&#39;)</span>
+    <span class="n">sanitized</span> <span class="o">=</span> <span class="n">re</span><span class="o">.</span><span class="n">sub</span><span class="p">(</span><span class="sa">r</span><span class="s1">&#39;&amp;(?![A-Za-z0-9#]+;)&#39;</span><span class="p">,</span> <span class="s1">&#39;&amp;amp;&#39;</span><span class="p">,</span> <span class="n">sanitized</span><span class="p">)</span>
+
+    <span class="c1"># 3. Fix unescaped Modelica &#39;Not Equal&#39; operators which XML sees as empty tags</span>
+    <span class="n">sanitized</span> <span class="o">=</span> <span class="n">sanitized</span><span class="o">.</span><span class="n">replace</span><span class="p">(</span><span class="s2">&quot;&lt;&gt;&quot;</span><span class="p">,</span> <span class="s2">&quot;&amp;lt;&amp;gt;&quot;</span><span class="p">)</span>
+
+    <span class="c1"># 4. Fix loose less-than signs that simulate broken opening tags</span>
+    <span class="n">sanitized</span> <span class="o">=</span> <span class="n">re</span><span class="o">.</span><span class="n">sub</span><span class="p">(</span><span class="sa">r</span><span class="s1">&#39;&lt;\s&#39;</span><span class="p">,</span> <span class="s1">&#39;&amp;lt; &#39;</span><span class="p">,</span> <span class="n">sanitized</span><span class="p">)</span>
+    <span class="n">sanitized</span> <span class="o">=</span> <span class="n">re</span><span class="o">.</span><span class="n">sub</span><span class="p">(</span><span class="sa">r</span><span class="s1">&#39;&lt;(?=[\d=])&#39;</span><span class="p">,</span> <span class="s1">&#39;&amp;lt;&#39;</span><span class="p">,</span> <span class="n">sanitized</span><span class="p">)</span>
+
+    <span class="n">match</span><span class="p">:</span> <span class="n">re</span><span class="o">.</span><span class="n">Match</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="n">re</span><span class="o">.</span><span class="n">search</span><span class="p">(</span><span class="sa">r</span><span class="s1">&#39;&lt;(fun:Algorithm|fun:RecordsList|fun:FunctionsList)[\s&gt;]&#39;</span><span class="p">,</span> <span class="n">sanitized</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">match</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="n">sanitized</span> <span class="o">=</span> <span class="n">sanitized</span><span class="p">[:</span><span class="n">match</span><span class="o">.</span><span class="n">start</span><span class="p">()]</span> <span class="o">+</span> <span class="s2">&quot;</span><span class="se">\n</span><span class="s2">&lt;/OpenModelicaModelDescription&gt;&quot;</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="k">pass</span>
+
+    <span class="k">return</span> <span class="n">sanitized</span>
+
+<div class="viewcode-block" id="safe_float">
+<a class="viewcode-back" href="../../../../rst_source/api/auto/VeraGridEngine.IO.modelica.html#VeraGridEngine.IO.modelica.modelica_parser.safe_float">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">safe_float</span><span class="p">(</span><span class="n">val_in</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">float</span> <span class="o">|</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">    Safely converts a string to a float, handling booleans.</span>
+
+<span class="sd">    :param val_in: String value to convert.</span>
+<span class="sd">    :type val_in: str</span>
+<span class="sd">    :return: Float representation or None if invalid.</span>
+<span class="sd">    :rtype: float | None</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+    <span class="n">clean</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="n">val_in</span><span class="o">.</span><span class="n">strip</span><span class="p">()</span><span class="o">.</span><span class="n">lower</span><span class="p">()</span>
+    <span class="k">if</span> <span class="n">clean</span> <span class="o">==</span> <span class="s2">&quot;true&quot;</span><span class="p">:</span>
+        <span class="k">return</span> <span class="mf">1.0</span>
+    <span class="k">elif</span> <span class="n">clean</span> <span class="o">==</span> <span class="s2">&quot;false&quot;</span><span class="p">:</span>
+        <span class="k">return</span> <span class="mf">0.0</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="k">try</span><span class="p">:</span>
+            <span class="k">return</span> <span class="nb">float</span><span class="p">(</span><span class="n">clean</span><span class="p">)</span>
+        <span class="k">except</span> <span class="ne">ValueError</span><span class="p">:</span>
+            <span class="k">return</span> <span class="kc">None</span></div>
+
+
+<div class="viewcode-block" id="LogicExpr">
+<a class="viewcode-back" href="../../../../rst_source/api/auto/VeraGridEngine.IO.modelica.html#VeraGridEngine.IO.modelica.modelica_parser.LogicExpr">[docs]</a>
+<span class="k">class</span><span class="w"> </span><span class="nc">LogicExpr</span><span class="p">(</span><span class="n">Expr</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Custom container for logical and conditional expressions to bypass symbolic.py limits.&quot;&quot;&quot;</span>
+    <span class="vm">__slots__</span> <span class="o">=</span> <span class="p">[</span><span class="s1">&#39;op&#39;</span><span class="p">,</span> <span class="s1">&#39;args&#39;</span><span class="p">]</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">op</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">args</span><span class="p">:</span> <span class="nb">tuple</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;Create a logical expression retained by the declarative Modelica parser.</span>
+
+<span class="sd">        :param op: Logical or conditional operator name from the validated XML.</span>
+<span class="sd">        :param args: Ordered symbolic operands associated with the operator.</span>
+<span class="sd">        :return: None.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="fm">__init__</span><span class="p">()</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">op</span> <span class="o">=</span> <span class="n">op</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">args</span> <span class="o">=</span> <span class="n">args</span></div>
+
+
+<div class="viewcode-block" id="ExternalFunc">
+<a class="viewcode-back" href="../../../../rst_source/api/auto/VeraGridEngine.IO.modelica.html#VeraGridEngine.IO.modelica.modelica_parser.ExternalFunc">[docs]</a>
+<span class="k">class</span><span class="w"> </span><span class="nc">ExternalFunc</span><span class="p">(</span><span class="n">Expr</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Custom container for external Modelica functions to bypass symbolic.py Func limits.&quot;&quot;&quot;</span>
+    <span class="vm">__slots__</span> <span class="o">=</span> <span class="p">[</span><span class="s1">&#39;name&#39;</span><span class="p">,</span> <span class="s1">&#39;args&#39;</span><span class="p">]</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">name</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">args</span><span class="p">:</span> <span class="nb">tuple</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;Create a declaration for one externally named Modelica function.</span>
+
+<span class="sd">        :param name: Validated external function name from the source model.</span>
+<span class="sd">        :param args: Ordered symbolic arguments retained as declarative data.</span>
+<span class="sd">        :return: None.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="fm">__init__</span><span class="p">()</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">name</span> <span class="o">=</span> <span class="n">name</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">args</span> <span class="o">=</span> <span class="n">args</span></div>
+
+
+<div class="viewcode-block" id="ModelicaXMLParser">
+<a class="viewcode-back" href="../../../../rst_source/api/auto/VeraGridEngine.IO.modelica.html#VeraGridEngine.IO.modelica.modelica_parser.ModelicaXMLParser">[docs]</a>
+<span class="k">class</span><span class="w"> </span><span class="nc">ModelicaXMLParser</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">    Parses a flattened Modelica XML file into a VeraGrid Block.</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+    <span class="vm">__slots__</span> <span class="o">=</span> <span class="p">[</span>
+        <span class="s1">&#39;xml_root&#39;</span><span class="p">,</span>
+        <span class="s1">&#39;symbol_table&#39;</span><span class="p">,</span>
+        <span class="s1">&#39;state_vars&#39;</span><span class="p">,</span>
+        <span class="s1">&#39;algebraic_vars&#39;</span><span class="p">,</span>
+        <span class="s1">&#39;parameters&#39;</span><span class="p">,</span>
+        <span class="s1">&#39;equations&#39;</span><span class="p">,</span>
+        <span class="s1">&#39;initial_equations&#39;</span><span class="p">,</span>
+        <span class="s1">&#39;when_equations&#39;</span><span class="p">,</span>
+        <span class="s1">&#39;initial_guesses&#39;</span><span class="p">,</span>
+        <span class="s1">&#39;fixed_initial_values&#39;</span><span class="p">,</span>
+        <span class="s1">&#39;experiment_settings&#39;</span><span class="p">,</span>
+        <span class="s1">&#39;variable_limits&#39;</span>
+    <span class="p">]</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">xml_source</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">is_file</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">True</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">        Initialize the parser from an XML file path or XML text.</span>
+
+<span class="sd">        The source is sanitized before parsing to repair known OpenModelica</span>
+<span class="sd">        formatting defects without evaluating generated code.</span>
+
+<span class="sd">        :param xml_source: XML file path or complete XML document text.</span>
+<span class="sd">        :param is_file: Whether ``xml_source`` identifies a file on disk.</span>
+<span class="sd">        :return: ``None``.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="n">raw_xml</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">&quot;&quot;</span>
+
+        <span class="k">if</span> <span class="n">is_file</span><span class="p">:</span>
+            <span class="n">xml_path</span><span class="p">:</span> <span class="n">Path</span> <span class="o">=</span> <span class="n">Path</span><span class="p">(</span><span class="n">xml_source</span><span class="p">)</span>
+            <span class="k">if</span> <span class="ow">not</span> <span class="n">xml_path</span><span class="o">.</span><span class="n">is_file</span><span class="p">():</span>
+                <span class="k">raise</span> <span class="ne">FileNotFoundError</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;XML file not found: </span><span class="si">{</span><span class="n">xml_path</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+
+            <span class="k">with</span> <span class="nb">open</span><span class="p">(</span><span class="n">xml_path</span><span class="p">,</span> <span class="s2">&quot;r&quot;</span><span class="p">,</span> <span class="n">encoding</span><span class="o">=</span><span class="s2">&quot;utf-8&quot;</span><span class="p">)</span> <span class="k">as</span> <span class="n">file_obj</span><span class="p">:</span>
+                <span class="n">raw_xml</span> <span class="o">=</span> <span class="n">file_obj</span><span class="o">.</span><span class="n">read</span><span class="p">()</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="n">raw_xml</span> <span class="o">=</span> <span class="n">xml_source</span>
+
+        <span class="n">clean_xml</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="n">_sanitize_xml_content</span><span class="p">(</span><span class="n">raw_xml</span><span class="p">)</span>
+
+        <span class="bp">self</span><span class="o">.</span><span class="n">xml_root</span> <span class="o">=</span> <span class="n">Element_tree</span><span class="o">.</span><span class="n">fromstring</span><span class="p">(</span><span class="n">clean_xml</span><span class="p">)</span>
+
+        <span class="bp">self</span><span class="o">.</span><span class="n">symbol_table</span><span class="p">:</span> <span class="n">Dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Expr</span><span class="p">]</span> <span class="o">=</span> <span class="nb">dict</span><span class="p">()</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">state_vars</span><span class="p">:</span> <span class="n">List</span><span class="p">[</span><span class="n">Var</span><span class="p">]</span> <span class="o">=</span> <span class="nb">list</span><span class="p">()</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">algebraic_vars</span><span class="p">:</span> <span class="n">List</span><span class="p">[</span><span class="n">Var</span><span class="p">]</span> <span class="o">=</span> <span class="nb">list</span><span class="p">()</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">parameters</span><span class="p">:</span> <span class="n">Dict</span><span class="p">[</span><span class="n">Var</span><span class="p">,</span> <span class="n">Const</span><span class="p">]</span> <span class="o">=</span> <span class="nb">dict</span><span class="p">()</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">equations</span><span class="p">:</span> <span class="n">List</span><span class="p">[</span><span class="n">Expr</span><span class="p">]</span> <span class="o">=</span> <span class="nb">list</span><span class="p">()</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">initial_equations</span><span class="p">:</span> <span class="n">List</span><span class="p">[</span><span class="n">Expr</span><span class="p">]</span> <span class="o">=</span> <span class="nb">list</span><span class="p">()</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">when_equations</span><span class="p">:</span> <span class="n">Dict</span><span class="p">[</span><span class="n">Expr</span><span class="p">,</span> <span class="n">List</span><span class="p">[</span><span class="n">Expr</span><span class="p">]]</span> <span class="o">=</span> <span class="nb">dict</span><span class="p">()</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">initial_guesses</span><span class="p">:</span> <span class="n">Dict</span><span class="p">[</span><span class="nb">int</span><span class="p">,</span> <span class="nb">float</span><span class="p">]</span> <span class="o">=</span> <span class="nb">dict</span><span class="p">()</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">fixed_initial_values</span><span class="p">:</span> <span class="n">Dict</span><span class="p">[</span><span class="nb">int</span><span class="p">,</span> <span class="nb">bool</span><span class="p">]</span> <span class="o">=</span> <span class="nb">dict</span><span class="p">()</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">experiment_settings</span><span class="p">:</span> <span class="n">Dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">float</span><span class="p">]</span> <span class="o">=</span> <span class="nb">dict</span><span class="p">()</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">variable_limits</span><span class="p">:</span> <span class="n">Dict</span><span class="p">[</span><span class="nb">int</span><span class="p">,</span> <span class="n">Tuple</span><span class="p">[</span><span class="nb">float</span><span class="p">,</span> <span class="nb">float</span><span class="p">]]</span> <span class="o">=</span> <span class="nb">dict</span><span class="p">()</span>
+
+<div class="viewcode-block" id="ModelicaXMLParser.parse_and_build">
+<a class="viewcode-back" href="../../../../rst_source/api/auto/VeraGridEngine.IO.modelica.html#VeraGridEngine.IO.modelica.modelica_parser.ModelicaXMLParser.parse_and_build">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">parse_and_build</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">block_name</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">&quot;ImportedModelicaBlock&quot;</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Block</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">        Execute the parsing pipeline and build one declarative VeraGrid block.</span>
+
+<span class="sd">        :param block_name: Name assigned to the reconstructed block.</span>
+<span class="sd">        :return: Populated VeraGrid symbolic block.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_parse_experiment_settings</span><span class="p">()</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_parse_variables</span><span class="p">()</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_parse_equations</span><span class="p">(</span><span class="s2">&quot;ModelEquations&quot;</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">equations</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_parse_equations</span><span class="p">(</span><span class="s2">&quot;InitialEquations&quot;</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">initial_equations</span><span class="p">)</span>
+
+        <span class="k">return</span> <span class="n">Block</span><span class="p">(</span>
+            <span class="n">name</span><span class="o">=</span><span class="n">block_name</span><span class="p">,</span>
+            <span class="n">state_vars</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">state_vars</span><span class="p">,</span>
+            <span class="n">state_eqs</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">equations</span><span class="p">,</span>
+            <span class="n">algebraic_vars</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">algebraic_vars</span><span class="p">,</span>
+            <span class="n">algebraic_eqs</span><span class="o">=</span><span class="nb">list</span><span class="p">(),</span>
+            <span class="n">parameters</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">parameters</span>
+        <span class="p">)</span></div>
+
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">_parse_experiment_settings</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">        Extract ``DefaultExperiment`` attributes into typed parser state.</span>
+
+<span class="sd">        :return: ``None``.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="n">experiment_node</span><span class="p">:</span> <span class="n">Element_tree</span><span class="o">.</span><span class="n">Element</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">xml_root</span><span class="o">.</span><span class="n">find</span><span class="p">(</span><span class="s2">&quot;.//DefaultExperiment&quot;</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">experiment_node</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="k">for</span> <span class="n">key</span> <span class="ow">in</span> <span class="p">(</span><span class="s2">&quot;startTime&quot;</span><span class="p">,</span> <span class="s2">&quot;stopTime&quot;</span><span class="p">,</span> <span class="s2">&quot;stepSize&quot;</span><span class="p">,</span> <span class="s2">&quot;tolerance&quot;</span><span class="p">):</span>
+                <span class="n">val_str</span> <span class="o">=</span> <span class="n">experiment_node</span><span class="o">.</span><span class="n">attrib</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">key</span><span class="p">)</span>
+                <span class="k">if</span> <span class="n">val_str</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+                    <span class="bp">self</span><span class="o">.</span><span class="n">experiment_settings</span><span class="p">[</span><span class="n">key</span><span class="p">]</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="n">val_str</span><span class="p">)</span>
+                <span class="k">else</span><span class="p">:</span>
+                    <span class="k">pass</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="k">pass</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">_parse_variables</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">        Parse variables from both supported declarative XML dialects.</span>
+
+<span class="sd">        Causality, variability, starting guesses, and aliases are retained so</span>
+<span class="sd">        redundant variables do not produce singular Jacobians.</span>
+
+<span class="sd">        :return: ``None``.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="n">node_collections</span> <span class="o">=</span> <span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">xml_root</span><span class="o">.</span><span class="n">findall</span><span class="p">(</span><span class="s2">&quot;.//ScalarVariable&quot;</span><span class="p">),</span> <span class="bp">self</span><span class="o">.</span><span class="n">xml_root</span><span class="o">.</span><span class="n">findall</span><span class="p">(</span><span class="s2">&quot;.//component&quot;</span><span class="p">))</span>
+
+        <span class="k">for</span> <span class="n">node_list</span> <span class="ow">in</span> <span class="n">node_collections</span><span class="p">:</span>
+            <span class="k">for</span> <span class="n">sv_node</span> <span class="ow">in</span> <span class="n">node_list</span><span class="p">:</span>
+                <span class="n">var_name</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="nb">str</span><span class="p">(</span><span class="n">sv_node</span><span class="o">.</span><span class="n">attrib</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">&quot;name&quot;</span><span class="p">,</span> <span class="s2">&quot;&quot;</span><span class="p">))</span>
+                <span class="n">causality</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="nb">str</span><span class="p">(</span><span class="n">sv_node</span><span class="o">.</span><span class="n">attrib</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">&quot;causality&quot;</span><span class="p">,</span> <span class="s2">&quot;local&quot;</span><span class="p">))</span>
+                <span class="n">variability</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="nb">str</span><span class="p">(</span><span class="n">sv_node</span><span class="o">.</span><span class="n">attrib</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">&quot;variability&quot;</span><span class="p">,</span> <span class="s2">&quot;continuous&quot;</span><span class="p">))</span>
+                <span class="n">alias_val</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="nb">str</span><span class="p">(</span><span class="n">sv_node</span><span class="o">.</span><span class="n">attrib</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">&quot;alias&quot;</span><span class="p">,</span> <span class="s2">&quot;noAlias&quot;</span><span class="p">))</span>
+
+                <span class="c1"># --- 1. ALIAS ROUTING (The Jacobian shrinker) ---</span>
+                <span class="k">if</span> <span class="n">alias_val</span> <span class="o">!=</span> <span class="s2">&quot;noAlias&quot;</span> <span class="ow">and</span> <span class="n">alias_val</span> <span class="o">!=</span> <span class="s2">&quot;&quot;</span><span class="p">:</span>
+                    <span class="n">is_negated</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="n">alias_val</span><span class="o">.</span><span class="n">startswith</span><span class="p">(</span><span class="s2">&quot;-&quot;</span><span class="p">)</span>
+                    <span class="n">base_alias_name</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="n">alias_val</span><span class="p">[</span><span class="mi">1</span><span class="p">:]</span> <span class="k">if</span> <span class="n">is_negated</span> <span class="k">else</span> <span class="n">alias_val</span>
+
+                    <span class="c1"># If the base variable hasn&#39;t been parsed yet, create a placeholder</span>
+                    <span class="n">base_expr_opt</span><span class="p">:</span> <span class="n">Expr</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">symbol_table</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">base_alias_name</span><span class="p">,</span> <span class="kc">None</span><span class="p">)</span>
+                    <span class="k">if</span> <span class="n">base_expr_opt</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+                        <span class="n">base_expr</span> <span class="o">=</span> <span class="n">Var</span><span class="p">(</span><span class="n">base_alias_name</span><span class="p">)</span>
+                        <span class="bp">self</span><span class="o">.</span><span class="n">symbol_table</span><span class="p">[</span><span class="n">base_alias_name</span><span class="p">]</span> <span class="o">=</span> <span class="n">base_expr</span>
+                    <span class="k">else</span><span class="p">:</span>
+                        <span class="n">base_expr</span> <span class="o">=</span> <span class="n">base_expr_opt</span>
+
+                    <span class="c1"># Map the alias directly to the base expression (or its mathematical negation)</span>
+                    <span class="bp">self</span><span class="o">.</span><span class="n">symbol_table</span><span class="p">[</span><span class="n">var_name</span><span class="p">]</span> <span class="o">=</span> <span class="o">-</span><span class="n">base_expr</span> <span class="k">if</span> <span class="n">is_negated</span> <span class="k">else</span> <span class="n">base_expr</span>
+
+                <span class="c1"># --- 2. STANDARD VARIABLE PARSING ---</span>
+                <span class="k">else</span><span class="p">:</span>
+                    <span class="n">real_node</span><span class="p">:</span> <span class="n">Element_tree</span><span class="o">.</span><span class="n">Element</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span>
+                    <span class="k">for</span> <span class="n">child_tag</span> <span class="ow">in</span> <span class="p">(</span><span class="s2">&quot;Real&quot;</span><span class="p">,</span> <span class="s2">&quot;real&quot;</span><span class="p">,</span> <span class="s2">&quot;Integer&quot;</span><span class="p">,</span> <span class="s2">&quot;integer&quot;</span><span class="p">,</span> <span class="s2">&quot;Boolean&quot;</span><span class="p">,</span> <span class="s2">&quot;boolean&quot;</span><span class="p">,</span> <span class="s2">&quot;builtin&quot;</span><span class="p">):</span>
+                        <span class="n">real_node</span> <span class="o">=</span> <span class="n">sv_node</span><span class="o">.</span><span class="n">find</span><span class="p">(</span><span class="n">child_tag</span><span class="p">)</span>
+                        <span class="k">if</span> <span class="n">real_node</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+                            <span class="k">break</span>
+                        <span class="k">else</span><span class="p">:</span>
+                            <span class="k">pass</span>
+
+                    <span class="n">start_val_str</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span>
+                    <span class="n">min_val_str</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span>
+                    <span class="n">max_val_str</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span>
+                    <span class="n">is_fixed_str</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span>
+
+                    <span class="k">if</span> <span class="n">real_node</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+                        <span class="n">start_val_str</span> <span class="o">=</span> <span class="n">real_node</span><span class="o">.</span><span class="n">attrib</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">&quot;start&quot;</span><span class="p">)</span> <span class="ow">or</span> <span class="n">real_node</span><span class="o">.</span><span class="n">attrib</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">&quot;value&quot;</span><span class="p">)</span>
+                        <span class="n">min_val_str</span> <span class="o">=</span> <span class="n">real_node</span><span class="o">.</span><span class="n">attrib</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">&quot;min&quot;</span><span class="p">)</span>
+                        <span class="n">max_val_str</span> <span class="o">=</span> <span class="n">real_node</span><span class="o">.</span><span class="n">attrib</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">&quot;max&quot;</span><span class="p">)</span>
+                        <span class="n">is_fixed_str</span> <span class="o">=</span> <span class="n">real_node</span><span class="o">.</span><span class="n">attrib</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">&quot;fixed&quot;</span><span class="p">)</span>
+                    <span class="k">else</span><span class="p">:</span>
+                        <span class="k">pass</span>
+
+                    <span class="k">if</span> <span class="n">start_val_str</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+                        <span class="n">start_val_str</span> <span class="o">=</span> <span class="n">sv_node</span><span class="o">.</span><span class="n">attrib</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">&quot;start&quot;</span><span class="p">)</span> <span class="ow">or</span> <span class="n">sv_node</span><span class="o">.</span><span class="n">attrib</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">&quot;value&quot;</span><span class="p">)</span>
+                    <span class="k">else</span><span class="p">:</span>
+                        <span class="k">pass</span>
+
+                    <span class="k">if</span> <span class="n">min_val_str</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+                        <span class="n">min_val_str</span> <span class="o">=</span> <span class="n">sv_node</span><span class="o">.</span><span class="n">attrib</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">&quot;min&quot;</span><span class="p">)</span>
+                    <span class="k">else</span><span class="p">:</span>
+                        <span class="k">pass</span>
+
+                    <span class="k">if</span> <span class="n">max_val_str</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+                        <span class="n">max_val_str</span> <span class="o">=</span> <span class="n">sv_node</span><span class="o">.</span><span class="n">attrib</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">&quot;max&quot;</span><span class="p">)</span>
+                    <span class="k">else</span><span class="p">:</span>
+                        <span class="k">pass</span>
+
+                    <span class="k">if</span> <span class="n">is_fixed_str</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+                        <span class="n">is_fixed_str</span> <span class="o">=</span> <span class="n">sv_node</span><span class="o">.</span><span class="n">attrib</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">&quot;fixed&quot;</span><span class="p">)</span>
+                    <span class="k">else</span><span class="p">:</span>
+                        <span class="k">pass</span>
+
+                    <span class="k">if</span> <span class="n">causality</span> <span class="o">==</span> <span class="s2">&quot;parameter&quot;</span> <span class="ow">or</span> <span class="n">variability</span> <span class="o">==</span> <span class="s2">&quot;constant&quot;</span><span class="p">:</span>
+                        <span class="c1"># Reuse placeholder if it was created by a forward-referencing alias earlier</span>
+                        <span class="n">existing_param</span><span class="p">:</span> <span class="n">Expr</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">symbol_table</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">var_name</span><span class="p">,</span> <span class="kc">None</span><span class="p">)</span>
+                        <span class="k">if</span> <span class="n">existing_param</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="ow">and</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">existing_param</span><span class="p">,</span> <span class="n">Var</span><span class="p">):</span>
+                            <span class="n">param_var</span><span class="p">:</span> <span class="n">Var</span> <span class="o">=</span> <span class="n">existing_param</span>
+                        <span class="k">else</span><span class="p">:</span>
+                            <span class="n">param_var</span> <span class="o">=</span> <span class="n">Var</span><span class="p">(</span><span class="n">var_name</span><span class="p">)</span>
+                            <span class="bp">self</span><span class="o">.</span><span class="n">symbol_table</span><span class="p">[</span><span class="n">var_name</span><span class="p">]</span> <span class="o">=</span> <span class="n">param_var</span>
+
+                        <span class="k">if</span> <span class="n">start_val_str</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+                            <span class="n">parsed_val</span><span class="p">:</span> <span class="nb">float</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="n">safe_float</span><span class="p">(</span><span class="n">start_val_str</span><span class="p">)</span>
+                            <span class="k">if</span> <span class="n">parsed_val</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+                                <span class="bp">self</span><span class="o">.</span><span class="n">initial_guesses</span><span class="p">[</span><span class="n">param_var</span><span class="o">.</span><span class="n">uid</span><span class="p">]</span> <span class="o">=</span> <span class="n">parsed_val</span>
+                                <span class="k">if</span> <span class="n">is_fixed_str</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="ow">and</span> <span class="n">is_fixed_str</span><span class="o">.</span><span class="n">lower</span><span class="p">()</span> <span class="o">==</span> <span class="s2">&quot;true&quot;</span><span class="p">:</span>
+                                    <span class="bp">self</span><span class="o">.</span><span class="n">fixed_initial_values</span><span class="p">[</span><span class="n">param_var</span><span class="o">.</span><span class="n">uid</span><span class="p">]</span> <span class="o">=</span> <span class="kc">True</span>
+                                <span class="k">else</span><span class="p">:</span>
+                                    <span class="bp">self</span><span class="o">.</span><span class="n">fixed_initial_values</span><span class="p">[</span><span class="n">param_var</span><span class="o">.</span><span class="n">uid</span><span class="p">]</span> <span class="o">=</span> <span class="kc">False</span>
+                            <span class="k">else</span><span class="p">:</span>
+                                <span class="k">pass</span>
+                        <span class="k">else</span><span class="p">:</span>
+                            <span class="k">pass</span>
+                    <span class="k">else</span><span class="p">:</span>
+                        <span class="c1"># Reuse placeholder if it was created by a forward-referencing alias earlier</span>
+                        <span class="n">existing_state</span><span class="p">:</span> <span class="n">Expr</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">symbol_table</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">var_name</span><span class="p">,</span> <span class="kc">None</span><span class="p">)</span>
+                        <span class="k">if</span> <span class="n">existing_state</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="ow">and</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">existing_state</span><span class="p">,</span> <span class="n">Var</span><span class="p">):</span>
+                            <span class="n">vg_var</span><span class="p">:</span> <span class="n">Var</span> <span class="o">=</span> <span class="n">existing_state</span>
+                        <span class="k">else</span><span class="p">:</span>
+                            <span class="n">vg_var</span> <span class="o">=</span> <span class="n">Var</span><span class="p">(</span><span class="n">var_name</span><span class="p">)</span>
+                            <span class="bp">self</span><span class="o">.</span><span class="n">symbol_table</span><span class="p">[</span><span class="n">var_name</span><span class="p">]</span> <span class="o">=</span> <span class="n">vg_var</span>
+
+                        <span class="bp">self</span><span class="o">.</span><span class="n">state_vars</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">vg_var</span><span class="p">)</span>
+
+                        <span class="k">if</span> <span class="n">start_val_str</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+                            <span class="n">parsed_val_state</span><span class="p">:</span> <span class="nb">float</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="n">safe_float</span><span class="p">(</span><span class="n">start_val_str</span><span class="p">)</span>
+                            <span class="k">if</span> <span class="n">parsed_val_state</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+                                <span class="bp">self</span><span class="o">.</span><span class="n">initial_guesses</span><span class="p">[</span><span class="n">vg_var</span><span class="o">.</span><span class="n">uid</span><span class="p">]</span> <span class="o">=</span> <span class="n">parsed_val_state</span>
+                                <span class="k">if</span> <span class="n">is_fixed_str</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="ow">and</span> <span class="n">is_fixed_str</span><span class="o">.</span><span class="n">lower</span><span class="p">()</span> <span class="o">==</span> <span class="s2">&quot;true&quot;</span><span class="p">:</span>
+                                    <span class="bp">self</span><span class="o">.</span><span class="n">fixed_initial_values</span><span class="p">[</span><span class="n">vg_var</span><span class="o">.</span><span class="n">uid</span><span class="p">]</span> <span class="o">=</span> <span class="kc">True</span>
+                                <span class="k">else</span><span class="p">:</span>
+                                    <span class="bp">self</span><span class="o">.</span><span class="n">fixed_initial_values</span><span class="p">[</span><span class="n">vg_var</span><span class="o">.</span><span class="n">uid</span><span class="p">]</span> <span class="o">=</span> <span class="kc">False</span>
+                            <span class="k">else</span><span class="p">:</span>
+                                <span class="k">pass</span>
+                        <span class="k">else</span><span class="p">:</span>
+                            <span class="k">pass</span>
+
+                        <span class="k">if</span> <span class="n">min_val_str</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="ow">and</span> <span class="n">max_val_str</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+                            <span class="n">min_v</span><span class="p">:</span> <span class="nb">float</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="n">safe_float</span><span class="p">(</span><span class="n">min_val_str</span><span class="p">)</span>
+                            <span class="n">max_v</span><span class="p">:</span> <span class="nb">float</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="n">safe_float</span><span class="p">(</span><span class="n">max_val_str</span><span class="p">)</span>
+                            <span class="k">if</span> <span class="n">min_v</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="ow">and</span> <span class="n">max_v</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+                                <span class="bp">self</span><span class="o">.</span><span class="n">variable_limits</span><span class="p">[</span><span class="n">vg_var</span><span class="o">.</span><span class="n">uid</span><span class="p">]</span> <span class="o">=</span> <span class="p">(</span><span class="n">min_v</span><span class="p">,</span> <span class="n">max_v</span><span class="p">)</span>
+                            <span class="k">else</span><span class="p">:</span>
+                                <span class="k">pass</span>
+                        <span class="k">else</span><span class="p">:</span>
+                            <span class="k">pass</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">_parse_equations</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">section_name</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">target_list</span><span class="p">:</span> <span class="n">List</span><span class="p">[</span><span class="n">Expr</span><span class="p">])</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">        Extracts equations from the XML, handling both simple and nested structures.</span>
+
+<span class="sd">        :param section_name: The name of the XML section (e.g., &#39;ModelEquations&#39;).</span>
+<span class="sd">        :type section_name: str</span>
+<span class="sd">        :param target_list: The list to be populated with parsed expressions.</span>
+<span class="sd">        :type target_list: List[Expr]</span>
+<span class="sd">        :return: None</span>
+<span class="sd">        :rtype: None</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="n">section_node</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="n">Element_tree</span><span class="o">.</span><span class="n">Element</span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span>
+        <span class="k">for</span> <span class="n">node</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">xml_root</span><span class="o">.</span><span class="n">iter</span><span class="p">():</span>
+            <span class="n">clean_tag</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="n">node</span><span class="o">.</span><span class="n">tag</span><span class="o">.</span><span class="n">split</span><span class="p">(</span><span class="s2">&quot;}&quot;</span><span class="p">)[</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">lower</span><span class="p">()</span>
+            <span class="k">if</span> <span class="n">section_name</span> <span class="o">==</span> <span class="s2">&quot;ModelEquations&quot;</span> <span class="ow">and</span> <span class="n">clean_tag</span> <span class="ow">in</span> <span class="p">(</span><span class="s2">&quot;modelequations&quot;</span><span class="p">,</span> <span class="s2">&quot;dynamicequations&quot;</span><span class="p">,</span> <span class="s2">&quot;equations&quot;</span><span class="p">):</span>
+                <span class="n">section_node</span> <span class="o">=</span> <span class="n">node</span>
+                <span class="k">break</span>
+            <span class="k">elif</span> <span class="n">section_name</span> <span class="o">==</span> <span class="s2">&quot;InitialEquations&quot;</span> <span class="ow">and</span> <span class="n">clean_tag</span> <span class="ow">in</span> <span class="p">(</span><span class="s2">&quot;initialequations&quot;</span><span class="p">,</span> <span class="s2">&quot;initialization&quot;</span><span class="p">):</span>
+                <span class="n">section_node</span> <span class="o">=</span> <span class="n">node</span>
+                <span class="k">break</span>
+            <span class="k">else</span><span class="p">:</span>
+                <span class="k">pass</span>
+
+        <span class="k">if</span> <span class="n">section_node</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">_recursive_equation_extract</span><span class="p">(</span><span class="n">section_node</span><span class="p">,</span> <span class="n">target_list</span><span class="p">)</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="c1"># MXML places one ``equation`` container directly below the root</span>
+            <span class="c1"># ``class`` instead of wrapping it in ``ModelEquations``. Parse</span>
+            <span class="c1"># every expression in that container while keeping initial-equation</span>
+            <span class="c1"># discovery exclusive to its explicit section.</span>
+            <span class="k">if</span> <span class="n">section_name</span> <span class="o">==</span> <span class="s2">&quot;ModelEquations&quot;</span><span class="p">:</span>
+                <span class="n">root_child</span><span class="p">:</span> <span class="n">Element_tree</span><span class="o">.</span><span class="n">Element</span>
+                <span class="k">for</span> <span class="n">root_child</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">xml_root</span><span class="p">:</span>
+                    <span class="n">root_child_tag</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="n">root_child</span><span class="o">.</span><span class="n">tag</span><span class="o">.</span><span class="n">split</span><span class="p">(</span><span class="s2">&quot;}&quot;</span><span class="p">)[</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">lower</span><span class="p">()</span>
+                    <span class="k">if</span> <span class="n">root_child_tag</span> <span class="o">==</span> <span class="s2">&quot;equation&quot;</span><span class="p">:</span>
+                        <span class="n">expression_node</span><span class="p">:</span> <span class="n">Element_tree</span><span class="o">.</span><span class="n">Element</span>
+                        <span class="k">for</span> <span class="n">expression_node</span> <span class="ow">in</span> <span class="n">root_child</span><span class="p">:</span>
+                            <span class="n">target_list</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">_parse_ast_node</span><span class="p">(</span><span class="n">expression_node</span><span class="p">))</span>
+                        <span class="k">else</span><span class="p">:</span>
+                            <span class="k">pass</span>
+                    <span class="k">else</span><span class="p">:</span>
+                        <span class="k">pass</span>
+            <span class="k">else</span><span class="p">:</span>
+                <span class="k">pass</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">_recursive_equation_extract</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">parent</span><span class="p">:</span> <span class="n">Element_tree</span><span class="o">.</span><span class="n">Element</span><span class="p">,</span> <span class="n">target_list</span><span class="p">:</span> <span class="n">List</span><span class="p">[</span><span class="n">Expr</span><span class="p">])</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">        Recursively traverses the XML to flatten nested systems of equations.</span>
+<span class="sd">        Traps &lt;equ:When&gt; blocks and redirects their contents to the discrete event dictionary</span>
+<span class="sd">        to prevent them from being evaluated as continuous DAE residuals.</span>
+
+<span class="sd">        :param parent: The current parent node to scan for equation tags.</span>
+<span class="sd">        :type parent: Element_tree.Element</span>
+<span class="sd">        :param target_list: The list where continuous expressions are being collected.</span>
+<span class="sd">        :type target_list: List[Expr]</span>
+<span class="sd">        :return: None</span>
+<span class="sd">        :rtype: None</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="k">for</span> <span class="n">child</span> <span class="ow">in</span> <span class="n">parent</span><span class="p">:</span>
+            <span class="n">clean_tag</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="n">child</span><span class="o">.</span><span class="n">tag</span><span class="o">.</span><span class="n">split</span><span class="p">(</span><span class="s2">&quot;}&quot;</span><span class="p">)[</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">lower</span><span class="p">()</span>
+
+            <span class="k">if</span> <span class="n">clean_tag</span> <span class="o">==</span> <span class="s2">&quot;when&quot;</span><span class="p">:</span>
+                <span class="c1"># --- Extract WHEN blocks for discrete event handling ---</span>
+                <span class="n">cond_expr</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="n">Expr</span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span>
+                <span class="n">statements</span><span class="p">:</span> <span class="n">List</span><span class="p">[</span><span class="n">Expr</span><span class="p">]</span> <span class="o">=</span> <span class="nb">list</span><span class="p">()</span>
+
+                <span class="c1"># 1. Search for the condition and the equations inside the WHEN block</span>
+                <span class="k">for</span> <span class="n">when_child</span> <span class="ow">in</span> <span class="n">child</span><span class="p">:</span>
+                    <span class="n">w_tag</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="n">when_child</span><span class="o">.</span><span class="n">tag</span><span class="o">.</span><span class="n">split</span><span class="p">(</span><span class="s2">&quot;}&quot;</span><span class="p">)[</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">lower</span><span class="p">()</span>
+                    <span class="k">if</span> <span class="n">w_tag</span> <span class="ow">in</span> <span class="p">(</span><span class="s2">&quot;condition&quot;</span><span class="p">,</span> <span class="s2">&quot;cond&quot;</span><span class="p">):</span>
+                        <span class="n">w_children</span> <span class="o">=</span> <span class="nb">list</span><span class="p">(</span><span class="n">when_child</span><span class="p">)</span>
+                        <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">w_children</span><span class="p">)</span> <span class="o">&gt;</span> <span class="mi">0</span><span class="p">:</span>
+                            <span class="n">cond_expr</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_parse_ast_node</span><span class="p">(</span><span class="n">w_children</span><span class="p">[</span><span class="mi">0</span><span class="p">])</span>
+                        <span class="k">else</span><span class="p">:</span>
+                            <span class="c1"># OMC translates &#39;when initial()&#39; to empty condition blocks.</span>
+                            <span class="n">cond_expr</span> <span class="o">=</span> <span class="n">Var</span><span class="p">(</span><span class="s2">&quot;INITIALIZATION_EVENT&quot;</span><span class="p">)</span>
+                    <span class="k">elif</span> <span class="n">w_tag</span> <span class="ow">in</span> <span class="p">(</span><span class="s2">&quot;equation&quot;</span><span class="p">,</span> <span class="s2">&quot;statements&quot;</span><span class="p">,</span> <span class="s2">&quot;then&quot;</span><span class="p">):</span>
+                        <span class="c1"># DO NOT recurse! The children here are the actual math operators (Sub, Reinit, Assign).</span>
+                        <span class="k">for</span> <span class="n">stmt_node</span> <span class="ow">in</span> <span class="n">when_child</span><span class="p">:</span>
+                            <span class="n">expr</span><span class="p">:</span> <span class="n">Expr</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_parse_ast_node</span><span class="p">(</span><span class="n">stmt_node</span><span class="p">)</span>
+                            <span class="n">statements</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">expr</span><span class="p">)</span>
+                    <span class="k">else</span><span class="p">:</span>
+                        <span class="k">pass</span>
+
+                <span class="c1"># 2. Fallback for &#39;when initial()&#39; without a condition tag</span>
+                <span class="n">cond_expr2</span><span class="p">:</span> <span class="n">Expr</span> <span class="o">=</span> <span class="n">Var</span><span class="p">(</span><span class="s2">&quot;INITIALIZATION_EVENT&quot;</span><span class="p">)</span> <span class="k">if</span> <span class="n">cond_expr</span> <span class="ow">is</span> <span class="kc">None</span> <span class="k">else</span> <span class="n">cond_expr</span>
+
+                <span class="c1"># 3. Store it in the event dictionary</span>
+                <span class="k">if</span> <span class="n">statements</span><span class="p">:</span>
+                    <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">when_equations</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">cond_expr2</span><span class="p">,</span> <span class="kc">None</span><span class="p">)</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+                        <span class="bp">self</span><span class="o">.</span><span class="n">when_equations</span><span class="p">[</span><span class="n">cond_expr2</span><span class="p">]</span> <span class="o">=</span> <span class="nb">list</span><span class="p">()</span>
+                    <span class="k">else</span><span class="p">:</span>
+                        <span class="k">pass</span>
+                    <span class="bp">self</span><span class="o">.</span><span class="n">when_equations</span><span class="p">[</span><span class="n">cond_expr2</span><span class="p">]</span><span class="o">.</span><span class="n">extend</span><span class="p">(</span><span class="n">statements</span><span class="p">)</span>
+                <span class="k">else</span><span class="p">:</span>
+                    <span class="k">pass</span>
+
+            <span class="k">elif</span> <span class="n">clean_tag</span> <span class="o">==</span> <span class="s2">&quot;equation&quot;</span><span class="p">:</span>
+                <span class="n">children</span><span class="p">:</span> <span class="n">List</span><span class="p">[</span><span class="n">Element_tree</span><span class="o">.</span><span class="n">Element</span><span class="p">]</span> <span class="o">=</span> <span class="nb">list</span><span class="p">(</span><span class="n">child</span><span class="p">)</span>
+                <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">children</span><span class="p">)</span> <span class="o">&gt;</span> <span class="mi">0</span><span class="p">:</span>
+                    <span class="n">root_node</span><span class="p">:</span> <span class="n">Element_tree</span><span class="o">.</span><span class="n">Element</span> <span class="o">=</span> <span class="n">children</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span>
+                    <span class="n">is_block</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="nb">any</span><span class="p">(</span><span class="n">c</span><span class="o">.</span><span class="n">tag</span><span class="o">.</span><span class="n">split</span><span class="p">(</span><span class="s2">&quot;}&quot;</span><span class="p">)[</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">lower</span><span class="p">()</span> <span class="ow">in</span> <span class="p">(</span><span class="s2">&quot;equation&quot;</span><span class="p">,</span> <span class="s2">&quot;when&quot;</span><span class="p">)</span> <span class="k">for</span> <span class="n">c</span> <span class="ow">in</span> <span class="n">root_node</span><span class="p">)</span>
+
+                    <span class="k">if</span> <span class="n">is_block</span><span class="p">:</span>
+                        <span class="bp">self</span><span class="o">.</span><span class="n">_recursive_equation_extract</span><span class="p">(</span><span class="n">root_node</span><span class="p">,</span> <span class="n">target_list</span><span class="p">)</span>
+                    <span class="k">else</span><span class="p">:</span>
+                        <span class="n">expr</span><span class="p">:</span> <span class="n">Expr</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_parse_ast_node</span><span class="p">(</span><span class="n">root_node</span><span class="p">)</span>
+                        <span class="n">target_list</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">expr</span><span class="p">)</span>
+
+                <span class="k">else</span><span class="p">:</span>
+                    <span class="k">pass</span>
+            <span class="k">else</span><span class="p">:</span>
+                <span class="bp">self</span><span class="o">.</span><span class="n">_recursive_equation_extract</span><span class="p">(</span><span class="n">child</span><span class="p">,</span> <span class="n">target_list</span><span class="p">)</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">_parse_ast_node</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">node</span><span class="p">:</span> <span class="n">Element_tree</span><span class="o">.</span><span class="n">Element</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Expr</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">        Reconstruct one symbolic expression from a declarative XML AST node.</span>
+
+<span class="sd">        :param node: OMC or JModelica/FMI XML element to parse.</span>
+<span class="sd">        :return: Explicit VeraGrid symbolic expression represented by the element.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="n">raw_tag</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="n">node</span><span class="o">.</span><span class="n">tag</span>
+
+        <span class="n">clean_tag</span> <span class="o">=</span> <span class="n">raw_tag</span><span class="o">.</span><span class="n">split</span><span class="p">(</span><span class="s2">&quot;}&quot;</span><span class="p">,</span> <span class="mi">1</span><span class="p">)[</span><span class="mi">1</span><span class="p">]</span> <span class="k">if</span> <span class="s2">&quot;}&quot;</span> <span class="ow">in</span> <span class="n">raw_tag</span> <span class="k">else</span> <span class="n">raw_tag</span>
+        <span class="n">tag</span> <span class="o">=</span> <span class="n">clean_tag</span><span class="o">.</span><span class="n">lower</span><span class="p">()</span>
+
+        <span class="n">children</span><span class="p">:</span> <span class="n">List</span><span class="p">[</span><span class="n">Element_tree</span><span class="o">.</span><span class="n">Element</span><span class="p">]</span> <span class="o">=</span> <span class="nb">list</span><span class="p">(</span><span class="n">node</span><span class="p">)</span>
+
+        <span class="c1"># MXML represents operators and functions through a typed ``builtin``</span>
+        <span class="c1"># attribute. Normalize that declarative spelling to the same tags used</span>
+        <span class="c1"># by the OpenModelica branch below, without evaluating source text.</span>
+        <span class="k">if</span> <span class="n">tag</span> <span class="o">==</span> <span class="s2">&quot;call&quot;</span> <span class="ow">or</span> <span class="n">tag</span> <span class="o">==</span> <span class="s2">&quot;operator&quot;</span><span class="p">:</span>
+            <span class="n">builtin_name</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="nb">str</span><span class="p">(</span><span class="n">node</span><span class="o">.</span><span class="n">attrib</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">&quot;builtin&quot;</span><span class="p">,</span> <span class="s2">&quot;&quot;</span><span class="p">))</span><span class="o">.</span><span class="n">strip</span><span class="p">()</span><span class="o">.</span><span class="n">lower</span><span class="p">()</span>
+            <span class="k">if</span> <span class="n">builtin_name</span> <span class="o">==</span> <span class="s2">&quot;+&quot;</span><span class="p">:</span>
+                <span class="n">tag</span> <span class="o">=</span> <span class="s2">&quot;add&quot;</span>
+            <span class="k">elif</span> <span class="n">builtin_name</span> <span class="o">==</span> <span class="s2">&quot;-&quot;</span><span class="p">:</span>
+                <span class="n">tag</span> <span class="o">=</span> <span class="s2">&quot;sub&quot;</span>
+            <span class="k">elif</span> <span class="n">builtin_name</span> <span class="o">==</span> <span class="s2">&quot;*&quot;</span><span class="p">:</span>
+                <span class="n">tag</span> <span class="o">=</span> <span class="s2">&quot;mult&quot;</span>
+            <span class="k">elif</span> <span class="n">builtin_name</span> <span class="o">==</span> <span class="s2">&quot;/&quot;</span><span class="p">:</span>
+                <span class="n">tag</span> <span class="o">=</span> <span class="s2">&quot;div&quot;</span>
+            <span class="k">elif</span> <span class="n">builtin_name</span> <span class="o">==</span> <span class="s2">&quot;^&quot;</span><span class="p">:</span>
+                <span class="n">tag</span> <span class="o">=</span> <span class="s2">&quot;power&quot;</span>
+            <span class="k">else</span><span class="p">:</span>
+                <span class="n">tag</span> <span class="o">=</span> <span class="n">builtin_name</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="k">pass</span>
+
+        <span class="k">match</span> <span class="n">tag</span><span class="p">:</span>  <span class="c1"># TODO: probably too new</span>
+            <span class="c1"># ---------------------------------------------------------</span>
+            <span class="c1"># Terminals (Variables, Constants, Arrays)</span>
+            <span class="c1"># ---------------------------------------------------------</span>
+            <span class="k">case</span> <span class="s2">&quot;cref&quot;</span> <span class="o">|</span> <span class="s2">&quot;local&quot;</span> <span class="o">|</span> <span class="s2">&quot;identifier&quot;</span> <span class="o">|</span> <span class="s2">&quot;time&quot;</span><span class="p">:</span>
+                <span class="k">if</span> <span class="n">tag</span> <span class="o">==</span> <span class="s2">&quot;time&quot;</span><span class="p">:</span>
+                    <span class="n">var_name</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">&quot;time&quot;</span>
+                <span class="k">elif</span> <span class="n">tag</span> <span class="o">==</span> <span class="s2">&quot;identifier&quot;</span><span class="p">:</span>
+                    <span class="n">parts</span><span class="p">:</span> <span class="n">List</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span> <span class="o">=</span> <span class="nb">list</span><span class="p">()</span>
+                    <span class="k">for</span> <span class="n">p</span> <span class="ow">in</span> <span class="n">node</span><span class="p">:</span>
+                        <span class="k">if</span> <span class="n">p</span><span class="o">.</span><span class="n">tag</span><span class="o">.</span><span class="n">endswith</span><span class="p">(</span><span class="s2">&quot;QualifiedNamePart&quot;</span><span class="p">):</span>
+                            <span class="n">part_name</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="nb">str</span><span class="p">(</span><span class="n">p</span><span class="o">.</span><span class="n">attrib</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">&quot;name&quot;</span><span class="p">,</span> <span class="s2">&quot;&quot;</span><span class="p">))</span>
+
+                            <span class="c1"># --- FIX: Extract array indices if present ---</span>
+                            <span class="n">indices</span><span class="p">:</span> <span class="n">List</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span> <span class="o">=</span> <span class="nb">list</span><span class="p">()</span>
+                            <span class="k">for</span> <span class="n">child</span> <span class="ow">in</span> <span class="n">p</span><span class="o">.</span><span class="n">iter</span><span class="p">():</span>
+                                <span class="k">if</span> <span class="n">child</span><span class="o">.</span><span class="n">tag</span><span class="o">.</span><span class="n">endswith</span><span class="p">(</span><span class="s2">&quot;IntegerLiteral&quot;</span><span class="p">)</span> <span class="ow">and</span> <span class="n">child</span><span class="o">.</span><span class="n">text</span><span class="p">:</span>
+                                    <span class="n">indices</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">child</span><span class="o">.</span><span class="n">text</span><span class="p">)</span>
+
+                            <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">indices</span><span class="p">)</span> <span class="o">&gt;</span> <span class="mi">0</span><span class="p">:</span>
+                                <span class="n">idx_str</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">&quot;,&quot;</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">indices</span><span class="p">)</span>
+                                <span class="n">part_name</span> <span class="o">+=</span> <span class="sa">f</span><span class="s2">&quot;[</span><span class="si">{</span><span class="n">idx_str</span><span class="si">}</span><span class="s2">]&quot;</span>
+                            <span class="k">else</span><span class="p">:</span>
+                                <span class="k">pass</span>
+
+                            <span class="n">parts</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">part_name</span><span class="p">)</span>
+                        <span class="k">else</span><span class="p">:</span>
+                            <span class="k">pass</span>
+
+                    <span class="k">if</span> <span class="n">parts</span><span class="p">:</span>
+                        <span class="n">var_name</span> <span class="o">=</span> <span class="s2">&quot;.&quot;</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">parts</span><span class="p">)</span>
+                    <span class="k">else</span><span class="p">:</span>
+                        <span class="n">var_name</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="nb">str</span><span class="p">(</span><span class="n">node</span><span class="o">.</span><span class="n">text</span><span class="p">)</span><span class="o">.</span><span class="n">strip</span><span class="p">()</span> <span class="k">if</span> <span class="n">node</span><span class="o">.</span><span class="n">text</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="k">else</span> <span class="s2">&quot;&quot;</span>
+                <span class="k">else</span><span class="p">:</span>
+                    <span class="n">var_name</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="nb">str</span><span class="p">(</span><span class="n">node</span><span class="o">.</span><span class="n">attrib</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">&quot;name&quot;</span><span class="p">,</span> <span class="s2">&quot;&quot;</span><span class="p">))</span>
+
+                <span class="c1"># Fetch or create the variable in the symbol table</span>
+                <span class="n">existing_var</span><span class="p">:</span> <span class="n">Expr</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">symbol_table</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">var_name</span><span class="p">,</span> <span class="kc">None</span><span class="p">)</span>
+                <span class="k">if</span> <span class="n">existing_var</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+                    <span class="k">return</span> <span class="n">existing_var</span>
+                <span class="k">else</span><span class="p">:</span>
+                    <span class="n">new_var</span> <span class="o">=</span> <span class="n">Var</span><span class="p">(</span><span class="n">var_name</span><span class="p">)</span>
+                    <span class="bp">self</span><span class="o">.</span><span class="n">symbol_table</span><span class="p">[</span><span class="n">var_name</span><span class="p">]</span> <span class="o">=</span> <span class="n">new_var</span>
+                    <span class="k">return</span> <span class="n">new_var</span>
+
+            <span class="k">case</span> <span class="s2">&quot;real&quot;</span> <span class="o">|</span> <span class="s2">&quot;integer&quot;</span> <span class="o">|</span> <span class="s2">&quot;realliteral&quot;</span> <span class="o">|</span> <span class="s2">&quot;integerliteral&quot;</span><span class="p">:</span>
+                <span class="n">val_str</span> <span class="o">=</span> <span class="n">node</span><span class="o">.</span><span class="n">attrib</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">&quot;value&quot;</span><span class="p">)</span>
+                <span class="k">if</span> <span class="n">val_str</span> <span class="ow">is</span> <span class="kc">None</span> <span class="ow">and</span> <span class="n">node</span><span class="o">.</span><span class="n">text</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+                    <span class="n">val_str</span> <span class="o">=</span> <span class="n">node</span><span class="o">.</span><span class="n">text</span><span class="o">.</span><span class="n">strip</span><span class="p">()</span>
+                <span class="k">return</span> <span class="n">Const</span><span class="p">(</span><span class="nb">float</span><span class="p">(</span><span class="n">val_str</span> <span class="ow">or</span> <span class="s2">&quot;0.0&quot;</span><span class="p">))</span>
+
+            <span class="k">case</span> <span class="s2">&quot;boolean&quot;</span> <span class="o">|</span> <span class="s2">&quot;booleanliteral&quot;</span><span class="p">:</span>
+                <span class="n">val_str</span> <span class="o">=</span> <span class="nb">str</span><span class="p">(</span><span class="n">node</span><span class="o">.</span><span class="n">attrib</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">&quot;value&quot;</span><span class="p">)</span> <span class="ow">or</span> <span class="n">node</span><span class="o">.</span><span class="n">text</span> <span class="ow">or</span> <span class="s2">&quot;false&quot;</span><span class="p">)</span><span class="o">.</span><span class="n">strip</span><span class="p">()</span><span class="o">.</span><span class="n">lower</span><span class="p">()</span>
+                <span class="k">return</span> <span class="n">Const</span><span class="p">(</span><span class="mf">1.0</span> <span class="k">if</span> <span class="n">val_str</span> <span class="ow">in</span> <span class="p">(</span><span class="s2">&quot;true&quot;</span><span class="p">,</span> <span class="s2">&quot;1&quot;</span><span class="p">,</span> <span class="s2">&quot;1.0&quot;</span><span class="p">)</span> <span class="k">else</span> <span class="mf">0.0</span><span class="p">)</span>
+
+            <span class="k">case</span> <span class="s2">&quot;true&quot;</span><span class="p">:</span>
+                <span class="k">return</span> <span class="n">Const</span><span class="p">(</span><span class="mf">1.0</span><span class="p">)</span>
+            <span class="k">case</span> <span class="s2">&quot;false&quot;</span><span class="p">:</span>
+                <span class="k">return</span> <span class="n">Const</span><span class="p">(</span><span class="mf">0.0</span><span class="p">)</span>
+
+            <span class="c1"># ---------------------------------------------------------</span>
+            <span class="c1"># Binary Mathematical Operators</span>
+            <span class="c1"># ---------------------------------------------------------</span>
+            <span class="k">case</span> <span class="s2">&quot;add&quot;</span> <span class="o">|</span> <span class="s2">&quot;sub&quot;</span> <span class="o">|</span> <span class="s2">&quot;mult&quot;</span> <span class="o">|</span> <span class="s2">&quot;mul&quot;</span> <span class="o">|</span> <span class="s2">&quot;div&quot;</span> <span class="o">|</span> <span class="s2">&quot;equal&quot;</span> <span class="o">|</span> <span class="s2">&quot;power&quot;</span> <span class="o">|</span> <span class="s2">&quot;assign&quot;</span><span class="p">:</span>
+                <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">children</span><span class="p">)</span> <span class="o">==</span> <span class="mi">0</span><span class="p">:</span>
+                    <span class="c1"># OpenModelica artifact: empty equations (e.g., &lt;exp:Sub&gt;&lt;/exp:Sub&gt;)</span>
+                    <span class="k">return</span> <span class="n">Const</span><span class="p">(</span><span class="mf">0.0</span><span class="p">)</span>
+                <span class="k">elif</span> <span class="nb">len</span><span class="p">(</span><span class="n">children</span><span class="p">)</span> <span class="o">!=</span> <span class="mi">2</span><span class="p">:</span>
+                    <span class="c1"># Fallback for malformed nodes</span>
+                    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;WARNING: Binary operator &#39;</span><span class="si">{</span><span class="n">raw_tag</span><span class="si">}</span><span class="s2">&#39; expects exactly 2 children but got </span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">children</span><span class="p">)</span><span class="si">}</span><span class="s2">.&quot;</span><span class="p">)</span>
+                    <span class="k">return</span> <span class="n">Const</span><span class="p">(</span><span class="mf">0.0</span><span class="p">)</span>
+                <span class="k">else</span><span class="p">:</span>
+                    <span class="n">left</span><span class="p">:</span> <span class="n">Expr</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_parse_ast_node</span><span class="p">(</span><span class="n">children</span><span class="p">[</span><span class="mi">0</span><span class="p">])</span>
+                    <span class="n">right</span><span class="p">:</span> <span class="n">Expr</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_parse_ast_node</span><span class="p">(</span><span class="n">children</span><span class="p">[</span><span class="mi">1</span><span class="p">])</span>
+
+                    <span class="k">match</span> <span class="n">tag</span><span class="p">:</span>  <span class="c1"># TODO: probably too new</span>
+                        <span class="k">case</span> <span class="s2">&quot;add&quot;</span><span class="p">:</span>
+                            <span class="k">return</span> <span class="n">left</span> <span class="o">+</span> <span class="n">right</span>
+                        <span class="k">case</span> <span class="s2">&quot;sub&quot;</span><span class="p">:</span>
+                            <span class="k">return</span> <span class="n">left</span> <span class="o">-</span> <span class="n">right</span>
+                        <span class="k">case</span> <span class="s2">&quot;mult&quot;</span> <span class="o">|</span> <span class="s2">&quot;mul&quot;</span><span class="p">:</span>
+                            <span class="k">return</span> <span class="n">left</span> <span class="o">*</span> <span class="n">right</span>
+                        <span class="k">case</span> <span class="s2">&quot;div&quot;</span><span class="p">:</span>
+                            <span class="k">return</span> <span class="n">left</span> <span class="o">/</span> <span class="n">right</span>
+                        <span class="k">case</span> <span class="s2">&quot;power&quot;</span><span class="p">:</span>
+                            <span class="k">return</span> <span class="n">left</span> <span class="o">**</span> <span class="n">right</span>
+                        <span class="k">case</span> <span class="s2">&quot;equal&quot;</span> <span class="o">|</span> <span class="s2">&quot;assign&quot;</span><span class="p">:</span>
+                            <span class="k">return</span> <span class="n">left</span> <span class="o">-</span> <span class="n">right</span>
+
+            <span class="c1"># ---------------------------------------------------------</span>
+            <span class="c1"># Unary Operators and Functions</span>
+            <span class="c1"># ---------------------------------------------------------</span>
+            <span class="k">case</span> <span class="s2">&quot;neg&quot;</span> <span class="o">|</span> <span class="s2">&quot;sin&quot;</span> <span class="o">|</span> <span class="s2">&quot;cos&quot;</span> <span class="o">|</span> <span class="s2">&quot;tan&quot;</span> <span class="o">|</span> <span class="s2">&quot;exp&quot;</span> <span class="o">|</span> <span class="s2">&quot;log&quot;</span> <span class="o">|</span> <span class="s2">&quot;log10&quot;</span> <span class="o">|</span> <span class="s2">&quot;sqrt&quot;</span> <span class="o">|</span> <span class="s2">&quot;abs&quot;</span> <span class="o">|</span> <span class="s2">&quot;der&quot;</span> <span class="o">|</span> <span class="s2">&quot;asin&quot;</span> <span class="o">|</span> \
+                 <span class="s2">&quot;acos&quot;</span> <span class="o">|</span> <span class="s2">&quot;atan&quot;</span> <span class="o">|</span> <span class="s2">&quot;sinh&quot;</span> <span class="o">|</span> <span class="s2">&quot;cosh&quot;</span> <span class="o">|</span> <span class="s2">&quot;tanh&quot;</span> <span class="o">|</span> <span class="s2">&quot;sign&quot;</span> <span class="o">|</span> <span class="s2">&quot;not&quot;</span> <span class="o">|</span> <span class="s2">&quot;pre&quot;</span><span class="p">:</span>
+                <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">children</span><span class="p">)</span> <span class="o">!=</span> <span class="mi">1</span><span class="p">:</span>
+                    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;WARNING: Operator &#39;</span><span class="si">{</span><span class="n">raw_tag</span><span class="si">}</span><span class="s2">&#39; expects exactly 1 child.&quot;</span><span class="p">)</span>
+                    <span class="k">return</span> <span class="n">Const</span><span class="p">(</span><span class="mf">0.0</span><span class="p">)</span>
+                <span class="k">else</span><span class="p">:</span>
+                    <span class="n">operand</span><span class="p">:</span> <span class="n">Expr</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_parse_ast_node</span><span class="p">(</span><span class="n">children</span><span class="p">[</span><span class="mi">0</span><span class="p">])</span>
+
+                    <span class="k">if</span> <span class="n">tag</span> <span class="o">==</span> <span class="s2">&quot;neg&quot;</span><span class="p">:</span>
+                        <span class="k">return</span> <span class="o">-</span><span class="n">operand</span>
+                    <span class="k">elif</span> <span class="n">tag</span> <span class="o">==</span> <span class="s2">&quot;not&quot;</span><span class="p">:</span>
+                        <span class="k">return</span> <span class="n">LogicExpr</span><span class="p">(</span><span class="n">op</span><span class="o">=</span><span class="s2">&quot;not&quot;</span><span class="p">,</span> <span class="n">args</span><span class="o">=</span><span class="p">(</span><span class="n">operand</span><span class="p">,))</span>
+                    <span class="k">elif</span> <span class="n">tag</span> <span class="o">==</span> <span class="s2">&quot;pre&quot;</span><span class="p">:</span>
+                        <span class="k">return</span> <span class="n">ExternalFunc</span><span class="p">(</span><span class="n">name</span><span class="o">=</span><span class="s2">&quot;pre&quot;</span><span class="p">,</span> <span class="n">args</span><span class="o">=</span><span class="p">(</span><span class="n">operand</span><span class="p">,))</span>
+                    <span class="k">elif</span> <span class="n">tag</span> <span class="o">==</span> <span class="s2">&quot;der&quot;</span><span class="p">:</span>
+                        <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">operand</span><span class="p">,</span> <span class="n">Var</span><span class="p">):</span>
+                            <span class="k">return</span> <span class="n">Var</span><span class="p">(</span><span class="n">name</span><span class="o">=</span><span class="sa">f</span><span class="s2">&quot;d_</span><span class="si">{</span><span class="n">operand</span><span class="o">.</span><span class="n">name</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">,</span> <span class="n">base_var</span><span class="o">=</span><span class="n">operand</span><span class="p">)</span>
+                        <span class="k">else</span><span class="p">:</span>
+                            <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;WARNING: &#39;der&#39; operator applied to a non-variable.&quot;</span><span class="p">)</span>
+                            <span class="k">return</span> <span class="n">Const</span><span class="p">(</span><span class="mf">0.0</span><span class="p">)</span>
+                    <span class="k">else</span><span class="p">:</span>
+                        <span class="k">return</span> <span class="n">Func</span><span class="p">(</span><span class="n">op</span><span class="o">=</span><span class="n">tag</span><span class="p">,</span> <span class="n">arg</span><span class="o">=</span><span class="n">operand</span><span class="p">)</span>
+
+            <span class="c1"># ---------------------------------------------------------</span>
+            <span class="c1"># Conditional Logic (If-Then-Else)</span>
+            <span class="c1"># ---------------------------------------------------------</span>
+            <span class="k">case</span> <span class="s2">&quot;if&quot;</span><span class="p">:</span>
+                <span class="n">cond_node</span> <span class="o">=</span> <span class="n">then_node</span> <span class="o">=</span> <span class="n">else_node</span> <span class="o">=</span> <span class="kc">None</span>
+
+                <span class="c1"># Flexible search for logical blocks</span>
+                <span class="k">for</span> <span class="n">child</span> <span class="ow">in</span> <span class="n">children</span><span class="p">:</span>
+                    <span class="n">ctag</span> <span class="o">=</span> <span class="n">child</span><span class="o">.</span><span class="n">tag</span><span class="o">.</span><span class="n">split</span><span class="p">(</span><span class="s2">&quot;}&quot;</span><span class="p">,</span> <span class="mi">1</span><span class="p">)[</span><span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">lower</span><span class="p">()</span> <span class="k">if</span> <span class="s2">&quot;}&quot;</span> <span class="ow">in</span> <span class="n">child</span><span class="o">.</span><span class="n">tag</span> <span class="k">else</span> <span class="n">child</span><span class="o">.</span><span class="n">tag</span><span class="o">.</span><span class="n">lower</span><span class="p">()</span>
+                    <span class="k">if</span> <span class="n">ctag</span> <span class="ow">in</span> <span class="p">(</span><span class="s2">&quot;cond&quot;</span><span class="p">,</span> <span class="s2">&quot;condition&quot;</span><span class="p">):</span>
+                        <span class="n">cond_node</span> <span class="o">=</span> <span class="n">child</span>
+                    <span class="k">elif</span> <span class="n">ctag</span> <span class="ow">in</span> <span class="p">(</span><span class="s2">&quot;then&quot;</span><span class="p">,</span> <span class="s2">&quot;statements&quot;</span><span class="p">):</span>
+                        <span class="n">then_node</span> <span class="o">=</span> <span class="n">child</span>
+                    <span class="k">elif</span> <span class="n">ctag</span> <span class="o">==</span> <span class="s2">&quot;else&quot;</span><span class="p">:</span>
+                        <span class="n">else_node</span> <span class="o">=</span> <span class="n">child</span>
+                    <span class="k">else</span><span class="p">:</span>
+                        <span class="k">pass</span>
+
+                <span class="k">if</span> <span class="n">cond_node</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="ow">and</span> <span class="n">then_node</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="ow">and</span> <span class="n">else_node</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+                    <span class="n">cond_expr</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_parse_ast_node</span><span class="p">(</span><span class="nb">list</span><span class="p">(</span><span class="n">cond_node</span><span class="p">)[</span><span class="mi">0</span><span class="p">])</span>
+                    <span class="n">then_expr</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_parse_ast_node</span><span class="p">(</span><span class="nb">list</span><span class="p">(</span><span class="n">then_node</span><span class="p">)[</span><span class="mi">0</span><span class="p">])</span>
+                    <span class="n">else_expr</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_parse_ast_node</span><span class="p">(</span><span class="nb">list</span><span class="p">(</span><span class="n">else_node</span><span class="p">)[</span><span class="mi">0</span><span class="p">])</span>
+                    <span class="k">return</span> <span class="n">LogicExpr</span><span class="p">(</span><span class="n">op</span><span class="o">=</span><span class="s2">&quot;if_else&quot;</span><span class="p">,</span> <span class="n">args</span><span class="o">=</span><span class="p">(</span><span class="n">cond_expr</span><span class="p">,</span> <span class="n">then_expr</span><span class="p">,</span> <span class="n">else_expr</span><span class="p">))</span>
+                <span class="k">else</span><span class="p">:</span>
+                    <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;WARNING: Incomplete &#39;&lt;if&gt;&#39; block.&quot;</span><span class="p">)</span>
+                    <span class="k">return</span> <span class="n">Const</span><span class="p">(</span><span class="mf">0.0</span><span class="p">)</span>
+
+            <span class="c1"># ---------------------------------------------------------</span>
+            <span class="c1"># Relational and Comparators (Discrete logic)</span>
+            <span class="c1"># ---------------------------------------------------------</span>
+            <span class="k">case</span> <span class="s2">&quot;greater&quot;</span> <span class="o">|</span> <span class="s2">&quot;less&quot;</span> <span class="o">|</span> <span class="s2">&quot;greaterorequal&quot;</span> <span class="o">|</span> <span class="s2">&quot;lessorequal&quot;</span> <span class="o">|</span> <span class="s2">&quot;loglt&quot;</span> <span class="o">|</span> <span class="s2">&quot;loggt&quot;</span> <span class="o">|</span> <span class="s2">&quot;loggeq&quot;</span><span class="p">:</span>
+                <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">children</span><span class="p">)</span> <span class="o">!=</span> <span class="mi">2</span><span class="p">:</span>
+                    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;WARNING: Relational operator &#39;</span><span class="si">{</span><span class="n">raw_tag</span><span class="si">}</span><span class="s2">&#39; expects exactly 2 children.&quot;</span><span class="p">)</span>
+                    <span class="k">return</span> <span class="n">Const</span><span class="p">(</span><span class="mf">0.0</span><span class="p">)</span>
+                <span class="k">else</span><span class="p">:</span>
+                    <span class="n">left</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_parse_ast_node</span><span class="p">(</span><span class="n">children</span><span class="p">[</span><span class="mi">0</span><span class="p">])</span>
+                    <span class="n">right</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_parse_ast_node</span><span class="p">(</span><span class="n">children</span><span class="p">[</span><span class="mi">1</span><span class="p">])</span>
+
+                    <span class="c1"># Mapping JModelica/FMI to VeraGrid operators</span>
+                    <span class="n">op_map</span> <span class="o">=</span> <span class="p">{</span>
+                        <span class="s2">&quot;loglt&quot;</span><span class="p">:</span> <span class="s2">&quot;less&quot;</span><span class="p">,</span> <span class="s2">&quot;loggt&quot;</span><span class="p">:</span> <span class="s2">&quot;greater&quot;</span><span class="p">,</span> <span class="s2">&quot;loggeq&quot;</span><span class="p">:</span> <span class="s2">&quot;greaterOrEqual&quot;</span><span class="p">,</span>
+                        <span class="s2">&quot;greaterorequal&quot;</span><span class="p">:</span> <span class="s2">&quot;greaterOrEqual&quot;</span><span class="p">,</span> <span class="s2">&quot;lessorequal&quot;</span><span class="p">:</span> <span class="s2">&quot;lessOrEqual&quot;</span>
+                    <span class="p">}</span>
+                    <span class="n">final_op</span> <span class="o">=</span> <span class="n">op_map</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">tag</span><span class="p">,</span> <span class="n">tag</span><span class="p">)</span>
+                    <span class="k">return</span> <span class="n">LogicExpr</span><span class="p">(</span><span class="n">op</span><span class="o">=</span><span class="n">final_op</span><span class="p">,</span> <span class="n">args</span><span class="o">=</span><span class="p">(</span><span class="n">left</span><span class="p">,</span> <span class="n">right</span><span class="p">))</span>
+
+            <span class="c1"># ---------------------------------------------------------</span>
+            <span class="c1"># Binary Logical Operators</span>
+            <span class="c1"># ---------------------------------------------------------</span>
+            <span class="k">case</span> <span class="s2">&quot;and&quot;</span> <span class="o">|</span> <span class="s2">&quot;or&quot;</span> <span class="o">|</span> <span class="s2">&quot;min&quot;</span> <span class="o">|</span> <span class="s2">&quot;max&quot;</span> <span class="o">|</span> <span class="s2">&quot;atan2&quot;</span><span class="p">:</span>
+                <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">children</span><span class="p">)</span> <span class="o">!=</span> <span class="mi">2</span><span class="p">:</span>
+                    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;WARNING: Operator &#39;</span><span class="si">{</span><span class="n">raw_tag</span><span class="si">}</span><span class="s2">&#39; expects exactly 2 children.&quot;</span><span class="p">)</span>
+                    <span class="k">return</span> <span class="n">Const</span><span class="p">(</span><span class="mf">0.0</span><span class="p">)</span>
+                <span class="k">else</span><span class="p">:</span>
+                    <span class="n">left_arg</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_parse_ast_node</span><span class="p">(</span><span class="n">children</span><span class="p">[</span><span class="mi">0</span><span class="p">])</span>
+                    <span class="n">right_arg</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_parse_ast_node</span><span class="p">(</span><span class="n">children</span><span class="p">[</span><span class="mi">1</span><span class="p">])</span>
+                    <span class="k">return</span> <span class="n">LogicExpr</span><span class="p">(</span><span class="n">op</span><span class="o">=</span><span class="n">tag</span><span class="p">,</span> <span class="n">args</span><span class="o">=</span><span class="p">(</span><span class="n">left_arg</span><span class="p">,</span> <span class="n">right_arg</span><span class="p">))</span>
+
+            <span class="c1"># ---------------------------------------------------------</span>
+            <span class="c1"># Discrete State Reinitialization (Reinit)</span>
+            <span class="c1"># ---------------------------------------------------------</span>
+            <span class="k">case</span> <span class="s2">&quot;reinit&quot;</span><span class="p">:</span>
+                <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">children</span><span class="p">)</span> <span class="o">!=</span> <span class="mi">2</span><span class="p">:</span>
+                    <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;WARNING: Reinit operator expects exactly 2 children.&quot;</span><span class="p">)</span>
+                    <span class="k">return</span> <span class="n">Const</span><span class="p">(</span><span class="mf">0.0</span><span class="p">)</span>
+                <span class="k">else</span><span class="p">:</span>
+                    <span class="n">left_var</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_parse_ast_node</span><span class="p">(</span><span class="n">children</span><span class="p">[</span><span class="mi">0</span><span class="p">])</span>
+                    <span class="n">right_val</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_parse_ast_node</span><span class="p">(</span><span class="n">children</span><span class="p">[</span><span class="mi">1</span><span class="p">])</span>
+                    <span class="k">return</span> <span class="n">BinOp</span><span class="p">(</span><span class="n">op</span><span class="o">=</span><span class="s2">&quot;-&quot;</span><span class="p">,</span> <span class="n">left</span><span class="o">=</span><span class="n">left_var</span><span class="p">,</span> <span class="n">right</span><span class="o">=</span><span class="n">right_val</span><span class="p">)</span>
+
+            <span class="c1"># ---------------------------------------------------------</span>
+            <span class="c1"># External / Modelica Function Calls</span>
+            <span class="c1"># ---------------------------------------------------------</span>
+            <span class="k">case</span> <span class="s2">&quot;functioncall&quot;</span><span class="p">:</span>
+                <span class="n">func_name</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">&quot;unknown_func&quot;</span>
+                <span class="k">for</span> <span class="n">child</span> <span class="ow">in</span> <span class="n">children</span><span class="p">:</span>
+                    <span class="n">ctag</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="n">child</span><span class="o">.</span><span class="n">tag</span><span class="o">.</span><span class="n">split</span><span class="p">(</span><span class="s2">&quot;}&quot;</span><span class="p">)[</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">lower</span><span class="p">()</span>
+                    <span class="k">if</span> <span class="n">ctag</span> <span class="o">==</span> <span class="s2">&quot;name&quot;</span><span class="p">:</span>
+                        <span class="n">parts</span> <span class="o">=</span> <span class="p">[</span><span class="n">p</span><span class="o">.</span><span class="n">attrib</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">&quot;name&quot;</span><span class="p">,</span> <span class="s2">&quot;&quot;</span><span class="p">)</span> <span class="k">for</span> <span class="n">p</span> <span class="ow">in</span> <span class="n">child</span> <span class="k">if</span> <span class="n">p</span><span class="o">.</span><span class="n">tag</span><span class="o">.</span><span class="n">endswith</span><span class="p">(</span><span class="s2">&quot;QualifiedNamePart&quot;</span><span class="p">)]</span>
+                        <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">parts</span><span class="p">)</span> <span class="o">&gt;</span> <span class="mi">0</span><span class="p">:</span>
+                            <span class="n">func_name</span> <span class="o">=</span> <span class="n">parts</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span>
+                        <span class="k">else</span><span class="p">:</span>
+                            <span class="k">pass</span>
+                        <span class="k">break</span>
+                    <span class="k">else</span><span class="p">:</span>
+                        <span class="k">pass</span>
+
+                <span class="n">parsed_args</span><span class="p">:</span> <span class="n">List</span><span class="p">[</span><span class="n">Expr</span><span class="p">]</span> <span class="o">=</span> <span class="nb">list</span><span class="p">()</span>
+                <span class="k">for</span> <span class="n">child</span> <span class="ow">in</span> <span class="n">children</span><span class="p">:</span>
+                    <span class="n">ctag</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="n">child</span><span class="o">.</span><span class="n">tag</span><span class="o">.</span><span class="n">split</span><span class="p">(</span><span class="s2">&quot;}&quot;</span><span class="p">)[</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">lower</span><span class="p">()</span>
+                    <span class="k">if</span> <span class="n">ctag</span> <span class="o">==</span> <span class="s2">&quot;arguments&quot;</span><span class="p">:</span>
+                        <span class="k">for</span> <span class="n">arg_node</span> <span class="ow">in</span> <span class="n">child</span><span class="p">:</span>
+                            <span class="n">parsed_args</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">_parse_ast_node</span><span class="p">(</span><span class="n">arg_node</span><span class="p">))</span>
+                        <span class="k">break</span>
+                    <span class="k">else</span><span class="p">:</span>
+                        <span class="k">pass</span>
+
+                <span class="k">return</span> <span class="n">ExternalFunc</span><span class="p">(</span><span class="n">name</span><span class="o">=</span><span class="n">func_name</span><span class="p">,</span> <span class="n">args</span><span class="o">=</span><span class="nb">tuple</span><span class="p">(</span><span class="n">parsed_args</span><span class="p">))</span>
+
+            <span class="c1"># ---------------------------------------------------------</span>
+            <span class="c1"># Fallback (Crash protection)</span>
+            <span class="c1"># ---------------------------------------------------------</span>
+            <span class="k">case</span><span class="w"> </span><span class="k">_</span><span class="p">:</span>
+                <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;WARNING: XML tag not supported by VeraGrid: &#39;</span><span class="si">{</span><span class="n">raw_tag</span><span class="si">}</span><span class="s2">&#39; (Clean: &#39;</span><span class="si">{</span><span class="n">tag</span><span class="si">}</span><span class="s2">&#39;)&quot;</span><span class="p">)</span>
+                <span class="k">return</span> <span class="n">Const</span><span class="p">(</span><span class="mf">0.0</span><span class="p">)</span></div>
+
+</pre></div>
+
+           </div>
+          </div>
+          <footer>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2025, Santiago Peñate Vera et. al..</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

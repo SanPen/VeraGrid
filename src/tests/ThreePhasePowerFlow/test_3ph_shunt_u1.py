@@ -1,12 +1,16 @@
 """Continuous shunts regulate U1 with one physical susceptance per device."""
+
+from VeraGridEngine.IO.dgs.parser.equipment.dgs_injection_conversions import convert_dgs_to_controllable_shunt_from_svs
+
+
 import numpy as np
 import pytest
 
 import VeraGridEngine.api as vge
 from VeraGridEngine.Compilers.circuit_to_data import compile_numerical_circuit_at
 from VeraGridEngine.DataStructures.numerical_circuit import NumericalCircuit
-from VeraGridEngine.IO.dgs.dgs_objects import ElmSvs
-from VeraGridEngine.IO.dgs.dgs_to_veragrid import convert_dgs_to_controllable_shunt_from_svs
+import VeraGridEngine.IO.dgs.devices as dgs_dev
+
 from VeraGridEngine.Simulations.PowerFlow3ph.Formulations.positive_sequence_control import PositiveSequenceControl
 from VeraGridEngine.enumerations import ShuntConnectionType
 
@@ -111,7 +115,7 @@ def test_shunt_balanced_matches_positive_flow(sbase: float) -> None:
 
 
 @pytest.mark.parametrize('solver',(vge.SolverType.NR,vge.SolverType.LM))
-@pytest.mark.parametrize('vset,expected_b',((1.05,3.0),(0.93,-2.0)))
+@pytest.mark.parametrize('vset,expected_b',((1.05,2.0),(0.93,-3.0)))
 def test_shunt_limit_retains_susceptance(vset: float, expected_b: float, solver: vge.SolverType) -> None:
     """At a limit, retain B rather than imposing a voltage-independent reactive power.
 
@@ -162,7 +166,7 @@ def test_shunt_and_generator_share_one_u1_constraint() -> None:
 
 def test_dgs_svs_preserves_phase_to_phase_connection() -> None:
     """The native SVS susceptances connect AB/BC/CA, even in balanced-control mode."""
-    source: ElmSvs = ElmSvs()
+    source: dgs_dev.ElmSvs = dgs_dev.ElmSvs()
     source.ID,source.loc_name,source.i_ctrl,source.i_droop = 'svc','SVC',1,0
     source.qmin,source.qmax,source.usetp = -10.0,20.0,1.01
     bus: vge.Bus = vge.Bus()

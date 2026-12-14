@@ -5,16 +5,16 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>VeraGridEngine.IO.file_open &mdash; VeraGrid 6.4.4 documentation</title>
+  <title>VeraGridEngine.IO.file_open &mdash; VeraGrid 7.0.2 documentation</title>
       <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=b86133f3" />
       <link rel="stylesheet" type="text/css" href="../../../_static/css/theme.css?v=9edc463e" />
       <link rel="stylesheet" type="text/css" href="../../../_static/graphviz.css?v=4ae1632d" />
-      <link rel="stylesheet" type="text/css" href="../../../_static/style.css?v=b3745da1" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/style.css?v=ba3a54df" />
 
   
       <script src="../../../_static/jquery.js?v=5d32c60e"></script>
       <script src="../../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
-      <script src="../../../_static/documentation_options.js?v=f2c0b4ab"></script>
+      <script src="../../../_static/documentation_options.js?v=7c65b01c"></script>
       <script src="../../../_static/doctools.js?v=fd6eb6e6"></script>
       <script src="../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../../_static/js/theme.js"></script>
@@ -44,9 +44,11 @@
               <ul>
 <li class="toctree-l1"><a class="reference internal" href="../../../md_source/installation.html">💽 Installation</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../md_source/user_interface.html">📊 User interface</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/veragrid_scripting_guide.html">📑 VeraGrid scripting guide</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../md_source/grid_analysis.html">🔎 Grid analysis</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../md_source/structure.html">🌁 Structure of VeraGrid</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../md_source/modelling.html">📐 Grid Modelling</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/device_relationships.html">🌟 Device Relationship Graph</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../md_source/model_debugging.html">🪲 Model debugging</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../md_source/file_operations.html">💾 File loading and saving</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../md_source/topology.html">🌵 Topology</a></li>
@@ -54,11 +56,16 @@
 <li class="toctree-l1"><a class="reference internal" href="../../../md_source/grid_reduction.html">👾 Grid Reduction</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../md_source/procedural_grid.html">🕸️ Procedural Grid Expansion</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../md_source/power_flow.html">🔥 Power flow</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/harmonics.html">🌊 Three-phase harmonics</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../md_source/linear_analysis.html">📏 Linear analysis</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../md_source/optimal_power_flow.html">🏁 Optimal power flow</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/sddp.html">💧🔋 Stochastic Dual Dynamic Programming (SDDP)</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../md_source/short_circuit.html">⚡ Short-Circuit</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/protection_coordination.html">🛡️ Protection Coordination</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/protection_sequence.html">⚡ Protection Operation Sequences</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../md_source/stochastic_power_flow.html">🎲 Stochastic power flow</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../md_source/continuation_power_flow.html">➿ Continuation power flow</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/sigma_analysis.html">🌘 Sigma analysis</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../md_source/solar_wizard.html">☀️ Solar power wizard</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../md_source/contingency_analysis.html">💥 Contingency analysis</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../md_source/investment_optimization.html">🏦 Investment optimization</a></li>
@@ -68,15 +75,12 @@
 <li class="toctree-l1"><a class="reference internal" href="../../../md_source/reliability.html">🚧 Reliability</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../md_source/state_estimation.html">🌀 State estimation</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../md_source/dynamic_simulations.html">🧲 Dynamic simulations</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../../md_source/rms_simulations.html">📝 RMS simulations</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../../md_source/small_signal_stability.html">Small-Signal Stability Analysis</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../../md_source/emt_simulations.html">🔬 EMT simulations</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/fmu.html">🔌 Functional Mock-up Units (FMUs)</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../md_source/development.html">💻 Development</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../md_source/plugins.html">🧩 Plugins</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../md_source/license.html">📜 License</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../../rst_source/change_log.html">Change log</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../md_source/data_models.html">Data Models</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../../rst_source/api/auto/modules.html">VeraGrid</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../rst_source/api/auto/modules.html">VeraGridEngine</a></li>
 </ul>
 
         </div>
@@ -110,13 +114,18 @@
 <span class="c1"># SPDX-License-Identifier: MPL-2.0</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">__future__</span><span class="w"> </span><span class="kn">import</span> <span class="n">annotations</span>
 <span class="kn">import</span><span class="w"> </span><span class="nn">os</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">zipfile</span>
 <span class="kn">import</span><span class="w"> </span><span class="nn">json</span>
 <span class="kn">import</span><span class="w"> </span><span class="nn">pathlib</span>
 
 <span class="kn">from</span><span class="w"> </span><span class="nn">collections.abc</span><span class="w"> </span><span class="kn">import</span> <span class="n">Callable</span>
-<span class="kn">from</span><span class="w"> </span><span class="nn">typing</span><span class="w"> </span><span class="kn">import</span> <span class="n">Union</span><span class="p">,</span> <span class="n">List</span><span class="p">,</span> <span class="n">Tuple</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">typing</span><span class="w"> </span><span class="kn">import</span> <span class="n">Dict</span><span class="p">,</span> <span class="n">Union</span><span class="p">,</span> <span class="n">List</span><span class="p">,</span> <span class="n">Tuple</span>
 
 <span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.Devices.multiverse</span><span class="w"> </span><span class="kn">import</span> <span class="n">MultiVerse</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.Devices.Diagrams.block_diagram</span><span class="w"> </span><span class="kn">import</span> <span class="n">BlockDiagramNode</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.Devices.Dynamic.emt_template</span><span class="w"> </span><span class="kn">import</span> <span class="n">EmtModelTemplate</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.Devices.Dynamic.rms_template</span><span class="w"> </span><span class="kn">import</span> <span class="n">RmsModelTemplate</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.Devices.Parents.dynamic_parent</span><span class="w"> </span><span class="kn">import</span> <span class="n">DynamicDevice</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.IO.cim.cgmes.cgmes_data_parser</span><span class="w"> </span><span class="kn">import</span> <span class="n">CgmesDataParser</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.IO.cim.cgmes.cgmes_enums</span><span class="w"> </span><span class="kn">import</span> <span class="n">CgmesRecoveryMode</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.basic_structures</span><span class="w"> </span><span class="kn">import</span> <span class="n">Logger</span>
@@ -129,6 +138,8 @@
 <span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.IO.Eurostag.eurostag_parser</span><span class="w"> </span><span class="kn">import</span> <span class="n">open_eurostag</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.IO.dgs.dgs_to_veragrid</span><span class="w"> </span><span class="kn">import</span> <span class="n">dgs_to_circuit</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.IO.others.dpx_parser</span><span class="w"> </span><span class="kn">import</span> <span class="n">load_dpx</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.IO.others.plx_parser</span><span class="w"> </span><span class="kn">import</span> <span class="n">PlxModel</span><span class="p">,</span> <span class="n">plx_to_veragrid</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.IO.pgm.pgm_import</span><span class="w"> </span><span class="kn">import</span> <span class="n">read_pgm_data</span><span class="p">,</span> <span class="n">convert_pgm_snapshot</span><span class="p">,</span> <span class="n">apply_pgm_profiles</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.IO.others.ipa_parser</span><span class="w"> </span><span class="kn">import</span> <span class="n">load_iPA</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.IO.veragrid.json_parser</span><span class="w"> </span><span class="kn">import</span> <span class="n">parse_json</span><span class="p">,</span> <span class="n">parse_json_data_v3</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.IO.raw.raw_parser_writer</span><span class="w"> </span><span class="kn">import</span> <span class="n">read_raw</span>
@@ -137,18 +148,25 @@
 <span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.IO.cim.cim16.cim_parser</span><span class="w"> </span><span class="kn">import</span> <span class="n">CIMImport</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.IO.cim.cgmes.cgmes_circuit</span><span class="w"> </span><span class="kn">import</span> <span class="n">CgmesCircuit</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.IO.cim.cgmes.cgmes_to_veragrid</span><span class="w"> </span><span class="kn">import</span> <span class="n">cgmes_to_veragrid</span>
-<span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.IO.veragrid.zip_interface</span><span class="w"> </span><span class="kn">import</span> <span class="n">get_frames_from_zip</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.IO.veragrid.zip_interface</span><span class="w"> </span><span class="kn">import</span> <span class="p">(</span>
+    <span class="n">validate_manufacturer_native_member_name</span><span class="p">,</span>
+    <span class="n">get_frames_from_zip</span><span class="p">,</span>
+<span class="p">)</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.Devices.Dynamic.manufacturer_native_model</span><span class="w"> </span><span class="kn">import</span> <span class="n">ManufacturerNativeBinarySource</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.enumerations</span><span class="w"> </span><span class="kn">import</span> <span class="n">BlockType</span><span class="p">,</span> <span class="n">IeeeCigreDllPlatform</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.IO.veragrid.sqlite_interface</span><span class="w"> </span><span class="kn">import</span> <span class="n">open_data_frames_from_sqlite</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.IO.veragrid.h5_interface</span><span class="w"> </span><span class="kn">import</span> <span class="n">open_h5</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.IO.raw.rawx_parser_writer</span><span class="w"> </span><span class="kn">import</span> <span class="n">parse_rawx</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.IO.others.pypsa_parser</span><span class="w"> </span><span class="kn">import</span> <span class="n">parse_pypsa_netcdf</span><span class="p">,</span> <span class="n">parse_pypsa_hdf5</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.IO.others.pandapower_parser</span><span class="w"> </span><span class="kn">import</span> <span class="n">Panda2VeraGrid</span><span class="p">,</span> <span class="n">is_pandapower_file</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.IO.opendss.opendss_to_veragrid</span><span class="w"> </span><span class="kn">import</span> <span class="n">opendss_to_veragrid</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.IO.ucte.devices.ucte_circuit</span><span class="w"> </span><span class="kn">import</span> <span class="n">UcteCircuit</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.IO.ucte.ucte_to_veragrid</span><span class="w"> </span><span class="kn">import</span> <span class="n">convert_ucte_to_veragrid</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.IO.others.rte_parser</span><span class="w"> </span><span class="kn">import</span> <span class="n">rte2veragrid</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.IO.others.anarede</span><span class="w"> </span><span class="kn">import</span> <span class="n">PWFParser</span>
-<span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.IO.iidm.iidm_parser_pypowsybl</span><span class="w"> </span><span class="kn">import</span> <span class="n">IidmParser</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.IO.iidm.iidm_to_veragrid</span><span class="w"> </span><span class="kn">import</span> <span class="n">IidmParser</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.Devices.multi_circuit</span><span class="w"> </span><span class="kn">import</span> <span class="n">MultiCircuit</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.Utils.Symbolic.block</span><span class="w"> </span><span class="kn">import</span> <span class="n">Block</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.enumerations</span><span class="w"> </span><span class="kn">import</span> <span class="p">(</span>
     <span class="n">CGMESVersions</span><span class="p">,</span>
     <span class="n">CgmesTopologyMode</span><span class="p">,</span>
@@ -163,6 +181,31 @@
 <span class="w">    </span><span class="sd">&quot;&quot;&quot;</span>
 <span class="sd">    This class is to store the extra stuff that needs to be passed to open more complex files</span>
 <span class="sd">    &quot;&quot;&quot;</span>
+
+    <span class="vm">__slots__</span> <span class="o">=</span> <span class="p">(</span>
+        <span class="s2">&quot;file_type&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;crash_on_errors&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;plexos_results_folder&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;pgm_base_mva&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;pgm_frequency_hz&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;pgm_profile_start&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;pgm_profile_interval_minutes&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;cgmes_version&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;cgmes_map_areas_like_raw&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;cgmes_try_to_map_dc_to_hvdc_line&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;cgmes_topology_mode&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;cgmes_create_busbar_section_for_every_connectivity_node&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;cgmes_recovery_mode&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;psse_adjust_taps_to_discrete_positions&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;psse_use_short_names&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;psse_flatten_virtual_taps&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;psse_con_file&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;psse_dyr_file&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;dgs_use_vsc_for_injections&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;dgs_use_complete_models_for_injections&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;dgs_use_dynamic_information&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;dgs_dynamic_simulation_mode&quot;</span><span class="p">,</span>
+    <span class="p">)</span>
 
     <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span>
                  <span class="c1"># General</span>
@@ -181,12 +224,25 @@
                  <span class="n">psse_flatten_virtual_taps</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">False</span><span class="p">,</span>
                  <span class="c1"># DGS</span>
                  <span class="n">dgs_use_vsc_for_injections</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">False</span><span class="p">,</span>
+                 <span class="n">dgs_use_complete_models_for_injections</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">False</span><span class="p">,</span>
                  <span class="n">dgs_use_dynamic_information</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">False</span><span class="p">,</span>
                  <span class="n">dgs_dynamic_simulation_mode</span><span class="p">:</span> <span class="n">DynamicSimulationMode</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+                 <span class="n">plexos_results_folder</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">&quot;&quot;</span><span class="p">,</span>
+                 <span class="n">pgm_base_mva</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">100.0</span><span class="p">,</span>
+                 <span class="n">pgm_frequency_hz</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">50.0</span><span class="p">,</span>
+                 <span class="n">pgm_profile_start</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">&quot;2000-01-01 00:00:00&quot;</span><span class="p">,</span>
+                 <span class="n">pgm_profile_interval_minutes</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">60</span><span class="p">,</span>
+                 <span class="n">psse_con_file</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">&quot;&quot;</span><span class="p">,</span>
+                 <span class="n">psse_dyr_file</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">&quot;&quot;</span><span class="p">,</span>
                  <span class="p">):</span>
 <span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
 <span class="sd">        :param file_type: FileType to load, none is unsure</span>
 <span class="sd">        :param crash_on_errors: Mainly debug feature to allow finding the exact crash issue when loading files</span>
+<span class="sd">        :param plexos_results_folder: Folder containing the PLEXOS interval results.</span>
+<span class="sd">        :param pgm_base_mva: Base power used for PGM conversion.</span>
+<span class="sd">        :param pgm_frequency_hz: Frequency used for PGM conversion.</span>
+<span class="sd">        :param pgm_profile_start: Start time for PGM batch updates.</span>
+<span class="sd">        :param pgm_profile_interval_minutes: PGM batch update interval in minutes.</span>
 <span class="sd">        :param cgmes_version: CGMES version to load</span>
 <span class="sd">        :param cgmes_map_areas_like_raw: If active the CGMEs mapping will be:</span>
 <span class="sd">                                            GeographicalRegion &lt;-&gt; Area</span>
@@ -203,11 +259,18 @@
 <span class="sd">        :param cgmes_create_busbar_section_for_every_connectivity_node: If true, create a BusBar for each</span>
 <span class="sd">                                                                         ConnectivityNode similarly to powsybl.</span>
 <span class="sd">        :param psse_adjust_taps_to_discrete_positions: Modify the tap angle and module to the discrete positions</span>
+<span class="sd">        :param psse_con_file: Optional PSS/E contingency file.</span>
+<span class="sd">        :param psse_dyr_file: Optional PSS/E dynamic model file.</span>
 <span class="sd">        &quot;&quot;&quot;</span>
 
         <span class="c1"># General</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">file_type</span><span class="p">:</span> <span class="n">FileType</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="n">file_type</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">crash_on_errors</span> <span class="o">=</span> <span class="n">crash_on_errors</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">plexos_results_folder</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="n">plexos_results_folder</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">pgm_base_mva</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="n">pgm_base_mva</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">pgm_frequency_hz</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="n">pgm_frequency_hz</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">pgm_profile_start</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="n">pgm_profile_start</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">pgm_profile_interval_minutes</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="n">pgm_profile_interval_minutes</span>
 
         <span class="c1"># CGMES options</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">cgmes_version</span><span class="p">:</span> <span class="n">CGMESVersions</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="n">cgmes_version</span>
@@ -223,9 +286,12 @@
         <span class="bp">self</span><span class="o">.</span><span class="n">psse_adjust_taps_to_discrete_positions</span> <span class="o">=</span> <span class="n">psse_adjust_taps_to_discrete_positions</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">psse_use_short_names</span> <span class="o">=</span> <span class="n">psse_use_short_names</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">psse_flatten_virtual_taps</span> <span class="o">=</span> <span class="n">psse_flatten_virtual_taps</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">psse_con_file</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="n">psse_con_file</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">psse_dyr_file</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="n">psse_dyr_file</span>
 
         <span class="c1"># DGS</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">dgs_use_vsc_for_injections</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="n">dgs_use_vsc_for_injections</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">dgs_use_complete_models_for_injections</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="n">dgs_use_complete_models_for_injections</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">dgs_use_dynamic_information</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="n">dgs_use_dynamic_information</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">dgs_dynamic_simulation_mode</span><span class="p">:</span> <span class="n">DynamicSimulationMode</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="n">dgs_dynamic_simulation_mode</span></div>
 
@@ -394,6 +460,9 @@
         <span class="k">elif</span> <span class="n">file_extension</span> <span class="o">==</span> <span class="s1">&#39;.dgs&#39;</span><span class="p">:</span>
             <span class="k">return</span> <span class="n">FileType</span><span class="o">.</span><span class="n">DGS</span>
 
+        <span class="k">elif</span> <span class="n">file_extension</span> <span class="o">==</span> <span class="s1">&#39;.dss&#39;</span><span class="p">:</span>
+            <span class="k">return</span> <span class="n">FileType</span><span class="o">.</span><span class="n">OpenDSS</span>
+
         <span class="k">elif</span> <span class="n">file_extension</span> <span class="o">==</span> <span class="s1">&#39;.gch5&#39;</span><span class="p">:</span>
             <span class="k">return</span> <span class="n">FileType</span><span class="o">.</span><span class="n">VeraGrid_h5</span>
 
@@ -405,6 +474,9 @@
 
         <span class="k">elif</span> <span class="n">file_extension</span> <span class="o">==</span> <span class="s1">&#39;.dpx&#39;</span><span class="p">:</span>
             <span class="k">return</span> <span class="n">FileType</span><span class="o">.</span><span class="n">DPX</span>
+
+        <span class="k">elif</span> <span class="n">file_extension</span> <span class="o">==</span> <span class="s1">&#39;.pgm&#39;</span><span class="p">:</span>
+            <span class="k">return</span> <span class="n">FileType</span><span class="o">.</span><span class="n">PGM</span>
 
         <span class="k">elif</span> <span class="n">file_extension</span> <span class="o">==</span> <span class="s1">&#39;.pwf&#39;</span><span class="p">:</span>
             <span class="k">return</span> <span class="n">FileType</span><span class="o">.</span><span class="n">PWF</span>
@@ -452,12 +524,142 @@
 
 
 
+<span class="k">def</span><span class="w"> </span><span class="nf">_has_legacy_general_structure_block</span><span class="p">(</span><span class="n">root_block</span><span class="p">:</span> <span class="n">Block</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">bool</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Detect configurable integrators or derivatives without persisted editor metadata.</span>
+
+<span class="sd">    The diagram owns the semantic ``BlockType`` of each child. The symbolic</span>
+<span class="sd">    variables and their mutable names are deliberately ignored because the</span>
+<span class="sd">    warning must not infer structural choices from equations or identifiers.</span>
+
+<span class="sd">    :param root_block: Root symbolic block of one loaded dynamic model.</span>
+<span class="sd">    :return: ``True`` when at least one configurable block lacks its saved</span>
+<span class="sd">        ``General structure`` configuration.</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+    <span class="n">blocks_by_uid</span><span class="p">:</span> <span class="n">Dict</span><span class="p">[</span><span class="nb">int</span><span class="p">,</span> <span class="n">Block</span><span class="p">]</span> <span class="o">=</span> <span class="nb">dict</span><span class="p">()</span>
+    <span class="n">owned_block</span><span class="p">:</span> <span class="n">Block</span>
+    <span class="k">for</span> <span class="n">owned_block</span> <span class="ow">in</span> <span class="n">root_block</span><span class="o">.</span><span class="n">get_all_blocks</span><span class="p">():</span>
+        <span class="n">blocks_by_uid</span><span class="p">[</span><span class="n">owned_block</span><span class="o">.</span><span class="n">uid</span><span class="p">]</span> <span class="o">=</span> <span class="n">owned_block</span>
+
+    <span class="n">diagram_owner</span><span class="p">:</span> <span class="n">Block</span>
+    <span class="k">for</span> <span class="n">diagram_owner</span> <span class="ow">in</span> <span class="n">root_block</span><span class="o">.</span><span class="n">get_all_blocks</span><span class="p">():</span>
+        <span class="n">diagram_node</span><span class="p">:</span> <span class="n">BlockDiagramNode</span>
+        <span class="k">for</span> <span class="n">diagram_node</span> <span class="ow">in</span> <span class="n">diagram_owner</span><span class="o">.</span><span class="n">diagram</span><span class="o">.</span><span class="n">node_data</span><span class="o">.</span><span class="n">values</span><span class="p">():</span>
+            <span class="k">if</span> <span class="n">diagram_node</span><span class="o">.</span><span class="n">tpe</span> <span class="ow">in</span> <span class="n">BlockType</span><span class="o">.</span><span class="n">__members__</span><span class="p">:</span>
+                <span class="n">block_type</span><span class="p">:</span> <span class="n">BlockType</span> <span class="o">=</span> <span class="n">BlockType</span><span class="p">[</span><span class="n">diagram_node</span><span class="o">.</span><span class="n">tpe</span><span class="p">]</span>
+                <span class="n">is_configurable_legacy_type</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="n">block_type</span> <span class="ow">in</span> <span class="p">(</span>
+                    <span class="n">BlockType</span><span class="o">.</span><span class="n">INTEGRATOR</span><span class="p">,</span>
+                    <span class="n">BlockType</span><span class="o">.</span><span class="n">STARTUP_FREEZE_INTEGRATOR</span><span class="p">,</span>
+                    <span class="n">BlockType</span><span class="o">.</span><span class="n">DERIVATIVE</span><span class="p">,</span>
+                <span class="p">)</span>
+            <span class="k">else</span><span class="p">:</span>
+                <span class="n">is_configurable_legacy_type</span> <span class="o">=</span> <span class="kc">False</span>
+
+            <span class="n">target_block</span><span class="p">:</span> <span class="n">Block</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="n">blocks_by_uid</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">diagram_node</span><span class="o">.</span><span class="n">device_uid</span><span class="p">,</span> <span class="kc">None</span><span class="p">)</span>
+            <span class="k">if</span> <span class="p">(</span>
+                    <span class="n">is_configurable_legacy_type</span>
+                    <span class="ow">and</span> <span class="n">target_block</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span>
+                    <span class="ow">and</span> <span class="n">target_block</span><span class="o">.</span><span class="n">modal_template_config</span> <span class="ow">is</span> <span class="kc">None</span>
+            <span class="p">):</span>
+                <span class="k">return</span> <span class="kc">True</span>
+            <span class="k">else</span><span class="p">:</span>
+                <span class="k">pass</span>
+    <span class="k">return</span> <span class="kc">False</span>
+
+
+<div class="viewcode-block" id="add_legacy_general_structure_warning">
+<a class="viewcode-back" href="../../../rst_source/api/auto/VeraGridEngine.IO.html#VeraGridEngine.IO.file_open.add_legacy_general_structure_warning">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">add_legacy_general_structure_warning</span><span class="p">(</span><span class="n">circuit</span><span class="p">:</span> <span class="n">MultiCircuit</span><span class="p">,</span> <span class="n">logger</span><span class="p">:</span> <span class="n">Logger</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Report legacy integrator or derivative metadata missing after file loading.</span>
+
+<span class="sd">    Existing symbolic equations, ports and connections remain authoritative and</span>
+<span class="sd">    are never modified here. The warning only explains that Block Properties</span>
+<span class="sd">    must display deterministic defaults because older files did not persist the</span>
+<span class="sd">    corresponding ``General structure`` selections.</span>
+
+<span class="sd">    :param circuit: Loaded circuit whose reusable and attached dynamic models</span>
+<span class="sd">        are inspected.</span>
+<span class="sd">    :param logger: File-open logger that receives at most one aggregate warning.</span>
+<span class="sd">    :return: None.</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+    <span class="n">has_legacy_configuration</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">False</span>
+
+    <span class="n">rms_template</span><span class="p">:</span> <span class="n">RmsModelTemplate</span>
+    <span class="k">for</span> <span class="n">rms_template</span> <span class="ow">in</span> <span class="n">circuit</span><span class="o">.</span><span class="n">rms_models</span><span class="p">:</span>
+        <span class="k">if</span> <span class="n">_has_legacy_general_structure_block</span><span class="p">(</span><span class="n">root_block</span><span class="o">=</span><span class="n">rms_template</span><span class="o">.</span><span class="n">block</span><span class="p">):</span>
+            <span class="n">has_legacy_configuration</span> <span class="o">=</span> <span class="kc">True</span>
+            <span class="k">break</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="k">pass</span>
+
+    <span class="n">emt_template</span><span class="p">:</span> <span class="n">EmtModelTemplate</span>
+    <span class="k">if</span> <span class="ow">not</span> <span class="n">has_legacy_configuration</span><span class="p">:</span>
+        <span class="k">for</span> <span class="n">emt_template</span> <span class="ow">in</span> <span class="n">circuit</span><span class="o">.</span><span class="n">emt_models</span><span class="p">:</span>
+            <span class="k">if</span> <span class="n">_has_legacy_general_structure_block</span><span class="p">(</span><span class="n">root_block</span><span class="o">=</span><span class="n">emt_template</span><span class="o">.</span><span class="n">block</span><span class="p">):</span>
+                <span class="n">has_legacy_configuration</span> <span class="o">=</span> <span class="kc">True</span>
+                <span class="k">break</span>
+            <span class="k">else</span><span class="p">:</span>
+                <span class="k">pass</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="k">pass</span>
+
+    <span class="n">element</span><span class="p">:</span> <span class="nb">object</span>
+    <span class="k">if</span> <span class="ow">not</span> <span class="n">has_legacy_configuration</span><span class="p">:</span>
+        <span class="k">for</span> <span class="n">element</span> <span class="ow">in</span> <span class="n">circuit</span><span class="o">.</span><span class="n">get_all_elements_iter</span><span class="p">():</span>
+            <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">element</span><span class="p">,</span> <span class="n">DynamicDevice</span><span class="p">):</span>
+                <span class="n">has_legacy_rms_block</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="n">_has_legacy_general_structure_block</span><span class="p">(</span>
+                    <span class="n">root_block</span><span class="o">=</span><span class="n">element</span><span class="o">.</span><span class="n">rms_model</span><span class="p">,</span>
+                <span class="p">)</span>
+                <span class="k">if</span> <span class="n">has_legacy_rms_block</span><span class="p">:</span>
+                    <span class="n">has_legacy_emt_block</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">False</span>
+                <span class="k">else</span><span class="p">:</span>
+                    <span class="n">has_legacy_emt_block</span> <span class="o">=</span> <span class="n">_has_legacy_general_structure_block</span><span class="p">(</span>
+                        <span class="n">root_block</span><span class="o">=</span><span class="n">element</span><span class="o">.</span><span class="n">emt_model</span><span class="p">,</span>
+                    <span class="p">)</span>
+                <span class="k">if</span> <span class="n">has_legacy_rms_block</span> <span class="ow">or</span> <span class="n">has_legacy_emt_block</span><span class="p">:</span>
+                    <span class="n">has_legacy_configuration</span> <span class="o">=</span> <span class="kc">True</span>
+                    <span class="k">break</span>
+                <span class="k">else</span><span class="p">:</span>
+                    <span class="k">pass</span>
+            <span class="k">else</span><span class="p">:</span>
+                <span class="k">pass</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="k">pass</span>
+
+    <span class="k">if</span> <span class="n">has_legacy_configuration</span><span class="p">:</span>
+        <span class="n">logger</span><span class="o">.</span><span class="n">add_warning</span><span class="p">(</span>
+            <span class="n">msg</span><span class="o">=</span><span class="p">(</span>
+                <span class="s2">&quot;Legacy integrator or derivative blocks were loaded with their original &quot;</span>
+                <span class="s2">&quot;equations, inputs and outputs. Their General structure metadata was not &quot;</span>
+                <span class="s2">&quot;stored in this file, so Block Properties shows default values that may &quot;</span>
+                <span class="s2">&quot;not describe the loaded equations. Changing General structure rebuilds &quot;</span>
+                <span class="s2">&quot;the block.&quot;</span>
+            <span class="p">),</span>
+            <span class="n">device_class</span><span class="o">=</span><span class="s2">&quot;Dynamic model&quot;</span><span class="p">,</span>
+        <span class="p">)</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="k">pass</span></div>
+
+
+
 <div class="viewcode-block" id="FileOpen">
 <a class="viewcode-back" href="../../../rst_source/api/auto/VeraGridEngine.IO.html#VeraGridEngine.IO.file_open.FileOpen">[docs]</a>
 <span class="k">class</span><span class="w"> </span><span class="nc">FileOpen</span><span class="p">:</span>
 <span class="w">    </span><span class="sd">&quot;&quot;&quot;</span>
 <span class="sd">    File open interface</span>
 <span class="sd">    &quot;&quot;&quot;</span>
+
+    <span class="vm">__slots__</span> <span class="o">=</span> <span class="p">(</span>
+        <span class="s2">&quot;file_name&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;circuit&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;multiverse&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;options&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;cgmes_circuit&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;json_files&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;logger&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;cgmes_logger&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;_previous_circuit&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;file_type&quot;</span>
+    <span class="p">)</span>
 
     <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span>
                  <span class="n">file_name</span><span class="p">:</span> <span class="n">Union</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">List</span><span class="p">[</span><span class="nb">str</span><span class="p">]],</span>
@@ -675,10 +877,10 @@
                 <span class="k">return</span> <span class="kc">None</span>
 
         <span class="k">elif</span> <span class="bp">self</span><span class="o">.</span><span class="n">file_type</span> <span class="o">==</span> <span class="n">FileType</span><span class="o">.</span><span class="n">VeraGrid_h5</span><span class="p">:</span>
-            <span class="bp">self</span><span class="o">.</span><span class="n">circuit</span> <span class="o">=</span> <span class="n">open_h5</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">file_name</span><span class="p">,</span> <span class="n">text_func</span><span class="o">=</span><span class="n">text_func</span><span class="p">,</span> <span class="n">prog_func</span><span class="o">=</span><span class="n">progress_func</span><span class="p">)</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">circuit</span> <span class="o">=</span> <span class="n">open_h5</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">file_name</span><span class="p">,</span> <span class="n">text_func</span><span class="o">=</span><span class="n">text_func</span><span class="p">,</span> <span class="n">prog_func</span><span class="o">=</span><span class="n">progress_func</span><span class="p">,</span> <span class="n">logger</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">logger</span><span class="p">)</span>
 
         <span class="k">elif</span> <span class="bp">self</span><span class="o">.</span><span class="n">file_type</span> <span class="o">==</span> <span class="n">FileType</span><span class="o">.</span><span class="n">VeraGrid_json</span><span class="p">:</span>
-            <span class="bp">self</span><span class="o">.</span><span class="n">circuit</span> <span class="o">=</span> <span class="n">parse_json</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">file_name</span><span class="p">)</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">circuit</span> <span class="o">=</span> <span class="n">parse_json</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">file_name</span><span class="p">,</span> <span class="n">logger</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">logger</span><span class="p">)</span>
 
         <span class="c1"># --- Common Power Flow Formats ---</span>
         <span class="k">elif</span> <span class="bp">self</span><span class="o">.</span><span class="n">file_type</span> <span class="o">==</span> <span class="n">FileType</span><span class="o">.</span><span class="n">Matpower</span><span class="p">:</span>
@@ -692,6 +894,28 @@
 
         <span class="k">elif</span> <span class="bp">self</span><span class="o">.</span><span class="n">file_type</span> <span class="o">==</span> <span class="n">FileType</span><span class="o">.</span><span class="n">Eurostag</span><span class="p">:</span>
             <span class="bp">self</span><span class="o">.</span><span class="n">circuit</span> <span class="o">=</span> <span class="n">open_eurostag</span><span class="p">(</span><span class="n">files</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">file_name</span><span class="p">,</span> <span class="n">logger</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">logger</span><span class="p">)</span>
+
+        <span class="k">elif</span> <span class="bp">self</span><span class="o">.</span><span class="n">file_type</span> <span class="o">==</span> <span class="n">FileType</span><span class="o">.</span><span class="n">PGM</span><span class="p">:</span>
+            <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">file_name</span><span class="p">,</span> <span class="nb">str</span><span class="p">):</span>
+                <span class="n">pgm_inputs</span><span class="p">,</span> <span class="n">pgm_updates</span> <span class="o">=</span> <span class="n">read_pgm_data</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">file_name</span><span class="p">)</span>
+                <span class="bp">self</span><span class="o">.</span><span class="n">circuit</span> <span class="o">=</span> <span class="n">convert_pgm_snapshot</span><span class="p">(</span><span class="n">pgm_inputs</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">options</span><span class="o">.</span><span class="n">pgm_base_mva</span><span class="p">,</span>
+                                                    <span class="bp">self</span><span class="o">.</span><span class="n">options</span><span class="o">.</span><span class="n">pgm_frequency_hz</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">logger</span><span class="p">)</span>
+                <span class="n">apply_pgm_profiles</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">circuit</span><span class="p">,</span> <span class="n">pgm_inputs</span><span class="p">,</span> <span class="n">pgm_updates</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">options</span><span class="o">.</span><span class="n">pgm_profile_start</span><span class="p">,</span>
+                                   <span class="bp">self</span><span class="o">.</span><span class="n">options</span><span class="o">.</span><span class="n">pgm_profile_interval_minutes</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">logger</span><span class="p">)</span>
+            <span class="k">else</span><span class="p">:</span>
+                <span class="bp">self</span><span class="o">.</span><span class="n">logger</span><span class="o">.</span><span class="n">add_error</span><span class="p">(</span><span class="s1">&#39;Power Grid Model import requires one file&#39;</span><span class="p">)</span>
+                <span class="k">return</span> <span class="kc">None</span>
+
+        <span class="k">elif</span> <span class="bp">self</span><span class="o">.</span><span class="n">file_type</span> <span class="o">==</span> <span class="n">FileType</span><span class="o">.</span><span class="n">Plexos</span><span class="p">:</span>
+            <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">file_name</span><span class="p">,</span> <span class="nb">str</span><span class="p">)</span> <span class="ow">and</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">isdir</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">options</span><span class="o">.</span><span class="n">plexos_results_folder</span><span class="p">):</span>
+                <span class="n">plexos_model</span><span class="p">:</span> <span class="n">PlxModel</span> <span class="o">=</span> <span class="n">PlxModel</span><span class="p">(</span><span class="n">fname</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">file_name</span><span class="p">,</span> <span class="n">text_func</span><span class="o">=</span><span class="n">text_func</span><span class="p">,</span> <span class="n">prog_func</span><span class="o">=</span><span class="n">progress_func</span><span class="p">)</span>
+                <span class="bp">self</span><span class="o">.</span><span class="n">circuit</span> <span class="o">=</span> <span class="n">plx_to_veragrid</span><span class="p">(</span>
+                    <span class="n">mdl</span><span class="o">=</span><span class="n">plexos_model</span><span class="p">,</span> <span class="n">plexos_results_folder</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">options</span><span class="o">.</span><span class="n">plexos_results_folder</span><span class="p">,</span>
+                    <span class="n">text_func</span><span class="o">=</span><span class="n">text_func</span><span class="p">,</span> <span class="n">prog_func</span><span class="o">=</span><span class="n">progress_func</span><span class="p">,</span> <span class="n">logger</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">logger</span><span class="p">,</span>
+                <span class="p">)</span>
+            <span class="k">else</span><span class="p">:</span>
+                <span class="bp">self</span><span class="o">.</span><span class="n">logger</span><span class="o">.</span><span class="n">add_error</span><span class="p">(</span><span class="s2">&quot;PLEXOS import requires a project file and a results folder&quot;</span><span class="p">)</span>
+                <span class="k">return</span> <span class="kc">None</span>
 
         <span class="k">elif</span> <span class="bp">self</span><span class="o">.</span><span class="n">file_type</span> <span class="o">==</span> <span class="n">FileType</span><span class="o">.</span><span class="n">DPX</span><span class="p">:</span>
             <span class="bp">self</span><span class="o">.</span><span class="n">circuit</span><span class="p">,</span> <span class="n">log</span> <span class="o">=</span> <span class="n">load_dpx</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">file_name</span><span class="p">)</span>
@@ -735,6 +959,12 @@
                                 <span class="n">text_func</span><span class="o">=</span><span class="n">text_func</span><span class="p">,</span>
                                 <span class="n">progress_func</span><span class="o">=</span><span class="n">progress_func</span><span class="p">,</span>
                                 <span class="n">logger</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">logger</span><span class="p">)</span>
+            <span class="k">for</span> <span class="n">auxiliary_file</span> <span class="ow">in</span> <span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">options</span><span class="o">.</span><span class="n">psse_con_file</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">options</span><span class="o">.</span><span class="n">psse_dyr_file</span><span class="p">):</span>
+                <span class="k">if</span> <span class="n">auxiliary_file</span><span class="p">:</span>
+                    <span class="n">pss_grid</span><span class="o">.</span><span class="n">read_auxiliary_file</span><span class="p">(</span><span class="n">auxiliary_file</span><span class="p">)</span>
+                <span class="k">else</span><span class="p">:</span>
+                    <span class="k">pass</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">logger</span> <span class="o">+=</span> <span class="n">pss_grid</span><span class="o">.</span><span class="n">auxiliary_logger</span>
             <span class="bp">self</span><span class="o">.</span><span class="n">circuit</span> <span class="o">=</span> <span class="n">psse_to_veragrid</span><span class="p">(</span>
                 <span class="n">psse_circuit</span><span class="o">=</span><span class="n">pss_grid</span><span class="p">,</span>
                 <span class="n">logger</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">logger</span><span class="p">,</span>
@@ -746,6 +976,12 @@
         <span class="k">elif</span> <span class="bp">self</span><span class="o">.</span><span class="n">file_type</span> <span class="o">==</span> <span class="n">FileType</span><span class="o">.</span><span class="n">PSSE_rawx</span><span class="p">:</span>
             <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">file_name</span><span class="p">,</span> <span class="nb">str</span><span class="p">):</span>
                 <span class="n">pss_grid</span> <span class="o">=</span> <span class="n">parse_rawx</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">file_name</span><span class="p">,</span> <span class="n">logger</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">logger</span><span class="p">)</span>
+                <span class="k">for</span> <span class="n">auxiliary_file</span> <span class="ow">in</span> <span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">options</span><span class="o">.</span><span class="n">psse_con_file</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">options</span><span class="o">.</span><span class="n">psse_dyr_file</span><span class="p">):</span>
+                    <span class="k">if</span> <span class="n">auxiliary_file</span><span class="p">:</span>
+                        <span class="n">pss_grid</span><span class="o">.</span><span class="n">read_auxiliary_file</span><span class="p">(</span><span class="n">auxiliary_file</span><span class="p">)</span>
+                    <span class="k">else</span><span class="p">:</span>
+                        <span class="k">pass</span>
+                <span class="bp">self</span><span class="o">.</span><span class="n">logger</span> <span class="o">+=</span> <span class="n">pss_grid</span><span class="o">.</span><span class="n">auxiliary_logger</span>
                 <span class="bp">self</span><span class="o">.</span><span class="n">circuit</span> <span class="o">=</span> <span class="n">psse_to_veragrid</span><span class="p">(</span>
                     <span class="n">psse_circuit</span><span class="o">=</span><span class="n">pss_grid</span><span class="p">,</span>
                     <span class="n">logger</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">logger</span><span class="p">,</span>
@@ -760,11 +996,19 @@
                     <span class="bp">self</span><span class="o">.</span><span class="n">file_name</span><span class="p">,</span>
                     <span class="n">logger_</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">logger</span><span class="p">,</span>
                     <span class="n">use_vsc_for_injections</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">options</span><span class="o">.</span><span class="n">dgs_use_vsc_for_injections</span><span class="p">,</span>
+                    <span class="n">use_complete_models_for_injections</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">options</span><span class="o">.</span><span class="n">dgs_use_complete_models_for_injections</span><span class="p">,</span>
                     <span class="n">use_dynamic_information</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">options</span><span class="o">.</span><span class="n">dgs_use_dynamic_information</span><span class="p">,</span>
                     <span class="n">dynamic_simulation_mode</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">options</span><span class="o">.</span><span class="n">dgs_dynamic_simulation_mode</span><span class="p">,</span>
                 <span class="p">)</span>
             <span class="k">else</span><span class="p">:</span>
                 <span class="bp">self</span><span class="o">.</span><span class="n">logger</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="s2">&quot;File name is not a string&quot;</span><span class="p">)</span>
+                <span class="k">return</span> <span class="kc">None</span>
+
+        <span class="k">elif</span> <span class="bp">self</span><span class="o">.</span><span class="n">file_type</span> <span class="o">==</span> <span class="n">FileType</span><span class="o">.</span><span class="n">OpenDSS</span><span class="p">:</span>
+            <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">file_name</span><span class="p">,</span> <span class="nb">str</span><span class="p">):</span>
+                <span class="bp">self</span><span class="o">.</span><span class="n">circuit</span> <span class="o">=</span> <span class="n">opendss_to_veragrid</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">file_name</span><span class="p">,</span> <span class="n">logger</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">logger</span><span class="p">)</span>
+            <span class="k">else</span><span class="p">:</span>
+                <span class="bp">self</span><span class="o">.</span><span class="n">logger</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="s2">&quot;OpenDSS import requires one .dss master file&quot;</span><span class="p">)</span>
                 <span class="k">return</span> <span class="kc">None</span>
 
         <span class="c1"># --- European Grid Standards &amp; RTE ---</span>
@@ -815,6 +1059,59 @@
 
         <span class="k">else</span><span class="p">:</span>
             <span class="c1"># This acts as a safety net if a new member is added to the Enum later</span>
+            <span class="k">pass</span>
+
+        <span class="k">if</span> <span class="p">(</span>
+                <span class="bp">self</span><span class="o">.</span><span class="n">file_type</span> <span class="ow">in</span> <span class="p">(</span><span class="n">FileType</span><span class="o">.</span><span class="n">VeraGrid</span><span class="p">,</span> <span class="n">FileType</span><span class="o">.</span><span class="n">VeraGrid_delta</span><span class="p">)</span>
+                <span class="ow">and</span> <span class="nb">isinstance</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">file_name</span><span class="p">,</span> <span class="nb">str</span><span class="p">)</span>
+                <span class="ow">and</span> <span class="bp">self</span><span class="o">.</span><span class="n">circuit</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span>
+        <span class="p">):</span>
+            <span class="c1"># Reconstruct only operational locators after declarative parsing; opening never loads native code.</span>
+            <span class="n">archive_path</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="nb">str</span><span class="p">(</span><span class="n">pathlib</span><span class="o">.</span><span class="n">Path</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">file_name</span><span class="p">)</span><span class="o">.</span><span class="n">resolve</span><span class="p">())</span>
+            <span class="k">with</span> <span class="n">zipfile</span><span class="o">.</span><span class="n">ZipFile</span><span class="p">(</span><span class="n">archive_path</span><span class="p">,</span> <span class="s2">&quot;r&quot;</span><span class="p">)</span> <span class="k">as</span> <span class="n">archive</span><span class="p">:</span>
+                <span class="n">member_names</span><span class="p">:</span> <span class="nb">set</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span> <span class="o">=</span> <span class="nb">set</span><span class="p">(</span><span class="n">archive</span><span class="o">.</span><span class="n">namelist</span><span class="p">())</span>
+                <span class="k">for</span> <span class="n">provider</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">circuit</span><span class="o">.</span><span class="n">manufacturer_native_models</span><span class="p">:</span>
+                    <span class="k">for</span> <span class="n">platform</span> <span class="ow">in</span> <span class="p">(</span>
+                            <span class="n">IeeeCigreDllPlatform</span><span class="o">.</span><span class="n">WINDOWS_X86</span><span class="p">,</span>
+                            <span class="n">IeeeCigreDllPlatform</span><span class="o">.</span><span class="n">WINDOWS_X64</span><span class="p">,</span>
+                            <span class="n">IeeeCigreDllPlatform</span><span class="o">.</span><span class="n">LINUX_X64</span><span class="p">,</span>
+                    <span class="p">):</span>
+                        <span class="n">variant</span> <span class="o">=</span> <span class="n">provider</span><span class="o">.</span><span class="n">get_platform_variant</span><span class="p">(</span><span class="n">platform</span><span class="p">)</span>
+                        <span class="k">if</span> <span class="n">variant</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+                            <span class="n">validate_manufacturer_native_member_name</span><span class="p">(</span><span class="n">variant</span><span class="p">)</span>
+                            <span class="k">if</span> <span class="n">variant</span><span class="o">.</span><span class="n">zip_member</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">member_names</span><span class="p">:</span>
+                                <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span>
+                                    <span class="sa">f</span><span class="s2">&quot;Manufacturer native archive member is missing: </span><span class="si">{</span><span class="n">variant</span><span class="o">.</span><span class="n">zip_member</span><span class="si">}</span><span class="s2">&quot;</span>
+                                <span class="p">)</span>
+                            <span class="k">else</span><span class="p">:</span>
+                                <span class="n">member_info</span><span class="p">:</span> <span class="n">zipfile</span><span class="o">.</span><span class="n">ZipInfo</span> <span class="o">=</span> <span class="n">archive</span><span class="o">.</span><span class="n">getinfo</span><span class="p">(</span><span class="n">variant</span><span class="o">.</span><span class="n">zip_member</span><span class="p">)</span>
+                            <span class="k">if</span> <span class="n">member_info</span><span class="o">.</span><span class="n">file_size</span> <span class="o">!=</span> <span class="n">variant</span><span class="o">.</span><span class="n">byte_size</span><span class="p">:</span>
+                                <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span>
+                                    <span class="sa">f</span><span class="s2">&quot;Manufacturer native archive member size is stale: </span><span class="si">{</span><span class="n">variant</span><span class="o">.</span><span class="n">zip_member</span><span class="si">}</span><span class="s2">&quot;</span>
+                                <span class="p">)</span>
+                            <span class="k">else</span><span class="p">:</span>
+                                <span class="n">provider</span><span class="o">.</span><span class="n">set_binary_source</span><span class="p">(</span><span class="n">ManufacturerNativeBinarySource</span><span class="p">(</span>
+                                    <span class="n">platform</span><span class="o">=</span><span class="n">platform</span><span class="p">,</span>
+                                    <span class="n">archive_path</span><span class="o">=</span><span class="n">archive_path</span><span class="p">,</span>
+                                    <span class="n">archive_member</span><span class="o">=</span><span class="n">variant</span><span class="o">.</span><span class="n">zip_member</span><span class="p">,</span>
+                                <span class="p">))</span>
+                        <span class="k">else</span><span class="p">:</span>
+                            <span class="k">pass</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="k">pass</span>
+
+        <span class="k">if</span> <span class="p">(</span>
+                <span class="bp">self</span><span class="o">.</span><span class="n">circuit</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span>
+                <span class="ow">and</span> <span class="bp">self</span><span class="o">.</span><span class="n">file_type</span> <span class="ow">in</span> <span class="p">(</span><span class="n">FileType</span><span class="o">.</span><span class="n">VeraGrid</span><span class="p">,</span> <span class="n">FileType</span><span class="o">.</span><span class="n">VeraGrid_delta</span><span class="p">)</span>
+        <span class="p">):</span>
+            <span class="c1"># File-open diagnostics must state when the editor can only show</span>
+            <span class="c1"># default structural controls for a legacy symbolic block. This</span>
+            <span class="c1"># inspection is read-only and leaves its equations and ports intact.</span>
+            <span class="n">add_legacy_general_structure_warning</span><span class="p">(</span>
+                <span class="n">circuit</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">circuit</span><span class="p">,</span>
+                <span class="n">logger</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">logger</span><span class="p">,</span>
+            <span class="p">)</span>
+        <span class="k">else</span><span class="p">:</span>
             <span class="k">pass</span>
 
         <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">circuit</span></div>

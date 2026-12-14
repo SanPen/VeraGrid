@@ -45,11 +45,11 @@ def test_battery_dispatch_profiles(sliced: bool, sparse: bool) -> None:
     battery.dispatch_mode_prof.set(modes)
     assert battery.dispatch_mode_prof.is_sparse == sparse
     selected: np.ndarray | None = np.array([2, 0]) if sliced else None
-    converted, _ = to_gslv(grid, use_time_series=True, time_indices=selected)
+    converted, _ = to_gslv(grid, use_time_series=True, scn_idx=0, time_indices=selected)
     expected: np.ndarray = modes if selected is None else modes[selected]
     for index, mode in enumerate(expected):
         assert converted.batteries[0].get_dispatch_mode_at(index) == pg.BatteryDispatchMode.__members__[mode.name]
-    snapshot, _ = to_gslv(grid, use_time_series=False)
+    snapshot, _ = to_gslv(grid, use_time_series=False, scn_idx=0)
     assert snapshot.batteries[0].get_dispatch_mode_at(0) == pg.BatteryDispatchMode.PlantChargeGridDischarge
 
 
@@ -83,7 +83,7 @@ def test_event_targets_and_remedial_second_pass() -> None:
     grid.add_remedial_action_group(group)
     grid.add_remedial_action_group(predecessor)
     grid.add_remedial_action(RemedialAction(device=battery, group=group, value=0.0))
-    converted, _ = to_gslv(grid, use_time_series=False)
+    converted, _ = to_gslv(grid, use_time_series=False, scn_idx=0)
     assert converted.contingencies[0].device is converted.batteries[0]
     assert converted.contingencies[0].tpe == pg.DeviceType.BatteryDevice
     assert converted.investments[0].device is converted.batteries[0]
@@ -111,7 +111,7 @@ def test_static_generator_constructor() -> None:
     generator: vg.StaticGenerator = vg.StaticGenerator(P=12.0, Q=3.0)
     generator.build_status = vg.BuildStatus.Planned
     grid.add_static_generator(bus=bus, api_obj=generator)
-    converted, _ = to_gslv(grid, use_time_series=False)
+    converted, _ = to_gslv(grid, use_time_series=False, scn_idx=0)
     assert converted.static_generators[0].P.to_list() == [12.0]
     assert converted.static_generators[0].Q.to_list() == [3.0]
     assert converted.static_generators[0].build_status == pg.BuildStatus.Planned
@@ -131,7 +131,7 @@ def test_converted_battery_facility_dispatch(mode: BatteryDispatchMode, charging
     grid: vg.MultiCircuit = make_facility_grid(mode=mode, charging=charging)
     result: pg.OptimalPowerFlowResults = gslv_opf(
         circuit=grid, opf_options=vg.OptimalPowerFlowOptions(), time_series=True,
-        time_indices=np.array([0], dtype=int))
+            time_indices=np.array([0], dtype=int), scn_idx=0)
     expected: float = -10.0 if charging else 10.0
     if charging and mode != BatteryDispatchMode.Grid:
         expected = -3.0

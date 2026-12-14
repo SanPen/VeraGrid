@@ -63,7 +63,7 @@ def nonlinear_contingency_analysis(nc: NumericalCircuit,
     mon_idx = nc.passive_branch_data.get_monitor_enabled_indices()
 
     # run 0
-    base_res = multi_island_pf_nc(nc=nc, options=options.pf_options)
+    base_res = multi_island_pf_nc(nc=nc, options=options.base_pf_options)
 
     results.Sf_base = base_res.Sf
 

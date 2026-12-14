@@ -1,0 +1,1411 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../../../../../">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VeraGridEngine.IO.fmu.Elements.inspection &mdash; VeraGrid 7.0.0 documentation</title>
+      <link rel="stylesheet" type="text/css" href="../../../../../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../../../../../_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="../../../../../_static/graphviz.css?v=4ae1632d" />
+      <link rel="stylesheet" type="text/css" href="../../../../../_static/style.css?v=ba3a54df" />
+
+  
+      <script src="../../../../../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../../../../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../../../../../_static/documentation_options.js?v=efe5be6f"></script>
+      <script src="../../../../../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../../../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../../../../../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../../../../../genindex.html" />
+    <link rel="search" title="Search" href="../../../../../search.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../../../../../index.html" class="icon icon-home">
+            VeraGrid
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../../../../../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/installation.html">💽 Installation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/user_interface.html">📊 User interface</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/veragrid_scripting_guide.html">📑 VeraGrid scripting guide</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/grid_analysis.html">🔎 Grid analysis</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/structure.html">🌁 Structure of VeraGrid</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/modelling.html">📐 Grid Modelling</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/device_relationships.html">🌟 Device Relationship Graph</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/model_debugging.html">🪲 Model debugging</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/file_operations.html">💾 File loading and saving</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/topology.html">🌵 Topology</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/clustering.html">🎳 Clustering</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/grid_reduction.html">👾 Grid Reduction</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/procedural_grid.html">🕸️ Procedural Grid Expansion</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/power_flow.html">🔥 Power flow</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/harmonics.html">🌊 Three-phase harmonics</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/linear_analysis.html">📏 Linear analysis</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/optimal_power_flow.html">🏁 Optimal power flow</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/sddp.html">💧🔋 Stochastic Dual Dynamic Programming (SDDP)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/short_circuit.html">⚡ Short-Circuit</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/protection_coordination.html">🛡️ Protection Coordination</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/protection_sequence.html">⚡ Protection Operation Sequences</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/opendss_benchmarks.html">OpenDSS harmonic and protection benchmarks</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/stochastic_power_flow.html">🎲 Stochastic power flow</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/continuation_power_flow.html">➿ Continuation power flow</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/sigma_analysis.html">🌘 Sigma analysis</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/solar_wizard.html">☀️ Solar power wizard</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/contingency_analysis.html">💥 Contingency analysis</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/investment_optimization.html">🏦 Investment optimization</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/cascading.html">🎢 Cascading</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/net_transfer_capacity.html">🚢 Net transfer capacity optimization</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/nodal_hosting_capacity.html">🏭 Nodal hosting capacity</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/reliability.html">🚧 Reliability</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/state_estimation.html">🌀 State estimation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/dynamic_simulations.html">🧲 Dynamic simulations</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/fmu.html">🔌 Functional Mock-up Units (FMUs)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/development.html">💻 Development</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/plugins.html">🧩 Plugins</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/license.html">📜 License</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/data_models.html">Data Models</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../rst_source/api/auto/modules.html">VeraGridEngine</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../../../../index.html">VeraGrid</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../../../../../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="../../../../index.html">Module code</a></li>
+      <li class="breadcrumb-item active">VeraGridEngine.IO.fmu.Elements.inspection</li>
+      <li class="wy-breadcrumbs-aside">
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <h1>Source code for VeraGridEngine.IO.fmu.Elements.inspection</h1><div class="highlight"><pre>
+<span></span><span class="c1"># This Source Code Form is subject to the terms of the Mozilla Public</span>
+<span class="c1"># License, v. 2.0. If a copy of the MPL was not distributed with this</span>
+<span class="c1"># file, You can obtain one at https://mozilla.org/MPL/2.0/.</span>
+<span class="c1"># SPDX-License-Identifier: MPL-2.0</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">__future__</span><span class="w"> </span><span class="kn">import</span> <span class="n">annotations</span>
+
+<span class="kn">import</span><span class="w"> </span><span class="nn">hashlib</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">math</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">os</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">stat</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">struct</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">unicodedata</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">zipfile</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">pathlib</span><span class="w"> </span><span class="kn">import</span> <span class="n">Path</span><span class="p">,</span> <span class="n">PurePosixPath</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">typing</span><span class="w"> </span><span class="kn">import</span> <span class="n">BinaryIO</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.enumerations</span><span class="w"> </span><span class="kn">import</span> <span class="n">FmuSourceKind</span>
+
+
+<div class="viewcode-block" id="FmuArchiveInspectionPolicy">
+<a class="viewcode-back" href="../../../../../rst_source/api/auto/VeraGridEngine.IO.fmu.Elements.html#VeraGridEngine.IO.fmu.Elements.inspection.FmuArchiveInspectionPolicy">[docs]</a>
+<span class="k">class</span><span class="w"> </span><span class="nc">FmuArchiveInspectionPolicy</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Define finite resource limits for safe FMU inspection.</span>
+
+<span class="sd">    The policy never disables path, link, encryption, or compression-method</span>
+<span class="sd">    validation. Callers may only adjust finite resource ceilings. Every ZIP</span>
+<span class="sd">    payload is streamed once so its size and CRC are verified.</span>
+
+<span class="sd">    :param max_archive_bytes: Maximum compressed FMU file size.</span>
+<span class="sd">    :param max_entries: Maximum number of archive or directory entries.</span>
+<span class="sd">    :param max_central_directory_bytes: Maximum ZIP central-directory size.</span>
+<span class="sd">    :param max_total_uncompressed_bytes: Maximum combined payload size.</span>
+<span class="sd">    :param max_entry_uncompressed_bytes: Maximum individual payload size.</span>
+<span class="sd">    :param max_model_description_bytes: Maximum ``modelDescription.xml`` size.</span>
+<span class="sd">    :param max_compression_ratio: Maximum permitted expansion ratio per entry.</span>
+<span class="sd">    :param max_path_depth: Maximum number of portable path components.</span>
+<span class="sd">    :param max_path_length: Maximum portable entry path length.</span>
+<span class="sd">    :param read_chunk_bytes: Bounded streaming chunk size.</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+
+    <span class="vm">__slots__</span> <span class="o">=</span> <span class="p">(</span>
+        <span class="s2">&quot;max_archive_bytes&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;max_entries&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;max_central_directory_bytes&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;max_total_uncompressed_bytes&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;max_entry_uncompressed_bytes&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;max_model_description_bytes&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;max_compression_ratio&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;max_path_depth&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;max_path_length&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;read_chunk_bytes&quot;</span><span class="p">,</span>
+    <span class="p">)</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span>
+        <span class="bp">self</span><span class="p">,</span>
+        <span class="n">max_archive_bytes</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">512</span> <span class="o">*</span> <span class="mi">1024</span> <span class="o">*</span> <span class="mi">1024</span><span class="p">,</span>
+        <span class="n">max_entries</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">4096</span><span class="p">,</span>
+        <span class="n">max_central_directory_bytes</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">64</span> <span class="o">*</span> <span class="mi">1024</span> <span class="o">*</span> <span class="mi">1024</span><span class="p">,</span>
+        <span class="n">max_total_uncompressed_bytes</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">1024</span> <span class="o">*</span> <span class="mi">1024</span> <span class="o">*</span> <span class="mi">1024</span><span class="p">,</span>
+        <span class="n">max_entry_uncompressed_bytes</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">256</span> <span class="o">*</span> <span class="mi">1024</span> <span class="o">*</span> <span class="mi">1024</span><span class="p">,</span>
+        <span class="n">max_model_description_bytes</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">16</span> <span class="o">*</span> <span class="mi">1024</span> <span class="o">*</span> <span class="mi">1024</span><span class="p">,</span>
+        <span class="n">max_compression_ratio</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">200.0</span><span class="p">,</span>
+        <span class="n">max_path_depth</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">32</span><span class="p">,</span>
+        <span class="n">max_path_length</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">1024</span><span class="p">,</span>
+        <span class="n">read_chunk_bytes</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">1024</span> <span class="o">*</span> <span class="mi">1024</span><span class="p">,</span>
+    <span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;Store validated resource limits for one inspection operation.</span>
+
+<span class="sd">        :param max_archive_bytes: Maximum compressed FMU file size.</span>
+<span class="sd">        :param max_entries: Maximum number of archive or directory entries.</span>
+<span class="sd">        :param max_central_directory_bytes: Maximum central-directory size.</span>
+<span class="sd">        :param max_total_uncompressed_bytes: Maximum combined payload size.</span>
+<span class="sd">        :param max_entry_uncompressed_bytes: Maximum individual payload size.</span>
+<span class="sd">        :param max_model_description_bytes: Maximum model-description size.</span>
+<span class="sd">        :param max_compression_ratio: Maximum expansion ratio per entry.</span>
+<span class="sd">        :param max_path_depth: Maximum portable path depth.</span>
+<span class="sd">        :param max_path_length: Maximum portable path length.</span>
+<span class="sd">        :param read_chunk_bytes: Streaming chunk size used for bounded reads.</span>
+<span class="sd">        :return: None.</span>
+<span class="sd">        :raises ValueError: If a configured limit is not positive.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+
+        <span class="n">integer_limits</span><span class="p">:</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">tuple</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">int</span><span class="p">],</span> <span class="o">...</span><span class="p">]</span> <span class="o">=</span> <span class="p">(</span>
+            <span class="p">(</span><span class="s2">&quot;max_archive_bytes&quot;</span><span class="p">,</span> <span class="n">max_archive_bytes</span><span class="p">),</span>
+            <span class="p">(</span><span class="s2">&quot;max_entries&quot;</span><span class="p">,</span> <span class="n">max_entries</span><span class="p">),</span>
+            <span class="p">(</span><span class="s2">&quot;max_central_directory_bytes&quot;</span><span class="p">,</span> <span class="n">max_central_directory_bytes</span><span class="p">),</span>
+            <span class="p">(</span><span class="s2">&quot;max_total_uncompressed_bytes&quot;</span><span class="p">,</span> <span class="n">max_total_uncompressed_bytes</span><span class="p">),</span>
+            <span class="p">(</span><span class="s2">&quot;max_entry_uncompressed_bytes&quot;</span><span class="p">,</span> <span class="n">max_entry_uncompressed_bytes</span><span class="p">),</span>
+            <span class="p">(</span><span class="s2">&quot;max_model_description_bytes&quot;</span><span class="p">,</span> <span class="n">max_model_description_bytes</span><span class="p">),</span>
+            <span class="p">(</span><span class="s2">&quot;max_path_depth&quot;</span><span class="p">,</span> <span class="n">max_path_depth</span><span class="p">),</span>
+            <span class="p">(</span><span class="s2">&quot;max_path_length&quot;</span><span class="p">,</span> <span class="n">max_path_length</span><span class="p">),</span>
+            <span class="p">(</span><span class="s2">&quot;read_chunk_bytes&quot;</span><span class="p">,</span> <span class="n">read_chunk_bytes</span><span class="p">),</span>
+        <span class="p">)</span>
+        <span class="n">limit_name</span><span class="p">:</span> <span class="nb">str</span>
+        <span class="n">limit_value</span><span class="p">:</span> <span class="nb">int</span>
+        <span class="k">for</span> <span class="n">limit_name</span><span class="p">,</span> <span class="n">limit_value</span> <span class="ow">in</span> <span class="n">integer_limits</span><span class="p">:</span>
+            <span class="k">if</span> <span class="n">limit_value</span> <span class="o">&gt;</span> <span class="mi">0</span><span class="p">:</span>
+                <span class="k">pass</span>
+            <span class="k">else</span><span class="p">:</span>
+                <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">limit_name</span><span class="si">}</span><span class="s2"> must be positive&quot;</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">math</span><span class="o">.</span><span class="n">isfinite</span><span class="p">(</span><span class="n">max_compression_ratio</span><span class="p">)</span> <span class="ow">and</span> <span class="n">max_compression_ratio</span> <span class="o">&gt;=</span> <span class="mf">1.0</span><span class="p">:</span>
+            <span class="k">pass</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">&quot;max_compression_ratio must be at least 1.0&quot;</span><span class="p">)</span>
+
+        <span class="bp">self</span><span class="o">.</span><span class="n">max_archive_bytes</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="n">max_archive_bytes</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">max_entries</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="n">max_entries</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">max_central_directory_bytes</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="n">max_central_directory_bytes</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">max_total_uncompressed_bytes</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="n">max_total_uncompressed_bytes</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">max_entry_uncompressed_bytes</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="n">max_entry_uncompressed_bytes</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">max_model_description_bytes</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="n">max_model_description_bytes</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">max_compression_ratio</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="n">max_compression_ratio</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">max_path_depth</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="n">max_path_depth</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">max_path_length</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="n">max_path_length</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">read_chunk_bytes</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="n">read_chunk_bytes</span></div>
+
+
+
+<div class="viewcode-block" id="FmuInspectionReceipt">
+<a class="viewcode-back" href="../../../../../rst_source/api/auto/VeraGridEngine.IO.fmu.Elements.html#VeraGridEngine.IO.fmu.Elements.inspection.FmuInspectionReceipt">[docs]</a>
+<span class="k">class</span><span class="w"> </span><span class="nc">FmuInspectionReceipt</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Record the observed outcome of bounded FMU inspection.</span>
+
+<span class="sd">    :param path: Resolved inspected source path.</span>
+<span class="sd">    :param source_kind: ZIP or extracted-directory source kind.</span>
+<span class="sd">    :param sha256_digest: Digest of the observed archive or directory payload.</span>
+<span class="sd">    :param model_description_sha256: Digest of ``modelDescription.xml``.</span>
+<span class="sd">    :param source_size: Compressed ZIP size or combined directory file size.</span>
+<span class="sd">    :param entry_count: Number of validated entries.</span>
+<span class="sd">    :param total_uncompressed_size: Combined uncompressed file size.</span>
+<span class="sd">    :param model_description_size: Model-description byte size.</span>
+<span class="sd">    :param platforms: Sorted binary platform folder names.</span>
+<span class="sd">    :param binary_entries: Sorted native payload entries.</span>
+<span class="sd">    :param source_entries: Sorted source payload entries.</span>
+<span class="sd">    :param compression_methods: Sorted ZIP compression method identifiers.</span>
+<span class="sd">    :param max_observed_compression_ratio: Largest entry expansion ratio.</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+
+    <span class="vm">__slots__</span> <span class="o">=</span> <span class="p">(</span>
+        <span class="s2">&quot;path&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;source_kind&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;sha256&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;model_description_sha256&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;source_size&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;entry_count&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;total_uncompressed_size&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;model_description_size&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;platforms&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;binary_entries&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;source_entries&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;compression_methods&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;max_observed_compression_ratio&quot;</span><span class="p">,</span>
+    <span class="p">)</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span>
+        <span class="bp">self</span><span class="p">,</span>
+        <span class="n">path</span><span class="p">:</span> <span class="n">Path</span><span class="p">,</span>
+        <span class="n">source_kind</span><span class="p">:</span> <span class="n">FmuSourceKind</span><span class="p">,</span>
+        <span class="n">sha256_digest</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span>
+        <span class="n">model_description_sha256</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span>
+        <span class="n">source_size</span><span class="p">:</span> <span class="nb">int</span><span class="p">,</span>
+        <span class="n">entry_count</span><span class="p">:</span> <span class="nb">int</span><span class="p">,</span>
+        <span class="n">total_uncompressed_size</span><span class="p">:</span> <span class="nb">int</span><span class="p">,</span>
+        <span class="n">model_description_size</span><span class="p">:</span> <span class="nb">int</span><span class="p">,</span>
+        <span class="n">platforms</span><span class="p">:</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="o">...</span><span class="p">],</span>
+        <span class="n">binary_entries</span><span class="p">:</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="o">...</span><span class="p">],</span>
+        <span class="n">source_entries</span><span class="p">:</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="o">...</span><span class="p">],</span>
+        <span class="n">compression_methods</span><span class="p">:</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">int</span><span class="p">,</span> <span class="o">...</span><span class="p">],</span>
+        <span class="n">max_observed_compression_ratio</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span>
+    <span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;Store one observed inspection receipt.</span>
+
+<span class="sd">        :param path: Resolved inspected source path.</span>
+<span class="sd">        :param source_kind: ZIP or extracted-directory source kind.</span>
+<span class="sd">        :param sha256_digest: Digest of the observed source payload.</span>
+<span class="sd">        :param model_description_sha256: Model-description digest.</span>
+<span class="sd">        :param source_size: Compressed or directory source size.</span>
+<span class="sd">        :param entry_count: Number of validated entries.</span>
+<span class="sd">        :param total_uncompressed_size: Combined payload size.</span>
+<span class="sd">        :param model_description_size: Model-description size.</span>
+<span class="sd">        :param platforms: Sorted platform names.</span>
+<span class="sd">        :param binary_entries: Sorted binary entries.</span>
+<span class="sd">        :param source_entries: Sorted source entries.</span>
+<span class="sd">        :param compression_methods: Sorted compression methods.</span>
+<span class="sd">        :param max_observed_compression_ratio: Largest expansion ratio.</span>
+<span class="sd">        :return: None.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+
+        <span class="bp">self</span><span class="o">.</span><span class="n">path</span><span class="p">:</span> <span class="n">Path</span> <span class="o">=</span> <span class="n">path</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">source_kind</span><span class="p">:</span> <span class="n">FmuSourceKind</span> <span class="o">=</span> <span class="n">source_kind</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">sha256</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="n">sha256_digest</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">model_description_sha256</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="n">model_description_sha256</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">source_size</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="n">source_size</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">entry_count</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="n">entry_count</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">total_uncompressed_size</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="n">total_uncompressed_size</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">model_description_size</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="n">model_description_size</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">platforms</span><span class="p">:</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="o">...</span><span class="p">]</span> <span class="o">=</span> <span class="n">platforms</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">binary_entries</span><span class="p">:</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="o">...</span><span class="p">]</span> <span class="o">=</span> <span class="n">binary_entries</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">source_entries</span><span class="p">:</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="o">...</span><span class="p">]</span> <span class="o">=</span> <span class="n">source_entries</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">compression_methods</span><span class="p">:</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">int</span><span class="p">,</span> <span class="o">...</span><span class="p">]</span> <span class="o">=</span> <span class="n">compression_methods</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">max_observed_compression_ratio</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="n">max_observed_compression_ratio</span>
+
+<div class="viewcode-block" id="FmuInspectionReceipt.has_same_source_content">
+<a class="viewcode-back" href="../../../../../rst_source/api/auto/VeraGridEngine.IO.fmu.Elements.html#VeraGridEngine.IO.fmu.Elements.inspection.FmuInspectionReceipt.has_same_source_content">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">has_same_source_content</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">other</span><span class="p">:</span> <span class="s2">&quot;FmuInspectionReceipt&quot;</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">bool</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;Return whether another receipt identifies the same source content.</span>
+
+<span class="sd">        Source paths are intentionally excluded because a private staging copy</span>
+<span class="sd">        has a different location. The source kind and SHA-256 digest define the</span>
+<span class="sd">        representation identity; size is retained as an explicit diagnostic</span>
+<span class="sd">        guard for bounded copy operations.</span>
+
+<span class="sd">        :param other: Receipt to compare with this observed source.</span>
+<span class="sd">        :return: ``True`` when kind, digest, and exact source size match.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+
+        <span class="n">matches</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="p">(</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">source_kind</span> <span class="o">==</span> <span class="n">other</span><span class="o">.</span><span class="n">source_kind</span>
+            <span class="ow">and</span> <span class="bp">self</span><span class="o">.</span><span class="n">sha256</span> <span class="o">==</span> <span class="n">other</span><span class="o">.</span><span class="n">sha256</span>
+            <span class="ow">and</span> <span class="bp">self</span><span class="o">.</span><span class="n">source_size</span> <span class="o">==</span> <span class="n">other</span><span class="o">.</span><span class="n">source_size</span>
+        <span class="p">)</span>
+        <span class="k">return</span> <span class="n">matches</span></div>
+
+
+<div class="viewcode-block" id="FmuInspectionReceipt.get_contains_native_code">
+<a class="viewcode-back" href="../../../../../rst_source/api/auto/VeraGridEngine.IO.fmu.Elements.html#VeraGridEngine.IO.fmu.Elements.inspection.FmuInspectionReceipt.get_contains_native_code">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">get_contains_native_code</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">bool</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;Return whether the inspected FMU carries native code.</span>
+
+<span class="sd">        :return: ``True`` when at least one binary payload exists.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+
+        <span class="k">return</span> <span class="nb">len</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">binary_entries</span><span class="p">)</span> <span class="o">&gt;</span> <span class="mi">0</span></div>
+
+
+<div class="viewcode-block" id="FmuInspectionReceipt.get_contains_source_code">
+<a class="viewcode-back" href="../../../../../rst_source/api/auto/VeraGridEngine.IO.fmu.Elements.html#VeraGridEngine.IO.fmu.Elements.inspection.FmuInspectionReceipt.get_contains_source_code">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">get_contains_source_code</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">bool</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;Return whether the inspected FMU carries source code.</span>
+
+<span class="sd">        :return: ``True`` when at least one source payload exists.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+
+        <span class="k">return</span> <span class="nb">len</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">source_entries</span><span class="p">)</span> <span class="o">&gt;</span> <span class="mi">0</span></div>
+</div>
+
+
+
+<div class="viewcode-block" id="FmuInspectionResult">
+<a class="viewcode-back" href="../../../../../rst_source/api/auto/VeraGridEngine.IO.fmu.Elements.html#VeraGridEngine.IO.fmu.Elements.inspection.FmuInspectionResult">[docs]</a>
+<span class="k">class</span><span class="w"> </span><span class="nc">FmuInspectionResult</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Return inspected XML bytes together with their inspection receipt.</span>
+
+<span class="sd">    :param model_description_xml: Validated model-description bytes.</span>
+<span class="sd">    :param receipt: Receipt describing the observed source bytes.</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+
+    <span class="vm">__slots__</span> <span class="o">=</span> <span class="p">(</span><span class="s2">&quot;model_description_xml&quot;</span><span class="p">,</span> <span class="s2">&quot;receipt&quot;</span><span class="p">)</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span>
+        <span class="bp">self</span><span class="p">,</span>
+        <span class="n">model_description_xml</span><span class="p">:</span> <span class="nb">bytes</span><span class="p">,</span>
+        <span class="n">receipt</span><span class="p">:</span> <span class="n">FmuInspectionReceipt</span><span class="p">,</span>
+    <span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;Store one completed inspection result.</span>
+
+<span class="sd">        :param model_description_xml: Validated model-description bytes.</span>
+<span class="sd">        :param receipt: Receipt describing the observed source bytes.</span>
+<span class="sd">        :return: None.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+
+        <span class="bp">self</span><span class="o">.</span><span class="n">model_description_xml</span><span class="p">:</span> <span class="nb">bytes</span> <span class="o">=</span> <span class="n">model_description_xml</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">receipt</span><span class="p">:</span> <span class="n">FmuInspectionReceipt</span> <span class="o">=</span> <span class="n">receipt</span></div>
+
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_is_windows_reserved_name</span><span class="p">(</span><span class="n">stem</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">bool</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Return whether a case-folded path stem is reserved on Windows.</span>
+
+<span class="sd">    :param stem: Case-folded component stem without its extension.</span>
+<span class="sd">    :return: ``True`` when Windows cannot represent the component portably.</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+
+    <span class="k">if</span> <span class="n">stem</span> <span class="o">==</span> <span class="s2">&quot;aux&quot;</span> <span class="ow">or</span> <span class="n">stem</span> <span class="o">==</span> <span class="s2">&quot;con&quot;</span> <span class="ow">or</span> <span class="n">stem</span> <span class="o">==</span> <span class="s2">&quot;nul&quot;</span> <span class="ow">or</span> <span class="n">stem</span> <span class="o">==</span> <span class="s2">&quot;prn&quot;</span><span class="p">:</span>
+        <span class="n">reserved</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">True</span>
+    <span class="k">elif</span> <span class="nb">len</span><span class="p">(</span><span class="n">stem</span><span class="p">)</span> <span class="o">==</span> <span class="mi">4</span> <span class="ow">and</span> <span class="p">(</span><span class="n">stem</span><span class="o">.</span><span class="n">startswith</span><span class="p">(</span><span class="s2">&quot;com&quot;</span><span class="p">)</span> <span class="ow">or</span> <span class="n">stem</span><span class="o">.</span><span class="n">startswith</span><span class="p">(</span><span class="s2">&quot;lpt&quot;</span><span class="p">)):</span>
+        <span class="n">suffix</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="n">stem</span><span class="p">[</span><span class="mi">3</span><span class="p">]</span>
+        <span class="n">reserved</span> <span class="o">=</span> <span class="n">suffix</span> <span class="o">&gt;=</span> <span class="s2">&quot;1&quot;</span> <span class="ow">and</span> <span class="n">suffix</span> <span class="o">&lt;=</span> <span class="s2">&quot;9&quot;</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="n">reserved</span> <span class="o">=</span> <span class="kc">False</span>
+    <span class="k">return</span> <span class="n">reserved</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_portable_entry_name</span><span class="p">(</span><span class="n">raw_name</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">policy</span><span class="p">:</span> <span class="n">FmuArchiveInspectionPolicy</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Validate one archive-relative path and return its NFC form.</span>
+
+<span class="sd">    :param raw_name: Entry name supplied by the ZIP or directory.</span>
+<span class="sd">    :param policy: Finite inspection limits.</span>
+<span class="sd">    :return: Portable NFC-normalized relative path.</span>
+<span class="sd">    :raises ValueError: If the entry cannot be represented safely.</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+
+    <span class="k">if</span> <span class="s2">&quot;</span><span class="se">\x00</span><span class="s2">&quot;</span> <span class="ow">in</span> <span class="n">raw_name</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">&quot;FMU entry names must not contain NUL bytes&quot;</span><span class="p">)</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="k">pass</span>
+    <span class="k">if</span> <span class="s2">&quot;</span><span class="se">\\</span><span class="s2">&quot;</span> <span class="ow">in</span> <span class="n">raw_name</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;FMU entry uses a non-portable path separator: </span><span class="si">{</span><span class="n">raw_name</span><span class="si">!r}</span><span class="s2">&quot;</span><span class="p">)</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="k">pass</span>
+
+    <span class="n">normalized_name</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="n">unicodedata</span><span class="o">.</span><span class="n">normalize</span><span class="p">(</span><span class="s2">&quot;NFC&quot;</span><span class="p">,</span> <span class="n">raw_name</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">normalized_name</span><span class="o">.</span><span class="n">endswith</span><span class="p">(</span><span class="s2">&quot;/&quot;</span><span class="p">):</span>
+        <span class="n">comparable_name</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="n">normalized_name</span><span class="p">[:</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="n">comparable_name</span> <span class="o">=</span> <span class="n">normalized_name</span>
+    <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">comparable_name</span><span class="p">)</span> <span class="o">&gt;</span> <span class="mi">0</span> <span class="ow">and</span> <span class="nb">len</span><span class="p">(</span><span class="n">comparable_name</span><span class="p">)</span> <span class="o">&lt;=</span> <span class="n">policy</span><span class="o">.</span><span class="n">max_path_length</span><span class="p">:</span>
+        <span class="k">pass</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;FMU entry path length is invalid: </span><span class="si">{</span><span class="n">raw_name</span><span class="si">!r}</span><span class="s2">&quot;</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">comparable_name</span><span class="o">.</span><span class="n">startswith</span><span class="p">(</span><span class="s2">&quot;/&quot;</span><span class="p">):</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;FMU entry path must be relative: </span><span class="si">{</span><span class="n">raw_name</span><span class="si">!r}</span><span class="s2">&quot;</span><span class="p">)</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="k">pass</span>
+
+    <span class="n">portable_path</span><span class="p">:</span> <span class="n">PurePosixPath</span> <span class="o">=</span> <span class="n">PurePosixPath</span><span class="p">(</span><span class="n">comparable_name</span><span class="p">)</span>
+    <span class="n">parts</span><span class="p">:</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="o">...</span><span class="p">]</span> <span class="o">=</span> <span class="n">portable_path</span><span class="o">.</span><span class="n">parts</span>
+    <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">parts</span><span class="p">)</span> <span class="o">&gt;</span> <span class="mi">0</span> <span class="ow">and</span> <span class="nb">len</span><span class="p">(</span><span class="n">parts</span><span class="p">)</span> <span class="o">&lt;=</span> <span class="n">policy</span><span class="o">.</span><span class="n">max_path_depth</span><span class="p">:</span>
+        <span class="k">pass</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;FMU entry path depth exceeds the inspection policy: </span><span class="si">{</span><span class="n">raw_name</span><span class="si">!r}</span><span class="s2">&quot;</span><span class="p">)</span>
+    <span class="k">if</span> <span class="s2">&quot;/&quot;</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">parts</span><span class="p">)</span> <span class="o">==</span> <span class="n">comparable_name</span><span class="p">:</span>
+        <span class="k">pass</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;FMU entry path is not normalized: </span><span class="si">{</span><span class="n">raw_name</span><span class="si">!r}</span><span class="s2">&quot;</span><span class="p">)</span>
+
+    <span class="n">part</span><span class="p">:</span> <span class="nb">str</span>
+    <span class="k">for</span> <span class="n">part</span> <span class="ow">in</span> <span class="n">parts</span><span class="p">:</span>
+        <span class="k">if</span> <span class="n">part</span> <span class="o">==</span> <span class="s2">&quot;&quot;</span> <span class="ow">or</span> <span class="n">part</span> <span class="o">==</span> <span class="s2">&quot;.&quot;</span> <span class="ow">or</span> <span class="n">part</span> <span class="o">==</span> <span class="s2">&quot;..&quot;</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;FMU entry path is not normalized: </span><span class="si">{</span><span class="n">raw_name</span><span class="si">!r}</span><span class="s2">&quot;</span><span class="p">)</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="k">pass</span>
+        <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">part</span><span class="p">)</span> <span class="o">&lt;=</span> <span class="mi">255</span> <span class="ow">and</span> <span class="ow">not</span> <span class="n">part</span><span class="o">.</span><span class="n">endswith</span><span class="p">((</span><span class="s2">&quot; &quot;</span><span class="p">,</span> <span class="s2">&quot;.&quot;</span><span class="p">)):</span>
+            <span class="k">pass</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;FMU entry has a non-portable component: </span><span class="si">{</span><span class="n">raw_name</span><span class="si">!r}</span><span class="s2">&quot;</span><span class="p">)</span>
+        <span class="n">contains_control_character</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">False</span>
+        <span class="n">contains_windows_reserved_character</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">False</span>
+        <span class="n">character</span><span class="p">:</span> <span class="nb">str</span>
+        <span class="k">for</span> <span class="n">character</span> <span class="ow">in</span> <span class="n">part</span><span class="p">:</span>
+            <span class="k">if</span> <span class="nb">ord</span><span class="p">(</span><span class="n">character</span><span class="p">)</span> <span class="o">&lt;</span> <span class="mi">32</span><span class="p">:</span>
+                <span class="n">contains_control_character</span> <span class="o">=</span> <span class="kc">True</span>
+            <span class="k">else</span><span class="p">:</span>
+                <span class="k">pass</span>
+            <span class="k">if</span> <span class="n">character</span> <span class="ow">in</span> <span class="s1">&#39;&lt;&gt;&quot;|?*:&#39;</span><span class="p">:</span>
+                <span class="n">contains_windows_reserved_character</span> <span class="o">=</span> <span class="kc">True</span>
+            <span class="k">else</span><span class="p">:</span>
+                <span class="k">pass</span>
+        <span class="k">if</span> <span class="n">contains_windows_reserved_character</span> <span class="ow">or</span> <span class="n">contains_control_character</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;FMU entry has a non-portable component: </span><span class="si">{</span><span class="n">raw_name</span><span class="si">!r}</span><span class="s2">&quot;</span><span class="p">)</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="k">pass</span>
+        <span class="n">reserved_stem</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="n">part</span><span class="o">.</span><span class="n">split</span><span class="p">(</span><span class="s2">&quot;.&quot;</span><span class="p">,</span> <span class="n">maxsplit</span><span class="o">=</span><span class="mi">1</span><span class="p">)[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">casefold</span><span class="p">()</span>
+        <span class="k">if</span> <span class="n">_is_windows_reserved_name</span><span class="p">(</span><span class="n">reserved_stem</span><span class="p">):</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;FMU entry uses a reserved path component: </span><span class="si">{</span><span class="n">raw_name</span><span class="si">!r}</span><span class="s2">&quot;</span><span class="p">)</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="k">pass</span>
+
+    <span class="k">return</span> <span class="n">comparable_name</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_classify_payload</span><span class="p">(</span>
+    <span class="n">entry_name</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span>
+    <span class="n">platforms</span><span class="p">:</span> <span class="nb">set</span><span class="p">[</span><span class="nb">str</span><span class="p">],</span>
+    <span class="n">binary_entries</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">str</span><span class="p">],</span>
+    <span class="n">source_entries</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">str</span><span class="p">],</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Classify one portable file entry without executing its content.</span>
+
+<span class="sd">    :param entry_name: Validated portable file path.</span>
+<span class="sd">    :param platforms: Mutable platform-name accumulator.</span>
+<span class="sd">    :param binary_entries: Mutable binary-entry accumulator.</span>
+<span class="sd">    :param source_entries: Mutable source-entry accumulator.</span>
+<span class="sd">    :return: None.</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+
+    <span class="n">parts</span><span class="p">:</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="o">...</span><span class="p">]</span> <span class="o">=</span> <span class="n">PurePosixPath</span><span class="p">(</span><span class="n">entry_name</span><span class="p">)</span><span class="o">.</span><span class="n">parts</span>
+    <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">parts</span><span class="p">)</span> <span class="o">&gt;=</span> <span class="mi">3</span> <span class="ow">and</span> <span class="n">parts</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="o">==</span> <span class="s2">&quot;binaries&quot;</span><span class="p">:</span>
+        <span class="n">binary_entries</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">entry_name</span><span class="p">)</span>
+        <span class="n">platforms</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">parts</span><span class="p">[</span><span class="mi">1</span><span class="p">])</span>
+    <span class="k">elif</span> <span class="nb">len</span><span class="p">(</span><span class="n">parts</span><span class="p">)</span> <span class="o">&gt;=</span> <span class="mi">2</span> <span class="ow">and</span> <span class="n">parts</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="o">==</span> <span class="s2">&quot;sources&quot;</span><span class="p">:</span>
+        <span class="n">source_entries</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">entry_name</span><span class="p">)</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="k">pass</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_register_archive_path</span><span class="p">(</span>
+    <span class="n">entry_name</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span>
+    <span class="n">is_directory</span><span class="p">:</span> <span class="nb">bool</span><span class="p">,</span>
+    <span class="n">seen_names</span><span class="p">:</span> <span class="nb">set</span><span class="p">[</span><span class="nb">str</span><span class="p">],</span>
+    <span class="n">file_names</span><span class="p">:</span> <span class="nb">set</span><span class="p">[</span><span class="nb">str</span><span class="p">],</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Register one portable ZIP path and reject ambiguous file trees.</span>
+
+<span class="sd">    :param entry_name: Validated portable ZIP entry name.</span>
+<span class="sd">    :param is_directory: Whether the entry represents a directory.</span>
+<span class="sd">    :param seen_names: Case-folded paths already registered.</span>
+<span class="sd">    :param file_names: Case-folded file paths already registered.</span>
+<span class="sd">    :return: None.</span>
+<span class="sd">    :raises ValueError: If the path duplicates or conflicts with a file.</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+
+    <span class="n">portable_key</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="n">entry_name</span><span class="o">.</span><span class="n">casefold</span><span class="p">()</span>
+    <span class="k">if</span> <span class="n">portable_key</span> <span class="ow">in</span> <span class="n">seen_names</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span>
+            <span class="sa">f</span><span class="s2">&quot;FMU archive contains a duplicate portable path: </span><span class="si">{</span><span class="n">entry_name</span><span class="si">!r}</span><span class="s2">&quot;</span>
+        <span class="p">)</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="k">pass</span>
+
+    <span class="n">parts</span><span class="p">:</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="o">...</span><span class="p">]</span> <span class="o">=</span> <span class="n">PurePosixPath</span><span class="p">(</span><span class="n">portable_key</span><span class="p">)</span><span class="o">.</span><span class="n">parts</span>
+    <span class="n">part_index</span><span class="p">:</span> <span class="nb">int</span>
+    <span class="k">for</span> <span class="n">part_index</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="nb">len</span><span class="p">(</span><span class="n">parts</span><span class="p">)):</span>
+        <span class="n">ancestor</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">&quot;/&quot;</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">parts</span><span class="p">[:</span><span class="n">part_index</span><span class="p">])</span>
+        <span class="k">if</span> <span class="n">ancestor</span> <span class="ow">in</span> <span class="n">file_names</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span>
+                <span class="sa">f</span><span class="s2">&quot;FMU archive path has a file ancestor: </span><span class="si">{</span><span class="n">entry_name</span><span class="si">!r}</span><span class="s2">&quot;</span>
+            <span class="p">)</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="k">pass</span>
+
+    <span class="k">if</span> <span class="n">is_directory</span><span class="p">:</span>
+        <span class="k">pass</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="n">descendant_prefix</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="n">portable_key</span> <span class="o">+</span> <span class="s2">&quot;/&quot;</span>
+        <span class="n">registered_name</span><span class="p">:</span> <span class="nb">str</span>
+        <span class="k">for</span> <span class="n">registered_name</span> <span class="ow">in</span> <span class="n">seen_names</span><span class="p">:</span>
+            <span class="k">if</span> <span class="n">registered_name</span><span class="o">.</span><span class="n">startswith</span><span class="p">(</span><span class="n">descendant_prefix</span><span class="p">):</span>
+                <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span>
+                    <span class="sa">f</span><span class="s2">&quot;FMU archive file conflicts with an existing path: </span><span class="si">{</span><span class="n">entry_name</span><span class="si">!r}</span><span class="s2">&quot;</span>
+                <span class="p">)</span>
+            <span class="k">else</span><span class="p">:</span>
+                <span class="k">pass</span>
+        <span class="n">file_names</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">portable_key</span><span class="p">)</span>
+    <span class="n">seen_names</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">portable_key</span><span class="p">)</span>
+
+
+<div class="viewcode-block" id="validate_fmu_zip_entry">
+<a class="viewcode-back" href="../../../../../rst_source/api/auto/VeraGridEngine.IO.fmu.Elements.html#VeraGridEngine.IO.fmu.Elements.inspection.validate_fmu_zip_entry">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">validate_fmu_zip_entry</span><span class="p">(</span>
+    <span class="n">info</span><span class="p">:</span> <span class="n">zipfile</span><span class="o">.</span><span class="n">ZipInfo</span><span class="p">,</span>
+    <span class="n">policy</span><span class="p">:</span> <span class="n">FmuArchiveInspectionPolicy</span><span class="p">,</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Validate one ZIP entry and return its portable relative name.</span>
+
+<span class="sd">    :param info: ZIP central-directory entry.</span>
+<span class="sd">    :param policy: Finite inspection limits.</span>
+<span class="sd">    :return: Validated portable entry name.</span>
+<span class="sd">    :raises ValueError: If encryption, compression, or file type is unsafe.</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+
+    <span class="c1"># ``zipfile`` normalizes backslashes in ``filename`` on Windows, while</span>
+    <span class="c1"># ``orig_filename`` retains the central-directory spelling. Validate the</span>
+    <span class="c1"># original spelling so safety does not depend on the inspection host.</span>
+    <span class="n">entry_name</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="n">_portable_entry_name</span><span class="p">(</span><span class="n">info</span><span class="o">.</span><span class="n">orig_filename</span><span class="p">,</span> <span class="n">policy</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">info</span><span class="o">.</span><span class="n">flag_bits</span> <span class="o">&amp;</span> <span class="mh">0x1</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Encrypted FMU entries are not accepted: </span><span class="si">{</span><span class="n">entry_name</span><span class="si">!r}</span><span class="s2">&quot;</span><span class="p">)</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="k">pass</span>
+    <span class="k">if</span> <span class="n">info</span><span class="o">.</span><span class="n">compress_type</span> <span class="o">==</span> <span class="n">zipfile</span><span class="o">.</span><span class="n">ZIP_STORED</span> <span class="ow">or</span> <span class="n">info</span><span class="o">.</span><span class="n">compress_type</span> <span class="o">==</span> <span class="n">zipfile</span><span class="o">.</span><span class="n">ZIP_DEFLATED</span><span class="p">:</span>
+        <span class="k">pass</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span>
+            <span class="sa">f</span><span class="s2">&quot;Unsupported ZIP compression method </span><span class="si">{</span><span class="n">info</span><span class="o">.</span><span class="n">compress_type</span><span class="si">}</span><span class="s2"> for </span><span class="si">{</span><span class="n">entry_name</span><span class="si">!r}</span><span class="s2">&quot;</span>
+        <span class="p">)</span>
+
+    <span class="n">unix_mode</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="p">(</span><span class="n">info</span><span class="o">.</span><span class="n">external_attr</span> <span class="o">&gt;&gt;</span> <span class="mi">16</span><span class="p">)</span> <span class="o">&amp;</span> <span class="mh">0xFFFF</span>
+    <span class="n">file_type</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="n">stat</span><span class="o">.</span><span class="n">S_IFMT</span><span class="p">(</span><span class="n">unix_mode</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">file_type</span> <span class="o">==</span> <span class="n">stat</span><span class="o">.</span><span class="n">S_IFLNK</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;FMU archive links are not accepted: </span><span class="si">{</span><span class="n">entry_name</span><span class="si">!r}</span><span class="s2">&quot;</span><span class="p">)</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="k">pass</span>
+    <span class="k">if</span> <span class="n">file_type</span> <span class="o">==</span> <span class="mi">0</span> <span class="ow">or</span> <span class="n">file_type</span> <span class="o">==</span> <span class="n">stat</span><span class="o">.</span><span class="n">S_IFREG</span> <span class="ow">or</span> <span class="n">file_type</span> <span class="o">==</span> <span class="n">stat</span><span class="o">.</span><span class="n">S_IFDIR</span><span class="p">:</span>
+        <span class="k">pass</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;FMU archive special files are not accepted: </span><span class="si">{</span><span class="n">entry_name</span><span class="si">!r}</span><span class="s2">&quot;</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">file_type</span> <span class="o">==</span> <span class="n">stat</span><span class="o">.</span><span class="n">S_IFDIR</span> <span class="ow">and</span> <span class="ow">not</span> <span class="n">info</span><span class="o">.</span><span class="n">is_dir</span><span class="p">():</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span>
+            <span class="sa">f</span><span class="s2">&quot;FMU archive directory metadata conflicts with its path: </span><span class="si">{</span><span class="n">entry_name</span><span class="si">!r}</span><span class="s2">&quot;</span>
+        <span class="p">)</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="k">pass</span>
+    <span class="k">if</span> <span class="n">file_type</span> <span class="o">==</span> <span class="n">stat</span><span class="o">.</span><span class="n">S_IFREG</span> <span class="ow">and</span> <span class="n">info</span><span class="o">.</span><span class="n">is_dir</span><span class="p">():</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span>
+            <span class="sa">f</span><span class="s2">&quot;FMU archive file metadata conflicts with its path: </span><span class="si">{</span><span class="n">entry_name</span><span class="si">!r}</span><span class="s2">&quot;</span>
+        <span class="p">)</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="k">pass</span>
+    <span class="k">return</span> <span class="n">entry_name</span></div>
+
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_read_limited</span><span class="p">(</span>
+    <span class="n">stream</span><span class="p">:</span> <span class="n">BinaryIO</span><span class="p">,</span>
+    <span class="n">limit</span><span class="p">:</span> <span class="nb">int</span><span class="p">,</span>
+    <span class="n">chunk_size</span><span class="p">:</span> <span class="nb">int</span><span class="p">,</span>
+    <span class="n">entry_name</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">bytes</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Read one stream while enforcing an actual byte limit.</span>
+
+<span class="sd">    :param stream: Binary payload stream.</span>
+<span class="sd">    :param limit: Maximum permitted bytes.</span>
+<span class="sd">    :param chunk_size: Maximum bytes requested per read.</span>
+<span class="sd">    :param entry_name: Entry name used in validation errors.</span>
+<span class="sd">    :return: Complete payload bytes.</span>
+<span class="sd">    :raises ValueError: If the stream exceeds its byte limit.</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+
+    <span class="n">chunks</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">bytes</span><span class="p">]</span> <span class="o">=</span> <span class="nb">list</span><span class="p">()</span>
+    <span class="n">total</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">0</span>
+    <span class="n">reading</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">True</span>
+    <span class="k">while</span> <span class="n">reading</span><span class="p">:</span>
+        <span class="n">chunk</span><span class="p">:</span> <span class="nb">bytes</span> <span class="o">=</span> <span class="n">stream</span><span class="o">.</span><span class="n">read</span><span class="p">(</span><span class="nb">min</span><span class="p">(</span><span class="n">chunk_size</span><span class="p">,</span> <span class="n">limit</span> <span class="o">+</span> <span class="mi">1</span> <span class="o">-</span> <span class="n">total</span><span class="p">))</span>
+        <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">chunk</span><span class="p">)</span> <span class="o">==</span> <span class="mi">0</span><span class="p">:</span>
+            <span class="n">reading</span> <span class="o">=</span> <span class="kc">False</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="n">chunks</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">chunk</span><span class="p">)</span>
+            <span class="n">total</span> <span class="o">+=</span> <span class="nb">len</span><span class="p">(</span><span class="n">chunk</span><span class="p">)</span>
+            <span class="k">if</span> <span class="n">total</span> <span class="o">&lt;=</span> <span class="n">limit</span><span class="p">:</span>
+                <span class="k">pass</span>
+            <span class="k">else</span><span class="p">:</span>
+                <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;FMU entry exceeds the inspection byte limit: </span><span class="si">{</span><span class="n">entry_name</span><span class="si">!r}</span><span class="s2">&quot;</span><span class="p">)</span>
+    <span class="k">return</span> <span class="sa">b</span><span class="s2">&quot;&quot;</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">chunks</span><span class="p">)</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_drain_limited</span><span class="p">(</span>
+    <span class="n">stream</span><span class="p">:</span> <span class="n">BinaryIO</span><span class="p">,</span>
+    <span class="n">limit</span><span class="p">:</span> <span class="nb">int</span><span class="p">,</span>
+    <span class="n">chunk_size</span><span class="p">:</span> <span class="nb">int</span><span class="p">,</span>
+    <span class="n">entry_name</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">int</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Consume one stream while enforcing an actual byte limit.</span>
+
+<span class="sd">    :param stream: Binary payload stream.</span>
+<span class="sd">    :param limit: Maximum permitted bytes.</span>
+<span class="sd">    :param chunk_size: Maximum bytes requested per read.</span>
+<span class="sd">    :param entry_name: Entry name used in validation errors.</span>
+<span class="sd">    :return: Number of bytes consumed.</span>
+<span class="sd">    :raises ValueError: If the stream exceeds its byte limit.</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+
+    <span class="n">total</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">0</span>
+    <span class="n">reading</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">True</span>
+    <span class="k">while</span> <span class="n">reading</span><span class="p">:</span>
+        <span class="n">chunk</span><span class="p">:</span> <span class="nb">bytes</span> <span class="o">=</span> <span class="n">stream</span><span class="o">.</span><span class="n">read</span><span class="p">(</span><span class="nb">min</span><span class="p">(</span><span class="n">chunk_size</span><span class="p">,</span> <span class="n">limit</span> <span class="o">+</span> <span class="mi">1</span> <span class="o">-</span> <span class="n">total</span><span class="p">))</span>
+        <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">chunk</span><span class="p">)</span> <span class="o">==</span> <span class="mi">0</span><span class="p">:</span>
+            <span class="n">reading</span> <span class="o">=</span> <span class="kc">False</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="n">total</span> <span class="o">+=</span> <span class="nb">len</span><span class="p">(</span><span class="n">chunk</span><span class="p">)</span>
+            <span class="k">if</span> <span class="n">total</span> <span class="o">&lt;=</span> <span class="n">limit</span><span class="p">:</span>
+                <span class="k">pass</span>
+            <span class="k">else</span><span class="p">:</span>
+                <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;FMU entry exceeds the inspection byte limit: </span><span class="si">{</span><span class="n">entry_name</span><span class="si">!r}</span><span class="s2">&quot;</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">total</span>
+
+
+<div class="viewcode-block" id="hash_fmu_stream">
+<a class="viewcode-back" href="../../../../../rst_source/api/auto/VeraGridEngine.IO.fmu.Elements.html#VeraGridEngine.IO.fmu.Elements.inspection.hash_fmu_stream">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">hash_fmu_stream</span><span class="p">(</span>
+    <span class="n">stream</span><span class="p">:</span> <span class="n">BinaryIO</span><span class="p">,</span>
+    <span class="n">source_name</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span>
+    <span class="n">limit</span><span class="p">:</span> <span class="nb">int</span><span class="p">,</span>
+    <span class="n">chunk_size</span><span class="p">:</span> <span class="nb">int</span><span class="p">,</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">int</span><span class="p">]:</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Hash one seekable source stream with a hard byte limit.</span>
+
+<span class="sd">    :param stream: Open source stream positioned at its beginning.</span>
+<span class="sd">    :param source_name: Source name used in validation errors.</span>
+<span class="sd">    :param limit: Maximum permitted bytes.</span>
+<span class="sd">    :param chunk_size: Maximum bytes requested per read.</span>
+<span class="sd">    :return: Hexadecimal digest and bytes consumed.</span>
+<span class="sd">    :raises ValueError: If the stream exceeds its byte limit.</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+
+    <span class="n">digest</span> <span class="o">=</span> <span class="n">hashlib</span><span class="o">.</span><span class="n">sha256</span><span class="p">()</span>
+    <span class="n">total</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">0</span>
+    <span class="n">reading</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">True</span>
+    <span class="k">while</span> <span class="n">reading</span><span class="p">:</span>
+        <span class="n">chunk</span><span class="p">:</span> <span class="nb">bytes</span> <span class="o">=</span> <span class="n">stream</span><span class="o">.</span><span class="n">read</span><span class="p">(</span><span class="nb">min</span><span class="p">(</span><span class="n">chunk_size</span><span class="p">,</span> <span class="n">limit</span> <span class="o">+</span> <span class="mi">1</span> <span class="o">-</span> <span class="n">total</span><span class="p">))</span>
+        <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">chunk</span><span class="p">)</span> <span class="o">==</span> <span class="mi">0</span><span class="p">:</span>
+            <span class="n">reading</span> <span class="o">=</span> <span class="kc">False</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="n">total</span> <span class="o">+=</span> <span class="nb">len</span><span class="p">(</span><span class="n">chunk</span><span class="p">)</span>
+            <span class="k">if</span> <span class="n">total</span> <span class="o">&lt;=</span> <span class="n">limit</span><span class="p">:</span>
+                <span class="n">digest</span><span class="o">.</span><span class="n">update</span><span class="p">(</span><span class="n">chunk</span><span class="p">)</span>
+            <span class="k">else</span><span class="p">:</span>
+                <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span>
+                    <span class="sa">f</span><span class="s2">&quot;FMU source exceeds the inspection byte limit: </span><span class="si">{</span><span class="n">source_name</span><span class="si">}</span><span class="s2">&quot;</span>
+                <span class="p">)</span>
+    <span class="k">return</span> <span class="n">digest</span><span class="o">.</span><span class="n">hexdigest</span><span class="p">(),</span> <span class="n">total</span></div>
+
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_read_exact_at</span><span class="p">(</span>
+    <span class="n">stream</span><span class="p">:</span> <span class="n">BinaryIO</span><span class="p">,</span>
+    <span class="n">offset</span><span class="p">:</span> <span class="nb">int</span><span class="p">,</span>
+    <span class="n">size</span><span class="p">:</span> <span class="nb">int</span><span class="p">,</span>
+    <span class="n">source_name</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">bytes</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Read an exact bounded region from a seekable archive stream.</span>
+
+<span class="sd">    :param stream: Open FMU archive stream.</span>
+<span class="sd">    :param offset: Absolute byte offset to read.</span>
+<span class="sd">    :param size: Exact number of bytes required.</span>
+<span class="sd">    :param source_name: Source name used in validation errors.</span>
+<span class="sd">    :return: Requested archive bytes.</span>
+<span class="sd">    :raises ValueError: If the region lies outside the archive.</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+
+    <span class="k">if</span> <span class="n">offset</span> <span class="o">&gt;=</span> <span class="mi">0</span> <span class="ow">and</span> <span class="n">size</span> <span class="o">&gt;=</span> <span class="mi">0</span><span class="p">:</span>
+        <span class="n">stream</span><span class="o">.</span><span class="n">seek</span><span class="p">(</span><span class="n">offset</span><span class="p">)</span>
+        <span class="n">data</span><span class="p">:</span> <span class="nb">bytes</span> <span class="o">=</span> <span class="n">stream</span><span class="o">.</span><span class="n">read</span><span class="p">(</span><span class="n">size</span><span class="p">)</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Invalid ZIP record offset in </span><span class="si">{</span><span class="n">source_name</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+    <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">data</span><span class="p">)</span> <span class="o">==</span> <span class="n">size</span><span class="p">:</span>
+        <span class="k">pass</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Truncated ZIP record in </span><span class="si">{</span><span class="n">source_name</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">data</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_count_central_directory_entries</span><span class="p">(</span>
+    <span class="n">stream</span><span class="p">:</span> <span class="n">BinaryIO</span><span class="p">,</span>
+    <span class="n">central_directory_offset</span><span class="p">:</span> <span class="nb">int</span><span class="p">,</span>
+    <span class="n">central_directory_size</span><span class="p">:</span> <span class="nb">int</span><span class="p">,</span>
+    <span class="n">policy</span><span class="p">:</span> <span class="n">FmuArchiveInspectionPolicy</span><span class="p">,</span>
+    <span class="n">source_name</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">int</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Count framed central-file headers before ``ZipFile`` allocates objects.</span>
+
+<span class="sd">    Only the fixed 46-byte header and its three variable-length fields are</span>
+<span class="sd">    interpreted. Names, extra records, and comments remain opaque because</span>
+<span class="sd">    semantic ZIP validation still belongs to ``zipfile`` after this bounded</span>
+<span class="sd">    cardinality preflight.</span>
+
+<span class="sd">    :param stream: Open FMU archive stream.</span>
+<span class="sd">    :param central_directory_offset: Actual central-directory byte offset.</span>
+<span class="sd">    :param central_directory_size: Exact central-directory byte size.</span>
+<span class="sd">    :param policy: Finite inspection limits.</span>
+<span class="sd">    :param source_name: Source name used in validation errors.</span>
+<span class="sd">    :return: Number of structurally framed central-file headers.</span>
+<span class="sd">    :raises ValueError: If framing is invalid or has too many entries.</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+
+    <span class="n">current_offset</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="n">central_directory_offset</span>
+    <span class="n">end_offset</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="n">central_directory_offset</span> <span class="o">+</span> <span class="n">central_directory_size</span>
+    <span class="n">entry_count</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">0</span>
+    <span class="k">while</span> <span class="n">current_offset</span> <span class="o">&lt;</span> <span class="n">end_offset</span><span class="p">:</span>
+        <span class="n">header</span><span class="p">:</span> <span class="nb">bytes</span> <span class="o">=</span> <span class="n">_read_exact_at</span><span class="p">(</span><span class="n">stream</span><span class="p">,</span> <span class="n">current_offset</span><span class="p">,</span> <span class="mi">46</span><span class="p">,</span> <span class="n">source_name</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">header</span><span class="p">[:</span><span class="mi">4</span><span class="p">]</span> <span class="o">==</span> <span class="sa">b</span><span class="s2">&quot;PK</span><span class="se">\x01\x02</span><span class="s2">&quot;</span><span class="p">:</span>
+            <span class="k">pass</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span>
+                <span class="sa">f</span><span class="s2">&quot;Invalid ZIP central-file header in </span><span class="si">{</span><span class="n">source_name</span><span class="si">}</span><span class="s2">&quot;</span>
+            <span class="p">)</span>
+        <span class="n">variable_lengths</span><span class="p">:</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">int</span><span class="p">,</span> <span class="nb">int</span><span class="p">,</span> <span class="nb">int</span><span class="p">]</span> <span class="o">=</span> <span class="n">struct</span><span class="o">.</span><span class="n">unpack_from</span><span class="p">(</span><span class="s2">&quot;&lt;3H&quot;</span><span class="p">,</span> <span class="n">header</span><span class="p">,</span> <span class="mi">28</span><span class="p">)</span>
+        <span class="n">record_size</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">46</span> <span class="o">+</span> <span class="nb">sum</span><span class="p">(</span><span class="n">variable_lengths</span><span class="p">)</span>
+        <span class="n">next_offset</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="n">current_offset</span> <span class="o">+</span> <span class="n">record_size</span>
+        <span class="k">if</span> <span class="n">next_offset</span> <span class="o">&lt;=</span> <span class="n">end_offset</span><span class="p">:</span>
+            <span class="k">pass</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span>
+                <span class="sa">f</span><span class="s2">&quot;ZIP central-file header exceeds directory bounds in </span><span class="si">{</span><span class="n">source_name</span><span class="si">}</span><span class="s2">&quot;</span>
+            <span class="p">)</span>
+        <span class="n">entry_count</span> <span class="o">+=</span> <span class="mi">1</span>
+        <span class="k">if</span> <span class="n">entry_count</span> <span class="o">&lt;=</span> <span class="n">policy</span><span class="o">.</span><span class="n">max_entries</span><span class="p">:</span>
+            <span class="n">current_offset</span> <span class="o">=</span> <span class="n">next_offset</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span>
+                <span class="sa">f</span><span class="s2">&quot;FMU archive has more than </span><span class="si">{</span><span class="n">policy</span><span class="o">.</span><span class="n">max_entries</span><span class="si">}</span><span class="s2"> central-file headers&quot;</span>
+            <span class="p">)</span>
+    <span class="k">if</span> <span class="n">current_offset</span> <span class="o">==</span> <span class="n">end_offset</span><span class="p">:</span>
+        <span class="k">pass</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Invalid ZIP central-directory framing in </span><span class="si">{</span><span class="n">source_name</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">entry_count</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_preflight_zip_central_directory</span><span class="p">(</span>
+    <span class="n">stream</span><span class="p">:</span> <span class="n">BinaryIO</span><span class="p">,</span>
+    <span class="n">archive_size</span><span class="p">:</span> <span class="nb">int</span><span class="p">,</span>
+    <span class="n">policy</span><span class="p">:</span> <span class="n">FmuArchiveInspectionPolicy</span><span class="p">,</span>
+    <span class="n">source_name</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">int</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Bound ZIP metadata before ``zipfile`` materializes every entry.</span>
+
+<span class="sd">    Both classic EOCD and ZIP64 EOCD records are read from bounded regions.</span>
+<span class="sd">    The declared entry count and central-directory byte size are rejected</span>
+<span class="sd">    before constructing ``ZipFile``, which prevents metadata-only ZIP bombs</span>
+<span class="sd">    from bypassing the public inspection policy.</span>
+
+<span class="sd">    :param stream: Open FMU archive stream.</span>
+<span class="sd">    :param archive_size: Already bounded archive byte size.</span>
+<span class="sd">    :param policy: Finite inspection limits.</span>
+<span class="sd">    :param source_name: Source name used in validation errors.</span>
+<span class="sd">    :return: Declared number of central-directory entries.</span>
+<span class="sd">    :raises ValueError: If ZIP metadata is malformed or exceeds policy.</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+
+    <span class="k">if</span> <span class="n">archive_size</span> <span class="o">&gt;=</span> <span class="mi">22</span><span class="p">:</span>
+        <span class="n">tail_size</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="nb">min</span><span class="p">(</span><span class="n">archive_size</span><span class="p">,</span> <span class="mi">22</span> <span class="o">+</span> <span class="mi">65535</span><span class="p">)</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;FMU source is too small to be a ZIP archive: </span><span class="si">{</span><span class="n">source_name</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+    <span class="n">tail_offset</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="n">archive_size</span> <span class="o">-</span> <span class="n">tail_size</span>
+    <span class="n">tail</span><span class="p">:</span> <span class="nb">bytes</span> <span class="o">=</span> <span class="n">_read_exact_at</span><span class="p">(</span><span class="n">stream</span><span class="p">,</span> <span class="n">tail_offset</span><span class="p">,</span> <span class="n">tail_size</span><span class="p">,</span> <span class="n">source_name</span><span class="p">)</span>
+
+    <span class="c1"># A ZIP comment may contain the EOCD signature. Search backwards until the</span>
+    <span class="c1"># declared comment length makes the candidate end exactly at end-of-file.</span>
+    <span class="n">signature</span><span class="p">:</span> <span class="nb">bytes</span> <span class="o">=</span> <span class="sa">b</span><span class="s2">&quot;PK</span><span class="se">\x05\x06</span><span class="s2">&quot;</span>
+    <span class="n">search_end</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="nb">len</span><span class="p">(</span><span class="n">tail</span><span class="p">)</span>
+    <span class="n">eocd_index</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="o">-</span><span class="mi">1</span>
+    <span class="n">searching</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">True</span>
+    <span class="k">while</span> <span class="n">searching</span><span class="p">:</span>
+        <span class="n">candidate_index</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="n">tail</span><span class="o">.</span><span class="n">rfind</span><span class="p">(</span><span class="n">signature</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="n">search_end</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">candidate_index</span> <span class="o">&gt;=</span> <span class="mi">0</span><span class="p">:</span>
+            <span class="k">if</span> <span class="n">candidate_index</span> <span class="o">+</span> <span class="mi">22</span> <span class="o">&lt;=</span> <span class="nb">len</span><span class="p">(</span><span class="n">tail</span><span class="p">):</span>
+                <span class="n">candidate_comment_length</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="n">struct</span><span class="o">.</span><span class="n">unpack_from</span><span class="p">(</span>
+                    <span class="s2">&quot;&lt;H&quot;</span><span class="p">,</span>
+                    <span class="n">tail</span><span class="p">,</span>
+                    <span class="n">candidate_index</span> <span class="o">+</span> <span class="mi">20</span><span class="p">,</span>
+                <span class="p">)[</span><span class="mi">0</span><span class="p">]</span>
+                <span class="k">if</span> <span class="n">candidate_index</span> <span class="o">+</span> <span class="mi">22</span> <span class="o">+</span> <span class="n">candidate_comment_length</span> <span class="o">==</span> <span class="nb">len</span><span class="p">(</span><span class="n">tail</span><span class="p">):</span>
+                    <span class="n">eocd_index</span> <span class="o">=</span> <span class="n">candidate_index</span>
+                    <span class="n">searching</span> <span class="o">=</span> <span class="kc">False</span>
+                <span class="k">else</span><span class="p">:</span>
+                    <span class="n">search_end</span> <span class="o">=</span> <span class="n">candidate_index</span>
+            <span class="k">else</span><span class="p">:</span>
+                <span class="n">search_end</span> <span class="o">=</span> <span class="n">candidate_index</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="n">searching</span> <span class="o">=</span> <span class="kc">False</span>
+    <span class="k">if</span> <span class="n">eocd_index</span> <span class="o">&gt;=</span> <span class="mi">0</span><span class="p">:</span>
+        <span class="k">pass</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;FMU source has no valid ZIP end record: </span><span class="si">{</span><span class="n">source_name</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+
+    <span class="n">eocd</span><span class="p">:</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">bytes</span><span class="p">,</span> <span class="nb">int</span><span class="p">,</span> <span class="nb">int</span><span class="p">,</span> <span class="nb">int</span><span class="p">,</span> <span class="nb">int</span><span class="p">,</span> <span class="nb">int</span><span class="p">,</span> <span class="nb">int</span><span class="p">,</span> <span class="nb">int</span><span class="p">]</span> <span class="o">=</span> <span class="n">struct</span><span class="o">.</span><span class="n">unpack_from</span><span class="p">(</span>
+        <span class="s2">&quot;&lt;4s4H2LH&quot;</span><span class="p">,</span>
+        <span class="n">tail</span><span class="p">,</span>
+        <span class="n">eocd_index</span><span class="p">,</span>
+    <span class="p">)</span>
+    <span class="n">disk_number</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="n">eocd</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span>
+    <span class="n">central_directory_disk</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="n">eocd</span><span class="p">[</span><span class="mi">2</span><span class="p">]</span>
+    <span class="n">disk_entry_count</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="n">eocd</span><span class="p">[</span><span class="mi">3</span><span class="p">]</span>
+    <span class="n">entry_count</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="n">eocd</span><span class="p">[</span><span class="mi">4</span><span class="p">]</span>
+    <span class="n">central_directory_size</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="n">eocd</span><span class="p">[</span><span class="mi">5</span><span class="p">]</span>
+    <span class="n">central_directory_offset</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="n">eocd</span><span class="p">[</span><span class="mi">6</span><span class="p">]</span>
+    <span class="n">eocd_absolute_offset</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="n">tail_offset</span> <span class="o">+</span> <span class="n">eocd_index</span>
+    <span class="n">uses_zip64</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="p">(</span>
+        <span class="n">disk_entry_count</span> <span class="o">==</span> <span class="mh">0xFFFF</span>
+        <span class="ow">or</span> <span class="n">entry_count</span> <span class="o">==</span> <span class="mh">0xFFFF</span>
+        <span class="ow">or</span> <span class="n">central_directory_size</span> <span class="o">==</span> <span class="mh">0xFFFFFFFF</span>
+        <span class="ow">or</span> <span class="n">central_directory_offset</span> <span class="o">==</span> <span class="mh">0xFFFFFFFF</span>
+    <span class="p">)</span>
+
+    <span class="k">if</span> <span class="n">uses_zip64</span><span class="p">:</span>
+        <span class="n">locator_offset</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="n">eocd_absolute_offset</span> <span class="o">-</span> <span class="mi">20</span>
+        <span class="n">locator_data</span><span class="p">:</span> <span class="nb">bytes</span> <span class="o">=</span> <span class="n">_read_exact_at</span><span class="p">(</span><span class="n">stream</span><span class="p">,</span> <span class="n">locator_offset</span><span class="p">,</span> <span class="mi">20</span><span class="p">,</span> <span class="n">source_name</span><span class="p">)</span>
+        <span class="n">locator</span><span class="p">:</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">bytes</span><span class="p">,</span> <span class="nb">int</span><span class="p">,</span> <span class="nb">int</span><span class="p">,</span> <span class="nb">int</span><span class="p">]</span> <span class="o">=</span> <span class="n">struct</span><span class="o">.</span><span class="n">unpack</span><span class="p">(</span><span class="s2">&quot;&lt;4sLQL&quot;</span><span class="p">,</span> <span class="n">locator_data</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">locator</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="o">==</span> <span class="sa">b</span><span class="s2">&quot;PK</span><span class="se">\x06\x07</span><span class="s2">&quot;</span> <span class="ow">and</span> <span class="n">locator</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span> <span class="o">==</span> <span class="mi">0</span> <span class="ow">and</span> <span class="n">locator</span><span class="p">[</span><span class="mi">3</span><span class="p">]</span> <span class="o">==</span> <span class="mi">1</span><span class="p">:</span>
+            <span class="n">zip64_offset</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="n">locator</span><span class="p">[</span><span class="mi">2</span><span class="p">]</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Invalid ZIP64 locator in </span><span class="si">{</span><span class="n">source_name</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+        <span class="n">zip64_data</span><span class="p">:</span> <span class="nb">bytes</span> <span class="o">=</span> <span class="n">_read_exact_at</span><span class="p">(</span><span class="n">stream</span><span class="p">,</span> <span class="n">zip64_offset</span><span class="p">,</span> <span class="mi">56</span><span class="p">,</span> <span class="n">source_name</span><span class="p">)</span>
+        <span class="n">zip64</span><span class="p">:</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">bytes</span><span class="p">,</span> <span class="nb">int</span><span class="p">,</span> <span class="nb">int</span><span class="p">,</span> <span class="nb">int</span><span class="p">,</span> <span class="nb">int</span><span class="p">,</span> <span class="nb">int</span><span class="p">,</span> <span class="nb">int</span><span class="p">,</span> <span class="nb">int</span><span class="p">,</span> <span class="nb">int</span><span class="p">,</span> <span class="nb">int</span><span class="p">]</span> <span class="o">=</span> <span class="n">struct</span><span class="o">.</span><span class="n">unpack</span><span class="p">(</span>
+            <span class="s2">&quot;&lt;4sQ2H2L4Q&quot;</span><span class="p">,</span>
+            <span class="n">zip64_data</span><span class="p">,</span>
+        <span class="p">)</span>
+        <span class="n">zip64_record_size</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="n">zip64</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span>
+        <span class="k">if</span> <span class="p">(</span>
+            <span class="n">zip64</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="o">==</span> <span class="sa">b</span><span class="s2">&quot;PK</span><span class="se">\x06\x06</span><span class="s2">&quot;</span>
+            <span class="ow">and</span> <span class="n">zip64_record_size</span> <span class="o">&gt;=</span> <span class="mi">44</span>
+            <span class="ow">and</span> <span class="n">zip64_offset</span> <span class="o">+</span> <span class="mi">12</span> <span class="o">+</span> <span class="n">zip64_record_size</span> <span class="o">==</span> <span class="n">locator_offset</span>
+            <span class="ow">and</span> <span class="n">zip64</span><span class="p">[</span><span class="mi">4</span><span class="p">]</span> <span class="o">==</span> <span class="mi">0</span>
+            <span class="ow">and</span> <span class="n">zip64</span><span class="p">[</span><span class="mi">5</span><span class="p">]</span> <span class="o">==</span> <span class="mi">0</span>
+            <span class="ow">and</span> <span class="n">zip64</span><span class="p">[</span><span class="mi">6</span><span class="p">]</span> <span class="o">==</span> <span class="n">zip64</span><span class="p">[</span><span class="mi">7</span><span class="p">]</span>
+        <span class="p">):</span>
+            <span class="n">entry_count</span> <span class="o">=</span> <span class="n">zip64</span><span class="p">[</span><span class="mi">7</span><span class="p">]</span>
+            <span class="n">central_directory_size</span> <span class="o">=</span> <span class="n">zip64</span><span class="p">[</span><span class="mi">8</span><span class="p">]</span>
+            <span class="n">central_directory_offset</span> <span class="o">=</span> <span class="n">zip64</span><span class="p">[</span><span class="mi">9</span><span class="p">]</span>
+            <span class="n">central_directory_end_limit</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="n">zip64_offset</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Invalid ZIP64 end record in </span><span class="si">{</span><span class="n">source_name</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="k">if</span> <span class="n">disk_number</span> <span class="o">==</span> <span class="mi">0</span> <span class="ow">and</span> <span class="n">central_directory_disk</span> <span class="o">==</span> <span class="mi">0</span> <span class="ow">and</span> <span class="n">disk_entry_count</span> <span class="o">==</span> <span class="n">entry_count</span><span class="p">:</span>
+            <span class="n">central_directory_end_limit</span> <span class="o">=</span> <span class="n">eocd_absolute_offset</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Multi-disk FMU archives are not accepted: </span><span class="si">{</span><span class="n">source_name</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+
+    <span class="k">if</span> <span class="n">entry_count</span> <span class="o">&lt;=</span> <span class="n">policy</span><span class="o">.</span><span class="n">max_entries</span><span class="p">:</span>
+        <span class="k">pass</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span>
+            <span class="sa">f</span><span class="s2">&quot;FMU archive declares </span><span class="si">{</span><span class="n">entry_count</span><span class="si">}</span><span class="s2"> entries; policy maximum is </span><span class="si">{</span><span class="n">policy</span><span class="o">.</span><span class="n">max_entries</span><span class="si">}</span><span class="s2">&quot;</span>
+        <span class="p">)</span>
+    <span class="k">if</span> <span class="n">central_directory_size</span> <span class="o">&lt;=</span> <span class="n">policy</span><span class="o">.</span><span class="n">max_central_directory_bytes</span><span class="p">:</span>
+        <span class="k">pass</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span>
+            <span class="s2">&quot;FMU ZIP central directory exceeds the inspection byte limit&quot;</span>
+        <span class="p">)</span>
+    <span class="k">if</span> <span class="n">central_directory_offset</span> <span class="o">+</span> <span class="n">central_directory_size</span> <span class="o">&lt;=</span> <span class="n">central_directory_end_limit</span><span class="p">:</span>
+        <span class="k">pass</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Invalid ZIP central-directory bounds in </span><span class="si">{</span><span class="n">source_name</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+    <span class="n">actual_central_directory_offset</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="p">(</span>
+        <span class="n">central_directory_end_limit</span> <span class="o">-</span> <span class="n">central_directory_size</span>
+    <span class="p">)</span>
+    <span class="n">actual_entry_count</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="n">_count_central_directory_entries</span><span class="p">(</span>
+        <span class="n">stream</span><span class="p">,</span>
+        <span class="n">actual_central_directory_offset</span><span class="p">,</span>
+        <span class="n">central_directory_size</span><span class="p">,</span>
+        <span class="n">policy</span><span class="p">,</span>
+        <span class="n">source_name</span><span class="p">,</span>
+    <span class="p">)</span>
+    <span class="k">if</span> <span class="n">actual_entry_count</span> <span class="o">==</span> <span class="n">entry_count</span><span class="p">:</span>
+        <span class="k">pass</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span>
+            <span class="s2">&quot;FMU ZIP central-file header count does not match its end record&quot;</span>
+        <span class="p">)</span>
+    <span class="k">return</span> <span class="n">actual_entry_count</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_inspect_zip</span><span class="p">(</span>
+    <span class="n">path</span><span class="p">:</span> <span class="n">Path</span><span class="p">,</span>
+    <span class="n">policy</span><span class="p">:</span> <span class="n">FmuArchiveInspectionPolicy</span><span class="p">,</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="n">FmuInspectionResult</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Inspect one FMU ZIP without extracting archive entries.</span>
+
+<span class="sd">    :param path: Resolved FMU ZIP path.</span>
+<span class="sd">    :param policy: Finite inspection limits.</span>
+<span class="sd">    :return: Validated XML bytes and an observed-source receipt.</span>
+<span class="sd">    :raises ValueError: If the archive violates any inspection rule.</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+
+    <span class="n">platforms</span><span class="p">:</span> <span class="nb">set</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span> <span class="o">=</span> <span class="nb">set</span><span class="p">()</span>
+    <span class="n">binary_entries</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span> <span class="o">=</span> <span class="nb">list</span><span class="p">()</span>
+    <span class="n">source_entries</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span> <span class="o">=</span> <span class="nb">list</span><span class="p">()</span>
+    <span class="n">compression_methods</span><span class="p">:</span> <span class="nb">set</span><span class="p">[</span><span class="nb">int</span><span class="p">]</span> <span class="o">=</span> <span class="nb">set</span><span class="p">()</span>
+    <span class="n">total_uncompressed_size</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">0</span>
+    <span class="n">max_observed_ratio</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">1.0</span>
+    <span class="n">model_description_info</span><span class="p">:</span> <span class="n">zipfile</span><span class="o">.</span><span class="n">ZipInfo</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span>
+    <span class="n">seen_names</span><span class="p">:</span> <span class="nb">set</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span> <span class="o">=</span> <span class="nb">set</span><span class="p">()</span>
+    <span class="n">file_names</span><span class="p">:</span> <span class="nb">set</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span> <span class="o">=</span> <span class="nb">set</span><span class="p">()</span>
+
+    <span class="k">try</span><span class="p">:</span>
+        <span class="c1"># Hash and parse through one open descriptor. A second hash on that same</span>
+        <span class="c1"># descriptor detects in-place mutation during inspection, while a path</span>
+        <span class="c1"># replacement cannot redirect the already-open source.</span>
+        <span class="k">with</span> <span class="n">path</span><span class="o">.</span><span class="n">open</span><span class="p">(</span><span class="s2">&quot;rb&quot;</span><span class="p">)</span> <span class="k">as</span> <span class="n">archive_stream</span><span class="p">:</span>
+            <span class="n">archive_sha256</span><span class="p">:</span> <span class="nb">str</span>
+            <span class="n">archive_size</span><span class="p">:</span> <span class="nb">int</span>
+            <span class="n">archive_sha256</span><span class="p">,</span> <span class="n">archive_size</span> <span class="o">=</span> <span class="n">hash_fmu_stream</span><span class="p">(</span>
+                <span class="n">archive_stream</span><span class="p">,</span>
+                <span class="nb">str</span><span class="p">(</span><span class="n">path</span><span class="p">),</span>
+                <span class="n">policy</span><span class="o">.</span><span class="n">max_archive_bytes</span><span class="p">,</span>
+                <span class="n">policy</span><span class="o">.</span><span class="n">read_chunk_bytes</span><span class="p">,</span>
+            <span class="p">)</span>
+            <span class="n">declared_entry_count</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="n">_preflight_zip_central_directory</span><span class="p">(</span>
+                <span class="n">archive_stream</span><span class="p">,</span>
+                <span class="n">archive_size</span><span class="p">,</span>
+                <span class="n">policy</span><span class="p">,</span>
+                <span class="nb">str</span><span class="p">(</span><span class="n">path</span><span class="p">),</span>
+            <span class="p">)</span>
+            <span class="n">archive_stream</span><span class="o">.</span><span class="n">seek</span><span class="p">(</span><span class="mi">0</span><span class="p">)</span>
+            <span class="k">with</span> <span class="n">zipfile</span><span class="o">.</span><span class="n">ZipFile</span><span class="p">(</span><span class="n">archive_stream</span><span class="p">,</span> <span class="n">mode</span><span class="o">=</span><span class="s2">&quot;r&quot;</span><span class="p">)</span> <span class="k">as</span> <span class="n">archive</span><span class="p">:</span>
+                <span class="n">entries</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="n">zipfile</span><span class="o">.</span><span class="n">ZipInfo</span><span class="p">]</span> <span class="o">=</span> <span class="n">archive</span><span class="o">.</span><span class="n">infolist</span><span class="p">()</span>
+                <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">entries</span><span class="p">)</span> <span class="o">&gt;</span> <span class="mi">0</span><span class="p">:</span>
+                    <span class="k">pass</span>
+                <span class="k">else</span><span class="p">:</span>
+                    <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;FMU archive is empty: </span><span class="si">{</span><span class="n">path</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+                <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">entries</span><span class="p">)</span> <span class="o">&lt;=</span> <span class="n">policy</span><span class="o">.</span><span class="n">max_entries</span><span class="p">:</span>
+                    <span class="k">pass</span>
+                <span class="k">else</span><span class="p">:</span>
+                    <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span>
+                        <span class="sa">f</span><span class="s2">&quot;FMU archive has </span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">entries</span><span class="p">)</span><span class="si">}</span><span class="s2"> entries; &quot;</span>
+                        <span class="sa">f</span><span class="s2">&quot;policy maximum is </span><span class="si">{</span><span class="n">policy</span><span class="o">.</span><span class="n">max_entries</span><span class="si">}</span><span class="s2">&quot;</span>
+                    <span class="p">)</span>
+                <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">entries</span><span class="p">)</span> <span class="o">==</span> <span class="n">declared_entry_count</span><span class="p">:</span>
+                    <span class="k">pass</span>
+                <span class="k">else</span><span class="p">:</span>
+                    <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span>
+                        <span class="s2">&quot;FMU ZIP entry count does not match its end record&quot;</span>
+                    <span class="p">)</span>
+
+                <span class="n">info</span><span class="p">:</span> <span class="n">zipfile</span><span class="o">.</span><span class="n">ZipInfo</span>
+                <span class="k">for</span> <span class="n">info</span> <span class="ow">in</span> <span class="n">entries</span><span class="p">:</span>
+                    <span class="n">entry_name</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="n">validate_fmu_zip_entry</span><span class="p">(</span><span class="n">info</span><span class="p">,</span> <span class="n">policy</span><span class="p">)</span>
+                    <span class="n">_register_archive_path</span><span class="p">(</span>
+                        <span class="n">entry_name</span><span class="p">,</span>
+                        <span class="n">info</span><span class="o">.</span><span class="n">is_dir</span><span class="p">(),</span>
+                        <span class="n">seen_names</span><span class="p">,</span>
+                        <span class="n">file_names</span><span class="p">,</span>
+                    <span class="p">)</span>
+                    <span class="n">compression_methods</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">info</span><span class="o">.</span><span class="n">compress_type</span><span class="p">)</span>
+
+                    <span class="k">if</span> <span class="n">info</span><span class="o">.</span><span class="n">is_dir</span><span class="p">():</span>
+                        <span class="k">pass</span>
+                    <span class="k">else</span><span class="p">:</span>
+                        <span class="k">if</span> <span class="n">info</span><span class="o">.</span><span class="n">file_size</span> <span class="o">&lt;=</span> <span class="n">policy</span><span class="o">.</span><span class="n">max_entry_uncompressed_bytes</span><span class="p">:</span>
+                            <span class="k">pass</span>
+                        <span class="k">else</span><span class="p">:</span>
+                            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span>
+                                <span class="sa">f</span><span class="s2">&quot;FMU entry </span><span class="si">{</span><span class="n">entry_name</span><span class="si">!r}</span><span class="s2"> exceeds the per-entry inspection limit&quot;</span>
+                            <span class="p">)</span>
+                        <span class="n">total_uncompressed_size</span> <span class="o">+=</span> <span class="nb">int</span><span class="p">(</span><span class="n">info</span><span class="o">.</span><span class="n">file_size</span><span class="p">)</span>
+                        <span class="k">if</span> <span class="n">total_uncompressed_size</span> <span class="o">&lt;=</span> <span class="n">policy</span><span class="o">.</span><span class="n">max_total_uncompressed_bytes</span><span class="p">:</span>
+                            <span class="k">pass</span>
+                        <span class="k">else</span><span class="p">:</span>
+                            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span>
+                                <span class="s2">&quot;FMU archive exceeds the total uncompressed byte limit&quot;</span>
+                            <span class="p">)</span>
+                        <span class="n">ratio</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="n">info</span><span class="o">.</span><span class="n">file_size</span><span class="p">)</span> <span class="o">/</span> <span class="nb">float</span><span class="p">(</span><span class="nb">max</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="n">info</span><span class="o">.</span><span class="n">compress_size</span><span class="p">))</span>
+                        <span class="n">max_observed_ratio</span> <span class="o">=</span> <span class="nb">max</span><span class="p">(</span><span class="n">max_observed_ratio</span><span class="p">,</span> <span class="n">ratio</span><span class="p">)</span>
+                        <span class="k">if</span> <span class="n">ratio</span> <span class="o">&lt;=</span> <span class="n">policy</span><span class="o">.</span><span class="n">max_compression_ratio</span><span class="p">:</span>
+                            <span class="k">pass</span>
+                        <span class="k">else</span><span class="p">:</span>
+                            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span>
+                                <span class="sa">f</span><span class="s2">&quot;FMU entry </span><span class="si">{</span><span class="n">entry_name</span><span class="si">!r}</span><span class="s2"> exceeds the compression-ratio limit&quot;</span>
+                            <span class="p">)</span>
+                        <span class="n">_classify_payload</span><span class="p">(</span><span class="n">entry_name</span><span class="p">,</span> <span class="n">platforms</span><span class="p">,</span> <span class="n">binary_entries</span><span class="p">,</span> <span class="n">source_entries</span><span class="p">)</span>
+                        <span class="k">if</span> <span class="n">entry_name</span> <span class="o">==</span> <span class="s2">&quot;modelDescription.xml&quot;</span><span class="p">:</span>
+                            <span class="n">model_description_info</span> <span class="o">=</span> <span class="n">info</span>
+                        <span class="k">else</span><span class="p">:</span>
+                            <span class="k">pass</span>
+
+                <span class="k">if</span> <span class="n">model_description_info</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+                    <span class="k">pass</span>
+                <span class="k">else</span><span class="p">:</span>
+                    <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">&quot;FMU archive does not contain root modelDescription.xml&quot;</span><span class="p">)</span>
+                <span class="k">if</span> <span class="n">model_description_info</span><span class="o">.</span><span class="n">file_size</span> <span class="o">&lt;=</span> <span class="n">policy</span><span class="o">.</span><span class="n">max_model_description_bytes</span><span class="p">:</span>
+                    <span class="k">pass</span>
+                <span class="k">else</span><span class="p">:</span>
+                    <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span>
+                        <span class="s2">&quot;FMU modelDescription.xml exceeds the inspection byte limit&quot;</span>
+                    <span class="p">)</span>
+
+                <span class="k">with</span> <span class="n">archive</span><span class="o">.</span><span class="n">open</span><span class="p">(</span><span class="n">model_description_info</span><span class="p">,</span> <span class="n">mode</span><span class="o">=</span><span class="s2">&quot;r&quot;</span><span class="p">)</span> <span class="k">as</span> <span class="n">xml_stream</span><span class="p">:</span>
+                    <span class="n">model_description_xml</span><span class="p">:</span> <span class="nb">bytes</span> <span class="o">=</span> <span class="n">_read_limited</span><span class="p">(</span>
+                        <span class="n">xml_stream</span><span class="p">,</span>
+                        <span class="n">policy</span><span class="o">.</span><span class="n">max_model_description_bytes</span><span class="p">,</span>
+                        <span class="n">policy</span><span class="o">.</span><span class="n">read_chunk_bytes</span><span class="p">,</span>
+                        <span class="s2">&quot;modelDescription.xml&quot;</span><span class="p">,</span>
+                    <span class="p">)</span>
+
+                <span class="n">verified_total</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="nb">len</span><span class="p">(</span><span class="n">model_description_xml</span><span class="p">)</span>
+                <span class="k">for</span> <span class="n">info</span> <span class="ow">in</span> <span class="n">entries</span><span class="p">:</span>
+                    <span class="k">if</span> <span class="n">info</span><span class="o">.</span><span class="n">is_dir</span><span class="p">()</span> <span class="ow">or</span> <span class="n">info</span> <span class="ow">is</span> <span class="n">model_description_info</span><span class="p">:</span>
+                        <span class="k">pass</span>
+                    <span class="k">else</span><span class="p">:</span>
+                        <span class="k">with</span> <span class="n">archive</span><span class="o">.</span><span class="n">open</span><span class="p">(</span><span class="n">info</span><span class="p">,</span> <span class="n">mode</span><span class="o">=</span><span class="s2">&quot;r&quot;</span><span class="p">)</span> <span class="k">as</span> <span class="n">payload_stream</span><span class="p">:</span>
+                            <span class="n">verified_total</span> <span class="o">+=</span> <span class="n">_drain_limited</span><span class="p">(</span>
+                                <span class="n">payload_stream</span><span class="p">,</span>
+                                <span class="n">policy</span><span class="o">.</span><span class="n">max_entry_uncompressed_bytes</span><span class="p">,</span>
+                                <span class="n">policy</span><span class="o">.</span><span class="n">read_chunk_bytes</span><span class="p">,</span>
+                                <span class="n">info</span><span class="o">.</span><span class="n">filename</span><span class="p">,</span>
+                            <span class="p">)</span>
+                        <span class="k">if</span> <span class="n">verified_total</span> <span class="o">&lt;=</span> <span class="n">policy</span><span class="o">.</span><span class="n">max_total_uncompressed_bytes</span><span class="p">:</span>
+                            <span class="k">pass</span>
+                        <span class="k">else</span><span class="p">:</span>
+                            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span>
+                                <span class="s2">&quot;FMU archive exceeds the total verified byte limit&quot;</span>
+                            <span class="p">)</span>
+
+            <span class="n">archive_stream</span><span class="o">.</span><span class="n">seek</span><span class="p">(</span><span class="mi">0</span><span class="p">)</span>
+            <span class="n">final_sha256</span><span class="p">:</span> <span class="nb">str</span>
+            <span class="n">final_size</span><span class="p">:</span> <span class="nb">int</span>
+            <span class="n">final_sha256</span><span class="p">,</span> <span class="n">final_size</span> <span class="o">=</span> <span class="n">hash_fmu_stream</span><span class="p">(</span>
+                <span class="n">archive_stream</span><span class="p">,</span>
+                <span class="nb">str</span><span class="p">(</span><span class="n">path</span><span class="p">),</span>
+                <span class="n">policy</span><span class="o">.</span><span class="n">max_archive_bytes</span><span class="p">,</span>
+                <span class="n">policy</span><span class="o">.</span><span class="n">read_chunk_bytes</span><span class="p">,</span>
+            <span class="p">)</span>
+            <span class="k">if</span> <span class="n">final_sha256</span> <span class="o">==</span> <span class="n">archive_sha256</span> <span class="ow">and</span> <span class="n">final_size</span> <span class="o">==</span> <span class="n">archive_size</span><span class="p">:</span>
+                <span class="k">pass</span>
+            <span class="k">else</span><span class="p">:</span>
+                <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;FMU archive changed during inspection: </span><span class="si">{</span><span class="n">path</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+    <span class="k">except</span> <span class="p">(</span><span class="ne">KeyError</span><span class="p">,</span> <span class="ne">NotImplementedError</span><span class="p">,</span> <span class="ne">OSError</span><span class="p">,</span> <span class="ne">RuntimeError</span><span class="p">,</span> <span class="n">zipfile</span><span class="o">.</span><span class="n">BadZipFile</span><span class="p">)</span> <span class="k">as</span> <span class="n">exc</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Could not inspect FMU archive </span><span class="si">{</span><span class="n">path</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span> <span class="kn">from</span><span class="w"> </span><span class="nn">exc</span>
+
+    <span class="n">receipt</span><span class="p">:</span> <span class="n">FmuInspectionReceipt</span> <span class="o">=</span> <span class="n">FmuInspectionReceipt</span><span class="p">(</span>
+        <span class="n">path</span><span class="o">=</span><span class="n">path</span><span class="p">,</span>
+        <span class="n">source_kind</span><span class="o">=</span><span class="n">FmuSourceKind</span><span class="o">.</span><span class="n">ZIP</span><span class="p">,</span>
+        <span class="n">sha256_digest</span><span class="o">=</span><span class="n">archive_sha256</span><span class="p">,</span>
+        <span class="n">model_description_sha256</span><span class="o">=</span><span class="n">hashlib</span><span class="o">.</span><span class="n">sha256</span><span class="p">(</span><span class="n">model_description_xml</span><span class="p">)</span><span class="o">.</span><span class="n">hexdigest</span><span class="p">(),</span>
+        <span class="n">source_size</span><span class="o">=</span><span class="n">archive_size</span><span class="p">,</span>
+        <span class="n">entry_count</span><span class="o">=</span><span class="nb">len</span><span class="p">(</span><span class="n">entries</span><span class="p">),</span>
+        <span class="n">total_uncompressed_size</span><span class="o">=</span><span class="n">total_uncompressed_size</span><span class="p">,</span>
+        <span class="n">model_description_size</span><span class="o">=</span><span class="nb">len</span><span class="p">(</span><span class="n">model_description_xml</span><span class="p">),</span>
+        <span class="n">platforms</span><span class="o">=</span><span class="nb">tuple</span><span class="p">(</span><span class="nb">sorted</span><span class="p">(</span><span class="n">platforms</span><span class="p">)),</span>
+        <span class="n">binary_entries</span><span class="o">=</span><span class="nb">tuple</span><span class="p">(</span><span class="nb">sorted</span><span class="p">(</span><span class="n">binary_entries</span><span class="p">)),</span>
+        <span class="n">source_entries</span><span class="o">=</span><span class="nb">tuple</span><span class="p">(</span><span class="nb">sorted</span><span class="p">(</span><span class="n">source_entries</span><span class="p">)),</span>
+        <span class="n">compression_methods</span><span class="o">=</span><span class="nb">tuple</span><span class="p">(</span><span class="nb">sorted</span><span class="p">(</span><span class="n">compression_methods</span><span class="p">)),</span>
+        <span class="n">max_observed_compression_ratio</span><span class="o">=</span><span class="n">max_observed_ratio</span><span class="p">,</span>
+    <span class="p">)</span>
+    <span class="k">return</span> <span class="n">FmuInspectionResult</span><span class="p">(</span><span class="n">model_description_xml</span><span class="o">=</span><span class="n">model_description_xml</span><span class="p">,</span> <span class="n">receipt</span><span class="o">=</span><span class="n">receipt</span><span class="p">)</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_raise_directory_walk_error</span><span class="p">(</span><span class="n">error</span><span class="p">:</span> <span class="ne">OSError</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Translate a directory traversal error to the FMI import boundary.</span>
+
+<span class="sd">    :param error: Filesystem error reported by ``os.walk``.</span>
+<span class="sd">    :return: None.</span>
+<span class="sd">    :raises ValueError: Always, because a partial tree is not inspectable.</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+
+    <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Could not inspect FMU directory: </span><span class="si">{</span><span class="n">error</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span> <span class="kn">from</span><span class="w"> </span><span class="nn">error</span>
+
+
+<div class="viewcode-block" id="is_fmu_link_or_reparse_point">
+<a class="viewcode-back" href="../../../../../rst_source/api/auto/VeraGridEngine.IO.fmu.Elements.html#VeraGridEngine.IO.fmu.Elements.inspection.is_fmu_link_or_reparse_point">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">is_fmu_link_or_reparse_point</span><span class="p">(</span><span class="n">path</span><span class="p">:</span> <span class="n">Path</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">bool</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Return whether an FMU path redirects traversal through filesystem metadata.</span>
+
+<span class="sd">    :param path: Source path to inspect without following it.</span>
+<span class="sd">    :return: ``True`` for symbolic links and Windows reparse points.</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+
+    <span class="n">path_status</span><span class="p">:</span> <span class="n">os</span><span class="o">.</span><span class="n">stat_result</span> <span class="o">=</span> <span class="n">path</span><span class="o">.</span><span class="n">lstat</span><span class="p">()</span>
+    <span class="k">if</span> <span class="n">stat</span><span class="o">.</span><span class="n">S_ISLNK</span><span class="p">(</span><span class="n">path_status</span><span class="o">.</span><span class="n">st_mode</span><span class="p">):</span>
+        <span class="n">result</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">True</span>
+    <span class="k">elif</span> <span class="n">os</span><span class="o">.</span><span class="n">name</span> <span class="o">==</span> <span class="s2">&quot;nt&quot;</span><span class="p">:</span>
+        <span class="n">result</span> <span class="o">=</span> <span class="nb">bool</span><span class="p">(</span>
+            <span class="n">path_status</span><span class="o">.</span><span class="n">st_file_attributes</span> <span class="o">&amp;</span> <span class="n">stat</span><span class="o">.</span><span class="n">FILE_ATTRIBUTE_REPARSE_POINT</span>
+        <span class="p">)</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="n">result</span> <span class="o">=</span> <span class="kc">False</span>
+    <span class="k">return</span> <span class="n">result</span></div>
+
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_inspect_directory</span><span class="p">(</span>
+    <span class="n">path</span><span class="p">:</span> <span class="n">Path</span><span class="p">,</span>
+    <span class="n">policy</span><span class="p">:</span> <span class="n">FmuArchiveInspectionPolicy</span><span class="p">,</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="n">FmuInspectionResult</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Inspect one extracted FMU directory without following links.</span>
+
+<span class="sd">    :param path: Resolved extracted FMU directory.</span>
+<span class="sd">    :param policy: Finite inspection limits.</span>
+<span class="sd">    :return: Validated XML bytes and deterministic directory receipt.</span>
+<span class="sd">    :raises ValueError: If the directory violates any inspection rule.</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+
+    <span class="n">files</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">tuple</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Path</span><span class="p">,</span> <span class="nb">int</span><span class="p">]]</span> <span class="o">=</span> <span class="nb">list</span><span class="p">()</span>
+    <span class="n">directory_entries</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span> <span class="o">=</span> <span class="nb">list</span><span class="p">()</span>
+    <span class="n">entry_count</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">0</span>
+    <span class="n">total_uncompressed_size</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">0</span>
+    <span class="n">seen_names</span><span class="p">:</span> <span class="nb">set</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span> <span class="o">=</span> <span class="nb">set</span><span class="p">()</span>
+
+    <span class="n">current_root</span><span class="p">:</span> <span class="nb">str</span>
+    <span class="n">directory_names</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span>
+    <span class="n">file_names</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span>
+    <span class="k">for</span> <span class="n">current_root</span><span class="p">,</span> <span class="n">directory_names</span><span class="p">,</span> <span class="n">file_names</span> <span class="ow">in</span> <span class="n">os</span><span class="o">.</span><span class="n">walk</span><span class="p">(</span>
+        <span class="n">path</span><span class="p">,</span>
+        <span class="n">followlinks</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span>
+        <span class="n">onerror</span><span class="o">=</span><span class="n">_raise_directory_walk_error</span><span class="p">,</span>
+    <span class="p">):</span>
+        <span class="n">root_path</span><span class="p">:</span> <span class="n">Path</span> <span class="o">=</span> <span class="n">Path</span><span class="p">(</span><span class="n">current_root</span><span class="p">)</span>
+        <span class="n">directory_name</span><span class="p">:</span> <span class="nb">str</span>
+        <span class="k">for</span> <span class="n">directory_name</span> <span class="ow">in</span> <span class="n">directory_names</span><span class="p">:</span>
+            <span class="n">directory_path</span><span class="p">:</span> <span class="n">Path</span> <span class="o">=</span> <span class="n">root_path</span> <span class="o">/</span> <span class="n">directory_name</span>
+            <span class="k">if</span> <span class="n">is_fmu_link_or_reparse_point</span><span class="p">(</span><span class="n">directory_path</span><span class="p">):</span>
+                <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;FMU directory links are not accepted: </span><span class="si">{</span><span class="n">directory_path</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+            <span class="k">else</span><span class="p">:</span>
+                <span class="k">pass</span>
+            <span class="n">relative_directory</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="n">directory_path</span><span class="o">.</span><span class="n">relative_to</span><span class="p">(</span><span class="n">path</span><span class="p">)</span><span class="o">.</span><span class="n">as_posix</span><span class="p">()</span>
+            <span class="n">portable_directory</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="n">_portable_entry_name</span><span class="p">(</span><span class="n">relative_directory</span><span class="p">,</span> <span class="n">policy</span><span class="p">)</span>
+            <span class="n">portable_key</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="n">portable_directory</span><span class="o">.</span><span class="n">casefold</span><span class="p">()</span>
+            <span class="k">if</span> <span class="n">portable_key</span> <span class="ow">in</span> <span class="n">seen_names</span><span class="p">:</span>
+                <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span>
+                    <span class="sa">f</span><span class="s2">&quot;FMU directory contains a duplicate portable path: </span><span class="si">{</span><span class="n">portable_directory</span><span class="si">!r}</span><span class="s2">&quot;</span>
+                <span class="p">)</span>
+            <span class="k">else</span><span class="p">:</span>
+                <span class="n">seen_names</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">portable_key</span><span class="p">)</span>
+                <span class="n">directory_entries</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">portable_directory</span><span class="p">)</span>
+            <span class="n">entry_count</span> <span class="o">+=</span> <span class="mi">1</span>
+            <span class="k">if</span> <span class="n">entry_count</span> <span class="o">&lt;=</span> <span class="n">policy</span><span class="o">.</span><span class="n">max_entries</span><span class="p">:</span>
+                <span class="k">pass</span>
+            <span class="k">else</span><span class="p">:</span>
+                <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span>
+                    <span class="sa">f</span><span class="s2">&quot;FMU directory has more than </span><span class="si">{</span><span class="n">policy</span><span class="o">.</span><span class="n">max_entries</span><span class="si">}</span><span class="s2"> entries&quot;</span>
+                <span class="p">)</span>
+
+        <span class="n">file_name</span><span class="p">:</span> <span class="nb">str</span>
+        <span class="k">for</span> <span class="n">file_name</span> <span class="ow">in</span> <span class="n">file_names</span><span class="p">:</span>
+            <span class="n">file_path</span><span class="p">:</span> <span class="n">Path</span> <span class="o">=</span> <span class="n">root_path</span> <span class="o">/</span> <span class="n">file_name</span>
+            <span class="k">if</span> <span class="n">is_fmu_link_or_reparse_point</span><span class="p">(</span><span class="n">file_path</span><span class="p">)</span> <span class="ow">or</span> <span class="ow">not</span> <span class="n">file_path</span><span class="o">.</span><span class="n">is_file</span><span class="p">():</span>
+                <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;FMU directory special files are not accepted: </span><span class="si">{</span><span class="n">file_path</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+            <span class="k">else</span><span class="p">:</span>
+                <span class="k">pass</span>
+            <span class="n">relative_file</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="n">file_path</span><span class="o">.</span><span class="n">relative_to</span><span class="p">(</span><span class="n">path</span><span class="p">)</span><span class="o">.</span><span class="n">as_posix</span><span class="p">()</span>
+            <span class="n">portable_file</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="n">_portable_entry_name</span><span class="p">(</span><span class="n">relative_file</span><span class="p">,</span> <span class="n">policy</span><span class="p">)</span>
+            <span class="n">portable_file_key</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="n">portable_file</span><span class="o">.</span><span class="n">casefold</span><span class="p">()</span>
+            <span class="k">if</span> <span class="n">portable_file_key</span> <span class="ow">in</span> <span class="n">seen_names</span><span class="p">:</span>
+                <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span>
+                    <span class="sa">f</span><span class="s2">&quot;FMU directory contains a duplicate portable path: </span><span class="si">{</span><span class="n">portable_file</span><span class="si">!r}</span><span class="s2">&quot;</span>
+                <span class="p">)</span>
+            <span class="k">else</span><span class="p">:</span>
+                <span class="n">seen_names</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">portable_file_key</span><span class="p">)</span>
+            <span class="n">file_size</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="n">file_path</span><span class="o">.</span><span class="n">stat</span><span class="p">()</span><span class="o">.</span><span class="n">st_size</span>
+            <span class="k">if</span> <span class="n">file_size</span> <span class="o">&lt;=</span> <span class="n">policy</span><span class="o">.</span><span class="n">max_entry_uncompressed_bytes</span><span class="p">:</span>
+                <span class="k">pass</span>
+            <span class="k">else</span><span class="p">:</span>
+                <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span>
+                    <span class="sa">f</span><span class="s2">&quot;FMU entry </span><span class="si">{</span><span class="n">portable_file</span><span class="si">!r}</span><span class="s2"> exceeds the per-entry inspection limit&quot;</span>
+                <span class="p">)</span>
+            <span class="n">files</span><span class="o">.</span><span class="n">append</span><span class="p">((</span><span class="n">portable_file</span><span class="p">,</span> <span class="n">file_path</span><span class="p">,</span> <span class="n">file_size</span><span class="p">))</span>
+            <span class="n">entry_count</span> <span class="o">+=</span> <span class="mi">1</span>
+            <span class="k">if</span> <span class="n">entry_count</span> <span class="o">&lt;=</span> <span class="n">policy</span><span class="o">.</span><span class="n">max_entries</span><span class="p">:</span>
+                <span class="k">pass</span>
+            <span class="k">else</span><span class="p">:</span>
+                <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span>
+                    <span class="sa">f</span><span class="s2">&quot;FMU directory has more than </span><span class="si">{</span><span class="n">policy</span><span class="o">.</span><span class="n">max_entries</span><span class="si">}</span><span class="s2"> entries&quot;</span>
+                <span class="p">)</span>
+            <span class="n">total_uncompressed_size</span> <span class="o">+=</span> <span class="n">file_size</span>
+            <span class="k">if</span> <span class="n">total_uncompressed_size</span> <span class="o">&lt;=</span> <span class="n">policy</span><span class="o">.</span><span class="n">max_total_uncompressed_bytes</span><span class="p">:</span>
+                <span class="k">pass</span>
+            <span class="k">else</span><span class="p">:</span>
+                <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">&quot;FMU directory exceeds the total byte limit&quot;</span><span class="p">)</span>
+
+    <span class="k">if</span> <span class="n">entry_count</span> <span class="o">&gt;</span> <span class="mi">0</span><span class="p">:</span>
+        <span class="k">pass</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;FMU directory is empty: </span><span class="si">{</span><span class="n">path</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+
+    <span class="n">digest</span> <span class="o">=</span> <span class="n">hashlib</span><span class="o">.</span><span class="n">sha256</span><span class="p">()</span>
+    <span class="n">model_description_xml</span><span class="p">:</span> <span class="nb">bytes</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span>
+    <span class="n">platforms</span><span class="p">:</span> <span class="nb">set</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span> <span class="o">=</span> <span class="nb">set</span><span class="p">()</span>
+    <span class="n">binary_entries</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span> <span class="o">=</span> <span class="nb">list</span><span class="p">()</span>
+    <span class="n">source_entries</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span> <span class="o">=</span> <span class="nb">list</span><span class="p">()</span>
+    <span class="n">sorted_directory_entries</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span> <span class="o">=</span> <span class="nb">sorted</span><span class="p">(</span><span class="n">directory_entries</span><span class="p">)</span>
+    <span class="n">directory_entry</span><span class="p">:</span> <span class="nb">str</span>
+    <span class="k">for</span> <span class="n">directory_entry</span> <span class="ow">in</span> <span class="n">sorted_directory_entries</span><span class="p">:</span>
+        <span class="n">digest</span><span class="o">.</span><span class="n">update</span><span class="p">(</span><span class="sa">b</span><span class="s2">&quot;D</span><span class="se">\x00</span><span class="s2">&quot;</span><span class="p">)</span>
+        <span class="n">digest</span><span class="o">.</span><span class="n">update</span><span class="p">(</span><span class="n">directory_entry</span><span class="o">.</span><span class="n">encode</span><span class="p">(</span><span class="s2">&quot;utf-8&quot;</span><span class="p">))</span>
+        <span class="n">digest</span><span class="o">.</span><span class="n">update</span><span class="p">(</span><span class="sa">b</span><span class="s2">&quot;</span><span class="se">\x00</span><span class="s2">&quot;</span><span class="p">)</span>
+    <span class="n">sorted_files</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">tuple</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Path</span><span class="p">,</span> <span class="nb">int</span><span class="p">]]</span> <span class="o">=</span> <span class="nb">sorted</span><span class="p">(</span><span class="n">files</span><span class="p">)</span>
+    <span class="n">verified_total_size</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">0</span>
+    <span class="n">entry_name</span><span class="p">:</span> <span class="nb">str</span>
+    <span class="n">file_path</span><span class="p">:</span> <span class="n">Path</span>
+    <span class="n">file_size</span><span class="p">:</span> <span class="nb">int</span>
+    <span class="k">for</span> <span class="n">entry_name</span><span class="p">,</span> <span class="n">file_path</span><span class="p">,</span> <span class="n">file_size</span> <span class="ow">in</span> <span class="n">sorted_files</span><span class="p">:</span>
+        <span class="n">digest</span><span class="o">.</span><span class="n">update</span><span class="p">(</span><span class="sa">b</span><span class="s2">&quot;F</span><span class="se">\x00</span><span class="s2">&quot;</span><span class="p">)</span>
+        <span class="n">digest</span><span class="o">.</span><span class="n">update</span><span class="p">(</span><span class="n">entry_name</span><span class="o">.</span><span class="n">encode</span><span class="p">(</span><span class="s2">&quot;utf-8&quot;</span><span class="p">))</span>
+        <span class="n">digest</span><span class="o">.</span><span class="n">update</span><span class="p">(</span><span class="sa">b</span><span class="s2">&quot;</span><span class="se">\x00</span><span class="s2">&quot;</span><span class="p">)</span>
+        <span class="n">digest</span><span class="o">.</span><span class="n">update</span><span class="p">(</span><span class="nb">str</span><span class="p">(</span><span class="n">file_size</span><span class="p">)</span><span class="o">.</span><span class="n">encode</span><span class="p">(</span><span class="s2">&quot;ascii&quot;</span><span class="p">))</span>
+        <span class="n">digest</span><span class="o">.</span><span class="n">update</span><span class="p">(</span><span class="sa">b</span><span class="s2">&quot;</span><span class="se">\x00</span><span class="s2">&quot;</span><span class="p">)</span>
+        <span class="n">_classify_payload</span><span class="p">(</span><span class="n">entry_name</span><span class="p">,</span> <span class="n">platforms</span><span class="p">,</span> <span class="n">binary_entries</span><span class="p">,</span> <span class="n">source_entries</span><span class="p">)</span>
+        <span class="k">with</span> <span class="n">file_path</span><span class="o">.</span><span class="n">open</span><span class="p">(</span><span class="s2">&quot;rb&quot;</span><span class="p">)</span> <span class="k">as</span> <span class="n">stream</span><span class="p">:</span>
+            <span class="k">if</span> <span class="n">entry_name</span> <span class="o">==</span> <span class="s2">&quot;modelDescription.xml&quot;</span><span class="p">:</span>
+                <span class="n">file_bytes</span><span class="p">:</span> <span class="nb">bytes</span> <span class="o">=</span> <span class="n">_read_limited</span><span class="p">(</span>
+                    <span class="n">stream</span><span class="p">,</span>
+                    <span class="n">policy</span><span class="o">.</span><span class="n">max_model_description_bytes</span><span class="p">,</span>
+                    <span class="n">policy</span><span class="o">.</span><span class="n">read_chunk_bytes</span><span class="p">,</span>
+                    <span class="n">entry_name</span><span class="p">,</span>
+                <span class="p">)</span>
+                <span class="n">digest</span><span class="o">.</span><span class="n">update</span><span class="p">(</span><span class="n">file_bytes</span><span class="p">)</span>
+                <span class="n">model_description_xml</span> <span class="o">=</span> <span class="n">file_bytes</span>
+                <span class="n">consumed_bytes</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="nb">len</span><span class="p">(</span><span class="n">file_bytes</span><span class="p">)</span>
+            <span class="k">else</span><span class="p">:</span>
+                <span class="n">reading</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">True</span>
+                <span class="n">consumed_bytes</span> <span class="o">=</span> <span class="mi">0</span>
+                <span class="k">while</span> <span class="n">reading</span><span class="p">:</span>
+                    <span class="n">chunk</span><span class="p">:</span> <span class="nb">bytes</span> <span class="o">=</span> <span class="n">stream</span><span class="o">.</span><span class="n">read</span><span class="p">(</span>
+                        <span class="nb">min</span><span class="p">(</span>
+                            <span class="n">policy</span><span class="o">.</span><span class="n">read_chunk_bytes</span><span class="p">,</span>
+                            <span class="n">policy</span><span class="o">.</span><span class="n">max_entry_uncompressed_bytes</span> <span class="o">+</span> <span class="mi">1</span> <span class="o">-</span> <span class="n">consumed_bytes</span><span class="p">,</span>
+                        <span class="p">)</span>
+                    <span class="p">)</span>
+                    <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">chunk</span><span class="p">)</span> <span class="o">==</span> <span class="mi">0</span><span class="p">:</span>
+                        <span class="n">reading</span> <span class="o">=</span> <span class="kc">False</span>
+                    <span class="k">else</span><span class="p">:</span>
+                        <span class="n">consumed_bytes</span> <span class="o">+=</span> <span class="nb">len</span><span class="p">(</span><span class="n">chunk</span><span class="p">)</span>
+                        <span class="k">if</span> <span class="n">consumed_bytes</span> <span class="o">&lt;=</span> <span class="n">policy</span><span class="o">.</span><span class="n">max_entry_uncompressed_bytes</span><span class="p">:</span>
+                            <span class="n">digest</span><span class="o">.</span><span class="n">update</span><span class="p">(</span><span class="n">chunk</span><span class="p">)</span>
+                        <span class="k">else</span><span class="p">:</span>
+                            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span>
+                                <span class="sa">f</span><span class="s2">&quot;FMU entry exceeds the inspection byte limit: </span><span class="si">{</span><span class="n">entry_name</span><span class="si">!r}</span><span class="s2">&quot;</span>
+                            <span class="p">)</span>
+        <span class="k">if</span> <span class="n">consumed_bytes</span> <span class="o">==</span> <span class="n">file_size</span><span class="p">:</span>
+            <span class="k">pass</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span>
+                <span class="sa">f</span><span class="s2">&quot;FMU directory entry changed during inspection: </span><span class="si">{</span><span class="n">entry_name</span><span class="si">!r}</span><span class="s2">&quot;</span>
+            <span class="p">)</span>
+        <span class="n">verified_total_size</span> <span class="o">+=</span> <span class="n">consumed_bytes</span>
+        <span class="k">if</span> <span class="n">verified_total_size</span> <span class="o">&lt;=</span> <span class="n">policy</span><span class="o">.</span><span class="n">max_total_uncompressed_bytes</span><span class="p">:</span>
+            <span class="k">pass</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">&quot;FMU directory exceeds the verified total byte limit&quot;</span><span class="p">)</span>
+
+    <span class="k">if</span> <span class="n">model_description_xml</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="k">pass</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Directory </span><span class="si">{</span><span class="n">path</span><span class="si">}</span><span class="s2"> does not contain root modelDescription.xml&quot;</span><span class="p">)</span>
+
+    <span class="n">receipt</span><span class="p">:</span> <span class="n">FmuInspectionReceipt</span> <span class="o">=</span> <span class="n">FmuInspectionReceipt</span><span class="p">(</span>
+        <span class="n">path</span><span class="o">=</span><span class="n">path</span><span class="p">,</span>
+        <span class="n">source_kind</span><span class="o">=</span><span class="n">FmuSourceKind</span><span class="o">.</span><span class="n">DIRECTORY</span><span class="p">,</span>
+        <span class="n">sha256_digest</span><span class="o">=</span><span class="n">digest</span><span class="o">.</span><span class="n">hexdigest</span><span class="p">(),</span>
+        <span class="n">model_description_sha256</span><span class="o">=</span><span class="n">hashlib</span><span class="o">.</span><span class="n">sha256</span><span class="p">(</span><span class="n">model_description_xml</span><span class="p">)</span><span class="o">.</span><span class="n">hexdigest</span><span class="p">(),</span>
+        <span class="n">source_size</span><span class="o">=</span><span class="n">verified_total_size</span><span class="p">,</span>
+        <span class="n">entry_count</span><span class="o">=</span><span class="n">entry_count</span><span class="p">,</span>
+        <span class="n">total_uncompressed_size</span><span class="o">=</span><span class="n">verified_total_size</span><span class="p">,</span>
+        <span class="n">model_description_size</span><span class="o">=</span><span class="nb">len</span><span class="p">(</span><span class="n">model_description_xml</span><span class="p">),</span>
+        <span class="n">platforms</span><span class="o">=</span><span class="nb">tuple</span><span class="p">(</span><span class="nb">sorted</span><span class="p">(</span><span class="n">platforms</span><span class="p">)),</span>
+        <span class="n">binary_entries</span><span class="o">=</span><span class="nb">tuple</span><span class="p">(</span><span class="nb">sorted</span><span class="p">(</span><span class="n">binary_entries</span><span class="p">)),</span>
+        <span class="n">source_entries</span><span class="o">=</span><span class="nb">tuple</span><span class="p">(</span><span class="nb">sorted</span><span class="p">(</span><span class="n">source_entries</span><span class="p">)),</span>
+        <span class="n">compression_methods</span><span class="o">=</span><span class="nb">tuple</span><span class="p">(),</span>
+        <span class="n">max_observed_compression_ratio</span><span class="o">=</span><span class="mf">1.0</span><span class="p">,</span>
+    <span class="p">)</span>
+    <span class="k">return</span> <span class="n">FmuInspectionResult</span><span class="p">(</span><span class="n">model_description_xml</span><span class="o">=</span><span class="n">model_description_xml</span><span class="p">,</span> <span class="n">receipt</span><span class="o">=</span><span class="n">receipt</span><span class="p">)</span>
+
+
+<div class="viewcode-block" id="inspect_fmu">
+<a class="viewcode-back" href="../../../../../rst_source/api/auto/VeraGridEngine.IO.fmu.Elements.html#VeraGridEngine.IO.fmu.Elements.inspection.inspect_fmu">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">inspect_fmu</span><span class="p">(</span>
+    <span class="n">path</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="n">Path</span><span class="p">,</span>
+    <span class="n">policy</span><span class="p">:</span> <span class="n">FmuArchiveInspectionPolicy</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="n">FmuInspectionResult</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Inspect an FMU archive or directory without extracting or loading code.</span>
+
+<span class="sd">    :param path: FMU ZIP or already extracted directory.</span>
+<span class="sd">    :param policy: Optional finite inspection policy.</span>
+<span class="sd">    :return: Validated model-description bytes and an observed-source receipt.</span>
+<span class="sd">    :raises ValueError: If the source is missing, linked, or unsafe.</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+
+    <span class="n">source_path</span><span class="p">:</span> <span class="n">Path</span> <span class="o">=</span> <span class="n">Path</span><span class="p">(</span><span class="n">path</span><span class="p">)</span>
+    <span class="k">try</span><span class="p">:</span>
+        <span class="k">if</span> <span class="n">is_fmu_link_or_reparse_point</span><span class="p">(</span><span class="n">source_path</span><span class="p">):</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;FMU source links are not accepted: </span><span class="si">{</span><span class="n">source_path</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="k">pass</span>
+        <span class="k">if</span> <span class="n">source_path</span><span class="o">.</span><span class="n">exists</span><span class="p">():</span>
+            <span class="k">pass</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;FMU source not found: </span><span class="si">{</span><span class="n">source_path</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+        <span class="n">normalized_path</span><span class="p">:</span> <span class="n">Path</span> <span class="o">=</span> <span class="n">source_path</span><span class="o">.</span><span class="n">resolve</span><span class="p">(</span><span class="n">strict</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+    <span class="k">except</span> <span class="ne">OSError</span> <span class="k">as</span> <span class="n">exc</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Could not inspect FMU source </span><span class="si">{</span><span class="n">source_path</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span> <span class="kn">from</span><span class="w"> </span><span class="nn">exc</span>
+    <span class="k">if</span> <span class="n">policy</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="n">effective_policy</span><span class="p">:</span> <span class="n">FmuArchiveInspectionPolicy</span> <span class="o">=</span> <span class="n">FmuArchiveInspectionPolicy</span><span class="p">()</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="n">effective_policy</span> <span class="o">=</span> <span class="n">policy</span>
+
+    <span class="k">try</span><span class="p">:</span>
+        <span class="k">if</span> <span class="n">normalized_path</span><span class="o">.</span><span class="n">is_dir</span><span class="p">():</span>
+            <span class="n">result</span><span class="p">:</span> <span class="n">FmuInspectionResult</span> <span class="o">=</span> <span class="n">_inspect_directory</span><span class="p">(</span><span class="n">normalized_path</span><span class="p">,</span> <span class="n">effective_policy</span><span class="p">)</span>
+        <span class="k">elif</span> <span class="n">normalized_path</span><span class="o">.</span><span class="n">is_file</span><span class="p">():</span>
+            <span class="n">result</span> <span class="o">=</span> <span class="n">_inspect_zip</span><span class="p">(</span><span class="n">normalized_path</span><span class="p">,</span> <span class="n">effective_policy</span><span class="p">)</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span>
+                <span class="sa">f</span><span class="s2">&quot;FMU source is not a regular file or directory: </span><span class="si">{</span><span class="n">normalized_path</span><span class="si">}</span><span class="s2">&quot;</span>
+            <span class="p">)</span>
+    <span class="k">except</span> <span class="ne">OSError</span> <span class="k">as</span> <span class="n">exc</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Could not inspect FMU source </span><span class="si">{</span><span class="n">normalized_path</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span> <span class="kn">from</span><span class="w"> </span><span class="nn">exc</span>
+    <span class="k">return</span> <span class="n">result</span></div>
+
+</pre></div>
+
+           </div>
+          </div>
+          <footer>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2025, Santiago Peñate Vera et. al..</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

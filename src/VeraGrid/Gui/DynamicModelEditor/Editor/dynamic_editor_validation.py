@@ -10,6 +10,7 @@ from __future__ import annotations
 from PySide6 import QtCore, QtGui, QtWidgets
 from PySide6.QtWidgets import QDialog
 
+from VeraGrid.Gui.DynamicModelEditor.Editor.dynamic_editor_models import InspectModel
 from VeraGrid.Gui.DynamicModelEditor.Editor.dynamic_editor_validation_dialog import Ui_ValidationSectionDialog
 from VeraGridEngine.enumerations import ValidationFilterType
 from VeraGridEngine.Utils.Symbolic.block import Block
@@ -423,7 +424,8 @@ class ValidationFilterChoice:
 
 class ValidationSectionDialog(QDialog):
     """
-    Dialog showing model-consistency results grouped by validation section.
+    Dialog showing model-consistency results grouped by validation section,
+    with a second tab holding the read-only model inspector.
     """
 
     __slots__ = (
@@ -434,6 +436,7 @@ class ValidationSectionDialog(QDialog):
         "_table_model",
         "_issue_icon",
         "_ok_icon",
+        "_inspect_widget",
     )
 
     issuesRequested: QtCore.Signal = QtCore.Signal(object)
@@ -443,12 +446,14 @@ class ValidationSectionDialog(QDialog):
     def __init__(
             self,
             section_results: list[ValidationSection],
+            block: Block,
             parent: QtWidgets.QWidget | None = None,
     ) -> None:
         """
-        Build one validation-results dialog.
+        Build one validation-results and model-inspection dialog.
 
         :param section_results: Ordered validation sections to render.
+        :param block: Root block shown recursively in the Inspect model tab.
         :param parent: Optional parent widget.
         :return: None.
         """
@@ -456,6 +461,12 @@ class ValidationSectionDialog(QDialog):
         self._section_results: list[ValidationSection] = section_results
         self._ui: Ui_ValidationSectionDialog = Ui_ValidationSectionDialog()
         self._ui.setupUi(self)
+
+        # The Inspect model tab is an empty layout in the .ui file; the
+        # recursive variables/parameters/equations summary is built here
+        # because it depends on the edited block tree.
+        self._inspect_widget: InspectModel = InspectModel(block=block, parent=self._ui.inspectTab)
+        self._ui.inspectLayout.addWidget(self._inspect_widget)
 
         # A single standard item model keeps all result scrolling and sizing in
         # the table view, instead of nesting one manually sized table per check.

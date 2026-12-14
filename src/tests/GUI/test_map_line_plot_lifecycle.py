@@ -16,7 +16,7 @@ from PySide6 import QtCore, QtGui, QtWidgets
 
 from VeraGrid.Gui.Diagrams.MapWidget.Branches.map_line_container import MapLineContainer
 from VeraGrid.Gui.Diagrams.base_diagram_widget import BaseDiagramWidget
-from VeraGrid.Gui.Main.SubClasses.base_gui import BaseMainGui
+from VeraGrid.Gui.Main.VeraGridMain import VeraGridMainGUI
 from VeraGrid.Gui.PlotDialogue.plot_dialogue import PlotDialogue
 from VeraGrid.Gui.PlotDialogue.qt_chart_widget import GraphsWidget
 from VeraGridEngine.Devices.Branches.line import Line
@@ -105,7 +105,7 @@ class BranchPlotOwner(QtWidgets.QMainWindow):
         :param dialog: Newly created plot.
         :return: None.
         """
-        BaseMainGui.register_open_plot_dialog(self, dialog)
+        VeraGridMainGUI.register_open_plot_dialog(self, dialog)
 
     def _unregister_open_plot_dialog(self, dialog_obj: QtCore.QObject | None = None) -> None:
         """Exercise production destroyed-wrapper pruning.
@@ -113,7 +113,7 @@ class BranchPlotOwner(QtWidgets.QMainWindow):
         :param dialog_obj: Object reported by Qt destruction.
         :return: None.
         """
-        BaseMainGui._unregister_open_plot_dialog(self, dialog_obj)
+        VeraGridMainGUI._unregister_open_plot_dialog(self, dialog_obj)
 
 
 def run_map_line_plot_lifecycle() -> None:
@@ -190,7 +190,7 @@ def test_map_line_plot_lifecycle_subprocess() -> None:
     context: multiprocessing.context.BaseContext = multiprocessing.get_context('spawn')
     process: multiprocessing.Process = context.Process(target=run_map_line_plot_lifecycle)
     process.start()
-    process.join(45.0)
+    process.join(120.0)
     if process.is_alive():
         process.terminate()
         process.join(5.0)

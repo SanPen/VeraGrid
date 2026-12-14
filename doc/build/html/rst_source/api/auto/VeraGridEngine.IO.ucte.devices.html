@@ -6,7 +6,7 @@
   <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>VeraGridEngine.IO.ucte.devices package &mdash; VeraGrid 6.5.5 documentation</title>
+  <title>VeraGridEngine.IO.ucte.devices package &mdash; VeraGrid 7.0.0 documentation</title>
       <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=b86133f3" />
       <link rel="stylesheet" type="text/css" href="../../../_static/css/theme.css?v=9edc463e" />
       <link rel="stylesheet" type="text/css" href="../../../_static/graphviz.css?v=4ae1632d" />
@@ -15,7 +15,7 @@
   
       <script src="../../../_static/jquery.js?v=5d32c60e"></script>
       <script src="../../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
-      <script src="../../../_static/documentation_options.js?v=276d7aeb"></script>
+      <script src="../../../_static/documentation_options.js?v=efe5be6f"></script>
       <script src="../../../_static/doctools.js?v=fd6eb6e6"></script>
       <script src="../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../../_static/js/theme.js"></script>
@@ -47,9 +47,11 @@
               <ul class="current">
 <li class="toctree-l1"><a class="reference internal" href="../../../md_source/installation.html">💽 Installation</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../md_source/user_interface.html">📊 User interface</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/veragrid_scripting_guide.html">📑 VeraGrid scripting guide</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../md_source/grid_analysis.html">🔎 Grid analysis</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../md_source/structure.html">🌁 Structure of VeraGrid</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../md_source/modelling.html">📐 Grid Modelling</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/device_relationships.html">🌟 Device Relationship Graph</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../md_source/model_debugging.html">🪲 Model debugging</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../md_source/file_operations.html">💾 File loading and saving</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../md_source/topology.html">🌵 Topology</a></li>
@@ -59,7 +61,10 @@
 <li class="toctree-l1"><a class="reference internal" href="../../../md_source/power_flow.html">🔥 Power flow</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../md_source/linear_analysis.html">📏 Linear analysis</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../md_source/optimal_power_flow.html">🏁 Optimal power flow</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/sddp.html">💧🔋 Stochastic Dual Dynamic Programming (SDDP)</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../md_source/short_circuit.html">⚡ Short-Circuit</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/protection_coordination.html">🛡️ Protection Coordination</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/protection_sequence.html">⚡ Protection Operation Sequences</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../md_source/stochastic_power_flow.html">🎲 Stochastic power flow</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../md_source/continuation_power_flow.html">➿ Continuation power flow</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../md_source/sigma_analysis.html">🌘 Sigma analysis</a></li>
@@ -72,11 +77,12 @@
 <li class="toctree-l1"><a class="reference internal" href="../../../md_source/reliability.html">🚧 Reliability</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../md_source/state_estimation.html">🌀 State estimation</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../md_source/dynamic_simulations.html">🧲 Dynamic simulations</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/fmu.html">🔌 Functional Mock-up Units (FMUs)</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../md_source/development.html">💻 Development</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../md_source/plugins.html">🧩 Plugins</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../md_source/license.html">📜 License</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../md_source/data_models.html">Data Models</a></li>
-<li class="toctree-l1 current"><a class="reference internal" href="modules.html">VeraGrid</a><ul class="current">
+<li class="toctree-l1 current"><a class="reference internal" href="modules.html">VeraGridEngine</a><ul class="current">
 <li class="toctree-l2 current"><a class="reference internal" href="VeraGridEngine.html">VeraGridEngine package</a><ul class="current">
 <li class="toctree-l3 current"><a class="reference internal" href="VeraGridEngine.html#subpackages">Subpackages</a><ul class="current">
 <li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.Compilers.html">VeraGridEngine.Compilers package</a></li>
@@ -87,6 +93,7 @@
 <li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.Templates.html">VeraGridEngine.Templates package</a></li>
 <li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.Topology.html">VeraGridEngine.Topology package</a></li>
 <li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.Utils.html">VeraGridEngine.Utils package</a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.data.html">VeraGridEngine.data package</a></li>
 </ul>
 </li>
 <li class="toctree-l3"><a class="reference internal" href="VeraGridEngine.html#submodules">Submodules</a></li>
@@ -116,7 +123,7 @@
           <div role="navigation" aria-label="Page navigation">
   <ul class="wy-breadcrumbs">
       <li><a href="../../../index.html" class="icon icon-home" aria-label="Home"></a></li>
-          <li class="breadcrumb-item"><a href="modules.html">VeraGrid</a></li>
+          <li class="breadcrumb-item"><a href="modules.html">VeraGridEngine</a></li>
           <li class="breadcrumb-item"><a href="VeraGridEngine.html">VeraGridEngine package</a></li>
           <li class="breadcrumb-item"><a href="VeraGridEngine.IO.html">VeraGridEngine.IO package</a></li>
           <li class="breadcrumb-item"><a href="VeraGridEngine.IO.ucte.html">VeraGridEngine.IO.ucte package</a></li>
@@ -234,6 +241,16 @@ only tokenizes the remainder.</p>
 :return: is ok?</p>
 </dd></dl>
 
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.ucte.devices.ucte_circuit.UcteCircuit.comments">
+<span class="sig-name descname"><span class="pre">comments</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">List</span><span class="p"><span class="pre">[</span></span><a class="reference internal" href="#VeraGridEngine.IO.ucte.devices.ucte_comment.UcteComment" title="VeraGridEngine.IO.ucte.devices.ucte_comment.UcteComment"><span class="pre">UcteComment</span></a><span class="p"><span class="pre">]</span></span></span><a class="headerlink" href="#VeraGridEngine.IO.ucte.devices.ucte_circuit.UcteCircuit.comments" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.ucte.devices.ucte_circuit.UcteCircuit.exchange_powers">
+<span class="sig-name descname"><span class="pre">exchange_powers</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">List</span><span class="p"><span class="pre">[</span></span><a class="reference internal" href="#VeraGridEngine.IO.ucte.devices.ucte_exchange_power.UcteExchangePower" title="VeraGridEngine.IO.ucte.devices.ucte_exchange_power.UcteExchangePower"><span class="pre">UcteExchangePower</span></a><span class="p"><span class="pre">]</span></span></span><a class="headerlink" href="#VeraGridEngine.IO.ucte.devices.ucte_circuit.UcteCircuit.exchange_powers" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
 <dl class="py method">
 <dt class="sig sig-object py" id="VeraGridEngine.IO.ucte.devices.ucte_circuit.UcteCircuit.fuse_comments">
 <span class="sig-name descname"><span class="pre">fuse_comments</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="../../../_modules/VeraGridEngine/IO/ucte/devices/ucte_circuit.html#UcteCircuit.fuse_comments"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#VeraGridEngine.IO.ucte.devices.ucte_circuit.UcteCircuit.fuse_comments" title="Link to this definition"></a></dt>
@@ -267,6 +284,16 @@ only tokenizes the remainder.</p>
 </dl>
 </dd></dl>
 
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.ucte.devices.ucte_circuit.UcteCircuit.lines">
+<span class="sig-name descname"><span class="pre">lines</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">List</span><span class="p"><span class="pre">[</span></span><a class="reference internal" href="#VeraGridEngine.IO.ucte.devices.ucte_line.UcteLine" title="VeraGridEngine.IO.ucte.devices.ucte_line.UcteLine"><span class="pre">UcteLine</span></a><span class="p"><span class="pre">]</span></span></span><a class="headerlink" href="#VeraGridEngine.IO.ucte.devices.ucte_circuit.UcteCircuit.lines" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.ucte.devices.ucte_circuit.UcteCircuit.nodes">
+<span class="sig-name descname"><span class="pre">nodes</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">List</span><span class="p"><span class="pre">[</span></span><a class="reference internal" href="#VeraGridEngine.IO.ucte.devices.ucte_node.UcteNode" title="VeraGridEngine.IO.ucte.devices.ucte_node.UcteNode"><span class="pre">UcteNode</span></a><span class="p"><span class="pre">]</span></span></span><a class="headerlink" href="#VeraGridEngine.IO.ucte.devices.ucte_circuit.UcteCircuit.nodes" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
 <dl class="py method">
 <dt class="sig sig-object py" id="VeraGridEngine.IO.ucte.devices.ucte_circuit.UcteCircuit.normalize">
 <span class="sig-name descname"><span class="pre">normalize</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">logger</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="VeraGridEngine.html#VeraGridEngine.basic_structures.Logger" title="VeraGridEngine.basic_structures.Logger"><span class="pre">Logger</span></a></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../../_modules/VeraGridEngine/IO/ucte/devices/ucte_circuit.html#UcteCircuit.normalize"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#VeraGridEngine.IO.ucte.devices.ucte_circuit.UcteCircuit.normalize" title="Link to this definition"></a></dt>
@@ -282,11 +309,36 @@ only tokenizes the remainder.</p>
 :return:</p>
 </dd></dl>
 
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.ucte.devices.ucte_circuit.UcteCircuit.regulations">
+<span class="sig-name descname"><span class="pre">regulations</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">List</span><span class="p"><span class="pre">[</span></span><a class="reference internal" href="#VeraGridEngine.IO.ucte.devices.ucte_transformer_regulation.UcteTransformerRegulation" title="VeraGridEngine.IO.ucte.devices.ucte_transformer_regulation.UcteTransformerRegulation"><span class="pre">UcteTransformerRegulation</span></a><span class="p"><span class="pre">]</span></span></span><a class="headerlink" href="#VeraGridEngine.IO.ucte.devices.ucte_circuit.UcteCircuit.regulations" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.ucte.devices.ucte_circuit.UcteCircuit.regulations_dict">
+<span class="sig-name descname"><span class="pre">regulations_dict</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">Dict</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><a class="reference internal" href="#VeraGridEngine.IO.ucte.devices.ucte_transformer_regulation.UcteTransformerRegulation" title="VeraGridEngine.IO.ucte.devices.ucte_transformer_regulation.UcteTransformerRegulation"><span class="pre">UcteTransformerRegulation</span></a><span class="p"><span class="pre">]</span></span></span><a class="headerlink" href="#VeraGridEngine.IO.ucte.devices.ucte_circuit.UcteCircuit.regulations_dict" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
 <dl class="py method">
 <dt class="sig sig-object py" id="VeraGridEngine.IO.ucte.devices.ucte_circuit.UcteCircuit.summary">
 <span class="sig-name descname"><span class="pre">summary</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="../../../_modules/VeraGridEngine/IO/ucte/devices/ucte_circuit.html#UcteCircuit.summary"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#VeraGridEngine.IO.ucte.devices.ucte_circuit.UcteCircuit.summary" title="Link to this definition"></a></dt>
 <dd><p>Print grid summary</p>
 </dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.ucte.devices.ucte_circuit.UcteCircuit.transformer_tap_tables">
+<span class="sig-name descname"><span class="pre">transformer_tap_tables</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">List</span><span class="p"><span class="pre">[</span></span><a class="reference internal" href="#VeraGridEngine.IO.ucte.devices.ucte_transformer_tap_table.UcteTransformerTapTable" title="VeraGridEngine.IO.ucte.devices.ucte_transformer_tap_table.UcteTransformerTapTable"><span class="pre">UcteTransformerTapTable</span></a><span class="p"><span class="pre">]</span></span></span><a class="headerlink" href="#VeraGridEngine.IO.ucte.devices.ucte_circuit.UcteCircuit.transformer_tap_tables" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.ucte.devices.ucte_circuit.UcteCircuit.transformer_tap_tables_dict">
+<span class="sig-name descname"><span class="pre">transformer_tap_tables_dict</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">Dict</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">List</span><span class="p"><span class="pre">[</span></span><a class="reference internal" href="#VeraGridEngine.IO.ucte.devices.ucte_transformer_tap_table.UcteTransformerTapTable" title="VeraGridEngine.IO.ucte.devices.ucte_transformer_tap_table.UcteTransformerTapTable"><span class="pre">UcteTransformerTapTable</span></a><span class="p"><span class="pre">]</span></span><span class="p"><span class="pre">]</span></span></span><a class="headerlink" href="#VeraGridEngine.IO.ucte.devices.ucte_circuit.UcteCircuit.transformer_tap_tables_dict" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.ucte.devices.ucte_circuit.UcteCircuit.transformers">
+<span class="sig-name descname"><span class="pre">transformers</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">List</span><span class="p"><span class="pre">[</span></span><a class="reference internal" href="#VeraGridEngine.IO.ucte.devices.ucte_transformer.UcteTransformer" title="VeraGridEngine.IO.ucte.devices.ucte_transformer.UcteTransformer"><span class="pre">UcteTransformer</span></a><span class="p"><span class="pre">]</span></span></span><a class="headerlink" href="#VeraGridEngine.IO.ucte.devices.ucte_circuit.UcteCircuit.transformers" title="Link to this definition"></a></dt>
+<dd></dd></dl>
 
 </dd></dl>
 
@@ -297,10 +349,25 @@ only tokenizes the remainder.</p>
 <dt class="sig sig-object py" id="VeraGridEngine.IO.ucte.devices.ucte_comment.UcteComment">
 <span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">VeraGridEngine.IO.ucte.devices.ucte_comment.</span></span><span class="sig-name descname"><span class="pre">UcteComment</span></span><a class="reference internal" href="../../../_modules/VeraGridEngine/IO/ucte/devices/ucte_comment.html#UcteComment"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#VeraGridEngine.IO.ucte.devices.ucte_comment.UcteComment" title="Link to this definition"></a></dt>
 <dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">object</span></code></p>
+<p>UcteComment device holding comment line contents.</p>
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.ucte.devices.ucte_comment.UcteComment.content">
+<span class="sig-name descname"><span class="pre">content</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">str</span></span><a class="headerlink" href="#VeraGridEngine.IO.ucte.devices.ucte_comment.UcteComment.content" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
 <dl class="py method">
 <dt class="sig sig-object py" id="VeraGridEngine.IO.ucte.devices.ucte_comment.UcteComment.parse">
-<span class="sig-name descname"><span class="pre">parse</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">line</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../../_modules/VeraGridEngine/IO/ucte/devices/ucte_comment.html#UcteComment.parse"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#VeraGridEngine.IO.ucte.devices.ucte_comment.UcteComment.parse" title="Link to this definition"></a></dt>
-<dd></dd></dl>
+<span class="sig-name descname"><span class="pre">parse</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">line</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">None</span></span></span><a class="reference internal" href="../../../_modules/VeraGridEngine/IO/ucte/devices/ucte_comment.html#UcteComment.parse"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#VeraGridEngine.IO.ucte.devices.ucte_comment.UcteComment.parse" title="Link to this definition"></a></dt>
+<dd><p>Parse comment text from line.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>line</strong> – Raw text line.</p>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>None</p>
+</dd>
+</dl>
+</dd></dl>
 
 </dd></dl>
 
@@ -311,18 +378,40 @@ only tokenizes the remainder.</p>
 <dt class="sig sig-object py" id="VeraGridEngine.IO.ucte.devices.ucte_exchange_power.UcteExchangePower">
 <span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">VeraGridEngine.IO.ucte.devices.ucte_exchange_power.</span></span><span class="sig-name descname"><span class="pre">UcteExchangePower</span></span><a class="reference internal" href="../../../_modules/VeraGridEngine/IO/ucte/devices/ucte_exchange_power.html#UcteExchangePower"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#VeraGridEngine.IO.ucte.devices.ucte_exchange_power.UcteExchangePower" title="Link to this definition"></a></dt>
 <dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">object</span></code></p>
+<p>UcteExchangePower device.</p>
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.ucte.devices.ucte_exchange_power.UcteExchangePower.active_power">
+<span class="sig-name descname"><span class="pre">active_power</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">float</span></span><a class="headerlink" href="#VeraGridEngine.IO.ucte.devices.ucte_exchange_power.UcteExchangePower.active_power" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.ucte.devices.ucte_exchange_power.UcteExchangePower.comments">
+<span class="sig-name descname"><span class="pre">comments</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">str</span></span><a class="headerlink" href="#VeraGridEngine.IO.ucte.devices.ucte_exchange_power.UcteExchangePower.comments" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.ucte.devices.ucte_exchange_power.UcteExchangePower.country1">
+<span class="sig-name descname"><span class="pre">country1</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">str</span></span><a class="headerlink" href="#VeraGridEngine.IO.ucte.devices.ucte_exchange_power.UcteExchangePower.country1" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.ucte.devices.ucte_exchange_power.UcteExchangePower.country2">
+<span class="sig-name descname"><span class="pre">country2</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">str</span></span><a class="headerlink" href="#VeraGridEngine.IO.ucte.devices.ucte_exchange_power.UcteExchangePower.country2" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
 <dl class="py method">
 <dt class="sig sig-object py" id="VeraGridEngine.IO.ucte.devices.ucte_exchange_power.UcteExchangePower.parse">
-<span class="sig-name descname"><span class="pre">parse</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">line</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">logger</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="VeraGridEngine.html#VeraGridEngine.basic_structures.Logger" title="VeraGridEngine.basic_structures.Logger"><span class="pre">Logger</span></a></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../../_modules/VeraGridEngine/IO/ucte/devices/ucte_exchange_power.html#UcteExchangePower.parse"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#VeraGridEngine.IO.ucte.devices.ucte_exchange_power.UcteExchangePower.parse" title="Link to this definition"></a></dt>
-<dd><dl class="field-list simple">
+<span class="sig-name descname"><span class="pre">parse</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">line</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">logger</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="VeraGridEngine.html#VeraGridEngine.basic_structures.Logger" title="VeraGridEngine.basic_structures.Logger"><span class="pre">Logger</span></a></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">None</span></span></span><a class="reference internal" href="../../../_modules/VeraGridEngine/IO/ucte/devices/ucte_exchange_power.html#UcteExchangePower.parse"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#VeraGridEngine.IO.ucte.devices.ucte_exchange_power.UcteExchangePower.parse" title="Link to this definition"></a></dt>
+<dd><p>Parse exchange power from line.</p>
+<dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
-<li><p><strong>line</strong></p></li>
-<li><p><strong>logger</strong></p></li>
+<li><p><strong>line</strong> – Raw text line.</p></li>
+<li><p><strong>logger</strong> – Logger instance.</p></li>
 </ul>
 </dd>
 <dt class="field-even">Returns<span class="colon">:</span></dt>
-<dd class="field-even"><p></p>
+<dd class="field-even"><p>None</p>
 </dd>
 </dl>
 </dd></dl>
@@ -336,12 +425,38 @@ only tokenizes the remainder.</p>
 <dt class="sig sig-object py" id="VeraGridEngine.IO.ucte.devices.ucte_line.UcteLine">
 <span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">VeraGridEngine.IO.ucte.devices.ucte_line.</span></span><span class="sig-name descname"><span class="pre">UcteLine</span></span><a class="reference internal" href="../../../_modules/VeraGridEngine/IO/ucte/devices/ucte_line.html#UcteLine"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#VeraGridEngine.IO.ucte.devices.ucte_line.UcteLine" title="Link to this definition"></a></dt>
 <dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">object</span></code></p>
+<p>UcteLine device.</p>
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.ucte.devices.ucte_line.UcteLine.current_limit">
+<span class="sig-name descname"><span class="pre">current_limit</span></span><a class="headerlink" href="#VeraGridEngine.IO.ucte.devices.ucte_line.UcteLine.current_limit" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
 <dl class="py method">
 <dt class="sig sig-object py" id="VeraGridEngine.IO.ucte.devices.ucte_line.UcteLine.is_active_and_reducible">
 <span class="sig-name descname"><span class="pre">is_active_and_reducible</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">logger</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="VeraGridEngine.html#VeraGridEngine.basic_structures.Logger" title="VeraGridEngine.basic_structures.Logger"><span class="pre">Logger</span></a></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">tuple</span><span class="p"><span class="pre">[</span></span><span class="pre">bool</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">bool</span><span class="p"><span class="pre">]</span></span></span></span><a class="reference internal" href="../../../_modules/VeraGridEngine/IO/ucte/devices/ucte_line.html#UcteLine.is_active_and_reducible"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#VeraGridEngine.IO.ucte.devices.ucte_line.UcteLine.is_active_and_reducible" title="Link to this definition"></a></dt>
 <dd><p>Returns if this line is active and/or reducible
 :return: active, reducible</p>
 </dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.ucte.devices.ucte_line.UcteLine.name">
+<span class="sig-name descname"><span class="pre">name</span></span><a class="headerlink" href="#VeraGridEngine.IO.ucte.devices.ucte_line.UcteLine.name" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.ucte.devices.ucte_line.UcteLine.node1">
+<span class="sig-name descname"><span class="pre">node1</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">str</span></span><a class="headerlink" href="#VeraGridEngine.IO.ucte.devices.ucte_line.UcteLine.node1" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.ucte.devices.ucte_line.UcteLine.node2">
+<span class="sig-name descname"><span class="pre">node2</span></span><a class="headerlink" href="#VeraGridEngine.IO.ucte.devices.ucte_line.UcteLine.node2" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.ucte.devices.ucte_line.UcteLine.order_code">
+<span class="sig-name descname"><span class="pre">order_code</span></span><a class="headerlink" href="#VeraGridEngine.IO.ucte.devices.ucte_line.UcteLine.order_code" title="Link to this definition"></a></dt>
+<dd></dd></dl>
 
 <dl class="py method">
 <dt class="sig sig-object py" id="VeraGridEngine.IO.ucte.devices.ucte_line.UcteLine.parse">
@@ -359,6 +474,26 @@ only tokenizes the remainder.</p>
 </dl>
 </dd></dl>
 
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.ucte.devices.ucte_line.UcteLine.reactance">
+<span class="sig-name descname"><span class="pre">reactance</span></span><a class="headerlink" href="#VeraGridEngine.IO.ucte.devices.ucte_line.UcteLine.reactance" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.ucte.devices.ucte_line.UcteLine.resistance">
+<span class="sig-name descname"><span class="pre">resistance</span></span><a class="headerlink" href="#VeraGridEngine.IO.ucte.devices.ucte_line.UcteLine.resistance" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.ucte.devices.ucte_line.UcteLine.status">
+<span class="sig-name descname"><span class="pre">status</span></span><a class="headerlink" href="#VeraGridEngine.IO.ucte.devices.ucte_line.UcteLine.status" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.ucte.devices.ucte_line.UcteLine.susceptance">
+<span class="sig-name descname"><span class="pre">susceptance</span></span><a class="headerlink" href="#VeraGridEngine.IO.ucte.devices.ucte_line.UcteLine.susceptance" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
 </dd></dl>
 
 </section>
@@ -368,6 +503,27 @@ only tokenizes the remainder.</p>
 <dt class="sig sig-object py" id="VeraGridEngine.IO.ucte.devices.ucte_node.UcteNode">
 <span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">VeraGridEngine.IO.ucte.devices.ucte_node.</span></span><span class="sig-name descname"><span class="pre">UcteNode</span></span><a class="reference internal" href="../../../_modules/VeraGridEngine/IO/ucte/devices/ucte_node.html#UcteNode"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#VeraGridEngine.IO.ucte.devices.ucte_node.UcteNode" title="Link to this definition"></a></dt>
 <dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">object</span></code></p>
+<p>UcteNode device.</p>
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.ucte.devices.ucte_node.UcteNode.active_gen">
+<span class="sig-name descname"><span class="pre">active_gen</span></span><a class="headerlink" href="#VeraGridEngine.IO.ucte.devices.ucte_node.UcteNode.active_gen" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.ucte.devices.ucte_node.UcteNode.active_load">
+<span class="sig-name descname"><span class="pre">active_load</span></span><a class="headerlink" href="#VeraGridEngine.IO.ucte.devices.ucte_node.UcteNode.active_load" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.ucte.devices.ucte_node.UcteNode.current_country">
+<span class="sig-name descname"><span class="pre">current_country</span></span><a class="headerlink" href="#VeraGridEngine.IO.ucte.devices.ucte_node.UcteNode.current_country" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.ucte.devices.ucte_node.UcteNode.geo_name">
+<span class="sig-name descname"><span class="pre">geo_name</span></span><a class="headerlink" href="#VeraGridEngine.IO.ucte.devices.ucte_node.UcteNode.geo_name" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
 <dl class="py method">
 <dt class="sig sig-object py" id="VeraGridEngine.IO.ucte.devices.ucte_node.UcteNode.has_gen">
 <span class="sig-name descname"><span class="pre">has_gen</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">bool</span></span></span><a class="reference internal" href="../../../_modules/VeraGridEngine/IO/ucte/devices/ucte_node.html#UcteNode.has_gen"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#VeraGridEngine.IO.ucte.devices.ucte_node.UcteNode.has_gen" title="Link to this definition"></a></dt>
@@ -408,6 +564,41 @@ only tokenizes the remainder.</p>
 </dl>
 </dd></dl>
 
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.ucte.devices.ucte_node.UcteNode.max_gen_mvar">
+<span class="sig-name descname"><span class="pre">max_gen_mvar</span></span><a class="headerlink" href="#VeraGridEngine.IO.ucte.devices.ucte_node.UcteNode.max_gen_mvar" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.ucte.devices.ucte_node.UcteNode.max_gen_mw">
+<span class="sig-name descname"><span class="pre">max_gen_mw</span></span><a class="headerlink" href="#VeraGridEngine.IO.ucte.devices.ucte_node.UcteNode.max_gen_mw" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.ucte.devices.ucte_node.UcteNode.min_gen_mvar">
+<span class="sig-name descname"><span class="pre">min_gen_mvar</span></span><a class="headerlink" href="#VeraGridEngine.IO.ucte.devices.ucte_node.UcteNode.min_gen_mvar" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.ucte.devices.ucte_node.UcteNode.min_gen_mw">
+<span class="sig-name descname"><span class="pre">min_gen_mw</span></span><a class="headerlink" href="#VeraGridEngine.IO.ucte.devices.ucte_node.UcteNode.min_gen_mw" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.ucte.devices.ucte_node.UcteNode.node_code">
+<span class="sig-name descname"><span class="pre">node_code</span></span><a class="headerlink" href="#VeraGridEngine.IO.ucte.devices.ucte_node.UcteNode.node_code" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.ucte.devices.ucte_node.UcteNode.node_type">
+<span class="sig-name descname"><span class="pre">node_type</span></span><a class="headerlink" href="#VeraGridEngine.IO.ucte.devices.ucte_node.UcteNode.node_type" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.ucte.devices.ucte_node.UcteNode.nominal_power_primary_control">
+<span class="sig-name descname"><span class="pre">nominal_power_primary_control</span></span><a class="headerlink" href="#VeraGridEngine.IO.ucte.devices.ucte_node.UcteNode.nominal_power_primary_control" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
 <dl class="py method">
 <dt class="sig sig-object py" id="VeraGridEngine.IO.ucte.devices.ucte_node.UcteNode.normalize">
 <span class="sig-name descname"><span class="pre">normalize</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">logger</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="VeraGridEngine.html#VeraGridEngine.basic_structures.Logger" title="VeraGridEngine.basic_structures.Logger"><span class="pre">Logger</span></a></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../../_modules/VeraGridEngine/IO/ucte/devices/ucte_node.html#UcteNode.normalize"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#VeraGridEngine.IO.ucte.devices.ucte_node.UcteNode.normalize" title="Link to this definition"></a></dt>
@@ -426,6 +617,51 @@ only tokenizes the remainder.</p>
 <span class="sig-name descname"><span class="pre">parse</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">line</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">logger</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="VeraGridEngine.html#VeraGridEngine.basic_structures.Logger" title="VeraGridEngine.basic_structures.Logger"><span class="pre">Logger</span></a></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../../_modules/VeraGridEngine/IO/ucte/devices/ucte_node.html#UcteNode.parse"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#VeraGridEngine.IO.ucte.devices.ucte_node.UcteNode.parse" title="Link to this definition"></a></dt>
 <dd><p>Parse the node record.</p>
 </dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.ucte.devices.ucte_node.UcteNode.plant_type">
+<span class="sig-name descname"><span class="pre">plant_type</span></span><a class="headerlink" href="#VeraGridEngine.IO.ucte.devices.ucte_node.UcteNode.plant_type" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.ucte.devices.ucte_node.UcteNode.reactive_gen">
+<span class="sig-name descname"><span class="pre">reactive_gen</span></span><a class="headerlink" href="#VeraGridEngine.IO.ucte.devices.ucte_node.UcteNode.reactive_gen" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.ucte.devices.ucte_node.UcteNode.reactive_load">
+<span class="sig-name descname"><span class="pre">reactive_load</span></span><a class="headerlink" href="#VeraGridEngine.IO.ucte.devices.ucte_node.UcteNode.reactive_load" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.ucte.devices.ucte_node.UcteNode.short_circuit_power">
+<span class="sig-name descname"><span class="pre">short_circuit_power</span></span><a class="headerlink" href="#VeraGridEngine.IO.ucte.devices.ucte_node.UcteNode.short_circuit_power" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.ucte.devices.ucte_node.UcteNode.static_primary_control">
+<span class="sig-name descname"><span class="pre">static_primary_control</span></span><a class="headerlink" href="#VeraGridEngine.IO.ucte.devices.ucte_node.UcteNode.static_primary_control" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.ucte.devices.ucte_node.UcteNode.status">
+<span class="sig-name descname"><span class="pre">status</span></span><a class="headerlink" href="#VeraGridEngine.IO.ucte.devices.ucte_node.UcteNode.status" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.ucte.devices.ucte_node.UcteNode.voltage">
+<span class="sig-name descname"><span class="pre">voltage</span></span><a class="headerlink" href="#VeraGridEngine.IO.ucte.devices.ucte_node.UcteNode.voltage" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.ucte.devices.ucte_node.UcteNode.voltage_reference">
+<span class="sig-name descname"><span class="pre">voltage_reference</span></span><a class="headerlink" href="#VeraGridEngine.IO.ucte.devices.ucte_node.UcteNode.voltage_reference" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.ucte.devices.ucte_node.UcteNode.xr_ratio">
+<span class="sig-name descname"><span class="pre">xr_ratio</span></span><a class="headerlink" href="#VeraGridEngine.IO.ucte.devices.ucte_node.UcteNode.xr_ratio" title="Link to this definition"></a></dt>
+<dd></dd></dl>
 
 </dd></dl>
 
@@ -447,6 +683,17 @@ only tokenizes the remainder.</p>
 <dt class="sig sig-object py" id="VeraGridEngine.IO.ucte.devices.ucte_transformer.UcteTransformer">
 <span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">VeraGridEngine.IO.ucte.devices.ucte_transformer.</span></span><span class="sig-name descname"><span class="pre">UcteTransformer</span></span><a class="reference internal" href="../../../_modules/VeraGridEngine/IO/ucte/devices/ucte_transformer.html#UcteTransformer"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#VeraGridEngine.IO.ucte.devices.ucte_transformer.UcteTransformer" title="Link to this definition"></a></dt>
 <dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">object</span></code></p>
+<p>UcteTransformer device.</p>
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.ucte.devices.ucte_transformer.UcteTransformer.conductance">
+<span class="sig-name descname"><span class="pre">conductance</span></span><a class="headerlink" href="#VeraGridEngine.IO.ucte.devices.ucte_transformer.UcteTransformer.conductance" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.ucte.devices.ucte_transformer.UcteTransformer.current_limit">
+<span class="sig-name descname"><span class="pre">current_limit</span></span><a class="headerlink" href="#VeraGridEngine.IO.ucte.devices.ucte_transformer.UcteTransformer.current_limit" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
 <dl class="py method">
 <dt class="sig sig-object py" id="VeraGridEngine.IO.ucte.devices.ucte_transformer.UcteTransformer.get_primary_key">
 <span class="sig-name descname"><span class="pre">get_primary_key</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="../../../_modules/VeraGridEngine/IO/ucte/devices/ucte_transformer.html#UcteTransformer.get_primary_key"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#VeraGridEngine.IO.ucte.devices.ucte_transformer.UcteTransformer.get_primary_key" title="Link to this definition"></a></dt>
@@ -460,6 +707,31 @@ only tokenizes the remainder.</p>
 <dd><p>Returns if this line is active and/or reducible
 :return: active, reducible</p>
 </dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.ucte.devices.ucte_transformer.UcteTransformer.name">
+<span class="sig-name descname"><span class="pre">name</span></span><a class="headerlink" href="#VeraGridEngine.IO.ucte.devices.ucte_transformer.UcteTransformer.name" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.ucte.devices.ucte_transformer.UcteTransformer.node1">
+<span class="sig-name descname"><span class="pre">node1</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">str</span></span><a class="headerlink" href="#VeraGridEngine.IO.ucte.devices.ucte_transformer.UcteTransformer.node1" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.ucte.devices.ucte_transformer.UcteTransformer.node2">
+<span class="sig-name descname"><span class="pre">node2</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">str</span></span><a class="headerlink" href="#VeraGridEngine.IO.ucte.devices.ucte_transformer.UcteTransformer.node2" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.ucte.devices.ucte_transformer.UcteTransformer.nominal_power">
+<span class="sig-name descname"><span class="pre">nominal_power</span></span><a class="headerlink" href="#VeraGridEngine.IO.ucte.devices.ucte_transformer.UcteTransformer.nominal_power" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.ucte.devices.ucte_transformer.UcteTransformer.order_code">
+<span class="sig-name descname"><span class="pre">order_code</span></span><a class="headerlink" href="#VeraGridEngine.IO.ucte.devices.ucte_transformer.UcteTransformer.order_code" title="Link to this definition"></a></dt>
+<dd></dd></dl>
 
 <dl class="py method">
 <dt class="sig sig-object py" id="VeraGridEngine.IO.ucte.devices.ucte_transformer.UcteTransformer.parse">
@@ -477,6 +749,36 @@ only tokenizes the remainder.</p>
 </dl>
 </dd></dl>
 
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.ucte.devices.ucte_transformer.UcteTransformer.rated_voltage1">
+<span class="sig-name descname"><span class="pre">rated_voltage1</span></span><a class="headerlink" href="#VeraGridEngine.IO.ucte.devices.ucte_transformer.UcteTransformer.rated_voltage1" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.ucte.devices.ucte_transformer.UcteTransformer.rated_voltage2">
+<span class="sig-name descname"><span class="pre">rated_voltage2</span></span><a class="headerlink" href="#VeraGridEngine.IO.ucte.devices.ucte_transformer.UcteTransformer.rated_voltage2" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.ucte.devices.ucte_transformer.UcteTransformer.reactance">
+<span class="sig-name descname"><span class="pre">reactance</span></span><a class="headerlink" href="#VeraGridEngine.IO.ucte.devices.ucte_transformer.UcteTransformer.reactance" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.ucte.devices.ucte_transformer.UcteTransformer.resistance">
+<span class="sig-name descname"><span class="pre">resistance</span></span><a class="headerlink" href="#VeraGridEngine.IO.ucte.devices.ucte_transformer.UcteTransformer.resistance" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.ucte.devices.ucte_transformer.UcteTransformer.status">
+<span class="sig-name descname"><span class="pre">status</span></span><a class="headerlink" href="#VeraGridEngine.IO.ucte.devices.ucte_transformer.UcteTransformer.status" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.ucte.devices.ucte_transformer.UcteTransformer.susceptance">
+<span class="sig-name descname"><span class="pre">susceptance</span></span><a class="headerlink" href="#VeraGridEngine.IO.ucte.devices.ucte_transformer.UcteTransformer.susceptance" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
 </dd></dl>
 
 </section>
@@ -486,6 +788,17 @@ only tokenizes the remainder.</p>
 <dt class="sig sig-object py" id="VeraGridEngine.IO.ucte.devices.ucte_transformer_regulation.UcteTransformerRegulation">
 <span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">VeraGridEngine.IO.ucte.devices.ucte_transformer_regulation.</span></span><span class="sig-name descname"><span class="pre">UcteTransformerRegulation</span></span><a class="reference internal" href="../../../_modules/VeraGridEngine/IO/ucte/devices/ucte_transformer_regulation.html#UcteTransformerRegulation"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#VeraGridEngine.IO.ucte.devices.ucte_transformer_regulation.UcteTransformerRegulation" title="Link to this definition"></a></dt>
 <dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">object</span></code></p>
+<p>UcteTransformerRegulation device.</p>
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.ucte.devices.ucte_transformer_regulation.UcteTransformerRegulation.delta_u1">
+<span class="sig-name descname"><span class="pre">delta_u1</span></span><a class="headerlink" href="#VeraGridEngine.IO.ucte.devices.ucte_transformer_regulation.UcteTransformerRegulation.delta_u1" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.ucte.devices.ucte_transformer_regulation.UcteTransformerRegulation.delta_u2">
+<span class="sig-name descname"><span class="pre">delta_u2</span></span><a class="headerlink" href="#VeraGridEngine.IO.ucte.devices.ucte_transformer_regulation.UcteTransformerRegulation.delta_u2" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
 <dl class="py method">
 <dt class="sig sig-object py" id="VeraGridEngine.IO.ucte.devices.ucte_transformer_regulation.UcteTransformerRegulation.get_primary_key">
 <span class="sig-name descname"><span class="pre">get_primary_key</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="../../../_modules/VeraGridEngine/IO/ucte/devices/ucte_transformer_regulation.html#UcteTransformerRegulation.get_primary_key"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#VeraGridEngine.IO.ucte.devices.ucte_transformer_regulation.UcteTransformerRegulation.get_primary_key" title="Link to this definition"></a></dt>
@@ -502,9 +815,49 @@ only tokenizes the remainder.</p>
 <span class="sig-name descname"><span class="pre">has_phase_regulation</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">bool</span></span></span><a class="reference internal" href="../../../_modules/VeraGridEngine/IO/ucte/devices/ucte_transformer_regulation.html#UcteTransformerRegulation.has_phase_regulation"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#VeraGridEngine.IO.ucte.devices.ucte_transformer_regulation.UcteTransformerRegulation.has_phase_regulation" title="Link to this definition"></a></dt>
 <dd></dd></dl>
 
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.ucte.devices.ucte_transformer_regulation.UcteTransformerRegulation.n1">
+<span class="sig-name descname"><span class="pre">n1</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">int</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><a class="headerlink" href="#VeraGridEngine.IO.ucte.devices.ucte_transformer_regulation.UcteTransformerRegulation.n1" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.ucte.devices.ucte_transformer_regulation.UcteTransformerRegulation.n1_prime">
+<span class="sig-name descname"><span class="pre">n1_prime</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">int</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><a class="headerlink" href="#VeraGridEngine.IO.ucte.devices.ucte_transformer_regulation.UcteTransformerRegulation.n1_prime" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.ucte.devices.ucte_transformer_regulation.UcteTransformerRegulation.n2">
+<span class="sig-name descname"><span class="pre">n2</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">int</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><a class="headerlink" href="#VeraGridEngine.IO.ucte.devices.ucte_transformer_regulation.UcteTransformerRegulation.n2" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.ucte.devices.ucte_transformer_regulation.UcteTransformerRegulation.n2_prime">
+<span class="sig-name descname"><span class="pre">n2_prime</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">int</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><a class="headerlink" href="#VeraGridEngine.IO.ucte.devices.ucte_transformer_regulation.UcteTransformerRegulation.n2_prime" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.ucte.devices.ucte_transformer_regulation.UcteTransformerRegulation.node1">
+<span class="sig-name descname"><span class="pre">node1</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">str</span></span><a class="headerlink" href="#VeraGridEngine.IO.ucte.devices.ucte_transformer_regulation.UcteTransformerRegulation.node1" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.ucte.devices.ucte_transformer_regulation.UcteTransformerRegulation.node2">
+<span class="sig-name descname"><span class="pre">node2</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">str</span></span><a class="headerlink" href="#VeraGridEngine.IO.ucte.devices.ucte_transformer_regulation.UcteTransformerRegulation.node2" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
 <dl class="py method">
 <dt class="sig sig-object py" id="VeraGridEngine.IO.ucte.devices.ucte_transformer_regulation.UcteTransformerRegulation.normalize">
 <span class="sig-name descname"><span class="pre">normalize</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">nominal_voltage</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">logger</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="VeraGridEngine.html#VeraGridEngine.basic_structures.Logger" title="VeraGridEngine.basic_structures.Logger"><span class="pre">Logger</span></a></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../../_modules/VeraGridEngine/IO/ucte/devices/ucte_transformer_regulation.html#UcteTransformerRegulation.normalize"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#VeraGridEngine.IO.ucte.devices.ucte_transformer_regulation.UcteTransformerRegulation.normalize" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.ucte.devices.ucte_transformer_regulation.UcteTransformerRegulation.order_code">
+<span class="sig-name descname"><span class="pre">order_code</span></span><a class="headerlink" href="#VeraGridEngine.IO.ucte.devices.ucte_transformer_regulation.UcteTransformerRegulation.order_code" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.ucte.devices.ucte_transformer_regulation.UcteTransformerRegulation.p">
+<span class="sig-name descname"><span class="pre">p</span></span><a class="headerlink" href="#VeraGridEngine.IO.ucte.devices.ucte_transformer_regulation.UcteTransformerRegulation.p" title="Link to this definition"></a></dt>
 <dd></dd></dl>
 
 <dl class="py method">
@@ -512,6 +865,21 @@ only tokenizes the remainder.</p>
 <span class="sig-name descname"><span class="pre">parse</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">line</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">logger</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="VeraGridEngine.html#VeraGridEngine.basic_structures.Logger" title="VeraGridEngine.basic_structures.Logger"><span class="pre">Logger</span></a></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../../_modules/VeraGridEngine/IO/ucte/devices/ucte_transformer_regulation.html#UcteTransformerRegulation.parse"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#VeraGridEngine.IO.ucte.devices.ucte_transformer_regulation.UcteTransformerRegulation.parse" title="Link to this definition"></a></dt>
 <dd><p>Parse the regulation record.</p>
 </dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.ucte.devices.ucte_transformer_regulation.UcteTransformerRegulation.regulation_type">
+<span class="sig-name descname"><span class="pre">regulation_type</span></span><a class="headerlink" href="#VeraGridEngine.IO.ucte.devices.ucte_transformer_regulation.UcteTransformerRegulation.regulation_type" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.ucte.devices.ucte_transformer_regulation.UcteTransformerRegulation.theta">
+<span class="sig-name descname"><span class="pre">theta</span></span><a class="headerlink" href="#VeraGridEngine.IO.ucte.devices.ucte_transformer_regulation.UcteTransformerRegulation.theta" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.ucte.devices.ucte_transformer_regulation.UcteTransformerRegulation.u1">
+<span class="sig-name descname"><span class="pre">u1</span></span><a class="headerlink" href="#VeraGridEngine.IO.ucte.devices.ucte_transformer_regulation.UcteTransformerRegulation.u1" title="Link to this definition"></a></dt>
+<dd></dd></dl>
 
 </dd></dl>
 
@@ -522,28 +890,74 @@ only tokenizes the remainder.</p>
 <dt class="sig sig-object py" id="VeraGridEngine.IO.ucte.devices.ucte_transformer_tap_table.UcteTransformerTapTable">
 <span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">VeraGridEngine.IO.ucte.devices.ucte_transformer_tap_table.</span></span><span class="sig-name descname"><span class="pre">UcteTransformerTapTable</span></span><a class="reference internal" href="../../../_modules/VeraGridEngine/IO/ucte/devices/ucte_transformer_tap_table.html#UcteTransformerTapTable"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#VeraGridEngine.IO.ucte.devices.ucte_transformer_tap_table.UcteTransformerTapTable" title="Link to this definition"></a></dt>
 <dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">object</span></code></p>
-<dl class="py method">
-<dt class="sig sig-object py" id="VeraGridEngine.IO.ucte.devices.ucte_transformer_tap_table.UcteTransformerTapTable.get_primary_key">
-<span class="sig-name descname"><span class="pre">get_primary_key</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="../../../_modules/VeraGridEngine/IO/ucte/devices/ucte_transformer_tap_table.html#UcteTransformerTapTable.get_primary_key"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#VeraGridEngine.IO.ucte.devices.ucte_transformer_tap_table.UcteTransformerTapTable.get_primary_key" title="Link to this definition"></a></dt>
-<dd><p>Get a transformer primary key
-:return:</p>
-</dd></dl>
+<p>UcteTransformerTapTable device.</p>
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.ucte.devices.ucte_transformer_tap_table.UcteTransformerTapTable.delta_u">
+<span class="sig-name descname"><span class="pre">delta_u</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">float</span></span><a class="headerlink" href="#VeraGridEngine.IO.ucte.devices.ucte_transformer_tap_table.UcteTransformerTapTable.delta_u" title="Link to this definition"></a></dt>
+<dd></dd></dl>
 
 <dl class="py method">
-<dt class="sig sig-object py" id="VeraGridEngine.IO.ucte.devices.ucte_transformer_tap_table.UcteTransformerTapTable.parse">
-<span class="sig-name descname"><span class="pre">parse</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">line</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">logger</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="VeraGridEngine.html#VeraGridEngine.basic_structures.Logger" title="VeraGridEngine.basic_structures.Logger"><span class="pre">Logger</span></a></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../../_modules/VeraGridEngine/IO/ucte/devices/ucte_transformer_tap_table.html#UcteTransformerTapTable.parse"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#VeraGridEngine.IO.ucte.devices.ucte_transformer_tap_table.UcteTransformerTapTable.parse" title="Link to this definition"></a></dt>
-<dd><dl class="field-list simple">
-<dt class="field-odd">Parameters<span class="colon">:</span></dt>
-<dd class="field-odd"><ul class="simple">
-<li><p><strong>line</strong></p></li>
-<li><p><strong>logger</strong></p></li>
-</ul>
-</dd>
-<dt class="field-even">Returns<span class="colon">:</span></dt>
-<dd class="field-even"><p></p>
+<dt class="sig sig-object py" id="VeraGridEngine.IO.ucte.devices.ucte_transformer_tap_table.UcteTransformerTapTable.get_primary_key">
+<span class="sig-name descname"><span class="pre">get_primary_key</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">str</span></span></span><a class="reference internal" href="../../../_modules/VeraGridEngine/IO/ucte/devices/ucte_transformer_tap_table.html#UcteTransformerTapTable.get_primary_key"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#VeraGridEngine.IO.ucte.devices.ucte_transformer_tap_table.UcteTransformerTapTable.get_primary_key" title="Link to this definition"></a></dt>
+<dd><p>Get a transformer primary key.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Primary key string.</p>
 </dd>
 </dl>
 </dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.ucte.devices.ucte_transformer_tap_table.UcteTransformerTapTable.node1">
+<span class="sig-name descname"><span class="pre">node1</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">str</span></span><a class="headerlink" href="#VeraGridEngine.IO.ucte.devices.ucte_transformer_tap_table.UcteTransformerTapTable.node1" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.ucte.devices.ucte_transformer_tap_table.UcteTransformerTapTable.node2">
+<span class="sig-name descname"><span class="pre">node2</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">str</span></span><a class="headerlink" href="#VeraGridEngine.IO.ucte.devices.ucte_transformer_tap_table.UcteTransformerTapTable.node2" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.ucte.devices.ucte_transformer_tap_table.UcteTransformerTapTable.order_code">
+<span class="sig-name descname"><span class="pre">order_code</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">str</span></span><a class="headerlink" href="#VeraGridEngine.IO.ucte.devices.ucte_transformer_tap_table.UcteTransformerTapTable.order_code" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.ucte.devices.ucte_transformer_tap_table.UcteTransformerTapTable.parse">
+<span class="sig-name descname"><span class="pre">parse</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">line</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">logger</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="VeraGridEngine.html#VeraGridEngine.basic_structures.Logger" title="VeraGridEngine.basic_structures.Logger"><span class="pre">Logger</span></a></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">None</span></span></span><a class="reference internal" href="../../../_modules/VeraGridEngine/IO/ucte/devices/ucte_transformer_tap_table.html#UcteTransformerTapTable.parse"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#VeraGridEngine.IO.ucte.devices.ucte_transformer_tap_table.UcteTransformerTapTable.parse" title="Link to this definition"></a></dt>
+<dd><p>Parse transformer tap table from line.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>line</strong> – Raw text line.</p></li>
+<li><p><strong>logger</strong> – Logger instance.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>None</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.ucte.devices.ucte_transformer_tap_table.UcteTransformerTapTable.phase_shift">
+<span class="sig-name descname"><span class="pre">phase_shift</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">float</span></span><a class="headerlink" href="#VeraGridEngine.IO.ucte.devices.ucte_transformer_tap_table.UcteTransformerTapTable.phase_shift" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.ucte.devices.ucte_transformer_tap_table.UcteTransformerTapTable.reactance">
+<span class="sig-name descname"><span class="pre">reactance</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">float</span></span><a class="headerlink" href="#VeraGridEngine.IO.ucte.devices.ucte_transformer_tap_table.UcteTransformerTapTable.reactance" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.ucte.devices.ucte_transformer_tap_table.UcteTransformerTapTable.resistance">
+<span class="sig-name descname"><span class="pre">resistance</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">float</span></span><a class="headerlink" href="#VeraGridEngine.IO.ucte.devices.ucte_transformer_tap_table.UcteTransformerTapTable.resistance" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.ucte.devices.ucte_transformer_tap_table.UcteTransformerTapTable.tap_position">
+<span class="sig-name descname"><span class="pre">tap_position</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">int</span></span><a class="headerlink" href="#VeraGridEngine.IO.ucte.devices.ucte_transformer_tap_table.UcteTransformerTapTable.tap_position" title="Link to this definition"></a></dt>
+<dd></dd></dl>
 
 </dd></dl>
 

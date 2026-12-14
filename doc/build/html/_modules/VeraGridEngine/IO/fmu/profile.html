@@ -1,0 +1,639 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../../../../">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VeraGridEngine.IO.fmu.profile &mdash; VeraGrid 7.0.0 documentation</title>
+      <link rel="stylesheet" type="text/css" href="../../../../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../../../../_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="../../../../_static/graphviz.css?v=4ae1632d" />
+      <link rel="stylesheet" type="text/css" href="../../../../_static/style.css?v=ba3a54df" />
+
+  
+      <script src="../../../../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../../../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../../../../_static/documentation_options.js?v=efe5be6f"></script>
+      <script src="../../../../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../../../../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../../../../genindex.html" />
+    <link rel="search" title="Search" href="../../../../search.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../../../../index.html" class="icon icon-home">
+            VeraGrid
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../../../../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/installation.html">💽 Installation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/user_interface.html">📊 User interface</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/veragrid_scripting_guide.html">📑 VeraGrid scripting guide</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/grid_analysis.html">🔎 Grid analysis</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/structure.html">🌁 Structure of VeraGrid</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/modelling.html">📐 Grid Modelling</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/device_relationships.html">🌟 Device Relationship Graph</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/model_debugging.html">🪲 Model debugging</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/file_operations.html">💾 File loading and saving</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/topology.html">🌵 Topology</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/clustering.html">🎳 Clustering</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/grid_reduction.html">👾 Grid Reduction</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/procedural_grid.html">🕸️ Procedural Grid Expansion</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/power_flow.html">🔥 Power flow</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/harmonics.html">🌊 Three-phase harmonics</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/linear_analysis.html">📏 Linear analysis</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/optimal_power_flow.html">🏁 Optimal power flow</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/sddp.html">💧🔋 Stochastic Dual Dynamic Programming (SDDP)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/short_circuit.html">⚡ Short-Circuit</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/protection_coordination.html">🛡️ Protection Coordination</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/protection_sequence.html">⚡ Protection Operation Sequences</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/opendss_benchmarks.html">OpenDSS harmonic and protection benchmarks</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/stochastic_power_flow.html">🎲 Stochastic power flow</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/continuation_power_flow.html">➿ Continuation power flow</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/sigma_analysis.html">🌘 Sigma analysis</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/solar_wizard.html">☀️ Solar power wizard</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/contingency_analysis.html">💥 Contingency analysis</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/investment_optimization.html">🏦 Investment optimization</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/cascading.html">🎢 Cascading</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/net_transfer_capacity.html">🚢 Net transfer capacity optimization</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/nodal_hosting_capacity.html">🏭 Nodal hosting capacity</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/reliability.html">🚧 Reliability</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/state_estimation.html">🌀 State estimation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/dynamic_simulations.html">🧲 Dynamic simulations</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/fmu.html">🔌 Functional Mock-up Units (FMUs)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/development.html">💻 Development</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/plugins.html">🧩 Plugins</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/license.html">📜 License</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/data_models.html">Data Models</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../rst_source/api/auto/modules.html">VeraGridEngine</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../../../index.html">VeraGrid</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../../../../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="../../../index.html">Module code</a></li>
+      <li class="breadcrumb-item active">VeraGridEngine.IO.fmu.profile</li>
+      <li class="wy-breadcrumbs-aside">
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <h1>Source code for VeraGridEngine.IO.fmu.profile</h1><div class="highlight"><pre>
+<span></span><span class="c1"># This Source Code Form is subject to the terms of the Mozilla Public</span>
+<span class="c1"># License, v. 2.0. If a copy of the MPL was not distributed with this</span>
+<span class="c1"># file, You can obtain one at https://mozilla.org/MPL/2.0/.</span>
+<span class="c1"># SPDX-License-Identifier: MPL-2.0</span>
+<span class="sd">&quot;&quot;&quot;Fail-closed capability gates for bounded FMU runtime profiles.&quot;&quot;&quot;</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">__future__</span><span class="w"> </span><span class="kn">import</span> <span class="n">annotations</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.enumerations</span><span class="w"> </span><span class="kn">import</span> <span class="n">FmiThreeWorkerFloat64Profile</span>
+
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.IO.fmu.Elements.description</span><span class="w"> </span><span class="kn">import</span> <span class="p">(</span>
+    <span class="n">FmiThreeCoSimulationCapabilities</span><span class="p">,</span>
+    <span class="n">FmiThreeModelExchangeCapabilities</span><span class="p">,</span>
+    <span class="n">FmuModelDescription</span><span class="p">,</span>
+    <span class="n">FmuVariableDescription</span><span class="p">,</span>
+<span class="p">)</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.enumerations</span><span class="w"> </span><span class="kn">import</span> <span class="p">(</span>
+    <span class="n">FmiThreeVariableCausality</span><span class="p">,</span>
+    <span class="n">FmuInterfaceMode</span><span class="p">,</span>
+    <span class="n">FmuVariableType</span><span class="p">,</span>
+<span class="p">)</span>
+
+
+
+
+<div class="viewcode-block" id="FmuMeEvaluationBudget">
+<a class="viewcode-back" href="../../../../rst_source/api/auto/VeraGridEngine.IO.fmu.html#VeraGridEngine.IO.fmu.profile.FmuMeEvaluationBudget">[docs]</a>
+<span class="k">class</span><span class="w"> </span><span class="nc">FmuMeEvaluationBudget</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Bound runtime-boundary invocations for one FMI ME transaction.</span>
+
+<span class="sd">    The counter deliberately has no reset operation. A simulation owner</span>
+<span class="sd">    creates a new instance for initialization or for one solver step and shares</span>
+<span class="sd">    that exact instance across every attached Model Exchange device.</span>
+
+<span class="sd">    :param maximum_operations: Positive maximum number of runtime calls.</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+
+    <span class="vm">__slots__</span> <span class="o">=</span> <span class="p">(</span><span class="s2">&quot;_maximum_operations&quot;</span><span class="p">,</span> <span class="s2">&quot;_consumed_count&quot;</span><span class="p">)</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">maximum_operations</span><span class="p">:</span> <span class="nb">int</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;Initialize an empty bounded counter.</span>
+
+<span class="sd">        :param maximum_operations: Integer limit between 1 and 10,000,000.</span>
+<span class="sd">        :return: None.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+
+        <span class="k">if</span> <span class="p">(</span>
+            <span class="nb">isinstance</span><span class="p">(</span><span class="n">maximum_operations</span><span class="p">,</span> <span class="nb">int</span><span class="p">)</span>
+            <span class="ow">and</span> <span class="ow">not</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">maximum_operations</span><span class="p">,</span> <span class="nb">bool</span><span class="p">)</span>
+            <span class="ow">and</span> <span class="mi">1</span> <span class="o">&lt;=</span> <span class="n">maximum_operations</span> <span class="o">&lt;=</span> <span class="mi">10_000_000</span>
+        <span class="p">):</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">_maximum_operations</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="n">maximum_operations</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span>
+                <span class="s2">&quot;FMI ME runtime evaluation limit must be an integer between &quot;</span>
+                <span class="s2">&quot;1 and 10000000&quot;</span>
+            <span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_consumed_count</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">0</span>
+
+<div class="viewcode-block" id="FmuMeEvaluationBudget.consume">
+<a class="viewcode-back" href="../../../../rst_source/api/auto/VeraGridEngine.IO.fmu.html#VeraGridEngine.IO.fmu.profile.FmuMeEvaluationBudget.consume">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">consume</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;Reserve one runtime-boundary invocation before it is executed.</span>
+
+<span class="sd">        :return: None.</span>
+<span class="sd">        :raises RuntimeError: If the configured limit is already exhausted.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+
+        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">_consumed_count</span> <span class="o">&lt;</span> <span class="bp">self</span><span class="o">.</span><span class="n">_maximum_operations</span><span class="p">:</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">_consumed_count</span> <span class="o">+=</span> <span class="mi">1</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="ne">RuntimeError</span><span class="p">(</span>
+                <span class="s2">&quot;FMI ME runtime evaluation budget was exhausted before the &quot;</span>
+                <span class="s2">&quot;next native call&quot;</span>
+            <span class="p">)</span></div>
+
+
+<div class="viewcode-block" id="FmuMeEvaluationBudget.get_consumed_count">
+<a class="viewcode-back" href="../../../../rst_source/api/auto/VeraGridEngine.IO.fmu.html#VeraGridEngine.IO.fmu.profile.FmuMeEvaluationBudget.get_consumed_count">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">get_consumed_count</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">int</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;Return the number of runtime-boundary invocations already reserved.</span>
+
+<span class="sd">        :return: Current monotonically increasing count.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_consumed_count</span></div>
+</div>
+
+
+
+<div class="viewcode-block" id="resolve_fmi_three_worker_float64_profile">
+<a class="viewcode-back" href="../../../../rst_source/api/auto/VeraGridEngine.IO.fmu.html#VeraGridEngine.IO.fmu.profile.resolve_fmi_three_worker_float64_profile">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">resolve_fmi_three_worker_float64_profile</span><span class="p">(</span>
+    <span class="n">metadata</span><span class="p">:</span> <span class="n">FmuModelDescription</span><span class="p">,</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="n">FmiThreeWorkerFloat64Profile</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Select the narrowest worker shape profile declared by one FMI 3 model.</span>
+
+<span class="sd">    Referenced dimensions require Configuration Mode because their cardinality</span>
+<span class="sd">    can change before initialization. Models with only literal dimensions use</span>
+<span class="sd">    the constant-array path, while models without dimensions remain scalar.</span>
+
+<span class="sd">    :param metadata: Authoritative parsed FMI 3 model description.</span>
+<span class="sd">    :return: Narrowest worker profile that preserves every declared dimension.</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+
+    <span class="n">selected_profile</span><span class="p">:</span> <span class="n">FmiThreeWorkerFloat64Profile</span> <span class="o">=</span> <span class="p">(</span>
+        <span class="n">FmiThreeWorkerFloat64Profile</span><span class="o">.</span><span class="n">SCALAR</span>
+    <span class="p">)</span>
+    <span class="n">declared_variable</span><span class="p">:</span> <span class="n">FmuVariableDescription</span>
+    <span class="k">for</span> <span class="n">declared_variable</span> <span class="ow">in</span> <span class="n">metadata</span><span class="o">.</span><span class="n">variables</span><span class="p">:</span>
+        <span class="n">dimension_index</span><span class="p">:</span> <span class="nb">int</span>
+        <span class="k">for</span> <span class="n">dimension_index</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">declared_variable</span><span class="o">.</span><span class="n">dimensions</span><span class="p">)):</span>
+            <span class="k">if</span> <span class="p">(</span>
+                <span class="n">declared_variable</span><span class="o">.</span><span class="n">dimensions</span><span class="p">[</span><span class="n">dimension_index</span><span class="p">]</span><span class="o">.</span><span class="n">value_reference</span>
+                <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span>
+            <span class="p">):</span>
+                <span class="n">selected_profile</span> <span class="o">=</span> <span class="p">(</span>
+                    <span class="n">FmiThreeWorkerFloat64Profile</span><span class="o">.</span><span class="n">CONFIGURABLE_ARRAY</span>
+                <span class="p">)</span>
+            <span class="k">else</span><span class="p">:</span>
+                <span class="k">if</span> <span class="n">selected_profile</span> <span class="o">==</span> <span class="n">FmiThreeWorkerFloat64Profile</span><span class="o">.</span><span class="n">SCALAR</span><span class="p">:</span>
+                    <span class="n">selected_profile</span> <span class="o">=</span> <span class="n">FmiThreeWorkerFloat64Profile</span><span class="o">.</span><span class="n">CONSTANT_ARRAY</span>
+                <span class="k">else</span><span class="p">:</span>
+                    <span class="k">pass</span>
+    <span class="k">return</span> <span class="n">selected_profile</span></div>
+
+
+
+<div class="viewcode-block" id="is_fmi_three_input_or_tunable_parameter">
+<a class="viewcode-back" href="../../../../rst_source/api/auto/VeraGridEngine.IO.fmu.html#VeraGridEngine.IO.fmu.profile.is_fmi_three_input_or_tunable_parameter">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">is_fmi_three_input_or_tunable_parameter</span><span class="p">(</span>
+    <span class="n">variable</span><span class="p">:</span> <span class="n">FmuVariableDescription</span><span class="p">,</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">bool</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Return whether one scalar is an input or tunable parameter.</span>
+
+<span class="sd">    :param variable: Parsed FMI 3 scalar-variable metadata.</span>
+<span class="sd">    :return: ``True`` for inputs and tunable parameters, otherwise ``False``.</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+
+    <span class="k">if</span> <span class="n">variable</span><span class="o">.</span><span class="n">causality</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="n">causality</span><span class="p">:</span> <span class="n">FmiThreeVariableCausality</span> <span class="o">=</span> <span class="n">FmiThreeVariableCausality</span><span class="p">(</span>
+            <span class="n">variable</span><span class="o">.</span><span class="n">causality</span>
+        <span class="p">)</span>
+        <span class="k">return</span> <span class="n">causality</span> <span class="o">==</span> <span class="n">FmiThreeVariableCausality</span><span class="o">.</span><span class="n">INPUT</span> <span class="ow">or</span> <span class="p">(</span>
+            <span class="n">causality</span> <span class="o">==</span> <span class="n">FmiThreeVariableCausality</span><span class="o">.</span><span class="n">PARAMETER</span>
+            <span class="ow">and</span> <span class="n">variable</span><span class="o">.</span><span class="n">variability</span> <span class="o">==</span> <span class="s2">&quot;tunable&quot;</span>
+        <span class="p">)</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="k">return</span> <span class="kc">False</span></div>
+
+
+
+<div class="viewcode-block" id="is_fmi_three_initialization_mode_writable">
+<a class="viewcode-back" href="../../../../rst_source/api/auto/VeraGridEngine.IO.fmu.html#VeraGridEngine.IO.fmu.profile.is_fmi_three_initialization_mode_writable">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">is_fmi_three_initialization_mode_writable</span><span class="p">(</span>
+    <span class="n">variable</span><span class="p">:</span> <span class="n">FmuVariableDescription</span><span class="p">,</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">bool</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Return whether Initialization Mode permits writing one scalar.</span>
+
+<span class="sd">    Structural parameters belong to Configuration Mode. For the remaining</span>
+<span class="sd">    variables, FMI 3 permits non-constant variables whose initial value is exact</span>
+<span class="sd">    to be set while initialization equations are active.</span>
+
+<span class="sd">    :param variable: Parsed FMI 3 scalar-variable metadata.</span>
+<span class="sd">    :return: ``True`` only for a scalar writable in Initialization Mode.</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+
+    <span class="k">if</span> <span class="n">variable</span><span class="o">.</span><span class="n">causality</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="n">causality</span><span class="p">:</span> <span class="n">FmiThreeVariableCausality</span> <span class="o">=</span> <span class="n">FmiThreeVariableCausality</span><span class="p">(</span>
+            <span class="n">variable</span><span class="o">.</span><span class="n">causality</span>
+        <span class="p">)</span>
+        <span class="k">return</span> <span class="p">(</span>
+            <span class="n">causality</span> <span class="o">!=</span> <span class="n">FmiThreeVariableCausality</span><span class="o">.</span><span class="n">STRUCTURAL_PARAMETER</span>
+            <span class="ow">and</span> <span class="n">variable</span><span class="o">.</span><span class="n">variability</span> <span class="o">!=</span> <span class="s2">&quot;constant&quot;</span>
+            <span class="ow">and</span> <span class="n">variable</span><span class="o">.</span><span class="n">initial</span> <span class="o">==</span> <span class="s2">&quot;exact&quot;</span>
+        <span class="p">)</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="k">return</span> <span class="kc">False</span></div>
+
+
+
+<div class="viewcode-block" id="is_fmi_three_configuration_mode_writable">
+<a class="viewcode-back" href="../../../../rst_source/api/auto/VeraGridEngine.IO.fmu.html#VeraGridEngine.IO.fmu.profile.is_fmi_three_configuration_mode_writable">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">is_fmi_three_configuration_mode_writable</span><span class="p">(</span>
+    <span class="n">variable</span><span class="p">:</span> <span class="n">FmuVariableDescription</span><span class="p">,</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">bool</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Return whether Configuration Mode permits writing one variable.</span>
+
+<span class="sd">    :param variable: Parsed FMI 3 variable metadata.</span>
+<span class="sd">    :return: ``True`` only for a declared structural parameter.</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+
+    <span class="k">if</span> <span class="n">variable</span><span class="o">.</span><span class="n">causality</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="n">causality</span><span class="p">:</span> <span class="n">FmiThreeVariableCausality</span> <span class="o">=</span> <span class="n">FmiThreeVariableCausality</span><span class="p">(</span>
+            <span class="n">variable</span><span class="o">.</span><span class="n">causality</span>
+        <span class="p">)</span>
+        <span class="k">return</span> <span class="n">causality</span> <span class="o">==</span> <span class="n">FmiThreeVariableCausality</span><span class="o">.</span><span class="n">STRUCTURAL_PARAMETER</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="k">return</span> <span class="kc">False</span></div>
+
+
+
+<div class="viewcode-block" id="resolve_fmi_three_configuration_float64_writable_references">
+<a class="viewcode-back" href="../../../../rst_source/api/auto/VeraGridEngine.IO.fmu.html#VeraGridEngine.IO.fmu.profile.resolve_fmi_three_configuration_float64_writable_references">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">resolve_fmi_three_configuration_float64_writable_references</span><span class="p">(</span>
+    <span class="n">metadata</span><span class="p">:</span> <span class="n">FmuModelDescription</span><span class="p">,</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">frozenset</span><span class="p">[</span><span class="nb">int</span><span class="p">]:</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Resolve the Float64 ACL required during Configuration Mode.</span>
+
+<span class="sd">    :param metadata: Parsed FMI 3 model description.</span>
+<span class="sd">    :return: Immutable structural-parameter value references.</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+
+    <span class="n">writable_count</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">0</span>
+    <span class="n">declared_variable</span><span class="p">:</span> <span class="n">FmuVariableDescription</span>
+    <span class="k">for</span> <span class="n">declared_variable</span> <span class="ow">in</span> <span class="n">metadata</span><span class="o">.</span><span class="n">variables</span><span class="p">:</span>
+        <span class="k">if</span> <span class="p">(</span>
+            <span class="n">is_fmi_three_configuration_mode_writable</span><span class="p">(</span><span class="n">declared_variable</span><span class="p">)</span>
+            <span class="ow">and</span> <span class="n">declared_variable</span><span class="o">.</span><span class="n">variable_type</span> <span class="o">==</span> <span class="n">FmuVariableType</span><span class="o">.</span><span class="n">FLOAT64</span>
+        <span class="p">):</span>
+            <span class="n">writable_count</span> <span class="o">+=</span> <span class="mi">1</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="k">pass</span>
+    <span class="n">writable_references</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">int</span><span class="p">]</span> <span class="o">=</span> <span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="o">*</span> <span class="n">writable_count</span>
+    <span class="n">writable_index</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">0</span>
+    <span class="k">for</span> <span class="n">declared_variable</span> <span class="ow">in</span> <span class="n">metadata</span><span class="o">.</span><span class="n">variables</span><span class="p">:</span>
+        <span class="k">if</span> <span class="p">(</span>
+            <span class="n">is_fmi_three_configuration_mode_writable</span><span class="p">(</span><span class="n">declared_variable</span><span class="p">)</span>
+            <span class="ow">and</span> <span class="n">declared_variable</span><span class="o">.</span><span class="n">variable_type</span> <span class="o">==</span> <span class="n">FmuVariableType</span><span class="o">.</span><span class="n">FLOAT64</span>
+        <span class="p">):</span>
+            <span class="n">writable_references</span><span class="p">[</span><span class="n">writable_index</span><span class="p">]</span> <span class="o">=</span> <span class="n">declared_variable</span><span class="o">.</span><span class="n">value_reference</span>
+            <span class="n">writable_index</span> <span class="o">+=</span> <span class="mi">1</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="k">pass</span>
+    <span class="k">return</span> <span class="nb">frozenset</span><span class="p">(</span><span class="n">writable_references</span><span class="p">)</span></div>
+
+
+
+<div class="viewcode-block" id="resolve_fmi_three_configuration_uint64_writable_references">
+<a class="viewcode-back" href="../../../../rst_source/api/auto/VeraGridEngine.IO.fmu.html#VeraGridEngine.IO.fmu.profile.resolve_fmi_three_configuration_uint64_writable_references">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">resolve_fmi_three_configuration_uint64_writable_references</span><span class="p">(</span>
+    <span class="n">metadata</span><span class="p">:</span> <span class="n">FmuModelDescription</span><span class="p">,</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">frozenset</span><span class="p">[</span><span class="nb">int</span><span class="p">]:</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Resolve the scalar UInt64 ACL required during Configuration Mode.</span>
+
+<span class="sd">    :param metadata: Parsed FMI 3 model description.</span>
+<span class="sd">    :return: Immutable structural UInt64 parameter value references.</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+
+    <span class="n">writable_count</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">0</span>
+    <span class="n">declared_variable</span><span class="p">:</span> <span class="n">FmuVariableDescription</span>
+    <span class="k">for</span> <span class="n">declared_variable</span> <span class="ow">in</span> <span class="n">metadata</span><span class="o">.</span><span class="n">variables</span><span class="p">:</span>
+        <span class="k">if</span> <span class="p">(</span>
+            <span class="n">is_fmi_three_configuration_mode_writable</span><span class="p">(</span><span class="n">declared_variable</span><span class="p">)</span>
+            <span class="ow">and</span> <span class="n">declared_variable</span><span class="o">.</span><span class="n">variable_type</span> <span class="o">==</span> <span class="n">FmuVariableType</span><span class="o">.</span><span class="n">UINT64</span>
+            <span class="ow">and</span> <span class="nb">len</span><span class="p">(</span><span class="n">declared_variable</span><span class="o">.</span><span class="n">dimensions</span><span class="p">)</span> <span class="o">==</span> <span class="mi">0</span>
+        <span class="p">):</span>
+            <span class="n">writable_count</span> <span class="o">+=</span> <span class="mi">1</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="k">pass</span>
+    <span class="n">writable_references</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">int</span><span class="p">]</span> <span class="o">=</span> <span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="o">*</span> <span class="n">writable_count</span>
+    <span class="n">writable_index</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">0</span>
+    <span class="k">for</span> <span class="n">declared_variable</span> <span class="ow">in</span> <span class="n">metadata</span><span class="o">.</span><span class="n">variables</span><span class="p">:</span>
+        <span class="k">if</span> <span class="p">(</span>
+            <span class="n">is_fmi_three_configuration_mode_writable</span><span class="p">(</span><span class="n">declared_variable</span><span class="p">)</span>
+            <span class="ow">and</span> <span class="n">declared_variable</span><span class="o">.</span><span class="n">variable_type</span> <span class="o">==</span> <span class="n">FmuVariableType</span><span class="o">.</span><span class="n">UINT64</span>
+            <span class="ow">and</span> <span class="nb">len</span><span class="p">(</span><span class="n">declared_variable</span><span class="o">.</span><span class="n">dimensions</span><span class="p">)</span> <span class="o">==</span> <span class="mi">0</span>
+        <span class="p">):</span>
+            <span class="n">writable_references</span><span class="p">[</span><span class="n">writable_index</span><span class="p">]</span> <span class="o">=</span> <span class="n">declared_variable</span><span class="o">.</span><span class="n">value_reference</span>
+            <span class="n">writable_index</span> <span class="o">+=</span> <span class="mi">1</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="k">pass</span>
+    <span class="k">return</span> <span class="nb">frozenset</span><span class="p">(</span><span class="n">writable_references</span><span class="p">)</span></div>
+
+
+
+<div class="viewcode-block" id="resolve_fmi_three_initialization_writable_references">
+<a class="viewcode-back" href="../../../../rst_source/api/auto/VeraGridEngine.IO.fmu.html#VeraGridEngine.IO.fmu.profile.resolve_fmi_three_initialization_writable_references">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">resolve_fmi_three_initialization_writable_references</span><span class="p">(</span>
+    <span class="n">metadata</span><span class="p">:</span> <span class="n">FmuModelDescription</span><span class="p">,</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">frozenset</span><span class="p">[</span><span class="nb">int</span><span class="p">]:</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Resolve the minimal scalar ACL needed during Initialization Mode.</span>
+
+<span class="sd">    Parent and child call this function on independently parsed metadata. Only</span>
+<span class="sd">    immutable value references cross later lifecycle layers.</span>
+
+<span class="sd">    :param metadata: Parsed FMI 3 model description.</span>
+<span class="sd">    :return: Immutable references writable while initialization is active.</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+
+    <span class="n">writable_count</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">0</span>
+    <span class="n">declared_variable</span><span class="p">:</span> <span class="n">FmuVariableDescription</span>
+    <span class="k">for</span> <span class="n">declared_variable</span> <span class="ow">in</span> <span class="n">metadata</span><span class="o">.</span><span class="n">variables</span><span class="p">:</span>
+        <span class="k">if</span> <span class="n">is_fmi_three_initialization_mode_writable</span><span class="p">(</span><span class="n">declared_variable</span><span class="p">):</span>
+            <span class="n">writable_count</span> <span class="o">+=</span> <span class="mi">1</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="k">pass</span>
+    <span class="n">writable_references</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">int</span><span class="p">]</span> <span class="o">=</span> <span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="o">*</span> <span class="n">writable_count</span>
+    <span class="n">writable_index</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">0</span>
+    <span class="k">for</span> <span class="n">declared_variable</span> <span class="ow">in</span> <span class="n">metadata</span><span class="o">.</span><span class="n">variables</span><span class="p">:</span>
+        <span class="k">if</span> <span class="n">is_fmi_three_initialization_mode_writable</span><span class="p">(</span><span class="n">declared_variable</span><span class="p">):</span>
+            <span class="n">writable_references</span><span class="p">[</span><span class="n">writable_index</span><span class="p">]</span> <span class="o">=</span> <span class="n">declared_variable</span><span class="o">.</span><span class="n">value_reference</span>
+            <span class="n">writable_index</span> <span class="o">+=</span> <span class="mi">1</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="k">pass</span>
+    <span class="k">return</span> <span class="nb">frozenset</span><span class="p">(</span><span class="n">writable_references</span><span class="p">)</span></div>
+
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_validate_fmi_three_worker_variable_profile</span><span class="p">(</span>
+    <span class="n">metadata</span><span class="p">:</span> <span class="n">FmuModelDescription</span><span class="p">,</span>
+    <span class="n">float64_profile</span><span class="p">:</span> <span class="n">FmiThreeWorkerFloat64Profile</span><span class="p">,</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Validate the shared bounded primitive and array-shape profile.</span>
+
+<span class="sd">    :param metadata: Parsed FMI 3 model description.</span>
+<span class="sd">    :param float64_profile: Bounded scalar, constant-array, or configurable-array</span>
+<span class="sd">        shape.</span>
+<span class="sd">    :return: None.</span>
+<span class="sd">    :raises RuntimeError: If a variable cannot use the bounded worker transport.</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+
+    <span class="c1"># Every currently executable variable must use the one bounded primitive</span>
+    <span class="c1"># transported by this profile. Constant dimensions are validated separately.</span>
+    <span class="n">dimension_source_references</span><span class="p">:</span> <span class="nb">set</span><span class="p">[</span><span class="nb">int</span><span class="p">]</span> <span class="o">=</span> <span class="nb">set</span><span class="p">()</span>
+    <span class="n">dimension_owner_variable</span><span class="p">:</span> <span class="n">FmuVariableDescription</span>
+    <span class="k">for</span> <span class="n">dimension_owner_variable</span> <span class="ow">in</span> <span class="n">metadata</span><span class="o">.</span><span class="n">variables</span><span class="p">:</span>
+        <span class="n">dimension_index</span><span class="p">:</span> <span class="nb">int</span>
+        <span class="k">for</span> <span class="n">dimension_index</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">dimension_owner_variable</span><span class="o">.</span><span class="n">dimensions</span><span class="p">)):</span>
+            <span class="n">dimension_value_reference</span><span class="p">:</span> <span class="nb">int</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="p">(</span>
+                <span class="n">dimension_owner_variable</span><span class="o">.</span><span class="n">dimensions</span><span class="p">[</span><span class="n">dimension_index</span><span class="p">]</span><span class="o">.</span><span class="n">value_reference</span>
+            <span class="p">)</span>
+            <span class="k">if</span> <span class="n">dimension_value_reference</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+                <span class="n">dimension_source_references</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">dimension_value_reference</span><span class="p">)</span>
+            <span class="k">else</span><span class="p">:</span>
+                <span class="k">pass</span>
+    <span class="n">declared_variable</span><span class="p">:</span> <span class="n">FmuVariableDescription</span>
+    <span class="k">for</span> <span class="n">declared_variable</span> <span class="ow">in</span> <span class="n">metadata</span><span class="o">.</span><span class="n">variables</span><span class="p">:</span>
+        <span class="k">if</span> <span class="n">float64_profile</span> <span class="o">==</span> <span class="n">FmiThreeWorkerFloat64Profile</span><span class="o">.</span><span class="n">SCALAR</span><span class="p">:</span>
+            <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">declared_variable</span><span class="o">.</span><span class="n">dimensions</span><span class="p">)</span> <span class="o">==</span> <span class="mi">0</span><span class="p">:</span>
+                <span class="k">pass</span>
+            <span class="k">else</span><span class="p">:</span>
+                <span class="k">raise</span> <span class="ne">RuntimeError</span><span class="p">(</span>
+                    <span class="s2">&quot;FMI 3 arrays are outside the initial scalar worker profile&quot;</span>
+                <span class="p">)</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="k">if</span> <span class="n">float64_profile</span> <span class="o">==</span> <span class="n">FmiThreeWorkerFloat64Profile</span><span class="o">.</span><span class="n">CONSTANT_ARRAY</span><span class="p">:</span>
+                <span class="n">dimensions_are_constant</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">True</span>
+                <span class="n">dimension_index</span><span class="p">:</span> <span class="nb">int</span>
+                <span class="k">for</span> <span class="n">dimension_index</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">declared_variable</span><span class="o">.</span><span class="n">dimensions</span><span class="p">)):</span>
+                    <span class="k">if</span> <span class="p">(</span>
+                        <span class="n">declared_variable</span><span class="o">.</span><span class="n">dimensions</span><span class="p">[</span><span class="n">dimension_index</span><span class="p">]</span><span class="o">.</span><span class="n">constant_size</span>
+                        <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span>
+                    <span class="p">):</span>
+                        <span class="k">pass</span>
+                    <span class="k">else</span><span class="p">:</span>
+                        <span class="n">dimensions_are_constant</span> <span class="o">=</span> <span class="kc">False</span>
+                <span class="k">if</span> <span class="n">dimensions_are_constant</span><span class="p">:</span>
+                    <span class="k">pass</span>
+                <span class="k">else</span><span class="p">:</span>
+                    <span class="k">raise</span> <span class="ne">RuntimeError</span><span class="p">(</span>
+                        <span class="s2">&quot;FMI 3 dimensions controlled by valueReference remain &quot;</span>
+                        <span class="s2">&quot;outside the constant-array worker profile&quot;</span>
+                    <span class="p">)</span>
+            <span class="k">else</span><span class="p">:</span>
+                <span class="k">if</span> <span class="p">(</span>
+                    <span class="n">float64_profile</span>
+                    <span class="o">==</span> <span class="n">FmiThreeWorkerFloat64Profile</span><span class="o">.</span><span class="n">CONFIGURABLE_ARRAY</span>
+                <span class="p">):</span>
+                    <span class="k">pass</span>
+                <span class="k">else</span><span class="p">:</span>
+                    <span class="k">raise</span> <span class="ne">RuntimeError</span><span class="p">(</span><span class="s2">&quot;Unsupported FMI 3 worker Float64 profile&quot;</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">declared_variable</span><span class="o">.</span><span class="n">variable_type</span> <span class="o">==</span> <span class="n">FmuVariableType</span><span class="o">.</span><span class="n">FLOAT64</span><span class="p">:</span>
+            <span class="k">pass</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="n">int32_is_supported</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="p">(</span>
+                <span class="n">declared_variable</span><span class="o">.</span><span class="n">variable_type</span> <span class="o">==</span> <span class="n">FmuVariableType</span><span class="o">.</span><span class="n">INT32</span>
+                <span class="ow">and</span> <span class="nb">len</span><span class="p">(</span><span class="n">declared_variable</span><span class="o">.</span><span class="n">dimensions</span><span class="p">)</span> <span class="o">==</span> <span class="mi">0</span>
+            <span class="p">)</span>
+            <span class="n">uint64_is_supported</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="p">(</span>
+                <span class="n">declared_variable</span><span class="o">.</span><span class="n">variable_type</span> <span class="o">==</span> <span class="n">FmuVariableType</span><span class="o">.</span><span class="n">UINT64</span>
+                <span class="ow">and</span> <span class="nb">len</span><span class="p">(</span><span class="n">declared_variable</span><span class="o">.</span><span class="n">dimensions</span><span class="p">)</span> <span class="o">==</span> <span class="mi">0</span>
+                <span class="ow">and</span> <span class="p">(</span>
+                    <span class="n">is_fmi_three_configuration_mode_writable</span><span class="p">(</span><span class="n">declared_variable</span><span class="p">)</span>
+                    <span class="ow">or</span> <span class="p">(</span>
+                        <span class="n">float64_profile</span>
+                        <span class="o">==</span> <span class="n">FmiThreeWorkerFloat64Profile</span><span class="o">.</span><span class="n">CONFIGURABLE_ARRAY</span>
+                        <span class="ow">and</span> <span class="n">declared_variable</span><span class="o">.</span><span class="n">variability</span> <span class="o">==</span> <span class="s2">&quot;constant&quot;</span>
+                        <span class="ow">and</span> <span class="n">declared_variable</span><span class="o">.</span><span class="n">value_reference</span>
+                        <span class="ow">in</span> <span class="n">dimension_source_references</span>
+                    <span class="p">)</span>
+                <span class="p">)</span>
+            <span class="p">)</span>
+            <span class="k">if</span> <span class="n">int32_is_supported</span> <span class="ow">or</span> <span class="n">uint64_is_supported</span><span class="p">:</span>
+                <span class="k">pass</span>
+            <span class="k">else</span><span class="p">:</span>
+                <span class="k">raise</span> <span class="ne">RuntimeError</span><span class="p">(</span>
+                    <span class="s2">&quot;The FMI 3 worker profile supports Float64 variables, &quot;</span>
+                    <span class="s2">&quot;scalar Int32 variables, and scalar structural UInt64 &quot;</span>
+                    <span class="s2">&quot;parameters&quot;</span>
+                <span class="p">)</span>
+
+
+<div class="viewcode-block" id="validate_fmi_three_co_simulation_worker_profile">
+<a class="viewcode-back" href="../../../../rst_source/api/auto/VeraGridEngine.IO.fmu.html#VeraGridEngine.IO.fmu.profile.validate_fmi_three_co_simulation_worker_profile">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">validate_fmi_three_co_simulation_worker_profile</span><span class="p">(</span>
+    <span class="n">metadata</span><span class="p">:</span> <span class="n">FmuModelDescription</span><span class="p">,</span>
+    <span class="n">preferred_mode</span><span class="p">:</span> <span class="n">FmuInterfaceMode</span> <span class="o">|</span> <span class="kc">None</span><span class="p">,</span>
+    <span class="n">float64_profile</span><span class="p">:</span> <span class="n">FmiThreeWorkerFloat64Profile</span> <span class="o">=</span> <span class="p">(</span>
+        <span class="n">FmiThreeWorkerFloat64Profile</span><span class="o">.</span><span class="n">SCALAR</span>
+    <span class="p">),</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Validate the bounded FMI 3 Co-Simulation worker profile.</span>
+
+<span class="sd">    External execution tools remain outside this lifecycle. Optional</span>
+<span class="sd">    Intermediate Update, Event Mode, and early-return capabilities may be</span>
+<span class="sd">    advertised because worker construction explicitly declines them and the</span>
+<span class="sd">    completed-step validator rejects any unnegotiated result. Variable and</span>
+<span class="sd">    array bounds are shared with Model Exchange through one profile owner.</span>
+
+<span class="sd">    :param metadata: Parsed FMI 3 model description.</span>
+<span class="sd">    :param preferred_mode: Optional interface requested by the caller.</span>
+<span class="sd">    :param float64_profile: Bounded scalar, constant-array, or configurable-array</span>
+<span class="sd">        shape.</span>
+<span class="sd">    :return: None.</span>
+<span class="sd">    :raises RuntimeError: If the FMU requires an unsupported worker capability.</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+
+    <span class="n">selected_mode</span><span class="p">:</span> <span class="n">FmuInterfaceMode</span> <span class="o">=</span> <span class="n">metadata</span><span class="o">.</span><span class="n">select_declared_interface</span><span class="p">(</span><span class="n">preferred_mode</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">selected_mode</span> <span class="o">==</span> <span class="n">FmuInterfaceMode</span><span class="o">.</span><span class="n">CO_SIMULATION</span><span class="p">:</span>
+        <span class="k">pass</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="ne">RuntimeError</span><span class="p">(</span>
+            <span class="s2">&quot;The initial FMI 3 worker profile supports only Co-Simulation&quot;</span>
+        <span class="p">)</span>
+    <span class="n">capabilities</span><span class="p">:</span> <span class="n">FmiThreeCoSimulationCapabilities</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="p">(</span>
+        <span class="n">metadata</span><span class="o">.</span><span class="n">fmi_three_co_simulation_capabilities</span>
+    <span class="p">)</span>
+    <span class="k">if</span> <span class="n">capabilities</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="k">pass</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="ne">RuntimeError</span><span class="p">(</span><span class="s2">&quot;FMI 3 Co-Simulation capabilities are unavailable&quot;</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">capabilities</span><span class="o">.</span><span class="n">needs_execution_tool</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="ne">RuntimeError</span><span class="p">(</span>
+            <span class="s2">&quot;FMI 3 FMUs that need an external execution tool are not supported&quot;</span>
+        <span class="p">)</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="k">pass</span>
+    <span class="c1"># Event-indicator declarations are shared metadata for dual-interface FMUs.</span>
+    <span class="c1"># They do not require a Co-Simulation importer to activate optional Event</span>
+    <span class="c1"># Mode; that negotiation remains explicit at native construction.</span>
+    <span class="n">_validate_fmi_three_worker_variable_profile</span><span class="p">(</span><span class="n">metadata</span><span class="p">,</span> <span class="n">float64_profile</span><span class="p">)</span></div>
+
+
+
+<div class="viewcode-block" id="validate_fmi_three_model_exchange_worker_profile">
+<a class="viewcode-back" href="../../../../rst_source/api/auto/VeraGridEngine.IO.fmu.html#VeraGridEngine.IO.fmu.profile.validate_fmi_three_model_exchange_worker_profile">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">validate_fmi_three_model_exchange_worker_profile</span><span class="p">(</span>
+    <span class="n">metadata</span><span class="p">:</span> <span class="n">FmuModelDescription</span><span class="p">,</span>
+    <span class="n">preferred_mode</span><span class="p">:</span> <span class="n">FmuInterfaceMode</span> <span class="o">|</span> <span class="kc">None</span><span class="p">,</span>
+    <span class="n">float64_profile</span><span class="p">:</span> <span class="n">FmiThreeWorkerFloat64Profile</span> <span class="o">=</span> <span class="p">(</span>
+        <span class="n">FmiThreeWorkerFloat64Profile</span><span class="o">.</span><span class="n">SCALAR</span>
+    <span class="p">),</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Validate the bounded FMI 3 Model Exchange worker profile.</span>
+
+<span class="sd">    The isolated Model Exchange lifecycle supports bounded state, derivative,</span>
+<span class="sd">    event-indicator, nominal, and Event Mode operations. FMUs requiring an</span>
+<span class="sd">    external execution tool remain outside this profile.</span>
+
+<span class="sd">    :param metadata: Parsed FMI 3 model description.</span>
+<span class="sd">    :param preferred_mode: Optional interface requested by the caller.</span>
+<span class="sd">    :param float64_profile: Bounded scalar, constant-array, or configurable-array</span>
+<span class="sd">        shape.</span>
+<span class="sd">    :return: None.</span>
+<span class="sd">    :raises RuntimeError: If the FMU requires an unsupported worker capability.</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+
+    <span class="n">selected_mode</span><span class="p">:</span> <span class="n">FmuInterfaceMode</span> <span class="o">=</span> <span class="n">metadata</span><span class="o">.</span><span class="n">select_declared_interface</span><span class="p">(</span><span class="n">preferred_mode</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">selected_mode</span> <span class="o">==</span> <span class="n">FmuInterfaceMode</span><span class="o">.</span><span class="n">MODEL_EXCHANGE</span><span class="p">:</span>
+        <span class="k">pass</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="ne">RuntimeError</span><span class="p">(</span><span class="s2">&quot;The FMI 3 worker profile requires Model Exchange&quot;</span><span class="p">)</span>
+    <span class="n">capabilities</span><span class="p">:</span> <span class="n">FmiThreeModelExchangeCapabilities</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="p">(</span>
+        <span class="n">metadata</span><span class="o">.</span><span class="n">fmi_three_model_exchange_capabilities</span>
+    <span class="p">)</span>
+    <span class="k">if</span> <span class="n">capabilities</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="k">pass</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="ne">RuntimeError</span><span class="p">(</span><span class="s2">&quot;FMI 3 Model Exchange capabilities are unavailable&quot;</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">capabilities</span><span class="o">.</span><span class="n">needs_execution_tool</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="ne">RuntimeError</span><span class="p">(</span>
+            <span class="s2">&quot;FMI 3 FMUs that need an external execution tool are not supported&quot;</span>
+        <span class="p">)</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="k">pass</span>
+    <span class="n">_validate_fmi_three_worker_variable_profile</span><span class="p">(</span><span class="n">metadata</span><span class="p">,</span> <span class="n">float64_profile</span><span class="p">)</span></div>
+
+</pre></div>
+
+           </div>
+          </div>
+          <footer>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2025, Santiago Peñate Vera et. al..</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

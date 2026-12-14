@@ -123,9 +123,9 @@ class Transformer3WEditor(QtWidgets.QDialog):
 
 if __name__ == "__main__":
     qt_app = QtWidgets.QApplication(sys.argv)
-    bus_1_demo = Bus(name="HV bus", Vnom=132.0)
-    bus_2_demo = Bus(name="MV bus", Vnom=33.0)
-    bus_3_demo = Bus(name="LV bus", Vnom=11.0)
+    bus_1_demo = Bus(name="HV bus", Vnom=132)
+    bus_2_demo = Bus(name="MV bus", Vnom=33)
+    bus_3_demo = Bus(name="LV bus", Vnom=11)
     transformer_demo = Transformer3W(
         name="Demo transformer 3W",
         bus1=bus_1_demo,

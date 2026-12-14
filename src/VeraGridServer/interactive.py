@@ -559,11 +559,12 @@ class WebSession:
         with self._lock:
             return self._worker
 
-    def run_simulation(self, driver_tpe: SimulationTypes) -> WebSimulationWorker:
+    def run_simulation(self, driver_tpe: SimulationTypes, scn_idx: int) -> WebSimulationWorker:
         """
         Create and launch a simulation on this session's circuit.
 
         :param driver_tpe: SimulationTypes enumeration member.
+        :param scn_idx: Stochastic scenario column selected by the client.
         :return: Active WebSimulationWorker instance.
         """
         with self._lock:
@@ -579,6 +580,7 @@ class WebSession:
                 grid=self._circuit,
                 driver_tpe=driver_tpe,
                 time_indices=None,
+                scn_idx=scn_idx,
             )
 
             if driver is None:

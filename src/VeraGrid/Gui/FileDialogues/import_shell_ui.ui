@@ -1,0 +1,379 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<ui version="4.0">
+ <class>ImportShell</class>
+ <widget class="QDialog" name="ImportShell">
+  <property name="geometry">
+   <rect>
+    <x>0</x>
+    <y>0</y>
+    <width>920</width>
+    <height>600</height>
+   </rect>
+  </property>
+  <property name="windowTitle">
+   <string>Import</string>
+  </property>
+  <property name="windowIcon">
+   <iconset resource="../Icons/icons.qrc">
+    <normaloff>:/Icons/icons/import.png</normaloff>:/Icons/icons/import.png</iconset>
+  </property>
+  <layout class="QHBoxLayout" name="horizontalLayout">
+   <item>
+    <widget class="QSplitter" name="importSplitter">
+     <property name="orientation">
+      <enum>Qt::Orientation::Horizontal</enum>
+     </property>
+     <widget class="QTreeWidget" name="importTreeWidget">
+      <property name="minimumSize">
+       <size>
+        <width>180</width>
+        <height>0</height>
+       </size>
+      </property>
+      <property name="iconSize">
+       <size>
+        <width>20</width>
+        <height>20</height>
+       </size>
+      </property>
+      <property name="headerHidden">
+       <bool>true</bool>
+      </property>
+      <column>
+       <property name="text">
+        <string>1</string>
+       </property>
+      </column>
+      <item>
+       <property name="text">
+        <string>Grid Formats</string>
+       </property>
+       <property name="icon">
+        <iconset resource="../Icons/icons.qrc">
+         <normaloff>:/Icons/icons/import.png</normaloff>:/Icons/icons/import.png</iconset>
+       </property>
+       <item>
+        <property name="text">
+         <string>CGMES</string>
+        </property>
+        <property name="icon">
+         <iconset resource="../Icons/icons.qrc">
+          <normaloff>:/Icons/icons/cgmes.png</normaloff>:/Icons/icons/cgmes.png</iconset>
+        </property>
+       </item>
+       <item>
+        <property name="text">
+         <string>UCTE</string>
+        </property>
+        <property name="icon">
+         <iconset resource="../Icons/icons.qrc">
+          <normaloff>:/Icons/icons/cgmes.png</normaloff>:/Icons/icons/cgmes.png</iconset>
+        </property>
+       </item>
+       <item>
+        <property name="text">
+         <string>CIM</string>
+        </property>
+        <property name="icon">
+         <iconset resource="../Icons/icons.qrc">
+          <normaloff>:/Icons/icons/cim.png</normaloff>:/Icons/icons/cim.png</iconset>
+        </property>
+       </item>
+       <item>
+        <property name="text">
+         <string>PSS/e (RAW / RAWX)</string>
+        </property>
+        <property name="icon">
+         <iconset resource="../Icons/icons.qrc">
+          <normaloff>:/Icons/icons/psse.png</normaloff>:/Icons/icons/psse.png</iconset>
+        </property>
+       </item>
+       <item>
+        <property name="text">
+         <string>PowerFactory (DGS)</string>
+        </property>
+        <property name="icon">
+         <iconset resource="../Icons/icons.qrc">
+          <normaloff>:/Icons/icons/pfdgs.png</normaloff>:/Icons/icons/pfdgs.png</iconset>
+        </property>
+       </item>
+       <item>
+        <property name="text">
+         <string>MATPOWER</string>
+        </property>
+        <property name="icon">
+         <iconset resource="../Icons/icons.qrc">
+          <normaloff>:/Icons/icons/matpower.png</normaloff>:/Icons/icons/matpower.png</iconset>
+        </property>
+       </item>
+       <item>
+        <property name="text">
+         <string>IIDM (PowSyBl)</string>
+        </property>
+        <property name="icon">
+         <iconset resource="../Icons/icons.qrc">
+          <normaloff>:/Icons/icons/iidm.png</normaloff>:/Icons/icons/iidm.png</iconset>
+        </property>
+       </item>
+       <item>
+        <property name="text">
+         <string>Pandapower</string>
+        </property>
+        <property name="icon">
+         <iconset resource="../Icons/icons.qrc">
+          <normaloff>:/Icons/icons/pp.png</normaloff>:/Icons/icons/pp.png</iconset>
+        </property>
+       </item>
+       <item>
+        <property name="text">
+         <string>Power Grid Models</string>
+        </property>
+        <property name="icon">
+         <iconset resource="../Icons/icons.qrc">
+          <normaloff>:/Icons/icons/pgm.png</normaloff>:/Icons/icons/pgm.png</iconset>
+        </property>
+       </item>
+       <item>
+        <property name="text">
+         <string>PyPSA</string>
+        </property>
+        <property name="icon">
+         <iconset resource="../Icons/icons.qrc">
+          <normaloff>:/Icons/icons/pypsa.png</normaloff>:/Icons/icons/pypsa.png</iconset>
+        </property>
+       </item>
+       <item>
+        <property name="text">
+         <string>OpenDSS</string>
+        </property>
+        <property name="icon">
+         <iconset resource="../Icons/icons.qrc">
+          <normaloff>:/Icons/icons/opendss.png</normaloff>:/Icons/icons/opendss.png</iconset>
+        </property>
+       </item>
+       <item>
+        <property name="text">
+         <string>Eurostag</string>
+        </property>
+        <property name="icon">
+         <iconset resource="../Icons/icons.qrc">
+          <normaloff>:/Icons/icons/eurostag.png</normaloff>:/Icons/icons/eurostag.png</iconset>
+        </property>
+       </item>
+       <item>
+        <property name="text">
+         <string>DPX</string>
+        </property>
+        <property name="icon">
+         <iconset resource="../Icons/icons.qrc">
+          <normaloff>:/Icons/icons/dpx.png</normaloff>:/Icons/icons/dpx.png</iconset>
+        </property>
+       </item>
+       <item>
+        <property name="text">
+         <string>ANAREDE PWF</string>
+        </property>
+        <property name="icon">
+         <iconset resource="../Icons/icons.qrc">
+          <normaloff>:/Icons/icons/pwf.png</normaloff>:/Icons/icons/pwf.png</iconset>
+        </property>
+       </item>
+       <item>
+        <property name="text">
+         <string>GE PSLF EPC</string>
+        </property>
+        <property name="icon">
+         <iconset resource="../Icons/icons.qrc">
+          <normaloff>:/Icons/icons/epc.png</normaloff>:/Icons/icons/epc.png</iconset>
+        </property>
+       </item>
+       <item>
+        <property name="text">
+         <string>PLEXOS</string>
+        </property>
+        <property name="icon">
+         <iconset resource="../Icons/icons.qrc">
+          <normaloff>:/Icons/icons/plexos.png</normaloff>:/Icons/icons/plexos.png</iconset>
+        </property>
+       </item>
+      </item>
+      <item>
+       <property name="text">
+        <string>VeraGrid Formats</string>
+       </property>
+       <property name="icon">
+        <iconset resource="../Icons/icons.qrc">
+         <normaloff>:/Program icon/icons/VeraGrid_icon.png</normaloff>:/Program icon/icons/VeraGrid_icon.png</iconset>
+       </property>
+       <item>
+        <property name="text">
+         <string>JSON (ejson3)</string>
+        </property>
+        <property name="icon">
+         <iconset resource="../Icons/icons.qrc">
+          <normaloff>:/Icons/icons/json.png</normaloff>:/Icons/icons/json.png</iconset>
+        </property>
+       </item>
+       <item>
+        <property name="text">
+         <string>VeraGrid Differential</string>
+        </property>
+        <property name="icon">
+         <iconset resource="../Icons/icons.qrc">
+          <normaloff>:/Icons/icons/veragrid_delta.png</normaloff>:/Icons/icons/veragrid_delta.png</iconset>
+        </property>
+       </item>
+       <item>
+        <property name="text">
+         <string>VeraGrid Project</string>
+        </property>
+        <property name="icon">
+         <iconset resource="../Icons/icons.qrc">
+          <normaloff>:/Icons/icons/veragrid_project.png</normaloff>:/Icons/icons/veragrid_project.png</iconset>
+        </property>
+       </item>
+       <item>
+        <property name="text">
+         <string>HDF5 (gch5)</string>
+        </property>
+        <property name="icon">
+         <iconset resource="../Icons/icons.qrc">
+          <normaloff>:/Icons/icons/h5.png</normaloff>:/Icons/icons/h5.png</iconset>
+        </property>
+       </item>
+       <item>
+        <property name="text">
+         <string>Microsoft Excel</string>
+        </property>
+        <property name="icon">
+         <iconset resource="../Icons/icons.qrc">
+          <normaloff>:/Icons/icons/excel.png</normaloff>:/Icons/icons/excel.png</iconset>
+        </property>
+       </item>
+       <item>
+        <property name="text">
+         <string>SQLite</string>
+        </property>
+        <property name="icon">
+         <iconset resource="../Icons/icons.qrc">
+          <normaloff>:/Icons/icons/sqlite.png</normaloff>:/Icons/icons/sqlite.png</iconset>
+        </property>
+       </item>
+      </item>
+      <item>
+       <property name="text">
+        <string>Data &amp; Catalogues</string>
+       </property>
+       <property name="icon">
+        <iconset resource="../Icons/icons.qrc">
+         <normaloff>:/Icons/icons/load.png</normaloff>:/Icons/icons/load.png</iconset>
+       </property>
+       <item>
+        <property name="text">
+         <string>Bus Coordinates</string>
+        </property>
+        <property name="icon">
+         <iconset resource="../Icons/icons.qrc">
+          <normaloff>:/Icons/icons/import_osm_power.png</normaloff>:/Icons/icons/import_osm_power.png</iconset>
+        </property>
+       </item>
+       <item>
+        <property name="text">
+         <string>Contingencies</string>
+        </property>
+        <property name="icon">
+         <iconset resource="../Icons/icons.qrc">
+          <normaloff>:/Icons/icons/contingency.png</normaloff>:/Icons/icons/contingency.png</iconset>
+        </property>
+       </item>
+       <item>
+        <property name="text">
+         <string>Component Catalogue</string>
+        </property>
+        <property name="icon">
+         <iconset resource="../Icons/icons.qrc">
+          <normaloff>:/Icons/icons/Catalogue.png</normaloff>:/Icons/icons/Catalogue.png</iconset>
+        </property>
+       </item>
+      </item>
+      <item>
+       <property name="text">
+        <string>Dynamic Models</string>
+       </property>
+       <property name="icon">
+        <iconset resource="../Icons/icons.qrc">
+         <normaloff>:/Icons/icons/import_models.png</normaloff>:/Icons/icons/import_models.png</iconset>
+       </property>
+       <item>
+        <property name="text">
+         <string>Symbolic Blocks</string>
+        </property>
+        <property name="icon">
+         <iconset resource="../Icons/icons.qrc">
+          <normaloff>:/Icons/icons/export_symbolic_file.png</normaloff>:/Icons/icons/export_symbolic_file.png</iconset>
+        </property>
+       </item>
+       <item>
+        <property name="text">
+         <string>FMU Model</string>
+        </property>
+        <property name="icon">
+         <iconset resource="../Icons/icons.qrc">
+          <normaloff>:/Icons/icons/fmi_file.png</normaloff>:/Icons/icons/fmi_file.png</iconset>
+        </property>
+       </item>
+       <item>
+        <property name="text">
+         <string>IEEE / CIGRE DLL</string>
+        </property>
+        <property name="icon">
+         <iconset resource="../Icons/icons.qrc">
+          <normaloff>:/Icons/icons/ieee_cigre_file.png</normaloff>:/Icons/icons/ieee_cigre_file.png</iconset>
+        </property>
+       </item>
+      </item>
+     </widget>
+     <widget class="QScrollArea" name="importScrollArea">
+      <property name="frameShape">
+       <enum>QFrame::Shape::NoFrame</enum>
+      </property>
+      <property name="widgetResizable">
+       <bool>true</bool>
+      </property>
+      <widget class="QWidget" name="importScrollAreaWidgetContents">
+       <property name="geometry">
+        <rect>
+         <x>0</x>
+         <y>0</y>
+         <width>700</width>
+         <height>580</height>
+        </rect>
+       </property>
+       <layout class="QVBoxLayout" name="importScrollLayout">
+        <property name="leftMargin">
+         <number>0</number>
+        </property>
+        <property name="topMargin">
+         <number>0</number>
+        </property>
+        <property name="rightMargin">
+         <number>0</number>
+        </property>
+        <property name="bottomMargin">
+         <number>0</number>
+        </property>
+        <item>
+         <widget class="QStackedWidget" name="importStackedWidget" />
+        </item>
+       </layout>
+      </widget>
+     </widget>
+    </widget>
+   </item>
+  </layout>
+ </widget>
+ <resources>
+  <include location="../Icons/icons.qrc" />
+ </resources>
+ <connections />
+</ui>

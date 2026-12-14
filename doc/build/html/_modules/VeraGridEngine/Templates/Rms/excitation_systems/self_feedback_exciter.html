@@ -1,0 +1,321 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../../../../../">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VeraGridEngine.Templates.Rms.excitation_systems.self_feedback_exciter &mdash; VeraGrid 7.0.0 documentation</title>
+      <link rel="stylesheet" type="text/css" href="../../../../../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../../../../../_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="../../../../../_static/graphviz.css?v=4ae1632d" />
+      <link rel="stylesheet" type="text/css" href="../../../../../_static/style.css?v=ba3a54df" />
+
+  
+      <script src="../../../../../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../../../../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../../../../../_static/documentation_options.js?v=efe5be6f"></script>
+      <script src="../../../../../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../../../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../../../../../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../../../../../genindex.html" />
+    <link rel="search" title="Search" href="../../../../../search.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../../../../../index.html" class="icon icon-home">
+            VeraGrid
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../../../../../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/installation.html">💽 Installation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/user_interface.html">📊 User interface</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/veragrid_scripting_guide.html">📑 VeraGrid scripting guide</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/grid_analysis.html">🔎 Grid analysis</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/structure.html">🌁 Structure of VeraGrid</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/modelling.html">📐 Grid Modelling</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/device_relationships.html">🌟 Device Relationship Graph</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/model_debugging.html">🪲 Model debugging</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/file_operations.html">💾 File loading and saving</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/topology.html">🌵 Topology</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/clustering.html">🎳 Clustering</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/grid_reduction.html">👾 Grid Reduction</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/procedural_grid.html">🕸️ Procedural Grid Expansion</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/power_flow.html">🔥 Power flow</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/harmonics.html">🌊 Three-phase harmonics</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/linear_analysis.html">📏 Linear analysis</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/optimal_power_flow.html">🏁 Optimal power flow</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/sddp.html">💧🔋 Stochastic Dual Dynamic Programming (SDDP)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/short_circuit.html">⚡ Short-Circuit</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/protection_coordination.html">🛡️ Protection Coordination</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/protection_sequence.html">⚡ Protection Operation Sequences</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/opendss_benchmarks.html">OpenDSS harmonic and protection benchmarks</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/stochastic_power_flow.html">🎲 Stochastic power flow</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/continuation_power_flow.html">➿ Continuation power flow</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/sigma_analysis.html">🌘 Sigma analysis</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/solar_wizard.html">☀️ Solar power wizard</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/contingency_analysis.html">💥 Contingency analysis</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/investment_optimization.html">🏦 Investment optimization</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/cascading.html">🎢 Cascading</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/net_transfer_capacity.html">🚢 Net transfer capacity optimization</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/nodal_hosting_capacity.html">🏭 Nodal hosting capacity</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/reliability.html">🚧 Reliability</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/state_estimation.html">🌀 State estimation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/dynamic_simulations.html">🧲 Dynamic simulations</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/fmu.html">🔌 Functional Mock-up Units (FMUs)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/development.html">💻 Development</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/plugins.html">🧩 Plugins</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/license.html">📜 License</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/data_models.html">Data Models</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../rst_source/api/auto/modules.html">VeraGridEngine</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../../../../index.html">VeraGrid</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../../../../../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="../../../../index.html">Module code</a></li>
+          <li class="breadcrumb-item"><a href="../../Rms.html">VeraGridEngine.Templates.Rms</a></li>
+      <li class="breadcrumb-item active">VeraGridEngine.Templates.Rms.excitation_systems.self_feedback_exciter</li>
+      <li class="wy-breadcrumbs-aside">
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <h1>Source code for VeraGridEngine.Templates.Rms.excitation_systems.self_feedback_exciter</h1><div class="highlight"><pre>
+<span></span><span class="c1"># This Source Code Form is subject to the terms of the Mozilla Public</span>
+<span class="c1"># License, v. 2.0. If a copy of the MPL was not distributed with this</span>
+<span class="c1"># file, You can obtain one at https://mozilla.org/MPL/2.0/.</span>
+<span class="c1"># SPDX-License-Identifier: MPL-2.0</span>
+<span class="c1"># SPDX-License-Identifier: MPL-2.0</span>
+<span class="sd">&quot;&quot;&quot;Static excitation with output feedback, reference takeover and moving capability.&quot;&quot;&quot;</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">__future__</span><span class="w"> </span><span class="kn">import</span> <span class="n">annotations</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">enum</span><span class="w"> </span><span class="kn">import</span> <span class="n">Enum</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.Devices.Dynamic.rms_template</span><span class="w"> </span><span class="kn">import</span> <span class="n">RmsModelTemplate</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.Devices.Dynamic.var_factory</span><span class="w"> </span><span class="kn">import</span> <span class="n">VarFactory</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.Templates.Rms.common.control_realization</span><span class="w"> </span><span class="kn">import</span> <span class="n">ControlRealization</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.Utils.Symbolic.symbolic</span><span class="w"> </span><span class="kn">import</span> <span class="n">Const</span><span class="p">,</span> <span class="n">Expr</span><span class="p">,</span> <span class="n">Var</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">VeraGridEngine.Utils.Symbolic.symbolic</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">sym</span>
+
+
+<div class="viewcode-block" id="ExcitationLimiterLocation">
+<a class="viewcode-back" href="../../../../../rst_source/api/auto/VeraGridEngine.Templates.Rms.excitation_systems.html#VeraGridEngine.Templates.Rms.excitation_systems.self_feedback_exciter.ExcitationLimiterLocation">[docs]</a>
+<span class="k">class</span><span class="w"> </span><span class="nc">ExcitationLimiterLocation</span><span class="p">(</span><span class="n">Enum</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Signed reference addition, reference takeover or final forcing takeover.&quot;&quot;&quot;</span>
+    <span class="n">REFERENCE_SUM</span> <span class="o">=</span> <span class="mi">1</span>
+    <span class="n">REFERENCE_GATE</span> <span class="o">=</span> <span class="mi">2</span>
+    <span class="n">OUTPUT_GATE</span> <span class="o">=</span> <span class="mi">3</span></div>
+
+
+
+<div class="viewcode-block" id="ExcitationBridgeDynamics">
+<a class="viewcode-back" href="../../../../../rst_source/api/auto/VeraGridEngine.Templates.Rms.excitation_systems.html#VeraGridEngine.Templates.Rms.excitation_systems.self_feedback_exciter.ExcitationBridgeDynamics">[docs]</a>
+<span class="k">class</span><span class="w"> </span><span class="nc">ExcitationBridgeDynamics</span><span class="p">(</span><span class="n">Enum</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Instantaneous bridge or a bounded firing-control lag.&quot;&quot;&quot;</span>
+    <span class="n">INSTANTANEOUS</span> <span class="o">=</span> <span class="mi">1</span>
+    <span class="n">FIRING_LAG</span> <span class="o">=</span> <span class="mi">2</span></div>
+
+
+
+<div class="viewcode-block" id="SelfFeedbackExciterParameters">
+<a class="viewcode-back" href="../../../../../rst_source/api/auto/VeraGridEngine.Templates.Rms.excitation_systems.html#VeraGridEngine.Templates.Rms.excitation_systems.self_feedback_exciter.SelfFeedbackExciterParameters">[docs]</a>
+<span class="k">class</span><span class="w"> </span><span class="nc">SelfFeedbackExciterParameters</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Voltage measurement, regulator, excitation-feedback and bridge coefficients.&quot;&quot;&quot;</span>
+    <span class="vm">__slots__</span> <span class="o">=</span> <span class="p">(</span><span class="s1">&#39;tr&#39;</span><span class="p">,</span><span class="s1">&#39;tg&#39;</span><span class="p">,</span><span class="s1">&#39;tf&#39;</span><span class="p">,</span><span class="s1">&#39;vmax&#39;</span><span class="p">,</span><span class="s1">&#39;vmin&#39;</span><span class="p">,</span><span class="s1">&#39;kpa&#39;</span><span class="p">,</span><span class="s1">&#39;vrmax&#39;</span><span class="p">,</span><span class="s1">&#39;vrmin&#39;</span><span class="p">,</span><span class="s1">&#39;kh&#39;</span><span class="p">,</span><span class="s1">&#39;kl&#39;</span><span class="p">,</span><span class="s1">&#39;tc&#39;</span><span class="p">,</span><span class="s1">&#39;tb&#39;</span><span class="p">,</span><span class="s1">&#39;kia&#39;</span><span class="p">,</span><span class="s1">&#39;tia&#39;</span><span class="p">,</span><span class="s1">&#39;ta&#39;</span><span class="p">,</span><span class="s1">&#39;minimum_location&#39;</span><span class="p">,</span><span class="s1">&#39;maximum_location&#39;</span><span class="p">)</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">tr</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">.02</span><span class="p">,</span> <span class="n">tg</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">.1</span><span class="p">,</span> <span class="n">tf</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">.2</span><span class="p">,</span>
+                 <span class="n">vmax</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">1.2</span><span class="p">,</span> <span class="n">vmin</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">.8</span><span class="p">,</span> <span class="n">kpa</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">20.</span><span class="p">,</span>
+                 <span class="n">vrmax</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">5.</span><span class="p">,</span> <span class="n">vrmin</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="o">-</span><span class="mf">5.</span><span class="p">,</span> <span class="n">kh</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">1.</span><span class="p">,</span> <span class="n">kl</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">1.</span><span class="p">,</span>
+                 <span class="n">tc</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">.1</span><span class="p">,</span> <span class="n">tb</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">.2</span><span class="p">,</span> <span class="n">kia</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">1.</span><span class="p">,</span> <span class="n">tia</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">.5</span><span class="p">,</span> <span class="n">ta</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">.02</span><span class="p">,</span>
+                 <span class="n">minimum_location</span><span class="p">:</span> <span class="n">ExcitationLimiterLocation</span> <span class="o">=</span> <span class="n">ExcitationLimiterLocation</span><span class="o">.</span><span class="n">REFERENCE_SUM</span><span class="p">,</span>
+                 <span class="n">maximum_location</span><span class="p">:</span> <span class="n">ExcitationLimiterLocation</span> <span class="o">=</span> <span class="n">ExcitationLimiterLocation</span><span class="o">.</span><span class="n">REFERENCE_SUM</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;Store explicit physical coefficients and signal selections.</span>
+
+<span class="sd">        :param tr: Nonnegative sensing lag, seconds.</span>
+<span class="sd">        :param tg: Nonnegative measurement lead time, seconds.</span>
+<span class="sd">        :param tf: Nonnegative measurement lag time, seconds.</span>
+<span class="sd">        :param vmax: Upper selected-reference capability.</span>
+<span class="sd">        :param vmin: Lower selected-reference capability.</span>
+<span class="sd">        :param kpa: Positive proportional regulator gain.</span>
+<span class="sd">        :param vrmax: Upper terminal-scaled field capability.</span>
+<span class="sd">        :param vrmin: Lower terminal-scaled field capability.</span>
+<span class="sd">        :param kh: Nonnegative lower-limit output-feedback coefficient.</span>
+<span class="sd">        :param kl: Nonnegative upper-limit output-feedback coefficient.</span>
+<span class="sd">        :param tc: Nonnegative regulator lead time, seconds.</span>
+<span class="sd">        :param tb: Nonnegative regulator lag time, seconds.</span>
+<span class="sd">        :param kia: Positive delivered-field feedback gain.</span>
+<span class="sd">        :param tia: Positive delivered-field feedback lag, seconds.</span>
+<span class="sd">        :param ta: Positive firing-control lag when present, seconds.</span>
+<span class="sd">        :param minimum_location: Minimum-excitation insertion.</span>
+<span class="sd">        :param maximum_location: Maximum-excitation insertion.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">tr</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="n">tr</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">tg</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="n">tg</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">tf</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="n">tf</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">vmax</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="n">vmax</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">vmin</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="n">vmin</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">kpa</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="n">kpa</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">vrmax</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="n">vrmax</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">vrmin</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="n">vrmin</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">kh</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="n">kh</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">kl</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="n">kl</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">tc</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="n">tc</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">tb</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="n">tb</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">kia</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="n">kia</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">tia</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="n">tia</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">ta</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="n">ta</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">minimum_location</span><span class="p">:</span> <span class="n">ExcitationLimiterLocation</span> <span class="o">=</span> <span class="n">minimum_location</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">maximum_location</span><span class="p">:</span> <span class="n">ExcitationLimiterLocation</span> <span class="o">=</span> <span class="n">maximum_location</span></div>
+
+
+
+<div class="viewcode-block" id="build_self_feedback_exciter">
+<a class="viewcode-back" href="../../../../../rst_source/api/auto/VeraGridEngine.Templates.Rms.excitation_systems.html#VeraGridEngine.Templates.Rms.excitation_systems.self_feedback_exciter.build_self_feedback_exciter">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">build_self_feedback_exciter</span><span class="p">(</span><span class="n">vf</span><span class="p">:</span> <span class="n">VarFactory</span><span class="p">,</span> <span class="n">name</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">bridge</span><span class="p">:</span> <span class="n">ExcitationBridgeDynamics</span><span class="p">,</span>
+                                <span class="n">parameters</span><span class="p">:</span> <span class="n">SelfFeedbackExciterParameters</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+                                <span class="n">expose_reference_feedback</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">False</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">RmsModelTemplate</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Assemble reference gates, moving regulator limits and delivered-field feedback.</span>
+
+<span class="sd">    :param vf: Shared native symbolic factory.</span>
+<span class="sd">    :param name: Unique controller label.</span>
+<span class="sd">    :param bridge: Explicit firing-control realization.</span>
+<span class="sd">    :param parameters: Physical coefficients or construction defaults.</span>
+<span class="sd">    :param expose_reference_feedback: Add the gate-selected reference output used by UEL2C/ST7C.</span>
+<span class="sd">    :return: Six-input controller with field and gate-stage outputs.</span>
+<span class="sd">    :raises ValueError: Invalid coefficients, improper phase compensation or selections.</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+    <span class="n">p</span><span class="p">:</span> <span class="n">SelfFeedbackExciterParameters</span> <span class="o">=</span> <span class="n">SelfFeedbackExciterParameters</span><span class="p">()</span> <span class="k">if</span> <span class="n">parameters</span> <span class="ow">is</span> <span class="kc">None</span> <span class="k">else</span> <span class="n">parameters</span>
+    <span class="k">if</span> <span class="nb">min</span><span class="p">(</span><span class="n">p</span><span class="o">.</span><span class="n">tr</span><span class="p">,</span><span class="n">p</span><span class="o">.</span><span class="n">tg</span><span class="p">,</span><span class="n">p</span><span class="o">.</span><span class="n">tf</span><span class="p">,</span><span class="n">p</span><span class="o">.</span><span class="n">kh</span><span class="p">,</span><span class="n">p</span><span class="o">.</span><span class="n">kl</span><span class="p">,</span><span class="n">p</span><span class="o">.</span><span class="n">tc</span><span class="p">,</span><span class="n">p</span><span class="o">.</span><span class="n">tb</span><span class="p">)</span> <span class="o">&lt;</span> <span class="mi">0</span> <span class="ow">or</span> <span class="nb">min</span><span class="p">(</span><span class="n">p</span><span class="o">.</span><span class="n">kpa</span><span class="p">,</span><span class="n">p</span><span class="o">.</span><span class="n">kia</span><span class="p">,</span><span class="n">p</span><span class="o">.</span><span class="n">tia</span><span class="p">)</span> <span class="o">&lt;=</span> <span class="mi">0</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s1">&#39;Self-feedback excitation gains and times have invalid domains&#39;</span><span class="p">)</span>
+    <span class="k">elif</span> <span class="n">p</span><span class="o">.</span><span class="n">vmax</span> <span class="o">&lt;=</span> <span class="n">p</span><span class="o">.</span><span class="n">vmin</span> <span class="ow">or</span> <span class="n">p</span><span class="o">.</span><span class="n">vrmax</span> <span class="o">&lt;=</span> <span class="n">p</span><span class="o">.</span><span class="n">vrmin</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s1">&#39;Self-feedback excitation capabilities must be ordered&#39;</span><span class="p">)</span>
+    <span class="k">elif</span> <span class="n">bridge</span> <span class="o">==</span> <span class="n">ExcitationBridgeDynamics</span><span class="o">.</span><span class="n">FIRING_LAG</span> <span class="ow">and</span> <span class="n">p</span><span class="o">.</span><span class="n">ta</span> <span class="o">&lt;=</span> <span class="mi">0</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s1">&#39;A firing-control bridge requires positive lag time&#39;</span><span class="p">)</span>
+    <span class="k">elif</span> <span class="ow">not</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">p</span><span class="o">.</span><span class="n">minimum_location</span><span class="p">,</span><span class="n">ExcitationLimiterLocation</span><span class="p">)</span> <span class="ow">or</span> <span class="ow">not</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">p</span><span class="o">.</span><span class="n">maximum_location</span><span class="p">,</span><span class="n">ExcitationLimiterLocation</span><span class="p">):</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s1">&#39;Self-feedback excitation requires explicit limiter selections&#39;</span><span class="p">)</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="k">pass</span>
+    <span class="n">c</span><span class="p">:</span> <span class="n">ControlRealization</span> <span class="o">=</span> <span class="n">ControlRealization</span><span class="p">(</span><span class="n">vf</span><span class="p">,</span><span class="n">name</span><span class="p">)</span>
+    <span class="n">tr</span><span class="p">:</span> <span class="n">Var</span> <span class="o">=</span> <span class="n">c</span><span class="o">.</span><span class="n">parameter</span><span class="p">(</span><span class="s1">&#39;TR&#39;</span><span class="p">,</span><span class="n">p</span><span class="o">.</span><span class="n">tr</span><span class="p">)</span>
+    <span class="n">tg</span><span class="p">:</span> <span class="n">Var</span> <span class="o">=</span> <span class="n">c</span><span class="o">.</span><span class="n">parameter</span><span class="p">(</span><span class="s1">&#39;TG&#39;</span><span class="p">,</span><span class="n">p</span><span class="o">.</span><span class="n">tg</span><span class="p">)</span>
+    <span class="n">tf</span><span class="p">:</span> <span class="n">Var</span> <span class="o">=</span> <span class="n">c</span><span class="o">.</span><span class="n">parameter</span><span class="p">(</span><span class="s1">&#39;TF&#39;</span><span class="p">,</span><span class="n">p</span><span class="o">.</span><span class="n">tf</span><span class="p">)</span>
+    <span class="n">vmax</span><span class="p">:</span> <span class="n">Var</span> <span class="o">=</span> <span class="n">c</span><span class="o">.</span><span class="n">parameter</span><span class="p">(</span><span class="s1">&#39;VMAX&#39;</span><span class="p">,</span><span class="n">p</span><span class="o">.</span><span class="n">vmax</span><span class="p">)</span>
+    <span class="n">vmin</span><span class="p">:</span> <span class="n">Var</span> <span class="o">=</span> <span class="n">c</span><span class="o">.</span><span class="n">parameter</span><span class="p">(</span><span class="s1">&#39;VMIN&#39;</span><span class="p">,</span><span class="n">p</span><span class="o">.</span><span class="n">vmin</span><span class="p">)</span>
+    <span class="n">kpa</span><span class="p">:</span> <span class="n">Var</span> <span class="o">=</span> <span class="n">c</span><span class="o">.</span><span class="n">parameter</span><span class="p">(</span><span class="s1">&#39;KPA&#39;</span><span class="p">,</span><span class="n">p</span><span class="o">.</span><span class="n">kpa</span><span class="p">)</span>
+    <span class="n">vrmax</span><span class="p">:</span> <span class="n">Var</span> <span class="o">=</span> <span class="n">c</span><span class="o">.</span><span class="n">parameter</span><span class="p">(</span><span class="s1">&#39;VRMAX&#39;</span><span class="p">,</span><span class="n">p</span><span class="o">.</span><span class="n">vrmax</span><span class="p">)</span>
+    <span class="n">vrmin</span><span class="p">:</span> <span class="n">Var</span> <span class="o">=</span> <span class="n">c</span><span class="o">.</span><span class="n">parameter</span><span class="p">(</span><span class="s1">&#39;VRMIN&#39;</span><span class="p">,</span><span class="n">p</span><span class="o">.</span><span class="n">vrmin</span><span class="p">)</span>
+    <span class="n">kh</span><span class="p">:</span> <span class="n">Var</span> <span class="o">=</span> <span class="n">c</span><span class="o">.</span><span class="n">parameter</span><span class="p">(</span><span class="s1">&#39;KH&#39;</span><span class="p">,</span><span class="n">p</span><span class="o">.</span><span class="n">kh</span><span class="p">)</span>
+    <span class="n">kl</span><span class="p">:</span> <span class="n">Var</span> <span class="o">=</span> <span class="n">c</span><span class="o">.</span><span class="n">parameter</span><span class="p">(</span><span class="s1">&#39;KL&#39;</span><span class="p">,</span><span class="n">p</span><span class="o">.</span><span class="n">kl</span><span class="p">)</span>
+    <span class="n">tc</span><span class="p">:</span> <span class="n">Var</span> <span class="o">=</span> <span class="n">c</span><span class="o">.</span><span class="n">parameter</span><span class="p">(</span><span class="s1">&#39;TC&#39;</span><span class="p">,</span><span class="n">p</span><span class="o">.</span><span class="n">tc</span><span class="p">)</span>
+    <span class="n">tb</span><span class="p">:</span> <span class="n">Var</span> <span class="o">=</span> <span class="n">c</span><span class="o">.</span><span class="n">parameter</span><span class="p">(</span><span class="s1">&#39;TB&#39;</span><span class="p">,</span><span class="n">p</span><span class="o">.</span><span class="n">tb</span><span class="p">)</span>
+    <span class="n">kia</span><span class="p">:</span> <span class="n">Var</span> <span class="o">=</span> <span class="n">c</span><span class="o">.</span><span class="n">parameter</span><span class="p">(</span><span class="s1">&#39;KIA&#39;</span><span class="p">,</span><span class="n">p</span><span class="o">.</span><span class="n">kia</span><span class="p">)</span>
+    <span class="n">tia</span><span class="p">:</span> <span class="n">Var</span> <span class="o">=</span> <span class="n">c</span><span class="o">.</span><span class="n">parameter</span><span class="p">(</span><span class="s1">&#39;TIA&#39;</span><span class="p">,</span><span class="n">p</span><span class="o">.</span><span class="n">tia</span><span class="p">)</span>
+    <span class="n">field0</span><span class="p">:</span> <span class="n">Var</span> <span class="o">=</span> <span class="n">c</span><span class="o">.</span><span class="n">parameter</span><span class="p">(</span><span class="s1">&#39;Efd0Pu&#39;</span><span class="p">,</span><span class="mf">1.</span><span class="p">)</span>
+    <span class="n">voltage0</span><span class="p">:</span> <span class="n">Var</span> <span class="o">=</span> <span class="n">c</span><span class="o">.</span><span class="n">parameter</span><span class="p">(</span><span class="s1">&#39;Us0Pu&#39;</span><span class="p">,</span><span class="mf">1.</span><span class="p">)</span>
+    <span class="n">supplement0</span><span class="p">:</span> <span class="n">Var</span> <span class="o">=</span> <span class="n">c</span><span class="o">.</span><span class="n">parameter</span><span class="p">(</span><span class="s1">&#39;Vs0Pu&#39;</span><span class="p">,</span><span class="mf">0.</span><span class="p">)</span>
+    <span class="n">minimum0</span><span class="p">:</span> <span class="n">Var</span> <span class="o">=</span> <span class="n">c</span><span class="o">.</span><span class="n">parameter</span><span class="p">(</span><span class="s1">&#39;Uel0Pu&#39;</span><span class="p">,</span><span class="mf">0.</span><span class="p">)</span>
+    <span class="n">maximum0</span><span class="p">:</span> <span class="n">Var</span> <span class="o">=</span> <span class="n">c</span><span class="o">.</span><span class="n">parameter</span><span class="p">(</span><span class="s1">&#39;Oel0Pu&#39;</span><span class="p">,</span><span class="mf">0.</span><span class="p">)</span>
+    <span class="n">feedback0</span><span class="p">:</span> <span class="n">Expr</span> <span class="o">=</span> <span class="n">kia</span><span class="o">*</span><span class="n">field0</span>
+    <span class="n">regulator0</span><span class="p">:</span> <span class="n">Expr</span> <span class="o">=</span> <span class="n">field0</span><span class="o">-</span><span class="n">feedback0</span>
+    <span class="n">selected_reference0</span><span class="p">:</span> <span class="n">Expr</span> <span class="o">=</span> <span class="n">voltage0</span><span class="o">+</span><span class="n">regulator0</span><span class="o">/</span><span class="n">kpa</span><span class="o">-</span><span class="n">supplement0</span>
+    <span class="n">reference0</span><span class="p">:</span> <span class="n">Expr</span> <span class="o">=</span> <span class="n">selected_reference0</span><span class="o">-</span><span class="p">(</span><span class="n">minimum0</span> <span class="k">if</span> <span class="n">p</span><span class="o">.</span><span class="n">minimum_location</span> <span class="o">==</span> <span class="n">ExcitationLimiterLocation</span><span class="o">.</span><span class="n">REFERENCE_SUM</span> <span class="k">else</span> <span class="n">Const</span><span class="p">(</span><span class="mf">0.</span><span class="p">))</span><span class="o">-</span><span class="p">(</span><span class="n">maximum0</span> <span class="k">if</span> <span class="n">p</span><span class="o">.</span><span class="n">maximum_location</span> <span class="o">==</span> <span class="n">ExcitationLimiterLocation</span><span class="o">.</span><span class="n">REFERENCE_SUM</span> <span class="k">else</span> <span class="n">Const</span><span class="p">(</span><span class="mf">0.</span><span class="p">))</span>
+    <span class="n">sensed</span><span class="p">:</span> <span class="n">Var</span> <span class="o">=</span> <span class="n">c</span><span class="o">.</span><span class="n">input</span><span class="p">(</span><span class="s1">&#39;UsPu&#39;</span><span class="p">,</span><span class="n">voltage0</span><span class="p">)</span>
+    <span class="n">reference</span><span class="p">:</span> <span class="n">Var</span> <span class="o">=</span> <span class="n">c</span><span class="o">.</span><span class="n">input</span><span class="p">(</span><span class="s1">&#39;UsRefPu&#39;</span><span class="p">,</span><span class="n">reference0</span><span class="p">)</span>
+    <span class="n">supplement</span><span class="p">:</span> <span class="n">Var</span> <span class="o">=</span> <span class="n">c</span><span class="o">.</span><span class="n">input</span><span class="p">(</span><span class="s1">&#39;VsPu&#39;</span><span class="p">,</span><span class="n">supplement0</span><span class="p">)</span>
+    <span class="n">minimum</span><span class="p">:</span> <span class="n">Var</span> <span class="o">=</span> <span class="n">c</span><span class="o">.</span><span class="n">input</span><span class="p">(</span><span class="s1">&#39;UelPu&#39;</span><span class="p">,</span><span class="n">minimum0</span> <span class="k">if</span> <span class="n">p</span><span class="o">.</span><span class="n">minimum_location</span> <span class="o">==</span> <span class="n">ExcitationLimiterLocation</span><span class="o">.</span><span class="n">REFERENCE_SUM</span> <span class="k">else</span> <span class="p">(</span><span class="n">selected_reference0</span> <span class="k">if</span> <span class="n">p</span><span class="o">.</span><span class="n">minimum_location</span> <span class="o">==</span> <span class="n">ExcitationLimiterLocation</span><span class="o">.</span><span class="n">REFERENCE_GATE</span> <span class="k">else</span> <span class="n">field0</span><span class="p">))</span>
+    <span class="n">terminal</span><span class="p">:</span> <span class="n">Var</span> <span class="o">=</span> <span class="n">c</span><span class="o">.</span><span class="n">input</span><span class="p">(</span><span class="s1">&#39;VtPu&#39;</span><span class="p">,</span><span class="n">voltage0</span><span class="p">)</span>
+    <span class="n">maximum</span><span class="p">:</span> <span class="n">Var</span> <span class="o">=</span> <span class="n">c</span><span class="o">.</span><span class="n">input</span><span class="p">(</span><span class="s1">&#39;OelPu&#39;</span><span class="p">,</span><span class="n">maximum0</span> <span class="k">if</span> <span class="n">p</span><span class="o">.</span><span class="n">maximum_location</span> <span class="o">==</span> <span class="n">ExcitationLimiterLocation</span><span class="o">.</span><span class="n">REFERENCE_SUM</span> <span class="k">else</span> <span class="p">(</span><span class="n">selected_reference0</span> <span class="k">if</span> <span class="n">p</span><span class="o">.</span><span class="n">maximum_location</span> <span class="o">==</span> <span class="n">ExcitationLimiterLocation</span><span class="o">.</span><span class="n">REFERENCE_GATE</span> <span class="k">else</span> <span class="n">field0</span><span class="p">))</span>
+    <span class="n">field</span><span class="p">:</span> <span class="n">Var</span> <span class="o">=</span> <span class="n">vf</span><span class="o">.</span><span class="n">add_var</span><span class="p">(</span><span class="s1">&#39;EfdPu_&#39;</span><span class="o">+</span><span class="n">name</span><span class="p">)</span>
+    <span class="n">measured</span><span class="p">:</span> <span class="n">Var</span> <span class="o">=</span> <span class="n">c</span><span class="o">.</span><span class="n">lag</span><span class="p">(</span><span class="s1">&#39;MeasuredPu&#39;</span><span class="p">,</span><span class="n">sensed</span><span class="p">,</span><span class="n">tr</span><span class="p">,</span><span class="n">p</span><span class="o">.</span><span class="n">tr</span><span class="p">,</span><span class="n">voltage0</span><span class="p">)</span>
+    <span class="n">shaped</span><span class="p">:</span> <span class="n">Var</span> <span class="o">=</span> <span class="n">c</span><span class="o">.</span><span class="n">lead_lag</span><span class="p">(</span><span class="s1">&#39;MeasuredShapePu&#39;</span><span class="p">,</span><span class="n">measured</span><span class="p">,</span><span class="n">tg</span><span class="p">,</span><span class="n">tf</span><span class="p">,</span><span class="n">p</span><span class="o">.</span><span class="n">tg</span><span class="p">,</span><span class="n">p</span><span class="o">.</span><span class="n">tf</span><span class="p">,</span><span class="n">voltage0</span><span class="p">)</span>
+    <span class="n">feedback</span><span class="p">:</span> <span class="n">Var</span> <span class="o">=</span> <span class="n">c</span><span class="o">.</span><span class="n">lag</span><span class="p">(</span><span class="s1">&#39;FieldFeedbackPu&#39;</span><span class="p">,</span><span class="n">kia</span><span class="o">*</span><span class="n">field</span><span class="p">,</span><span class="n">tia</span><span class="p">,</span><span class="n">p</span><span class="o">.</span><span class="n">tia</span><span class="p">,</span><span class="n">feedback0</span><span class="p">)</span>
+    <span class="n">summed</span><span class="p">:</span> <span class="n">Expr</span> <span class="o">=</span> <span class="n">reference</span><span class="o">+</span><span class="p">(</span><span class="n">minimum</span> <span class="k">if</span> <span class="n">p</span><span class="o">.</span><span class="n">minimum_location</span> <span class="o">==</span> <span class="n">ExcitationLimiterLocation</span><span class="o">.</span><span class="n">REFERENCE_SUM</span> <span class="k">else</span> <span class="n">Const</span><span class="p">(</span><span class="mf">0.</span><span class="p">))</span><span class="o">+</span><span class="p">(</span><span class="n">maximum</span> <span class="k">if</span> <span class="n">p</span><span class="o">.</span><span class="n">maximum_location</span> <span class="o">==</span> <span class="n">ExcitationLimiterLocation</span><span class="o">.</span><span class="n">REFERENCE_SUM</span> <span class="k">else</span> <span class="n">Const</span><span class="p">(</span><span class="mf">0.</span><span class="p">))</span>
+    <span class="n">pre_maximum_reference</span><span class="p">:</span> <span class="n">Var</span> <span class="o">=</span> <span class="n">c</span><span class="o">.</span><span class="n">algebraic</span><span class="p">(</span><span class="s1">&#39;PreMaximumReferencePu&#39;</span><span class="p">,</span><span class="n">summed</span><span class="p">,</span><span class="n">selected_reference0</span><span class="p">)</span>
+    <span class="n">pre_minimum_reference</span><span class="p">:</span> <span class="n">Var</span> <span class="o">=</span> <span class="n">c</span><span class="o">.</span><span class="n">algebraic</span><span class="p">(</span><span class="s1">&#39;PreMinimumReferencePu&#39;</span><span class="p">,</span><span class="n">sym</span><span class="o">.</span><span class="n">min</span><span class="p">(</span><span class="n">summed</span><span class="p">,</span><span class="n">maximum</span><span class="p">)</span> <span class="k">if</span> <span class="n">p</span><span class="o">.</span><span class="n">maximum_location</span> <span class="o">==</span> <span class="n">ExcitationLimiterLocation</span><span class="o">.</span><span class="n">REFERENCE_GATE</span> <span class="k">else</span> <span class="n">summed</span><span class="p">,</span><span class="n">selected_reference0</span><span class="p">)</span>
+    <span class="n">selected_reference</span><span class="p">:</span> <span class="n">Expr</span> <span class="o">=</span> <span class="n">sym</span><span class="o">.</span><span class="n">max</span><span class="p">(</span><span class="n">pre_minimum_reference</span><span class="p">,</span><span class="n">minimum</span><span class="p">)</span> <span class="k">if</span> <span class="n">p</span><span class="o">.</span><span class="n">minimum_location</span> <span class="o">==</span> <span class="n">ExcitationLimiterLocation</span><span class="o">.</span><span class="n">REFERENCE_GATE</span> <span class="k">else</span> <span class="n">pre_minimum_reference</span>
+    <span class="n">selected_reference</span> <span class="o">=</span> <span class="n">sym</span><span class="o">.</span><span class="n">hard_sat</span><span class="p">(</span><span class="n">selected_reference</span><span class="p">,</span><span class="n">vmin</span><span class="p">,</span><span class="n">vmax</span><span class="p">)</span>
+    <span class="n">reference_feedback</span><span class="p">:</span> <span class="n">Var</span> <span class="o">=</span> <span class="n">c</span><span class="o">.</span><span class="n">algebraic</span><span class="p">(</span><span class="s1">&#39;VrefFbsPu&#39;</span><span class="p">,</span><span class="n">selected_reference</span><span class="p">,</span><span class="n">selected_reference0</span><span class="p">)</span>
+    <span class="n">error</span><span class="p">:</span> <span class="n">Expr</span> <span class="o">=</span> <span class="n">reference_feedback</span><span class="o">+</span><span class="n">supplement</span><span class="o">-</span><span class="n">shaped</span>
+    <span class="c1"># Capability feedback uses two independent coefficients before phase compensation.</span>
+    <span class="n">lower</span><span class="p">:</span> <span class="n">Expr</span> <span class="o">=</span> <span class="n">terminal</span><span class="o">*</span><span class="n">vrmin</span><span class="o">-</span><span class="n">kh</span><span class="o">*</span><span class="n">feedback</span>
+    <span class="n">upper</span><span class="p">:</span> <span class="n">Expr</span> <span class="o">=</span> <span class="n">terminal</span><span class="o">*</span><span class="n">vrmax</span><span class="o">-</span><span class="n">kl</span><span class="o">*</span><span class="n">feedback</span>
+    <span class="n">regulator</span><span class="p">:</span> <span class="n">Var</span> <span class="o">=</span> <span class="n">c</span><span class="o">.</span><span class="n">algebraic</span><span class="p">(</span><span class="s1">&#39;LimitedRegulatorPu&#39;</span><span class="p">,</span><span class="n">sym</span><span class="o">.</span><span class="n">min</span><span class="p">(</span><span class="n">upper</span><span class="p">,</span><span class="n">sym</span><span class="o">.</span><span class="n">max</span><span class="p">(</span><span class="n">lower</span><span class="p">,</span><span class="n">kpa</span><span class="o">*</span><span class="n">error</span><span class="p">)),</span><span class="n">regulator0</span><span class="p">)</span>
+    <span class="n">phase</span><span class="p">:</span> <span class="n">Var</span> <span class="o">=</span> <span class="n">c</span><span class="o">.</span><span class="n">lead_lag</span><span class="p">(</span><span class="s1">&#39;RegulatorShapePu&#39;</span><span class="p">,</span><span class="n">regulator</span><span class="p">,</span><span class="n">tc</span><span class="p">,</span><span class="n">tb</span><span class="p">,</span><span class="n">p</span><span class="o">.</span><span class="n">tc</span><span class="p">,</span><span class="n">p</span><span class="o">.</span><span class="n">tb</span><span class="p">,</span><span class="n">regulator0</span><span class="p">)</span>
+    <span class="n">pre_maximum_output</span><span class="p">:</span> <span class="n">Var</span> <span class="o">=</span> <span class="n">c</span><span class="o">.</span><span class="n">algebraic</span><span class="p">(</span><span class="s1">&#39;PreMaximumOutputPu&#39;</span><span class="p">,</span><span class="n">phase</span><span class="o">+</span><span class="n">feedback</span><span class="p">,</span><span class="n">field0</span><span class="p">)</span>
+    <span class="n">pre_minimum_output</span><span class="p">:</span> <span class="n">Var</span> <span class="o">=</span> <span class="n">c</span><span class="o">.</span><span class="n">algebraic</span><span class="p">(</span><span class="s1">&#39;PreMinimumOutputPu&#39;</span><span class="p">,</span><span class="n">sym</span><span class="o">.</span><span class="n">min</span><span class="p">(</span><span class="n">pre_maximum_output</span><span class="p">,</span><span class="n">maximum</span><span class="p">)</span> <span class="k">if</span> <span class="n">p</span><span class="o">.</span><span class="n">maximum_location</span> <span class="o">==</span> <span class="n">ExcitationLimiterLocation</span><span class="o">.</span><span class="n">OUTPUT_GATE</span> <span class="k">else</span> <span class="n">pre_maximum_output</span><span class="p">,</span><span class="n">field0</span><span class="p">)</span>
+    <span class="n">demand</span><span class="p">:</span> <span class="n">Expr</span> <span class="o">=</span> <span class="n">sym</span><span class="o">.</span><span class="n">max</span><span class="p">(</span><span class="n">pre_minimum_output</span><span class="p">,</span><span class="n">minimum</span><span class="p">)</span> <span class="k">if</span> <span class="n">p</span><span class="o">.</span><span class="n">minimum_location</span> <span class="o">==</span> <span class="n">ExcitationLimiterLocation</span><span class="o">.</span><span class="n">OUTPUT_GATE</span> <span class="k">else</span> <span class="n">pre_minimum_output</span>
+    <span class="k">if</span> <span class="n">bridge</span> <span class="o">==</span> <span class="n">ExcitationBridgeDynamics</span><span class="o">.</span><span class="n">FIRING_LAG</span><span class="p">:</span>
+        <span class="n">ta</span><span class="p">:</span> <span class="n">Var</span> <span class="o">=</span> <span class="n">c</span><span class="o">.</span><span class="n">parameter</span><span class="p">(</span><span class="s1">&#39;TA&#39;</span><span class="p">,</span><span class="n">p</span><span class="o">.</span><span class="n">ta</span><span class="p">)</span>
+        <span class="n">memory</span><span class="p">:</span> <span class="n">Var</span> <span class="o">=</span> <span class="n">c</span><span class="o">.</span><span class="n">lag</span><span class="p">(</span><span class="s1">&#39;BridgeMemoryPu&#39;</span><span class="p">,</span><span class="n">demand</span><span class="p">,</span><span class="n">ta</span><span class="p">,</span><span class="n">p</span><span class="o">.</span><span class="n">ta</span><span class="p">,</span><span class="n">field0</span><span class="p">,</span><span class="n">terminal</span><span class="o">*</span><span class="n">vrmin</span><span class="p">,</span><span class="n">terminal</span><span class="o">*</span><span class="n">vrmax</span><span class="p">)</span>
+        <span class="n">delivered</span><span class="p">:</span> <span class="n">Expr</span> <span class="o">=</span> <span class="n">sym</span><span class="o">.</span><span class="n">min</span><span class="p">(</span><span class="n">terminal</span><span class="o">*</span><span class="n">vrmax</span><span class="p">,</span><span class="n">sym</span><span class="o">.</span><span class="n">max</span><span class="p">(</span><span class="n">terminal</span><span class="o">*</span><span class="n">vrmin</span><span class="p">,</span><span class="n">memory</span><span class="p">))</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="n">delivered</span> <span class="o">=</span> <span class="n">sym</span><span class="o">.</span><span class="n">min</span><span class="p">(</span><span class="n">terminal</span><span class="o">*</span><span class="n">vrmax</span><span class="p">,</span><span class="n">sym</span><span class="o">.</span><span class="n">max</span><span class="p">(</span><span class="n">terminal</span><span class="o">*</span><span class="n">vrmin</span><span class="p">,</span><span class="n">demand</span><span class="p">))</span>
+    <span class="n">c</span><span class="o">.</span><span class="n">block</span><span class="o">.</span><span class="n">algebraic_vars</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">field</span><span class="p">)</span>
+    <span class="n">c</span><span class="o">.</span><span class="n">block</span><span class="o">.</span><span class="n">algebraic_eqs</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">field</span><span class="o">-</span><span class="n">delivered</span><span class="p">)</span>
+    <span class="n">c</span><span class="o">.</span><span class="n">block</span><span class="o">.</span><span class="n">init_eqs</span><span class="p">[</span><span class="n">field</span><span class="p">]</span> <span class="o">=</span> <span class="n">field0</span>
+    <span class="n">outputs</span><span class="p">:</span> <span class="nb">tuple</span><span class="p">[</span><span class="n">Var</span><span class="p">,</span> <span class="o">...</span><span class="p">]</span> <span class="o">=</span> <span class="p">(</span><span class="n">field</span><span class="p">,</span><span class="n">pre_maximum_reference</span><span class="p">,</span><span class="n">pre_minimum_reference</span><span class="p">,</span><span class="n">pre_maximum_output</span><span class="p">,</span><span class="n">pre_minimum_output</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">expose_reference_feedback</span><span class="p">:</span>
+        <span class="n">outputs</span> <span class="o">=</span> <span class="n">outputs</span><span class="o">+</span><span class="p">(</span><span class="n">reference_feedback</span><span class="p">,)</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="k">pass</span>
+    <span class="k">return</span> <span class="n">c</span><span class="o">.</span><span class="n">finish</span><span class="p">(</span><span class="n">outputs</span><span class="p">,</span>
+        <span class="s1">&#39;Static excitation with selected reference gates and delivered-field feedback&#39;</span><span class="p">)</span></div>
+
+</pre></div>
+
+           </div>
+          </div>
+          <footer>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2025, Santiago Peñate Vera et. al..</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

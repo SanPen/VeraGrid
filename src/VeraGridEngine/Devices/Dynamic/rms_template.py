@@ -24,6 +24,7 @@ class RmsModelTemplate(PointerDeviceParent):
     __slots__ = (
         '_block',
         '_device_type',
+        '_is_user_defined',
     )
 
     LOCAL_PROPERTY_DECLARATIONS: Tuple[GCProp, ...] = (
@@ -32,6 +33,14 @@ class RmsModelTemplate(PointerDeviceParent):
             units="",
             tpe=SubObjectType.DaeBlockType,
             definition='DAE block',
+            editable=False,
+            display=False,
+        ),
+        GCProp(
+            prop_name='is_user_defined',
+            units="",
+            tpe=bool,
+            definition='Whether the template was imported by the user',
             editable=False,
             display=False,
         ),
@@ -50,6 +59,8 @@ class RmsModelTemplate(PointerDeviceParent):
 
         self.tpe: DeviceType = DeviceType.NoDevice
         self._block: Block = Block()
+        # Provenance controls the library group without changing the symbolic block.
+        self._is_user_defined: bool = False
 
     def __deepcopy__(self, memo):
         """
@@ -80,8 +91,10 @@ class RmsModelTemplate(PointerDeviceParent):
         result._tpe = self._tpe
         result._device_name = self._device_name
         result._device = self._device
+        result._pointer_dev_tpes = self._pointer_dev_tpes.copy()
 
         result._block = copy.deepcopy(self._block, memo)
+        result._is_user_defined = self._is_user_defined
 
         return result
 
@@ -103,3 +116,20 @@ class RmsModelTemplate(PointerDeviceParent):
         """
         self._block = obj
         normalize_event_parameter_initialization(block=self._block)
+
+    @property
+    def is_user_defined(self) -> bool:
+        """Return whether this RMS template was imported by the user.
+
+        :return: ``True`` for an imported user template; otherwise ``False``.
+        """
+        return self._is_user_defined
+
+    @is_user_defined.setter
+    def is_user_defined(self, value: bool) -> None:
+        """Set whether this RMS template was imported by the user.
+
+        :param value: User-template provenance flag.
+        :return: None.
+        """
+        self._is_user_defined = value

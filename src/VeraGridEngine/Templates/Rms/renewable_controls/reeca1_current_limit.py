@@ -39,8 +39,8 @@ class Reeca1CurrentLimitSettings:
         """Store the current limit settings in per-unit voltage and current.
 
         :param imax: Maximum total converter current.
-        :param reactive_curve: Two to four voltage/current points for VDL1.
-        :param active_curve: Two to four voltage/current points for VDL2.
+        :param reactive_curve: Two to ten voltage/current points for VDL1, or an explicitly empty table.
+        :param active_curve: Two to ten voltage/current points for VDL2, or an explicitly empty table.
         :param priority: Current channel that reserves capacity first.
         :param trv: REECA1 terminal-voltage measurement time, seconds.
         :param thld2: Active-current-ceiling hold after fault clearance, seconds.
@@ -57,12 +57,14 @@ class Reeca1CurrentLimitSettings:
 
 
 def _validate_curve(points: tuple[tuple[float, float], ...]) -> bool:
-    """Check the ordered, nonnegative two-to-four-point VDL source contract.
+    """Check a nonnegative ordered VDL curve or an explicitly empty table.
 
     :param points: Voltage/current pairs after the source's zero terminator.
     :return: Whether the supplied curve can be interpolated without ambiguity.
     """
-    if len(points) < 2 or len(points) > 4:
+    if len(points) == 0:
+        return True
+    elif len(points) < 2 or len(points) > 10:
         return False
     else:
         pass
@@ -71,7 +73,7 @@ def _validate_curve(points: tuple[tuple[float, float], ...]) -> bool:
     current: float
     for voltage, current in points:
         if (not math.isfinite(voltage) or not math.isfinite(current)
-                or voltage <= 0 or voltage <= previous_voltage
+                or voltage < 0 or voltage <= previous_voltage
                 or current < 0):
             return False
         else:
@@ -104,8 +106,10 @@ def reeca1_curve_from_source_pairs(
     for index, pair in enumerate(source_pairs):
         voltage: float = pair[0]
         current: float = pair[1]
-        if voltage == 0:
-            if index < 2 or current != 0:
+        if index < 2:
+            points.append(pair)
+        elif voltage == 0:
+            if current != 0:
                 raise ValueError('REECA1 mandatory VDL point or terminator is invalid')
             else:
                 terminated = True
@@ -122,7 +126,7 @@ def reeca1_curve_from_source_pairs(
 
 def _voltage_dependent_limit(
         control: ControlRealization, voltage: Expr,
-        points: tuple[tuple[float, float], ...], name: str,
+        points: tuple[tuple[float, float], ...], name: str, imax: Expr,
 ) -> Expr:
     """Interpolate a VDL curve, holding its endpoint currents outside the range.
 
@@ -130,8 +134,14 @@ def _voltage_dependent_limit(
     :param voltage: Live terminal voltage magnitude.
     :param points: Validated voltage/current pairs.
     :param name: Distinct VDL parameter-name prefix.
+    :param imax: Converter current bound used for an explicitly empty table.
     :return: Piecewise linear current ceiling.
     """
+    if len(points) == 0:
+        # A truly empty VDL table adds no bound beyond converter capability.
+        return imax
+    else:
+        pass
     previous_v: Var = control.parameter(name + 'V1', points[0][0])
     previous_i: Var = control.parameter(name + 'I1', points[0][1])
     result: Expr = previous_i
@@ -157,8 +167,10 @@ def build_reeca1_current_limit_template(
     Positive active current and signed reactive current use the converter MVA
     base. The source priority choice reserves its channel first, then limits
     the other with the remaining current circle. Each channel also obeys its
-    own voltage-dependent VDL curve. This is a component, not the complete
-    REECA1 controller or a PSS/E DYR binding.
+    own voltage-dependent VDL curve. An explicitly empty curve bypasses only
+    that voltage-dependent ceiling; four all-zero source pairs are ambiguous
+    and are not automatically treated as an empty curve. This is a component,
+    not the complete REECA1 controller or a PSS/E DYR binding.
 
     :param vf: Shared symbolic variable factory.
     :param name: Unique controller instance name.
@@ -201,8 +213,8 @@ def build_reeca1_current_limit_template(
                                        selected.trv, voltage)
     else:
         pass
-    vdl1: Expr = _voltage_dependent_limit(control, measured_voltage, selected.reactive_curve, 'VDL1')
-    vdl2: Expr = _voltage_dependent_limit(control, measured_voltage, selected.active_curve, 'VDL2')
+    vdl1: Expr = _voltage_dependent_limit(control, measured_voltage, selected.reactive_curve, 'VDL1', imax)
+    vdl2: Expr = _voltage_dependent_limit(control, measured_voltage, selected.active_curve, 'VDL2', imax)
     iq_cap: Expr
     ip_cap: Expr
     if selected.priority is Reeca1CurrentPriority.REACTIVE:
@@ -230,7 +242,7 @@ def build_reeca1_current_limit_template(
         control.block.procedural_logic.append(PickupDropoffLogic(
             output_var_name=hold_mode.name, bool_expr=fault_flag,
             pickup_delay_expr=Const(0.), drop_delay_expr=thld2,
-            name='REECA1 active-current recovery hold ' + name,
+            name='REECA1 active-current recovery hold ' + name, output_var_uid=hold_mode.uid,
         ))
         ip_effective_cap = ip_cap + (hold_mode - fault_flag) * (held_cap - ip_cap)
     else:

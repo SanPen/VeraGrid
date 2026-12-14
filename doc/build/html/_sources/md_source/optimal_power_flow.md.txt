@@ -25,6 +25,131 @@ Control batteries
 
 🎥 [Watch the OPF video on YouTube](https://www.youtube.com/watch?v=o6oXBJ1Efqc)
 
+---
+
+## 0. Zero-to-Hero Guide: Optimal Power Flow (OPF)
+
+This section takes you from the economic-dispatch intuition of Optimal Power Flow (OPF) and its linear DC / interior-point AC formulations to co-optimizing batteries, hydro networks, unit commitment, and AC power-flow verification in VeraGrid.
+
+### 0.1 Academic & Physical Foundations
+
+#### Level 1 — Why Power Flow Needs Optimization
+A standard power flow simulates a *fixed* generator dispatch—you tell the solver what each generator produces, and it checks voltages and flows. **Optimal Power Flow (OPF)** flips the question: given generator cost curves, technical limits, and network constraints, what is the **least-cost dispatch** of generators, batteries, and flexible assets that balances demand while respecting branch thermal ratings and (in AC OPF) voltage bounds?
+
+#### Level 2 — Linear (DC) OPF Mathematical Formulation
+In VeraGrid's linear OPF, the solver minimizes total generation cost plus soft-constraint slack penalties (load shedding $L_{\text{slack}}$, branch overload slacks $F_{\text{slack1}}, F_{\text{slack2}}$, and generation/spillage slacks):
+
+$$
+\min \; f = \sum_{g} \text{cost}_g \, Pg_g + \sum_{b} \text{cost}_b \, Pb_b + \sum_{l} \text{cost}_l \, L_{\text{slack}, l} + \sum_{k} \left( F_{\text{slack1}, k} + F_{\text{slack2}, k} \right)
+$$
+
+Subject to:
+1. **Nodal Power Balance** (split into non-slack buses $pqpv$ and slack buses $vd$):
+
+$$
+P = C_{\text{bus\_gen}} Pg + C_{\text{bus\_bat}} Pb - C_{\text{bus\_load}} (L_{\text{slack}} + \text{Load}), \qquad B_{pqpv, pqpv} \theta_{pqpv} = P_{pqpv}, \qquad B_{vd, :} \theta = P_{vd}
+$$
+
+2. **Bidirectional Branch Thermal Limits** (with series susceptance $B_{\text{series}} = \operatorname{Im}(1/(r + jx))$):
+
+$$
+B_{\text{series}} (\theta_{\text{from}} - \theta_{\text{to}}) \le F_{\max} + F_{\text{slack1}}, \qquad B_{\text{series}} (\theta_{\text{to}} - \theta_{\text{from}}) \le F_{\max} + F_{\text{slack2}}, \qquad F_{\text{slack1}} = F_{\text{slack2}}
+$$
+
+3. **Device & Inter-Temporal Bounds**: Generator $P_{\min} \le Pg \le P_{\max}$ (plus optional unit commitment binaries), battery state-of-charge continuity (**Control batteries**), and coupled hydro reservoir balances (`FluidNode`, `FluidPath`, `FluidTurbine`, `FluidPump`, `FluidP2x`).
+
+By LP duality, the Lagrange multipliers on the nodal active-power balance constraints yield the **Locational Marginal Prices (LMPs)** stored in `bus_shadow_prices`.
+
+#### Level 3 — DC OPF vs. Non-Linear AC OPF in VeraGrid
+- **DC OPF (`MIPSolvers.HIGHS`, etc.):** Fast LP/MILP formulation for active-power dispatch, unit commitment, battery scheduling, and hydro-electric co-optimization. Ignores reactive power $Q$, voltage magnitudes $|V|$, and non-linear $I^2 R$ losses.
+- **AC OPF (`SolverType.NONLINEAR_OPF` with `AcOpfMode.ACOPFstd`):** Interior-point non-linear solver (`ips_tolerance`, `ips_iterations`, `ips_trust_radius`, `ips_control_q_limits`) enforcing full AC power balance, voltage magnitude limits, reactive power dispatch, and losses. It can be warm-started from a solved power flow using `acopf_v0=pf_res.voltage` and `acopf_S0=pf_res.Sbus` (or `ips_init_with_pf=True`).
+
+#### Level 4 — Verification & Common Modeling Pitfalls
+Because DC OPF omits reactive power and AC losses, its dispatch may cause voltage or thermal violations when tested on the full AC network. In VeraGrid, you can enable **Show the real associated values** in the GUI or pass `opf_results=opf_driver.results` into `PowerFlowDriver` to verify the dispatch with an exact AC power flow.
+
+| Pitfall / Symptom | Root Cause | Fix in VeraGrid |
+| :--- | :--- | :--- |
+| **Non-zero `load_shedding` or `overloads`** | Insufficient generation/branch capacity or infeasible limits | Inspect `load_shedding` and `overloads` arrays; check generator `Pmax` and branch `rates`, or enable shedding slacks. |
+| **All generators dispatch identically / arbitrary split** | Equal or zero `Cost` across generators | Assign distinct marginal `Cost` values to establish a clear merit order. |
+| **AC OPF fails to converge** | Poor initial point or tight `ips_control_q_limits` | Warm-start with `acopf_v0` / `acopf_S0` from `power_flow(grid)` or adjust `ips_trust_radius` and `ips_iterations`. |
+| **DC OPF dispatch overloads AC lines** | DC model neglects reactive flows and losses | Enable **Show the real associated values** or run `PowerFlowDriver(..., opf_results=opf_driver.results)`. |
+
+---
+
+### 0.2 Step-by-Step Practical Guide
+
+#### Step 1 — Checklist of Required Grid Elements
+Before running OPF, verify your `MultiCircuit` contains:
+1. **Generators**: Active limits `Pmin < Pmax`, marginal `Cost` (and `Qmin`/`Qmax` for AC OPF).
+2. **Loads & Branches**: Bus demands (`Load`) and branch thermal `rates` ($F_{\max} > 0$) so congestion and nodal prices are meaningful.
+3. **Time-Series & Storage (Optional)**: A `time_profile` on the grid for `OptimalPowerFlowTimeSeriesDriver`, `Battery` assets (when **Control batteries** is enabled), and/or `FluidNode` / `FluidTurbine` / `FluidPump` / `FluidPath` elements for hydro co-optimization.
+4. **Markets & Ancillary Services (Optional)**: `BiddingZone` (or `Area` / `Zone` / `Country`) assignments on substations/buses for zonal market clearing (`zonal_grouping`), plus `AncillaryService` products and `AncillaryServiceOffer` bids linking `Generator`/`Battery` units when `consider_ancillary_services=True`.
+
+#### Step 2 — Path A: Running OPF via the VeraGrid GUI
+1. **Open OPF Settings**: Go to the **Optimal power flow** settings page (`Settings` $\rightarrow$ `Optimal power flow`).
+2. **Select Solver**: Choose **DC OPF** (linear/MILP) or **AC OPF** (non-linear interior point).
+3. **Configure Slacks, Storage, Markets & Reserves**:
+   - Enable **Load shedding** and/or **Generation shedding** with appropriate penalty weights so infeasible cases remain diagnostic-friendly.
+   - Enable **Control batteries** for multi-period state-of-charge optimization in time series.
+   - Select **Zonal grouping** (e.g., `BiddingZone`) to switch from nodal OPF to zonal market clearing.
+   - Enable **Consider ancillary services** to co-optimize energy with `AncillaryService` and `AncillaryServiceOffer` objects defined under **Market** in the model tree.
+   - Optionally check **Show the real associated values** to automatically run a post-OPF AC power flow.
+4. **Run & Inspect**: Run **Optimal Power Flow** (snapshot or time series) from the toolbar and inspect generator dispatch, branch loading, `bus_shadow_prices`, and (if enabled) `Ancillary service allocation`, `Ancillary service prices`, and `Ancillary service shortage`.
+
+#### Step 3 — Path B: Complete Python API Workflow
+```python
+import VeraGridEngine as gce
+
+# 1. Load grid
+grid = gce.open_file("path/to/IEEE39_1W.veragrid")
+
+# 2. Snapshot Linear (DC) OPF
+dc_opts = gce.OptimalPowerFlowOptions(mip_solver=gce.MIPSolvers.HIGHS)
+dc_drv = gce.OptimalPowerFlowDriver(grid=grid, options=dc_opts)
+dc_drv.run()
+
+print("DC OPF Converged:", dc_drv.results.converged)
+print("Generator Power:\n", dc_drv.results.generator_power)
+print("Nodal Shadow Prices:\n", dc_drv.results.bus_shadow_prices)
+
+# 3. Verify DC OPF dispatch with an exact AC Power Flow
+pf_opts = gce.PowerFlowOptions(solver_type=gce.SolverType.NR)
+pf_drv = gce.PowerFlowDriver(grid=grid, options=pf_opts, opf_results=dc_drv.results)
+pf_drv.run()
+print("AC Verification Converged:", pf_drv.results.converged, "Error:", pf_drv.results.error)
+
+# 4. Snapshot Non-Linear AC OPF (warm-started from power flow)
+ac_opts = gce.OptimalPowerFlowOptions(
+    solver=gce.SolverType.NONLINEAR_OPF,
+    ips_tolerance=1e-6,
+    ips_iterations=40,
+    ips_trust_radius=1.0,
+    ips_control_q_limits=True,
+    acopf_mode=gce.AcOpfMode.ACOPFstd,
+    acopf_v0=pf_drv.results.voltage,
+    acopf_S0=pf_drv.results.Sbus,
+)
+ac_drv = gce.OptimalPowerFlowDriver(grid=grid, options=ac_opts)
+ac_drv.run()
+print("AC OPF Bus Results:\n", ac_drv.results.get_bus_df())
+```
+
+#### Step 4 — Interpreting OPF Results
+- **`converged` & `error`**: Confirm `converged == True` before using economic or physical outputs.
+- **`generator_power`, `generator_reactive_power`, `battery_power`**: Optimal active/reactive dispatch of generators and batteries (and `battery_energy` in `OptimalPowerFlowTimeSeriesResults`).
+- **`bus_shadow_prices`**: Marginal cost of serving one additional MW at each bus (LMP). Differences across buses indicate active branch congestion.
+- **`load_shedding`, `generator_shedding`, `overloads`**: Non-zero values highlight capacity bottlenecks or infeasibilities that required slack activation.
+- **`ancillary_service_allocation`, `ancillary_service_prices`, `ancillary_service_shortage`**: Procured reserve (MW), marginal clearing price (Currency/MWh, including energy opportunity cost), and any unmet reserve slack when `consider_ancillary_services=True`.
+
+#### Step 5 — Tutorial: Market Grouping & Ancillary Services Co-Optimization
+You can open [`Grids_and_profiles/grids/ancillary_services_opf_example.veragrid`](../../Grids_and_profiles/grids/ancillary_services_opf_example.veragrid) directly in the GUI or run [`examples/ancillary_services_opf_example.py`](../../examples/ancillary_services_opf_example.py) to explore a 40-bus, 168-hour Iberian grid (`ES` and `PT` bidding zones):
+1. **Open or load the grid**: Load `ancillary_services_opf_example.veragrid` (40 buses, `ES`/`PT` bidding zones, dispatchable thermal/hydro/nuclear generators, and grid-scale batteries).
+2. **Inspect Market objects**: Under **Market** in the tree, review `AncillaryService` (`aFRR_Up`, `aFRR_Down`, `mFRR_Up_ES`) and `AncillaryServiceOffer` (with 168-hour peak/off-peak `offer_price_prof` profiles).
+3. **Configure OPF Settings**: Set **Dispatch mode** to `Unit commitment`, **Zonal grouping** to `BiddingZone`, and check **Consider ancillary services**.
+4. **Run Time-Series OPF**: Inspect `Ancillary service allocation`, `Ancillary service prices`, and `Bus shadow prices` across the 168 hours.
+
+---
+
 <!-- BEGIN RESULTS REGISTERED PROPERTIES -->
 
 ## Registered Result Properties
@@ -447,7 +572,7 @@ The resulting system is depicted below.
 ![Hydro‑electric test case (6 buses + fluid network).](figures/opf/case6_fluid.png)
 
 
-##### Generation power (MW)
+#### Generation power (MW)
 
 | time | p2x_1_gen | pump_1_gen | turb_1_gen | slack_gen |
 |------|-----------|------------|------------|-----------|
@@ -462,7 +587,7 @@ The resulting system is depicted below.
 | 2023‑01‑01 08:00 | 0.0 | −6.8237821 | 6.0 | 11.823782 |
 | 2023‑01‑01 09:00 | 0.0 | −6.8237821 | 6.0 | 11.823782 |
 
-##### Fluid node level (m³)
+#### Fluid node level (m³)
 
 | time | fluid_node_1 | fluid_node_2 | fluid_node_3 | fluid_node_4 |
 |------|--------------|--------------|--------------|--------------|
@@ -477,7 +602,7 @@ The resulting system is depicted below.
 | 2023‑01‑01 08:00 | 49.990792 | 0.0 | 0.0 | 50.009208 |
 | 2023‑01‑01 09:00 | 49.989768 | 0.0 | 0.0 | 50.010232 |
 
-##### Path flow (m³/s)
+#### Path flow (m³/s)
 
 | time | path_1 | path_2 | path_3 |
 |------|--------|--------|--------|
@@ -775,7 +900,7 @@ Five new models have been introduced:
 - **Pump** – The reverse of a turbine, converting electrical to mechanical energy.
 - **P2X** – A “power‑to‑X” device that creates fluid from consumed electrical power (e.g. hydrogen production).
 
-![An overview of a fluid network with nodes linked through paths, a P2X, a pump, and a turbine.](./../../figures/opf/fluid_elements.png)
+![An overview of a fluid network with nodes linked through paths, a P2X, a pump, and a turbine.](figures/opf/fluid_elements.png)
 
 Each model exposes a set of attributes described below.
 
@@ -937,6 +1062,165 @@ $$
 
 
 
+
+### Modelling markets
+
+In European-style electricity markets and regional market studies, wholesale energy clearing is often solved on a **zonal** (bidding-zone) basis rather than with full nodal DC/AC transmission constraints. VeraGrid's Linear OPF supports both **nodal** and **zonal market** formulations through `OptimalPowerFlowOptions.zonal_grouping` (`ZonalGrouping`).
+
+#### Spatial grouping modes
+
+Each `Bus` can belong to a hierarchy of spatial/market containers (directly or inherited via its parent `Substation`):
+
+| `ZonalGrouping` value | Market / Spatial Scope | Description |
+| :--- | :--- | :--- |
+| `ZonalGrouping.NoGrouping` | Nodal OPF | Full nodal power balance and DC/linear-AC branch constraints at every bus. |
+| `ZonalGrouping.BiddingZone` | Bidding-zone market | Aggregates buses by `BiddingZone`; intra-zone lines are copper-plate, inter-zone ties use NTC limits. |
+| `ZonalGrouping.Area` | Control / balancing area | Aggregates buses by `Area`. |
+| `ZonalGrouping.Zone` | Grid zone | Aggregates buses by `Zone`. |
+| `ZonalGrouping.Country` | National market | Aggregates buses by `Country`. |
+| `ZonalGrouping.Region` | Region | Aggregates buses by `Region`. |
+| `ZonalGrouping.Community` | Community / state | Aggregates buses by `Community`. |
+| `ZonalGrouping.Municipality` | Municipality | Aggregates buses by `Municipality`. |
+| `ZonalGrouping.Substation` | Substation | Aggregates buses sharing the same `Substation`. |
+| `ZonalGrouping.VoltageLevel` | Voltage level | Aggregates buses sharing the same `VoltageLevel`. |
+| `ZonalGrouping.All` | Single-node copper plate | Collapses the entire network into one system-wide energy balance. |
+
+Any bus without an assigned container for the selected criterion is placed in an `"Ungrouped"` zone (with a warning in the simulation logger).
+
+#### Mathematical formulation of zonal market clearing
+
+When a spatial grouping is active ($z \in \{1, \dots, N_Z\}$), VeraGrid keeps **individual generator, battery, and load decision variables unaggregated** so unit-level costs, ramp limits, unit commitment, and shedding remain exact, while replacing nodal Kirchhoff constraints with zonal power balances:
+
+1. **Intra-zone copper plate**: Passive AC branches whose `from` and `to` buses belong to the same zone ($z_f = z_t$) are collapsed ($F_m = 0$).
+2. **Inter-zone transfer corridors (NTC model)**: Active AC branches, HVDC links, and VSC converters crossing zone boundaries ($z_f \ne z_t$) are represented by bounded transfer flow variables:
+
+$$
+-F_m^{\max} \le F_m \le F_m^{\max}
+$$
+
+3. **Zonal power balance**: For each zone $z$, net injections from all buses $k \in \mathcal{B}_z$ must balance net inter-zone exports/imports:
+
+$$
+\sum_{k \in \mathcal{B}_z} P_{\text{bal}, k} - \sum_{m : z_f(m) = z} F_m + \sum_{m : z_t(m) = z} F_m = 0
+$$
+
+The dual multiplier of each zonal balance equation yields the **zonal market clearing price**, which is broadcast to every bus in that zone in `bus_shadow_prices`.
+
+#### Inter-zonal exchange results and Python example
+
+After solving an OPF (nodal or zonal), inter-zonal power exchanges can be extracted with `results.get_inter_spatial_grouping_exchange_by_grouping(grid=grid, grouping=ZonalGrouping.BiddingZone)`. See [`examples/bidding_zone_opf_example.py`](../../examples/bidding_zone_opf_example.py) for a complete runnable comparison between nodal OPF (`ZonalGrouping.NoGrouping`) and bidding-zone market OPF (`ZonalGrouping.BiddingZone`).
+
+---
+
+### Modelling ancillary services
+
+VeraGrid's Linear OPF supports **co-optimization of energy and ancillary services (reserves)** in both snapshot (`OptimalPowerFlowDriver`) and time-series (`OptimalPowerFlowTimeSeriesDriver`) simulations when `OptimalPowerFlowOptions.consider_ancillary_services = True` (or **Consider ancillary services** in the OPF GUI settings).
+
+#### The `AncillaryService` device and resource associations
+
+An `AncillaryService` device (under **Market** in the model tree) defines a reserve product:
+
+| Property | Type | Unit | Description |
+| :--- | :--- | :--- | :--- |
+| `name` | `str` | — | Reserve product name (e.g., `"Spinning_Up"`, `"Reg_Down"`). |
+| `direction` | `AncillaryServiceDirection` | — | `Up`, `Down`, or `Symmetric` (consumes both upward and downward headroom). |
+| `response_time_min` | `float` | min | Maximum deployment window; caps generator reserve by ramp capability. |
+| `duration_hours` | `float` | h | Required sustained delivery duration; couples battery reserve to SoC headroom. |
+| `requirement` / `requirement_prof` | `float` | MW | Static or time-varying system/zonal reserve requirement. |
+| `shortage_cost` | `float` | Currency/MWh | Penalty cost for unmet reserve requirement (soft slack). |
+| `area` / `bidding_zone` | `Area` / `BiddingZone` | — | Optional spatial scope; if set, only resources in that `Area` or `BiddingZone` may participate. |
+
+Dispatchable `Generator` and `Battery` units participate in an `AncillaryService` through **`AncillaryServiceOffer`** devices (inheriting `PointerDeviceParent`, under **Market** in the model tree), which support both a static `offer_price` (`Currency/MWh`) and a time-varying `offer_price_prof` profile:
+
+| Property | Type | Unit | Description |
+| :--- | :--- | :--- | :--- |
+| `device` | `Generator` / `Battery` | — | Participating dispatchable injection unit (`PointerDeviceParent`). |
+| `ancillary_service` | `AncillaryService` | — | Target ancillary service product. |
+| `offer_price` / `offer_price_prof` | `float` | Currency/MWh | Static or time-varying reserve offer price $c_{g,s,t}^{\text{offer}}$. |
+
+```python
+offer_gen = gce.AncillaryServiceOffer(
+    name="Offer_G1_SpinUp",
+    device=gen,
+    ancillary_service=spin_up,
+    offer_price=2.0,
+)
+offer_gen.offer_price_prof = np.array([2.0, 6.0, 2.0])
+grid.add_ancillary_service_offer(offer_gen)
+```
+
+For quick static associations in scripts, `gen.associate_ancillary_service(service=spin_up, offer_price=2.0)` is also supported (if both exist for a `(device, service)` pair, `AncillaryServiceOffer` takes precedence).
+
+#### Mathematical formulation
+
+For each time step $t$ and ancillary service $s \in \mathcal{S}$:
+
+1. **Objective contribution**: Minimize reserve procurement offers plus shortage penalties alongside energy dispatch costs:
+
+$$
+f_{\text{AS}, t} = \sum_{s \in \mathcal{S}} \left( c_s^{\text{short}} \, \sigma_{t, s} + \sum_{g \in \mathcal{G}_s} c_{g, s}^{\text{offer}} \, r_{t, s, g}^{\text{gen}} + \sum_{b \in \mathcal{B}_s} c_{b, s}^{\text{offer}} \, r_{t, s, b}^{\text{batt}} \right)
+$$
+
+2. **Reserve requirement balance** (whose dual multiplier gives the reserve clearing price `ancillary_service_prices`):
+
+$$
+\sum_{g \in \mathcal{G}_s} r_{t, s, g}^{\text{gen}} + \sum_{b \in \mathcal{B}_s} r_{t, s, b}^{\text{batt}} + \sigma_{t, s} \ge R_{t, s}, \qquad \sigma_{t, s} \ge 0
+$$
+
+3. **Generator headroom and ramp-rate coupling**: Across all upward ($s \in \mathcal{S}^{\uparrow} \cup \mathcal{S}^{\updownarrow}$) and downward ($s \in \mathcal{S}^{\downarrow} \cup \mathcal{S}^{\updownarrow}$) services, energy dispatch $P_{t, g}$ and reserve awards are jointly bounded by committed capacity ($u_{t, g} \in \{0, 1\}$ when unit commitment is active, else $1$):
+
+$$
+P_{t, g} + \sum_{s \in \mathcal{S}^{\uparrow} \cup \mathcal{S}^{\updownarrow}} r_{t, s, g}^{\text{gen}} \le P_{\max, g} \, u_{t, g}, \qquad
+P_{t, g} - \sum_{s \in \mathcal{S}^{\downarrow} \cup \mathcal{S}^{\updownarrow}} r_{t, s, g}^{\text{gen}} \ge P_{\min, g} \, u_{t, g}
+$$
+
+Each individual generator reserve variable is additionally capped by its ramp rate ($\text{ramp}_g$ in MW/h) over the service response time $T_s^{\text{resp}}$ (min):
+
+$$
+0 \le r_{t, s, g}^{\text{gen}} \le \text{ramp}_g \cdot \frac{T_s^{\text{resp}}}{60}
+$$
+
+4. **Battery power headroom and SoC sustainability**: Battery reserve awards respect active power limits ($P_{\min, b} \le P_{t, b} \le P_{\max, b}$) and end-of-interval energy state $E_{t, b}$ over the sustained duration $D_s$ (`duration_hours`):
+
+$$
+P_{t, b} + \sum_{s \in \mathcal{S}^{\uparrow} \cup \mathcal{S}^{\updownarrow}} r_{t, s, b}^{\text{batt}} \le P_{\max, b}, \qquad
+P_{t, b} - \sum_{s \in \mathcal{S}^{\downarrow} \cup \mathcal{S}^{\updownarrow}} r_{t, s, b}^{\text{batt}} \ge P_{\min, b}
+$$
+
+$$
+E_{t, b} - \sum_{s \in \mathcal{S}^{\uparrow} \cup \mathcal{S}^{\updownarrow}} \frac{D_s}{\eta_{\text{dis}, b}} \, r_{t, s, b}^{\text{batt}} \ge E_{\min, b}, \qquad
+E_{t, b} + \sum_{s \in \mathcal{S}^{\downarrow} \cup \mathcal{S}^{\updownarrow}} D_s \, \eta_{\text{chg}, b} \, r_{t, s, b}^{\text{batt}} \le E_{\max, b}
+$$
+
+When unit commitment binaries are active (MILP), VeraGrid performs a fixed-commitment LP re-solve (`recover_fixed_direction_prices`) so that both nodal energy prices (`bus_shadow_prices`) and ancillary service clearing prices (`ancillary_service_prices`) are recovered accurately, including **opportunity-cost coupling** between energy and reserves.
+
+#### Results and Python example
+
+When `consider_ancillary_services=True`, OPF results expose:
+
+- `ancillary_service_names`: Names of all `AncillaryService` products.
+- `ancillary_service_allocation`: Total procured reserve per `(time, service)` in MW (`ResultTypes.AncillaryServiceAllocation`).
+- `ancillary_service_prices`: Marginal clearing price per `(time, service)` in Currency/MWh (`ResultTypes.AncillaryServicePrices`).
+- `ancillary_service_shortage`: Unmet reserve slack per `(time, service)` in MW (`ResultTypes.AncillaryServiceShortage`).
+- `ancillary_service_gen_allocation`: Per-generator reserve awards `(time, service, gen)` in MW.
+- `ancillary_service_batt_allocation`: Per-battery reserve awards `(time, service, batt)` in MW.
+
+See [`examples/ancillary_services_opf_example.py`](../../examples/ancillary_services_opf_example.py) for a complete runnable script co-optimizing energy, system-wide upward spinning reserve, and bidding-zone downward regulation across generators and a battery.
+
+```python
+import VeraGridEngine as gce
+
+opts = gce.OptimalPowerFlowOptions(
+    mip_solver=gce.MIPSolvers.HIGHS,
+    zonal_grouping=gce.ZonalGrouping.BiddingZone,
+    consider_ancillary_services=True,
+)
+drv = gce.OptimalPowerFlowTimeSeriesDriver(grid=grid, scn_idx=0, options=opts)
+drv.run()
+
+print("AS Allocation (MW):\n", drv.results.ancillary_service_allocation)
+print("AS Prices (Currency/MWh):\n", drv.results.ancillary_service_prices)
+```
 
 ### AC - Optimal Power Flow using an Interior-Point Solver
 

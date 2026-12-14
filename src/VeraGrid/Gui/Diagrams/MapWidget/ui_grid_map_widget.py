@@ -1,0 +1,291 @@
+# -*- coding: utf-8 -*-
+
+################################################################################
+## Form generated from reading UI file 'grid_map_widget.ui'
+##
+## Created by: Qt User Interface Compiler version 6.11.0
+##
+## WARNING! All changes made in this file will be lost when recompiling UI file!
+################################################################################
+
+from PySide6.QtCore import (QCoreApplication, QDate, QDateTime, QLocale,
+    QMetaObject, QObject, QPoint, QRect,
+    QSize, QTime, QUrl, Qt)
+from PySide6.QtGui import (QAction, QBrush, QColor, QConicalGradient,
+    QCursor, QFont, QFontDatabase, QGradient,
+    QIcon, QImage, QKeySequence, QLinearGradient,
+    QPainter, QPalette, QPixmap, QRadialGradient,
+    QTransform)
+from PySide6.QtWidgets import (QApplication, QComboBox, QFrame, QHBoxLayout,
+    QHeaderView, QLabel, QLayout, QListView,
+    QPushButton, QSizePolicy, QSlider, QSpacerItem,
+    QSplitter, QTableView, QToolBar, QToolBox,
+    QVBoxLayout, QWidget)
+from VeraGrid.Gui.Icons.icons_rc import *
+
+class Ui_GridMapWidget(object):
+    def setupUi(self, GridMapWidget):
+        if not GridMapWidget.objectName():
+            GridMapWidget.setObjectName(u"GridMapWidget")
+        GridMapWidget.resize(1064, 621)
+        GridMapWidget.setOrientation(Qt.Orientation.Horizontal)
+        self.left_panel_toolbox = QToolBox(GridMapWidget)
+        self.left_panel_toolbox.setObjectName(u"left_panel_toolbox")
+        self.frame1 = QFrame()
+        self.frame1.setObjectName(u"frame1")
+        self.frame1.setGeometry(QRect(0, 0, 118, 557))
+        self.frame1_layout = QVBoxLayout(self.frame1)
+        self.frame1_layout.setObjectName(u"frame1_layout")
+        self.frame1_layout.setContentsMargins(0, 0, 0, 0)
+        self.library_view = QListView(self.frame1)
+        self.library_view.setObjectName(u"library_view")
+
+        self.frame1_layout.addWidget(self.library_view)
+
+        icon = QIcon()
+        icon.addFile(u":/Icons/icons/Catalogue.png", QSize(), QIcon.Mode.Normal, QIcon.State.Off)
+        self.left_panel_toolbox.addItem(self.frame1, icon, u"Library")
+        self.frame2 = QFrame()
+        self.frame2.setObjectName(u"frame2")
+        self.frame2.setGeometry(QRect(0, 0, 118, 557))
+        self.frame2_layout = QVBoxLayout(self.frame2)
+        self.frame2_layout.setObjectName(u"frame2_layout")
+        self.frame2_layout.setContentsMargins(0, 0, 0, 0)
+        self.filter_combo = QComboBox(self.frame2)
+        self.filter_combo.setObjectName(u"filter_combo")
+
+        self.frame2_layout.addWidget(self.filter_combo)
+
+        self.object_editor_table = QTableView(self.frame2)
+        self.object_editor_table.setObjectName(u"object_editor_table")
+
+        self.frame2_layout.addWidget(self.object_editor_table)
+
+        icon1 = QIcon()
+        icon1.addFile(u":/Icons/icons/data.png", QSize(), QIcon.Mode.Normal, QIcon.State.Off)
+        self.left_panel_toolbox.addItem(self.frame2, icon1, u"Properties")
+        GridMapWidget.addWidget(self.left_panel_toolbox)
+        self.canvas = QFrame(GridMapWidget)
+        self.canvas.setObjectName(u"canvas")
+        self.canvas_layout = QVBoxLayout(self.canvas)
+        self.canvas_layout.setSpacing(0)
+        self.canvas_layout.setObjectName(u"canvas_layout")
+        self.canvas_layout.setContentsMargins(0, 0, 0, 0)
+        self.mapToolbar = QToolBar(self.canvas)
+        self.mapToolbar.setObjectName(u"mapToolbar")
+        self.mapToolbar.setMovable(False)
+        self.mapToolbar.setIconSize(QSize(16, 16))
+        self.mapToolbar.setToolButtonStyle(Qt.ToolButtonStyle.ToolButtonIconOnly)
+        self.mapToolbar.setFloatable(False)
+        self.action_settings = QAction(self.mapToolbar)
+        self.action_settings.setObjectName(u"action_settings")
+        icon2 = QIcon()
+        icon2.addFile(u":/Icons/icons/edit.png", QSize(), QIcon.Mode.Normal, QIcon.State.Off)
+        self.action_settings.setIcon(icon2)
+        self.action_provider = QAction(self.mapToolbar)
+        self.action_provider.setObjectName(u"action_provider")
+        self.action_country = QAction(self.mapToolbar)
+        self.action_country.setObjectName(u"action_country")
+        icon3 = QIcon()
+        icon3.addFile(u":/Icons/icons/map.png", QSize(), QIcon.Mode.Normal, QIcon.State.Off)
+        self.action_country.setIcon(icon3)
+        self.action_region = QAction(self.mapToolbar)
+        self.action_region.setObjectName(u"action_region")
+        icon4 = QIcon()
+        icon4.addFile(u":/Icons/icons/community.png", QSize(), QIcon.Mode.Normal, QIcon.State.Off)
+        self.action_region.setIcon(icon4)
+        self.action_municipality = QAction(self.mapToolbar)
+        self.action_municipality.setObjectName(u"action_municipality")
+        icon5 = QIcon()
+        icon5.addFile(u":/Icons/icons/region.png", QSize(), QIcon.Mode.Normal, QIcon.State.Off)
+        self.action_municipality.setIcon(icon5)
+        self.action_street = QAction(self.mapToolbar)
+        self.action_street.setObjectName(u"action_street")
+        icon6 = QIcon()
+        icon6.addFile(u":/Icons/icons/municipality.png", QSize(), QIcon.Mode.Normal, QIcon.State.Off)
+        self.action_street.setIcon(icon6)
+        self.action_autoscale = QAction(self.mapToolbar)
+        self.action_autoscale.setObjectName(u"action_autoscale")
+        icon7 = QIcon()
+        icon7.addFile(u":/Icons/icons/map_autoscale.png", QSize(), QIcon.Mode.Normal, QIcon.State.Off)
+        self.action_autoscale.setIcon(icon7)
+        self.action_autoscale.setCheckable(True)
+        self.action_names = QAction(self.mapToolbar)
+        self.action_names.setObjectName(u"action_names")
+        icon8 = QIcon()
+        icon8.addFile(u":/Icons/icons/schematic_labels.png", QSize(), QIcon.Mode.Normal, QIcon.State.Off)
+        self.action_names.setIcon(icon8)
+        self.action_names.setCheckable(True)
+        self.action_zoom_in = QAction(self.mapToolbar)
+        self.action_zoom_in.setObjectName(u"action_zoom_in")
+        icon9 = QIcon()
+        icon9.addFile(u":/Icons/icons/zoom_in.png", QSize(), QIcon.Mode.Normal, QIcon.State.Off)
+        self.action_zoom_in.setIcon(icon9)
+        self.action_zoom_out = QAction(self.mapToolbar)
+        self.action_zoom_out.setObjectName(u"action_zoom_out")
+        icon10 = QIcon()
+        icon10.addFile(u":/Icons/icons/zoom_out.png", QSize(), QIcon.Mode.Normal, QIcon.State.Off)
+        self.action_zoom_out.setIcon(icon10)
+        self.action_center = QAction(self.mapToolbar)
+        self.action_center.setObjectName(u"action_center")
+        icon11 = QIcon()
+        icon11.addFile(u":/Icons/icons/resize.png", QSize(), QIcon.Mode.Normal, QIcon.State.Off)
+        self.action_center.setIcon(icon11)
+        self.action_color = QAction(self.mapToolbar)
+        self.action_color.setObjectName(u"action_color")
+        icon12 = QIcon()
+        icon12.addFile(u":/Icons/icons/grid_icon.png", QSize(), QIcon.Mode.Normal, QIcon.State.Off)
+        self.action_color.setIcon(icon12)
+        self.action_color_lines = QAction(self.mapToolbar)
+        self.action_color_lines.setObjectName(u"action_color_lines")
+        self.action_color_lines.setIcon(icon12)
+        self.action_consolidate = QAction(self.mapToolbar)
+        self.action_consolidate.setObjectName(u"action_consolidate")
+        icon13 = QIcon()
+        icon13.addFile(u":/Icons/icons/assign_to_profile.png", QSize(), QIcon.Mode.Normal, QIcon.State.Off)
+        self.action_consolidate.setIcon(icon13)
+        self.action_reset = QAction(self.mapToolbar)
+        self.action_reset.setObjectName(u"action_reset")
+        icon14 = QIcon()
+        icon14.addFile(u":/Icons/icons/down.png", QSize(), QIcon.Mode.Normal, QIcon.State.Off)
+        self.action_reset.setIcon(icon14)
+        self.action_picture = QAction(self.mapToolbar)
+        self.action_picture.setObjectName(u"action_picture")
+        icon15 = QIcon()
+        icon15.addFile(u":/Icons/icons/picture.png", QSize(), QIcon.Mode.Normal, QIcon.State.Off)
+        self.action_picture.setIcon(icon15)
+        self.action_video = QAction(self.mapToolbar)
+        self.action_video.setObjectName(u"action_video")
+        icon16 = QIcon()
+        icon16.addFile(u":/Icons/icons/record.png", QSize(), QIcon.Mode.Normal, QIcon.State.Off)
+        self.action_video.setIcon(icon16)
+
+        self.canvas_layout.addWidget(self.mapToolbar)
+
+        self.view_host = QFrame(self.canvas)
+        self.view_host.setObjectName(u"view_host")
+        sizePolicy = QSizePolicy(QSizePolicy.Policy.Preferred, QSizePolicy.Policy.Expanding)
+        sizePolicy.setHorizontalStretch(0)
+        sizePolicy.setVerticalStretch(0)
+        sizePolicy.setHeightForWidth(self.view_host.sizePolicy().hasHeightForWidth())
+        self.view_host.setSizePolicy(sizePolicy)
+        self.view_layout = QVBoxLayout(self.view_host)
+        self.view_layout.setObjectName(u"view_layout")
+        self.view_layout.setContentsMargins(0, 0, 0, 0)
+
+        self.canvas_layout.addWidget(self.view_host)
+
+        self.time_frame = QFrame(self.canvas)
+        self.time_frame.setObjectName(u"time_frame")
+        self.time_frame.setMinimumSize(QSize(0, 32))
+        self.time_layout = QHBoxLayout(self.time_frame)
+        self.time_layout.setObjectName(u"time_layout")
+        self.time_layout.setContentsMargins(0, 0, 0, 0)
+        self.palette_comboBox = QComboBox(self.time_frame)
+        self.palette_comboBox.setObjectName(u"palette_comboBox")
+
+        self.time_layout.addWidget(self.palette_comboBox)
+
+        self.results_combo = QComboBox(self.time_frame)
+        self.results_combo.setObjectName(u"results_combo")
+
+        self.time_layout.addWidget(self.results_combo)
+
+        self.colour_button = QPushButton(self.time_frame)
+        self.colour_button.setObjectName(u"colour_button")
+        icon17 = QIcon()
+        icon17.addFile(u":/Icons/icons/color_grid.png", QSize(), QIcon.Mode.Normal, QIcon.State.Off)
+        self.colour_button.setIcon(icon17)
+        self.colour_button.setFlat(True)
+
+        self.time_layout.addWidget(self.colour_button)
+
+        self.time_slider = QSlider(self.time_frame)
+        self.time_slider.setObjectName(u"time_slider")
+        self.time_slider.setOrientation(Qt.Orientation.Horizontal)
+
+        self.time_layout.addWidget(self.time_slider)
+
+        self.time_label = QLabel(self.time_frame)
+        self.time_label.setObjectName(u"time_label")
+
+        self.time_layout.addWidget(self.time_label)
+
+        self.time_spacer = QSpacerItem(40, 20, QSizePolicy.Policy.Expanding, QSizePolicy.Policy.Minimum)
+
+        self.time_layout.addItem(self.time_spacer)
+
+        self.time_layout.setStretch(3, 2)
+        self.time_layout.setStretch(5, 1)
+
+        self.canvas_layout.addWidget(self.time_frame)
+
+        GridMapWidget.addWidget(self.canvas)
+
+        self.mapToolbar.addAction(self.action_settings)
+        self.mapToolbar.addAction(self.action_provider)
+        self.mapToolbar.addAction(self.action_country)
+        self.mapToolbar.addAction(self.action_region)
+        self.mapToolbar.addAction(self.action_municipality)
+        self.mapToolbar.addAction(self.action_street)
+        self.mapToolbar.addAction(self.action_autoscale)
+        self.mapToolbar.addAction(self.action_names)
+        self.mapToolbar.addSeparator()
+        self.mapToolbar.addAction(self.action_zoom_in)
+        self.mapToolbar.addAction(self.action_zoom_out)
+        self.mapToolbar.addAction(self.action_center)
+        self.mapToolbar.addSeparator()
+        self.mapToolbar.addAction(self.action_color)
+        self.mapToolbar.addAction(self.action_color_lines)
+        self.mapToolbar.addAction(self.action_consolidate)
+        self.mapToolbar.addAction(self.action_reset)
+        self.mapToolbar.addSeparator()
+        self.mapToolbar.addAction(self.action_picture)
+        self.mapToolbar.addAction(self.action_video)
+
+        self.retranslateUi(GridMapWidget)
+
+        QMetaObject.connectSlotsByName(GridMapWidget)
+    # setupUi
+
+    def retranslateUi(self, GridMapWidget):
+        self.left_panel_toolbox.setItemText(self.left_panel_toolbox.indexOf(self.frame1), QCoreApplication.translate("GridMapWidget", u"Library", None))
+        self.left_panel_toolbox.setItemText(self.left_panel_toolbox.indexOf(self.frame2), QCoreApplication.translate("GridMapWidget", u"Properties", None))
+        self.action_settings.setText(QCoreApplication.translate("GridMapWidget", u"Map settings", None))
+        self.action_provider.setText(QCoreApplication.translate("GridMapWidget", u"Map tile provider", None))
+        self.action_country.setText(QCoreApplication.translate("GridMapWidget", u"Country scale", None))
+        self.action_region.setText(QCoreApplication.translate("GridMapWidget", u"Region scale", None))
+        self.action_municipality.setText(QCoreApplication.translate("GridMapWidget", u"Municipality scale", None))
+        self.action_street.setText(QCoreApplication.translate("GridMapWidget", u"Street scale", None))
+        self.action_autoscale.setText(QCoreApplication.translate("GridMapWidget", u"Automatically scale grid elements", None))
+        self.action_names.setText(QCoreApplication.translate("GridMapWidget", u"Show substation names", None))
+        self.action_zoom_in.setText(QCoreApplication.translate("GridMapWidget", u"Zoom in", None))
+#if QT_CONFIG(tooltip)
+        self.action_zoom_in.setToolTip(QCoreApplication.translate("GridMapWidget", u"Zoom in (Ctrl++)", None))
+#endif // QT_CONFIG(tooltip)
+        self.action_zoom_out.setText(QCoreApplication.translate("GridMapWidget", u"Zoom out", None))
+#if QT_CONFIG(tooltip)
+        self.action_zoom_out.setToolTip(QCoreApplication.translate("GridMapWidget", u"Zoom out (Ctrl+-)", None))
+#endif // QT_CONFIG(tooltip)
+        self.action_center.setText(QCoreApplication.translate("GridMapWidget", u"Center view", None))
+#if QT_CONFIG(tooltip)
+        self.action_center.setToolTip(QCoreApplication.translate("GridMapWidget", u"Center view (Ctrl+E)", None))
+#endif // QT_CONFIG(tooltip)
+        self.action_color.setText(QCoreApplication.translate("GridMapWidget", u"Color map by association or voltage...", None))
+        self.action_color_lines.setText(QCoreApplication.translate("GridMapWidget", u"Color lines by voltage level", None))
+        self.action_consolidate.setText(QCoreApplication.translate("GridMapWidget", u"Consolidate coordinates", None))
+        self.action_reset.setText(QCoreApplication.translate("GridMapWidget", u"Reset diagram coordinates to database values", None))
+        self.action_picture.setText(QCoreApplication.translate("GridMapWidget", u"Take picture", None))
+        self.action_video.setText(QCoreApplication.translate("GridMapWidget", u"Record video", None))
+#if QT_CONFIG(tooltip)
+        self.palette_comboBox.setToolTip(QCoreApplication.translate("GridMapWidget", u"Color palette", None))
+#endif // QT_CONFIG(tooltip)
+#if QT_CONFIG(tooltip)
+        self.results_combo.setToolTip(QCoreApplication.translate("GridMapWidget", u"Available results", None))
+#endif // QT_CONFIG(tooltip)
+#if QT_CONFIG(tooltip)
+        self.colour_button.setToolTip(QCoreApplication.translate("GridMapWidget", u"Color the grid with the selected study", None))
+#endif // QT_CONFIG(tooltip)
+        self.time_label.setText(QCoreApplication.translate("GridMapWidget", u"Snapshot", None))
+        pass
+    # retranslateUi

@@ -5,12 +5,16 @@
 """Reduce only exact, private polar round trips with no independent semantics."""
 from __future__ import annotations
 
+from VeraGridEngine.IO.dgs.parser.blocks.dgs_cartesian_rotation import simplify_dgs_cartesian_rotations
+
+
+
 import math
 
 import numpy as np
 import pytest
 
-from VeraGridEngine.IO.dgs.dgs_cartesian_rotation import simplify_dgs_cartesian_rotations
+
 from VeraGridEngine.Utils.Symbolic.block import Block
 from VeraGridEngine.Utils.Symbolic.symbolic import Const, Expr, Func2, Var, cos, sin, sqrt
 from VeraGridEngine.Utils.procedural_logic import SampledValueLogic

@@ -7,14 +7,12 @@ from __future__ import annotations
 import numpy as np
 from typing import Union, TYPE_CHECKING
 
-from numba.cuda.cudadrv.nvvm import nvvm_result
-
 from VeraGridEngine.Devices.multi_circuit import MultiCircuit
 from VeraGridEngine.Compilers.circuit_to_data import compile_numerical_circuit_at
 from VeraGridEngine.Simulations.LinearFactors.linear_analysis import LinearAnalysis
-from VeraGridEngine.Simulations.driver_template import DriverTemplate
+from VeraGridEngine.Simulations.driver_template import SimulationDriverTemplate
 from VeraGridEngine.Compilers.Gslv.activation import GSLV_AVAILABLE, GSLV_UNAVAILABLE_REASON
-from VeraGridEngine.Compilers.Gslv.Simulations.linear import gslv_linear_matrices
+from VeraGridEngine.Compilers.Gslv.Simulations.linear import gslv_linear_analysis
 from VeraGridEngine.enumerations import EngineType, SimulationTypes
 from VeraGridEngine.Simulations.LinearFactors.linear_analysis_results import LinearAnalysisResults
 from VeraGridEngine.Simulations.LinearFactors.linear_analysis_options import LinearAnalysisOptions
@@ -27,7 +25,7 @@ if TYPE_CHECKING:  # Only imports the below statements during type checking
     from VeraGridEngine.Simulations.OPF.opf_results import OptimalPowerFlowResults
 
 
-class LinearAnalysisDriver(DriverTemplate):
+class LinearAnalysisDriver(SimulationDriverTemplate):
     __slots__ = (
         "options",
         "opf_results",
@@ -47,7 +45,7 @@ class LinearAnalysisDriver(DriverTemplate):
         :param options: LinearAnalysisOptions instance
         :param engine: EngineType enum
         """
-        DriverTemplate.__init__(self, grid=grid)
+        SimulationDriverTemplate.__init__(self, grid=grid)
 
         # Options to use
         self.options: LinearAnalysisOptions = LinearAnalysisOptions() if options is None else options
@@ -101,9 +99,10 @@ class LinearAnalysisDriver(DriverTemplate):
 
             nc: NumericalCircuit = compile_numerical_circuit_at(
                 circuit=self.grid,
+                scn_idx=0,
                 t_idx=None,
                 opf_results=self.opf_results,
-                logger=self.logger
+                logger=self.logger,
             )
 
             # The converters are represented by the power they actually move, computed
@@ -152,17 +151,10 @@ class LinearAnalysisDriver(DriverTemplate):
 
         elif self.engine == EngineType.GSLV:
 
-            lin_mat = gslv_linear_matrices(circuit=self.grid,
-                                           distributed_slack=self.options.distribute_slack,
-                                           correctValues=self.options.correct_values)
-
-            self.results.PTDF = lin_mat.PTDF
-            self.results.LODF = lin_mat.LODF
-            # TODO: figure this out
-            self.results.Sbus = self.grid.get_Pbus()
-            rates = self.grid.get_branch_rates()
-            self.results.Sf = np.dot(lin_mat.PTDF, self.results.Sbus)
-            self.results.loading = self.results.Sf / (rates + 1e-20)
+            self.results, self.all_solved = gslv_linear_analysis(circuit=self.grid,
+                                                distributed_slack=self.options.distribute_slack,
+                                                correct_values=self.options.correct_values,
+                                                scn_idx=0, opf_results=self.opf_results, logger=self.logger)
 
         self.toc()
 

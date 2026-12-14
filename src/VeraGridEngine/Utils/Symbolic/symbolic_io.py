@@ -6,9 +6,15 @@
 from __future__ import annotations
 import copy
 from typing import Dict, Any, List
-from typing import Iterable, Mapping
+from typing import Iterable, Mapping, Tuple
 
 from VeraGridEngine.basic_structures import Logger
+from VeraGridEngine.Devices.Diagrams.block_diagram import (
+    BlockDiagram,
+    BlockDiagramConnection,
+    BlockDiagramNode,
+    BlockDiagramSignalPair,
+)
 from VeraGridEngine.Devices.Dynamic.var_factory import (Connection,
                                                         VarFactory,
                                                         build_persisted_identity_lookup,
@@ -25,7 +31,8 @@ from VeraGridEngine.Utils.Symbolic.block import (
     require_declarative_record,
 )
 from VeraGridEngine.Utils.procedural_logic_contract import ProceduralLogicData
-from VeraGridEngine.Utils.procedural_logic import ProceduralLogicBase, ProceduralLogicCodec
+from VeraGridEngine.Utils.Symbolic.block_record_store import SymbolicBlockStore, build_symbolic_block_store
+from VeraGridEngine.Utils.procedural_logic import ProceduralLogicBase, procedural_logic_from_dict
 from VeraGridEngine.Utils.Symbolic.dynamic_connection_intent import (DynamicConnectionIntent,
                                                                      DynamicConnectionIntentDirection,
                                                                      dynamic_connection_intent_from_dict,
@@ -326,6 +333,40 @@ def expr_list_to_list(lst: List[Expr],
                          composite_expression_ids=active_composite_expression_ids)
         )
     return lst2
+
+
+def expr_comp_list_to_list(lst: List[Expr | Comparison],
+                      const_dict: Dict[int, Const],
+                      var_dict: Dict[int, Var],
+                      diff_var_dict: Dict[int, Var],
+                      composite_expression_ids: Dict[int, int] | None = None) -> List[PersistedRecord]:
+    """
+
+    :param lst:
+    :param const_dict:
+    :param var_dict:
+    :param diff_var_dict:
+    :param composite_expression_ids: Object identities already serialized in the current block
+    :return:
+    """
+    active_composite_expression_ids: Dict[int, int]
+    if composite_expression_ids is None:
+        active_composite_expression_ids = dict()
+    else:
+        active_composite_expression_ids = composite_expression_ids
+
+    lst2: List[PersistedRecord] = list()
+
+    for expr in lst:
+        lst2.append(
+            expr_to_dict(expr=expr,
+                         const_dict=const_dict,
+                         var_dict=var_dict,
+                         diff_var_dict=diff_var_dict,
+                         composite_expression_ids=active_composite_expression_ids)
+        )
+    return lst2
+
 
 
 def parse_expr(data: Dict[str, Any],
@@ -720,13 +761,28 @@ class BlockSaver:
             composite_expression_ids=composite_expression_ids
         )
 
-        inequality_expressions: List[Dict[str, Any]] = expr_list_to_list(
+        inequality_expressions: List[Dict[str, Any]] = expr_comp_list_to_list(
             lst=blk.inequalities,
             const_dict=self.var_factory.get_const_dict(),
             var_dict=self.var_factory.get_vars_dict(),
             diff_var_dict=self.var_factory.get_diff_var_dict(),
             composite_expression_ids=composite_expression_ids
         )
+
+        state_limit_entries: List[Dict[str, Any]] = []
+        limited_var: Var
+        limit_parts: Tuple[Expr, Expr, Expr]
+        for limited_var, limit_parts in blk.state_limits.items():
+            self._ensure_var_registered(limited_var)
+            state_limit_entries.append({
+                "var": limited_var.non_mutable_uid,
+                "expressions": expr_list_to_list(
+                    lst=list(limit_parts),
+                    const_dict=self.var_factory.get_const_dict(),
+                    var_dict=self.var_factory.get_vars_dict(),
+                    diff_var_dict=self.var_factory.get_diff_var_dict(),
+                    composite_expression_ids=composite_expression_ids),
+            })
 
         init_eq_list: List[Dict[str, Any]] = list()
         diff_init_eq_list: List[Dict[str, Any]] = list()
@@ -924,11 +980,19 @@ class BlockSaver:
         d = {
             "uid": blk.uid,
 
+            "is_decomposable": blk.is_decomposable,
+
+            "content_hash_version": 2,
+
+            "content_hash": blk.content_hash,
+
             "vars_glob_name2uid": blk.vars_glob_name2uid,
 
             "state_vars": [v.non_mutable_uid for v in blk.state_vars],
 
             "state_eqs": state_expressions,
+
+            "state_limits": state_limit_entries,
 
             "inequalities": inequality_expressions,
 
@@ -1031,20 +1095,17 @@ class BlockParser:
         "logger",
         "_var_identity_lookup",
         "_diff_var_identity_lookup",
-        "_procedural_logic_codec",
     )
 
     def __init__(
             self,
             var_factory: VarFactory,
             logger: Logger | None = None,
-            procedural_logic_codec: ProceduralLogicCodec | None = None,
     ) -> None:
         """Create a block parser bound to one symbolic variable factory.
 
         :param var_factory: Factory used to resolve persisted symbolic identities.
         :param logger: Optional logger receiving recoverable parsing warnings.
-        :param procedural_logic_codec: Explicit declarative logic codec.
         :return: None.
         """
         self.var_factory = var_factory
@@ -1055,9 +1116,6 @@ class BlockParser:
         )
         self._diff_var_identity_lookup: Dict[int, Var] = build_persisted_identity_lookup(
             var_dict=self.var_factory.get_diff_var_dict()
-        )
-        self._procedural_logic_codec: ProceduralLogicCodec | None = (
-            procedural_logic_codec
         )
 
     def _rebuild_persisted_identity_lookups(self) -> None:
@@ -2117,30 +2175,30 @@ class BlockParser:
                                     else:
                                         pass
 
-                            if static_parameter_owner is None or static_parameter_var is None:
-                                pass
-                            elif static_parameter_owner is block_item:
-                                block_item.api_obj_mapping[mapping_key] = static_parameter_var
-                                migrated_parameter_count += 1
-                            else:
-                                retained_static_target: Var | None = (
-                                    static_parameter_owner.api_obj_mapping.get(mapping_key, None)
-                                )
-                                if retained_static_target is None:
-                                    static_parameter_owner.api_obj_mapping[mapping_key] = static_parameter_var
-                                    mapping_keys_to_remove.append(mapping_key)
-                                    migrated_parameter_count += 1
-                                elif retained_static_target.non_mutable_uid == stable_uid:
-                                    mapping_keys_to_remove.append(mapping_key)
+                            if static_parameter_owner is not None and static_parameter_var is not None:
+
+                                if static_parameter_owner is block_item:
+                                    block_item.api_obj_mapping[mapping_key] = static_parameter_var
                                     migrated_parameter_count += 1
                                 else:
-                                    self._add_warning(
-                                        msg="Legacy static API mapping conflicts with the child parameter owner",
-                                        block_name=block_item.name,
-                                        block_uid=block_item.uid,
-                                        field_name="api_obj_mapping",
-                                        missing_uid=stable_uid,
+                                    retained_static_target: Var | None = (
+                                        static_parameter_owner.api_obj_mapping.get(mapping_key, None)
                                     )
+                                    if retained_static_target is None:
+                                        static_parameter_owner.api_obj_mapping[mapping_key] = static_parameter_var
+                                        mapping_keys_to_remove.append(mapping_key)
+                                        migrated_parameter_count += 1
+                                    elif retained_static_target.non_mutable_uid == stable_uid:
+                                        mapping_keys_to_remove.append(mapping_key)
+                                        migrated_parameter_count += 1
+                                    else:
+                                        self._add_warning(
+                                            msg="Legacy static API mapping conflicts with the child parameter owner",
+                                            block_name=block_item.name,
+                                            block_uid=block_item.uid,
+                                            field_name="api_obj_mapping",
+                                            missing_uid=stable_uid,
+                                        )
                     elif stable_uid in runtime_parameter_uids:
                         if mapping_is_legacy_dynamic:
                             # Old composite models exposed child-owned event
@@ -2335,13 +2393,31 @@ class BlockParser:
                 return None
 
     def parse(self, data: Dict[str, Any]) -> List[Block]:
+        """Restore a complete symbolic section held in memory.
+
+        The block table is wrapped into a temporary store, so in-memory and
+        streamed tables are parsed by the same code; the store is released
+        once the blocks are built.
+
+        :param data: Complete symbolic section from a VeraGrid JSON payload.
+        :return: Restored root blocks.
+        """
+        blocks: SymbolicBlockStore = build_symbolic_block_store(blocks=data["blocks"], logger=self.logger)
+        try:
+            return self.parse_store(data=data, blocks=blocks)
+        finally:
+            blocks.close()
+
+    def parse_store(self, data: Dict[str, Any], blocks: SymbolicBlockStore) -> List[Block]:
         """Restore a complete symbolic section in dependency order.
 
         Variables and connections must be reconstructed before block expressions
         can resolve their saved UIDs. Shared references and connections remain
         optional because historical VeraGrid files may not contain those fields.
 
-        :param data: Complete symbolic section from a VeraGrid JSON payload.
+        :param data: Symbolic section; its "blocks" entry is not read.
+        :param blocks: Block records keyed by UID. Each record is decoded once,
+            when its block is built.
         :return: Restored root blocks.
         """
         references_data: List[Dict[str, Any]] | None = data.get("shared_references", None)
@@ -2364,59 +2440,58 @@ class BlockParser:
         # variables and connection aliases have reached their final state.
         self._rebuild_persisted_identity_lookups()
 
-        blocks_data: Dict[int | str, Dict[str, Any]] = data["blocks"]
-        return self._parse_blocks(blocks_data=blocks_data)
+        return self._parse_blocks(blocks=blocks)
 
-    def _parse_blocks(self, blocks_data: Dict[int | str, Dict[str, Any]]) -> List[Block]:
+    def _parse_blocks(self, blocks: SymbolicBlockStore) -> List[Block]:
         """
         Parse a complete persisted block collection.
 
-        The persisted record UID is authoritative. JSON may rewrite the outer
-        dictionary key as a string, so parser lookups are built from each
-        record instead of depending on the transport representation of that key.
+        The store is keyed by each record's own UID, which is authoritative.
 
-        :param blocks_data: Flat persisted block table.
+        Every record is built once, in table order. A child reached before its
+        parent is cached in ``block_dict`` and reused when the parent is built,
+        so the order does not change the resulting blocks. Roots are then the
+        built blocks that no built block lists as a child.
+
+        :param blocks: Persisted block records keyed by UID.
         :return: Parsed root blocks.
         """
-        blocks_by_uid: Dict[int, Dict[str, Any]] = dict()
-        block_data: Dict[str, Any]
-        for block_data in blocks_data.values():
-            if isinstance(block_data.get("uid", None), int) and not isinstance(block_data.get("uid", None), bool):
-                block_uid: int = block_data["uid"]
-                blocks_by_uid[block_uid] = block_data
-            else:
-                self._add_warning(msg="Invalid dynamic block UID",
-                                  block_name="",
-                                  block_uid=0,
-                                  field_name="uid",
-                                  missing_uid=None)
+        block_uids: List[int] = blocks.get_uids()
 
-        # A root is the only structural block that no other block references as
-        # a child, so the flat table already contains the complete root index.
+        # Build every record. Building needs no root index, so the store never
+        # has to decode its records just to find the children.
+        block_uid: int
+        for block_uid in block_uids:
+            self._parse_block_from_index(blocks=blocks,
+                                         block_uid=block_uid,
+                                         ancestor_uids=set())
+
+        # A root is the only structural block that no other block references
+        # as a child; the built blocks already hold every child link.
         child_uids: set[int] = set()
-        child_uid: int
-        for block_data in blocks_by_uid.values():
-            for child_uid in block_data.get("children", list()):
-                child_uids.add(child_uid)
+        built_block: Block
+        for built_block in self.block_dict.values():
+            child_block: Block
+            for child_block in built_block.children:
+                child_uids.add(child_block.uid)
 
-        root_block_uids: List[int] = list()
-        for block_uid in blocks_by_uid:
-            if block_uid not in child_uids:
-                root_block_uids.append(block_uid)
+        parsed_blocks: List[Block] = list()
+        for block_uid in block_uids:
+            root_block: Block | None = self.block_dict.get(block_uid, None)
+            if root_block is not None and block_uid not in child_uids:
+                parsed_blocks.append(root_block)
             else:
                 pass
 
-        parsed_blocks: List[Block] = list()
+        # Migration needs each complete hierarchy. Shared children are the
+        # same objects whichever root reached them first, so migrating after
+        # building everything matches migrating root by root.
         migrated_parameter_count: int = 0
-        root_block_uid: int
-        for root_block_uid in root_block_uids:
-            parsed_block: Block = self._parse_block_from_index(blocks_by_uid=blocks_by_uid,
-                                                               block_uid=root_block_uid,
-                                                               ancestor_uids=set())
+        parsed_block: Block
+        for parsed_block in parsed_blocks:
             migrated_parameter_count += self._migrate_legacy_static_api_parameters(
                 root_block=parsed_block
             )
-            parsed_blocks.append(parsed_block)
 
         if migrated_parameter_count > 0:
             self._add_legacy_parameter_migration_info(
@@ -2428,13 +2503,13 @@ class BlockParser:
         return parsed_blocks
 
     def _parse_block_from_index(self,
-                                blocks_by_uid: Dict[int, Dict[str, Any]],
+                                blocks: SymbolicBlockStore,
                                 block_uid: int,
                                 ancestor_uids: set[int]) -> Block:
         """
         Parse one block from the UID index of persisted records.
 
-        :param blocks_by_uid: Persisted block records indexed by their internal UID.
+        :param blocks: Persisted block records keyed by UID.
         :param block_uid: Block UID to parse.
         :param ancestor_uids: Ancestors used to reject cyclic child edges.
         :return: Parsed block.
@@ -2445,7 +2520,7 @@ class BlockParser:
         else:
             pass
 
-        data: Dict[str, Any] = blocks_by_uid[block_uid]
+        data: Dict[str, Any] = blocks.get_record(block_uid)
         active_ancestor_uids: set[int] = set(ancestor_uids)
         active_ancestor_uids.add(block_uid)
         block_name: str = data.get("name", "")
@@ -2458,6 +2533,15 @@ class BlockParser:
             model_family_name: str = raw_model_family_name
         else:
             model_family_name = ""
+
+        # Older archives predate this structural editor flag and therefore
+        # retain the historical default. Current records must contain a real
+        # boolean so malformed values cannot silently change block behavior.
+        raw_is_decomposable: PersistedValue = data.get("is_decomposable", True)
+        if isinstance(raw_is_decomposable, bool):
+            is_decomposable: bool = raw_is_decomposable
+        else:
+            raise TypeError("Block is_decomposable must be a boolean")
         block_uid_value: int = data["uid"]
 
         # Graph identifiers are local to one block and may be shared across
@@ -2479,6 +2563,25 @@ class BlockParser:
                                     var_dict=self._var_identity_lookup,
                                     diff_var_dict=self._diff_var_identity_lookup,
                                     composite_expressions=composite_expressions)
+
+        state_limits: Dict[Var, Tuple[Expr, Expr, Expr]] = {}
+        limit_entry: Dict[str, Any]
+        limited_var: Var | None
+        parts: List[Expr]
+        for limit_entry in data.get("state_limits", []):
+            limited_var = self._resolve_var_or_warn(limit_entry.get("var", None), block_name, block_uid_value, "state_limits")
+            if limited_var is None:
+                raise ValueError("State limit references a missing state")
+            else:
+                parts = parse_expression_list(lst=limit_entry["expressions"],
+                                              const_dict=self.var_factory.get_const_dict(),
+                                              var_dict=self._var_identity_lookup,
+                                              diff_var_dict=self._diff_var_identity_lookup,
+                                              composite_expressions=composite_expressions)
+                if len(parts) != 3:
+                    raise ValueError("State limit requires derivative and two bounds")
+                else:
+                    state_limits[limited_var] = (parts[0], parts[1], parts[2])
 
         algebraic_vars: List[Var] = list()
         for v_uid in data.get("algebraic_vars", list()):
@@ -2564,14 +2667,14 @@ class BlockParser:
                                   block_uid=block_uid_value,
                                   field_name="children",
                                   missing_uid=child_uid)
-            elif child_uid not in blocks_by_uid:
+            elif not blocks.has_record(child_uid):
                 self._add_warning(msg="Missing child dynamic block while parsing persisted symbolic data",
                                   block_name=block_name,
                                   block_uid=block_uid_value,
                                   field_name="children",
                                   missing_uid=child_uid)
             else:
-                child_block: Block = self._parse_block_from_index(blocks_by_uid=blocks_by_uid,
+                child_block: Block = self._parse_block_from_index(blocks=blocks,
                                                                   block_uid=child_uid,
                                                                   ancestor_uids=active_ancestor_uids)
                 children.append(child_block)
@@ -2659,7 +2762,7 @@ class BlockParser:
             else:
                 pass
 
-        boolean_guards: Dict[Var, Expr] = dict()
+        boolean_guards: Dict[Var, Expr | Comparison] = dict()
         for entry in data.get("boolean_guards", list()):
             var = self._resolve_var_or_warn(entry.get("var", None), block_name, block_uid_value, "boolean_guards")
             if var is not None:
@@ -2801,7 +2904,7 @@ class BlockParser:
             else:
                 pass
 
-        procedural_logic_data: List[ProceduralLogicData] = list()
+        procedural_logic_data: List[ProceduralLogicData | ProceduralLogicBase] = list()
         procedural_entry: PersistedValue
         for procedural_entry in data.get("procedural_logic", list()):
             validated_procedural_entry: ProceduralLogicData = require_declarative_record(
@@ -2812,21 +2915,17 @@ class BlockParser:
         if len(procedural_logic_data) == 0:
             procedural_logic_entries: List[ProceduralLogicBase] = list()
         else:
-            if self._procedural_logic_codec is None:
-                raise ValueError(
-                    "Persisted procedural logic requires an explicit codec"
+            procedural_logic_entries = list(
+                procedural_logic_from_dict(
+                    entries=procedural_logic_data,
+                    var_factory=self.var_factory,
                 )
-            else:
-                procedural_logic_entries = list(
-                    self._procedural_logic_codec.parse_entries(
-                        entries=procedural_logic_data,
-                        var_factory=self.var_factory,
-                    )
-                )
+            )
 
         block = Block(
             state_vars=state_vars,
             state_eqs=state_eqs,
+            state_limits=state_limits,
             algebraic_vars=algebraic_vars,
             algebraic_eqs=algebraic_eqs,
             inequalities=inequalities,
@@ -2851,6 +2950,7 @@ class BlockParser:
             name=block_name,
             uid=block_uid_value,
             model_family_name=model_family_name,
+            is_decomposable=is_decomposable,
         )
         # Legacy top-level modal keys are validated with the contract's rules and
         # applied per field after the contract is parsed, only where it is null.
@@ -2929,6 +3029,15 @@ class BlockParser:
         diagram_data: Dict[str, Any] | None = data.get("diagram", None)
         if diagram_data is not None:
             block.diagram.parse(diagram_data)
+
+        # Restore only the current fingerprint schema after all parser-side
+        # normalization has completed, avoiding a full structural rehash on load.
+        raw_hash_version: PersistedValue = data.get("content_hash_version", None)
+        raw_content_hash: PersistedValue = data.get("content_hash", None)
+        if raw_hash_version == 2 and isinstance(raw_content_hash, str):
+            block.restore_content_hash(raw_content_hash)
+        else:
+            pass
 
         self.block_dict[block.uid] = block
 
@@ -3174,39 +3283,92 @@ def duplicate_expr(var_factory: VarFactory,
                    old_to_new_const: Dict[int, Const],
                    source_non_mutable_uid_to_new_var: Dict[int, Var],
                    expr: Expr) -> Expr:
-    """
+    """Clone an expression with independent copies of composite occurrences.
 
-    :param var_factory:
-    :param old_to_new_const:
+    :param var_factory: Factory receiving cloned variables and constants.
+    :param old_to_new_const: Constant clone map shared with the owning block.
     :param source_non_mutable_uid_to_new_var: Clone map keyed by stable source identity.
-    :param expr:
-    :return:
+    :param expr: Source expression.
+    :return: Expression using cloned symbols and independently copied branches.
     """
+    # Preserve the established copying contract for direct callers. Block
+    # assignment explicitly selects shared-graph copying through the helper below.
     if isinstance(expr, Var):
         return duplicate_required_var(var_factory, source_non_mutable_uid_to_new_var, expr)
-    if isinstance(expr, Const):
+    elif isinstance(expr, Const):
         return duplicate_const(var_factory, old_to_new_const, expr)
-    if isinstance(expr, BinOp):
+    elif isinstance(expr, BinOp):
         return BinOp(
             duplicate_expr(var_factory, old_to_new_const, source_non_mutable_uid_to_new_var, expr.left),
             expr.op,
-            duplicate_expr(var_factory, old_to_new_const, source_non_mutable_uid_to_new_var, expr.right)
-        )
-    if isinstance(expr, UnOp):
-        return UnOp(
-            expr.op,
-            duplicate_expr(var_factory, old_to_new_const, source_non_mutable_uid_to_new_var, expr.operand),
-        )
-    if isinstance(expr, Func):
-        return Func(
-            duplicate_expr(var_factory, old_to_new_const, source_non_mutable_uid_to_new_var, expr.arg),
-            expr.op,
-        )
-    if isinstance(expr, Func2):
+            duplicate_expr(var_factory, old_to_new_const, source_non_mutable_uid_to_new_var, expr.right))
+    elif isinstance(expr, UnOp):
+        return UnOp(expr.op,
+                    duplicate_expr(var_factory, old_to_new_const, source_non_mutable_uid_to_new_var, expr.operand))
+    elif isinstance(expr, Func):
+        return Func(duplicate_expr(var_factory, old_to_new_const, source_non_mutable_uid_to_new_var, expr.arg),
+                    expr.op)
+    elif isinstance(expr, Func2):
         return Func2(expr.name,
                      duplicate_expr(var_factory, old_to_new_const, source_non_mutable_uid_to_new_var, expr.arg1),
                      duplicate_expr(var_factory, old_to_new_const, source_non_mutable_uid_to_new_var, expr.arg2))
-    return expr
+    else:
+        return expr
+
+
+def duplicate_expr_with_memory(
+        var_factory: VarFactory,
+        old_to_new_const: Dict[int, Const],
+        source_non_mutable_uid_to_new_var: Dict[int, Var],
+        expr: Expr,
+        expression_memo: Dict[int, Expr] | None = None) -> Expr:
+    """Clone an expression while preserving its shared intermediate nodes.
+
+    :param var_factory: Factory receiving cloned variables and constants.
+    :param old_to_new_const: Constant clone map shared with the owning block.
+    :param source_non_mutable_uid_to_new_var: Clone map keyed by stable source identity.
+    :param expr: Source expression graph.
+    :param expression_memo: Source-object clone map for this expression traversal.
+    :return: Independent expression graph using the resolved cloned variables.
+    """
+    # Native equipment formulas reuse intermediate expressions. Copying every
+    # occurrence expands that graph into a much larger tree at model assignment.
+    memo: Dict[int, Expr] = dict() if expression_memo is None else expression_memo
+    cached: Expr | None = memo.get(id(expr), None)
+    if cached is not None:
+        return cached
+    else:
+        pass
+
+    result: Expr
+    if isinstance(expr, Var):
+        result = duplicate_required_var(var_factory, source_non_mutable_uid_to_new_var, expr)
+    elif isinstance(expr, Const):
+        result = duplicate_const(var_factory, old_to_new_const, expr)
+    elif isinstance(expr, BinOp):
+        result = BinOp(
+            duplicate_expr_with_memory(var_factory, old_to_new_const, source_non_mutable_uid_to_new_var, expr.left, memo),
+            expr.op,
+            duplicate_expr_with_memory(var_factory, old_to_new_const, source_non_mutable_uid_to_new_var, expr.right, memo)
+        )
+    elif isinstance(expr, UnOp):
+        result = UnOp(
+            expr.op,
+            duplicate_expr_with_memory(var_factory, old_to_new_const, source_non_mutable_uid_to_new_var, expr.operand, memo),
+        )
+    elif isinstance(expr, Func):
+        result = Func(
+            duplicate_expr_with_memory(var_factory, old_to_new_const, source_non_mutable_uid_to_new_var, expr.arg, memo),
+            expr.op,
+        )
+    elif isinstance(expr, Func2):
+        result = Func2(expr.name,
+                       duplicate_expr_with_memory(var_factory, old_to_new_const, source_non_mutable_uid_to_new_var, expr.arg1, memo),
+                       duplicate_expr_with_memory(var_factory, old_to_new_const, source_non_mutable_uid_to_new_var, expr.arg2, memo))
+    else:
+        result = expr
+    memo[id(expr)] = result
+    return result
 
 
 def duplicate_condition(
@@ -3226,7 +3388,7 @@ def duplicate_condition(
     if isinstance(condition, Comparison):
         source_rhs: Expr | int | float | complex = condition.rhs
         if isinstance(source_rhs, Expr):
-            target_rhs: Expr | int | float | complex = duplicate_expr(
+            target_rhs: Expr | int | float | complex = duplicate_expr_with_memory(
                 var_factory,
                 old_to_new_const,
                 source_non_mutable_uid_to_new_var,
@@ -3236,7 +3398,7 @@ def duplicate_condition(
             target_rhs = source_rhs
 
         return Comparison(
-            lhs=duplicate_expr(
+            lhs=duplicate_expr_with_memory(
                 var_factory,
                 old_to_new_const,
                 source_non_mutable_uid_to_new_var,
@@ -3246,7 +3408,7 @@ def duplicate_condition(
             rhs=target_rhs,
         )
     else:
-        return duplicate_expr(
+        return duplicate_expr_with_memory(
             var_factory,
             old_to_new_const,
             source_non_mutable_uid_to_new_var,
@@ -3441,7 +3603,11 @@ def _build_var_mapping(
         source_non_mutable_uid_to_new_var: Dict[int, Var],
 ) -> Dict[Expr | str, Expr]:
     """
-    Build the object/name substitution map used by procedural logic cloning.
+    Build the identity substitution map used by procedural logic cloning.
+
+    Names are not keys: graphical macros repeat output names such as ``yo``,
+    so a name key would rebind an external homonym to a cloned variable.
+    Stored names are still remapped from the Var-to-Var pairs.
 
     :param source_vars_by_non_mutable_uid: Source variables keyed by stable identity.
     :param source_non_mutable_uid_to_new_var: Cloned variables keyed by source stable identity.
@@ -3454,7 +3620,6 @@ def _build_var_mapping(
         new_var: Var | None = source_non_mutable_uid_to_new_var.get(source_non_mutable_uid, None)
         if new_var is not None:
             mapping[source_var] = new_var
-            mapping[source_var.name] = new_var
         else:
             pass
     return mapping
@@ -3553,7 +3718,8 @@ def _duplicate_block(block: Block,
                      var_factory: VarFactory,
                      source_non_mutable_uid_to_new_var: Dict[int, Var],
                      old_to_new_const: Dict[int, Const],
-                     old_to_new_block_uid: Dict[int, int]) -> Block:
+                     old_to_new_block_uid: Dict[int, int],
+                     ancestor_source_vars: Dict[int, Var] | None = None) -> Block:
     """
     Duplicate a block using shared maps so child/parent variable links remain coherent.
 
@@ -3562,9 +3728,22 @@ def _duplicate_block(block: Block,
     :param source_non_mutable_uid_to_new_var: Clone map keyed by stable source identity.
     :param old_to_new_const: UID-to-constant clone map shared across the block tree.
     :param old_to_new_block_uid: Source-to-clone block UID map shared across the block tree.
+    :param ancestor_source_vars: Source variables already reached by the enclosing blocks,
+        or ``None`` at the root of the duplication.
     :return: Duplicated block.
     """
     source_vars_by_non_mutable_uid: Dict[int, Var] = collect_block_vars_by_non_mutable_uid(block)
+
+    # Procedural logic may read a variable that only an enclosing block declares,
+    # such as a setpoint held in a parent's event_dict. Its expressions are not
+    # scanned by the collection above, so the remap must also know the source
+    # variables of the enclosing blocks, all of which are cloned with the tree.
+    known_source_vars: Dict[int, Var]
+    if ancestor_source_vars is None:
+        known_source_vars = dict()
+    else:
+        known_source_vars = ancestor_source_vars
+    known_source_vars.update(source_vars_by_non_mutable_uid)
     owned_vars_by_non_mutable_uid: Dict[int, Var] = _collect_owned_block_vars_by_non_mutable_uid(block)
 
     source_non_mutable_uid: int
@@ -3621,15 +3800,24 @@ def _duplicate_block(block: Block,
     # Clone equations after all variables are known, otherwise expression-only
     # variables could accidentally diverge from the block variable containers.
     new_state_eqs: List[Expr] = [
-        duplicate_expr(var_factory, old_to_new_const, source_non_mutable_uid_to_new_var, e)
+        duplicate_expr_with_memory(var_factory, old_to_new_const, source_non_mutable_uid_to_new_var, e)
         for e in block.state_eqs
     ]
+    new_state_limits: Dict[Var, Tuple[Expr, Expr, Expr]] = {}
+    limited_var: Var
+    limit_parts: Tuple[Expr, Expr, Expr]
+    for limited_var, limit_parts in block.state_limits.items():
+        new_state_limits[duplicate_required_var(var_factory, source_non_mutable_uid_to_new_var, limited_var)] = (
+            duplicate_expr_with_memory(var_factory, old_to_new_const, source_non_mutable_uid_to_new_var, limit_parts[0]),
+            duplicate_expr_with_memory(var_factory, old_to_new_const, source_non_mutable_uid_to_new_var, limit_parts[1]),
+            duplicate_expr_with_memory(var_factory, old_to_new_const, source_non_mutable_uid_to_new_var, limit_parts[2]),
+        )
     new_algebraic_eqs: List[Expr] = [
-        duplicate_expr(var_factory, old_to_new_const, source_non_mutable_uid_to_new_var, e)
+        duplicate_expr_with_memory(var_factory, old_to_new_const, source_non_mutable_uid_to_new_var, e)
         for e in block.algebraic_eqs
     ]
     new_differential_eqs: List[Expr] = [
-        duplicate_expr(var_factory, old_to_new_const, source_non_mutable_uid_to_new_var, e)
+        duplicate_expr_with_memory(var_factory, old_to_new_const, source_non_mutable_uid_to_new_var, e)
         for e in block.differential_eqs
     ]
     new_inequalities: List[Expr | Comparison] = [
@@ -3638,7 +3826,7 @@ def _duplicate_block(block: Block,
     ]
 
     new_init_eqs: Dict[Var, Expr] = {
-        duplicate_required_var(var_factory, source_non_mutable_uid_to_new_var, k): duplicate_expr(
+        duplicate_required_var(var_factory, source_non_mutable_uid_to_new_var, k): duplicate_expr_with_memory(
             var_factory,
             old_to_new_const,
             source_non_mutable_uid_to_new_var,
@@ -3648,7 +3836,7 @@ def _duplicate_block(block: Block,
     }
 
     new_diff_init_eqs: Dict[Var, Expr] = {
-        duplicate_required_var(var_factory, source_non_mutable_uid_to_new_var, k): duplicate_expr(
+        duplicate_required_var(var_factory, source_non_mutable_uid_to_new_var, k): duplicate_expr_with_memory(
             var_factory,
             old_to_new_const,
             source_non_mutable_uid_to_new_var,
@@ -3658,7 +3846,7 @@ def _duplicate_block(block: Block,
     }
 
     new_post_init_seed_eqs: Dict[Var, Expr | Const] = {
-        duplicate_required_var(var_factory, source_non_mutable_uid_to_new_var, k): duplicate_expr(
+        duplicate_required_var(var_factory, source_non_mutable_uid_to_new_var, k): duplicate_expr_with_memory(
             var_factory,
             old_to_new_const,
             source_non_mutable_uid_to_new_var,
@@ -3668,7 +3856,7 @@ def _duplicate_block(block: Block,
     }
 
     new_discrete_eqs: Dict[Var, Expr] = {
-        duplicate_required_var(var_factory, source_non_mutable_uid_to_new_var, k): duplicate_expr(
+        duplicate_required_var(var_factory, source_non_mutable_uid_to_new_var, k): duplicate_expr_with_memory(
             var_factory,
             old_to_new_const,
             source_non_mutable_uid_to_new_var,
@@ -3678,7 +3866,7 @@ def _duplicate_block(block: Block,
     }
 
     new_event_dict: Dict[Var, Expr] = {
-        duplicate_required_var(var_factory, source_non_mutable_uid_to_new_var, k): duplicate_expr(
+        duplicate_required_var(var_factory, source_non_mutable_uid_to_new_var, k): duplicate_expr_with_memory(
             var_factory,
             old_to_new_const,
             source_non_mutable_uid_to_new_var,
@@ -3688,7 +3876,7 @@ def _duplicate_block(block: Block,
     }
 
     new_mode_dict: Dict[Var, Expr] = {
-        duplicate_required_var(var_factory, source_non_mutable_uid_to_new_var, k): duplicate_expr(
+        duplicate_required_var(var_factory, source_non_mutable_uid_to_new_var, k): duplicate_expr_with_memory(
             var_factory,
             old_to_new_const,
             source_non_mutable_uid_to_new_var,
@@ -3741,13 +3929,14 @@ def _duplicate_block(block: Block,
             source_non_mutable_uid_to_new_var,
             old_to_new_const,
             old_to_new_block_uid,
+            known_source_vars,
         )
         for child in block.children
     ]
 
     if block.procedural_logic:
         procedural_var_mapping: Dict[Expr | str, Expr] = _build_var_mapping(
-            source_vars_by_non_mutable_uid,
+            known_source_vars,
             source_non_mutable_uid_to_new_var,
         )
         new_procedural_logic: List[ProceduralLogicBase] = list(
@@ -3763,6 +3952,7 @@ def _duplicate_block(block: Block,
     new_block: Block = Block(
         state_vars=new_state_vars,
         state_eqs=new_state_eqs,
+        state_limits=new_state_limits,
         algebraic_vars=new_algebraic_vars,
         algebraic_eqs=new_algebraic_eqs,
         inequalities=new_inequalities,
@@ -3784,10 +3974,10 @@ def _duplicate_block(block: Block,
         procedural_logic=new_procedural_logic,
         external_mapping=new_external_mapping,
         api_obj_mapping=new_api_obj_mapping,
+        is_decomposable=block.is_decomposable,
         name=block.name,
         model_family_name=block.model_family_name,
     )
-    new_block.jmarti_fit_bundle = copy.deepcopy(block.jmarti_fit_bundle)
 
     # Intent targets use stable block and variable identities. Rebuild both
     # identities after the complete cloned child subtree has been allocated.
@@ -3883,8 +4073,6 @@ def _copy_editor_block_identity(
     duplicated_block.connection_intents = copy.deepcopy(source_block.connection_intents)
     duplicated_block.diagram = copy.deepcopy(source_block.diagram)
     duplicated_block.dynamic_model_contract = copy.deepcopy(source_block.dynamic_model_contract)
-    duplicated_block._jmarti_fit_bundle = copy.deepcopy(source_block._jmarti_fit_bundle)
-    duplicated_block._jmarti_runtime_data = copy.deepcopy(source_block._jmarti_runtime_data)
 
     # Preserve every explicit textual lookup while redirecting its values to
     # variables owned by the private editor factory.
@@ -4040,7 +4228,8 @@ def _duplicate_block_uid(
 
 
 def duplicate_block(block: Block, var_factory: VarFactory,
-                    preserve_external_network_connections: bool = False) -> Block:
+                    preserve_external_network_connections: bool = False,
+                    copy_diagram: bool = False) -> Block:
     """
     Create a duplicate of this block with new variable UIDs.
 
@@ -4052,33 +4241,34 @@ def duplicate_block(block: Block, var_factory: VarFactory,
     :param preserve_external_network_connections: Retain explicitly registered external
         network inputs when instantiating a runtime model in the same circuit factory.
         Editor/isolated copies leave this disabled.
+    :param copy_diagram: Copy and remap the block's editor layout data.
     :return: A new Block with duplicated variables and equations.
     """
-    # Freeze the existing connection graph before allocating cloned variables.
-    # Reconnecting the duplicated variables modifies this same registry, so the
-    # traversal must use an immutable view of the original directed edges.
-    original_connections: List[tuple[int, int]] = list()
-    incoming_non_mutable_uid: int
-    connections: List[Connection]
-    connection: Connection
-    for incoming_non_mutable_uid, connections in var_factory.get_connections_dict().items():
-        for connection in connections:
-            original_connections.append((
-                incoming_non_mutable_uid,
-                connection.non_mutable_uid,
-            ))
-
     # Only structurally owned variables have a real homologue in the new block.
-    # Expression-only external references can occur in the shared duplication map,
-    # but must never cause a clone to reconnect to an object from the source model.
+    # Find that boundary before reading the circuit-wide connection registry.
     owned_source_vars: Dict[int, Var] = _collect_owned_block_vars_by_non_mutable_uid(block)
     external_source_vars: Dict[int, Var] = dict()
-    if preserve_external_network_connections:
-        external_source_vars = dict((variable.non_mutable_uid, variable)
-                                    for variable in var_factory.get_vars_dict().values()
-                                    if variable.non_mutable_uid not in owned_source_vars)
-    else:
-        pass
+    external_source: Var | None
+
+    # Freeze only edges which can be replayed on this clone. Default device
+    # preparation copies thousands of small blocks into a large shared factory,
+    # so the factory hands back only the edges into this block's variables.
+    original_connections: List[tuple[int, int]] = list()
+    incoming_non_mutable_uid: int
+    substituted_non_mutable_uid: int
+    for incoming_non_mutable_uid, substituted_non_mutable_uid in var_factory.get_incoming_connections(
+            owned_source_vars):
+        if incoming_non_mutable_uid in owned_source_vars:
+            original_connections.append((incoming_non_mutable_uid, substituted_non_mutable_uid))
+        elif preserve_external_network_connections and owned_source_vars[substituted_non_mutable_uid].network_conn:
+            external_source = var_factory.get_vars_dict().get(incoming_non_mutable_uid, None)
+            if external_source is not None:
+                external_source_vars[incoming_non_mutable_uid] = external_source
+                original_connections.append((incoming_non_mutable_uid, substituted_non_mutable_uid))
+            else:
+                pass
+        else:
+            pass
 
     source_non_mutable_uid_to_new_var: Dict[int, Var] = dict()
     old_to_new_const: Dict[int, Const] = dict()
@@ -4095,7 +4285,6 @@ def duplicate_block(block: Block, var_factory: VarFactory,
     # Restore every connection whose source and substituted target both belong
     # to the duplicated tree. The registry key is the incoming variable that
     # remains intact; each Connection identifies the variable whose UID changes.
-    substituted_non_mutable_uid: int
     cloned_incoming_var: Var | None
     cloned_var_to_substitute: Var | None
     for incoming_non_mutable_uid, substituted_non_mutable_uid in original_connections:
@@ -4123,7 +4312,7 @@ def duplicate_block(block: Block, var_factory: VarFactory,
             else:
                 pass
         elif preserve_external_network_connections and substituted_non_mutable_uid in owned_source_vars:
-            external_source: Var | None = external_source_vars.get(incoming_non_mutable_uid, None)
+            external_source = external_source_vars.get(incoming_non_mutable_uid, None)
             cloned_external_target: Var | None = source_non_mutable_uid_to_new_var.get(substituted_non_mutable_uid,
                                                                                        None)
             # Only explicit network edges may cross a runtime instance's
@@ -4136,16 +4325,152 @@ def duplicate_block(block: Block, var_factory: VarFactory,
         else:
             pass
 
-    # Remapped declarations must remain local to the duplicated owner;
-    # checking the root alone would not inspect meter children.
+    # User-defined templates retain the editor representation authored by the
+    # user. Ordinary runtime and catalogue duplication stays diagram-free.
+    if copy_diagram:
+        _copy_block_tree_diagrams_with_new_uids(
+            source_block=block,
+            duplicated_block=duplicated_block,
+            old_to_new_block_uid=old_to_new_block_uid,
+        )
+    else:
+        pass
 
     return duplicated_block
+
+
+def _copy_block_tree_diagrams_with_new_uids(
+        source_block: Block,
+        duplicated_block: Block,
+        old_to_new_block_uid: Dict[int, int],
+) -> None:
+    """Copy editor diagrams while translating freshly allocated block identities.
+
+    Runtime model instances do not need graphical layout data. Template
+    materialization calls this function only for user-defined templates, after
+    the complete source-to-copy UID map is available.
+
+    :param source_block: Source block tree containing the persisted diagrams.
+    :param duplicated_block: Fresh block tree receiving independent diagrams.
+    :param old_to_new_block_uid: Fresh block UIDs keyed by source block UID.
+    :return: None.
+    """
+    if len(source_block.children) != len(duplicated_block.children):
+        raise ValueError("Block duplication changed the child count")
+    else:
+        pass
+
+    # Copy child diagrams first. Parent diagram nodes can then retain the
+    # established pointer to the corresponding child-owned diagram.
+    duplicated_children_by_source_uid: Dict[int, Block] = dict()
+    source_child: Block
+    duplicated_child: Block
+    for source_child, duplicated_child in zip(
+            source_block.children,
+            duplicated_block.children,
+    ):
+        _copy_block_tree_diagrams_with_new_uids(
+            source_block=source_child,
+            duplicated_block=duplicated_child,
+            old_to_new_block_uid=old_to_new_block_uid,
+        )
+        duplicated_children_by_source_uid[source_child.uid] = duplicated_child
+
+    # A diagram is editor-owned mutable state, so each materialized occurrence
+    # receives an independent copy before its symbolic block UIDs are changed.
+    duplicated_block.diagram = copy.deepcopy(source_block.diagram)
+    diagrams_to_remap: List[BlockDiagram] = list((duplicated_block.diagram,))
+    while len(diagrams_to_remap) > 0:
+        diagram: BlockDiagram = diagrams_to_remap.pop()
+        remapped_node_data: Dict[int, BlockDiagramNode] = dict()
+        source_node_uid: int
+        diagram_node: BlockDiagramNode
+        for source_node_uid, diagram_node in diagram.node_data.items():
+            source_device_uid: int = diagram_node.device_uid
+            remapped_node_uid: int = old_to_new_block_uid.get(
+                source_node_uid,
+                source_node_uid,
+            )
+            diagram_node.device_uid = old_to_new_block_uid.get(
+                source_device_uid,
+                source_device_uid,
+            )
+
+            # Direct child subdiagrams must remain the exact diagram owned by
+            # the duplicated child. Other nested projections are independent
+            # diagram records and are remapped in the same traversal.
+            duplicated_node_child: Block | None = duplicated_children_by_source_uid.get(
+                source_device_uid,
+                None,
+            )
+            if diagram_node.sub_diagram is not None and duplicated_node_child is not None:
+                diagram_node.sub_diagram = duplicated_node_child.diagram
+            elif diagram_node.sub_diagram is not None:
+                diagrams_to_remap.append(diagram_node.sub_diagram)
+            else:
+                pass
+
+            remapped_node_data[remapped_node_uid] = diagram_node
+        diagram.node_data = remapped_node_data
+
+        # Connection dictionary keys identify graphical wires, not blocks.
+        # Preserve those keys and translate only their endpoint block UIDs.
+        diagram_connection: BlockDiagramConnection
+        for diagram_connection in diagram.con_data.values():
+            diagram_connection.from_uid = old_to_new_block_uid.get(
+                diagram_connection.from_uid,
+                diagram_connection.from_uid,
+            )
+            diagram_connection.to_uid = old_to_new_block_uid.get(
+                diagram_connection.to_uid,
+                diagram_connection.to_uid,
+            )
+
+        # Signal-pair identities are structural block identities. Rebuild each
+        # relation from the same complete block UID map used by diagram nodes
+        # and wire endpoints; retaining a source UID would merge independent
+        # template occurrences after materialization.
+        remapped_signal_pairs: Dict[int, BlockDiagramSignalPair] = dict()
+        source_signal_pair: BlockDiagramSignalPair
+        source_to_block_uid: int
+        remapped_from_block_uid: int | None
+        remapped_to_block_uid: int | None
+        remapped_to_block_uids: List[int]
+        for source_signal_pair in diagram.signal_pair_data.values():
+            remapped_from_block_uid = old_to_new_block_uid.get(
+                source_signal_pair.get_from_block_uid(),
+                None,
+            )
+            remapped_to_block_uids = list()
+            for source_to_block_uid in source_signal_pair.get_to_block_uids():
+                remapped_to_block_uid = old_to_new_block_uid.get(
+                    source_to_block_uid,
+                    None,
+                )
+                if remapped_to_block_uid is not None:
+                    remapped_to_block_uids.append(remapped_to_block_uid)
+                else:
+                    pass
+
+            # A relation whose From block is not part of the duplicated tree
+            # is stale editor data. Omit it rather than leaking a source-model
+            # identity into the new occurrence.
+            if remapped_from_block_uid is not None:
+                remapped_signal_pairs[remapped_from_block_uid] = BlockDiagramSignalPair(
+                    signal_pair_uid=remapped_from_block_uid,
+                    from_block_uid=remapped_from_block_uid,
+                    to_block_uids=remapped_to_block_uids,
+                )
+            else:
+                pass
+        diagram.signal_pair_data = remapped_signal_pairs
 
 
 def duplicate_block_across_factories(
         block: Block,
         source_var_factory: VarFactory,
         target_var_factory: VarFactory,
+        copy_diagram: bool = False,
 ) -> Block:
     """Create a new block instance in a different variable factory.
 
@@ -4156,6 +4481,7 @@ def duplicate_block_across_factories(
     :param block: Source block owned by ``source_var_factory``.
     :param source_var_factory: Factory containing the source connection graph.
     :param target_var_factory: Factory receiving the duplicated block graph.
+    :param copy_diagram: Copy and remap editor layout data for a user-defined template.
     :return: Independent block instance owned by the target factory.
     """
     # Define the structural boundary before reading the shared source graph so
@@ -4163,20 +4489,15 @@ def duplicate_block_across_factories(
     owned_source_vars: Dict[int, Var] = _collect_owned_block_vars_by_non_mutable_uid(block)
     source_connections: List[tuple[int, int]] = list()
     incoming_non_mutable_uid: int
-    connection_records: List[Connection]
-    connection_record: Connection
-    for incoming_non_mutable_uid, connection_records in (
-            source_var_factory.get_connections_dict().items()
+    substituted_non_mutable_uid: int
+    for incoming_non_mutable_uid, substituted_non_mutable_uid in (
+            source_var_factory.get_incoming_connections(owned_source_vars)
     ):
         if incoming_non_mutable_uid in owned_source_vars:
-            for connection_record in connection_records:
-                if connection_record.non_mutable_uid in owned_source_vars:
-                    source_connections.append((
-                        incoming_non_mutable_uid,
-                        connection_record.non_mutable_uid,
-                    ))
-                else:
-                    pass
+            source_connections.append((
+                incoming_non_mutable_uid,
+                substituted_non_mutable_uid,
+            ))
         else:
             pass
 
@@ -4186,13 +4507,40 @@ def duplicate_block_across_factories(
     # The established structural duplicator creates fresh variables, constants,
     # expressions, block identities, and factory-local shared references.
     source_non_mutable_uid_to_new_var: Dict[int, Var] = dict()
+    # Expression-only references are outside the structural ownership set but
+    # must still belong to the destination when crossing factory boundaries.
+    reachable_source_vars: Dict[int, Var] = collect_block_vars_by_non_mutable_uid(block)
+    reachable_source_uid: int
+    reachable_source_var: Var
+    for reachable_source_uid, reachable_source_var in reachable_source_vars.items():
+        if reachable_source_uid not in owned_source_vars:
+            duplicate_required_var(
+                var_factory=target_var_factory,
+                source_non_mutable_uid_to_new_var=source_non_mutable_uid_to_new_var,
+                var=reachable_source_var,
+            )
+        else:
+            pass
+
+    old_to_new_block_uid: Dict[int, int] = dict()
     duplicated_block: Block = _duplicate_block(
         block=block,
         var_factory=target_var_factory,
         source_non_mutable_uid_to_new_var=source_non_mutable_uid_to_new_var,
         old_to_new_const=dict(),
-        old_to_new_block_uid=dict(),
+        old_to_new_block_uid=old_to_new_block_uid,
     )
+
+    # User-defined templates retain their authored editor representation.
+    # Catalogue and runtime copies preserve the previous diagram-free behavior.
+    if copy_diagram:
+        _copy_block_tree_diagrams_with_new_uids(
+            source_block=block,
+            duplicated_block=duplicated_block,
+            old_to_new_block_uid=old_to_new_block_uid,
+        )
+    else:
+        pass
 
     # Replay each internal source edge with cloned endpoints. Registration in
     # the target propagates the incoming UID and name through its alias graph.
@@ -4222,6 +4570,21 @@ def duplicate_block_across_factories(
                 )
         else:
             pass
+
+    # Publish the same source declarations against their copied runtime Vars.
+    # This keeps initialization provenance available after the parser-owned
+    # factory and template have been discarded.
+    source_identity: tuple[str, ...]
+    source_var: Var
+    source_vars: List[Var]
+    duplicated_source_var: Var | None
+    for source_identity, source_vars in source_var_factory.get_source_var_dict().items():
+        for source_var in source_vars:
+            duplicated_source_var = source_non_mutable_uid_to_new_var.get(source_var.non_mutable_uid, None)
+            if duplicated_source_var is not None:
+                target_var_factory.register_source_variable(source_identity, duplicated_source_var)
+            else:
+                pass
 
     # Validate remapped contracts on every duplicated owner before publication.
 
@@ -4264,28 +4627,20 @@ def duplicate_block_vars_uid(
     source_non_mutable_uid: int
     source_connections: List[Connection]
     source_connection: Connection
-    duplicated_connections: List[Connection]
-    target_connection_graph: Dict[int, List[Connection]] = target_var_factory.get_connections_dict()
 
     # Copy only edges fully contained in the duplicated tree. A device block is
     # not allowed to import foreign variables into the editor-owned factory.
     for source_non_mutable_uid, source_connections in source_var_factory.get_connections_dict().items():
         if source_non_mutable_uid in source_non_mutable_uid_to_new_var:
-            duplicated_connections = list()
             for source_connection in source_connections:
                 if source_connection.non_mutable_uid in source_non_mutable_uid_to_new_var:
-                    duplicated_connections.append(Connection(
+                    target_var_factory.append_connection_record(source_non_mutable_uid, Connection(
                         non_mutable_uid=source_connection.non_mutable_uid,
                         name=source_connection.name,
                         uid=source_connection.uid,
                     ))
                 else:
                     pass
-
-            if len(duplicated_connections) > 0:
-                target_connection_graph[source_non_mutable_uid] = duplicated_connections
-            else:
-                pass
         else:
             pass
 

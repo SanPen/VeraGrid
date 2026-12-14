@@ -73,7 +73,7 @@ def build_pss2c_template(vf: VarFactory, name: str | None = None,
     block.procedural_logic.append(PickupDropoffLogic(
         output_var_name=enabled.name, bool_expr=condition,
         pickup_delay_expr=Const(0.0), drop_delay_expr=Const(0.0),
-        name='PSS2C electrical-power output hysteresis ' + block.name,
+        name='PSS2C electrical-power output hysteresis ' + block.name, output_var_uid=enabled.uid,
     ))
     source_output: Var = block.out_vars[0]
     gated_output: Var = vf.add_var('VsPuWithPowerLogic_' + block.name)

@@ -6,16 +6,16 @@
   <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>VeraGridEngine.IO.cim package &mdash; VeraGrid 6.0.20 documentation</title>
+  <title>VeraGridEngine.IO.cim package &mdash; VeraGrid 7.0.0 documentation</title>
       <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=b86133f3" />
       <link rel="stylesheet" type="text/css" href="../../../_static/css/theme.css?v=9edc463e" />
       <link rel="stylesheet" type="text/css" href="../../../_static/graphviz.css?v=4ae1632d" />
-      <link rel="stylesheet" type="text/css" href="../../../_static/style.css?v=b3745da1" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/style.css?v=ba3a54df" />
 
   
       <script src="../../../_static/jquery.js?v=5d32c60e"></script>
       <script src="../../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
-      <script src="../../../_static/documentation_options.js?v=f001e538"></script>
+      <script src="../../../_static/documentation_options.js?v=efe5be6f"></script>
       <script src="../../../_static/doctools.js?v=fd6eb6e6"></script>
       <script src="../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../../_static/js/theme.js"></script>
@@ -47,9 +47,11 @@
               <ul class="current">
 <li class="toctree-l1"><a class="reference internal" href="../../../md_source/installation.html">💽 Installation</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../md_source/user_interface.html">📊 User interface</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/veragrid_scripting_guide.html">📑 VeraGrid scripting guide</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/grid_analysis.html">🔎 Grid analysis</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../md_source/structure.html">🌁 Structure of VeraGrid</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../md_source/modelling.html">📐 Grid Modelling</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../../md_source/small_signal_stability.html">🔍 Small-Signal stability analysis</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/device_relationships.html">🌟 Device Relationship Graph</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../md_source/model_debugging.html">🪲 Model debugging</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../md_source/file_operations.html">💾 File loading and saving</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../md_source/topology.html">🌵 Topology</a></li>
@@ -59,9 +61,13 @@
 <li class="toctree-l1"><a class="reference internal" href="../../../md_source/power_flow.html">🔥 Power flow</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../md_source/linear_analysis.html">📏 Linear analysis</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../md_source/optimal_power_flow.html">🏁 Optimal power flow</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/sddp.html">💧🔋 Stochastic Dual Dynamic Programming (SDDP)</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../md_source/short_circuit.html">⚡ Short-Circuit</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/protection_coordination.html">🛡️ Protection Coordination</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/protection_sequence.html">⚡ Protection Operation Sequences</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../md_source/stochastic_power_flow.html">🎲 Stochastic power flow</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../md_source/continuation_power_flow.html">➿ Continuation power flow</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/sigma_analysis.html">🌘 Sigma analysis</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../md_source/solar_wizard.html">☀️ Solar power wizard</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../md_source/contingency_analysis.html">💥 Contingency analysis</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../md_source/investment_optimization.html">🏦 Investment optimization</a></li>
@@ -70,12 +76,13 @@
 <li class="toctree-l1"><a class="reference internal" href="../../../md_source/nodal_hosting_capacity.html">🏭 Nodal hosting capacity</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../md_source/reliability.html">🚧 Reliability</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../md_source/state_estimation.html">🌀 State estimation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/dynamic_simulations.html">🧲 Dynamic simulations</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/fmu.html">🔌 Functional Mock-up Units (FMUs)</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../md_source/development.html">💻 Development</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../md_source/plugins.html">🧩 Plugins</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../md_source/license.html">📜 License</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../change_log.html">Change log</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../md_source/data_models.html">Data Models</a></li>
-<li class="toctree-l1 current"><a class="reference internal" href="modules.html">VeraGrid</a><ul class="current">
+<li class="toctree-l1 current"><a class="reference internal" href="modules.html">VeraGridEngine</a><ul class="current">
 <li class="toctree-l2 current"><a class="reference internal" href="VeraGridEngine.html">VeraGridEngine package</a><ul class="current">
 <li class="toctree-l3 current"><a class="reference internal" href="VeraGridEngine.html#subpackages">Subpackages</a><ul class="current">
 <li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.Compilers.html">VeraGridEngine.Compilers package</a></li>
@@ -86,6 +93,7 @@
 <li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.Templates.html">VeraGridEngine.Templates package</a></li>
 <li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.Topology.html">VeraGridEngine.Topology package</a></li>
 <li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.Utils.html">VeraGridEngine.Utils package</a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.data.html">VeraGridEngine.data package</a></li>
 </ul>
 </li>
 <li class="toctree-l3"><a class="reference internal" href="VeraGridEngine.html#submodules">Submodules</a></li>
@@ -115,7 +123,7 @@
           <div role="navigation" aria-label="Page navigation">
   <ul class="wy-breadcrumbs">
       <li><a href="../../../index.html" class="icon icon-home" aria-label="Home"></a></li>
-          <li class="breadcrumb-item"><a href="modules.html">VeraGrid</a></li>
+          <li class="breadcrumb-item"><a href="modules.html">VeraGridEngine</a></li>
           <li class="breadcrumb-item"><a href="VeraGridEngine.html">VeraGridEngine package</a></li>
           <li class="breadcrumb-item"><a href="VeraGridEngine.IO.html">VeraGridEngine.IO package</a></li>
       <li class="breadcrumb-item active">VeraGridEngine.IO.cim package</li>
@@ -136,8 +144,39 @@
 <ul>
 <li class="toctree-l1"><a class="reference internal" href="VeraGridEngine.IO.cim.cgmes.html">VeraGridEngine.IO.cim.cgmes package</a><ul>
 <li class="toctree-l2"><a class="reference internal" href="VeraGridEngine.IO.cim.cgmes.html#subpackages">Subpackages</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="VeraGridEngine.IO.cim.cgmes.VeraGridtoCgmes.html">VeraGridEngine.IO.cim.cgmes.VeraGridtoCgmes package</a><ul>
-<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.cim.cgmes.VeraGridtoCgmes.html#module-VeraGridEngine.IO.cim.cgmes.VeraGridtoCgmes">Module contents</a></li>
+<li class="toctree-l3"><a class="reference internal" href="VeraGridEngine.IO.cim.cgmes.CgmestoVeraGrid.html">VeraGridEngine.IO.cim.cgmes.CgmestoVeraGrid package</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.cim.cgmes.CgmestoVeraGrid.html#submodules">Submodules</a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.cim.cgmes.CgmestoVeraGrid.html#module-VeraGridEngine.IO.cim.cgmes.CgmestoVeraGrid.ncp_availability">VeraGridEngine.IO.cim.cgmes.CgmestoVeraGrid.ncp_availability module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.cim.cgmes.CgmestoVeraGrid.html#module-VeraGridEngine.IO.cim.cgmes.CgmestoVeraGrid.ncp_contingencies">VeraGridEngine.IO.cim.cgmes.CgmestoVeraGrid.ncp_contingencies module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.cim.cgmes.CgmestoVeraGrid.html#module-VeraGridEngine.IO.cim.cgmes.CgmestoVeraGrid.ncp_instructions">VeraGridEngine.IO.cim.cgmes.CgmestoVeraGrid.ncp_instructions module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.cim.cgmes.CgmestoVeraGrid.html#module-VeraGridEngine.IO.cim.cgmes.CgmestoVeraGrid.ncp_remedials">VeraGridEngine.IO.cim.cgmes.CgmestoVeraGrid.ncp_remedials module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.cim.cgmes.CgmestoVeraGrid.html#module-VeraGridEngine.IO.cim.cgmes.CgmestoVeraGrid">Module contents</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="VeraGridEngine.IO.cim.cgmes.cgmes_assets.html">VeraGridEngine.IO.cim.cgmes.cgmes_assets package</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.cim.cgmes.cgmes_assets.html#submodules">Submodules</a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.cim.cgmes.cgmes_assets.html#module-VeraGridEngine.IO.cim.cgmes.cgmes_assets.cgmes_2_4_15_assets">VeraGridEngine.IO.cim.cgmes.cgmes_assets.cgmes_2_4_15_assets module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.cim.cgmes.cgmes_assets.html#module-VeraGridEngine.IO.cim.cgmes.cgmes_assets.cgmes_3_0_0_assets">VeraGridEngine.IO.cim.cgmes.cgmes_assets.cgmes_3_0_0_assets module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.cim.cgmes.cgmes_assets.html#module-VeraGridEngine.IO.cim.cgmes.cgmes_assets">Module contents</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="VeraGridEngine.IO.cim.cgmes.cgmes_v2_4_15.html">VeraGridEngine.IO.cim.cgmes.cgmes_v2_4_15 package</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.cim.cgmes.cgmes_v2_4_15.html#subpackages">Subpackages</a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.cim.cgmes.cgmes_v2_4_15.html#module-VeraGridEngine.IO.cim.cgmes.cgmes_v2_4_15">Module contents</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="VeraGridEngine.IO.cim.cgmes.cgmes_v3_0_0.html">VeraGridEngine.IO.cim.cgmes.cgmes_v3_0_0 package</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.cim.cgmes.cgmes_v3_0_0.html#subpackages">Subpackages</a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.cim.cgmes.cgmes_v3_0_0.html#module-VeraGridEngine.IO.cim.cgmes.cgmes_v3_0_0">Module contents</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="VeraGridEngine.IO.cim.cgmes.dynamics.html">VeraGridEngine.IO.cim.cgmes.dynamics package</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.cim.cgmes.dynamics.html#submodules">Submodules</a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.cim.cgmes.dynamics.html#module-VeraGridEngine.IO.cim.cgmes.dynamics.assets">VeraGridEngine.IO.cim.cgmes.dynamics.assets module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.cim.cgmes.dynamics.html#module-VeraGridEngine.IO.cim.cgmes.dynamics.conversion">VeraGridEngine.IO.cim.cgmes.dynamics.conversion module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.cim.cgmes.dynamics.html#module-VeraGridEngine.IO.cim.cgmes.dynamics.schema">VeraGridEngine.IO.cim.cgmes.dynamics.schema module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.cim.cgmes.dynamics.html#module-VeraGridEngine.IO.cim.cgmes.dynamics.schema_2_4_15">VeraGridEngine.IO.cim.cgmes.dynamics.schema_2_4_15 module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.cim.cgmes.dynamics.html#module-VeraGridEngine.IO.cim.cgmes.dynamics">Module contents</a></li>
 </ul>
 </li>
 <li class="toctree-l3"><a class="reference internal" href="VeraGridEngine.IO.cim.cgmes.ncp.html">VeraGridEngine.IO.cim.cgmes.ncp package</a><ul>
@@ -193,12 +232,25 @@
 <li class="toctree-l2"><a class="reference internal" href="VeraGridEngine.IO.cim.cgmes.html#module-VeraGridEngine.IO.cim.cgmes.cgmes_circuit">VeraGridEngine.IO.cim.cgmes.cgmes_circuit module</a><ul>
 <li class="toctree-l3"><a class="reference internal" href="VeraGridEngine.IO.cim.cgmes.html#VeraGridEngine.IO.cim.cgmes.cgmes_circuit.CgmesCircuit"><code class="docutils literal notranslate"><span class="pre">CgmesCircuit</span></code></a><ul>
 <li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.cim.cgmes.html#VeraGridEngine.IO.cim.cgmes.cgmes_circuit.CgmesCircuit.add"><code class="docutils literal notranslate"><span class="pre">CgmesCircuit.add()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.cim.cgmes.html#VeraGridEngine.IO.cim.cgmes.cgmes_circuit.CgmesCircuit.all_objects_dict"><code class="docutils literal notranslate"><span class="pre">CgmesCircuit.all_objects_dict</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.cim.cgmes.html#VeraGridEngine.IO.cim.cgmes.cgmes_circuit.CgmesCircuit.all_objects_dict_boundary"><code class="docutils literal notranslate"><span class="pre">CgmesCircuit.all_objects_dict_boundary</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.cim.cgmes.html#VeraGridEngine.IO.cim.cgmes.cgmes_circuit.CgmesCircuit.assets"><code class="docutils literal notranslate"><span class="pre">CgmesCircuit.assets</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.cim.cgmes.html#VeraGridEngine.IO.cim.cgmes.cgmes_circuit.CgmesCircuit.assign_data_to_lists"><code class="docutils literal notranslate"><span class="pre">CgmesCircuit.assign_data_to_lists()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.cim.cgmes.html#VeraGridEngine.IO.cim.cgmes.cgmes_circuit.CgmesCircuit.boundary_set"><code class="docutils literal notranslate"><span class="pre">CgmesCircuit.boundary_set</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.cim.cgmes.html#VeraGridEngine.IO.cim.cgmes.cgmes_circuit.CgmesCircuit.cgmes_assets"><code class="docutils literal notranslate"><span class="pre">CgmesCircuit.cgmes_assets</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.cim.cgmes.html#VeraGridEngine.IO.cim.cgmes.cgmes_circuit.CgmesCircuit.cgmes_map_areas_like_raw"><code class="docutils literal notranslate"><span class="pre">CgmesCircuit.cgmes_map_areas_like_raw</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.cim.cgmes.html#VeraGridEngine.IO.cim.cgmes.cgmes_circuit.CgmesCircuit.cgmes_recovery_event_threshold"><code class="docutils literal notranslate"><span class="pre">CgmesCircuit.cgmes_recovery_event_threshold</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.cim.cgmes.html#VeraGridEngine.IO.cim.cgmes.cgmes_circuit.CgmesCircuit.cgmes_recovery_mode"><code class="docutils literal notranslate"><span class="pre">CgmesCircuit.cgmes_recovery_mode</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.cim.cgmes.html#VeraGridEngine.IO.cim.cgmes.cgmes_circuit.CgmesCircuit.cgmes_version"><code class="docutils literal notranslate"><span class="pre">CgmesCircuit.cgmes_version</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.cim.cgmes.html#VeraGridEngine.IO.cim.cgmes.cgmes_circuit.CgmesCircuit.check_type"><code class="docutils literal notranslate"><span class="pre">CgmesCircuit.check_type()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.cim.cgmes.html#VeraGridEngine.IO.cim.cgmes.cgmes_circuit.CgmesCircuit.classes"><code class="docutils literal notranslate"><span class="pre">CgmesCircuit.classes</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.cim.cgmes.html#VeraGridEngine.IO.cim.cgmes.cgmes_circuit.CgmesCircuit.clear"><code class="docutils literal notranslate"><span class="pre">CgmesCircuit.clear()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.cim.cgmes.html#VeraGridEngine.IO.cim.cgmes.cgmes_circuit.CgmesCircuit.data"><code class="docutils literal notranslate"><span class="pre">CgmesCircuit.data</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.cim.cgmes.html#VeraGridEngine.IO.cim.cgmes.cgmes_circuit.CgmesCircuit.delete_unused"><code class="docutils literal notranslate"><span class="pre">CgmesCircuit.delete_unused()</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.cim.cgmes.html#VeraGridEngine.IO.cim.cgmes.cgmes_circuit.CgmesCircuit.detect_circular_references"><code class="docutils literal notranslate"><span class="pre">CgmesCircuit.detect_circular_references()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.cim.cgmes.html#VeraGridEngine.IO.cim.cgmes.cgmes_circuit.CgmesCircuit.dynamics_assets"><code class="docutils literal notranslate"><span class="pre">CgmesCircuit.dynamics_assets</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.cim.cgmes.html#VeraGridEngine.IO.cim.cgmes.cgmes_circuit.CgmesCircuit.elements_by_type"><code class="docutils literal notranslate"><span class="pre">CgmesCircuit.elements_by_type</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.cim.cgmes.html#VeraGridEngine.IO.cim.cgmes.cgmes_circuit.CgmesCircuit.elements_by_type_boundary"><code class="docutils literal notranslate"><span class="pre">CgmesCircuit.elements_by_type_boundary</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.cim.cgmes.html#VeraGridEngine.IO.cim.cgmes.cgmes_circuit.CgmesCircuit.emit_progress"><code class="docutils literal notranslate"><span class="pre">CgmesCircuit.emit_progress()</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.cim.cgmes.html#VeraGridEngine.IO.cim.cgmes.cgmes_circuit.CgmesCircuit.emit_text"><code class="docutils literal notranslate"><span class="pre">CgmesCircuit.emit_text()</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.cim.cgmes.html#VeraGridEngine.IO.cim.cgmes.cgmes_circuit.CgmesCircuit.get_circular_references"><code class="docutils literal notranslate"><span class="pre">CgmesCircuit.get_circular_references()</span></code></a></li>
@@ -207,10 +259,14 @@
 <li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.cim.cgmes.html#VeraGridEngine.IO.cim.cgmes.cgmes_circuit.CgmesCircuit.get_model_xml"><code class="docutils literal notranslate"><span class="pre">CgmesCircuit.get_model_xml()</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.cim.cgmes.html#VeraGridEngine.IO.cim.cgmes.cgmes_circuit.CgmesCircuit.get_objects_list"><code class="docutils literal notranslate"><span class="pre">CgmesCircuit.get_objects_list()</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.cim.cgmes.html#VeraGridEngine.IO.cim.cgmes.cgmes_circuit.CgmesCircuit.get_properties"><code class="docutils literal notranslate"><span class="pre">CgmesCircuit.get_properties()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.cim.cgmes.html#VeraGridEngine.IO.cim.cgmes.cgmes_circuit.CgmesCircuit.logger"><code class="docutils literal notranslate"><span class="pre">CgmesCircuit.logger</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.cim.cgmes.html#VeraGridEngine.IO.cim.cgmes.cgmes_circuit.CgmesCircuit.meta_programmer"><code class="docutils literal notranslate"><span class="pre">CgmesCircuit.meta_programmer()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.cim.cgmes.html#VeraGridEngine.IO.cim.cgmes.cgmes_circuit.CgmesCircuit.ncp_assets"><code class="docutils literal notranslate"><span class="pre">CgmesCircuit.ncp_assets</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.cim.cgmes.html#VeraGridEngine.IO.cim.cgmes.cgmes_circuit.CgmesCircuit.parse_files"><code class="docutils literal notranslate"><span class="pre">CgmesCircuit.parse_files()</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.cim.cgmes.html#VeraGridEngine.IO.cim.cgmes.cgmes_circuit.CgmesCircuit.parse_xml_text"><code class="docutils literal notranslate"><span class="pre">CgmesCircuit.parse_xml_text()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.cim.cgmes.html#VeraGridEngine.IO.cim.cgmes.cgmes_circuit.CgmesCircuit.progress_func"><code class="docutils literal notranslate"><span class="pre">CgmesCircuit.progress_func</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.cim.cgmes.html#VeraGridEngine.IO.cim.cgmes.cgmes_circuit.CgmesCircuit.set_data"><code class="docutils literal notranslate"><span class="pre">CgmesCircuit.set_data()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.cim.cgmes.html#VeraGridEngine.IO.cim.cgmes.cgmes_circuit.CgmesCircuit.text_func"><code class="docutils literal notranslate"><span class="pre">CgmesCircuit.text_func</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.cim.cgmes.html#VeraGridEngine.IO.cim.cgmes.cgmes_circuit.CgmesCircuit.to_excel"><code class="docutils literal notranslate"><span class="pre">CgmesCircuit.to_excel()</span></code></a></li>
 </ul>
 </li>
@@ -292,9 +348,19 @@
 </li>
 <li class="toctree-l2"><a class="reference internal" href="VeraGridEngine.IO.cim.cgmes.html#module-VeraGridEngine.IO.cim.cgmes.cgmes_data_parser">VeraGridEngine.IO.cim.cgmes.cgmes_data_parser module</a><ul>
 <li class="toctree-l3"><a class="reference internal" href="VeraGridEngine.IO.cim.cgmes.html#VeraGridEngine.IO.cim.cgmes.cgmes_data_parser.CgmesDataParser"><code class="docutils literal notranslate"><span class="pre">CgmesDataParser</span></code></a><ul>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.cim.cgmes.html#VeraGridEngine.IO.cim.cgmes.cgmes_data_parser.CgmesDataParser.allow_profileless_import"><code class="docutils literal notranslate"><span class="pre">CgmesDataParser.allow_profileless_import</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.cim.cgmes.html#VeraGridEngine.IO.cim.cgmes.cgmes_data_parser.CgmesDataParser.boundary_set"><code class="docutils literal notranslate"><span class="pre">CgmesDataParser.boundary_set</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.cim.cgmes.html#VeraGridEngine.IO.cim.cgmes.cgmes_data_parser.CgmesDataParser.cgmes_version"><code class="docutils literal notranslate"><span class="pre">CgmesDataParser.cgmes_version</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.cim.cgmes.html#VeraGridEngine.IO.cim.cgmes.cgmes_data_parser.CgmesDataParser.data"><code class="docutils literal notranslate"><span class="pre">CgmesDataParser.data</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.cim.cgmes.html#VeraGridEngine.IO.cim.cgmes.cgmes_data_parser.CgmesDataParser.emit_progress"><code class="docutils literal notranslate"><span class="pre">CgmesDataParser.emit_progress()</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.cim.cgmes.html#VeraGridEngine.IO.cim.cgmes.cgmes_data_parser.CgmesDataParser.emit_text"><code class="docutils literal notranslate"><span class="pre">CgmesDataParser.emit_text()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.cim.cgmes.html#VeraGridEngine.IO.cim.cgmes.cgmes_data_parser.CgmesDataParser.keep_parsed_data"><code class="docutils literal notranslate"><span class="pre">CgmesDataParser.keep_parsed_data</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.cim.cgmes.html#VeraGridEngine.IO.cim.cgmes.cgmes_data_parser.CgmesDataParser.load_files"><code class="docutils literal notranslate"><span class="pre">CgmesDataParser.load_files()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.cim.cgmes.html#VeraGridEngine.IO.cim.cgmes.cgmes_data_parser.CgmesDataParser.log_overwriting_values"><code class="docutils literal notranslate"><span class="pre">CgmesDataParser.log_overwriting_values</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.cim.cgmes.html#VeraGridEngine.IO.cim.cgmes.cgmes_data_parser.CgmesDataParser.logger"><code class="docutils literal notranslate"><span class="pre">CgmesDataParser.logger</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.cim.cgmes.html#VeraGridEngine.IO.cim.cgmes.cgmes_data_parser.CgmesDataParser.parsed_data"><code class="docutils literal notranslate"><span class="pre">CgmesDataParser.parsed_data</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.cim.cgmes.html#VeraGridEngine.IO.cim.cgmes.cgmes_data_parser.CgmesDataParser.progress_func"><code class="docutils literal notranslate"><span class="pre">CgmesDataParser.progress_func</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.cim.cgmes.html#VeraGridEngine.IO.cim.cgmes.cgmes_data_parser.CgmesDataParser.text_func"><code class="docutils literal notranslate"><span class="pre">CgmesDataParser.text_func</span></code></a></li>
 </ul>
 </li>
 <li class="toctree-l3"><a class="reference internal" href="VeraGridEngine.IO.cim.cgmes.html#VeraGridEngine.IO.cim.cgmes.cgmes_data_parser.find_class_name"><code class="docutils literal notranslate"><span class="pre">find_class_name()</span></code></a></li>
@@ -308,6 +374,7 @@
 </li>
 <li class="toctree-l2"><a class="reference internal" href="VeraGridEngine.IO.cim.cgmes.html#module-VeraGridEngine.IO.cim.cgmes.cgmes_data_validator">VeraGridEngine.IO.cim.cgmes.cgmes_data_validator module</a><ul>
 <li class="toctree-l3"><a class="reference internal" href="VeraGridEngine.IO.cim.cgmes.html#VeraGridEngine.IO.cim.cgmes.cgmes_data_validator.CgmesDataValidator"><code class="docutils literal notranslate"><span class="pre">CgmesDataValidator</span></code></a><ul>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.cim.cgmes.html#VeraGridEngine.IO.cim.cgmes.cgmes_data_validator.CgmesDataValidator.cgmes_circuit"><code class="docutils literal notranslate"><span class="pre">CgmesDataValidator.cgmes_circuit</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.cim.cgmes.html#VeraGridEngine.IO.cim.cgmes.cgmes_data_validator.CgmesDataValidator.create_graph"><code class="docutils literal notranslate"><span class="pre">CgmesDataValidator.create_graph()</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.cim.cgmes.html#VeraGridEngine.IO.cim.cgmes.cgmes_data_validator.CgmesDataValidator.load_graph"><code class="docutils literal notranslate"><span class="pre">CgmesDataValidator.load_graph()</span></code></a></li>
 </ul>
@@ -1215,12 +1282,22 @@
 </li>
 <li class="toctree-l2"><a class="reference internal" href="VeraGridEngine.IO.cim.cgmes.html#module-VeraGridEngine.IO.cim.cgmes.cgmes_export">VeraGridEngine.IO.cim.cgmes.cgmes_export module</a><ul>
 <li class="toctree-l3"><a class="reference internal" href="VeraGridEngine.IO.cim.cgmes.html#VeraGridEngine.IO.cim.cgmes.cgmes_export.CimExporter"><code class="docutils literal notranslate"><span class="pre">CimExporter</span></code></a><ul>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.cim.cgmes.html#VeraGridEngine.IO.cim.cgmes.cgmes_export.CimExporter.about_dict"><code class="docutils literal notranslate"><span class="pre">CimExporter.about_dict</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.cim.cgmes.html#VeraGridEngine.IO.cim.cgmes.cgmes_export.CimExporter.attr_in_profile"><code class="docutils literal notranslate"><span class="pre">CimExporter.attr_in_profile()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.cim.cgmes.html#VeraGridEngine.IO.cim.cgmes.cgmes_export.CimExporter.cgmes_circuit"><code class="docutils literal notranslate"><span class="pre">CimExporter.cgmes_circuit</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.cim.cgmes.html#VeraGridEngine.IO.cim.cgmes.cgmes_export.CimExporter.class_filters"><code class="docutils literal notranslate"><span class="pre">CimExporter.class_filters</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.cim.cgmes.html#VeraGridEngine.IO.cim.cgmes.cgmes_export.CimExporter.enum_dict"><code class="docutils literal notranslate"><span class="pre">CimExporter.enum_dict</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.cim.cgmes.html#VeraGridEngine.IO.cim.cgmes.cgmes_export.CimExporter.export"><code class="docutils literal notranslate"><span class="pre">CimExporter.export()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.cim.cgmes.html#VeraGridEngine.IO.cim.cgmes.cgmes_export.CimExporter.export_OP"><code class="docutils literal notranslate"><span class="pre">CimExporter.export_OP</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.cim.cgmes.html#VeraGridEngine.IO.cim.cgmes.cgmes_export.CimExporter.export_SC"><code class="docutils literal notranslate"><span class="pre">CimExporter.export_SC</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.cim.cgmes.html#VeraGridEngine.IO.cim.cgmes.cgmes_export.CimExporter.generate_full_model_elements"><code class="docutils literal notranslate"><span class="pre">CimExporter.generate_full_model_elements()</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.cim.cgmes.html#VeraGridEngine.IO.cim.cgmes.cgmes_export.CimExporter.generate_other_elements"><code class="docutils literal notranslate"><span class="pre">CimExporter.generate_other_elements()</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.cim.cgmes.html#VeraGridEngine.IO.cim.cgmes.cgmes_export.CimExporter.in_profile"><code class="docutils literal notranslate"><span class="pre">CimExporter.in_profile()</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.cim.cgmes.html#VeraGridEngine.IO.cim.cgmes.cgmes_export.CimExporter.is_in_profile"><code class="docutils literal notranslate"><span class="pre">CimExporter.is_in_profile()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.cim.cgmes.html#VeraGridEngine.IO.cim.cgmes.cgmes_export.CimExporter.namespaces"><code class="docutils literal notranslate"><span class="pre">CimExporter.namespaces</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.cim.cgmes.html#VeraGridEngine.IO.cim.cgmes.cgmes_export.CimExporter.one_file_per_profile"><code class="docutils literal notranslate"><span class="pre">CimExporter.one_file_per_profile</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.cim.cgmes.html#VeraGridEngine.IO.cim.cgmes.cgmes_export.CimExporter.profile_uris"><code class="docutils literal notranslate"><span class="pre">CimExporter.profile_uris</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.cim.cgmes.html#VeraGridEngine.IO.cim.cgmes.cgmes_export.CimExporter.profiles_to_export"><code class="docutils literal notranslate"><span class="pre">CimExporter.profiles_to_export</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.cim.cgmes.html#VeraGridEngine.IO.cim.cgmes.cgmes_export.CimExporter.serialize"><code class="docutils literal notranslate"><span class="pre">CimExporter.serialize()</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.cim.cgmes.html#VeraGridEngine.IO.cim.cgmes.cgmes_export.CimExporter.supports_profile"><code class="docutils literal notranslate"><span class="pre">CimExporter.supports_profile()</span></code></a></li>
 </ul>
@@ -1232,7 +1309,13 @@
 </li>
 <li class="toctree-l2"><a class="reference internal" href="VeraGridEngine.IO.cim.cgmes.html#module-VeraGridEngine.IO.cim.cgmes.cgmes_property">VeraGridEngine.IO.cim.cgmes.cgmes_property module</a><ul>
 <li class="toctree-l3"><a class="reference internal" href="VeraGridEngine.IO.cim.cgmes.html#VeraGridEngine.IO.cim.cgmes.cgmes_property.CgmesProperty"><code class="docutils literal notranslate"><span class="pre">CgmesProperty</span></code></a><ul>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.cim.cgmes.html#VeraGridEngine.IO.cim.cgmes.cgmes_property.CgmesProperty.comment"><code class="docutils literal notranslate"><span class="pre">CgmesProperty.comment</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.cim.cgmes.html#VeraGridEngine.IO.cim.cgmes.cgmes_property.CgmesProperty.default_value"><code class="docutils literal notranslate"><span class="pre">CgmesProperty.default_value</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.cim.cgmes.html#VeraGridEngine.IO.cim.cgmes.cgmes_property.CgmesProperty.get_dict"><code class="docutils literal notranslate"><span class="pre">CgmesProperty.get_dict()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.cim.cgmes.html#VeraGridEngine.IO.cim.cgmes.cgmes_property.CgmesProperty.mandatory"><code class="docutils literal notranslate"><span class="pre">CgmesProperty.mandatory</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.cim.cgmes.html#VeraGridEngine.IO.cim.cgmes.cgmes_property.CgmesProperty.multiplicity"><code class="docutils literal notranslate"><span class="pre">CgmesProperty.multiplicity</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.cim.cgmes.html#VeraGridEngine.IO.cim.cgmes.cgmes_property.CgmesProperty.out_of_the_standard"><code class="docutils literal notranslate"><span class="pre">CgmesProperty.out_of_the_standard</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.cim.cgmes.html#VeraGridEngine.IO.cim.cgmes.cgmes_property.CgmesProperty.profiles"><code class="docutils literal notranslate"><span class="pre">CgmesProperty.profiles</span></code></a></li>
 </ul>
 </li>
 </ul>
@@ -1241,6 +1324,10 @@
 <li class="toctree-l3"><a class="reference internal" href="VeraGridEngine.IO.cim.cgmes.html#VeraGridEngine.IO.cim.cgmes.cgmes_to_veragrid.Cn2BusBarLookup"><code class="docutils literal notranslate"><span class="pre">Cn2BusBarLookup</span></code></a><ul>
 <li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.cim.cgmes.html#VeraGridEngine.IO.cim.cgmes.cgmes_to_veragrid.Cn2BusBarLookup.add_bus"><code class="docutils literal notranslate"><span class="pre">Cn2BusBarLookup.add_bus()</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.cim.cgmes.html#VeraGridEngine.IO.cim.cgmes.cgmes_to_veragrid.Cn2BusBarLookup.add_cn"><code class="docutils literal notranslate"><span class="pre">Cn2BusBarLookup.add_cn()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.cim.cgmes.html#VeraGridEngine.IO.cim.cgmes.cgmes_to_veragrid.Cn2BusBarLookup.bb_to_cn_dict"><code class="docutils literal notranslate"><span class="pre">Cn2BusBarLookup.bb_to_cn_dict</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.cim.cgmes.html#VeraGridEngine.IO.cim.cgmes.cgmes_to_veragrid.Cn2BusBarLookup.bb_to_tn_dict"><code class="docutils literal notranslate"><span class="pre">Cn2BusBarLookup.bb_to_tn_dict</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.cim.cgmes.html#VeraGridEngine.IO.cim.cgmes.cgmes_to_veragrid.Cn2BusBarLookup.bus_dict"><code class="docutils literal notranslate"><span class="pre">Cn2BusBarLookup.bus_dict</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.cim.cgmes.html#VeraGridEngine.IO.cim.cgmes.cgmes_to_veragrid.Cn2BusBarLookup.cn_dict"><code class="docutils literal notranslate"><span class="pre">Cn2BusBarLookup.cn_dict</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.cim.cgmes.html#VeraGridEngine.IO.cim.cgmes.cgmes_to_veragrid.Cn2BusBarLookup.fill"><code class="docutils literal notranslate"><span class="pre">Cn2BusBarLookup.fill()</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.cim.cgmes.html#VeraGridEngine.IO.cim.cgmes.cgmes_to_veragrid.Cn2BusBarLookup.get_busbar_bus"><code class="docutils literal notranslate"><span class="pre">Cn2BusBarLookup.get_busbar_bus()</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.cim.cgmes.html#VeraGridEngine.IO.cim.cgmes.cgmes_to_veragrid.Cn2BusBarLookup.get_busbar_cn"><code class="docutils literal notranslate"><span class="pre">Cn2BusBarLookup.get_busbar_cn()</span></code></a></li>
@@ -1375,6 +1462,10 @@
 <li class="toctree-l3"><a class="reference internal" href="VeraGridEngine.IO.cim.cgmes.html#VeraGridEngine.IO.cim.cgmes.cgmes_writer.write_cgmes"><code class="docutils literal notranslate"><span class="pre">write_cgmes()</span></code></a></li>
 </ul>
 </li>
+<li class="toctree-l2"><a class="reference internal" href="VeraGridEngine.IO.cim.cgmes.html#module-VeraGridEngine.IO.cim.cgmes.model_mapping">VeraGridEngine.IO.cim.cgmes.model_mapping module</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="VeraGridEngine.IO.cim.cgmes.html#VeraGridEngine.IO.cim.cgmes.model_mapping.get_cgmes_rms_equation_sources"><code class="docutils literal notranslate"><span class="pre">get_cgmes_rms_equation_sources()</span></code></a></li>
+</ul>
+</li>
 <li class="toctree-l2"><a class="reference internal" href="VeraGridEngine.IO.cim.cgmes.html#module-VeraGridEngine.IO.cim.cgmes.rdfs_infos">VeraGridEngine.IO.cim.cgmes.rdfs_infos module</a></li>
 <li class="toctree-l2"><a class="reference internal" href="VeraGridEngine.IO.cim.cgmes.html#module-VeraGridEngine.IO.cim.cgmes.rdfs_serializations">VeraGridEngine.IO.cim.cgmes.rdfs_serializations module</a></li>
 <li class="toctree-l2"><a class="reference internal" href="VeraGridEngine.IO.cim.cgmes.html#module-VeraGridEngine.IO.cim.cgmes.veragrid_to_cgmes">VeraGridEngine.IO.cim.cgmes.veragrid_to_cgmes module</a><ul>
@@ -1439,14 +1530,22 @@
 <li class="toctree-l2"><a class="reference internal" href="VeraGridEngine.IO.cim.cim16.html#submodules">Submodules</a></li>
 <li class="toctree-l2"><a class="reference internal" href="VeraGridEngine.IO.cim.cim16.html#module-VeraGridEngine.IO.cim.cim16.cim_circuit">VeraGridEngine.IO.cim.cim16.cim_circuit module</a><ul>
 <li class="toctree-l3"><a class="reference internal" href="VeraGridEngine.IO.cim.cim16.html#VeraGridEngine.IO.cim.cim16.cim_circuit.CIMCircuit"><code class="docutils literal notranslate"><span class="pre">CIMCircuit</span></code></a><ul>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.cim.cim16.html#VeraGridEngine.IO.cim.cim16.cim_circuit.CIMCircuit.all_objects_dict"><code class="docutils literal notranslate"><span class="pre">CIMCircuit.all_objects_dict</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.cim.cim16.html#VeraGridEngine.IO.cim.cim16.cim_circuit.CIMCircuit.check_type"><code class="docutils literal notranslate"><span class="pre">CIMCircuit.check_type()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.cim.cim16.html#VeraGridEngine.IO.cim.cim16.cim_circuit.CIMCircuit.class_dict"><code class="docutils literal notranslate"><span class="pre">CIMCircuit.class_dict</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.cim.cim16.html#VeraGridEngine.IO.cim.cim16.cim_circuit.CIMCircuit.classes"><code class="docutils literal notranslate"><span class="pre">CIMCircuit.classes</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.cim.cim16.html#VeraGridEngine.IO.cim.cim16.cim_circuit.CIMCircuit.clear"><code class="docutils literal notranslate"><span class="pre">CIMCircuit.clear()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.cim.cim16.html#VeraGridEngine.IO.cim.cim16.cim_circuit.CIMCircuit.elements"><code class="docutils literal notranslate"><span class="pre">CIMCircuit.elements</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.cim.cim16.html#VeraGridEngine.IO.cim.cim16.cim_circuit.CIMCircuit.elements_by_type"><code class="docutils literal notranslate"><span class="pre">CIMCircuit.elements_by_type</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.cim.cim16.html#VeraGridEngine.IO.cim.cim16.cim_circuit.CIMCircuit.emit_progress"><code class="docutils literal notranslate"><span class="pre">CIMCircuit.emit_progress()</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.cim.cim16.html#VeraGridEngine.IO.cim.cim16.cim_circuit.CIMCircuit.emit_text"><code class="docutils literal notranslate"><span class="pre">CIMCircuit.emit_text()</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.cim.cim16.html#VeraGridEngine.IO.cim.cim16.cim_circuit.CIMCircuit.find_references"><code class="docutils literal notranslate"><span class="pre">CIMCircuit.find_references()</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.cim.cim16.html#VeraGridEngine.IO.cim.cim16.cim_circuit.CIMCircuit.get_data_frames_dictionary"><code class="docutils literal notranslate"><span class="pre">CIMCircuit.get_data_frames_dictionary()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.cim.cim16.html#VeraGridEngine.IO.cim.cim16.cim_circuit.CIMCircuit.logger"><code class="docutils literal notranslate"><span class="pre">CIMCircuit.logger</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.cim.cim16.html#VeraGridEngine.IO.cim.cim16.cim_circuit.CIMCircuit.parse_file"><code class="docutils literal notranslate"><span class="pre">CIMCircuit.parse_file()</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.cim.cim16.html#VeraGridEngine.IO.cim.cim16.cim_circuit.CIMCircuit.parse_xml_text"><code class="docutils literal notranslate"><span class="pre">CIMCircuit.parse_xml_text()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.cim.cim16.html#VeraGridEngine.IO.cim.cim16.cim_circuit.CIMCircuit.progress_func"><code class="docutils literal notranslate"><span class="pre">CIMCircuit.progress_func</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.cim.cim16.html#VeraGridEngine.IO.cim.cim16.cim_circuit.CIMCircuit.text_func"><code class="docutils literal notranslate"><span class="pre">CIMCircuit.text_func</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.cim.cim16.html#VeraGridEngine.IO.cim.cim16.cim_circuit.CIMCircuit.to_excel"><code class="docutils literal notranslate"><span class="pre">CIMCircuit.to_excel()</span></code></a></li>
 </ul>
 </li>
@@ -1454,10 +1553,14 @@
 </li>
 <li class="toctree-l2"><a class="reference internal" href="VeraGridEngine.IO.cim.cim16.html#module-VeraGridEngine.IO.cim.cim16.cim_data_parser">VeraGridEngine.IO.cim.cim16.cim_data_parser module</a><ul>
 <li class="toctree-l3"><a class="reference internal" href="VeraGridEngine.IO.cim.cim16.html#VeraGridEngine.IO.cim.cim16.cim_data_parser.CimDataParser"><code class="docutils literal notranslate"><span class="pre">CimDataParser</span></code></a><ul>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.cim.cim16.html#VeraGridEngine.IO.cim.cim16.cim_data_parser.CimDataParser.cim_data"><code class="docutils literal notranslate"><span class="pre">CimDataParser.cim_data</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.cim.cim16.html#VeraGridEngine.IO.cim.cim16.cim_data_parser.CimDataParser.emit_progress"><code class="docutils literal notranslate"><span class="pre">CimDataParser.emit_progress()</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.cim.cim16.html#VeraGridEngine.IO.cim.cim16.cim_data_parser.CimDataParser.emit_text"><code class="docutils literal notranslate"><span class="pre">CimDataParser.emit_text()</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.cim.cim16.html#VeraGridEngine.IO.cim.cim16.cim_data_parser.CimDataParser.load_cim_file"><code class="docutils literal notranslate"><span class="pre">CimDataParser.load_cim_file()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.cim.cim16.html#VeraGridEngine.IO.cim.cim16.cim_data_parser.CimDataParser.logger"><code class="docutils literal notranslate"><span class="pre">CimDataParser.logger</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.cim.cim16.html#VeraGridEngine.IO.cim.cim16.cim_data_parser.CimDataParser.parse_xml_text"><code class="docutils literal notranslate"><span class="pre">CimDataParser.parse_xml_text()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.cim.cim16.html#VeraGridEngine.IO.cim.cim16.cim_data_parser.CimDataParser.progress_func"><code class="docutils literal notranslate"><span class="pre">CimDataParser.progress_func</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.cim.cim16.html#VeraGridEngine.IO.cim.cim16.cim_data_parser.CimDataParser.text_func"><code class="docutils literal notranslate"><span class="pre">CimDataParser.text_func</span></code></a></li>
 </ul>
 </li>
 <li class="toctree-l3"><a class="reference internal" href="VeraGridEngine.IO.cim.cim16.html#VeraGridEngine.IO.cim.cim16.cim_data_parser.find_class_name"><code class="docutils literal notranslate"><span class="pre">find_class_name()</span></code></a></li>
@@ -1469,37 +1572,104 @@
 </ul>
 </li>
 <li class="toctree-l2"><a class="reference internal" href="VeraGridEngine.IO.cim.cim16.html#module-VeraGridEngine.IO.cim.cim16.cim_devices">VeraGridEngine.IO.cim.cim16.cim_devices module</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="VeraGridEngine.IO.cim.cim16.html#VeraGridEngine.IO.cim.cim16.cim_devices.ACDCTerminal"><code class="docutils literal notranslate"><span class="pre">ACDCTerminal</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="VeraGridEngine.IO.cim.cim16.html#VeraGridEngine.IO.cim.cim16.cim_devices.ACDCTerminal"><code class="docutils literal notranslate"><span class="pre">ACDCTerminal</span></code></a><ul>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.cim.cim16.html#VeraGridEngine.IO.cim.cim16.cim_devices.ACDCTerminal.BusNameMarker"><code class="docutils literal notranslate"><span class="pre">ACDCTerminal.BusNameMarker</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.cim.cim16.html#VeraGridEngine.IO.cim.cim16.cim_devices.ACDCTerminal.OperationalLimitSet"><code class="docutils literal notranslate"><span class="pre">ACDCTerminal.OperationalLimitSet</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.cim.cim16.html#VeraGridEngine.IO.cim.cim16.cim_devices.ACDCTerminal.connected"><code class="docutils literal notranslate"><span class="pre">ACDCTerminal.connected</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.cim.cim16.html#VeraGridEngine.IO.cim.cim16.cim_devices.ACDCTerminal.sequenceNumber"><code class="docutils literal notranslate"><span class="pre">ACDCTerminal.sequenceNumber</span></code></a></li>
+</ul>
+</li>
 <li class="toctree-l3"><a class="reference internal" href="VeraGridEngine.IO.cim.cim16.html#VeraGridEngine.IO.cim.cim16.cim_devices.ACLineSegment"><code class="docutils literal notranslate"><span class="pre">ACLineSegment</span></code></a><ul>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.cim.cim16.html#VeraGridEngine.IO.cim.cim16.cim_devices.ACLineSegment.BaseVoltage"><code class="docutils literal notranslate"><span class="pre">ACLineSegment.BaseVoltage</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.cim.cim16.html#VeraGridEngine.IO.cim.cim16.cim_devices.ACLineSegment.bch"><code class="docutils literal notranslate"><span class="pre">ACLineSegment.bch</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.cim.cim16.html#VeraGridEngine.IO.cim.cim16.cim_devices.ACLineSegment.bch0"><code class="docutils literal notranslate"><span class="pre">ACLineSegment.bch0</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.cim.cim16.html#VeraGridEngine.IO.cim.cim16.cim_devices.ACLineSegment.gch"><code class="docutils literal notranslate"><span class="pre">ACLineSegment.gch</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.cim.cim16.html#VeraGridEngine.IO.cim.cim16.cim_devices.ACLineSegment.gch0"><code class="docutils literal notranslate"><span class="pre">ACLineSegment.gch0</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.cim.cim16.html#VeraGridEngine.IO.cim.cim16.cim_devices.ACLineSegment.get_pu_values"><code class="docutils literal notranslate"><span class="pre">ACLineSegment.get_pu_values()</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.cim.cim16.html#VeraGridEngine.IO.cim.cim16.cim_devices.ACLineSegment.get_rate"><code class="docutils literal notranslate"><span class="pre">ACLineSegment.get_rate()</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.cim.cim16.html#VeraGridEngine.IO.cim.cim16.cim_devices.ACLineSegment.get_voltage"><code class="docutils literal notranslate"><span class="pre">ACLineSegment.get_voltage()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.cim.cim16.html#VeraGridEngine.IO.cim.cim16.cim_devices.ACLineSegment.length"><code class="docutils literal notranslate"><span class="pre">ACLineSegment.length</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.cim.cim16.html#VeraGridEngine.IO.cim.cim16.cim_devices.ACLineSegment.r"><code class="docutils literal notranslate"><span class="pre">ACLineSegment.r</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.cim.cim16.html#VeraGridEngine.IO.cim.cim16.cim_devices.ACLineSegment.r0"><code class="docutils literal notranslate"><span class="pre">ACLineSegment.r0</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.cim.cim16.html#VeraGridEngine.IO.cim.cim16.cim_devices.ACLineSegment.shortCircuitEndTemperature"><code class="docutils literal notranslate"><span class="pre">ACLineSegment.shortCircuitEndTemperature</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.cim.cim16.html#VeraGridEngine.IO.cim.cim16.cim_devices.ACLineSegment.x"><code class="docutils literal notranslate"><span class="pre">ACLineSegment.x</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.cim.cim16.html#VeraGridEngine.IO.cim.cim16.cim_devices.ACLineSegment.x0"><code class="docutils literal notranslate"><span class="pre">ACLineSegment.x0</span></code></a></li>
 </ul>
 </li>
-<li class="toctree-l3"><a class="reference internal" href="VeraGridEngine.IO.cim.cim16.html#VeraGridEngine.IO.cim.cim16.cim_devices.BaseVoltage"><code class="docutils literal notranslate"><span class="pre">BaseVoltage</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="VeraGridEngine.IO.cim.cim16.html#VeraGridEngine.IO.cim.cim16.cim_devices.BaseVoltage"><code class="docutils literal notranslate"><span class="pre">BaseVoltage</span></code></a><ul>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.cim.cim16.html#VeraGridEngine.IO.cim.cim16.cim_devices.BaseVoltage.nominalVoltage"><code class="docutils literal notranslate"><span class="pre">BaseVoltage.nominalVoltage</span></code></a></li>
+</ul>
+</li>
 <li class="toctree-l3"><a class="reference internal" href="VeraGridEngine.IO.cim.cim16.html#VeraGridEngine.IO.cim.cim16.cim_devices.Breaker"><code class="docutils literal notranslate"><span class="pre">Breaker</span></code></a></li>
-<li class="toctree-l3"><a class="reference internal" href="VeraGridEngine.IO.cim.cim16.html#VeraGridEngine.IO.cim.cim16.cim_devices.BusNameMarker"><code class="docutils literal notranslate"><span class="pre">BusNameMarker</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="VeraGridEngine.IO.cim.cim16.html#VeraGridEngine.IO.cim.cim16.cim_devices.BusNameMarker"><code class="docutils literal notranslate"><span class="pre">BusNameMarker</span></code></a><ul>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.cim.cim16.html#VeraGridEngine.IO.cim.cim16.cim_devices.BusNameMarker.priority"><code class="docutils literal notranslate"><span class="pre">BusNameMarker.priority</span></code></a></li>
+</ul>
+</li>
 <li class="toctree-l3"><a class="reference internal" href="VeraGridEngine.IO.cim.cim16.html#VeraGridEngine.IO.cim.cim16.cim_devices.BusbarSection"><code class="docutils literal notranslate"><span class="pre">BusbarSection</span></code></a><ul>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.cim.cim16.html#VeraGridEngine.IO.cim.cim16.cim_devices.BusbarSection.BaseVoltage"><code class="docutils literal notranslate"><span class="pre">BusbarSection.BaseVoltage</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.cim.cim16.html#VeraGridEngine.IO.cim.cim16.cim_devices.BusbarSection.EquipmentContainer"><code class="docutils literal notranslate"><span class="pre">BusbarSection.EquipmentContainer</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.cim.cim16.html#VeraGridEngine.IO.cim.cim16.cim_devices.BusbarSection.get_topological_node"><code class="docutils literal notranslate"><span class="pre">BusbarSection.get_topological_node()</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.cim.cim16.html#VeraGridEngine.IO.cim.cim16.cim_devices.BusbarSection.get_topological_nodes"><code class="docutils literal notranslate"><span class="pre">BusbarSection.get_topological_nodes()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.cim.cim16.html#VeraGridEngine.IO.cim.cim16.cim_devices.BusbarSection.ipMax"><code class="docutils literal notranslate"><span class="pre">BusbarSection.ipMax</span></code></a></li>
 </ul>
 </li>
 <li class="toctree-l3"><a class="reference internal" href="VeraGridEngine.IO.cim.cim16.html#VeraGridEngine.IO.cim.cim16.cim_devices.CimProperty"><code class="docutils literal notranslate"><span class="pre">CimProperty</span></code></a><ul>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.cim.cim16.html#VeraGridEngine.IO.cim.cim16.cim_devices.CimProperty.class_type"><code class="docutils literal notranslate"><span class="pre">CimProperty.class_type</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.cim.cim16.html#VeraGridEngine.IO.cim.cim16.cim_devices.CimProperty.comment"><code class="docutils literal notranslate"><span class="pre">CimProperty.comment</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.cim.cim16.html#VeraGridEngine.IO.cim.cim16.cim_devices.CimProperty.description"><code class="docutils literal notranslate"><span class="pre">CimProperty.description</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.cim.cim16.html#VeraGridEngine.IO.cim.cim16.cim_devices.CimProperty.get_class_name"><code class="docutils literal notranslate"><span class="pre">CimProperty.get_class_name()</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.cim.cim16.html#VeraGridEngine.IO.cim.cim16.cim_devices.CimProperty.get_dict"><code class="docutils literal notranslate"><span class="pre">CimProperty.get_dict()</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.cim.cim16.html#VeraGridEngine.IO.cim.cim16.cim_devices.CimProperty.get_unit"><code class="docutils literal notranslate"><span class="pre">CimProperty.get_unit()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.cim.cim16.html#VeraGridEngine.IO.cim.cim16.cim_devices.CimProperty.mandatory"><code class="docutils literal notranslate"><span class="pre">CimProperty.mandatory</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.cim.cim16.html#VeraGridEngine.IO.cim.cim16.cim_devices.CimProperty.max_chars"><code class="docutils literal notranslate"><span class="pre">CimProperty.max_chars</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.cim.cim16.html#VeraGridEngine.IO.cim.cim16.cim_devices.CimProperty.multiplier"><code class="docutils literal notranslate"><span class="pre">CimProperty.multiplier</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.cim.cim16.html#VeraGridEngine.IO.cim.cim16.cim_devices.CimProperty.out_of_the_standard"><code class="docutils literal notranslate"><span class="pre">CimProperty.out_of_the_standard</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.cim.cim16.html#VeraGridEngine.IO.cim.cim16.cim_devices.CimProperty.property_name"><code class="docutils literal notranslate"><span class="pre">CimProperty.property_name</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.cim.cim16.html#VeraGridEngine.IO.cim.cim16.cim_devices.CimProperty.unit"><code class="docutils literal notranslate"><span class="pre">CimProperty.unit</span></code></a></li>
 </ul>
 </li>
-<li class="toctree-l3"><a class="reference internal" href="VeraGridEngine.IO.cim.cim16.html#VeraGridEngine.IO.cim.cim16.cim_devices.ConductingEquipment"><code class="docutils literal notranslate"><span class="pre">ConductingEquipment</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="VeraGridEngine.IO.cim.cim16.html#VeraGridEngine.IO.cim.cim16.cim_devices.ConductingEquipment"><code class="docutils literal notranslate"><span class="pre">ConductingEquipment</span></code></a><ul>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.cim.cim16.html#VeraGridEngine.IO.cim.cim16.cim_devices.ConductingEquipment.BaseVoltage"><code class="docutils literal notranslate"><span class="pre">ConductingEquipment.BaseVoltage</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.cim.cim16.html#VeraGridEngine.IO.cim.cim16.cim_devices.ConductingEquipment.Terminals"><code class="docutils literal notranslate"><span class="pre">ConductingEquipment.Terminals</span></code></a></li>
+</ul>
+</li>
 <li class="toctree-l3"><a class="reference internal" href="VeraGridEngine.IO.cim.cim16.html#VeraGridEngine.IO.cim.cim16.cim_devices.ConformLoad"><code class="docutils literal notranslate"><span class="pre">ConformLoad</span></code></a><ul>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.cim.cim16.html#VeraGridEngine.IO.cim.cim16.cim_devices.ConformLoad.LoadGroup"><code class="docutils literal notranslate"><span class="pre">ConformLoad.LoadGroup</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.cim.cim16.html#VeraGridEngine.IO.cim.cim16.cim_devices.ConformLoad.get_pq"><code class="docutils literal notranslate"><span class="pre">ConformLoad.get_pq()</span></code></a></li>
 </ul>
 </li>
-<li class="toctree-l3"><a class="reference internal" href="VeraGridEngine.IO.cim.cim16.html#VeraGridEngine.IO.cim.cim16.cim_devices.ConformLoadGroup"><code class="docutils literal notranslate"><span class="pre">ConformLoadGroup</span></code></a></li>
-<li class="toctree-l3"><a class="reference internal" href="VeraGridEngine.IO.cim.cim16.html#VeraGridEngine.IO.cim.cim16.cim_devices.ConnectivityNode"><code class="docutils literal notranslate"><span class="pre">ConnectivityNode</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="VeraGridEngine.IO.cim.cim16.html#VeraGridEngine.IO.cim.cim16.cim_devices.ConformLoadGroup"><code class="docutils literal notranslate"><span class="pre">ConformLoadGroup</span></code></a><ul>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.cim.cim16.html#VeraGridEngine.IO.cim.cim16.cim_devices.ConformLoadGroup.SubLoadArea"><code class="docutils literal notranslate"><span class="pre">ConformLoadGroup.SubLoadArea</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="VeraGridEngine.IO.cim.cim16.html#VeraGridEngine.IO.cim.cim16.cim_devices.ConnectivityNode"><code class="docutils literal notranslate"><span class="pre">ConnectivityNode</span></code></a><ul>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.cim.cim16.html#VeraGridEngine.IO.cim.cim16.cim_devices.ConnectivityNode.ConnectivityNodeContainer"><code class="docutils literal notranslate"><span class="pre">ConnectivityNode.ConnectivityNodeContainer</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.cim.cim16.html#VeraGridEngine.IO.cim.cim16.cim_devices.ConnectivityNode.TopologicalNode"><code class="docutils literal notranslate"><span class="pre">ConnectivityNode.TopologicalNode</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.cim.cim16.html#VeraGridEngine.IO.cim.cim16.cim_devices.ConnectivityNode.boundaryPoint"><code class="docutils literal notranslate"><span class="pre">ConnectivityNode.boundaryPoint</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.cim.cim16.html#VeraGridEngine.IO.cim.cim16.cim_devices.ConnectivityNode.fromEndIsoCode"><code class="docutils literal notranslate"><span class="pre">ConnectivityNode.fromEndIsoCode</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.cim.cim16.html#VeraGridEngine.IO.cim.cim16.cim_devices.ConnectivityNode.fromEndName"><code class="docutils literal notranslate"><span class="pre">ConnectivityNode.fromEndName</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.cim.cim16.html#VeraGridEngine.IO.cim.cim16.cim_devices.ConnectivityNode.fromEndNameTso"><code class="docutils literal notranslate"><span class="pre">ConnectivityNode.fromEndNameTso</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.cim.cim16.html#VeraGridEngine.IO.cim.cim16.cim_devices.ConnectivityNode.get_bus"><code class="docutils literal notranslate"><span class="pre">ConnectivityNode.get_bus()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.cim.cim16.html#VeraGridEngine.IO.cim.cim16.cim_devices.ConnectivityNode.get_voltage"><code class="docutils literal notranslate"><span class="pre">ConnectivityNode.get_voltage()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.cim.cim16.html#VeraGridEngine.IO.cim.cim16.cim_devices.ConnectivityNode.toEndIsoCode"><code class="docutils literal notranslate"><span class="pre">ConnectivityNode.toEndIsoCode</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.cim.cim16.html#VeraGridEngine.IO.cim.cim16.cim_devices.ConnectivityNode.toEndName"><code class="docutils literal notranslate"><span class="pre">ConnectivityNode.toEndName</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.cim.cim16.html#VeraGridEngine.IO.cim.cim16.cim_devices.ConnectivityNode.toEndNameTso"><code class="docutils literal notranslate"><span class="pre">ConnectivityNode.toEndNameTso</span></code></a></li>
+</ul>
+</li>
 <li class="toctree-l3"><a class="reference internal" href="VeraGridEngine.IO.cim.cim16.html#VeraGridEngine.IO.cim.cim16.cim_devices.ConnectivityNodeContainer"><code class="docutils literal notranslate"><span class="pre">ConnectivityNodeContainer</span></code></a></li>
-<li class="toctree-l3"><a class="reference internal" href="VeraGridEngine.IO.cim.cim16.html#VeraGridEngine.IO.cim.cim16.cim_devices.ControlArea"><code class="docutils literal notranslate"><span class="pre">ControlArea</span></code></a></li>
-<li class="toctree-l3"><a class="reference internal" href="VeraGridEngine.IO.cim.cim16.html#VeraGridEngine.IO.cim.cim16.cim_devices.CurrentLimit"><code class="docutils literal notranslate"><span class="pre">CurrentLimit</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="VeraGridEngine.IO.cim.cim16.html#VeraGridEngine.IO.cim.cim16.cim_devices.ControlArea"><code class="docutils literal notranslate"><span class="pre">ControlArea</span></code></a><ul>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.cim.cim16.html#VeraGridEngine.IO.cim.cim16.cim_devices.ControlArea.EnergyArea"><code class="docutils literal notranslate"><span class="pre">ControlArea.EnergyArea</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.cim.cim16.html#VeraGridEngine.IO.cim.cim16.cim_devices.ControlArea.netInterchange"><code class="docutils literal notranslate"><span class="pre">ControlArea.netInterchange</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.cim.cim16.html#VeraGridEngine.IO.cim.cim16.cim_devices.ControlArea.pTolerance"><code class="docutils literal notranslate"><span class="pre">ControlArea.pTolerance</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.cim.cim16.html#VeraGridEngine.IO.cim.cim16.cim_devices.ControlArea.type"><code class="docutils literal notranslate"><span class="pre">ControlArea.type</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="VeraGridEngine.IO.cim.cim16.html#VeraGridEngine.IO.cim.cim16.cim_devices.CurrentLimit"><code class="docutils literal notranslate"><span class="pre">CurrentLimit</span></code></a><ul>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.cim.cim16.html#VeraGridEngine.IO.cim.cim16.cim_devices.CurrentLimit.OperationalLimitSet"><code class="docutils literal notranslate"><span class="pre">CurrentLimit.OperationalLimitSet</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.cim.cim16.html#VeraGridEngine.IO.cim.cim16.cim_devices.CurrentLimit.OperationalLimitType"><code class="docutils literal notranslate"><span class="pre">CurrentLimit.OperationalLimitType</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.cim.cim16.html#VeraGridEngine.IO.cim.cim16.cim_devices.CurrentLimit.value"><code class="docutils literal notranslate"><span class="pre">CurrentLimit.value</span></code></a></li>
+</ul>
+</li>
 <li class="toctree-l3"><a class="reference internal" href="VeraGridEngine.IO.cim.cim16.html#VeraGridEngine.IO.cim.cim16.cim_devices.DiPole"><code class="docutils literal notranslate"><span class="pre">DiPole</span></code></a><ul>
 <li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.cim.cim16.html#VeraGridEngine.IO.cim.cim16.cim_devices.DiPole.get_buses"><code class="docutils literal notranslate"><span class="pre">DiPole.get_buses()</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.cim.cim16.html#VeraGridEngine.IO.cim.cim16.cim_devices.DiPole.get_nodes"><code class="docutils literal notranslate"><span class="pre">DiPole.get_nodes()</span></code></a></li>
@@ -1507,32 +1677,135 @@
 </ul>
 </li>
 <li class="toctree-l3"><a class="reference internal" href="VeraGridEngine.IO.cim.cim16.html#VeraGridEngine.IO.cim.cim16.cim_devices.EnergyArea"><code class="docutils literal notranslate"><span class="pre">EnergyArea</span></code></a></li>
-<li class="toctree-l3"><a class="reference internal" href="VeraGridEngine.IO.cim.cim16.html#VeraGridEngine.IO.cim.cim16.cim_devices.EnergyConsumer"><code class="docutils literal notranslate"><span class="pre">EnergyConsumer</span></code></a></li>
-<li class="toctree-l3"><a class="reference internal" href="VeraGridEngine.IO.cim.cim16.html#VeraGridEngine.IO.cim.cim16.cim_devices.Equipment"><code class="docutils literal notranslate"><span class="pre">Equipment</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="VeraGridEngine.IO.cim.cim16.html#VeraGridEngine.IO.cim.cim16.cim_devices.EnergyConsumer"><code class="docutils literal notranslate"><span class="pre">EnergyConsumer</span></code></a><ul>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.cim.cim16.html#VeraGridEngine.IO.cim.cim16.cim_devices.EnergyConsumer.LoadResponse"><code class="docutils literal notranslate"><span class="pre">EnergyConsumer.LoadResponse</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.cim.cim16.html#VeraGridEngine.IO.cim.cim16.cim_devices.EnergyConsumer.get_pq"><code class="docutils literal notranslate"><span class="pre">EnergyConsumer.get_pq()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.cim.cim16.html#VeraGridEngine.IO.cim.cim16.cim_devices.EnergyConsumer.p"><code class="docutils literal notranslate"><span class="pre">EnergyConsumer.p</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.cim.cim16.html#VeraGridEngine.IO.cim.cim16.cim_devices.EnergyConsumer.pfixed"><code class="docutils literal notranslate"><span class="pre">EnergyConsumer.pfixed</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.cim.cim16.html#VeraGridEngine.IO.cim.cim16.cim_devices.EnergyConsumer.pfixedPct"><code class="docutils literal notranslate"><span class="pre">EnergyConsumer.pfixedPct</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.cim.cim16.html#VeraGridEngine.IO.cim.cim16.cim_devices.EnergyConsumer.q"><code class="docutils literal notranslate"><span class="pre">EnergyConsumer.q</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.cim.cim16.html#VeraGridEngine.IO.cim.cim16.cim_devices.EnergyConsumer.qfixed"><code class="docutils literal notranslate"><span class="pre">EnergyConsumer.qfixed</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.cim.cim16.html#VeraGridEngine.IO.cim.cim16.cim_devices.EnergyConsumer.qfixedPct"><code class="docutils literal notranslate"><span class="pre">EnergyConsumer.qfixedPct</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="VeraGridEngine.IO.cim.cim16.html#VeraGridEngine.IO.cim.cim16.cim_devices.EnergyConsumerPhase"><code class="docutils literal notranslate"><span class="pre">EnergyConsumerPhase</span></code></a><ul>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.cim.cim16.html#VeraGridEngine.IO.cim.cim16.cim_devices.EnergyConsumerPhase.EnergyConsumer"><code class="docutils literal notranslate"><span class="pre">EnergyConsumerPhase.EnergyConsumer</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.cim.cim16.html#VeraGridEngine.IO.cim.cim16.cim_devices.EnergyConsumerPhase.p"><code class="docutils literal notranslate"><span class="pre">EnergyConsumerPhase.p</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.cim.cim16.html#VeraGridEngine.IO.cim.cim16.cim_devices.EnergyConsumerPhase.phase"><code class="docutils literal notranslate"><span class="pre">EnergyConsumerPhase.phase</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.cim.cim16.html#VeraGridEngine.IO.cim.cim16.cim_devices.EnergyConsumerPhase.q"><code class="docutils literal notranslate"><span class="pre">EnergyConsumerPhase.q</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="VeraGridEngine.IO.cim.cim16.html#VeraGridEngine.IO.cim.cim16.cim_devices.EnergySource"><code class="docutils literal notranslate"><span class="pre">EnergySource</span></code></a><ul>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.cim.cim16.html#VeraGridEngine.IO.cim.cim16.cim_devices.EnergySource.nominalVoltage"><code class="docutils literal notranslate"><span class="pre">EnergySource.nominalVoltage</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.cim.cim16.html#VeraGridEngine.IO.cim.cim16.cim_devices.EnergySource.r"><code class="docutils literal notranslate"><span class="pre">EnergySource.r</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.cim.cim16.html#VeraGridEngine.IO.cim.cim16.cim_devices.EnergySource.r0"><code class="docutils literal notranslate"><span class="pre">EnergySource.r0</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.cim.cim16.html#VeraGridEngine.IO.cim.cim16.cim_devices.EnergySource.voltageAngle"><code class="docutils literal notranslate"><span class="pre">EnergySource.voltageAngle</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.cim.cim16.html#VeraGridEngine.IO.cim.cim16.cim_devices.EnergySource.voltageMagnitude"><code class="docutils literal notranslate"><span class="pre">EnergySource.voltageMagnitude</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.cim.cim16.html#VeraGridEngine.IO.cim.cim16.cim_devices.EnergySource.x"><code class="docutils literal notranslate"><span class="pre">EnergySource.x</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.cim.cim16.html#VeraGridEngine.IO.cim.cim16.cim_devices.EnergySource.x0"><code class="docutils literal notranslate"><span class="pre">EnergySource.x0</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="VeraGridEngine.IO.cim.cim16.html#VeraGridEngine.IO.cim.cim16.cim_devices.Equipment"><code class="docutils literal notranslate"><span class="pre">Equipment</span></code></a><ul>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.cim.cim16.html#VeraGridEngine.IO.cim.cim16.cim_devices.Equipment.EquipmentContainer"><code class="docutils literal notranslate"><span class="pre">Equipment.EquipmentContainer</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.cim.cim16.html#VeraGridEngine.IO.cim.cim16.cim_devices.Equipment.OperationalLimitSet"><code class="docutils literal notranslate"><span class="pre">Equipment.OperationalLimitSet</span></code></a></li>
+</ul>
+</li>
 <li class="toctree-l3"><a class="reference internal" href="VeraGridEngine.IO.cim.cim16.html#VeraGridEngine.IO.cim.cim16.cim_devices.EquipmentContainer"><code class="docutils literal notranslate"><span class="pre">EquipmentContainer</span></code></a></li>
 <li class="toctree-l3"><a class="reference internal" href="VeraGridEngine.IO.cim.cim16.html#VeraGridEngine.IO.cim.cim16.cim_devices.EquivalentEquipment"><code class="docutils literal notranslate"><span class="pre">EquivalentEquipment</span></code></a></li>
-<li class="toctree-l3"><a class="reference internal" href="VeraGridEngine.IO.cim.cim16.html#VeraGridEngine.IO.cim.cim16.cim_devices.EquivalentInjection"><code class="docutils literal notranslate"><span class="pre">EquivalentInjection</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="VeraGridEngine.IO.cim.cim16.html#VeraGridEngine.IO.cim.cim16.cim_devices.EquivalentInjection"><code class="docutils literal notranslate"><span class="pre">EquivalentInjection</span></code></a><ul>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.cim.cim16.html#VeraGridEngine.IO.cim.cim16.cim_devices.EquivalentInjection.ReactiveCapabilityCurve"><code class="docutils literal notranslate"><span class="pre">EquivalentInjection.ReactiveCapabilityCurve</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.cim.cim16.html#VeraGridEngine.IO.cim.cim16.cim_devices.EquivalentInjection.maxP"><code class="docutils literal notranslate"><span class="pre">EquivalentInjection.maxP</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.cim.cim16.html#VeraGridEngine.IO.cim.cim16.cim_devices.EquivalentInjection.maxQ"><code class="docutils literal notranslate"><span class="pre">EquivalentInjection.maxQ</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.cim.cim16.html#VeraGridEngine.IO.cim.cim16.cim_devices.EquivalentInjection.minP"><code class="docutils literal notranslate"><span class="pre">EquivalentInjection.minP</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.cim.cim16.html#VeraGridEngine.IO.cim.cim16.cim_devices.EquivalentInjection.minQ"><code class="docutils literal notranslate"><span class="pre">EquivalentInjection.minQ</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.cim.cim16.html#VeraGridEngine.IO.cim.cim16.cim_devices.EquivalentInjection.p"><code class="docutils literal notranslate"><span class="pre">EquivalentInjection.p</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.cim.cim16.html#VeraGridEngine.IO.cim.cim16.cim_devices.EquivalentInjection.q"><code class="docutils literal notranslate"><span class="pre">EquivalentInjection.q</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.cim.cim16.html#VeraGridEngine.IO.cim.cim16.cim_devices.EquivalentInjection.r"><code class="docutils literal notranslate"><span class="pre">EquivalentInjection.r</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.cim.cim16.html#VeraGridEngine.IO.cim.cim16.cim_devices.EquivalentInjection.r0"><code class="docutils literal notranslate"><span class="pre">EquivalentInjection.r0</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.cim.cim16.html#VeraGridEngine.IO.cim.cim16.cim_devices.EquivalentInjection.r2"><code class="docutils literal notranslate"><span class="pre">EquivalentInjection.r2</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.cim.cim16.html#VeraGridEngine.IO.cim.cim16.cim_devices.EquivalentInjection.regulationCapability"><code class="docutils literal notranslate"><span class="pre">EquivalentInjection.regulationCapability</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.cim.cim16.html#VeraGridEngine.IO.cim.cim16.cim_devices.EquivalentInjection.regulationStatus"><code class="docutils literal notranslate"><span class="pre">EquivalentInjection.regulationStatus</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.cim.cim16.html#VeraGridEngine.IO.cim.cim16.cim_devices.EquivalentInjection.regulationTarget"><code class="docutils literal notranslate"><span class="pre">EquivalentInjection.regulationTarget</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.cim.cim16.html#VeraGridEngine.IO.cim.cim16.cim_devices.EquivalentInjection.x"><code class="docutils literal notranslate"><span class="pre">EquivalentInjection.x</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.cim.cim16.html#VeraGridEngine.IO.cim.cim16.cim_devices.EquivalentInjection.x0"><code class="docutils literal notranslate"><span class="pre">EquivalentInjection.x0</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.cim.cim16.html#VeraGridEngine.IO.cim.cim16.cim_devices.EquivalentInjection.x2"><code class="docutils literal notranslate"><span class="pre">EquivalentInjection.x2</span></code></a></li>
+</ul>
+</li>
 <li class="toctree-l3"><a class="reference internal" href="VeraGridEngine.IO.cim.cim16.html#VeraGridEngine.IO.cim.cim16.cim_devices.EquivalentNetwork"><code class="docutils literal notranslate"><span class="pre">EquivalentNetwork</span></code></a></li>
-<li class="toctree-l3"><a class="reference internal" href="VeraGridEngine.IO.cim.cim16.html#VeraGridEngine.IO.cim.cim16.cim_devices.FullModel"><code class="docutils literal notranslate"><span class="pre">FullModel</span></code></a></li>
-<li class="toctree-l3"><a class="reference internal" href="VeraGridEngine.IO.cim.cim16.html#VeraGridEngine.IO.cim.cim16.cim_devices.GeneratingUnit"><code class="docutils literal notranslate"><span class="pre">GeneratingUnit</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="VeraGridEngine.IO.cim.cim16.html#VeraGridEngine.IO.cim.cim16.cim_devices.FullModel"><code class="docutils literal notranslate"><span class="pre">FullModel</span></code></a><ul>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.cim.cim16.html#VeraGridEngine.IO.cim.cim16.cim_devices.FullModel.DependentOn"><code class="docutils literal notranslate"><span class="pre">FullModel.DependentOn</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.cim.cim16.html#VeraGridEngine.IO.cim.cim16.cim_devices.FullModel.created"><code class="docutils literal notranslate"><span class="pre">FullModel.created</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.cim.cim16.html#VeraGridEngine.IO.cim.cim16.cim_devices.FullModel.longDependentOnPF"><code class="docutils literal notranslate"><span class="pre">FullModel.longDependentOnPF</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.cim.cim16.html#VeraGridEngine.IO.cim.cim16.cim_devices.FullModel.modelingAuthoritySet"><code class="docutils literal notranslate"><span class="pre">FullModel.modelingAuthoritySet</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.cim.cim16.html#VeraGridEngine.IO.cim.cim16.cim_devices.FullModel.profile"><code class="docutils literal notranslate"><span class="pre">FullModel.profile</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.cim.cim16.html#VeraGridEngine.IO.cim.cim16.cim_devices.FullModel.scenarioTime"><code class="docutils literal notranslate"><span class="pre">FullModel.scenarioTime</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.cim.cim16.html#VeraGridEngine.IO.cim.cim16.cim_devices.FullModel.version"><code class="docutils literal notranslate"><span class="pre">FullModel.version</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="VeraGridEngine.IO.cim.cim16.html#VeraGridEngine.IO.cim.cim16.cim_devices.GeneratingUnit"><code class="docutils literal notranslate"><span class="pre">GeneratingUnit</span></code></a><ul>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.cim.cim16.html#VeraGridEngine.IO.cim.cim16.cim_devices.GeneratingUnit.EquipmentContainer"><code class="docutils literal notranslate"><span class="pre">GeneratingUnit.EquipmentContainer</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.cim.cim16.html#VeraGridEngine.IO.cim.cim16.cim_devices.GeneratingUnit.genControlSource"><code class="docutils literal notranslate"><span class="pre">GeneratingUnit.genControlSource</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.cim.cim16.html#VeraGridEngine.IO.cim.cim16.cim_devices.GeneratingUnit.governorSCD"><code class="docutils literal notranslate"><span class="pre">GeneratingUnit.governorSCD</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.cim.cim16.html#VeraGridEngine.IO.cim.cim16.cim_devices.GeneratingUnit.initialP"><code class="docutils literal notranslate"><span class="pre">GeneratingUnit.initialP</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.cim.cim16.html#VeraGridEngine.IO.cim.cim16.cim_devices.GeneratingUnit.longPF"><code class="docutils literal notranslate"><span class="pre">GeneratingUnit.longPF</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.cim.cim16.html#VeraGridEngine.IO.cim.cim16.cim_devices.GeneratingUnit.maxOperatingP"><code class="docutils literal notranslate"><span class="pre">GeneratingUnit.maxOperatingP</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.cim.cim16.html#VeraGridEngine.IO.cim.cim16.cim_devices.GeneratingUnit.maximumAllowableSpinningReserve"><code class="docutils literal notranslate"><span class="pre">GeneratingUnit.maximumAllowableSpinningReserve</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.cim.cim16.html#VeraGridEngine.IO.cim.cim16.cim_devices.GeneratingUnit.minOperatingP"><code class="docutils literal notranslate"><span class="pre">GeneratingUnit.minOperatingP</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.cim.cim16.html#VeraGridEngine.IO.cim.cim16.cim_devices.GeneratingUnit.nominalP"><code class="docutils literal notranslate"><span class="pre">GeneratingUnit.nominalP</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.cim.cim16.html#VeraGridEngine.IO.cim.cim16.cim_devices.GeneratingUnit.normalPF"><code class="docutils literal notranslate"><span class="pre">GeneratingUnit.normalPF</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.cim.cim16.html#VeraGridEngine.IO.cim.cim16.cim_devices.GeneratingUnit.ratedGrossMaxP"><code class="docutils literal notranslate"><span class="pre">GeneratingUnit.ratedGrossMaxP</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.cim.cim16.html#VeraGridEngine.IO.cim.cim16.cim_devices.GeneratingUnit.ratedGrossMinP"><code class="docutils literal notranslate"><span class="pre">GeneratingUnit.ratedGrossMinP</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.cim.cim16.html#VeraGridEngine.IO.cim.cim16.cim_devices.GeneratingUnit.ratedNetMaxP"><code class="docutils literal notranslate"><span class="pre">GeneratingUnit.ratedNetMaxP</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.cim.cim16.html#VeraGridEngine.IO.cim.cim16.cim_devices.GeneratingUnit.shortPF"><code class="docutils literal notranslate"><span class="pre">GeneratingUnit.shortPF</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.cim.cim16.html#VeraGridEngine.IO.cim.cim16.cim_devices.GeneratingUnit.startupCost"><code class="docutils literal notranslate"><span class="pre">GeneratingUnit.startupCost</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.cim.cim16.html#VeraGridEngine.IO.cim.cim16.cim_devices.GeneratingUnit.totalEfficiency"><code class="docutils literal notranslate"><span class="pre">GeneratingUnit.totalEfficiency</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.cim.cim16.html#VeraGridEngine.IO.cim.cim16.cim_devices.GeneratingUnit.variableCost"><code class="docutils literal notranslate"><span class="pre">GeneratingUnit.variableCost</span></code></a></li>
+</ul>
+</li>
 <li class="toctree-l3"><a class="reference internal" href="VeraGridEngine.IO.cim.cim16.html#VeraGridEngine.IO.cim.cim16.cim_devices.GeographicalRegion"><code class="docutils literal notranslate"><span class="pre">GeographicalRegion</span></code></a></li>
-<li class="toctree-l3"><a class="reference internal" href="VeraGridEngine.IO.cim.cim16.html#VeraGridEngine.IO.cim.cim16.cim_devices.HydroGeneratingUnit"><code class="docutils literal notranslate"><span class="pre">HydroGeneratingUnit</span></code></a></li>
-<li class="toctree-l3"><a class="reference internal" href="VeraGridEngine.IO.cim.cim16.html#VeraGridEngine.IO.cim.cim16.cim_devices.HydroPowerPlant"><code class="docutils literal notranslate"><span class="pre">HydroPowerPlant</span></code></a></li>
-<li class="toctree-l3"><a class="reference internal" href="VeraGridEngine.IO.cim.cim16.html#VeraGridEngine.IO.cim.cim16.cim_devices.HydroPump"><code class="docutils literal notranslate"><span class="pre">HydroPump</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="VeraGridEngine.IO.cim.cim16.html#VeraGridEngine.IO.cim.cim16.cim_devices.HydroGeneratingUnit"><code class="docutils literal notranslate"><span class="pre">HydroGeneratingUnit</span></code></a><ul>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.cim.cim16.html#VeraGridEngine.IO.cim.cim16.cim_devices.HydroGeneratingUnit.HydroPowerPlant"><code class="docutils literal notranslate"><span class="pre">HydroGeneratingUnit.HydroPowerPlant</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.cim.cim16.html#VeraGridEngine.IO.cim.cim16.cim_devices.HydroGeneratingUnit.energyConversionCapability"><code class="docutils literal notranslate"><span class="pre">HydroGeneratingUnit.energyConversionCapability</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="VeraGridEngine.IO.cim.cim16.html#VeraGridEngine.IO.cim.cim16.cim_devices.HydroPowerPlant"><code class="docutils literal notranslate"><span class="pre">HydroPowerPlant</span></code></a><ul>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.cim.cim16.html#VeraGridEngine.IO.cim.cim16.cim_devices.HydroPowerPlant.hydroPlantStorageType"><code class="docutils literal notranslate"><span class="pre">HydroPowerPlant.hydroPlantStorageType</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="VeraGridEngine.IO.cim.cim16.html#VeraGridEngine.IO.cim.cim16.cim_devices.HydroPump"><code class="docutils literal notranslate"><span class="pre">HydroPump</span></code></a><ul>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.cim.cim16.html#VeraGridEngine.IO.cim.cim16.cim_devices.HydroPump.HydroPowerPlant"><code class="docutils literal notranslate"><span class="pre">HydroPump.HydroPowerPlant</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.cim.cim16.html#VeraGridEngine.IO.cim.cim16.cim_devices.HydroPump.RotatingMachine"><code class="docutils literal notranslate"><span class="pre">HydroPump.RotatingMachine</span></code></a></li>
+</ul>
+</li>
 <li class="toctree-l3"><a class="reference internal" href="VeraGridEngine.IO.cim.cim16.html#VeraGridEngine.IO.cim.cim16.cim_devices.IdentifiedObject"><code class="docutils literal notranslate"><span class="pre">IdentifiedObject</span></code></a><ul>
 <li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.cim.cim16.html#VeraGridEngine.IO.cim.cim16.cim_devices.IdentifiedObject.add_reference"><code class="docutils literal notranslate"><span class="pre">IdentifiedObject.add_reference()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.cim.cim16.html#VeraGridEngine.IO.cim.cim16.cim_devices.IdentifiedObject.aggregate"><code class="docutils literal notranslate"><span class="pre">IdentifiedObject.aggregate</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.cim.cim16.html#VeraGridEngine.IO.cim.cim16.cim_devices.IdentifiedObject.check"><code class="docutils literal notranslate"><span class="pre">IdentifiedObject.check()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.cim.cim16.html#VeraGridEngine.IO.cim.cim16.cim_devices.IdentifiedObject.class_replacements"><code class="docutils literal notranslate"><span class="pre">IdentifiedObject.class_replacements</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.cim.cim16.html#VeraGridEngine.IO.cim.cim16.cim_devices.IdentifiedObject.declared_properties"><code class="docutils literal notranslate"><span class="pre">IdentifiedObject.declared_properties</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.cim.cim16.html#VeraGridEngine.IO.cim.cim16.cim_devices.IdentifiedObject.description"><code class="docutils literal notranslate"><span class="pre">IdentifiedObject.description</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.cim.cim16.html#VeraGridEngine.IO.cim.cim16.cim_devices.IdentifiedObject.detect_circular_references"><code class="docutils literal notranslate"><span class="pre">IdentifiedObject.detect_circular_references()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.cim.cim16.html#VeraGridEngine.IO.cim.cim16.cim_devices.IdentifiedObject.energyIdentCodeEic"><code class="docutils literal notranslate"><span class="pre">IdentifiedObject.energyIdentCodeEic</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.cim.cim16.html#VeraGridEngine.IO.cim.cim16.cim_devices.IdentifiedObject.get_all_properties"><code class="docutils literal notranslate"><span class="pre">IdentifiedObject.get_all_properties()</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.cim.cim16.html#VeraGridEngine.IO.cim.cim16.cim_devices.IdentifiedObject.get_dict"><code class="docutils literal notranslate"><span class="pre">IdentifiedObject.get_dict()</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.cim.cim16.html#VeraGridEngine.IO.cim.cim16.cim_devices.IdentifiedObject.get_properties"><code class="docutils literal notranslate"><span class="pre">IdentifiedObject.get_properties()</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.cim.cim16.html#VeraGridEngine.IO.cim.cim16.cim_devices.IdentifiedObject.get_xml"><code class="docutils literal notranslate"><span class="pre">IdentifiedObject.get_xml()</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.cim.cim16.html#VeraGridEngine.IO.cim.cim16.cim_devices.IdentifiedObject.list_not_implemented_properties"><code class="docutils literal notranslate"><span class="pre">IdentifiedObject.list_not_implemented_properties()</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.cim.cim16.html#VeraGridEngine.IO.cim.cim16.cim_devices.IdentifiedObject.merge"><code class="docutils literal notranslate"><span class="pre">IdentifiedObject.merge()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.cim.cim16.html#VeraGridEngine.IO.cim.cim16.cim_devices.IdentifiedObject.missing_references"><code class="docutils literal notranslate"><span class="pre">IdentifiedObject.missing_references</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.cim.cim16.html#VeraGridEngine.IO.cim.cim16.cim_devices.IdentifiedObject.name"><code class="docutils literal notranslate"><span class="pre">IdentifiedObject.name</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.cim.cim16.html#VeraGridEngine.IO.cim.cim16.cim_devices.IdentifiedObject.parse_line"><code class="docutils literal notranslate"><span class="pre">IdentifiedObject.parse_line()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.cim.cim16.html#VeraGridEngine.IO.cim.cim16.cim_devices.IdentifiedObject.parsed_properties"><code class="docutils literal notranslate"><span class="pre">IdentifiedObject.parsed_properties</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.cim.cim16.html#VeraGridEngine.IO.cim.cim16.cim_devices.IdentifiedObject.possibleProfileList"><code class="docutils literal notranslate"><span class="pre">IdentifiedObject.possibleProfileList</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.cim.cim16.html#VeraGridEngine.IO.cim.cim16.cim_devices.IdentifiedObject.print"><code class="docutils literal notranslate"><span class="pre">IdentifiedObject.print()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.cim.cim16.html#VeraGridEngine.IO.cim.cim16.cim_devices.IdentifiedObject.rdfid"><code class="docutils literal notranslate"><span class="pre">IdentifiedObject.rdfid</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.cim.cim16.html#VeraGridEngine.IO.cim.cim16.cim_devices.IdentifiedObject.references_to_me"><code class="docutils literal notranslate"><span class="pre">IdentifiedObject.references_to_me</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.cim.cim16.html#VeraGridEngine.IO.cim.cim16.cim_devices.IdentifiedObject.register_property"><code class="docutils literal notranslate"><span class="pre">IdentifiedObject.register_property()</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.cim.cim16.html#VeraGridEngine.IO.cim.cim16.cim_devices.IdentifiedObject.resources"><code class="docutils literal notranslate"><span class="pre">IdentifiedObject.resources</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.cim.cim16.html#VeraGridEngine.IO.cim.cim16.cim_devices.IdentifiedObject.shortName"><code class="docutils literal notranslate"><span class="pre">IdentifiedObject.shortName</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.cim.cim16.html#VeraGridEngine.IO.cim.cim16.cim_devices.IdentifiedObject.standard_document"><code class="docutils literal notranslate"><span class="pre">IdentifiedObject.standard_document</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.cim.cim16.html#VeraGridEngine.IO.cim.cim16.cim_devices.IdentifiedObject.tpe"><code class="docutils literal notranslate"><span class="pre">IdentifiedObject.tpe</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.cim.cim16.html#VeraGridEngine.IO.cim.cim16.cim_devices.IdentifiedObject.uuid"><code class="docutils literal notranslate"><span class="pre">IdentifiedObject.uuid</span></code></a></li>
 </ul>
 </li>
 <li class="toctree-l3"><a class="reference internal" href="VeraGridEngine.IO.cim.cim16.html#VeraGridEngine.IO.cim.cim16.cim_devices.Line"><code class="docutils literal notranslate"><span class="pre">Line</span></code></a><ul>
@@ -1549,6 +1822,7 @@
 <li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.cim.cim16.html#VeraGridEngine.IO.cim.cim16.cim_devices.LinearShuntCompensator.controlEnabled"><code class="docutils literal notranslate"><span class="pre">LinearShuntCompensator.controlEnabled</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.cim.cim16.html#VeraGridEngine.IO.cim.cim16.cim_devices.LinearShuntCompensator.g0PerSection"><code class="docutils literal notranslate"><span class="pre">LinearShuntCompensator.g0PerSection</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.cim.cim16.html#VeraGridEngine.IO.cim.cim16.cim_devices.LinearShuntCompensator.gPerSection"><code class="docutils literal notranslate"><span class="pre">LinearShuntCompensator.gPerSection</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.cim.cim16.html#VeraGridEngine.IO.cim.cim16.cim_devices.LinearShuntCompensator.get_gb"><code class="docutils literal notranslate"><span class="pre">LinearShuntCompensator.get_gb()</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.cim.cim16.html#VeraGridEngine.IO.cim.cim16.cim_devices.LinearShuntCompensator.grounded"><code class="docutils literal notranslate"><span class="pre">LinearShuntCompensator.grounded</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.cim.cim16.html#VeraGridEngine.IO.cim.cim16.cim_devices.LinearShuntCompensator.maximumSections"><code class="docutils literal notranslate"><span class="pre">LinearShuntCompensator.maximumSections</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.cim.cim16.html#VeraGridEngine.IO.cim.cim16.cim_devices.LinearShuntCompensator.nomU"><code class="docutils literal notranslate"><span class="pre">LinearShuntCompensator.nomU</span></code></a></li>
@@ -1557,6 +1831,16 @@
 <li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.cim.cim16.html#VeraGridEngine.IO.cim.cim16.cim_devices.LinearShuntCompensator.switchOnCount"><code class="docutils literal notranslate"><span class="pre">LinearShuntCompensator.switchOnCount</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.cim.cim16.html#VeraGridEngine.IO.cim.cim16.cim_devices.LinearShuntCompensator.switchOnDate"><code class="docutils literal notranslate"><span class="pre">LinearShuntCompensator.switchOnDate</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.cim.cim16.html#VeraGridEngine.IO.cim.cim16.cim_devices.LinearShuntCompensator.voltageSensitivity"><code class="docutils literal notranslate"><span class="pre">LinearShuntCompensator.voltageSensitivity</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="VeraGridEngine.IO.cim.cim16.html#VeraGridEngine.IO.cim.cim16.cim_devices.LinearShuntCompensatorPhase"><code class="docutils literal notranslate"><span class="pre">LinearShuntCompensatorPhase</span></code></a><ul>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.cim.cim16.html#VeraGridEngine.IO.cim.cim16.cim_devices.LinearShuntCompensatorPhase.ShuntCompensator"><code class="docutils literal notranslate"><span class="pre">LinearShuntCompensatorPhase.ShuntCompensator</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.cim.cim16.html#VeraGridEngine.IO.cim.cim16.cim_devices.LinearShuntCompensatorPhase.bPerSection"><code class="docutils literal notranslate"><span class="pre">LinearShuntCompensatorPhase.bPerSection</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.cim.cim16.html#VeraGridEngine.IO.cim.cim16.cim_devices.LinearShuntCompensatorPhase.gPerSection"><code class="docutils literal notranslate"><span class="pre">LinearShuntCompensatorPhase.gPerSection</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.cim.cim16.html#VeraGridEngine.IO.cim.cim16.cim_devices.LinearShuntCompensatorPhase.get_gb"><code class="docutils literal notranslate"><span class="pre">LinearShuntCompensatorPhase.get_gb()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.cim.cim16.html#VeraGridEngine.IO.cim.cim16.cim_devices.LinearShuntCompensatorPhase.normalSections"><code class="docutils literal notranslate"><span class="pre">LinearShuntCompensatorPhase.normalSections</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.cim.cim16.html#VeraGridEngine.IO.cim.cim16.cim_devices.LinearShuntCompensatorPhase.phase"><code class="docutils literal notranslate"><span class="pre">LinearShuntCompensatorPhase.phase</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.cim.cim16.html#VeraGridEngine.IO.cim.cim16.cim_devices.LinearShuntCompensatorPhase.sections"><code class="docutils literal notranslate"><span class="pre">LinearShuntCompensatorPhase.sections</span></code></a></li>
 </ul>
 </li>
 <li class="toctree-l3"><a class="reference internal" href="VeraGridEngine.IO.cim.cim16.html#VeraGridEngine.IO.cim.cim16.cim_devices.LoadArea"><code class="docutils literal notranslate"><span class="pre">LoadArea</span></code></a></li>
@@ -1686,6 +1970,7 @@
 <li class="toctree-l3"><a class="reference internal" href="VeraGridEngine.IO.cim.cim16.html#VeraGridEngine.IO.cim.cim16.cim_devices.RotatingMachine"><code class="docutils literal notranslate"><span class="pre">RotatingMachine</span></code></a><ul>
 <li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.cim.cim16.html#VeraGridEngine.IO.cim.cim16.cim_devices.RotatingMachine.GeneratingUnit"><code class="docutils literal notranslate"><span class="pre">RotatingMachine.GeneratingUnit</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.cim.cim16.html#VeraGridEngine.IO.cim.cim16.cim_devices.RotatingMachine.HydroPump"><code class="docutils literal notranslate"><span class="pre">RotatingMachine.HydroPump</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.cim.cim16.html#VeraGridEngine.IO.cim.cim16.cim_devices.RotatingMachine.get_pq"><code class="docutils literal notranslate"><span class="pre">RotatingMachine.get_pq()</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.cim.cim16.html#VeraGridEngine.IO.cim.cim16.cim_devices.RotatingMachine.p"><code class="docutils literal notranslate"><span class="pre">RotatingMachine.p</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.cim.cim16.html#VeraGridEngine.IO.cim.cim16.cim_devices.RotatingMachine.q"><code class="docutils literal notranslate"><span class="pre">RotatingMachine.q</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.cim.cim16.html#VeraGridEngine.IO.cim.cim16.cim_devices.RotatingMachine.ratedPowerFactor"><code class="docutils literal notranslate"><span class="pre">RotatingMachine.ratedPowerFactor</span></code></a></li>
@@ -1694,9 +1979,6 @@
 </ul>
 </li>
 <li class="toctree-l3"><a class="reference internal" href="VeraGridEngine.IO.cim.cim16.html#VeraGridEngine.IO.cim.cim16.cim_devices.StaticVarCompensator"><code class="docutils literal notranslate"><span class="pre">StaticVarCompensator</span></code></a><ul>
-<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.cim.cim16.html#VeraGridEngine.IO.cim.cim16.cim_devices.StaticVarCompensator.BaseVoltage"><code class="docutils literal notranslate"><span class="pre">StaticVarCompensator.BaseVoltage</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.cim.cim16.html#VeraGridEngine.IO.cim.cim16.cim_devices.StaticVarCompensator.EquipmentContainer"><code class="docutils literal notranslate"><span class="pre">StaticVarCompensator.EquipmentContainer</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.cim.cim16.html#VeraGridEngine.IO.cim.cim16.cim_devices.StaticVarCompensator.RegulatingControl"><code class="docutils literal notranslate"><span class="pre">StaticVarCompensator.RegulatingControl</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.cim.cim16.html#VeraGridEngine.IO.cim.cim16.cim_devices.StaticVarCompensator.capacitiveRating"><code class="docutils literal notranslate"><span class="pre">StaticVarCompensator.capacitiveRating</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.cim.cim16.html#VeraGridEngine.IO.cim.cim16.cim_devices.StaticVarCompensator.inductiveRating"><code class="docutils literal notranslate"><span class="pre">StaticVarCompensator.inductiveRating</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.cim.cim16.html#VeraGridEngine.IO.cim.cim16.cim_devices.StaticVarCompensator.q"><code class="docutils literal notranslate"><span class="pre">StaticVarCompensator.q</span></code></a></li>
@@ -1726,11 +2008,7 @@
 </ul>
 </li>
 <li class="toctree-l3"><a class="reference internal" href="VeraGridEngine.IO.cim.cim16.html#VeraGridEngine.IO.cim.cim16.cim_devices.SynchronousMachine"><code class="docutils literal notranslate"><span class="pre">SynchronousMachine</span></code></a><ul>
-<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.cim.cim16.html#VeraGridEngine.IO.cim.cim16.cim_devices.SynchronousMachine.BaseVoltage"><code class="docutils literal notranslate"><span class="pre">SynchronousMachine.BaseVoltage</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.cim.cim16.html#VeraGridEngine.IO.cim.cim16.cim_devices.SynchronousMachine.EquipmentContainer"><code class="docutils literal notranslate"><span class="pre">SynchronousMachine.EquipmentContainer</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.cim.cim16.html#VeraGridEngine.IO.cim.cim16.cim_devices.SynchronousMachine.GeneratingUnit"><code class="docutils literal notranslate"><span class="pre">SynchronousMachine.GeneratingUnit</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.cim.cim16.html#VeraGridEngine.IO.cim.cim16.cim_devices.SynchronousMachine.InitialReactiveCapabilityCurve"><code class="docutils literal notranslate"><span class="pre">SynchronousMachine.InitialReactiveCapabilityCurve</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.cim.cim16.html#VeraGridEngine.IO.cim.cim16.cim_devices.SynchronousMachine.RegulatingControl"><code class="docutils literal notranslate"><span class="pre">SynchronousMachine.RegulatingControl</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.cim.cim16.html#VeraGridEngine.IO.cim.cim16.cim_devices.SynchronousMachine.earthing"><code class="docutils literal notranslate"><span class="pre">SynchronousMachine.earthing</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.cim.cim16.html#VeraGridEngine.IO.cim.cim16.cim_devices.SynchronousMachine.earthingStarPointR"><code class="docutils literal notranslate"><span class="pre">SynchronousMachine.earthingStarPointR</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.cim.cim16.html#VeraGridEngine.IO.cim.cim16.cim_devices.SynchronousMachine.earthingStarPointX"><code class="docutils literal notranslate"><span class="pre">SynchronousMachine.earthingStarPointX</span></code></a></li>
@@ -1743,9 +2021,7 @@
 <li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.cim.cim16.html#VeraGridEngine.IO.cim.cim16.cim_devices.SynchronousMachine.r"><code class="docutils literal notranslate"><span class="pre">SynchronousMachine.r</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.cim.cim16.html#VeraGridEngine.IO.cim.cim16.cim_devices.SynchronousMachine.r0"><code class="docutils literal notranslate"><span class="pre">SynchronousMachine.r0</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.cim.cim16.html#VeraGridEngine.IO.cim.cim16.cim_devices.SynchronousMachine.r2"><code class="docutils literal notranslate"><span class="pre">SynchronousMachine.r2</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.cim.cim16.html#VeraGridEngine.IO.cim.cim16.cim_devices.SynchronousMachine.ratedPowerFactor"><code class="docutils literal notranslate"><span class="pre">SynchronousMachine.ratedPowerFactor</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.cim.cim16.html#VeraGridEngine.IO.cim.cim16.cim_devices.SynchronousMachine.ratedS"><code class="docutils literal notranslate"><span class="pre">SynchronousMachine.ratedS</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.cim.cim16.html#VeraGridEngine.IO.cim.cim16.cim_devices.SynchronousMachine.ratedU"><code class="docutils literal notranslate"><span class="pre">SynchronousMachine.ratedU</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.cim.cim16.html#VeraGridEngine.IO.cim.cim16.cim_devices.SynchronousMachine.referencePriority"><code class="docutils literal notranslate"><span class="pre">SynchronousMachine.referencePriority</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.cim.cim16.html#VeraGridEngine.IO.cim.cim16.cim_devices.SynchronousMachine.satDirectSubtransX"><code class="docutils literal notranslate"><span class="pre">SynchronousMachine.satDirectSubtransX</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.cim.cim16.html#VeraGridEngine.IO.cim.cim16.cim_devices.SynchronousMachine.satDirectSyncX"><code class="docutils literal notranslate"><span class="pre">SynchronousMachine.satDirectSyncX</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.cim.cim16.html#VeraGridEngine.IO.cim.cim16.cim_devices.SynchronousMachine.satDirectTransX"><code class="docutils literal notranslate"><span class="pre">SynchronousMachine.satDirectTransX</span></code></a></li>
@@ -1754,6 +2030,13 @@
 <li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.cim.cim16.html#VeraGridEngine.IO.cim.cim16.cim_devices.SynchronousMachine.voltageRegulationRange"><code class="docutils literal notranslate"><span class="pre">SynchronousMachine.voltageRegulationRange</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.cim.cim16.html#VeraGridEngine.IO.cim.cim16.cim_devices.SynchronousMachine.x0"><code class="docutils literal notranslate"><span class="pre">SynchronousMachine.x0</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.cim.cim16.html#VeraGridEngine.IO.cim.cim16.cim_devices.SynchronousMachine.x2"><code class="docutils literal notranslate"><span class="pre">SynchronousMachine.x2</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="VeraGridEngine.IO.cim.cim16.html#VeraGridEngine.IO.cim.cim16.cim_devices.SynchronousMachinePhase"><code class="docutils literal notranslate"><span class="pre">SynchronousMachinePhase</span></code></a><ul>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.cim.cim16.html#VeraGridEngine.IO.cim.cim16.cim_devices.SynchronousMachinePhase.SynchronousMachine"><code class="docutils literal notranslate"><span class="pre">SynchronousMachinePhase.SynchronousMachine</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.cim.cim16.html#VeraGridEngine.IO.cim.cim16.cim_devices.SynchronousMachinePhase.p"><code class="docutils literal notranslate"><span class="pre">SynchronousMachinePhase.p</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.cim.cim16.html#VeraGridEngine.IO.cim.cim16.cim_devices.SynchronousMachinePhase.phase"><code class="docutils literal notranslate"><span class="pre">SynchronousMachinePhase.phase</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.cim.cim16.html#VeraGridEngine.IO.cim.cim16.cim_devices.SynchronousMachinePhase.q"><code class="docutils literal notranslate"><span class="pre">SynchronousMachinePhase.q</span></code></a></li>
 </ul>
 </li>
 <li class="toctree-l3"><a class="reference internal" href="VeraGridEngine.IO.cim.cim16.html#VeraGridEngine.IO.cim.cim16.cim_devices.TapChanger"><code class="docutils literal notranslate"><span class="pre">TapChanger</span></code></a><ul>
@@ -1765,6 +2048,7 @@
 <li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.cim.cim16.html#VeraGridEngine.IO.cim.cim16.cim_devices.TapChanger.neutralStep"><code class="docutils literal notranslate"><span class="pre">TapChanger.neutralStep</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.cim.cim16.html#VeraGridEngine.IO.cim.cim16.cim_devices.TapChanger.neutralU"><code class="docutils literal notranslate"><span class="pre">TapChanger.neutralU</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.cim.cim16.html#VeraGridEngine.IO.cim.cim16.cim_devices.TapChanger.normalStep"><code class="docutils literal notranslate"><span class="pre">TapChanger.normalStep</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.cim.cim16.html#VeraGridEngine.IO.cim.cim16.cim_devices.TapChanger.step"><code class="docutils literal notranslate"><span class="pre">TapChanger.step</span></code></a></li>
 </ul>
 </li>
 <li class="toctree-l3"><a class="reference internal" href="VeraGridEngine.IO.cim.cim16.html#VeraGridEngine.IO.cim.cim16.cim_devices.TapChangerControl"><code class="docutils literal notranslate"><span class="pre">TapChangerControl</span></code></a></li>
@@ -1775,7 +2059,6 @@
 <li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.cim.cim16.html#VeraGridEngine.IO.cim.cim16.cim_devices.Terminal.check"><code class="docutils literal notranslate"><span class="pre">Terminal.check()</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.cim.cim16.html#VeraGridEngine.IO.cim.cim16.cim_devices.Terminal.get_voltage"><code class="docutils literal notranslate"><span class="pre">Terminal.get_voltage()</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.cim.cim16.html#VeraGridEngine.IO.cim.cim16.cim_devices.Terminal.phases"><code class="docutils literal notranslate"><span class="pre">Terminal.phases</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.cim.cim16.html#VeraGridEngine.IO.cim.cim16.cim_devices.Terminal.sequenceNumber"><code class="docutils literal notranslate"><span class="pre">Terminal.sequenceNumber</span></code></a></li>
 </ul>
 </li>
 <li class="toctree-l3"><a class="reference internal" href="VeraGridEngine.IO.cim.cim16.html#VeraGridEngine.IO.cim.cim16.cim_devices.ThermalGeneratingUnit"><code class="docutils literal notranslate"><span class="pre">ThermalGeneratingUnit</span></code></a></li>
@@ -1790,8 +2073,14 @@
 <li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.cim.cim16.html#VeraGridEngine.IO.cim.cim16.cim_devices.TopologicalNode.ConnectivityNodeContainer"><code class="docutils literal notranslate"><span class="pre">TopologicalNode.ConnectivityNodeContainer</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.cim.cim16.html#VeraGridEngine.IO.cim.cim16.cim_devices.TopologicalNode.ResourceOwner"><code class="docutils literal notranslate"><span class="pre">TopologicalNode.ResourceOwner</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.cim.cim16.html#VeraGridEngine.IO.cim.cim16.cim_devices.TopologicalNode.boundaryPoint"><code class="docutils literal notranslate"><span class="pre">TopologicalNode.boundaryPoint</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.cim.cim16.html#VeraGridEngine.IO.cim.cim16.cim_devices.TopologicalNode.fromEndIsoCode"><code class="docutils literal notranslate"><span class="pre">TopologicalNode.fromEndIsoCode</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.cim.cim16.html#VeraGridEngine.IO.cim.cim16.cim_devices.TopologicalNode.fromEndName"><code class="docutils literal notranslate"><span class="pre">TopologicalNode.fromEndName</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.cim.cim16.html#VeraGridEngine.IO.cim.cim16.cim_devices.TopologicalNode.fromEndNameTso"><code class="docutils literal notranslate"><span class="pre">TopologicalNode.fromEndNameTso</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.cim.cim16.html#VeraGridEngine.IO.cim.cim16.cim_devices.TopologicalNode.get_bus"><code class="docutils literal notranslate"><span class="pre">TopologicalNode.get_bus()</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.cim.cim16.html#VeraGridEngine.IO.cim.cim16.cim_devices.TopologicalNode.get_voltage"><code class="docutils literal notranslate"><span class="pre">TopologicalNode.get_voltage()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.cim.cim16.html#VeraGridEngine.IO.cim.cim16.cim_devices.TopologicalNode.toEndIsoCode"><code class="docutils literal notranslate"><span class="pre">TopologicalNode.toEndIsoCode</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.cim.cim16.html#VeraGridEngine.IO.cim.cim16.cim_devices.TopologicalNode.toEndName"><code class="docutils literal notranslate"><span class="pre">TopologicalNode.toEndName</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.cim.cim16.html#VeraGridEngine.IO.cim.cim16.cim_devices.TopologicalNode.toEndNameTso"><code class="docutils literal notranslate"><span class="pre">TopologicalNode.toEndNameTso</span></code></a></li>
 </ul>
 </li>
 <li class="toctree-l3"><a class="reference internal" href="VeraGridEngine.IO.cim.cim16.html#VeraGridEngine.IO.cim.cim16.cim_devices.VoltageLevel"><code class="docutils literal notranslate"><span class="pre">VoltageLevel</span></code></a><ul>
@@ -1812,6 +2101,7 @@
 </ul>
 </li>
 <li class="toctree-l3"><a class="reference internal" href="VeraGridEngine.IO.cim.cim16.html#VeraGridEngine.IO.cim.cim16.cim_devices.index_find"><code class="docutils literal notranslate"><span class="pre">index_find()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="VeraGridEngine.IO.cim.cim16.html#VeraGridEngine.IO.cim.cim16.cim_devices.resolve_terminal_bus_node"><code class="docutils literal notranslate"><span class="pre">resolve_terminal_bus_node()</span></code></a></li>
 <li class="toctree-l3"><a class="reference internal" href="VeraGridEngine.IO.cim.cim16.html#VeraGridEngine.IO.cim.cim16.cim_devices.rfid2uuid"><code class="docutils literal notranslate"><span class="pre">rfid2uuid()</span></code></a></li>
 <li class="toctree-l3"><a class="reference internal" href="VeraGridEngine.IO.cim.cim16.html#VeraGridEngine.IO.cim.cim16.cim_devices.str2num"><code class="docutils literal notranslate"><span class="pre">str2num()</span></code></a></li>
 </ul>
@@ -2012,13 +2302,19 @@
 </li>
 <li class="toctree-l2"><a class="reference internal" href="VeraGridEngine.IO.cim.cim16.html#module-VeraGridEngine.IO.cim.cim16.cim_parser">VeraGridEngine.IO.cim.cim16.cim_parser module</a><ul>
 <li class="toctree-l3"><a class="reference internal" href="VeraGridEngine.IO.cim.cim16.html#VeraGridEngine.IO.cim.cim16.cim_parser.CIMExport"><code class="docutils literal notranslate"><span class="pre">CIMExport</span></code></a><ul>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.cim.cim16.html#VeraGridEngine.IO.cim.cim16.cim_parser.CIMExport.circuit"><code class="docutils literal notranslate"><span class="pre">CIMExport.circuit</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.cim.cim16.html#VeraGridEngine.IO.cim.cim16.cim_parser.CIMExport.logger"><code class="docutils literal notranslate"><span class="pre">CIMExport.logger</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.cim.cim16.html#VeraGridEngine.IO.cim.cim16.cim_parser.CIMExport.save"><code class="docutils literal notranslate"><span class="pre">CIMExport.save()</span></code></a></li>
 </ul>
 </li>
 <li class="toctree-l3"><a class="reference internal" href="VeraGridEngine.IO.cim.cim16.html#VeraGridEngine.IO.cim.cim16.cim_parser.CIMImport"><code class="docutils literal notranslate"><span class="pre">CIMImport</span></code></a><ul>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.cim.cim16.html#VeraGridEngine.IO.cim.cim16.cim_parser.CIMImport.cim"><code class="docutils literal notranslate"><span class="pre">CIMImport.cim</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.cim.cim16.html#VeraGridEngine.IO.cim.cim16.cim_parser.CIMImport.emit_progress"><code class="docutils literal notranslate"><span class="pre">CIMImport.emit_progress()</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.cim.cim16.html#VeraGridEngine.IO.cim.cim16.cim_parser.CIMImport.emit_text"><code class="docutils literal notranslate"><span class="pre">CIMImport.emit_text()</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.cim.cim16.html#VeraGridEngine.IO.cim.cim16.cim_parser.CIMImport.load_cim_file"><code class="docutils literal notranslate"><span class="pre">CIMImport.load_cim_file()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.cim.cim16.html#VeraGridEngine.IO.cim.cim16.cim_parser.CIMImport.logger"><code class="docutils literal notranslate"><span class="pre">CIMImport.logger</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.cim.cim16.html#VeraGridEngine.IO.cim.cim16.cim_parser.CIMImport.needs_compiling"><code class="docutils literal notranslate"><span class="pre">CIMImport.needs_compiling</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.cim.cim16.html#VeraGridEngine.IO.cim.cim16.cim_parser.CIMImport.node_terminal"><code class="docutils literal notranslate"><span class="pre">CIMImport.node_terminal</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.cim.cim16.html#VeraGridEngine.IO.cim.cim16.cim_parser.CIMImport.parse_ac_line_segment"><code class="docutils literal notranslate"><span class="pre">CIMImport.parse_ac_line_segment()</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.cim.cim16.html#VeraGridEngine.IO.cim.cim16.cim_parser.CIMImport.parse_bus_bars"><code class="docutils literal notranslate"><span class="pre">CIMImport.parse_bus_bars()</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.cim.cim16.html#VeraGridEngine.IO.cim.cim16.cim_parser.CIMImport.parse_generators"><code class="docutils literal notranslate"><span class="pre">CIMImport.parse_generators()</span></code></a></li>
@@ -2026,7 +2322,12 @@
 <li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.cim.cim16.html#VeraGridEngine.IO.cim.cim16.cim_parser.CIMImport.parse_model"><code class="docutils literal notranslate"><span class="pre">CIMImport.parse_model()</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.cim.cim16.html#VeraGridEngine.IO.cim.cim16.cim_parser.CIMImport.parse_power_transformer"><code class="docutils literal notranslate"><span class="pre">CIMImport.parse_power_transformer()</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.cim.cim16.html#VeraGridEngine.IO.cim.cim16.cim_parser.CIMImport.parse_shunts"><code class="docutils literal notranslate"><span class="pre">CIMImport.parse_shunts()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.cim.cim16.html#VeraGridEngine.IO.cim.cim16.cim_parser.CIMImport.parse_slack_sources"><code class="docutils literal notranslate"><span class="pre">CIMImport.parse_slack_sources()</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.cim.cim16.html#VeraGridEngine.IO.cim.cim16.cim_parser.CIMImport.parse_switches"><code class="docutils literal notranslate"><span class="pre">CIMImport.parse_switches()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.cim.cim16.html#VeraGridEngine.IO.cim.cim16.cim_parser.CIMImport.progress_func"><code class="docutils literal notranslate"><span class="pre">CIMImport.progress_func</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.cim.cim16.html#VeraGridEngine.IO.cim.cim16.cim_parser.CIMImport.terminal_node"><code class="docutils literal notranslate"><span class="pre">CIMImport.terminal_node</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.cim.cim16.html#VeraGridEngine.IO.cim.cim16.cim_parser.CIMImport.text_func"><code class="docutils literal notranslate"><span class="pre">CIMImport.text_func</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.cim.cim16.html#VeraGridEngine.IO.cim.cim16.cim_parser.CIMImport.topology"><code class="docutils literal notranslate"><span class="pre">CIMImport.topology</span></code></a></li>
 </ul>
 </li>
 <li class="toctree-l3"><a class="reference internal" href="VeraGridEngine.IO.cim.cim16.html#VeraGridEngine.IO.cim.cim16.cim_parser.any_in_dict"><code class="docutils literal notranslate"><span class="pre">any_in_dict()</span></code></a></li>
@@ -2044,9 +2345,14 @@
 <li class="toctree-l2"><a class="reference internal" href="VeraGridEngine.IO.cim.db.html#submodules">Submodules</a></li>
 <li class="toctree-l2"><a class="reference internal" href="VeraGridEngine.IO.cim.db.html#module-VeraGridEngine.IO.cim.db.base_db">VeraGridEngine.IO.cim.db.base_db module</a><ul>
 <li class="toctree-l3"><a class="reference internal" href="VeraGridEngine.IO.cim.db.html#VeraGridEngine.IO.cim.db.base_db.BaseDb"><code class="docutils literal notranslate"><span class="pre">BaseDb</span></code></a><ul>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.cim.db.html#VeraGridEngine.IO.cim.db.base_db.BaseDb.config_file_name"><code class="docutils literal notranslate"><span class="pre">BaseDb.config_file_name</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.cim.db.html#VeraGridEngine.IO.cim.db.base_db.BaseDb.db_extension"><code class="docutils literal notranslate"><span class="pre">BaseDb.db_extension</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.cim.db.html#VeraGridEngine.IO.cim.db.base_db.BaseDb.db_folder"><code class="docutils literal notranslate"><span class="pre">BaseDb.db_folder</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.cim.db.html#VeraGridEngine.IO.cim.db.base_db.BaseDb.get_last_file_path"><code class="docutils literal notranslate"><span class="pre">BaseDb.get_last_file_path()</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.cim.db.html#VeraGridEngine.IO.cim.db.base_db.BaseDb.get_list_of_db_files"><code class="docutils literal notranslate"><span class="pre">BaseDb.get_list_of_db_files()</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.cim.db.html#VeraGridEngine.IO.cim.db.base_db.BaseDb.get_structures_names"><code class="docutils literal notranslate"><span class="pre">BaseDb.get_structures_names()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.cim.db.html#VeraGridEngine.IO.cim.db.base_db.BaseDb.last_file_opened"><code class="docutils literal notranslate"><span class="pre">BaseDb.last_file_opened</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.cim.db.html#VeraGridEngine.IO.cim.db.base_db.BaseDb.list_of_db_files"><code class="docutils literal notranslate"><span class="pre">BaseDb.list_of_db_files</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.cim.db.html#VeraGridEngine.IO.cim.db.base_db.BaseDb.open_config"><code class="docutils literal notranslate"><span class="pre">BaseDb.open_config()</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.cim.db.html#VeraGridEngine.IO.cim.db.base_db.BaseDb.read_db_file"><code class="docutils literal notranslate"><span class="pre">BaseDb.read_db_file()</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.cim.db.html#VeraGridEngine.IO.cim.db.base_db.BaseDb.refresh"><code class="docutils literal notranslate"><span class="pre">BaseDb.refresh()</span></code></a></li>
@@ -2057,6 +2363,7 @@
 </li>
 <li class="toctree-l2"><a class="reference internal" href="VeraGridEngine.IO.cim.db.html#module-VeraGridEngine.IO.cim.db.cgmes_lookup_db">VeraGridEngine.IO.cim.db.cgmes_lookup_db module</a><ul>
 <li class="toctree-l3"><a class="reference internal" href="VeraGridEngine.IO.cim.db.html#VeraGridEngine.IO.cim.db.cgmes_lookup_db.CgmesLookUpDb"><code class="docutils literal notranslate"><span class="pre">CgmesLookUpDb</span></code></a><ul>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.cim.db.html#VeraGridEngine.IO.cim.db.cgmes_lookup_db.CgmesLookUpDb.circuit"><code class="docutils literal notranslate"><span class="pre">CgmesLookUpDb.circuit</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.cim.db.html#VeraGridEngine.IO.cim.db.cgmes_lookup_db.CgmesLookUpDb.get_structures_names"><code class="docutils literal notranslate"><span class="pre">CgmesLookUpDb.get_structures_names()</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.cim.db.html#VeraGridEngine.IO.cim.db.cgmes_lookup_db.CgmesLookUpDb.read_db_file"><code class="docutils literal notranslate"><span class="pre">CgmesLookUpDb.read_db_file()</span></code></a></li>
 </ul>
@@ -2064,7 +2371,12 @@
 </ul>
 </li>
 <li class="toctree-l2"><a class="reference internal" href="VeraGridEngine.IO.cim.db.html#module-VeraGridEngine.IO.cim.db.db_handler">VeraGridEngine.IO.cim.db.db_handler module</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="VeraGridEngine.IO.cim.db.html#VeraGridEngine.IO.cim.db.db_handler.DbHandler"><code class="docutils literal notranslate"><span class="pre">DbHandler</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="VeraGridEngine.IO.cim.db.html#VeraGridEngine.IO.cim.db.db_handler.DbHandler"><code class="docutils literal notranslate"><span class="pre">DbHandler</span></code></a><ul>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.cim.db.html#VeraGridEngine.IO.cim.db.db_handler.DbHandler.cgmes_lookup_db"><code class="docutils literal notranslate"><span class="pre">DbHandler.cgmes_lookup_db</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.cim.db.html#VeraGridEngine.IO.cim.db.db_handler.DbHandler.db_folder"><code class="docutils literal notranslate"><span class="pre">DbHandler.db_folder</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.cim.db.html#VeraGridEngine.IO.cim.db.db_handler.DbHandler.psse_lookup_db"><code class="docutils literal notranslate"><span class="pre">DbHandler.psse_lookup_db</span></code></a></li>
+</ul>
+</li>
 </ul>
 </li>
 <li class="toctree-l2"><a class="reference internal" href="VeraGridEngine.IO.cim.db.html#module-VeraGridEngine.IO.cim.db.file_system">VeraGridEngine.IO.cim.db.file_system module</a><ul>
@@ -2074,12 +2386,25 @@
 </li>
 <li class="toctree-l2"><a class="reference internal" href="VeraGridEngine.IO.cim.db.html#module-VeraGridEngine.IO.cim.db.psse_lookup_db">VeraGridEngine.IO.cim.db.psse_lookup_db module</a><ul>
 <li class="toctree-l3"><a class="reference internal" href="VeraGridEngine.IO.cim.db.html#VeraGridEngine.IO.cim.db.psse_lookup_db.PSSeLookUpDb"><code class="docutils literal notranslate"><span class="pre">PSSeLookUpDb</span></code></a><ul>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.cim.db.html#VeraGridEngine.IO.cim.db.psse_lookup_db.PSSeLookUpDb.areas"><code class="docutils literal notranslate"><span class="pre">PSSeLookUpDb.areas</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.cim.db.html#VeraGridEngine.IO.cim.db.psse_lookup_db.PSSeLookUpDb.branches"><code class="docutils literal notranslate"><span class="pre">PSSeLookUpDb.branches</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.cim.db.html#VeraGridEngine.IO.cim.db.psse_lookup_db.PSSeLookUpDb.buses"><code class="docutils literal notranslate"><span class="pre">PSSeLookUpDb.buses</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.cim.db.html#VeraGridEngine.IO.cim.db.psse_lookup_db.PSSeLookUpDb.facts"><code class="docutils literal notranslate"><span class="pre">PSSeLookUpDb.facts</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.cim.db.html#VeraGridEngine.IO.cim.db.psse_lookup_db.PSSeLookUpDb.fixed_shunts"><code class="docutils literal notranslate"><span class="pre">PSSeLookUpDb.fixed_shunts</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.cim.db.html#VeraGridEngine.IO.cim.db.psse_lookup_db.PSSeLookUpDb.generators"><code class="docutils literal notranslate"><span class="pre">PSSeLookUpDb.generators</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.cim.db.html#VeraGridEngine.IO.cim.db.psse_lookup_db.PSSeLookUpDb.get_available_table_names"><code class="docutils literal notranslate"><span class="pre">PSSeLookUpDb.get_available_table_names()</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.cim.db.html#VeraGridEngine.IO.cim.db.psse_lookup_db.PSSeLookUpDb.get_df"><code class="docutils literal notranslate"><span class="pre">PSSeLookUpDb.get_df()</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.cim.db.html#VeraGridEngine.IO.cim.db.psse_lookup_db.PSSeLookUpDb.get_from_psse_lookup"><code class="docutils literal notranslate"><span class="pre">PSSeLookUpDb.get_from_psse_lookup()</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.cim.db.html#VeraGridEngine.IO.cim.db.psse_lookup_db.PSSeLookUpDb.get_structures_names"><code class="docutils literal notranslate"><span class="pre">PSSeLookUpDb.get_structures_names()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.cim.db.html#VeraGridEngine.IO.cim.db.psse_lookup_db.PSSeLookUpDb.induction_machines"><code class="docutils literal notranslate"><span class="pre">PSSeLookUpDb.induction_machines</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.cim.db.html#VeraGridEngine.IO.cim.db.psse_lookup_db.PSSeLookUpDb.loads"><code class="docutils literal notranslate"><span class="pre">PSSeLookUpDb.loads</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.cim.db.html#VeraGridEngine.IO.cim.db.psse_lookup_db.PSSeLookUpDb.read_db_file"><code class="docutils literal notranslate"><span class="pre">PSSeLookUpDb.read_db_file()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.cim.db.html#VeraGridEngine.IO.cim.db.psse_lookup_db.PSSeLookUpDb.switched_shunts"><code class="docutils literal notranslate"><span class="pre">PSSeLookUpDb.switched_shunts</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.cim.db.html#VeraGridEngine.IO.cim.db.psse_lookup_db.PSSeLookUpDb.transformers"><code class="docutils literal notranslate"><span class="pre">PSSeLookUpDb.transformers</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.cim.db.html#VeraGridEngine.IO.cim.db.psse_lookup_db.PSSeLookUpDb.two_terminal_dc_lines"><code class="docutils literal notranslate"><span class="pre">PSSeLookUpDb.two_terminal_dc_lines</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.cim.db.html#VeraGridEngine.IO.cim.db.psse_lookup_db.PSSeLookUpDb.vsc_dc_lines"><code class="docutils literal notranslate"><span class="pre">PSSeLookUpDb.vsc_dc_lines</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.cim.db.html#VeraGridEngine.IO.cim.db.psse_lookup_db.PSSeLookUpDb.write_db_file"><code class="docutils literal notranslate"><span class="pre">PSSeLookUpDb.write_db_file()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.cim.db.html#VeraGridEngine.IO.cim.db.psse_lookup_db.PSSeLookUpDb.zones"><code class="docutils literal notranslate"><span class="pre">PSSeLookUpDb.zones</span></code></a></li>
 </ul>
 </li>
 <li class="toctree-l3"><a class="reference internal" href="VeraGridEngine.IO.cim.db.html#VeraGridEngine.IO.cim.db.psse_lookup_db.create_PSSeLookUpDb"><code class="docutils literal notranslate"><span class="pre">create_PSSeLookUpDb()</span></code></a></li>

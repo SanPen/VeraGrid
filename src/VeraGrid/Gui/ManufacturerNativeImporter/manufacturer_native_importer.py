@@ -450,6 +450,22 @@ class ManufacturerNativeImporterDialog(QtWidgets.QDialog):
         else:
             raise TypeError("The selected native platform is invalid")
 
+    def set_source_file(self, file_name: str) -> None:
+        """Set the library selected by the import page.
+
+        :param file_name: Path to the manufacturer library.
+        :return: None.
+        """
+        self._path_edit.setText(file_name)
+        if Path(file_name).suffix.casefold() == ".so":
+            index: int = self._platform_combo.findData(IeeeCigreDllPlatform.LINUX_X64)
+            if index >= 0:
+                self._platform_combo.setCurrentIndex(index)
+            else:
+                pass
+        else:
+            pass
+
     def _browse_binary(self) -> None:
         """Select one manufacturer supplied binary from disk.
 
@@ -564,7 +580,7 @@ class ManufacturerNativeImporterDialog(QtWidgets.QDialog):
                 status: str = self.tr(
                     "Qualified and imported {name}. Created {rms} RMS and {emt} EMT template(s)."
                 ).format(name=provider.name, rms=len(rms_templates), emt=len(emt_templates))
-            else:
+            elif self._provider is not None:
                 variant = attach_manufacturer_native_binary_variant(
                     provider=self._provider,
                     source_path=source_path,
@@ -578,11 +594,14 @@ class ManufacturerNativeImporterDialog(QtWidgets.QDialog):
                     platform=variant.platform.value,
                     digest=variant.content_sha256,
                 )
+            else:
+                raise RuntimeError("No manufacturer native model provider is loaded.")
         except Exception as exception:
             self._status_view.setPlainText(str(exception))
             QtWidgets.QMessageBox.warning(self, self.windowTitle(), str(exception))
             return
         self._status_view.setPlainText(status + "\n\n" + self._current_provider_status())
+        provider_name: str = self._provider.name if self._provider is not None else ""
         if is_new_import:
             rms_names: str = ", ".join(template.name for template in rms_templates)
             emt_names: str = ", ".join(template.name for template in emt_templates)
@@ -600,7 +619,7 @@ class ManufacturerNativeImporterDialog(QtWidgets.QDialog):
                 "RMS templates created: {rms}\n"
                 "EMT templates created: {emt}"
             ).format(
-                provider=self._provider.name,
+                provider=provider_name,
                 platform=platform.value,
                 rms=rms_names,
                 emt=emt_names,
@@ -611,7 +630,7 @@ class ManufacturerNativeImporterDialog(QtWidgets.QDialog):
                 "Platform attached: {platform}\n"
                 "Templates created: None (existing templates retained)."
             ).format(
-                provider=self._provider.name,
+                provider=provider_name,
                 platform=platform.value,
             )
         QtWidgets.QMessageBox.information(

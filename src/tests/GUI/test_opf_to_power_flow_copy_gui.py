@@ -109,9 +109,9 @@ def select_gui_engine(gui: VeraGridMainGUI, engine: EngineType) -> None:
     :param engine: Engine to select.
     :return: None.
     """
-    engine_index: int = gui.ui.engineComboBox.findData(engine)
+    engine_index: int = gui.settings_window.general_ui.engineComboBox.findData(engine)
     assert engine_index >= 0
-    gui.ui.engineComboBox.setCurrentIndex(engine_index)
+    gui.settings_window.general_ui.engineComboBox.setCurrentIndex(engine_index)
 
 
 def run_opf_to_power_flow_copy_gui_flow(message_queue: Any) -> None:

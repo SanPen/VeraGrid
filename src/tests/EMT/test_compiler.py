@@ -8,6 +8,8 @@
 # ==============================================================================
 
 from typing import List, Callable
+import inspect
+import re
 
 import numpy as np
 import numba as nb
@@ -640,6 +642,116 @@ def test_codegen_cache_distinguishes_dynamic_and_explicit_ad_seeds(
     else:
         repeated = compiler.compile_ad_kernel(equations, use_cse=use_cse, active_indices=set([1, 0]))
     assert repeated is functions[4]
+
+
+def _read_generated_source(kernel: Callable) -> str:
+    """
+    Return the generated source file of one compiled kernel.
+
+    :param kernel: Python function or Numba dispatcher created by a compiler.
+    :return: Source text of the generated module.
+    """
+    python_function: Callable = getattr(kernel, "py_func", kernel)
+    with open(inspect.getsourcefile(python_function), encoding="utf-8") as source_file:
+        source: str = source_file.read()
+    return source
+
+
+def _get_cse_definitions(source: str) -> dict[str, str]:
+    """
+    Return the right-hand side of every CSE temporary and directional derivative defined in a source.
+
+    :param source: Generated kernel source.
+    :return: Temporary name to its defining expression.
+    """
+    return dict(re.findall(r"^\s+(_t\d+(?:_d)?) = (.+)$", source, flags=re.MULTILINE))
+
+
+@pytest.mark.parametrize("eager", list([False, True]))
+def test_nested_cse_definitions_reuse_inner_temporaries(eager: bool) -> None:
+    """
+    A CSE definition that contains another repeated subexpression reads its temporary instead of re-expanding it.
+
+    Re-expanding inner temporaries made the switched-converter residual hundreds of kilobytes long and its
+    Numba compilation take tens of minutes.
+
+    :param eager: Whether to exercise the strict in-place compiler ABI.
+    :return: None.
+    """
+    x: Var = Var('nested_cse_x')
+    y: Var = Var('nested_cse_y')
+    dx: Var = Var('nested_cse_dx', base_var=x)
+    dy: Var = Var('nested_cse_dy', base_var=y)
+    p: Var = Var('nested_cse_p')
+    q: Var = Var('nested_cse_q')
+    inner: Expr = Func(arg=x * p + q, op='sin')
+    middle: Expr = inner * inner + x
+    outer: Expr = Func(arg=middle * y, op='cos') + middle
+    equations: list[Expr] = list([outer + Func(arg=outer, op='exp') + dx,
+                                  outer * middle - inner + dy])
+    method: DynamicIntegrationMethod = DynamicIntegrationMethod.DaeBackEuler
+    states: np.ndarray = np.array(list([0.3, -0.2]), dtype=np.float64)
+    history: np.ndarray = np.array(list([0.1, 0.05]), dtype=np.float64)
+    d_history: np.ndarray = np.zeros(2, dtype=np.float64)
+    history2: np.ndarray = np.zeros(2, dtype=np.float64)
+    params: np.ndarray = np.array(list([1.7, 0.4]), dtype=np.float64)
+    seeds: np.ndarray = np.array(list([0.6, -0.9]), dtype=np.float64)
+    h: float = 0.01
+    epsilon: float = 1e-6
+
+    compiler: EquationCompiler
+    kernel: Callable
+    ad_kernel: Callable
+    signature: object
+    if eager:
+        compiler = EagerEquationCompiler(list([x, y]), list([p, q]), list([dx, dy]), method)
+        kernel, signature = compiler.compile(equations, use_cse=True)
+        ad_kernel, signature = compiler.compile_ad_kernel(equations, use_cse=True)
+    else:
+        compiler = EquationCompiler(list([x, y]), list([p, q]), list([dx, dy]), method)
+        kernel = compiler.compile(equations, use_cse=True)
+        ad_kernel = compiler.compile_ad_kernel(equations, use_cse=True)
+
+    def residual(values: np.ndarray) -> np.ndarray:
+        """
+        Evaluate the residual with NumPy from the symbolic definition.
+
+        :param values: State values.
+        :return: Residual vector.
+        """
+        inner_value: float = np.sin(values[0] * params[0] + params[1])
+        middle_value: float = inner_value * inner_value + values[0]
+        outer_value: float = np.cos(middle_value * values[1]) + middle_value
+        derivatives: np.ndarray = (values - history) / h
+        return np.array(list([outer_value + np.exp(outer_value) + derivatives[0],
+                              outer_value * middle_value - inner_value + derivatives[1]]))
+
+    output: np.ndarray = np.zeros(2)
+    jvp: np.ndarray = np.zeros(2)
+    if isinstance(compiler, EagerEquationCompiler):
+        kernel(states, params, history, d_history, h, output, history2)
+        ad_kernel(states, seeds, params, history, d_history, h, jvp, history2)
+    else:
+        output = kernel(states, params, history, d_history, h, history2)
+        jvp = ad_kernel(states, seeds, params, history, d_history, h, history2)
+    np.testing.assert_allclose(output, residual(states), rtol=1e-13, atol=1e-13)
+    expected_jvp: np.ndarray = (residual(states + epsilon * seeds) - residual(states - epsilon * seeds)) / (2.0 * epsilon)
+    np.testing.assert_allclose(jvp, expected_jvp, rtol=1e-7, atol=1e-7)
+
+    source: str
+    for source in (_read_generated_source(kernel), _read_generated_source(ad_kernel)):
+        definitions: dict[str, str] = _get_cse_definitions(source)
+        assert len(definitions) >= 3, source
+        name: str
+        expression: str
+        other_name: str
+        other_expression: str
+        for name, expression in definitions.items():
+            for other_name, other_expression in definitions.items():
+                if other_name != name:
+                    assert other_expression not in expression, (name, other_name, source)
+                else:
+                    pass
 
 
 # if __name__ == "__main__":

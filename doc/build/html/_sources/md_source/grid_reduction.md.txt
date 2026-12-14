@@ -24,6 +24,116 @@ Changing the injections, or further topological changes will alter the equivalen
 
 This action cannot be undone.
 
+---
+
+## 0. Zero-to-Hero Guide: Grid Reduction
+
+This section explains how to reduce large external network areas into compact electrical equivalents so you can run fast local studies while preserving boundary flows.
+
+### 0.1 Conceptual & Mathematical Foundations
+
+#### Level 1 — Why Planning-Style Grid Reduction Matters
+When studying a local transmission or distribution area inside a massive interconnected grid (hundreds or thousands of buses), simulating the full external system slows down power flows, contingencies, and optimizations. Grid reduction eliminates the external buses you do not need to model in detail while replacing their electrical influence with equivalent boundary impedances, shunts, and power injections.
+
+#### Level 2 — Core Partitioning & Three Reduction Formulations
+Partition the buses of the network into three disjoint sets: **internal** ($I$), **boundary** ($B$, buses in the retained area directly connected to removed buses), and **external** ($E$, buses to eliminate). VeraGrid implements three complementary formulations:
+
+- **Ward Reduction (Kron Elimination)**: Eliminates $E$ from the nodal admittance matrix $Y$ using the base-case power-flow voltage solution $(V_b, V_e)$:
+
+$$
+Y_{\text{eq}} = Y_{BE} Y_{EE}^{-1} Y_{EB}, \qquad
+I_{\text{eq}} = -Y_{BE} Y_{EE}^{-1} (Y_{EB} V_b + Y_{EE} V_e), \qquad
+S_{\text{eq}} = V_b \odot I_{\text{eq}}^*
+$$
+
+  Entries of $Y_{\text{eq}}$ become equivalent inter-boundary branches or boundary shunts, and $S_{\text{eq}}$ becomes equivalent boundary loads before deleting $E$.
+- **Di-Shi Reduction**: Extends Ward reduction for planning studies that must retain external generators for dispatch. It computes a first Ward equivalent $Y_{\text{eq}}^{(1)}$ (keeping $I \cup B$) for inter-boundary branches, a second Ward equivalent $Y_{\text{eq}}^{(2)}$ (keeping $I \cup B \cup E_{\text{gen}}$) to relocate external generators to their shortest-admittance-path bus in $I \cup B$, and finally relocates loads via an **inverse linear power flow** using the original voltage angles.
+- **PTDF Reduction**: Preserves linear sensitivity flows $P_{f_0} = \text{PTDF}_0 \, P_{\text{bus}, 0}$. After moving external injections to the boundary and deleting $E$, it recomputes $\text{PTDF}_2$ and solves a least-squares problem $\text{LSQ}(\text{PTDF}_2, P_{f_0}[I])$ to add compensating boundary loads where $|dP_{\text{bus}}|$ exceeds a threshold.
+
+#### Level 3 — VeraGrid Implementation & Accuracy Trade-Offs
+VeraGrid exposes `ward_standard_reduction`, `di_shi_reduction`, and `ptdf_reduction` in `VeraGridEngine` (and `GridReductionMethod.Ward`, `GridReductionMethod.DiShi`, `GridReductionMethod.PTDF`). On IEEE 118 benchmarks:
+- **Di-Shi** achieves the lowest non-linear AC flow error (`0.24 +/- 0.45 MW`) while keeping generators dispatchable.
+- **PTDF** achieves `3.23 +/- 5.23 MW` (non-linear) and `4.10 +/- 7.21 MW` (linear).
+- **Ward** achieves `5.06 +/- 8.99 MW` (non-linear) and `5.45 +/- 9.34 MW` (linear).
+
+#### Level 4 — Pitfalls & Edge Cases
+- **In-Place Mutation & Irreversibility**: Reduction modifies the grid object in place and **cannot be undone** in the GUI. In Python, always pass `grid.copy()` so your original model stays intact.
+- **Injection & Topology Drift**: Equivalents are calibrated around the base operating point (`V0` or base PTDF). Significant dispatch or topological changes after reduction will degrade accuracy.
+- **0-Based Indexing in Python**: `reduction_bus_indices` expects **0-based** bus indices (e.g., subtract `1` from 1-based MATPOWER bus numbers).
+
+---
+
+### 0.2 Step-by-Step Practical Guide
+
+#### Prerequisites Checklist
+1. A valid base-case `MultiCircuit` that solves a power flow cleanly (needed for `V0 = pf_res.voltage` in Ward and Di-Shi).
+2. A clear list of external buses $E$ to remove—save a backup copy of your `.veragrid` file before reducing in the GUI.
+
+#### Path A — GUI Workflow
+1. **From the Schematic**:
+   - Select the external buses you want to reduce directly on the schematic.
+   - Open `Model > Grid Reduction`.
+2. **From the Database View**:
+   - Select the target buses in the database table (using filters or rules).
+   - Right-click and choose **grid reduction** from the context menu.
+3. **Confirm**: Review the list of buses to be removed in the pop-up confirmation window and accept to apply the reduction (note: this action cannot be undone).
+
+#### Path B — Python API Workflow
+Compare Ward, Di-Shi, and PTDF reductions on `case118.m` while preserving the original `grid`:
+
+```python
+import numpy as np
+import VeraGridEngine as vg
+
+# 1. Load grid and solve base-case power flow
+grid = vg.open_file("case118.m")
+pf_res = vg.power_flow(grid=grid)
+
+# 2. Define 0-based indices of external buses E to eliminate
+reduction_bus_indices = np.array([
+    1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20
+]) - 1
+
+# 3. Ward reduction (always pass grid.copy())
+grid_ward = vg.ward_standard_reduction(
+    grid=grid.copy(),
+    reduction_bus_indices=reduction_bus_indices,
+    V0=pf_res.voltage,
+    logger=vg.Logger(),
+)
+
+# 4. Di-Shi reduction (retains relocated generators)
+grid_di_shi, logger_ds = vg.di_shi_reduction(
+    grid=grid.copy(),
+    reduction_bus_indices=reduction_bus_indices,
+    V0=pf_res.voltage,
+)
+
+# 5. PTDF reduction
+nc = vg.compile_numerical_circuit_at(circuit=grid, t_idx=None)
+lin = vg.LinearAnalysis(nc=nc)
+lin_ts = vg.LinearAnalysisTs(grid=grid) if grid.has_time_series else None
+grid_ptdf, logger_ptdf = vg.ptdf_reduction(
+    grid=grid.copy(),
+    reduction_bus_indices=reduction_bus_indices,
+    PTDF=lin.PTDF,
+    lin_ts=lin_ts,
+)
+
+# 6. Verify reduced network power flow
+pf_ds = vg.power_flow(grid=grid_di_shi)
+print("Di-Shi converged:", pf_ds.converged, "| Buses remaining:", len(grid_di_shi.buses))
+```
+
+#### Interpreting Results
+| Metric / Check | Expected Behavior | If Something Looks Off |
+| :--- | :--- | :--- |
+| **Pre- vs. post-reduction `Pf` on retained branches** | Closely matches base-case flows (especially with Di-Shi) | Check that `V0` came from a converged base-case power flow and `reduction_bus_indices` are 0-based. |
+| **New loads / shunts at boundary buses** | Represent $S_{\text{eq}}$ or inverse-power-flow / LSQ compensations | Normal artifact of network reduction; do not delete them. |
+| **Logger messages (`logger_ds`, `logger_ptdf`)** | Reports relocated generators, added equivalent branches, and tolerances | Inspect warnings if any external bus was disconnected from $B$. |
+
+---
+
 ## API
 
 Grid reduction examples:

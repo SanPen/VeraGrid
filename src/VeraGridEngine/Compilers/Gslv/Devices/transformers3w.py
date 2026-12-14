@@ -64,6 +64,7 @@ def add_transformers3w(circuit: MultiCircuit,
                        gslv_grid: "pg.MultiCircuit",
                        bus_dict: Dict[str, "pg.Bus"],
                        time_series: bool,
+                       scn_idx: int,
                        n_time=1,
                        time_indices: Union[IntVec, None] = None,
                        override_controls=False):

@@ -5,7 +5,7 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>VeraGridEngine.Compilers.Gslv.activation &mdash; VeraGrid 6.7.12 documentation</title>
+  <title>VeraGridEngine.Compilers.Gslv.activation &mdash; VeraGrid 7.0.2 documentation</title>
       <link rel="stylesheet" type="text/css" href="../../../../_static/pygments.css?v=b86133f3" />
       <link rel="stylesheet" type="text/css" href="../../../../_static/css/theme.css?v=9edc463e" />
       <link rel="stylesheet" type="text/css" href="../../../../_static/graphviz.css?v=4ae1632d" />
@@ -14,7 +14,7 @@
   
       <script src="../../../../_static/jquery.js?v=5d32c60e"></script>
       <script src="../../../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
-      <script src="../../../../_static/documentation_options.js?v=b2832fc1"></script>
+      <script src="../../../../_static/documentation_options.js?v=7c65b01c"></script>
       <script src="../../../../_static/doctools.js?v=fd6eb6e6"></script>
       <script src="../../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../../../_static/js/theme.js"></script>
@@ -48,6 +48,7 @@
 <li class="toctree-l1"><a class="reference internal" href="../../../../md_source/grid_analysis.html">🔎 Grid analysis</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../../md_source/structure.html">🌁 Structure of VeraGrid</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../../md_source/modelling.html">📐 Grid Modelling</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/device_relationships.html">🌟 Device Relationship Graph</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../../md_source/model_debugging.html">🪲 Model debugging</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../../md_source/file_operations.html">💾 File loading and saving</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../../md_source/topology.html">🌵 Topology</a></li>
@@ -55,9 +56,13 @@
 <li class="toctree-l1"><a class="reference internal" href="../../../../md_source/grid_reduction.html">👾 Grid Reduction</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../../md_source/procedural_grid.html">🕸️ Procedural Grid Expansion</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../../md_source/power_flow.html">🔥 Power flow</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/harmonics.html">🌊 Three-phase harmonics</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../../md_source/linear_analysis.html">📏 Linear analysis</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../../md_source/optimal_power_flow.html">🏁 Optimal power flow</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/sddp.html">💧🔋 Stochastic Dual Dynamic Programming (SDDP)</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../../md_source/short_circuit.html">⚡ Short-Circuit</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/protection_coordination.html">🛡️ Protection Coordination</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/protection_sequence.html">⚡ Protection Operation Sequences</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../../md_source/stochastic_power_flow.html">🎲 Stochastic power flow</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../../md_source/continuation_power_flow.html">➿ Continuation power flow</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../../md_source/sigma_analysis.html">🌘 Sigma analysis</a></li>
@@ -75,7 +80,7 @@
 <li class="toctree-l1"><a class="reference internal" href="../../../../md_source/plugins.html">🧩 Plugins</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../../md_source/license.html">📜 License</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../../md_source/data_models.html">Data Models</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../../../rst_source/api/auto/modules.html">VeraGrid</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../rst_source/api/auto/modules.html">VeraGridEngine</a></li>
 </ul>
 
         </div>
@@ -108,7 +113,7 @@
 <span class="c1"># file, You can obtain one at https://mozilla.org/MPL/2.0/.</span>
 <span class="c1"># SPDX-License-Identifier: MPL-2.0</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">__future__</span><span class="w"> </span><span class="kn">import</span> <span class="n">annotations</span>
-<span class="kn">from</span><span class="w"> </span><span class="nn">typing</span><span class="w"> </span><span class="kn">import</span> <span class="n">Tuple</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">typing</span><span class="w"> </span><span class="kn">import</span> <span class="n">TYPE_CHECKING</span><span class="p">,</span> <span class="n">Tuple</span>
 <span class="kn">import</span><span class="w"> </span><span class="nn">os.path</span>
 <span class="kn">import</span><span class="w"> </span><span class="nn">shutil</span>
 <span class="kn">import</span><span class="w"> </span><span class="nn">packaging.version</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">pkg</span>
@@ -120,21 +125,26 @@
     <span class="n">BusMode</span><span class="p">,</span>
     <span class="n">ShuntConnectionType</span><span class="p">,</span>
     <span class="n">WindingType</span><span class="p">,</span>
-    <span class="n">WindingsConnection</span><span class="p">,</span>
     <span class="n">HvdcControlType</span><span class="p">,</span>
     <span class="n">ContingencyMethod</span><span class="p">,</span>
     <span class="n">ContingencyOperationTypes</span><span class="p">,</span>
     <span class="n">BuildStatus</span><span class="p">,</span>
     <span class="n">BranchGroupTypes</span><span class="p">,</span>
     <span class="n">ConverterControlType</span><span class="p">,</span>
-    <span class="n">GeneratorControlMode</span>
+    <span class="n">GeneratorControlMode</span><span class="p">,</span>
+    <span class="n">BatteryDispatchMode</span><span class="p">,</span>
+    <span class="n">RemedialActionPropertyEnum</span><span class="p">,</span>
+    <span class="n">ShuntFilterLayout</span><span class="p">,</span>
+    <span class="n">ShuntFilterInput</span><span class="p">,</span>
 <span class="p">)</span>
-<span class="n">GSLV_RECOMMENDED_VERSION</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">"0.9.3"</span>
-<span class="n">GSLV_VERSION</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s1">''</span>
+<span class="n">GSLV_MINIMUM_VERSION</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">&quot;2.0.0&quot;</span>
+<span class="n">GSLV_RECOMMENDED_VERSION</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="n">GSLV_MINIMUM_VERSION</span>
+<span class="n">GSLV_VERSION</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s1">&#39;&#39;</span>
 <span class="n">GSLV_AVAILABLE</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">False</span>
+<span class="n">GSLV_UNAVAILABLE_REASON</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">&quot;&quot;</span>
 
 <span class="c1"># pygslv exports its statically linked HiGHS symbols globally; if it loads before</span>
-<span class="c1"># highspy, the highspy solver resolves against pygslv's HiGHS and segfaults mid-solve.</span>
+<span class="c1"># highspy, the highspy solver resolves against pygslv&#39;s HiGHS and segfaults mid-solve.</span>
 <span class="c1"># Loading highspy first pins the correct symbols. Missing highspy is fine: the except</span>
 <span class="c1"># below only shields the import order, nothing else uses this module reference.</span>
 <span class="c1"># try:</span>
@@ -142,131 +152,163 @@
 <span class="c1"># except ImportError:</span>
 <span class="c1">#     _highspy_loaded_before_pygslv = None</span>
 
+<span class="k">if</span> <span class="n">TYPE_CHECKING</span><span class="p">:</span>
+    <span class="kn">import</span><span class="w"> </span><span class="nn">pygslv</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">pg</span>
+<span class="k">else</span><span class="p">:</span>
+    <span class="n">pg</span> <span class="o">=</span> <span class="kc">None</span>  <span class="c1"># initialized below when pygslv is installed and licensed</span>
+
 <span class="k">try</span><span class="p">:</span>
     <span class="kn">import</span><span class="w"> </span><span class="nn">pygslv</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">pg</span>
-    <span class="c1"># The wrapper owns the license discovery logic, so activation is centralized here.</span>
-    <span class="n">pg</span><span class="o">.</span><span class="n">search_license_and_activate</span><span class="p">(</span><span class="n">verbose</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
-
-    <span class="c1"># The API exposes license state after activation. The rest of the code only</span>
-    <span class="c1"># needs one explicit availability flag to decide whether to dispatch to GSLV.</span>
-    <span class="k">if</span> <span class="ow">not</span> <span class="n">pg</span><span class="o">.</span><span class="n">isLicensed</span><span class="p">():</span>
-        <span class="n">GSLV_AVAILABLE</span> <span class="o">=</span> <span class="kc">False</span>
+    <span class="c1"># Optional pygslv is not necessarily upgraded with VeraGrid; an old licensed version</span>
+    <span class="c1"># can still lack required enums (for example BatteryDispatchMode in 0.9.4).</span>
+    <span class="c1"># Check the minimum before activation or touching those symbols so GUI startup survives.</span>
+    <span class="n">GSLV_VERSION</span> <span class="o">=</span> <span class="n">pg</span><span class="o">.</span><span class="n">get_version</span><span class="p">()</span>
+    <span class="k">if</span> <span class="n">pkg</span><span class="o">.</span><span class="n">parse</span><span class="p">(</span><span class="n">GSLV_VERSION</span><span class="p">)</span> <span class="o">&lt;</span> <span class="n">pkg</span><span class="o">.</span><span class="n">parse</span><span class="p">(</span><span class="n">GSLV_MINIMUM_VERSION</span><span class="p">):</span>
+        <span class="n">GSLV_UNAVAILABLE_REASON</span> <span class="o">=</span> <span class="p">(</span>
+            <span class="sa">f</span><span class="s2">&quot;installed pygslv </span><span class="si">{</span><span class="n">GSLV_VERSION</span><span class="si">}</span><span class="s2">; this VeraGrid requires pygslv &gt;= </span><span class="si">{</span><span class="n">GSLV_MINIMUM_VERSION</span><span class="si">}</span><span class="s2">. &quot;</span>
+            <span class="s2">&quot;Upgrade pygslv in this Python environment and restart VeraGrid&quot;</span>
+        <span class="p">)</span>
     <span class="k">else</span><span class="p">:</span>
-        <span class="n">GSLV_AVAILABLE</span> <span class="o">=</span> <span class="kc">True</span>
-        <span class="n">GSLV_VERSION</span> <span class="o">=</span> <span class="n">pg</span><span class="o">.</span><span class="n">get_version</span><span class="p">()</span>
+        <span class="c1"># The wrapper owns license discovery; only licensed, complete APIs are usable.</span>
+        <span class="n">pg</span><span class="o">.</span><span class="n">search_license_and_activate</span><span class="p">(</span><span class="n">verbose</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">pg</span><span class="o">.</span><span class="n">isLicensed</span><span class="p">():</span>
+            <span class="n">build_status_dict</span> <span class="o">=</span> <span class="p">{</span>
+                <span class="n">BuildStatus</span><span class="o">.</span><span class="n">Planned</span><span class="p">:</span> <span class="n">pg</span><span class="o">.</span><span class="n">BuildStatus</span><span class="o">.</span><span class="n">Planned</span><span class="p">,</span>
+                <span class="n">BuildStatus</span><span class="o">.</span><span class="n">Commissioned</span><span class="p">:</span> <span class="n">pg</span><span class="o">.</span><span class="n">BuildStatus</span><span class="o">.</span><span class="n">Commissioned</span><span class="p">,</span>
+                <span class="n">BuildStatus</span><span class="o">.</span><span class="n">Candidate</span><span class="p">:</span> <span class="n">pg</span><span class="o">.</span><span class="n">BuildStatus</span><span class="o">.</span><span class="n">Candidate</span><span class="p">,</span>
+                <span class="n">BuildStatus</span><span class="o">.</span><span class="n">Decommissioned</span><span class="p">:</span> <span class="n">pg</span><span class="o">.</span><span class="n">BuildStatus</span><span class="o">.</span><span class="n">Decommissioned</span><span class="p">,</span>
+                <span class="n">BuildStatus</span><span class="o">.</span><span class="n">PlannedDecommission</span><span class="p">:</span> <span class="n">pg</span><span class="o">.</span><span class="n">BuildStatus</span><span class="o">.</span><span class="n">PlannedDecommission</span><span class="p">,</span>
+            <span class="p">}</span>
 
-    <span class="k">if</span> <span class="n">GSLV_AVAILABLE</span><span class="p">:</span>
-        <span class="k">if</span> <span class="n">pkg</span><span class="o">.</span><span class="n">parse</span><span class="p">(</span><span class="n">GSLV_VERSION</span><span class="p">)</span> <span class="o">&lt;</span> <span class="n">pkg</span><span class="o">.</span><span class="n">parse</span><span class="p">(</span><span class="n">GSLV_RECOMMENDED_VERSION</span><span class="p">):</span>
-            <span class="n">warnings</span><span class="o">.</span><span class="n">warn</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Recommended version for GSLV is </span><span class="si">{</span><span class="n">GSLV_RECOMMENDED_VERSION</span><span class="si">}</span><span class="s2"> "</span>
-                          <span class="sa">f</span><span class="s2">"instead of </span><span class="si">{</span><span class="n">GSLV_VERSION</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+            <span class="n">tap_module_control_mode_dict</span> <span class="o">=</span> <span class="p">{</span>
+                <span class="n">TapModuleControl</span><span class="o">.</span><span class="n">fixed</span><span class="p">:</span> <span class="n">pg</span><span class="o">.</span><span class="n">TapModuleControl</span><span class="o">.</span><span class="n">fixed</span><span class="p">,</span>
+                <span class="n">TapModuleControl</span><span class="o">.</span><span class="n">Qf</span><span class="p">:</span> <span class="n">pg</span><span class="o">.</span><span class="n">TapModuleControl</span><span class="o">.</span><span class="n">Qf</span><span class="p">,</span>
+                <span class="n">TapModuleControl</span><span class="o">.</span><span class="n">Qt</span><span class="p">:</span> <span class="n">pg</span><span class="o">.</span><span class="n">TapModuleControl</span><span class="o">.</span><span class="n">Qt</span><span class="p">,</span>
+                <span class="n">TapModuleControl</span><span class="o">.</span><span class="n">Vm</span><span class="p">:</span> <span class="n">pg</span><span class="o">.</span><span class="n">TapModuleControl</span><span class="o">.</span><span class="n">Vm</span><span class="p">,</span>
+            <span class="p">}</span>
 
-    <span class="n">build_status_dict</span> <span class="o">=</span> <span class="p">{</span>
-        <span class="n">BuildStatus</span><span class="o">.</span><span class="n">Planned</span><span class="p">:</span> <span class="n">pg</span><span class="o">.</span><span class="n">BuildStatus</span><span class="o">.</span><span class="n">Planned</span><span class="p">,</span>
-        <span class="n">BuildStatus</span><span class="o">.</span><span class="n">Commissioned</span><span class="p">:</span> <span class="n">pg</span><span class="o">.</span><span class="n">BuildStatus</span><span class="o">.</span><span class="n">Commissioned</span><span class="p">,</span>
-        <span class="n">BuildStatus</span><span class="o">.</span><span class="n">Candidate</span><span class="p">:</span> <span class="n">pg</span><span class="o">.</span><span class="n">BuildStatus</span><span class="o">.</span><span class="n">Candidate</span><span class="p">,</span>
-        <span class="n">BuildStatus</span><span class="o">.</span><span class="n">Decommissioned</span><span class="p">:</span> <span class="n">pg</span><span class="o">.</span><span class="n">BuildStatus</span><span class="o">.</span><span class="n">Decommissioned</span><span class="p">,</span>
-        <span class="n">BuildStatus</span><span class="o">.</span><span class="n">PlannedDecommission</span><span class="p">:</span> <span class="n">pg</span><span class="o">.</span><span class="n">BuildStatus</span><span class="o">.</span><span class="n">PlannedDecommission</span><span class="p">,</span>
-    <span class="p">}</span>
+            <span class="n">tap_phase_control_mode_dict</span> <span class="o">=</span> <span class="p">{</span>
+                <span class="n">TapPhaseControl</span><span class="o">.</span><span class="n">fixed</span><span class="p">:</span> <span class="n">pg</span><span class="o">.</span><span class="n">TapPhaseControl</span><span class="o">.</span><span class="n">fixed</span><span class="p">,</span>
+                <span class="n">TapPhaseControl</span><span class="o">.</span><span class="n">Pf</span><span class="p">:</span> <span class="n">pg</span><span class="o">.</span><span class="n">TapPhaseControl</span><span class="o">.</span><span class="n">Pf</span><span class="p">,</span>
+                <span class="n">TapPhaseControl</span><span class="o">.</span><span class="n">Pt</span><span class="p">:</span> <span class="n">pg</span><span class="o">.</span><span class="n">TapPhaseControl</span><span class="o">.</span><span class="n">Pt</span><span class="p">,</span>
+            <span class="p">}</span>
 
-    <span class="n">tap_module_control_mode_dict</span> <span class="o">=</span> <span class="p">{</span>
-        <span class="n">TapModuleControl</span><span class="o">.</span><span class="n">fixed</span><span class="p">:</span> <span class="n">pg</span><span class="o">.</span><span class="n">TapModuleControl</span><span class="o">.</span><span class="n">fixed</span><span class="p">,</span>
-        <span class="n">TapModuleControl</span><span class="o">.</span><span class="n">Qf</span><span class="p">:</span> <span class="n">pg</span><span class="o">.</span><span class="n">TapModuleControl</span><span class="o">.</span><span class="n">Qf</span><span class="p">,</span>
-        <span class="n">TapModuleControl</span><span class="o">.</span><span class="n">Qt</span><span class="p">:</span> <span class="n">pg</span><span class="o">.</span><span class="n">TapModuleControl</span><span class="o">.</span><span class="n">Qt</span><span class="p">,</span>
-        <span class="n">TapModuleControl</span><span class="o">.</span><span class="n">Vm</span><span class="p">:</span> <span class="n">pg</span><span class="o">.</span><span class="n">TapModuleControl</span><span class="o">.</span><span class="n">Vm</span><span class="p">,</span>
-    <span class="p">}</span>
+            <span class="n">generator_control_mode_dict</span> <span class="o">=</span> <span class="p">{</span>
+                <span class="n">GeneratorControlMode</span><span class="o">.</span><span class="n">Q</span><span class="p">:</span> <span class="n">pg</span><span class="o">.</span><span class="n">GeneratorControlMode</span><span class="o">.</span><span class="n">Q</span><span class="p">,</span>
+                <span class="n">GeneratorControlMode</span><span class="o">.</span><span class="n">V</span><span class="p">:</span> <span class="n">pg</span><span class="o">.</span><span class="n">GeneratorControlMode</span><span class="o">.</span><span class="n">V</span><span class="p">,</span>
+                <span class="n">GeneratorControlMode</span><span class="o">.</span><span class="n">QVDroop</span><span class="p">:</span> <span class="n">pg</span><span class="o">.</span><span class="n">GeneratorControlMode</span><span class="o">.</span><span class="n">QVDroop</span><span class="p">,</span>
+            <span class="p">}</span>
 
-    <span class="n">tap_phase_control_mode_dict</span> <span class="o">=</span> <span class="p">{</span>
-        <span class="n">TapPhaseControl</span><span class="o">.</span><span class="n">fixed</span><span class="p">:</span> <span class="n">pg</span><span class="o">.</span><span class="n">TapPhaseControl</span><span class="o">.</span><span class="n">fixed</span><span class="p">,</span>
-        <span class="n">TapPhaseControl</span><span class="o">.</span><span class="n">Pf</span><span class="p">:</span> <span class="n">pg</span><span class="o">.</span><span class="n">TapPhaseControl</span><span class="o">.</span><span class="n">Pf</span><span class="p">,</span>
-        <span class="n">TapPhaseControl</span><span class="o">.</span><span class="n">Pt</span><span class="p">:</span> <span class="n">pg</span><span class="o">.</span><span class="n">TapPhaseControl</span><span class="o">.</span><span class="n">Pt</span><span class="p">,</span>
-    <span class="p">}</span>
+            <span class="n">battery_dispatch_mode_dict</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="n">BatteryDispatchMode</span><span class="p">,</span> <span class="n">pg</span><span class="o">.</span><span class="n">BatteryDispatchMode</span><span class="p">]</span> <span class="o">=</span> <span class="p">{</span>
+                <span class="n">BatteryDispatchMode</span><span class="o">.</span><span class="n">Grid</span><span class="p">:</span> <span class="n">pg</span><span class="o">.</span><span class="n">BatteryDispatchMode</span><span class="o">.</span><span class="n">Grid</span><span class="p">,</span>
+                <span class="n">BatteryDispatchMode</span><span class="o">.</span><span class="n">PlantChargeGridDischarge</span><span class="p">:</span> <span class="n">pg</span><span class="o">.</span><span class="n">BatteryDispatchMode</span><span class="o">.</span><span class="n">PlantChargeGridDischarge</span><span class="p">,</span>
+                <span class="n">BatteryDispatchMode</span><span class="o">.</span><span class="n">PlantChargeAndDisCharge</span><span class="p">:</span> <span class="n">pg</span><span class="o">.</span><span class="n">BatteryDispatchMode</span><span class="o">.</span><span class="n">PlantChargeAndDisCharge</span><span class="p">,</span>
+            <span class="p">}</span>
 
-    <span class="n">generator_control_mode_dict</span> <span class="o">=</span> <span class="p">{</span>
-        <span class="n">GeneratorControlMode</span><span class="o">.</span><span class="n">Q</span><span class="p">:</span> <span class="n">pg</span><span class="o">.</span><span class="n">GeneratorControlMode</span><span class="o">.</span><span class="n">Q</span><span class="p">,</span>
-        <span class="n">GeneratorControlMode</span><span class="o">.</span><span class="n">V</span><span class="p">:</span> <span class="n">pg</span><span class="o">.</span><span class="n">GeneratorControlMode</span><span class="o">.</span><span class="n">V</span><span class="p">,</span>
-        <span class="n">GeneratorControlMode</span><span class="o">.</span><span class="n">QVDroop</span><span class="p">:</span> <span class="n">pg</span><span class="o">.</span><span class="n">GeneratorControlMode</span><span class="o">.</span><span class="n">QVDroop</span><span class="p">,</span>
-    <span class="p">}</span>
+            <span class="n">remedial_action_property_dict</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="n">RemedialActionPropertyEnum</span><span class="p">,</span> <span class="n">pg</span><span class="o">.</span><span class="n">RemedialActionPropertyEnum</span><span class="p">]</span> <span class="o">=</span> <span class="p">{</span>
+                <span class="n">RemedialActionPropertyEnum</span><span class="o">.</span><span class="n">Vmin</span><span class="p">:</span> <span class="n">pg</span><span class="o">.</span><span class="n">RemedialActionPropertyEnum</span><span class="o">.</span><span class="n">Vmin</span><span class="p">,</span>
+                <span class="n">RemedialActionPropertyEnum</span><span class="o">.</span><span class="n">Vmax</span><span class="p">:</span> <span class="n">pg</span><span class="o">.</span><span class="n">RemedialActionPropertyEnum</span><span class="o">.</span><span class="n">Vmax</span><span class="p">,</span>
+                <span class="n">RemedialActionPropertyEnum</span><span class="o">.</span><span class="n">Loading</span><span class="p">:</span> <span class="n">pg</span><span class="o">.</span><span class="n">RemedialActionPropertyEnum</span><span class="o">.</span><span class="n">Loading</span><span class="p">,</span>
+                <span class="n">RemedialActionPropertyEnum</span><span class="o">.</span><span class="n">ContingencyLoading</span><span class="p">:</span> <span class="n">pg</span><span class="o">.</span><span class="n">RemedialActionPropertyEnum</span><span class="o">.</span><span class="n">ContingencyLoading</span><span class="p">,</span>
+            <span class="p">}</span>
 
-    <span class="n">hvdc_control_mode_dict</span> <span class="o">=</span> <span class="p">{</span>
-        <span class="n">HvdcControlType</span><span class="o">.</span><span class="n">type_0_free</span><span class="p">:</span> <span class="n">pg</span><span class="o">.</span><span class="n">HvdcControlType</span><span class="o">.</span><span class="n">type_0_free</span><span class="p">,</span>
-        <span class="n">HvdcControlType</span><span class="o">.</span><span class="n">type_1_Pset</span><span class="p">:</span> <span class="n">pg</span><span class="o">.</span><span class="n">HvdcControlType</span><span class="o">.</span><span class="n">type_1_Pset</span><span class="p">,</span>
-    <span class="p">}</span>
+            <span class="n">hvdc_control_mode_dict</span> <span class="o">=</span> <span class="p">{</span>
+                <span class="n">HvdcControlType</span><span class="o">.</span><span class="n">type_0_free</span><span class="p">:</span> <span class="n">pg</span><span class="o">.</span><span class="n">HvdcControlType</span><span class="o">.</span><span class="n">type_0_free</span><span class="p">,</span>
+                <span class="n">HvdcControlType</span><span class="o">.</span><span class="n">type_1_Pset</span><span class="p">:</span> <span class="n">pg</span><span class="o">.</span><span class="n">HvdcControlType</span><span class="o">.</span><span class="n">type_1_Pset</span><span class="p">,</span>
+            <span class="p">}</span>
 
-    <span class="n">group_type_dict</span> <span class="o">=</span> <span class="p">{</span>
-        <span class="n">BranchGroupTypes</span><span class="o">.</span><span class="n">GenericGroup</span><span class="p">:</span> <span class="n">pg</span><span class="o">.</span><span class="n">BranchGroupTypes</span><span class="o">.</span><span class="n">GenericGroup</span><span class="p">,</span>
-        <span class="n">BranchGroupTypes</span><span class="o">.</span><span class="n">TransformerGroup</span><span class="p">:</span> <span class="n">pg</span><span class="o">.</span><span class="n">BranchGroupTypes</span><span class="o">.</span><span class="n">TransformerGroup</span><span class="p">,</span>
-        <span class="n">BranchGroupTypes</span><span class="o">.</span><span class="n">LineSegmentsGroup</span><span class="p">:</span> <span class="n">pg</span><span class="o">.</span><span class="n">BranchGroupTypes</span><span class="o">.</span><span class="n">LineSegmentsGroup</span><span class="p">,</span>
-    <span class="p">}</span>
+            <span class="n">group_type_dict</span> <span class="o">=</span> <span class="p">{</span>
+                <span class="n">BranchGroupTypes</span><span class="o">.</span><span class="n">GenericGroup</span><span class="p">:</span> <span class="n">pg</span><span class="o">.</span><span class="n">BranchGroupTypes</span><span class="o">.</span><span class="n">GenericGroup</span><span class="p">,</span>
+                <span class="n">BranchGroupTypes</span><span class="o">.</span><span class="n">TransformerGroup</span><span class="p">:</span> <span class="n">pg</span><span class="o">.</span><span class="n">BranchGroupTypes</span><span class="o">.</span><span class="n">TransformerGroup</span><span class="p">,</span>
+                <span class="n">BranchGroupTypes</span><span class="o">.</span><span class="n">LineSegmentsGroup</span><span class="p">:</span> <span class="n">pg</span><span class="o">.</span><span class="n">BranchGroupTypes</span><span class="o">.</span><span class="n">LineSegmentsGroup</span><span class="p">,</span>
+            <span class="p">}</span>
 
-    <span class="n">contingency_ops_type_dict</span> <span class="o">=</span> <span class="p">{</span>
-        <span class="n">ContingencyOperationTypes</span><span class="o">.</span><span class="n">Active</span><span class="p">:</span> <span class="n">pg</span><span class="o">.</span><span class="n">ContingencyOperationTypes</span><span class="o">.</span><span class="n">Active</span><span class="p">,</span>
-        <span class="n">ContingencyOperationTypes</span><span class="o">.</span><span class="n">PowerPercentage</span><span class="p">:</span> <span class="n">pg</span><span class="o">.</span><span class="n">ContingencyOperationTypes</span><span class="o">.</span><span class="n">PowerPercentage</span><span class="p">,</span>
-    <span class="p">}</span>
+            <span class="n">contingency_ops_type_dict</span> <span class="o">=</span> <span class="p">{</span>
+                <span class="n">ContingencyOperationTypes</span><span class="o">.</span><span class="n">Active</span><span class="p">:</span> <span class="n">pg</span><span class="o">.</span><span class="n">ContingencyOperationTypes</span><span class="o">.</span><span class="n">Active</span><span class="p">,</span>
+                <span class="n">ContingencyOperationTypes</span><span class="o">.</span><span class="n">PowerPercentage</span><span class="p">:</span> <span class="n">pg</span><span class="o">.</span><span class="n">ContingencyOperationTypes</span><span class="o">.</span><span class="n">PowerPercentage</span><span class="p">,</span>
+            <span class="p">}</span>
 
-    <span class="n">contingency_method_dict</span> <span class="o">=</span> <span class="p">{</span>
-        <span class="n">ContingencyMethod</span><span class="o">.</span><span class="n">Linear</span><span class="p">:</span> <span class="n">pg</span><span class="o">.</span><span class="n">ContingencyMethod</span><span class="o">.</span><span class="n">PTDF</span><span class="p">,</span>
-        <span class="n">ContingencyMethod</span><span class="o">.</span><span class="n">PowerFlow</span><span class="p">:</span> <span class="n">pg</span><span class="o">.</span><span class="n">ContingencyMethod</span><span class="o">.</span><span class="n">PowerFlow</span><span class="p">,</span>
-        <span class="n">ContingencyMethod</span><span class="o">.</span><span class="n">HELM</span><span class="p">:</span> <span class="n">pg</span><span class="o">.</span><span class="n">ContingencyMethod</span><span class="o">.</span><span class="n">HELM</span><span class="p">,</span>
-    <span class="p">}</span>
+            <span class="n">contingency_method_dict</span> <span class="o">=</span> <span class="p">{</span>
+                <span class="n">ContingencyMethod</span><span class="o">.</span><span class="n">Linear</span><span class="p">:</span> <span class="n">pg</span><span class="o">.</span><span class="n">ContingencyMethod</span><span class="o">.</span><span class="n">PTDF</span><span class="p">,</span>
+                <span class="n">ContingencyMethod</span><span class="o">.</span><span class="n">PowerFlow</span><span class="p">:</span> <span class="n">pg</span><span class="o">.</span><span class="n">ContingencyMethod</span><span class="o">.</span><span class="n">PowerFlow</span><span class="p">,</span>
+                <span class="n">ContingencyMethod</span><span class="o">.</span><span class="n">HELM</span><span class="p">:</span> <span class="n">pg</span><span class="o">.</span><span class="n">ContingencyMethod</span><span class="o">.</span><span class="n">HELM</span><span class="p">,</span>
+            <span class="p">}</span>
 
-    <span class="n">converter_control_type_dict</span> <span class="o">=</span> <span class="p">{</span>
-        <span class="n">ConverterControlType</span><span class="o">.</span><span class="n">Vm_dc</span><span class="p">:</span> <span class="n">pg</span><span class="o">.</span><span class="n">ConverterControlType</span><span class="o">.</span><span class="n">Vm_dc</span><span class="p">,</span>
-        <span class="n">ConverterControlType</span><span class="o">.</span><span class="n">Vm_ac</span><span class="p">:</span> <span class="n">pg</span><span class="o">.</span><span class="n">ConverterControlType</span><span class="o">.</span><span class="n">Vm_ac</span><span class="p">,</span>
-        <span class="n">ConverterControlType</span><span class="o">.</span><span class="n">Va_ac</span><span class="p">:</span> <span class="n">pg</span><span class="o">.</span><span class="n">ConverterControlType</span><span class="o">.</span><span class="n">Va_ac</span><span class="p">,</span>
-        <span class="n">ConverterControlType</span><span class="o">.</span><span class="n">Qac</span><span class="p">:</span> <span class="n">pg</span><span class="o">.</span><span class="n">ConverterControlType</span><span class="o">.</span><span class="n">Q_ac</span><span class="p">,</span>
-        <span class="n">ConverterControlType</span><span class="o">.</span><span class="n">Pdc</span><span class="p">:</span> <span class="n">pg</span><span class="o">.</span><span class="n">ConverterControlType</span><span class="o">.</span><span class="n">P_dc</span><span class="p">,</span>
-        <span class="n">ConverterControlType</span><span class="o">.</span><span class="n">Pac</span><span class="p">:</span> <span class="n">pg</span><span class="o">.</span><span class="n">ConverterControlType</span><span class="o">.</span><span class="n">P_ac</span><span class="p">,</span>
-        <span class="n">ConverterControlType</span><span class="o">.</span><span class="n">Pdc_angle_droop</span><span class="p">:</span> <span class="n">pg</span><span class="o">.</span><span class="n">ConverterControlType</span><span class="o">.</span><span class="n">P_dc_angle_droop</span><span class="p">,</span>
-        <span class="n">ConverterControlType</span><span class="o">.</span><span class="n">Pdc_droop</span><span class="p">:</span> <span class="n">pg</span><span class="o">.</span><span class="n">ConverterControlType</span><span class="o">.</span><span class="n">P_dc_droop</span><span class="p">,</span>
-        <span class="n">ConverterControlType</span><span class="o">.</span><span class="n">Q_droop</span><span class="p">:</span> <span class="n">pg</span><span class="o">.</span><span class="n">ConverterControlType</span><span class="o">.</span><span class="n">Q_droop</span><span class="p">,</span>
-        <span class="n">ConverterControlType</span><span class="o">.</span><span class="n">P_droop</span><span class="p">:</span> <span class="n">pg</span><span class="o">.</span><span class="n">ConverterControlType</span><span class="o">.</span><span class="n">P_droop</span><span class="p">,</span>
-        <span class="n">ConverterControlType</span><span class="o">.</span><span class="n">Imax</span><span class="p">:</span> <span class="n">pg</span><span class="o">.</span><span class="n">ConverterControlType</span><span class="o">.</span><span class="n">Imax</span><span class="p">,</span>
-        <span class="n">ConverterControlType</span><span class="o">.</span><span class="n">Fault1</span><span class="p">:</span> <span class="n">pg</span><span class="o">.</span><span class="n">ConverterControlType</span><span class="o">.</span><span class="n">Fault1</span><span class="p">,</span>
-        <span class="n">ConverterControlType</span><span class="o">.</span><span class="n">Fault2</span><span class="p">:</span> <span class="n">pg</span><span class="o">.</span><span class="n">ConverterControlType</span><span class="o">.</span><span class="n">Fault2</span><span class="p">,</span>
-    <span class="p">}</span>
+            <span class="n">converter_control_type_dict</span> <span class="o">=</span> <span class="p">{</span>
+                <span class="n">ConverterControlType</span><span class="o">.</span><span class="n">Vm_dc</span><span class="p">:</span> <span class="n">pg</span><span class="o">.</span><span class="n">ConverterControlType</span><span class="o">.</span><span class="n">Vm_dc</span><span class="p">,</span>
+                <span class="n">ConverterControlType</span><span class="o">.</span><span class="n">Vm_ac</span><span class="p">:</span> <span class="n">pg</span><span class="o">.</span><span class="n">ConverterControlType</span><span class="o">.</span><span class="n">Vm_ac</span><span class="p">,</span>
+                <span class="n">ConverterControlType</span><span class="o">.</span><span class="n">Va_ac</span><span class="p">:</span> <span class="n">pg</span><span class="o">.</span><span class="n">ConverterControlType</span><span class="o">.</span><span class="n">Va_ac</span><span class="p">,</span>
+                <span class="n">ConverterControlType</span><span class="o">.</span><span class="n">Qac</span><span class="p">:</span> <span class="n">pg</span><span class="o">.</span><span class="n">ConverterControlType</span><span class="o">.</span><span class="n">Q_ac</span><span class="p">,</span>
+                <span class="n">ConverterControlType</span><span class="o">.</span><span class="n">Pdc</span><span class="p">:</span> <span class="n">pg</span><span class="o">.</span><span class="n">ConverterControlType</span><span class="o">.</span><span class="n">P_dc</span><span class="p">,</span>
+                <span class="n">ConverterControlType</span><span class="o">.</span><span class="n">Pac</span><span class="p">:</span> <span class="n">pg</span><span class="o">.</span><span class="n">ConverterControlType</span><span class="o">.</span><span class="n">P_ac</span><span class="p">,</span>
+                <span class="n">ConverterControlType</span><span class="o">.</span><span class="n">Pdc_angle_droop</span><span class="p">:</span> <span class="n">pg</span><span class="o">.</span><span class="n">ConverterControlType</span><span class="o">.</span><span class="n">P_dc_angle_droop</span><span class="p">,</span>
+                <span class="n">ConverterControlType</span><span class="o">.</span><span class="n">Pdc_droop</span><span class="p">:</span> <span class="n">pg</span><span class="o">.</span><span class="n">ConverterControlType</span><span class="o">.</span><span class="n">P_dc_droop</span><span class="p">,</span>
+                <span class="n">ConverterControlType</span><span class="o">.</span><span class="n">Q_droop</span><span class="p">:</span> <span class="n">pg</span><span class="o">.</span><span class="n">ConverterControlType</span><span class="o">.</span><span class="n">Q_droop</span><span class="p">,</span>
+                <span class="n">ConverterControlType</span><span class="o">.</span><span class="n">P_droop</span><span class="p">:</span> <span class="n">pg</span><span class="o">.</span><span class="n">ConverterControlType</span><span class="o">.</span><span class="n">P_droop</span><span class="p">,</span>
+                <span class="n">ConverterControlType</span><span class="o">.</span><span class="n">Imax</span><span class="p">:</span> <span class="n">pg</span><span class="o">.</span><span class="n">ConverterControlType</span><span class="o">.</span><span class="n">Imax</span><span class="p">,</span>
+                <span class="n">ConverterControlType</span><span class="o">.</span><span class="n">Fault1</span><span class="p">:</span> <span class="n">pg</span><span class="o">.</span><span class="n">ConverterControlType</span><span class="o">.</span><span class="n">Fault1</span><span class="p">,</span>
+                <span class="n">ConverterControlType</span><span class="o">.</span><span class="n">Fault2</span><span class="p">:</span> <span class="n">pg</span><span class="o">.</span><span class="n">ConverterControlType</span><span class="o">.</span><span class="n">Fault2</span><span class="p">,</span>
+            <span class="p">}</span>
 
-    <span class="n">bus_type_dict</span> <span class="o">=</span> <span class="p">{</span>
-        <span class="n">BusMode</span><span class="o">.</span><span class="n">PQ_tpe</span><span class="o">.</span><span class="n">value</span><span class="p">:</span> <span class="n">pg</span><span class="o">.</span><span class="n">BusMode</span><span class="o">.</span><span class="n">PQ</span><span class="p">,</span>
-        <span class="n">BusMode</span><span class="o">.</span><span class="n">PV_tpe</span><span class="o">.</span><span class="n">value</span><span class="p">:</span> <span class="n">pg</span><span class="o">.</span><span class="n">BusMode</span><span class="o">.</span><span class="n">PV</span><span class="p">,</span>
-        <span class="n">BusMode</span><span class="o">.</span><span class="n">Slack_tpe</span><span class="o">.</span><span class="n">value</span><span class="p">:</span> <span class="n">pg</span><span class="o">.</span><span class="n">BusMode</span><span class="o">.</span><span class="n">Slack</span><span class="p">,</span>
-        <span class="n">BusMode</span><span class="o">.</span><span class="n">P_tpe</span><span class="o">.</span><span class="n">value</span><span class="p">:</span> <span class="n">pg</span><span class="o">.</span><span class="n">BusMode</span><span class="o">.</span><span class="n">P</span><span class="p">,</span>
-        <span class="n">BusMode</span><span class="o">.</span><span class="n">PQV_tpe</span><span class="o">.</span><span class="n">value</span><span class="p">:</span> <span class="n">pg</span><span class="o">.</span><span class="n">BusMode</span><span class="o">.</span><span class="n">PQV</span><span class="p">,</span>
-    <span class="p">}</span>
+            <span class="n">bus_type_dict</span> <span class="o">=</span> <span class="p">{</span>
+                <span class="n">BusMode</span><span class="o">.</span><span class="n">PQ_tpe</span><span class="o">.</span><span class="n">value</span><span class="p">:</span> <span class="n">pg</span><span class="o">.</span><span class="n">BusMode</span><span class="o">.</span><span class="n">PQ</span><span class="p">,</span>
+                <span class="n">BusMode</span><span class="o">.</span><span class="n">PV_tpe</span><span class="o">.</span><span class="n">value</span><span class="p">:</span> <span class="n">pg</span><span class="o">.</span><span class="n">BusMode</span><span class="o">.</span><span class="n">PV</span><span class="p">,</span>
+                <span class="n">BusMode</span><span class="o">.</span><span class="n">Slack_tpe</span><span class="o">.</span><span class="n">value</span><span class="p">:</span> <span class="n">pg</span><span class="o">.</span><span class="n">BusMode</span><span class="o">.</span><span class="n">Slack</span><span class="p">,</span>
+                <span class="n">BusMode</span><span class="o">.</span><span class="n">P_tpe</span><span class="o">.</span><span class="n">value</span><span class="p">:</span> <span class="n">pg</span><span class="o">.</span><span class="n">BusMode</span><span class="o">.</span><span class="n">P</span><span class="p">,</span>
+                <span class="n">BusMode</span><span class="o">.</span><span class="n">PQV_tpe</span><span class="o">.</span><span class="n">value</span><span class="p">:</span> <span class="n">pg</span><span class="o">.</span><span class="n">BusMode</span><span class="o">.</span><span class="n">PQV</span><span class="p">,</span>
+            <span class="p">}</span>
 
-    <span class="n">shunt_connection_type_dict</span> <span class="o">=</span> <span class="p">{</span>
-        <span class="n">ShuntConnectionType</span><span class="o">.</span><span class="n">GroundedStar</span><span class="p">:</span> <span class="n">pg</span><span class="o">.</span><span class="n">ShuntConnectionType</span><span class="o">.</span><span class="n">GroundedStar</span><span class="p">,</span>
-        <span class="n">ShuntConnectionType</span><span class="o">.</span><span class="n">FloatingStar</span><span class="p">:</span> <span class="n">pg</span><span class="o">.</span><span class="n">ShuntConnectionType</span><span class="o">.</span><span class="n">FloatingStar</span><span class="p">,</span>
-        <span class="n">ShuntConnectionType</span><span class="o">.</span><span class="n">NeutralStar</span><span class="p">:</span> <span class="n">pg</span><span class="o">.</span><span class="n">ShuntConnectionType</span><span class="o">.</span><span class="n">NeutralStar</span><span class="p">,</span>
-        <span class="n">ShuntConnectionType</span><span class="o">.</span><span class="n">Delta</span><span class="p">:</span> <span class="n">pg</span><span class="o">.</span><span class="n">ShuntConnectionType</span><span class="o">.</span><span class="n">Delta</span><span class="p">,</span>
-    <span class="p">}</span>
+            <span class="n">shunt_connection_type_dict</span> <span class="o">=</span> <span class="p">{</span>
+                <span class="n">ShuntConnectionType</span><span class="o">.</span><span class="n">GroundedStar</span><span class="p">:</span> <span class="n">pg</span><span class="o">.</span><span class="n">ShuntConnectionType</span><span class="o">.</span><span class="n">GroundedStar</span><span class="p">,</span>
+                <span class="n">ShuntConnectionType</span><span class="o">.</span><span class="n">FloatingStar</span><span class="p">:</span> <span class="n">pg</span><span class="o">.</span><span class="n">ShuntConnectionType</span><span class="o">.</span><span class="n">FloatingStar</span><span class="p">,</span>
+                <span class="n">ShuntConnectionType</span><span class="o">.</span><span class="n">NeutralStar</span><span class="p">:</span> <span class="n">pg</span><span class="o">.</span><span class="n">ShuntConnectionType</span><span class="o">.</span><span class="n">NeutralStar</span><span class="p">,</span>
+                <span class="n">ShuntConnectionType</span><span class="o">.</span><span class="n">Delta</span><span class="p">:</span> <span class="n">pg</span><span class="o">.</span><span class="n">ShuntConnectionType</span><span class="o">.</span><span class="n">Delta</span><span class="p">,</span>
+            <span class="p">}</span>
 
-    <span class="n">winding_type_dict</span> <span class="o">=</span> <span class="p">{</span>
-        <span class="n">WindingType</span><span class="o">.</span><span class="n">GroundedStar</span><span class="p">:</span> <span class="n">pg</span><span class="o">.</span><span class="n">WindingType</span><span class="o">.</span><span class="n">GroundedStar</span><span class="p">,</span>
-        <span class="n">WindingType</span><span class="o">.</span><span class="n">NeutralStar</span><span class="p">:</span> <span class="n">pg</span><span class="o">.</span><span class="n">WindingType</span><span class="o">.</span><span class="n">NeutralStar</span><span class="p">,</span>
-        <span class="n">WindingType</span><span class="o">.</span><span class="n">Delta</span><span class="p">:</span> <span class="n">pg</span><span class="o">.</span><span class="n">WindingType</span><span class="o">.</span><span class="n">Delta</span><span class="p">,</span>
-        <span class="n">WindingType</span><span class="o">.</span><span class="n">GroundedZigZag</span><span class="p">:</span> <span class="n">pg</span><span class="o">.</span><span class="n">WindingType</span><span class="o">.</span><span class="n">ZigZag</span><span class="p">,</span>
-        <span class="n">WindingType</span><span class="o">.</span><span class="n">FloatingZigZag</span><span class="p">:</span> <span class="n">pg</span><span class="o">.</span><span class="n">WindingType</span><span class="o">.</span><span class="n">ZigZag</span><span class="p">,</span>
-        <span class="n">WindingType</span><span class="o">.</span><span class="n">NeutralZigZag</span><span class="p">:</span> <span class="n">pg</span><span class="o">.</span><span class="n">WindingType</span><span class="o">.</span><span class="n">ZigZag</span><span class="p">,</span>
-    <span class="p">}</span>
+            <span class="n">winding_type_dict</span> <span class="o">=</span> <span class="p">{</span>
+                <span class="n">WindingType</span><span class="o">.</span><span class="n">NeutralStar</span><span class="p">:</span> <span class="n">pg</span><span class="o">.</span><span class="n">WindingType</span><span class="o">.</span><span class="n">NeutralStar</span><span class="p">,</span>
+                <span class="n">WindingType</span><span class="o">.</span><span class="n">FloatingStar</span><span class="p">:</span> <span class="n">pg</span><span class="o">.</span><span class="n">WindingType</span><span class="o">.</span><span class="n">FloatingStar</span><span class="p">,</span>
+                <span class="n">WindingType</span><span class="o">.</span><span class="n">GroundedStar</span><span class="p">:</span> <span class="n">pg</span><span class="o">.</span><span class="n">WindingType</span><span class="o">.</span><span class="n">GroundedStar</span><span class="p">,</span>
+                <span class="n">WindingType</span><span class="o">.</span><span class="n">Delta</span><span class="p">:</span> <span class="n">pg</span><span class="o">.</span><span class="n">WindingType</span><span class="o">.</span><span class="n">Delta</span><span class="p">,</span>
+                <span class="n">WindingType</span><span class="o">.</span><span class="n">NeutralZigZag</span><span class="p">:</span> <span class="n">pg</span><span class="o">.</span><span class="n">WindingType</span><span class="o">.</span><span class="n">NeutralZigZag</span><span class="p">,</span>
+                <span class="n">WindingType</span><span class="o">.</span><span class="n">FloatingZigZag</span><span class="p">:</span> <span class="n">pg</span><span class="o">.</span><span class="n">WindingType</span><span class="o">.</span><span class="n">FloatingZigZag</span><span class="p">,</span>
+                <span class="n">WindingType</span><span class="o">.</span><span class="n">GroundedZigZag</span><span class="p">:</span> <span class="n">pg</span><span class="o">.</span><span class="n">WindingType</span><span class="o">.</span><span class="n">GroundedZigZag</span><span class="p">,</span>
+            <span class="p">}</span>
 
-    <span class="n">windings_connection_dict</span> <span class="o">=</span> <span class="p">{</span>
-        <span class="n">WindingsConnection</span><span class="o">.</span><span class="n">GG</span><span class="p">:</span> <span class="n">pg</span><span class="o">.</span><span class="n">WindingsConnection</span><span class="o">.</span><span class="n">GG</span><span class="p">,</span>
-        <span class="n">WindingsConnection</span><span class="o">.</span><span class="n">GS</span><span class="p">:</span> <span class="n">pg</span><span class="o">.</span><span class="n">WindingsConnection</span><span class="o">.</span><span class="n">GS</span><span class="p">,</span>
-        <span class="n">WindingsConnection</span><span class="o">.</span><span class="n">GD</span><span class="p">:</span> <span class="n">pg</span><span class="o">.</span><span class="n">WindingsConnection</span><span class="o">.</span><span class="n">GD</span><span class="p">,</span>
-        <span class="n">WindingsConnection</span><span class="o">.</span><span class="n">SS</span><span class="p">:</span> <span class="n">pg</span><span class="o">.</span><span class="n">WindingsConnection</span><span class="o">.</span><span class="n">SS</span><span class="p">,</span>
-        <span class="n">WindingsConnection</span><span class="o">.</span><span class="n">SD</span><span class="p">:</span> <span class="n">pg</span><span class="o">.</span><span class="n">WindingsConnection</span><span class="o">.</span><span class="n">SD</span><span class="p">,</span>
-        <span class="n">WindingsConnection</span><span class="o">.</span><span class="n">DD</span><span class="p">:</span> <span class="n">pg</span><span class="o">.</span><span class="n">WindingsConnection</span><span class="o">.</span><span class="n">DD</span><span class="p">,</span>
-    <span class="p">}</span>
+            <span class="n">shunt_filter_layout_dict</span> <span class="o">=</span> <span class="p">{</span>
+                <span class="n">ShuntFilterLayout</span><span class="o">.</span><span class="n">NoLayout</span><span class="p">:</span> <span class="n">pg</span><span class="o">.</span><span class="n">ShuntFilterLayout</span><span class="o">.</span><span class="n">NoLayout</span><span class="p">,</span>
+                <span class="n">ShuntFilterLayout</span><span class="o">.</span><span class="n">RL</span><span class="p">:</span> <span class="n">pg</span><span class="o">.</span><span class="n">ShuntFilterLayout</span><span class="o">.</span><span class="n">RL</span><span class="p">,</span>
+                <span class="n">ShuntFilterLayout</span><span class="o">.</span><span class="n">C</span><span class="p">:</span> <span class="n">pg</span><span class="o">.</span><span class="n">ShuntFilterLayout</span><span class="o">.</span><span class="n">C</span><span class="p">,</span>
+                <span class="n">ShuntFilterLayout</span><span class="o">.</span><span class="n">RLC</span><span class="p">:</span> <span class="n">pg</span><span class="o">.</span><span class="n">ShuntFilterLayout</span><span class="o">.</span><span class="n">RLC</span><span class="p">,</span>
+                <span class="n">ShuntFilterLayout</span><span class="o">.</span><span class="n">RLCRp</span><span class="p">:</span> <span class="n">pg</span><span class="o">.</span><span class="n">ShuntFilterLayout</span><span class="o">.</span><span class="n">RLCRp</span><span class="p">,</span>
+            <span class="p">}</span>
 
-<span class="k">except</span> <span class="ne">ImportError</span><span class="p">:</span>
+            <span class="n">shunt_filter_input_dict</span> <span class="o">=</span> <span class="p">{</span>
+                <span class="n">ShuntFilterInput</span><span class="o">.</span><span class="n">Design</span><span class="p">:</span> <span class="n">pg</span><span class="o">.</span><span class="n">ShuntFilterInput</span><span class="o">.</span><span class="n">Design</span><span class="p">,</span>
+                <span class="n">ShuntFilterInput</span><span class="o">.</span><span class="n">Layout</span><span class="p">:</span> <span class="n">pg</span><span class="o">.</span><span class="n">ShuntFilterInput</span><span class="o">.</span><span class="n">Layout</span><span class="p">,</span>
+            <span class="p">}</span>
+
+            <span class="n">GSLV_AVAILABLE</span> <span class="o">=</span> <span class="kc">True</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="n">GSLV_UNAVAILABLE_REASON</span> <span class="o">=</span> <span class="s2">&quot;pygslv has no valid license&quot;</span>
+
+<span class="k">except</span> <span class="ne">ModuleNotFoundError</span> <span class="k">as</span> <span class="n">error</span><span class="p">:</span>
+    <span class="k">if</span> <span class="n">error</span><span class="o">.</span><span class="n">name</span> <span class="o">==</span> <span class="s2">&quot;pygslv&quot;</span><span class="p">:</span>
+        <span class="n">GSLV_UNAVAILABLE_REASON</span> <span class="o">=</span> <span class="s2">&quot;pygslv is not installed&quot;</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="n">GSLV_UNAVAILABLE_REASON</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">&quot;pygslv dependency could not be imported: </span><span class="si">{</span><span class="n">error</span><span class="si">}</span><span class="s2">&quot;</span>
+<span class="k">except</span> <span class="p">(</span><span class="ne">ImportError</span><span class="p">,</span> <span class="ne">AttributeError</span><span class="p">,</span> <span class="ne">OSError</span><span class="p">,</span> <span class="ne">RuntimeError</span><span class="p">,</span> <span class="n">pkg</span><span class="o">.</span><span class="n">InvalidVersion</span><span class="p">)</span> <span class="k">as</span> <span class="n">error</span><span class="p">:</span>
+    <span class="n">GSLV_UNAVAILABLE_REASON</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">&quot;pygslv </span><span class="si">{</span><span class="n">GSLV_VERSION</span><span class="w"> </span><span class="ow">or</span><span class="w"> </span><span class="s1">&#39;unknown version&#39;</span><span class="si">}</span><span class="s2"> could not initialize: </span><span class="si">{</span><span class="n">error</span><span class="si">}</span><span class="s2">&quot;</span>
+
+<span class="k">if</span> <span class="ow">not</span> <span class="n">GSLV_AVAILABLE</span> <span class="ow">and</span> <span class="ow">not</span> <span class="n">TYPE_CHECKING</span><span class="p">:</span>
+    <span class="c1"># Clear partially built mappings as well as the module to prevent accidental dispatch.</span>
     <span class="n">pg</span> <span class="o">=</span> <span class="kc">None</span>
-    <span class="n">GSLV_AVAILABLE</span> <span class="o">=</span> <span class="kc">False</span>
-    <span class="n">GSLV_VERSION</span> <span class="o">=</span> <span class="s1">''</span>
-
     <span class="n">build_status_dict</span> <span class="o">=</span> <span class="nb">dict</span><span class="p">()</span>
     <span class="n">tap_module_control_mode_dict</span> <span class="o">=</span> <span class="nb">dict</span><span class="p">()</span>
     <span class="n">tap_phase_control_mode_dict</span> <span class="o">=</span> <span class="nb">dict</span><span class="p">()</span>
     <span class="n">generator_control_mode_dict</span> <span class="o">=</span> <span class="nb">dict</span><span class="p">()</span>
+    <span class="n">battery_dispatch_mode_dict</span> <span class="o">=</span> <span class="nb">dict</span><span class="p">()</span>
+    <span class="n">remedial_action_property_dict</span> <span class="o">=</span> <span class="nb">dict</span><span class="p">()</span>
     <span class="n">hvdc_control_mode_dict</span> <span class="o">=</span> <span class="nb">dict</span><span class="p">()</span>
     <span class="n">group_type_dict</span> <span class="o">=</span> <span class="nb">dict</span><span class="p">()</span>
     <span class="n">contingency_ops_type_dict</span> <span class="o">=</span> <span class="nb">dict</span><span class="p">()</span>
@@ -275,23 +317,31 @@
     <span class="n">bus_type_dict</span> <span class="o">=</span> <span class="nb">dict</span><span class="p">()</span>
     <span class="n">shunt_connection_type_dict</span> <span class="o">=</span> <span class="nb">dict</span><span class="p">()</span>
     <span class="n">winding_type_dict</span> <span class="o">=</span> <span class="nb">dict</span><span class="p">()</span>
-    <span class="n">windings_connection_dict</span> <span class="o">=</span> <span class="nb">dict</span><span class="p">()</span>
+    <span class="n">shunt_filter_layout_dict</span> <span class="o">=</span> <span class="nb">dict</span><span class="p">()</span>
+    <span class="n">shunt_filter_input_dict</span> <span class="o">=</span> <span class="nb">dict</span><span class="p">()</span>
+
+    <span class="k">if</span> <span class="n">GSLV_UNAVAILABLE_REASON</span> <span class="o">!=</span> <span class="s2">&quot;pygslv is not installed&quot;</span><span class="p">:</span>
+        <span class="n">warnings</span><span class="o">.</span><span class="n">warn</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;GSLV disabled: </span><span class="si">{</span><span class="n">GSLV_UNAVAILABLE_REASON</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">,</span> <span class="n">stacklevel</span><span class="o">=</span><span class="mi">2</span><span class="p">)</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="k">pass</span>
+<span class="k">else</span><span class="p">:</span>
+    <span class="k">pass</span>
 
 
 <div class="viewcode-block" id="install_gslv_license">
 <a class="viewcode-back" href="../../../../rst_source/api/auto/VeraGridEngine.Compilers.Gslv.html#VeraGridEngine.Compilers.Gslv.activation.install_gslv_license">[docs]</a>
 <span class="k">def</span><span class="w"> </span><span class="nf">install_gslv_license</span><span class="p">(</span><span class="n">fname</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Tuple</span><span class="p">[</span><span class="nb">bool</span><span class="p">,</span> <span class="nb">str</span><span class="p">]:</span>
-<span class="w">    </span><span class="sd">"""</span>
-<span class="sd">    Copy one GSLV license file into VeraGrid's managed folder.</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">    Copy one GSLV license file into VeraGrid&#39;s managed folder.</span>
 
 <span class="sd">    :param fname: Source license file path.</span>
 <span class="sd">    :return: Success flag and status message.</span>
-<span class="sd">    """</span>
+<span class="sd">    &quot;&quot;&quot;</span>
 
     <span class="k">if</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">exists</span><span class="p">(</span><span class="n">fname</span><span class="p">):</span>
-        <span class="c1"># The license must live inside VeraGrid's managed folder so the wrapper</span>
+        <span class="c1"># The license must live inside VeraGrid&#39;s managed folder so the wrapper</span>
         <span class="c1"># can discover it consistently on later runs.</span>
-        <span class="n">folder</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="nb">str</span><span class="p">(</span><span class="n">Path</span><span class="o">.</span><span class="n">home</span><span class="p">()),</span> <span class="s1">'.VeraGrid'</span><span class="p">)</span>
+        <span class="n">folder</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="nb">str</span><span class="p">(</span><span class="n">Path</span><span class="o">.</span><span class="n">home</span><span class="p">()),</span> <span class="s1">&#39;.VeraGrid&#39;</span><span class="p">)</span>
         <span class="k">if</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">exists</span><span class="p">(</span><span class="n">folder</span><span class="p">):</span>
             <span class="k">pass</span>
         <span class="k">else</span><span class="p">:</span>
@@ -300,9 +350,9 @@
         <span class="n">name</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">basename</span><span class="p">(</span><span class="n">fname</span><span class="p">)</span>
         <span class="n">dst</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">folder</span><span class="p">,</span> <span class="n">name</span><span class="p">)</span>
         <span class="n">shutil</span><span class="o">.</span><span class="n">copyfile</span><span class="p">(</span><span class="n">fname</span><span class="p">,</span> <span class="n">dst</span><span class="p">)</span>
-        <span class="k">return</span> <span class="kc">True</span><span class="p">,</span> <span class="s2">"License installed!"</span>
+        <span class="k">return</span> <span class="kc">True</span><span class="p">,</span> <span class="s2">&quot;License installed!&quot;</span>
     <span class="k">else</span><span class="p">:</span>
-        <span class="k">return</span> <span class="kc">False</span><span class="p">,</span> <span class="s2">"The file does not exists :("</span></div>
+        <span class="k">return</span> <span class="kc">False</span><span class="p">,</span> <span class="s2">&quot;The file does not exists :(&quot;</span></div>
 
 </pre></div>
 

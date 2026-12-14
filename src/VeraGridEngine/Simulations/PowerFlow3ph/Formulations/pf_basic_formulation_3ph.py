@@ -16,8 +16,7 @@ from VeraGridEngine.Simulations.PowerFlow.NumericalMethods.common_functions impo
     compute_fx_error, power_flow_post_process_nonlinear_3ph, floating_star_currents, floating_star_powers,
     asynchronous_gen_currents, asynchronous_impedance, active_power_mismatch, solve_slip
 )
-from VeraGridEngine.Simulations.PowerFlow.NumericalMethods.discrete_controls import (control_q_inside_method,
-                                                                                     compute_slack_distribution)
+from VeraGridEngine.Simulations.PowerFlow.NumericalMethods.discrete_controls import compute_slack_distribution
 from VeraGridEngine.Simulations.PowerFlow.Formulations.pf_formulation_template import PfFormulationTemplate
 from VeraGridEngine.Simulations.PowerFlow.NumericalMethods.common_functions import (compute_current,
                                                                                     compute_power,
@@ -26,8 +25,8 @@ from VeraGridEngine.Simulations.PowerFlow.NumericalMethods.common_functions impo
                                                                                     fortescue_012_to_abc)
 from VeraGridEngine.Topology.simulation_indices import compile_types
 from VeraGridEngine.basic_structures import Vec, IntVec, CxVec, CxMat, BoolVec, Logger
-from VeraGridEngine.Utils.Sparse.csc2 import CSC, scipy_to_mat
-from VeraGridEngine.enumerations import BusMode, WindingType, GeneratorType, ShuntConnectionType
+from VeraGridEngine.Utils.Sparse.csc2 import CscTuple, csc_empty, csc_resize, scipy_to_mat
+from VeraGridEngine.enumerations import BusMode, WindingType, GeneratorType, GeneratorControlMode, ShuntConnectionType
 from VeraGridEngine.Simulations.PowerFlow3ph.Formulations.positive_sequence_control import PositiveSequenceControl
 from VeraGridEngine.Simulations.PowerFlow3ph.Formulations.common_mode_control import CommonModeControl
 
@@ -241,7 +240,7 @@ def pack_J_Ibus_csc(
         Ifloating: CxVec,
         source_dVa: np.ndarray,
         source_dVm: np.ndarray,
-        scale: float) -> CSC:
+        scale: float) -> CscTuple:
     """Pack the complex current derivatives into the real solver Jacobian.
 
     Columns follow ``[angle(idx_dtheta), magnitude(idx_dVm)]``. Rows follow
@@ -298,8 +297,7 @@ def pack_J_Ibus_csc(
 
     nj = len(idx_dtheta) + len(idx_dVm)
     nnz_estimate = 5 * len(dI_dVm_x)
-    # Numba jitclass constructors do not accept keyword arguments.
-    J = CSC(
+    _, _, J_indices, J_indptr, J_data = csc_empty(
         nj,
         nj,
         nnz_estimate,
@@ -311,7 +309,7 @@ def pack_J_Ibus_csc(
     # nonzeros in J
     nnz = 0
     p = 0
-    J.indptr[p] = nnz
+    J_indptr[p] = nnz
 
     # J1 and J3 -----------------------------------------------------------------------------------------
     for j in idx_dtheta:  # columns
@@ -321,9 +319,10 @@ def pack_J_Ibus_csc(
             i = Yi[k]
             ii = lookup_dP[i]
 
-            if idx_dtheta[ii] == i:
-                J.data[nnz] = dI_dVa_x[k].real
-                J.indices[nnz] = ii
+            # The lookup marks unselected rows with -1; an empty selection has no element to compare.
+            if ii > -1 and idx_dtheta[ii] == i:
+                J_data[nnz] = dI_dVa_x[k].real
+                J_indices[nnz] = ii
                 nnz += 1
 
         # J3
@@ -331,13 +330,14 @@ def pack_J_Ibus_csc(
             i = Yi[k]
             ii = lookup_dQ[i]
 
-            if idx_dQ[ii] == i:
-                J.data[nnz] = dI_dVa_x[k].imag
-                J.indices[nnz] = ii + n_no_slack
+            # The lookup marks unselected rows with -1; an empty selection has no element to compare.
+            if ii > -1 and idx_dQ[ii] == i:
+                J_data[nnz] = dI_dVa_x[k].imag
+                J_indices[nnz] = ii + n_no_slack
                 nnz += 1
 
         p += 1
-        J.indptr[p] = nnz
+        J_indptr[p] = nnz
 
     # J2 and J4 -----------------------------------------------------------------------------------------
     for j in idx_dVm:  # columns
@@ -347,9 +347,10 @@ def pack_J_Ibus_csc(
             i = Yi[k]  # row at Y
             ii = lookup_dP[i]
 
-            if idx_dtheta[ii] == i:
-                J.data[nnz] = dI_dVm_x[k].real
-                J.indices[nnz] = ii
+            # The lookup marks unselected rows with -1; an empty selection has no element to compare.
+            if ii > -1 and idx_dtheta[ii] == i:
+                J_data[nnz] = dI_dVm_x[k].real
+                J_indices[nnz] = ii
                 nnz += 1
 
         # J4
@@ -357,20 +358,20 @@ def pack_J_Ibus_csc(
             i = Yi[k]
             ii = lookup_dQ[i]
 
-            if idx_dQ[ii] == i:
-                J.data[nnz] = dI_dVm_x[k].imag
-                J.indices[nnz] = ii + n_no_slack
+            # The lookup marks unselected rows with -1; an empty selection has no element to compare.
+            if ii > -1 and idx_dQ[ii] == i:
+                J_data[nnz] = dI_dVm_x[k].imag
+                J_indices[nnz] = ii + n_no_slack
                 nnz += 1
 
         p += 1
-        J.indptr[p] = nnz
+        J_indptr[p] = nnz
 
-    J.indptr[p] = nnz
-    J.resize(nnz)
-    return J
+    J_indptr[p] = nnz
+    return csc_resize((nj, nj, J_indices, J_indptr, J_data), nnz)
 
 
-def calc_autodiff_jacobian(func: Callable[[Vec], Vec], x: Vec, h: float = 1e-6) -> CSC:
+def calc_autodiff_jacobian(func: Callable[[Vec], Vec], x: Vec, h: float = 1e-6) -> CscTuple:
     """
     Compute the Jacobian matrix of `func` at `x` using finite differences.
     df/dx = (f(x+h) - f(x)) / h
@@ -2146,7 +2147,7 @@ def passive_neutral_reduction(nc: NumericalCircuit, ybus: csc_matrix,
     for data in (nc.generator_data, nc.battery_data, nc.shunt_data):
         remote: IntVec = data.controllable_bus_idx[data.active.astype(bool)]
         protected[remote[remote >= 0]] = True
-    for data in (nc.hvdc_data, nc.vsc_data):
+    for data in (nc.hvdc_data, nc.converter_data):
         active: BoolVec = data.active.astype(bool)
         protected[data.F[active]] = True
         protected[data.T[active]] = True
@@ -2295,7 +2296,6 @@ def asynchronous_current_derivative_blocks(
         phase_voltage: CxVec = voltage[phases]
         u1: complex = phase_voltage @ rotation.conj() / 3.0
         slip: float = solve_slip(
-            f=active_power_mismatch,
             a=-0.05,
             b=-1e-6,
             tol=1e-14,
@@ -2384,7 +2384,7 @@ def append_positive_sequence_control_jacobian(
         phases: np.ndarray,
         rotation: CxVec,
         limited: BoolVec,
-        source_dq: np.ndarray) -> CSC:
+        source_dq: np.ndarray) -> CscTuple:
     """Append controlled-Q columns and U1 or limited-Q rows to a CSC Jacobian.
 
     :param Jx: Voltage-block CSC data.
@@ -2467,57 +2467,57 @@ def append_positive_sequence_control_jacobian(
         else:
             pass
 
-    # Numba jitclass constructors do not accept keyword arguments.
-    result: CSC = CSC(
-        n_voltage + n_controls,
-        n_voltage + n_controls,
+    res_dim: int = n_voltage + n_controls
+    _, _, res_indices, res_indptr, res_data = csc_empty(
+        res_dim,
+        res_dim,
         nnz,
         False)
     position: int = 0
     for column in range(n_voltage):
-        result.indptr[column] = position
+        res_indptr[column] = position
         for k in range(Jp[column], Jp[column + 1]):
-            result.indices[position] = Ji[k]
-            result.data[position] = Jx[k]
+            res_indices[position] = Ji[k]
+            res_data[position] = Jx[k]
             position += 1
         for control in range(n_controls):
             change: float = control_rows[control, column]
             if change != 0.0:
-                result.indices[position] = n_voltage + control
-                result.data[position] = change
+                res_indices[position] = n_voltage + control
+                res_data[position] = change
                 position += 1
             else:
                 pass
-        result.indptr[column + 1] = position
+        res_indptr[column + 1] = position
 
     for control in range(n_controls):
         column = n_voltage + control
-        result.indptr[column] = position
+        res_indptr[column] = position
         for row in range(n_voltage):
             change = q_columns[row, control]
             if change != 0.0:
-                result.indices[position] = row
-                result.data[position] = change
+                res_indices[position] = row
+                res_data[position] = change
                 position += 1
             else:
                 pass
         if limited[control]:
-            result.indices[position] = n_voltage + control
-            result.data[position] = 1.0
+            res_indices[position] = n_voltage + control
+            res_data[position] = 1.0
             position += 1
         else:
             pass
-        result.indptr[column + 1] = position
+        res_indptr[column + 1] = position
 
-    return result
+    return res_dim, res_dim, res_indices, res_indptr, res_data
 
 
-@nb.njit
+@nb.njit(cache=True)
 def apply_common_mode_jacobian(
         Jx: Vec, Jp: IntVec, Ji: IntVec, nrows: int, ncols: int,
         voltage: CxVec, idx_dVa: IntVec, idx_dVm: IntVec,
         constraints_x: CxVec, constraints_p: IntVec, constraints_i: IntVec,
-        real_rows: IntVec, imag_rows: IntVec) -> CSC:
+        real_rows: IntVec, imag_rows: IntVec) -> CscTuple:
     """Replace constrained KCL rows with exact linear complex-voltage derivatives.
 
     The cached constraint matrix contains mean U0, complex U1 and scaled
@@ -2544,18 +2544,18 @@ def apply_common_mode_jacobian(
     replaced[imag_rows] = True
     # Each stored complex voltage coefficient contributes at most four real
     # entries: real/imaginary parts in its angle and magnitude columns.
-    result: CSC = CSC(nrows, ncols, len(Jx) + 4 * len(constraints_x), False)
+    _, _, res_indices, res_indptr, res_data = csc_empty(nrows, ncols, len(Jx) + 4 * len(constraints_x), False)
     position: int = 0
     n_angle: int = len(idx_dVa)
     n_voltage: int = n_angle + len(idx_dVm)
     for column in range(ncols):
-        result.indptr[column] = position
+        res_indptr[column] = position
         column_start: int = position
         for k in range(Jp[column], Jp[column + 1]):
             row: int = Ji[k]
             if not replaced[row]:
-                result.indices[position] = row
-                result.data[position] = Jx[k]
+                res_indices[position] = row
+                res_data[position] = Jx[k]
                 position += 1
             else:
                 pass
@@ -2567,14 +2567,14 @@ def apply_common_mode_jacobian(
                 constraint: int = constraints_i[k]
                 change: complex = constraints_x[k] * direction
                 if change.real != 0.0:
-                    result.indices[position] = real_rows[constraint]
-                    result.data[position] = change.real
+                    res_indices[position] = real_rows[constraint]
+                    res_data[position] = change.real
                     position += 1
                 else:
                     pass
                 if change.imag != 0.0:
-                    result.indices[position] = imag_rows[constraint]
-                    result.data[position] = change.imag
+                    res_indices[position] = imag_rows[constraint]
+                    res_data[position] = change.imag
                     position += 1
                 else:
                     pass
@@ -2583,16 +2583,15 @@ def apply_common_mode_jacobian(
         # Replacement rows may precede copied KCL rows. Keep canonical CSC
         # ordering so solver conversion need not sort a second matrix.
         if position - column_start > 1:
-            order: IntVec = np.argsort(result.indices[column_start:position])
-            column_indices: IntVec = result.indices[column_start:position].copy()
-            column_values: Vec = result.data[column_start:position].copy()
-            result.indices[column_start:position] = column_indices[order]
-            result.data[column_start:position] = column_values[order]
+            order: IntVec = np.argsort(res_indices[column_start:position])
+            column_indices: IntVec = res_indices[column_start:position].copy()
+            column_values: Vec = res_data[column_start:position].copy()
+            res_indices[column_start:position] = column_indices[order]
+            res_data[column_start:position] = column_values[order]
         else:
             pass
-        result.indptr[column + 1] = position
-    result.resize(position)
-    return result
+        res_indptr[column + 1] = position
+    return csc_resize((nrows, ncols, res_indices, res_indptr, res_data), position)
 
 
 def create_J_Ibus_csc(
@@ -2640,7 +2639,7 @@ def create_J_Ibus_csc(
         generator_rr: Vec,
         generator_xr: Vec,
         generator_snom: Vec,
-        system_base: float) -> CSC:
+        system_base: float) -> CscTuple:
     """Assemble the complete analytic Jacobian from evaluated currents.
 
     The current arrays must be the same ones used by ``fx``. This function
@@ -2728,7 +2727,7 @@ def create_J_Ibus_csc(
     source_dVa += asynchronous_dVa
     source_dVm += asynchronous_dVm
 
-    Jvoltage: CSC = pack_J_Ibus_csc(
+    Jvoltage: CscTuple = pack_J_Ibus_csc(
         Yx=Yx,
         Yp=Yp,
         Yi=Yi,
@@ -2755,10 +2754,10 @@ def create_J_Ibus_csc(
     )
 
     if len(control_limited) > 0:
-        Jcomplete: CSC = append_positive_sequence_control_jacobian(
-            Jx=Jvoltage.data,
-            Jp=Jvoltage.indptr,
-            Ji=Jvoltage.indices,
+        Jcomplete: CscTuple = append_positive_sequence_control_jacobian(
+            Jx=Jvoltage[4],
+            Jp=Jvoltage[3],
+            Ji=Jvoltage[2],
             voltage=V,
             idx_dVa=idx_dtheta,
             idx_dVm=idx_dVm,
@@ -2820,6 +2819,13 @@ class PfBasicFormulation3Ph(PfFormulationTemplate):
         "asynchronous_generator_idx",
         "positive_sequence",
         "common_mode",
+        "power_bus_idx",
+        "power_star",
+        "power_delta",
+        "power_floating",
+        "current_star",
+        "current_delta",
+        "current_floating",
     )
 
     def __init__(self,
@@ -2829,7 +2835,8 @@ class PfBasicFormulation3Ph(PfFormulationTemplate):
                  Qmax: Vec,
                  nc: NumericalCircuit,
                  options: PowerFlowOptions,
-                 logger: Logger) -> None:
+                 logger: Logger,
+                 additional_Sbus: CxVec | None = None) -> None:
         """
         PfBasicFormulation3Ph
         :param V0: Array of nodal initial solution (3N)
@@ -2838,6 +2845,7 @@ class PfBasicFormulation3Ph(PfFormulationTemplate):
         :param Qmax: Array of bus reactive power lower limit (N, not 3N)
         :param nc: NumericalCircuit
         :param options: PowerFlowOptions
+        :param additional_Sbus: Additional balanced bus injections in system per unit.
         """
         self.Ybus, self.Yf, self.Yt, self.Yshunt_bus, self.mask, self.bus_lookup, self.branch_lookup = compute_ybus(nc)
         # Post-processing uses the original conductor layout after passive neutrals are reconstructed.
@@ -2875,6 +2883,34 @@ class PfBasicFormulation3Ph(PfFormulationTemplate):
         PfFormulationTemplate.__init__(self, V0=V0new.astype(complex), options=options)
         self.logger = logger
         self.nc = nc
+        self.power_bus_idx: IntVec = nc.load_data.bus_idx
+        self.power_star: CxVec = nc.load_data.S3_star
+        self.power_delta: CxVec = nc.load_data.S3_delta
+        self.power_floating: CxVec = nc.load_data.S3_floatingstar
+        self.current_star: CxVec = nc.load_data.I3_star
+        self.current_delta: CxVec = nc.load_data.I3_delta
+        self.current_floating: CxVec = nc.load_data.I3_floatingstar
+        if additional_Sbus is not None:
+            if additional_Sbus.shape != (nc.nbus,):
+                raise ValueError("Additional three-phase bus power has an invalid shape")
+            else:
+                pass
+            buses: IntVec = np.flatnonzero(additional_Sbus)
+            if len(buses) > 0:
+                phase_power: CxVec = np.zeros(4 * len(buses), dtype=complex)
+                phase_power.reshape(-1, 4)[:, 1:] = (-additional_Sbus[buses] * nc.Sbase / 3.0)[:, None]
+                empty: CxVec = np.zeros(4 * len(buses), dtype=complex)
+                self.power_bus_idx = np.concatenate((self.power_bus_idx, buses))
+                self.power_star = np.concatenate((self.power_star, phase_power))
+                self.power_delta = np.concatenate((self.power_delta, empty))
+                self.power_floating = np.concatenate((self.power_floating, empty))
+                self.current_star = np.concatenate((self.current_star, empty))
+                self.current_delta = np.concatenate((self.current_delta, empty))
+                self.current_floating = np.concatenate((self.current_floating, empty))
+            else:
+                pass
+        else:
+            pass
         self.S0: CxVec = S0[self.mask].copy()
         self.positive_sequence: PositiveSequenceControl = PositiveSequenceControl(nc, self.bus_lookup)
         regular: IntVec = self.positive_sequence.regular_idx
@@ -3090,23 +3126,23 @@ class PfBasicFormulation3Ph(PfFormulationTemplate):
         (Ipower,
          Y_power_linear,
          floating_power) = compute_power_loads(
-            bus_idx=self.nc.load_data.bus_idx,
+            bus_idx=self.power_bus_idx,
             bus_lookup=self.bus_lookup,
             V=V,
-            Sstar=self.nc.load_data.S3_star,
-            Sfloating=self.nc.load_data.S3_floatingstar,
-            Sdelta=self.nc.load_data.S3_delta
+            Sstar=self.power_star,
+            Sfloating=self.power_floating,
+            Sdelta=self.power_delta
         )
 
         (Icurrent,
          Y_current_linear,
          floating_current) = compute_current_loads(
-            bus_idx=self.nc.load_data.bus_idx,
+            bus_idx=self.power_bus_idx,
             bus_lookup=self.bus_lookup,
             V=V,
-            Istar=self.nc.load_data.I3_star,
-            Idelta=self.nc.load_data.I3_delta,
-            Ifloating=self.nc.load_data.I3_floatingstar
+            Istar=self.current_star,
+            Idelta=self.current_delta,
+            Ifloating=self.current_floating
         )
 
         Ibus = (Igen + Ipower + Icurrent) / (self.nc.Sbase / 3) / (V / np.abs(V))
@@ -3148,21 +3184,21 @@ class PfBasicFormulation3Ph(PfFormulationTemplate):
 
         (Ipower,
          Y_power_linear,
-         floating_power) = compute_power_loads(bus_idx=self.nc.load_data.bus_idx,
+         floating_power) = compute_power_loads(bus_idx=self.power_bus_idx,
                                                        bus_lookup=self.bus_lookup,
                                                        V=V,
-                                                       Sstar=self.nc.load_data.S3_star,
-                                                       Sfloating=self.nc.load_data.S3_floatingstar,
-                                                       Sdelta=self.nc.load_data.S3_delta)
+                                                       Sstar=self.power_star,
+                                                       Sfloating=self.power_floating,
+                                                       Sdelta=self.power_delta)
 
         (Icurrent,
          Y_current_linear,
-         floating_current) = compute_current_loads(bus_idx=self.nc.load_data.bus_idx,
+         floating_current) = compute_current_loads(bus_idx=self.power_bus_idx,
                                                            bus_lookup=self.bus_lookup,
                                                            V=V,
-                                                           Istar=self.nc.load_data.I3_star,
-                                                           Idelta=self.nc.load_data.I3_delta,
-                                                           Ifloating=self.nc.load_data.I3_floatingstar)
+                                                           Istar=self.current_star,
+                                                           Idelta=self.current_delta,
+                                                           Ifloating=self.current_floating)
 
         Ibus = (Igen + Ipower + Icurrent) / (self.nc.Sbase / 3) / (V / np.abs(V))
         Icalc = compute_current(self.Ybus, V) / (V / np.abs(V))
@@ -3229,21 +3265,21 @@ class PfBasicFormulation3Ph(PfFormulationTemplate):
 
         (Ipower,
          Y_power_linear,
-         self.Un_floating_power) = compute_power_loads(bus_idx=self.nc.load_data.bus_idx,
+         self.Un_floating_power) = compute_power_loads(bus_idx=self.power_bus_idx,
                                                        bus_lookup=self.bus_lookup,
                                                        V=self.V,
-                                                       Sstar=self.nc.load_data.S3_star,
-                                                       Sfloating=self.nc.load_data.S3_floatingstar,
-                                                       Sdelta=self.nc.load_data.S3_delta)
+                                                       Sstar=self.power_star,
+                                                       Sfloating=self.power_floating,
+                                                       Sdelta=self.power_delta)
 
         (Icurrent,
          Y_current_linear,
-         self.Un_floating_current) = compute_current_loads(bus_idx=self.nc.load_data.bus_idx,
+         self.Un_floating_current) = compute_current_loads(bus_idx=self.power_bus_idx,
                                                            bus_lookup=self.bus_lookup,
                                                            V=self.V,
-                                                           Istar=self.nc.load_data.I3_star,
-                                                           Idelta=self.nc.load_data.I3_delta,
-                                                           Ifloating=self.nc.load_data.I3_floatingstar)
+                                                           Istar=self.current_star,
+                                                           Idelta=self.current_delta,
+                                                           Ifloating=self.current_floating)
 
         Ibus = (Igen + Ipower + Icurrent) / (self.nc.Sbase / 3) / (self.V / np.abs(self.V))
         Icalc = compute_current(self.Ybus, self.V) / (self.V / np.abs(self.V))
@@ -3273,27 +3309,9 @@ class PfBasicFormulation3Ph(PfFormulationTemplate):
             else:
                 any_change = False
 
-            # update Q limits control
-            if self.options.control_Q and (len(self.pv) + len(self.p)) > 0:
-
-                # check and adjust the reactive power
-                # this function passes pv buses to pq when the limits are violated,
-                # but not pq to pv because that is unstable
-                changed, pv, pq, pqv, p = control_q_inside_method(self.Scalc,
-                                                                  self.S0,  # TODO:  attribute defined outside __init__
-                                                                  self.pv, self.pq,
-                                                                  self.pqv, self.p,
-                                                                  self.Qmin,
-                                                                  self.Qmax)
-
-                if len(changed) > 0:
-                    any_change = True
-
-                    # update the bus type lists
-                    self.update_bus_types(pq=pq, pv=pv, pqv=pqv, p=p)
-
-                    # the composition of x may have changed, so recompute
-                    x = self.var2x()
+            # PositiveSequenceControl limits the equipment-Q unknown directly.
+            # Keep phase load KCL intact; a second balanced-net-Q transition
+            # would overwrite S0 without changing these current-injection laws.
 
             # update Slack control
             if self.options.distributed_slack:
@@ -3304,7 +3322,7 @@ class PfBasicFormulation3Ph(PfFormulationTemplate):
                 if ok:
                     any_change = True
                     # Update the objective power to reflect the slack distribution
-                    self.S0 += delta  # TODO:  attribute defined outside __init__
+                    self.S0 += delta
 
             if any_change:
                 # recompute the error based on the new Scalc and S0
@@ -3329,19 +3347,19 @@ class PfBasicFormulation3Ph(PfFormulationTemplate):
 
         Igen = self.generator_currents(self.V, self.positive_sequence.q)
 
-        Ipower, Y_power_linear, self.Un_floating_power = compute_power_loads(bus_idx=self.nc.load_data.bus_idx,
+        Ipower, Y_power_linear, self.Un_floating_power = compute_power_loads(bus_idx=self.power_bus_idx,
                                                                              bus_lookup=self.bus_lookup,
                                                                              V=self.V,
-                                                                             Sstar=self.nc.load_data.S3_star,
-                                                                             Sfloating=self.nc.load_data.S3_floatingstar,
-                                                                             Sdelta=self.nc.load_data.S3_delta)
+                                                                             Sstar=self.power_star,
+                                                                             Sfloating=self.power_floating,
+                                                                             Sdelta=self.power_delta)
 
-        Icurrent, Y_current_linear, self.Un_floating_current = compute_current_loads(bus_idx=self.nc.load_data.bus_idx,
+        Icurrent, Y_current_linear, self.Un_floating_current = compute_current_loads(bus_idx=self.power_bus_idx,
                                                                                      bus_lookup=self.bus_lookup,
                                                                                      V=self.V,
-                                                                                     Istar=self.nc.load_data.I3_star,
-                                                                                     Idelta=self.nc.load_data.I3_delta,
-                                                                                     Ifloating=self.nc.load_data.I3_floatingstar)
+                                                                                     Istar=self.current_star,
+                                                                                     Idelta=self.current_delta,
+                                                                                     Ifloating=self.current_floating)
 
         Ibus = (Igen + Ipower + Icurrent) / (self.nc.Sbase / 3) / (self.V / np.abs(self.V))
         Icalc = compute_current(self.Ybus, self.V) / (self.V / np.abs(self.V))
@@ -3354,7 +3372,7 @@ class PfBasicFormulation3Ph(PfFormulationTemplate):
         self.common_mode.apply(self.V, self._f)
         return self._f
 
-    def Jacobian(self, autodiff: bool = False) -> CSC:
+    def Jacobian(self, autodiff: bool = False) -> CscTuple:
         """Build the Jacobian of ``fx`` in the current solver coordinates.
 
         Evaluate injections exactly as ``fx`` does, collect analytical source
@@ -3383,27 +3401,27 @@ class PfBasicFormulation3Ph(PfFormulationTemplate):
             q=self.positive_sequence.q)
 
         Ipower, _, _ = compute_power_loads(
-            bus_idx=self.nc.load_data.bus_idx,
+            bus_idx=self.power_bus_idx,
             bus_lookup=self.bus_lookup,
             V=self.V,
-            Sstar=self.nc.load_data.S3_star,
-            Sfloating=self.nc.load_data.S3_floatingstar,
-            Sdelta=self.nc.load_data.S3_delta)
+            Sstar=self.power_star,
+            Sfloating=self.power_floating,
+            Sdelta=self.power_delta)
 
         Icurrent, _, _ = compute_current_loads(
-            bus_idx=self.nc.load_data.bus_idx,
+            bus_idx=self.power_bus_idx,
             bus_lookup=self.bus_lookup,
             V=self.V,
-            Istar=self.nc.load_data.I3_star,
-            Idelta=self.nc.load_data.I3_delta,
-            Ifloating=self.nc.load_data.I3_floatingstar)
+            Istar=self.current_star,
+            Idelta=self.current_delta,
+            Ifloating=self.current_floating)
 
         source_dVa, source_dVm, source_dq = self.positive_sequence.current_derivative_blocks(
             voltage=self.V,
             q=self.positive_sequence.q,
             bus_lookup=self.bus_lookup)
 
-        jacobian: CSC = create_J_Ibus_csc(
+        jacobian: CscTuple = create_J_Ibus_csc(
             Yx=self.Ybus.data,
             Yp=self.Ybus.indptr,
             Yi=self.Ybus.indices,
@@ -3420,13 +3438,13 @@ class PfBasicFormulation3Ph(PfFormulationTemplate):
             Ipower=Ipower,
             Icurrent=Icurrent,
             bus_lookup=self.bus_lookup,
-            load_bus_idx=self.nc.load_data.bus_idx,
-            Sstar=self.nc.load_data.S3_star,
-            Sfloating=self.nc.load_data.S3_floatingstar,
-            Sdelta=self.nc.load_data.S3_delta,
-            Istar=self.nc.load_data.I3_star,
-            Idelta=self.nc.load_data.I3_delta,
-            Ifloating=self.nc.load_data.I3_floatingstar,
+            load_bus_idx=self.power_bus_idx,
+            Sstar=self.power_star,
+            Sfloating=self.power_floating,
+            Sdelta=self.power_delta,
+            Istar=self.current_star,
+            Idelta=self.current_delta,
+            Ifloating=self.current_floating,
             source_dVa=source_dVa,
             source_dVm=source_dVm,
             source_dq=source_dq,
@@ -3457,8 +3475,8 @@ class PfBasicFormulation3Ph(PfFormulationTemplate):
             lookup_p=self.lookup_p, lookup_q=self.lookup_q, lookup_angle=self.lookup_angle)
         if len(self.common_mode.constraint_real_rows) > 0:
             jacobian = apply_common_mode_jacobian(
-                Jx=jacobian.data, Jp=jacobian.indptr, Ji=jacobian.indices,
-                nrows=jacobian.n_rows, ncols=jacobian.n_cols,
+                Jx=jacobian[4], Jp=jacobian[3], Ji=jacobian[2],
+                nrows=jacobian[0], ncols=jacobian[1],
                 voltage=self.V, idx_dVa=self.idx_dVa, idx_dVm=self.idx_dVm,
                 constraints_x=self.common_mode.constraints.data,
                 constraints_p=self.common_mode.constraints.indptr,
@@ -3477,7 +3495,7 @@ class PfBasicFormulation3Ph(PfFormulationTemplate):
         for magnitude in range(len(self.idx_dVm)):
             if self.Vm[self.idx_dVm[magnitude]] < 0.0:
                 column: int = n_angle + magnitude
-                jacobian.data[jacobian.indptr[column]:jacobian.indptr[column + 1]] *= -1.0
+                jacobian[4][jacobian[3][column]:jacobian[3][column + 1]] *= -1.0
             else:
                 pass
         return jacobian
@@ -3538,24 +3556,38 @@ class PfBasicFormulation3Ph(PfFormulationTemplate):
             branch_lookup=self.branch_lookup
         )
 
+        # Preserve unambiguous individual PV generator Q for downstream studies.
+        generator_q_total: Vec = np.full(self.nc.ngen, np.nan)
+        for group_index, bus in enumerate(self.positive_sequence.bus_idx):
+            members: IntVec = np.flatnonzero(self.nc.generator_data.active
+                                             & (self.nc.generator_data.bus_idx == bus)
+                                             & (self.nc.generator_data.tpe_int != GeneratorType.Asynchronous.idx())
+                                             & (self.nc.generator_data.control_mode_int == GeneratorControlMode.V.idx()))
+            if len(members) == 1:
+                generator_q_total[members[0]] = (self.positive_sequence.generator_offset[group_index]
+                                                 + self.positive_sequence.generator_share[group_index]
+                                                 * self.positive_sequence.q[group_index]) * self.nc.Sbase
+            else:
+                pass
+
         return NumericPowerFlowResults(
             V=V_expanded,
             Scalc=Sbus * (self.nc.Sbase / 3),
-            m=np.ones(3 * self.nc.nbr, dtype=float),
-            tau=np.zeros(3 * self.nc.nbr, dtype=float),
+            m=expand3ph(self.nc.active_branch_data.tap_module),
+            tau=expand3ph(self.nc.active_branch_data.tap_angle),
             Sf=Sf,
             St=St,
             If=If,
             It=It,
             loading=loading,
             losses=losses,
-            Pfp_vsc=np.zeros(self.nc.nvsc, dtype=float),
-            Pfn_vsc=np.zeros(self.nc.nvsc, dtype=float),
-            St_vsc=np.zeros(3 * self.nc.nvsc, dtype=complex),
-            If_vsc=np.zeros(self.nc.nvsc, dtype=float),
-            It_vsc=np.zeros(3 * self.nc.nvsc, dtype=complex),
-            losses_vsc=np.zeros(self.nc.nvsc, dtype=float),
-            loading_vsc=np.zeros(self.nc.nvsc, dtype=float),
+            Pfp_vsc=np.zeros(self.nc.nconv, dtype=float),
+            Pfn_vsc=np.zeros(self.nc.nconv, dtype=float),
+            St_vsc=np.zeros(3 * self.nc.nconv, dtype=complex),
+            If_vsc=np.zeros(self.nc.nconv, dtype=float),
+            It_vsc=np.zeros(3 * self.nc.nconv, dtype=complex),
+            losses_vsc=np.zeros(self.nc.nconv, dtype=float),
+            loading_vsc=np.zeros(self.nc.nconv, dtype=float),
             Sf_hvdc=np.zeros(3 * self.nc.nhvdc, dtype=complex),
             St_hvdc=np.zeros(3 * self.nc.nhvdc, dtype=complex),
             losses_hvdc=np.zeros(self.nc.nhvdc, dtype=complex),
@@ -3563,5 +3595,6 @@ class PfBasicFormulation3Ph(PfFormulationTemplate):
             norm_f=self.error,
             converged=self.converged,
             iterations=iterations,
-            elapsed=elapsed
+            elapsed=elapsed,
+            generator_q_total=generator_q_total
         )

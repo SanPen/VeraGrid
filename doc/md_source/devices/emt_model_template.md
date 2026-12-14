@@ -24,3 +24,4 @@ Profile-enabled properties: none.
 |device_name      |str               |    |False    |         |Device name                                             |False      |       |
 |device           |PhysicalDeviceType|    |False    |         |Device name                                             |False      |       |
 |block            |DaeBlock          |    |False    |         |DAE block                                               |False      |       |
+|is_user_defined  |bool              |    |False    |         |Whether the template was imported by the user           |False      |       |

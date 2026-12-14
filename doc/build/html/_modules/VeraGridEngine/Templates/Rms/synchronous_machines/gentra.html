@@ -1,0 +1,303 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../../../../../">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VeraGridEngine.Templates.Rms.synchronous_machines.gentra &mdash; VeraGrid 7.0.2 documentation</title>
+      <link rel="stylesheet" type="text/css" href="../../../../../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../../../../../_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="../../../../../_static/graphviz.css?v=4ae1632d" />
+      <link rel="stylesheet" type="text/css" href="../../../../../_static/style.css?v=ba3a54df" />
+
+  
+      <script src="../../../../../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../../../../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../../../../../_static/documentation_options.js?v=7c65b01c"></script>
+      <script src="../../../../../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../../../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../../../../../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../../../../../genindex.html" />
+    <link rel="search" title="Search" href="../../../../../search.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../../../../../index.html" class="icon icon-home">
+            VeraGrid
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../../../../../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/installation.html">💽 Installation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/user_interface.html">📊 User interface</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/veragrid_scripting_guide.html">📑 VeraGrid scripting guide</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/grid_analysis.html">🔎 Grid analysis</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/structure.html">🌁 Structure of VeraGrid</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/modelling.html">📐 Grid Modelling</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/device_relationships.html">🌟 Device Relationship Graph</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/model_debugging.html">🪲 Model debugging</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/file_operations.html">💾 File loading and saving</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/topology.html">🌵 Topology</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/clustering.html">🎳 Clustering</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/grid_reduction.html">👾 Grid Reduction</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/procedural_grid.html">🕸️ Procedural Grid Expansion</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/power_flow.html">🔥 Power flow</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/harmonics.html">🌊 Three-phase harmonics</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/linear_analysis.html">📏 Linear analysis</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/optimal_power_flow.html">🏁 Optimal power flow</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/sddp.html">💧🔋 Stochastic Dual Dynamic Programming (SDDP)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/short_circuit.html">⚡ Short-Circuit</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/protection_coordination.html">🛡️ Protection Coordination</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/protection_sequence.html">⚡ Protection Operation Sequences</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/stochastic_power_flow.html">🎲 Stochastic power flow</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/continuation_power_flow.html">➿ Continuation power flow</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/sigma_analysis.html">🌘 Sigma analysis</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/solar_wizard.html">☀️ Solar power wizard</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/contingency_analysis.html">💥 Contingency analysis</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/investment_optimization.html">🏦 Investment optimization</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/cascading.html">🎢 Cascading</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/net_transfer_capacity.html">🚢 Net transfer capacity optimization</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/nodal_hosting_capacity.html">🏭 Nodal hosting capacity</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/reliability.html">🚧 Reliability</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/state_estimation.html">🌀 State estimation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/dynamic_simulations.html">🧲 Dynamic simulations</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/fmu.html">🔌 Functional Mock-up Units (FMUs)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/development.html">💻 Development</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/plugins.html">🧩 Plugins</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/license.html">📜 License</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/data_models.html">Data Models</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../rst_source/api/auto/modules.html">VeraGridEngine</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../../../../index.html">VeraGrid</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../../../../../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="../../../../index.html">Module code</a></li>
+          <li class="breadcrumb-item"><a href="../../Rms.html">VeraGridEngine.Templates.Rms</a></li>
+      <li class="breadcrumb-item active">VeraGridEngine.Templates.Rms.synchronous_machines.gentra</li>
+      <li class="wy-breadcrumbs-aside">
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <h1>Source code for VeraGridEngine.Templates.Rms.synchronous_machines.gentra</h1><div class="highlight"><pre>
+<span></span><span class="c1"># This Source Code Form is subject to the terms of the Mozilla Public</span>
+<span class="c1"># License, v. 2.0. If a copy of the MPL was not distributed with this</span>
+<span class="c1"># file, You can obtain one at https://mozilla.org/MPL/2.0/.</span>
+<span class="c1"># SPDX-License-Identifier: MPL-2.0</span>
+<span class="c1"># SPDX-License-Identifier: MPL-2.0</span>
+<span class="sd">&quot;&quot;&quot;Field-transient salient-pole synchronous machine without damper windings.&quot;&quot;&quot;</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">__future__</span><span class="w"> </span><span class="kn">import</span> <span class="n">annotations</span>
+
+<span class="kn">import</span><span class="w"> </span><span class="nn">math</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.Devices.Dynamic.rms_template</span><span class="w"> </span><span class="kn">import</span> <span class="n">RmsModelTemplate</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.Devices.Dynamic.var_factory</span><span class="w"> </span><span class="kn">import</span> <span class="n">VarFactory</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.Templates.Rms.common.control_realization</span><span class="w"> </span><span class="kn">import</span> <span class="n">ControlRealization</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.Templates.Rms.synchronous_machines.genrou_exc_gov_rms_template</span><span class="w"> </span><span class="kn">import</span> <span class="n">quadratic_saturation_coefficients</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.Utils.Symbolic.block</span><span class="w"> </span><span class="kn">import</span> <span class="n">Block</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.Utils.Symbolic.symbolic</span><span class="w"> </span><span class="kn">import</span> <span class="n">Var</span><span class="p">,</span> <span class="n">Expr</span><span class="p">,</span> <span class="n">Const</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">VeraGridEngine.Utils.Symbolic.symbolic</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">sym</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.enumerations</span><span class="w"> </span><span class="kn">import</span> <span class="n">DeviceType</span><span class="p">,</span> <span class="n">VarPowerFlowReferenceType</span><span class="p">,</span> <span class="n">ParamPowerFlowReferenceType</span>
+
+
+<div class="viewcode-block" id="build_gentra_template">
+<a class="viewcode-back" href="../../../../../rst_source/api/auto/VeraGridEngine.Templates.Rms.synchronous_machines.html#VeraGridEngine.Templates.Rms.synchronous_machines.gentra.build_gentra_template">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">build_gentra_template</span><span class="p">(</span><span class="n">vf</span><span class="p">:</span> <span class="n">VarFactory</span><span class="p">,</span> <span class="n">name</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+                          <span class="n">frequency</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">50.0</span><span class="p">,</span> <span class="n">inertia</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">4.0</span><span class="p">,</span>
+                          <span class="n">damping</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">0.0</span><span class="p">,</span> <span class="n">resistance</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">0.0</span><span class="p">,</span>
+                          <span class="n">direct_reactance</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">1.8</span><span class="p">,</span> <span class="n">quadrature_reactance</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">1.7</span><span class="p">,</span>
+                          <span class="n">transient_reactance</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">0.3</span><span class="p">,</span> <span class="n">transient_time</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">6.0</span><span class="p">,</span>
+                          <span class="n">saturation_10</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">0.09</span><span class="p">,</span> <span class="n">saturation_12</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">0.38</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">RmsModelTemplate</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Build a three-state synchronous machine with field-winding transients.</span>
+
+<span class="sd">    The rotor angle, absolute per-unit speed and direct-axis transient flux are</span>
+<span class="sd">    the continuous states. Damper windings and quadrature-axis rotor transients</span>
+<span class="sd">    are omitted. This reduced representation therefore has no damper-winding</span>
+<span class="sd">    contribution to oscillation damping. Its stator equations retain saliency</span>
+<span class="sd">    and resistance, and electromagnetic torque includes copper losses.</span>
+
+<span class="sd">    Direct-axis saturation is a quadratic excess-field characteristic fitted</span>
+<span class="sd">    to the specified saturation factors at transient fluxes 1.0 and 1.2 pu.</span>
+<span class="sd">    Both factors zero select an exactly unsaturated structure; an enabled fit</span>
+<span class="sd">    requires two positive factors. A single zero sample is rejected rather than</span>
+<span class="sd">    silently discarding the other sample. Saturation acts</span>
+<span class="sd">    on transient flux rather than terminal voltage or subtransient flux.</span>
+
+<span class="sd">    Inputs are terminal voltage magnitude/angle, mechanical torque and field</span>
+<span class="sd">    voltage. Outputs are active/reactive power, speed, field-current equivalent,</span>
+<span class="sd">    electromagnetic torque, d/q terminal voltages and d/q stator currents.</span>
+<span class="sd">    Angles are electrical radians; time is seconds. Powers, impedances, inertia</span>
+<span class="sd">    and damping must share the network power base. The field-voltage input uses</span>
+<span class="sd">    the air-gap field-current equivalent on the machine voltage base.</span>
+
+<span class="sd">    Initialization reconstructs rotor position and currents from terminal P/Q,</span>
+<span class="sd">    then balances field voltage and mechanical torque against those currents.</span>
+<span class="sd">    Network algebraic equations are solved simultaneously with the rotor DAE;</span>
+<span class="sd">    no model-specific iterative relaxation parameter enters the physics.</span>
+
+<span class="sd">    :param vf: Shared native symbolic variable factory.</span>
+<span class="sd">    :param name: Optional unique instance label.</span>
+<span class="sd">    :param frequency: Nominal electrical frequency in hertz.</span>
+<span class="sd">    :param inertia: Inertia constant on the common power base, in seconds.</span>
+<span class="sd">    :param damping: Torque damping per unit speed deviation.</span>
+<span class="sd">    :param resistance: Stator resistance on the common power base.</span>
+<span class="sd">    :param direct_reactance: Unsaturated direct-axis synchronous reactance.</span>
+<span class="sd">    :param quadrature_reactance: Unsaturated quadrature-axis synchronous reactance.</span>
+<span class="sd">    :param transient_reactance: Direct-axis transient reactance.</span>
+<span class="sd">    :param transient_time: Open-circuit direct-axis transient time constant.</span>
+<span class="sd">    :param saturation_10: Saturation factor at transient flux 1.0 pu.</span>
+<span class="sd">    :param saturation_12: Saturation factor at transient flux 1.2 pu.</span>
+<span class="sd">    :return: Network-ready native machine template.</span>
+<span class="sd">    :raises ValueError: Nonfinite values or an invalid physical parameter domain.</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+    <span class="c1"># Reject undefined fits before constructing expressions that contain ratios.</span>
+    <span class="n">coefficients</span><span class="p">:</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">float</span><span class="p">,</span> <span class="o">...</span><span class="p">]</span> <span class="o">=</span> <span class="p">(</span><span class="n">frequency</span><span class="p">,</span> <span class="n">inertia</span><span class="p">,</span> <span class="n">damping</span><span class="p">,</span> <span class="n">resistance</span><span class="p">,</span>
+        <span class="n">direct_reactance</span><span class="p">,</span> <span class="n">quadrature_reactance</span><span class="p">,</span> <span class="n">transient_reactance</span><span class="p">,</span> <span class="n">transient_time</span><span class="p">,</span>
+        <span class="n">saturation_10</span><span class="p">,</span> <span class="n">saturation_12</span><span class="p">)</span>
+    <span class="k">if</span> <span class="ow">not</span> <span class="nb">all</span><span class="p">(</span><span class="n">math</span><span class="o">.</span><span class="n">isfinite</span><span class="p">(</span><span class="n">value</span><span class="p">)</span> <span class="k">for</span> <span class="n">value</span> <span class="ow">in</span> <span class="n">coefficients</span><span class="p">):</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s1">&#39;Machine parameters must be finite&#39;</span><span class="p">)</span>
+    <span class="k">elif</span> <span class="nb">min</span><span class="p">(</span><span class="n">frequency</span><span class="p">,</span> <span class="n">inertia</span><span class="p">,</span> <span class="n">direct_reactance</span><span class="p">,</span> <span class="n">quadrature_reactance</span><span class="p">,</span>
+             <span class="n">transient_reactance</span><span class="p">,</span> <span class="n">transient_time</span><span class="p">)</span> <span class="o">&lt;=</span> <span class="mi">0</span> <span class="ow">or</span> <span class="n">resistance</span> <span class="o">&lt;</span> <span class="mi">0</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s1">&#39;Machine frequency, inertia, reactances and time must be positive; resistance nonnegative&#39;</span><span class="p">)</span>
+    <span class="k">elif</span> <span class="n">saturation_10</span> <span class="o">&lt;</span> <span class="mi">0</span> <span class="ow">or</span> <span class="n">saturation_12</span> <span class="o">&lt;</span> <span class="mi">0</span> <span class="ow">or</span> <span class="p">(</span><span class="n">saturation_10</span> <span class="o">&gt;</span> <span class="mi">0</span> <span class="ow">and</span> <span class="n">saturation_12</span> <span class="o">&lt;=</span> <span class="n">saturation_10</span><span class="p">):</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s1">&#39;Saturation factors must be nonnegative and increasing&#39;</span><span class="p">)</span>
+    <span class="k">elif</span> <span class="p">(</span><span class="n">saturation_10</span> <span class="o">==</span> <span class="mi">0</span><span class="p">)</span> <span class="o">!=</span> <span class="p">(</span><span class="n">saturation_12</span> <span class="o">==</span> <span class="mi">0</span><span class="p">):</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s1">&#39;Use two positive saturation factors, or two zeros for an unsaturated machine&#39;</span><span class="p">)</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="k">pass</span>
+    <span class="n">label</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s1">&#39;GENTRA&#39;</span> <span class="k">if</span> <span class="n">name</span> <span class="ow">is</span> <span class="kc">None</span> <span class="k">else</span> <span class="n">name</span>
+    <span class="n">realization</span><span class="p">:</span> <span class="n">ControlRealization</span> <span class="o">=</span> <span class="n">ControlRealization</span><span class="p">(</span><span class="n">vf</span><span class="p">,</span> <span class="n">label</span><span class="p">)</span>
+    <span class="n">block</span><span class="p">:</span> <span class="n">Block</span> <span class="o">=</span> <span class="n">realization</span><span class="o">.</span><span class="n">block</span>
+    <span class="n">fn</span><span class="p">:</span> <span class="n">Var</span> <span class="o">=</span> <span class="n">realization</span><span class="o">.</span><span class="n">parameter</span><span class="p">(</span><span class="s1">&#39;FNomHz&#39;</span><span class="p">,</span> <span class="n">frequency</span><span class="p">)</span>
+    <span class="n">h</span><span class="p">:</span> <span class="n">Var</span> <span class="o">=</span> <span class="n">realization</span><span class="o">.</span><span class="n">parameter</span><span class="p">(</span><span class="s1">&#39;H&#39;</span><span class="p">,</span> <span class="n">inertia</span><span class="p">)</span>
+    <span class="n">d</span><span class="p">:</span> <span class="n">Var</span> <span class="o">=</span> <span class="n">realization</span><span class="o">.</span><span class="n">parameter</span><span class="p">(</span><span class="s1">&#39;D&#39;</span><span class="p">,</span> <span class="n">damping</span><span class="p">)</span>
+    <span class="n">ra</span><span class="p">:</span> <span class="n">Var</span> <span class="o">=</span> <span class="n">realization</span><span class="o">.</span><span class="n">parameter</span><span class="p">(</span><span class="s1">&#39;RaPu&#39;</span><span class="p">,</span> <span class="n">resistance</span><span class="p">)</span>
+    <span class="n">xd</span><span class="p">:</span> <span class="n">Var</span> <span class="o">=</span> <span class="n">realization</span><span class="o">.</span><span class="n">parameter</span><span class="p">(</span><span class="s1">&#39;XdPu&#39;</span><span class="p">,</span> <span class="n">direct_reactance</span><span class="p">)</span>
+    <span class="n">xq</span><span class="p">:</span> <span class="n">Var</span> <span class="o">=</span> <span class="n">realization</span><span class="o">.</span><span class="n">parameter</span><span class="p">(</span><span class="s1">&#39;XqPu&#39;</span><span class="p">,</span> <span class="n">quadrature_reactance</span><span class="p">)</span>
+    <span class="n">xdp</span><span class="p">:</span> <span class="n">Var</span> <span class="o">=</span> <span class="n">realization</span><span class="o">.</span><span class="n">parameter</span><span class="p">(</span><span class="s1">&#39;XpdPu&#39;</span><span class="p">,</span> <span class="n">transient_reactance</span><span class="p">)</span>
+    <span class="n">td</span><span class="p">:</span> <span class="n">Var</span> <span class="o">=</span> <span class="n">realization</span><span class="o">.</span><span class="n">parameter</span><span class="p">(</span><span class="s1">&#39;Tpd0&#39;</span><span class="p">,</span> <span class="n">transient_time</span><span class="p">)</span>
+    <span class="n">s10</span><span class="p">:</span> <span class="n">Var</span> <span class="o">=</span> <span class="n">realization</span><span class="o">.</span><span class="n">parameter</span><span class="p">(</span><span class="s1">&#39;S10&#39;</span><span class="p">,</span> <span class="n">saturation_10</span><span class="p">)</span>
+    <span class="n">s12</span><span class="p">:</span> <span class="n">Var</span> <span class="o">=</span> <span class="n">realization</span><span class="o">.</span><span class="n">parameter</span><span class="p">(</span><span class="s1">&#39;S12&#39;</span><span class="p">,</span> <span class="n">saturation_12</span><span class="p">)</span>
+    <span class="n">block</span><span class="o">.</span><span class="n">api_obj_mapping</span><span class="p">[</span><span class="n">ParamPowerFlowReferenceType</span><span class="o">.</span><span class="n">freq</span><span class="p">]</span> <span class="o">=</span> <span class="n">fn</span>
+    <span class="n">vm</span><span class="p">:</span> <span class="n">Var</span> <span class="o">=</span> <span class="n">vf</span><span class="o">.</span><span class="n">add_var</span><span class="p">(</span><span class="s1">&#39;Vm_&#39;</span> <span class="o">+</span> <span class="n">label</span><span class="p">,</span> <span class="n">reference</span><span class="o">=</span><span class="n">VarPowerFlowReferenceType</span><span class="o">.</span><span class="n">Vm</span><span class="p">)</span>
+    <span class="n">va</span><span class="p">:</span> <span class="n">Var</span> <span class="o">=</span> <span class="n">vf</span><span class="o">.</span><span class="n">add_var</span><span class="p">(</span><span class="s1">&#39;Va_&#39;</span> <span class="o">+</span> <span class="n">label</span><span class="p">,</span> <span class="n">reference</span><span class="o">=</span><span class="n">VarPowerFlowReferenceType</span><span class="o">.</span><span class="n">Va</span><span class="p">)</span>
+    <span class="n">pg</span><span class="p">:</span> <span class="n">Var</span> <span class="o">=</span> <span class="n">vf</span><span class="o">.</span><span class="n">add_var</span><span class="p">(</span><span class="s1">&#39;Pg_&#39;</span> <span class="o">+</span> <span class="n">label</span><span class="p">,</span> <span class="n">reference</span><span class="o">=</span><span class="n">VarPowerFlowReferenceType</span><span class="o">.</span><span class="n">P</span><span class="p">)</span>
+    <span class="n">qg</span><span class="p">:</span> <span class="n">Var</span> <span class="o">=</span> <span class="n">vf</span><span class="o">.</span><span class="n">add_var</span><span class="p">(</span><span class="s1">&#39;Qg_&#39;</span> <span class="o">+</span> <span class="n">label</span><span class="p">,</span> <span class="n">reference</span><span class="o">=</span><span class="n">VarPowerFlowReferenceType</span><span class="o">.</span><span class="n">Q</span><span class="p">)</span>
+    <span class="n">tm</span><span class="p">:</span> <span class="n">Var</span> <span class="o">=</span> <span class="n">vf</span><span class="o">.</span><span class="n">add_var</span><span class="p">(</span><span class="s1">&#39;Tm_&#39;</span> <span class="o">+</span> <span class="n">label</span><span class="p">)</span>
+    <span class="n">efd</span><span class="p">:</span> <span class="n">Var</span> <span class="o">=</span> <span class="n">vf</span><span class="o">.</span><span class="n">add_var</span><span class="p">(</span><span class="s1">&#39;Efd_&#39;</span> <span class="o">+</span> <span class="n">label</span><span class="p">)</span>
+    <span class="n">delta</span><span class="p">:</span> <span class="n">Var</span> <span class="o">=</span> <span class="n">vf</span><span class="o">.</span><span class="n">add_var</span><span class="p">(</span><span class="s1">&#39;DeltaRad_&#39;</span> <span class="o">+</span> <span class="n">label</span><span class="p">)</span>
+    <span class="n">omega</span><span class="p">:</span> <span class="n">Var</span> <span class="o">=</span> <span class="n">vf</span><span class="o">.</span><span class="n">add_var</span><span class="p">(</span><span class="s1">&#39;OmegaPu_&#39;</span> <span class="o">+</span> <span class="n">label</span><span class="p">)</span>
+    <span class="n">epq</span><span class="p">:</span> <span class="n">Var</span> <span class="o">=</span> <span class="n">vf</span><span class="o">.</span><span class="n">add_var</span><span class="p">(</span><span class="s1">&#39;EpqPu_&#39;</span> <span class="o">+</span> <span class="n">label</span><span class="p">)</span>
+    <span class="n">block</span><span class="o">.</span><span class="n">in_vars</span> <span class="o">=</span> <span class="p">[</span><span class="n">vm</span><span class="p">,</span> <span class="n">va</span><span class="p">,</span> <span class="n">tm</span><span class="p">,</span> <span class="n">efd</span><span class="p">]</span>
+
+    <span class="c1"># Rotor position follows the unsaturated q-axis stator phasor equation.</span>
+    <span class="n">voltage</span><span class="p">:</span> <span class="n">Expr</span> <span class="o">=</span> <span class="n">vm</span> <span class="o">*</span> <span class="n">sym</span><span class="o">.</span><span class="n">exp</span><span class="p">(</span><span class="n">Const</span><span class="p">(</span><span class="mi">1</span><span class="n">j</span><span class="p">)</span> <span class="o">*</span> <span class="n">va</span><span class="p">)</span>
+    <span class="n">current</span><span class="p">:</span> <span class="n">Expr</span> <span class="o">=</span> <span class="n">sym</span><span class="o">.</span><span class="n">conj</span><span class="p">((</span><span class="n">pg</span> <span class="o">+</span> <span class="n">Const</span><span class="p">(</span><span class="mi">1</span><span class="n">j</span><span class="p">)</span><span class="o">*</span><span class="n">qg</span><span class="p">)</span><span class="o">/</span><span class="n">voltage</span><span class="p">)</span>
+    <span class="n">internal</span><span class="p">:</span> <span class="n">Expr</span> <span class="o">=</span> <span class="n">voltage</span> <span class="o">+</span> <span class="p">(</span><span class="n">ra</span><span class="o">+</span><span class="n">Const</span><span class="p">(</span><span class="mi">1</span><span class="n">j</span><span class="p">)</span><span class="o">*</span><span class="n">xq</span><span class="p">)</span><span class="o">*</span><span class="n">current</span>
+    <span class="n">delta0</span><span class="p">:</span> <span class="n">Expr</span> <span class="o">=</span> <span class="n">sym</span><span class="o">.</span><span class="n">imag</span><span class="p">(</span><span class="n">sym</span><span class="o">.</span><span class="n">log</span><span class="p">(</span><span class="n">internal</span><span class="p">))</span>
+    <span class="n">rotor_current</span><span class="p">:</span> <span class="n">Expr</span> <span class="o">=</span> <span class="n">current</span><span class="o">*</span><span class="n">sym</span><span class="o">.</span><span class="n">exp</span><span class="p">(</span><span class="o">-</span><span class="n">Const</span><span class="p">(</span><span class="mi">1</span><span class="n">j</span><span class="p">)</span><span class="o">*</span><span class="n">delta</span><span class="p">)</span>
+    <span class="n">id0</span><span class="p">:</span> <span class="n">Expr</span> <span class="o">=</span> <span class="o">-</span><span class="n">sym</span><span class="o">.</span><span class="n">imag</span><span class="p">(</span><span class="n">rotor_current</span><span class="p">)</span>
+    <span class="n">iq0</span><span class="p">:</span> <span class="n">Expr</span> <span class="o">=</span> <span class="n">sym</span><span class="o">.</span><span class="n">real</span><span class="p">(</span><span class="n">rotor_current</span><span class="p">)</span>
+    <span class="n">block</span><span class="o">.</span><span class="n">init_eqs</span><span class="p">[</span><span class="n">vm</span><span class="p">]</span> <span class="o">=</span> <span class="n">Const</span><span class="p">(</span><span class="mf">1.0</span><span class="p">)</span>
+    <span class="n">block</span><span class="o">.</span><span class="n">init_eqs</span><span class="p">[</span><span class="n">va</span><span class="p">]</span> <span class="o">=</span> <span class="n">Const</span><span class="p">(</span><span class="mf">0.0</span><span class="p">)</span>
+    <span class="n">block</span><span class="o">.</span><span class="n">init_eqs</span><span class="p">[</span><span class="n">pg</span><span class="p">]</span> <span class="o">=</span> <span class="n">Const</span><span class="p">(</span><span class="mf">0.8</span><span class="p">)</span>
+    <span class="n">block</span><span class="o">.</span><span class="n">init_eqs</span><span class="p">[</span><span class="n">qg</span><span class="p">]</span> <span class="o">=</span> <span class="n">Const</span><span class="p">(</span><span class="mf">0.2</span><span class="p">)</span>
+    <span class="n">vd</span><span class="p">:</span> <span class="n">Var</span> <span class="o">=</span> <span class="n">realization</span><span class="o">.</span><span class="n">algebraic</span><span class="p">(</span><span class="s1">&#39;VdPu&#39;</span><span class="p">,</span><span class="n">vm</span><span class="o">*</span><span class="n">sym</span><span class="o">.</span><span class="n">sin</span><span class="p">(</span><span class="n">delta</span><span class="o">-</span><span class="n">va</span><span class="p">),</span><span class="n">vm</span><span class="o">*</span><span class="n">sym</span><span class="o">.</span><span class="n">sin</span><span class="p">(</span><span class="n">delta</span><span class="o">-</span><span class="n">va</span><span class="p">))</span>
+    <span class="n">vq</span><span class="p">:</span> <span class="n">Var</span> <span class="o">=</span> <span class="n">realization</span><span class="o">.</span><span class="n">algebraic</span><span class="p">(</span><span class="s1">&#39;VqPu&#39;</span><span class="p">,</span><span class="n">vm</span><span class="o">*</span><span class="n">sym</span><span class="o">.</span><span class="n">cos</span><span class="p">(</span><span class="n">delta</span><span class="o">-</span><span class="n">va</span><span class="p">),</span><span class="n">vm</span><span class="o">*</span><span class="n">sym</span><span class="o">.</span><span class="n">cos</span><span class="p">(</span><span class="n">delta</span><span class="o">-</span><span class="n">va</span><span class="p">))</span>
+    <span class="n">id_var</span><span class="p">:</span> <span class="n">Var</span> <span class="o">=</span> <span class="n">vf</span><span class="o">.</span><span class="n">add_var</span><span class="p">(</span><span class="s1">&#39;IdPu_&#39;</span> <span class="o">+</span> <span class="n">label</span><span class="p">)</span>
+    <span class="n">iq_var</span><span class="p">:</span> <span class="n">Var</span> <span class="o">=</span> <span class="n">vf</span><span class="o">.</span><span class="n">add_var</span><span class="p">(</span><span class="s1">&#39;IqPu_&#39;</span> <span class="o">+</span> <span class="n">label</span><span class="p">)</span>
+    <span class="n">block</span><span class="o">.</span><span class="n">algebraic_vars</span><span class="o">.</span><span class="n">extend</span><span class="p">([</span><span class="n">id_var</span><span class="p">,</span> <span class="n">iq_var</span><span class="p">,</span> <span class="n">pg</span><span class="p">,</span> <span class="n">qg</span><span class="p">])</span>
+    <span class="n">block</span><span class="o">.</span><span class="n">algebraic_eqs</span><span class="o">.</span><span class="n">extend</span><span class="p">([</span><span class="n">vq</span><span class="o">+</span><span class="n">ra</span><span class="o">*</span><span class="n">iq_var</span><span class="o">+</span><span class="n">xdp</span><span class="o">*</span><span class="n">id_var</span><span class="o">-</span><span class="n">epq</span><span class="p">,</span>
+        <span class="n">vd</span><span class="o">+</span><span class="n">ra</span><span class="o">*</span><span class="n">id_var</span><span class="o">-</span><span class="n">xq</span><span class="o">*</span><span class="n">iq_var</span><span class="p">,</span> <span class="n">pg</span><span class="o">-</span><span class="n">vd</span><span class="o">*</span><span class="n">id_var</span><span class="o">-</span><span class="n">vq</span><span class="o">*</span><span class="n">iq_var</span><span class="p">,</span> <span class="n">qg</span><span class="o">-</span><span class="n">vq</span><span class="o">*</span><span class="n">id_var</span><span class="o">+</span><span class="n">vd</span><span class="o">*</span><span class="n">iq_var</span><span class="p">])</span>
+    <span class="n">block</span><span class="o">.</span><span class="n">init_eqs</span><span class="p">[</span><span class="n">id_var</span><span class="p">]</span> <span class="o">=</span> <span class="n">id0</span>
+    <span class="n">block</span><span class="o">.</span><span class="n">init_eqs</span><span class="p">[</span><span class="n">iq_var</span><span class="p">]</span> <span class="o">=</span> <span class="n">iq0</span>
+    <span class="n">sat_flux</span><span class="p">:</span> <span class="n">Expr</span>
+    <span class="k">if</span> <span class="n">saturation_10</span> <span class="o">==</span> <span class="mi">0</span> <span class="ow">and</span> <span class="n">saturation_12</span> <span class="o">==</span> <span class="mi">0</span><span class="p">:</span>
+        <span class="n">sat_flux</span> <span class="o">=</span> <span class="n">Const</span><span class="p">(</span><span class="mf">0.0</span><span class="p">)</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="n">threshold</span><span class="p">:</span> <span class="n">Expr</span>
+        <span class="n">gain</span><span class="p">:</span> <span class="n">Expr</span>
+        <span class="n">threshold</span><span class="p">,</span> <span class="n">gain</span> <span class="o">=</span> <span class="n">quadratic_saturation_coefficients</span><span class="p">(</span><span class="n">s10</span><span class="p">,</span><span class="n">s12</span><span class="p">)</span>
+        <span class="n">sat_flux</span> <span class="o">=</span> <span class="n">gain</span><span class="o">*</span><span class="n">sym</span><span class="o">.</span><span class="n">max</span><span class="p">(</span><span class="n">epq</span><span class="o">-</span><span class="n">threshold</span><span class="p">,</span><span class="n">Const</span><span class="p">(</span><span class="mf">0.0</span><span class="p">))</span><span class="o">**</span><span class="mi">2</span>
+    <span class="n">field</span><span class="p">:</span> <span class="n">Var</span> <span class="o">=</span> <span class="n">realization</span><span class="o">.</span><span class="n">algebraic</span><span class="p">(</span><span class="s1">&#39;XadIfdPu&#39;</span><span class="p">,</span><span class="n">epq</span><span class="o">+</span><span class="p">(</span><span class="n">xd</span><span class="o">-</span><span class="n">xdp</span><span class="p">)</span><span class="o">*</span><span class="n">id_var</span><span class="o">+</span><span class="n">sat_flux</span><span class="p">,</span>
+        <span class="n">epq</span><span class="o">+</span><span class="p">(</span><span class="n">xd</span><span class="o">-</span><span class="n">xdp</span><span class="p">)</span><span class="o">*</span><span class="n">id_var</span><span class="o">+</span><span class="n">sat_flux</span><span class="p">)</span>
+    <span class="n">torque</span><span class="p">:</span> <span class="n">Var</span> <span class="o">=</span> <span class="n">realization</span><span class="o">.</span><span class="n">algebraic</span><span class="p">(</span><span class="s1">&#39;TePu&#39;</span><span class="p">,</span><span class="n">pg</span><span class="o">+</span><span class="n">ra</span><span class="o">*</span><span class="p">(</span><span class="n">id_var</span><span class="o">**</span><span class="mi">2</span><span class="o">+</span><span class="n">iq_var</span><span class="o">**</span><span class="mi">2</span><span class="p">),</span>
+        <span class="n">pg</span><span class="o">+</span><span class="n">ra</span><span class="o">*</span><span class="p">(</span><span class="n">id_var</span><span class="o">**</span><span class="mi">2</span><span class="o">+</span><span class="n">iq_var</span><span class="o">**</span><span class="mi">2</span><span class="p">))</span>
+    <span class="c1"># State order and controller ports match the other network-ready machines.</span>
+    <span class="n">realization</span><span class="o">.</span><span class="n">differential</span><span class="p">(</span><span class="n">delta</span><span class="p">,</span><span class="n">Const</span><span class="p">(</span><span class="mi">2</span><span class="o">*</span><span class="n">math</span><span class="o">.</span><span class="n">pi</span><span class="p">)</span><span class="o">*</span><span class="n">fn</span><span class="o">*</span><span class="p">(</span><span class="n">omega</span><span class="o">-</span><span class="n">Const</span><span class="p">(</span><span class="mf">1.0</span><span class="p">)),</span><span class="n">delta0</span><span class="p">)</span>
+    <span class="n">realization</span><span class="o">.</span><span class="n">differential</span><span class="p">(</span><span class="n">omega</span><span class="p">,(</span><span class="n">tm</span><span class="o">-</span><span class="n">torque</span><span class="o">-</span><span class="n">d</span><span class="o">*</span><span class="p">(</span><span class="n">omega</span><span class="o">-</span><span class="n">Const</span><span class="p">(</span><span class="mf">1.0</span><span class="p">)))</span><span class="o">/</span><span class="p">(</span><span class="n">Const</span><span class="p">(</span><span class="mf">2.0</span><span class="p">)</span><span class="o">*</span><span class="n">h</span><span class="p">),</span><span class="n">Const</span><span class="p">(</span><span class="mf">1.0</span><span class="p">))</span>
+    <span class="n">realization</span><span class="o">.</span><span class="n">differential</span><span class="p">(</span><span class="n">epq</span><span class="p">,(</span><span class="n">efd</span><span class="o">-</span><span class="n">field</span><span class="p">)</span><span class="o">/</span><span class="n">td</span><span class="p">,</span><span class="n">vq</span><span class="o">+</span><span class="n">ra</span><span class="o">*</span><span class="n">iq_var</span><span class="o">+</span><span class="n">xdp</span><span class="o">*</span><span class="n">id_var</span><span class="p">)</span>
+    <span class="n">block</span><span class="o">.</span><span class="n">init_eqs</span><span class="p">[</span><span class="n">tm</span><span class="p">]</span> <span class="o">=</span> <span class="n">torque</span>
+    <span class="n">block</span><span class="o">.</span><span class="n">init_eqs</span><span class="p">[</span><span class="n">efd</span><span class="p">]</span> <span class="o">=</span> <span class="n">field</span>
+    <span class="n">block</span><span class="o">.</span><span class="n">out_vars</span> <span class="o">=</span> <span class="p">[</span><span class="n">pg</span><span class="p">,</span><span class="n">qg</span><span class="p">,</span><span class="n">omega</span><span class="p">,</span><span class="n">field</span><span class="p">,</span><span class="n">torque</span><span class="p">,</span><span class="n">vd</span><span class="p">,</span><span class="n">vq</span><span class="p">,</span><span class="n">id_var</span><span class="p">,</span><span class="n">iq_var</span><span class="p">]</span>
+    <span class="n">block</span><span class="o">.</span><span class="n">external_mapping</span> <span class="o">=</span> <span class="nb">dict</span><span class="p">([(</span><span class="n">VarPowerFlowReferenceType</span><span class="o">.</span><span class="n">Vm</span><span class="p">,</span><span class="n">vm</span><span class="p">),</span>
+        <span class="p">(</span><span class="n">VarPowerFlowReferenceType</span><span class="o">.</span><span class="n">Va</span><span class="p">,</span><span class="n">va</span><span class="p">),(</span><span class="n">VarPowerFlowReferenceType</span><span class="o">.</span><span class="n">P</span><span class="p">,</span><span class="n">pg</span><span class="p">),</span>
+        <span class="p">(</span><span class="n">VarPowerFlowReferenceType</span><span class="o">.</span><span class="n">Q</span><span class="p">,</span><span class="n">qg</span><span class="p">)])</span>
+    <span class="n">template</span><span class="p">:</span> <span class="n">RmsModelTemplate</span> <span class="o">=</span> <span class="n">RmsModelTemplate</span><span class="p">(</span><span class="n">name</span><span class="o">=</span><span class="n">label</span><span class="p">)</span>
+    <span class="n">template</span><span class="o">.</span><span class="n">tpe</span> <span class="o">=</span> <span class="n">DeviceType</span><span class="o">.</span><span class="n">GeneratorDevice</span>
+    <span class="n">template</span><span class="o">.</span><span class="n">comment</span> <span class="o">=</span> <span class="s1">&#39;Field-transient salient-pole synchronous machine without damper windings&#39;</span>
+    <span class="n">template</span><span class="o">.</span><span class="n">block</span><span class="o">.</span><span class="n">children</span> <span class="o">=</span> <span class="p">[</span><span class="n">block</span><span class="p">]</span>
+    <span class="n">template</span><span class="o">.</span><span class="n">block</span><span class="o">.</span><span class="n">in_vars</span> <span class="o">=</span> <span class="p">[</span><span class="n">vm</span><span class="p">,</span><span class="n">va</span><span class="p">]</span>
+    <span class="n">template</span><span class="o">.</span><span class="n">block</span><span class="o">.</span><span class="n">out_vars</span> <span class="o">=</span> <span class="p">[</span><span class="n">pg</span><span class="p">,</span><span class="n">qg</span><span class="p">]</span>
+    <span class="n">template</span><span class="o">.</span><span class="n">block</span><span class="o">.</span><span class="n">external_mapping</span> <span class="o">=</span> <span class="nb">dict</span><span class="p">(</span><span class="n">block</span><span class="o">.</span><span class="n">external_mapping</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">template</span></div>
+
+</pre></div>
+
+           </div>
+          </div>
+          <footer>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2025, Santiago Peñate Vera et. al..</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

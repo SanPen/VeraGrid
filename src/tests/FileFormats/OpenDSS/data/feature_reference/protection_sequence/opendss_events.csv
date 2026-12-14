@@ -1,0 +1,5 @@
+device,action,seconds
+relay.primary,RESETTING,0.0
+relay.backup,RESETTING,0.0
+relay.primary,OPENED ON PH & LOCKED OUT,0.21
+,PHASE TARGET,0.21

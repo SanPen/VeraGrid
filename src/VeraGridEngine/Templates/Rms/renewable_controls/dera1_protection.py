@@ -130,6 +130,7 @@ def _build_voltage_recovery_curve(
             reset_expr=reset_condition,
             value_expr=voltage,
             name=name + ' extreme capture',
+            target_var_uid=extreme.uid,
         ))
         interval: Expr = sym.max(Const(upper_trip - lower_trip), Const(1e-9))
         raw_curve: Expr = sym.hard_sat(
@@ -236,10 +237,12 @@ def build_dera1_protection_template(
         control.block.procedural_logic.append(DelayedThresholdLatchLogic(
             negative_voltage.name, uv_full_normal.name, -selected.vl0,
             selected.tvl0, name=name + ' low-voltage full trip',
+            monitored_var_uid=negative_voltage.uid, mode_var_uid=uv_full_normal.uid,
         ))
         control.block.procedural_logic.append(DelayedThresholdLatchLogic(
             negative_voltage.name, uv_partial_normal.name, -selected.vl1,
             selected.tvl1, name=name + ' low-voltage partial trip',
+            monitored_var_uid=negative_voltage.uid, mode_var_uid=uv_partial_normal.uid,
         ))
     else:
         pass
@@ -247,10 +250,12 @@ def build_dera1_protection_template(
         control.block.procedural_logic.append(DelayedThresholdLatchLogic(
             voltage.name, ov_full_normal.name, selected.vh0,
             selected.tvh0, name=name + ' high-voltage full trip',
+            monitored_var_uid=voltage.uid, mode_var_uid=ov_full_normal.uid,
         ))
         control.block.procedural_logic.append(DelayedThresholdLatchLogic(
             voltage.name, ov_partial_normal.name, selected.vh1,
             selected.tvh1, name=name + ' high-voltage partial trip',
+            monitored_var_uid=voltage.uid, mode_var_uid=ov_partial_normal.uid,
         ))
     else:
         pass
@@ -289,10 +294,12 @@ def build_dera1_protection_template(
         control.block.procedural_logic.append(DelayedThresholdLatchLogic(
             low_frequency_metric.name, frequency_low_normal.name, -selected.fl,
             selected.tfl, name=name + ' low-frequency trip',
+            monitored_var_uid=low_frequency_metric.uid, mode_var_uid=frequency_low_normal.uid,
         ))
         control.block.procedural_logic.append(DelayedThresholdLatchLogic(
             high_frequency_metric.name, frequency_high_normal.name, selected.fh,
             selected.tfh, name=name + ' high-frequency trip',
+            monitored_var_uid=high_frequency_metric.uid, mode_var_uid=frequency_high_normal.uid,
         ))
     else:
         pass

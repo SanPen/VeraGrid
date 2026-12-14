@@ -23,7 +23,7 @@ class RenderedExpr:
         self.precedence = precedence
 
 
-def _wrap(rendered: RenderedExpr, parent: Precedence, *, allow_equal: bool = False) -> str:
+def _wrap(rendered: RenderedExpr, parent: Precedence, allow_equal: bool = False) -> str:
     """Execute the `_wrap` operation.
 
     :param rendered: Function input.

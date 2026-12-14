@@ -17,6 +17,14 @@ if TYPE_CHECKING:
     from VeraGridEngine.IO.sienna.devices.investments.financials.technology_financial_data import SiennaTechnologyFinancialData
 
 from VeraGridEngine.IO.sienna.devices.common import get_required_value
+from VeraGridEngine.IO.sienna.devices.core.common.capital_cost import parse_sienna_capital_cost
+from VeraGridEngine.IO.sienna.devices.core.common.min_max import parse_sienna_min_max
+from VeraGridEngine.IO.sienna.devices.core.common.production_variable_cost_curve import parse_sienna_production_variable_cost_curve
+from VeraGridEngine.IO.sienna.devices.investments.financials.technology_financial_data import parse_sienna_technology_financial_data
+from VeraGridEngine.IO.sienna.devices.core.common.capital_cost import sienna_capital_cost_to_json
+from VeraGridEngine.IO.sienna.devices.core.common.min_max import sienna_min_max_to_json
+from VeraGridEngine.IO.sienna.devices.core.common.production_variable_cost_curve import sienna_production_variable_cost_curve_to_json
+from VeraGridEngine.IO.sienna.devices.investments.financials.technology_financial_data import sienna_technology_financial_data_to_json
 
 class SiennaColocatedSupplyStorageTechnology(SiennaSchemaModel):
     """Expose every declared ColocatedSupplyStorageTechnology property through fixed slots."""
@@ -50,10 +58,6 @@ def parse_sienna_colocated_supply_storage_technology(data: dict[str, Any]) -> Si
     :return: Typed ColocatedSupplyStorageTechnology object.
     """
     # concrete-nested-conversion: each declared reference is materialized explicitly.
-    from VeraGridEngine.IO.sienna.devices.core.common.capital_cost import parse_sienna_capital_cost
-    from VeraGridEngine.IO.sienna.devices.core.common.min_max import parse_sienna_min_max
-    from VeraGridEngine.IO.sienna.devices.core.common.production_variable_cost_curve import parse_sienna_production_variable_cost_curve
-    from VeraGridEngine.IO.sienna.devices.investments.financials.technology_financial_data import parse_sienna_technology_financial_data
     return SiennaColocatedSupplyStorageTechnology(id=get_required_value(data, 'id', 'ColocatedSupplyStorageTechnology'), name=get_required_value(data, 'name', 'ColocatedSupplyStorageTechnology'), available=data.get('available', None), power_systems_type=get_required_value(data, 'power_systems_type', 'ColocatedSupplyStorageTechnology'), region=data.get('region', None), financial_data=parse_sienna_technology_financial_data(get_required_value(data, 'financial_data', 'ColocatedSupplyStorageTechnology')), supply_technology=get_required_value(data, 'supply_technology', 'ColocatedSupplyStorageTechnology'), storage_technology=get_required_value(data, 'storage_technology', 'ColocatedSupplyStorageTechnology'), inverter_capacity_limits=None if data.get('inverter_capacity_limits', None) is None else parse_sienna_min_max(data.get('inverter_capacity_limits', None)), capital_costs_inverter=parse_sienna_capital_cost(get_required_value(data, 'capital_costs_inverter', 'ColocatedSupplyStorageTechnology')), operation_costs_inverter=parse_sienna_production_variable_cost_curve(get_required_value(data, 'operation_costs_inverter', 'ColocatedSupplyStorageTechnology')), inverter_efficiency=get_required_value(data, 'inverter_efficiency', 'ColocatedSupplyStorageTechnology'), inverter_supply_ratio=get_required_value(data, 'inverter_supply_ratio', 'ColocatedSupplyStorageTechnology'))
 
 def sienna_colocated_supply_storage_technology_to_json(value: SiennaColocatedSupplyStorageTechnology) -> dict[str, Any]:
@@ -62,8 +66,4 @@ def sienna_colocated_supply_storage_technology_to_json(value: SiennaColocatedSup
     :param value: Typed ColocatedSupplyStorageTechnology object.
     :return: JSON object with declared schema properties.
     """
-    from VeraGridEngine.IO.sienna.devices.core.common.capital_cost import sienna_capital_cost_to_json
-    from VeraGridEngine.IO.sienna.devices.core.common.min_max import sienna_min_max_to_json
-    from VeraGridEngine.IO.sienna.devices.core.common.production_variable_cost_curve import sienna_production_variable_cost_curve_to_json
-    from VeraGridEngine.IO.sienna.devices.investments.financials.technology_financial_data import sienna_technology_financial_data_to_json
     return {'id': value.id, 'name': value.name, 'available': value.available, 'power_systems_type': value.power_systems_type, 'region': value.region, 'financial_data': sienna_technology_financial_data_to_json(value.financial_data), 'supply_technology': value.supply_technology, 'storage_technology': value.storage_technology, 'inverter_capacity_limits': None if value.inverter_capacity_limits is None else sienna_min_max_to_json(value.inverter_capacity_limits), 'capital_costs_inverter': sienna_capital_cost_to_json(value.capital_costs_inverter), 'operation_costs_inverter': sienna_production_variable_cost_curve_to_json(value.operation_costs_inverter), 'inverter_efficiency': value.inverter_efficiency, 'inverter_supply_ratio': value.inverter_supply_ratio}

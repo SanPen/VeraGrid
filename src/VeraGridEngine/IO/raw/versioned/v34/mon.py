@@ -3,7 +3,7 @@
 # file, You can obtain one at https://mozilla.org/MPL/2.0/.
 # SPDX-License-Identifier: MPL-2.0
 # SPDX-License-Identifier: MPL-2.0
-"""Legacy MON grammar. The local 34.1 manual documents RAW ratings and nodes, not MON syntax: expanded MON support stays unverified."""
+"""Legacy MON grammar; expanded version-34 MON support stays unverified."""
 from VeraGridEngine.IO.raw.psse_auxiliary import PsseVersion, BusInputMode
 from VeraGridEngine.IO.raw.versioned.base.auxiliary import FeatureSupport
 from VeraGridEngine.IO.raw.versioned.v33.mon import RawMonV33

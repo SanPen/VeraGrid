@@ -42,6 +42,7 @@ class EmtFloquetOperator(spla.LinearOperator):
         "method",
         "n_total",
         "lu_solvers",
+        "initial_state_jacobian",
     )
 
     def __init__(self, problem: Any, trajectory: Mat, h: float, n_states: int,
@@ -78,6 +79,7 @@ class EmtFloquetOperator(spla.LinearOperator):
         self.n_total = self.problem.get_states_number() + self.problem.get_algebraic_var_number()
 
         self.lu_solvers = []
+        self.initial_state_jacobian = None
 
         # Pre-computing Router
         if jac_evaluator is not None and t_trajectory is not None:
@@ -101,6 +103,22 @@ class EmtFloquetOperator(spla.LinearOperator):
 
         ev_params = np.zeros(n_ev_params, dtype=np.float64)
         dx_dummy = np.zeros(self.n_total, dtype=np.float64)
+
+        # A trapezoidal perturbation needs a consistent initial derivative.
+        # For a state-only ODE, R_x = 2/h I - f_x, so recover f_x from
+        # the same Jacobian evaluator used for the step factorizations.
+        if (self.method == DynamicIntegrationMethod.DaeTrapezoidal
+                and self.n_total == self.n_states):
+            first_step = self.trajectory[0]
+            x0 = first_step[0] if isinstance(first_step, tuple) else first_step
+            t0 = float(t_trajectory[0])
+            if n_ev_params > 0:
+                ev_params = self.problem.def_event_params_fn(ev_params, t0)
+                full_params[:n_ev_params] = ev_params
+            J0 = jac_evaluator(states=x0, params=full_params, history=x0,
+                                d_history=dx_dummy, h=self.h, history2=x0)
+            self.initial_state_jacobian = (2.0 / self.h) * sp.eye(
+                self.n_states, format="csc") - J0
 
         for i in range(1, len(self.trajectory)):
             step_k = self.trajectory[i]
@@ -152,6 +170,8 @@ class EmtFloquetOperator(spla.LinearOperator):
         v_prev = v_curr.copy()
         v_prev2 = v_curr.copy()
         dv_prev = np.zeros_like(v_curr)
+        if self.initial_state_jacobian is not None:
+            dv_prev[:self.n_states] = self.initial_state_jacobian @ v0
         rhs = np.zeros_like(v_curr)
 
         for lu in self.lu_solvers:

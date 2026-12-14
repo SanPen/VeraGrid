@@ -1,0 +1,54 @@
+{
+  "purpose": "Native VSC option-toggle exports, manifest and export provenance so src/tests never reads trunk/.",
+  "source": "trunk/power_factory_validation/dgs_contract_variants/data/native_vsc_toggle_pf2024",
+  "source_commit": "aa04a9f540 (PabloDJ, 2026-11-11, Improve native DGS VSC and BESS contracts)",
+  "read_by": [
+    "FileFormats/PowerFactory/test_dgs_complete_vsc_toggles.py"
+  ],
+  "native_bytes_unmodified": true,
+  "excluded": "Files not read by these tests stay in trunk/; no IP-restricted data.",
+  "files": [
+    {
+      "file": "manifest.json",
+      "source": "trunk/power_factory_validation/dgs_contract_variants/data/native_vsc_toggle_pf2024/manifest.json",
+      "bytes": 1668,
+      "sha256": "6e577c42cbcfe610a872dc6b04e1b0304f22250a06e10a4391ec8dc518e03a10"
+    },
+    {
+      "file": "vsc_toggle_provenance.json",
+      "source": "trunk/power_factory_validation/dgs_contract_variants/data/native_vsc_toggle_pf2024/vsc_toggle_provenance.json",
+      "bytes": 1196459,
+      "sha256": "23a032da581f69de913a8073c60013f8e6e0a183edc60bd19a9efa69be2558fc"
+    },
+    {
+      "file": "vsc_baseline.dgs",
+      "source": "trunk/power_factory_validation/dgs_contract_variants/data/native_vsc_toggle_pf2024/vsc_baseline.dgs",
+      "bytes": 1187299,
+      "sha256": "790db426aa9e67ad1a7f94384c0606d06f5a7a8b040910ce0d72a1b9a7b08fbe"
+    },
+    {
+      "file": "vsc_current_controller.dgs",
+      "source": "trunk/power_factory_validation/dgs_contract_variants/data/native_vsc_toggle_pf2024/vsc_current_controller.dgs",
+      "bytes": 1187299,
+      "sha256": "b3ff55b89b88d5f11c89968f2e00cd3981e016d3cb7e183f124b359dd1c13608"
+    },
+    {
+      "file": "vsc_two_level.dgs",
+      "source": "trunk/power_factory_validation/dgs_contract_variants/data/native_vsc_toggle_pf2024/vsc_two_level.dgs",
+      "bytes": 1187299,
+      "sha256": "294f94a0956e32faacffa2f638e3be1d427e18c9cf55aa2fa39ef6f42bfc88b6"
+    },
+    {
+      "file": "vsc_full_bridge.dgs",
+      "source": "trunk/power_factory_validation/dgs_contract_variants/data/native_vsc_toggle_pf2024/vsc_full_bridge.dgs",
+      "bytes": 1187299,
+      "sha256": "596cb67f3f1e8ffe6bcbecf23a47bed265eff0188e3df4794165a353c395ec57"
+    },
+    {
+      "file": "vsc_independent_sources.dgs",
+      "source": "trunk/power_factory_validation/dgs_contract_variants/data/native_vsc_toggle_pf2024/vsc_independent_sources.dgs",
+      "bytes": 1187868,
+      "sha256": "5dcde8d2451d5dea1f0afe4d215e1bc7da739560508f1cbe31463e2b5ed73fc5"
+    }
+  ]
+}

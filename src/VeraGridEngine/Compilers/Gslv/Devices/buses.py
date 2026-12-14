@@ -25,7 +25,7 @@ def convert_bus(elm: Bus, n_time: int,
                 voltage_level_dict: Dict[VoltageLevel, "pg.VoltageLevel"],
                 country_dict: Dict[Country, "pg.Country"],
                 time_indices: IntVec,
-                use_time_series: bool) -> "pg.Bus":
+                use_time_series: bool, scn_idx: int) -> "pg.Bus":
     """
 
     :param elm:
@@ -72,20 +72,20 @@ def convert_bus(elm: Bus, n_time: int,
                  use_time_series=use_time_series,
                  time_indices=time_indices,
                  n_time=n_time,
-                 default_val=elm.active)
+                 default_val=elm.active, scn_idx=scn_idx)
     if use_time_series:
         fill_profile(gslv_profile=bus.Vm0,
                      gc_profile=elm.Vm0_prof,
                      use_time_series=use_time_series,
                      time_indices=time_indices,
                      n_time=n_time,
-                     default_val=elm.Vm0)
+                     default_val=elm.Vm0, scn_idx=scn_idx)
         fill_profile(gslv_profile=bus.Va0,
                      gc_profile=elm.Va0_prof,
                      use_time_series=use_time_series,
                      time_indices=time_indices,
                      n_time=n_time,
-                     default_val=elm.Va0)
+                     default_val=elm.Va0, scn_idx=scn_idx)
 
     return bus
 
@@ -98,6 +98,7 @@ def add_buses(
         voltage_level_dict: Dict[VoltageLevel, "pg.VoltageLevel"],
         country_dict: Dict[Country, "pg.Country"],
         use_time_series: bool,
+        scn_idx: int,
         n_time: int = 1,
         time_indices: Union[IntVec, None] = None,
 ) -> Dict[str, "pg.Bus"]:
@@ -132,7 +133,7 @@ def add_buses(
                           voltage_level_dict=voltage_level_dict,
                           country_dict=country_dict,
                           use_time_series=use_time_series,
-                          time_indices=time_indices)
+                          time_indices=time_indices, scn_idx=scn_idx)
 
         gslv_grid.add_bus(elm)
         bus_dict[bus.idtag] = elm

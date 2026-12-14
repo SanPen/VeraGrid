@@ -229,8 +229,18 @@ class WiresCollection(QtCore.QAbstractTableModel):
     def data(self, index, role=QtCore.Qt.ItemDataRole.DisplayRole):
         if index.isValid():
             if role == QtCore.Qt.ItemDataRole.DisplayRole:
-                val = getattr(self.wires_in_tower[index.row()], self.index_prop[index.column()])
-                return str(val)
+                wire = self.wires_in_tower[index.row()]
+                col = index.column()
+                if col == 0:
+                    return str(wire.name)
+                elif col == 1:
+                    return str(wire.xpos)
+                elif col == 2:
+                    return str(wire.ypos)
+                elif col == 3:
+                    return str(wire.phase)
+                else:
+                    return None
         return None
 
     def headerData(self,
@@ -248,17 +258,19 @@ class WiresCollection(QtCore.QAbstractTableModel):
         :param value:
         :param role:
         """
-        if self.editable[index.column()]:
+        col = index.column()
+        if self.editable[col]:
             wire = self.wires_in_tower[index.row()]
-            attr = self.index_prop[index.column()]
-
-            if attr == 'tower_name':
-                if self.is_used(value):
-                    pass
-                else:
-                    setattr(wire, attr, self.converter[index.column()](value))
-            else:
-                setattr(wire, attr, self.converter[index.column()](value))
+            converted = self.converter[col](value)
+            if col == 0:
+                if not self.is_used(value):
+                    wire.name = converted
+            elif col == 1:
+                wire.xpos = converted
+            elif col == 2:
+                wire.ypos = converted
+            elif col == 3:
+                wire.phase = converted
 
         return True
 
@@ -374,8 +386,22 @@ class TowerModel(QtCore.QAbstractTableModel):
         """
         if index.isValid():
             if role == QtCore.Qt.ItemDataRole.DisplayRole:
-                val = getattr(self.tower.wires_in_tower.data[index.row()], self.index_prop[index.column()])
-                return str(val)
+                wire = self.tower.wires_in_tower.data[index.row()]
+                col = index.column()
+                if col == 0:
+                    return str(wire.name)
+                elif col == 1:
+                    return str(wire.xpos)
+                elif col == 2:
+                    return str(wire.ypos)
+                elif col == 3:
+                    return str(wire.phase)
+                elif col == 4:
+                    return str(wire.circuit_index)
+                elif col == 5:
+                    return str(wire.phase_type)
+                else:
+                    return None
         return None
 
     def headerData(self,
@@ -400,18 +426,29 @@ class TowerModel(QtCore.QAbstractTableModel):
         :param value:
         :param role:
         """
-        if self.editable_wire[index.column()]:
+        col = index.column()
+        if self.editable_wire[col]:
             wire = self.tower.wires_in_tower.data[index.row()]
-            attr = self.index_prop[index.column()]
 
             try:
-                val = self.converter[index.column()](value)
+                val = self.converter[col](value)
             except ValueError:
                 val = 0
             except TypeError:
                 val = 0
 
-            setattr(wire, attr, val)
+            if col == 0:
+                wire.name = val
+            elif col == 1:
+                wire.xpos = val
+            elif col == 2:
+                wire.ypos = val
+            elif col == 3:
+                wire.phase = val
+            elif col == 4:
+                wire.circuit_index = val
+            elif col == 5:
+                wire.phase_type = val
 
             if self.edit_callback is not None:
                 self.edit_callback()

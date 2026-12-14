@@ -4,6 +4,14 @@ VeraGridEngine.Simulations.NTC package
 Submodules
 ----------
 
+VeraGridEngine.Simulations.NTC.ntc\_compact module
+--------------------------------------------------
+
+.. automodule:: VeraGridEngine.Simulations.NTC.ntc_compact
+   :members:
+   :show-inheritance:
+   :undoc-members:
+
 VeraGridEngine.Simulations.NTC.ntc\_driver module
 -------------------------------------------------
 

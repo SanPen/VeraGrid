@@ -12,7 +12,7 @@ def test_hydro_opf1():
 
     fname = os.path.join('data', 'grids', 'hydro_grid1.gridcal')
     main_circuit = FileOpen(fname).open()
-    opf_driv = OptimalPowerFlowTimeSeriesDriver(grid=main_circuit)
+    opf_driv = OptimalPowerFlowTimeSeriesDriver(grid=main_circuit, scn_idx=0)
 
     opf_driv.run()
 
@@ -29,7 +29,7 @@ def test_hydro_opf2():
 
     fname = os.path.join('data', 'grids', 'hydro_grid2.gridcal')
     main_circuit = FileOpen(fname).open()
-    opf_driv = OptimalPowerFlowTimeSeriesDriver(grid=main_circuit)
+    opf_driv = OptimalPowerFlowTimeSeriesDriver(grid=main_circuit, scn_idx=0)
 
     opf_driv.run()
 
@@ -75,7 +75,7 @@ def test_hydro_opf3():
 
     fname = os.path.join('data', 'grids', 'hydro_grid3.gridcal')
     main_circuit = FileOpen(fname).open()
-    opf_driv = OptimalPowerFlowTimeSeriesDriver(grid=main_circuit)
+    opf_driv = OptimalPowerFlowTimeSeriesDriver(grid=main_circuit, scn_idx=0)
 
     opf_driv.run()
 
@@ -99,7 +99,7 @@ def test_hydro_opf4():
 
     fname = os.path.join('data', 'grids', 'hydro_grid4.gridcal')
     main_circuit = FileOpen(fname).open()
-    opf_driv = OptimalPowerFlowTimeSeriesDriver(grid=main_circuit)
+    opf_driv = OptimalPowerFlowTimeSeriesDriver(grid=main_circuit, scn_idx=0)
 
     opf_driv.run()
 
@@ -112,7 +112,7 @@ def test_hydro_opf_ieee39():
 
     fname = os.path.join('data', 'grids', 'hydro_grid_IEEE39.gridcal')
     main_circuit = FileOpen(fname).open()
-    opf_driv = OptimalPowerFlowTimeSeriesDriver(grid=main_circuit)
+    opf_driv = OptimalPowerFlowTimeSeriesDriver(grid=main_circuit, scn_idx=0)
 
     opf_driv.run()
 
@@ -133,7 +133,7 @@ def test_hydro_opf_ieee39():
 def test_hydro_opf_simple1():
     fname = os.path.join('data', 'grids', 'hydro_simple1.gridcal')
     main_circuit = FileOpen(fname).open()
-    opf_driv = OptimalPowerFlowTimeSeriesDriver(grid=main_circuit)
+    opf_driv = OptimalPowerFlowTimeSeriesDriver(grid=main_circuit, scn_idx=0)
 
     opf_driv.run()
 
@@ -168,7 +168,7 @@ def test_hydro_opf_simple1():
 def test_hydro_opf_simple2():
     fname = os.path.join('data', 'grids', 'hydro_simple2.gridcal')
     main_circuit = FileOpen(fname).open()
-    opf_driv = OptimalPowerFlowTimeSeriesDriver(grid=main_circuit)
+    opf_driv = OptimalPowerFlowTimeSeriesDriver(grid=main_circuit, scn_idx=0)
 
     opf_driv.run()
 
@@ -189,7 +189,7 @@ def test_hydro_opf_simple2():
 def test_hydro_opf_simple3():
     fname = os.path.join('data', 'grids', 'hydro_simple3.gridcal')
     main_circuit = FileOpen(fname).open()
-    opf_driv = OptimalPowerFlowTimeSeriesDriver(grid=main_circuit)
+    opf_driv = OptimalPowerFlowTimeSeriesDriver(grid=main_circuit, scn_idx=0)
 
     opf_driv.run()
 

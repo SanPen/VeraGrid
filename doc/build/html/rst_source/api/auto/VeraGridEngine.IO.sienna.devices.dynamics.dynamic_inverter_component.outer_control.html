@@ -1,0 +1,886 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../../../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VeraGridEngine.IO.sienna.devices.dynamics.dynamic_inverter_component.outer_control package &mdash; VeraGrid 7.0.0 documentation</title>
+      <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/graphviz.css?v=4ae1632d" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/style.css?v=ba3a54df" />
+
+  
+      <script src="../../../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../../../_static/documentation_options.js?v=efe5be6f"></script>
+      <script src="../../../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../../../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../../../genindex.html" />
+    <link rel="search" title="Search" href="../../../search.html" />
+    <link rel="next" title="VeraGridEngine.IO.sienna.devices.dynamics.dynamic_inverter_component.output_current_limiter package" href="VeraGridEngine.IO.sienna.devices.dynamics.dynamic_inverter_component.output_current_limiter.html" />
+    <link rel="prev" title="VeraGridEngine.IO.sienna.devices.dynamics.dynamic_inverter_component.inner_control package" href="VeraGridEngine.IO.sienna.devices.dynamics.dynamic_inverter_component.inner_control.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../../../index.html" class="icon icon-home">
+            VeraGrid
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../../../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/installation.html">💽 Installation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/user_interface.html">📊 User interface</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/veragrid_scripting_guide.html">📑 VeraGrid scripting guide</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/grid_analysis.html">🔎 Grid analysis</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/structure.html">🌁 Structure of VeraGrid</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/modelling.html">📐 Grid Modelling</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/device_relationships.html">🌟 Device Relationship Graph</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/model_debugging.html">🪲 Model debugging</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/file_operations.html">💾 File loading and saving</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/topology.html">🌵 Topology</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/clustering.html">🎳 Clustering</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/grid_reduction.html">👾 Grid Reduction</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/procedural_grid.html">🕸️ Procedural Grid Expansion</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/power_flow.html">🔥 Power flow</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/linear_analysis.html">📏 Linear analysis</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/optimal_power_flow.html">🏁 Optimal power flow</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/sddp.html">💧🔋 Stochastic Dual Dynamic Programming (SDDP)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/short_circuit.html">⚡ Short-Circuit</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/protection_coordination.html">🛡️ Protection Coordination</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/protection_sequence.html">⚡ Protection Operation Sequences</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/stochastic_power_flow.html">🎲 Stochastic power flow</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/continuation_power_flow.html">➿ Continuation power flow</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/sigma_analysis.html">🌘 Sigma analysis</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/solar_wizard.html">☀️ Solar power wizard</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/contingency_analysis.html">💥 Contingency analysis</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/investment_optimization.html">🏦 Investment optimization</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/cascading.html">🎢 Cascading</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/net_transfer_capacity.html">🚢 Net transfer capacity optimization</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/nodal_hosting_capacity.html">🏭 Nodal hosting capacity</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/reliability.html">🚧 Reliability</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/state_estimation.html">🌀 State estimation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/dynamic_simulations.html">🧲 Dynamic simulations</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/fmu.html">🔌 Functional Mock-up Units (FMUs)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/development.html">💻 Development</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/plugins.html">🧩 Plugins</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/license.html">📜 License</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/data_models.html">Data Models</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="modules.html">VeraGridEngine</a><ul class="current">
+<li class="toctree-l2 current"><a class="reference internal" href="VeraGridEngine.html">VeraGridEngine package</a><ul class="current">
+<li class="toctree-l3 current"><a class="reference internal" href="VeraGridEngine.html#subpackages">Subpackages</a><ul class="current">
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.Compilers.html">VeraGridEngine.Compilers package</a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.DataStructures.html">VeraGridEngine.DataStructures package</a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.Devices.html">VeraGridEngine.Devices package</a></li>
+<li class="toctree-l4 current"><a class="reference internal" href="VeraGridEngine.IO.html">VeraGridEngine.IO package</a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.Simulations.html">VeraGridEngine.Simulations package</a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.Templates.html">VeraGridEngine.Templates package</a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.Topology.html">VeraGridEngine.Topology package</a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.Utils.html">VeraGridEngine.Utils package</a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.data.html">VeraGridEngine.data package</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="VeraGridEngine.html#submodules">Submodules</a></li>
+<li class="toctree-l3"><a class="reference internal" href="VeraGridEngine.html#module-VeraGridEngine.api">VeraGridEngine.api module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="VeraGridEngine.html#module-VeraGridEngine.basic_structures">VeraGridEngine.basic_structures module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="VeraGridEngine.html#module-VeraGridEngine.data_logger">VeraGridEngine.data_logger module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="VeraGridEngine.html#module-VeraGridEngine.enumerations">VeraGridEngine.enumerations module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="VeraGridEngine.html#veragridengine-setup-module">VeraGridEngine.setup module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="VeraGridEngine.html#module-VeraGridEngine">Module contents</a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../../index.html">VeraGrid</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../../../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="modules.html">VeraGridEngine</a></li>
+          <li class="breadcrumb-item"><a href="VeraGridEngine.html">VeraGridEngine package</a></li>
+          <li class="breadcrumb-item"><a href="VeraGridEngine.IO.html">VeraGridEngine.IO package</a></li>
+          <li class="breadcrumb-item"><a href="VeraGridEngine.IO.sienna.html">VeraGridEngine.IO.sienna package</a></li>
+          <li class="breadcrumb-item"><a href="VeraGridEngine.IO.sienna.devices.html">VeraGridEngine.IO.sienna.devices package</a></li>
+          <li class="breadcrumb-item"><a href="VeraGridEngine.IO.sienna.devices.dynamics.html">VeraGridEngine.IO.sienna.devices.dynamics package</a></li>
+          <li class="breadcrumb-item"><a href="VeraGridEngine.IO.sienna.devices.dynamics.dynamic_inverter_component.html">VeraGridEngine.IO.sienna.devices.dynamics.dynamic_inverter_component package</a></li>
+      <li class="breadcrumb-item active">VeraGridEngine.IO.sienna.devices.dynamics.dynamic_inverter_component.outer_control package</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="../../../_sources/rst_source/api/auto/VeraGridEngine.IO.sienna.devices.dynamics.dynamic_inverter_component.outer_control.rst.txt" rel="nofollow"> View page source</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="veragridengine-io-sienna-devices-dynamics-dynamic-inverter-component-outer-control-package">
+<h1>VeraGridEngine.IO.sienna.devices.dynamics.dynamic_inverter_component.outer_control package<a class="headerlink" href="#veragridengine-io-sienna-devices-dynamics-dynamic-inverter-component-outer-control-package" title="Link to this heading"></a></h1>
+<section id="submodules">
+<h2>Submodules<a class="headerlink" href="#submodules" title="Link to this heading"></a></h2>
+</section>
+<section id="module-VeraGridEngine.IO.sienna.devices.dynamics.dynamic_inverter_component.outer_control.active_power_droop">
+<span id="veragridengine-io-sienna-devices-dynamics-dynamic-inverter-component-outer-control-active-power-droop-module"></span><h2>VeraGridEngine.IO.sienna.devices.dynamics.dynamic_inverter_component.outer_control.active_power_droop module<a class="headerlink" href="#module-VeraGridEngine.IO.sienna.devices.dynamics.dynamic_inverter_component.outer_control.active_power_droop" title="Link to this heading"></a></h2>
+<p>Statically typed Sienna ActivePowerDroop schema object.</p>
+<dl class="py class">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.sienna.devices.dynamics.dynamic_inverter_component.outer_control.active_power_droop.SiennaActivePowerDroop">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">VeraGridEngine.IO.sienna.devices.dynamics.dynamic_inverter_component.outer_control.active_power_droop.</span></span><span class="sig-name descname"><span class="pre">SiennaActivePowerDroop</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">Rp</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">omegaz</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">P_ref</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../../_modules/VeraGridEngine/IO/sienna/devices/dynamics/dynamic_inverter_component/outer_control/active_power_droop.html#SiennaActivePowerDroop"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#VeraGridEngine.IO.sienna.devices.dynamics.dynamic_inverter_component.outer_control.active_power_droop.SiennaActivePowerDroop" title="Link to this definition"></a></dt>
+<dd><p>Bases: <a class="reference internal" href="VeraGridEngine.IO.sienna.devices.html#VeraGridEngine.IO.sienna.devices.schema_object.SiennaSchemaModel" title="VeraGridEngine.IO.sienna.devices.schema_object.SiennaSchemaModel"><code class="xref py py-class docutils literal notranslate"><span class="pre">SiennaSchemaModel</span></code></a></p>
+<p>Expose every declared ActivePowerDroop property through fixed slots.</p>
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.sienna.devices.dynamics.dynamic_inverter_component.outer_control.active_power_droop.SiennaActivePowerDroop.P_ref">
+<span class="sig-name descname"><span class="pre">P_ref</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">float</span></span><a class="headerlink" href="#VeraGridEngine.IO.sienna.devices.dynamics.dynamic_inverter_component.outer_control.active_power_droop.SiennaActivePowerDroop.P_ref" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.sienna.devices.dynamics.dynamic_inverter_component.outer_control.active_power_droop.SiennaActivePowerDroop.Rp">
+<span class="sig-name descname"><span class="pre">Rp</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">float</span></span><a class="headerlink" href="#VeraGridEngine.IO.sienna.devices.dynamics.dynamic_inverter_component.outer_control.active_power_droop.SiennaActivePowerDroop.Rp" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.sienna.devices.dynamics.dynamic_inverter_component.outer_control.active_power_droop.SiennaActivePowerDroop.omegaz">
+<span class="sig-name descname"><span class="pre">omegaz</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">float</span></span><a class="headerlink" href="#VeraGridEngine.IO.sienna.devices.dynamics.dynamic_inverter_component.outer_control.active_power_droop.SiennaActivePowerDroop.omegaz" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.sienna.devices.dynamics.dynamic_inverter_component.outer_control.active_power_droop.parse_sienna_active_power_droop">
+<span class="sig-prename descclassname"><span class="pre">VeraGridEngine.IO.sienna.devices.dynamics.dynamic_inverter_component.outer_control.active_power_droop.</span></span><span class="sig-name descname"><span class="pre">parse_sienna_active_power_droop</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">data</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">dict</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">Any</span><span class="p"><span class="pre">]</span></span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="#VeraGridEngine.IO.sienna.devices.dynamics.dynamic_inverter_component.outer_control.active_power_droop.SiennaActivePowerDroop" title="VeraGridEngine.IO.sienna.devices.dynamics.dynamic_inverter_component.outer_control.active_power_droop.SiennaActivePowerDroop"><span class="pre">SiennaActivePowerDroop</span></a></span></span><a class="reference internal" href="../../../_modules/VeraGridEngine/IO/sienna/devices/dynamics/dynamic_inverter_component/outer_control/active_power_droop.html#parse_sienna_active_power_droop"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#VeraGridEngine.IO.sienna.devices.dynamics.dynamic_inverter_component.outer_control.active_power_droop.parse_sienna_active_power_droop" title="Link to this definition"></a></dt>
+<dd><p>Parse declared ActivePowerDroop properties into fixed slots.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>data</strong> – Schema-validated JSON object.</p>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>Typed ActivePowerDroop object.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.sienna.devices.dynamics.dynamic_inverter_component.outer_control.active_power_droop.sienna_active_power_droop_to_json">
+<span class="sig-prename descclassname"><span class="pre">VeraGridEngine.IO.sienna.devices.dynamics.dynamic_inverter_component.outer_control.active_power_droop.</span></span><span class="sig-name descname"><span class="pre">sienna_active_power_droop_to_json</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">value</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="#VeraGridEngine.IO.sienna.devices.dynamics.dynamic_inverter_component.outer_control.active_power_droop.SiennaActivePowerDroop" title="VeraGridEngine.IO.sienna.devices.dynamics.dynamic_inverter_component.outer_control.active_power_droop.SiennaActivePowerDroop"><span class="pre">SiennaActivePowerDroop</span></a></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">dict</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">Any</span><span class="p"><span class="pre">]</span></span></span></span><a class="reference internal" href="../../../_modules/VeraGridEngine/IO/sienna/devices/dynamics/dynamic_inverter_component/outer_control/active_power_droop.html#sienna_active_power_droop_to_json"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#VeraGridEngine.IO.sienna.devices.dynamics.dynamic_inverter_component.outer_control.active_power_droop.sienna_active_power_droop_to_json" title="Link to this definition"></a></dt>
+<dd><p>Write every ActivePowerDroop slot to explicit schema property names.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>value</strong> – Typed ActivePowerDroop object.</p>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>JSON object with declared schema properties.</p>
+</dd>
+</dl>
+</dd></dl>
+
+</section>
+<section id="module-VeraGridEngine.IO.sienna.devices.dynamics.dynamic_inverter_component.outer_control.active_power_pi">
+<span id="veragridengine-io-sienna-devices-dynamics-dynamic-inverter-component-outer-control-active-power-pi-module"></span><h2>VeraGridEngine.IO.sienna.devices.dynamics.dynamic_inverter_component.outer_control.active_power_pi module<a class="headerlink" href="#module-VeraGridEngine.IO.sienna.devices.dynamics.dynamic_inverter_component.outer_control.active_power_pi" title="Link to this heading"></a></h2>
+<p>Statically typed Sienna ActivePowerPI schema object.</p>
+<dl class="py class">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.sienna.devices.dynamics.dynamic_inverter_component.outer_control.active_power_pi.SiennaActivePowerPI">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">VeraGridEngine.IO.sienna.devices.dynamics.dynamic_inverter_component.outer_control.active_power_pi.</span></span><span class="sig-name descname"><span class="pre">SiennaActivePowerPI</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">Kp_p</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">Ki_p</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">omegaz</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">P_ref</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../../_modules/VeraGridEngine/IO/sienna/devices/dynamics/dynamic_inverter_component/outer_control/active_power_pi.html#SiennaActivePowerPI"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#VeraGridEngine.IO.sienna.devices.dynamics.dynamic_inverter_component.outer_control.active_power_pi.SiennaActivePowerPI" title="Link to this definition"></a></dt>
+<dd><p>Bases: <a class="reference internal" href="VeraGridEngine.IO.sienna.devices.html#VeraGridEngine.IO.sienna.devices.schema_object.SiennaSchemaModel" title="VeraGridEngine.IO.sienna.devices.schema_object.SiennaSchemaModel"><code class="xref py py-class docutils literal notranslate"><span class="pre">SiennaSchemaModel</span></code></a></p>
+<p>Expose every declared ActivePowerPI property through fixed slots.</p>
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.sienna.devices.dynamics.dynamic_inverter_component.outer_control.active_power_pi.SiennaActivePowerPI.Ki_p">
+<span class="sig-name descname"><span class="pre">Ki_p</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">float</span></span><a class="headerlink" href="#VeraGridEngine.IO.sienna.devices.dynamics.dynamic_inverter_component.outer_control.active_power_pi.SiennaActivePowerPI.Ki_p" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.sienna.devices.dynamics.dynamic_inverter_component.outer_control.active_power_pi.SiennaActivePowerPI.Kp_p">
+<span class="sig-name descname"><span class="pre">Kp_p</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">float</span></span><a class="headerlink" href="#VeraGridEngine.IO.sienna.devices.dynamics.dynamic_inverter_component.outer_control.active_power_pi.SiennaActivePowerPI.Kp_p" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.sienna.devices.dynamics.dynamic_inverter_component.outer_control.active_power_pi.SiennaActivePowerPI.P_ref">
+<span class="sig-name descname"><span class="pre">P_ref</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">float</span></span><a class="headerlink" href="#VeraGridEngine.IO.sienna.devices.dynamics.dynamic_inverter_component.outer_control.active_power_pi.SiennaActivePowerPI.P_ref" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.sienna.devices.dynamics.dynamic_inverter_component.outer_control.active_power_pi.SiennaActivePowerPI.omegaz">
+<span class="sig-name descname"><span class="pre">omegaz</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">float</span></span><a class="headerlink" href="#VeraGridEngine.IO.sienna.devices.dynamics.dynamic_inverter_component.outer_control.active_power_pi.SiennaActivePowerPI.omegaz" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.sienna.devices.dynamics.dynamic_inverter_component.outer_control.active_power_pi.parse_sienna_active_power_pi">
+<span class="sig-prename descclassname"><span class="pre">VeraGridEngine.IO.sienna.devices.dynamics.dynamic_inverter_component.outer_control.active_power_pi.</span></span><span class="sig-name descname"><span class="pre">parse_sienna_active_power_pi</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">data</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">dict</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">Any</span><span class="p"><span class="pre">]</span></span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="#VeraGridEngine.IO.sienna.devices.dynamics.dynamic_inverter_component.outer_control.active_power_pi.SiennaActivePowerPI" title="VeraGridEngine.IO.sienna.devices.dynamics.dynamic_inverter_component.outer_control.active_power_pi.SiennaActivePowerPI"><span class="pre">SiennaActivePowerPI</span></a></span></span><a class="reference internal" href="../../../_modules/VeraGridEngine/IO/sienna/devices/dynamics/dynamic_inverter_component/outer_control/active_power_pi.html#parse_sienna_active_power_pi"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#VeraGridEngine.IO.sienna.devices.dynamics.dynamic_inverter_component.outer_control.active_power_pi.parse_sienna_active_power_pi" title="Link to this definition"></a></dt>
+<dd><p>Parse declared ActivePowerPI properties into fixed slots.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>data</strong> – Schema-validated JSON object.</p>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>Typed ActivePowerPI object.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.sienna.devices.dynamics.dynamic_inverter_component.outer_control.active_power_pi.sienna_active_power_pi_to_json">
+<span class="sig-prename descclassname"><span class="pre">VeraGridEngine.IO.sienna.devices.dynamics.dynamic_inverter_component.outer_control.active_power_pi.</span></span><span class="sig-name descname"><span class="pre">sienna_active_power_pi_to_json</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">value</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="#VeraGridEngine.IO.sienna.devices.dynamics.dynamic_inverter_component.outer_control.active_power_pi.SiennaActivePowerPI" title="VeraGridEngine.IO.sienna.devices.dynamics.dynamic_inverter_component.outer_control.active_power_pi.SiennaActivePowerPI"><span class="pre">SiennaActivePowerPI</span></a></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">dict</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">Any</span><span class="p"><span class="pre">]</span></span></span></span><a class="reference internal" href="../../../_modules/VeraGridEngine/IO/sienna/devices/dynamics/dynamic_inverter_component/outer_control/active_power_pi.html#sienna_active_power_pi_to_json"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#VeraGridEngine.IO.sienna.devices.dynamics.dynamic_inverter_component.outer_control.active_power_pi.sienna_active_power_pi_to_json" title="Link to this definition"></a></dt>
+<dd><p>Write every ActivePowerPI slot to explicit schema property names.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>value</strong> – Typed ActivePowerPI object.</p>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>JSON object with declared schema properties.</p>
+</dd>
+</dl>
+</dd></dl>
+
+</section>
+<section id="module-VeraGridEngine.IO.sienna.devices.dynamics.dynamic_inverter_component.outer_control.active_renewable_controller_ab">
+<span id="veragridengine-io-sienna-devices-dynamics-dynamic-inverter-component-outer-control-active-renewable-controller-ab-module"></span><h2>VeraGridEngine.IO.sienna.devices.dynamics.dynamic_inverter_component.outer_control.active_renewable_controller_ab module<a class="headerlink" href="#module-VeraGridEngine.IO.sienna.devices.dynamics.dynamic_inverter_component.outer_control.active_renewable_controller_ab" title="Link to this heading"></a></h2>
+<p>Statically typed Sienna ActiveRenewableControllerAB schema object.</p>
+<dl class="py class">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.sienna.devices.dynamics.dynamic_inverter_component.outer_control.active_renewable_controller_ab.SiennaActiveRenewableControllerAB">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">VeraGridEngine.IO.sienna.devices.dynamics.dynamic_inverter_component.outer_control.active_renewable_controller_ab.</span></span><span class="sig-name descname"><span class="pre">SiennaActiveRenewableControllerAB</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">bus_control</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">from_branch_control</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">to_branch_control</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">branch_id_control</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">Freq_Flag</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">bool</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">K_pg</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">K_ig</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">T_p</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">fdbd_pnts</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="VeraGridEngine.IO.sienna.devices.core.common.html#VeraGridEngine.IO.sienna.devices.core.common.fdbd_pnts.SiennaFdbdPnts" title="VeraGridEngine.IO.sienna.devices.core.common.fdbd_pnts.SiennaFdbdPnts"><span class="pre">SiennaFdbdPnts</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">fe_lim</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="VeraGridEngine.IO.sienna.devices.core.common.html#VeraGridEngine.IO.sienna.devices.core.common.min_max.SiennaMinMax" title="VeraGridEngine.IO.sienna.devices.core.common.min_max.SiennaMinMax"><span class="pre">SiennaMinMax</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">P_lim</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="VeraGridEngine.IO.sienna.devices.core.common.html#VeraGridEngine.IO.sienna.devices.core.common.min_max.SiennaMinMax" title="VeraGridEngine.IO.sienna.devices.core.common.min_max.SiennaMinMax"><span class="pre">SiennaMinMax</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">T_g</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">D_dn</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">D_up</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">dP_lim</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="VeraGridEngine.IO.sienna.devices.core.common.html#VeraGridEngine.IO.sienna.devices.core.common.min_max.SiennaMinMax" title="VeraGridEngine.IO.sienna.devices.core.common.min_max.SiennaMinMax"><span class="pre">SiennaMinMax</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">P_lim_inner</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="VeraGridEngine.IO.sienna.devices.core.common.html#VeraGridEngine.IO.sienna.devices.core.common.min_max.SiennaMinMax" title="VeraGridEngine.IO.sienna.devices.core.common.min_max.SiennaMinMax"><span class="pre">SiennaMinMax</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">T_pord</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">P_ref</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../../_modules/VeraGridEngine/IO/sienna/devices/dynamics/dynamic_inverter_component/outer_control/active_renewable_controller_ab.html#SiennaActiveRenewableControllerAB"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#VeraGridEngine.IO.sienna.devices.dynamics.dynamic_inverter_component.outer_control.active_renewable_controller_ab.SiennaActiveRenewableControllerAB" title="Link to this definition"></a></dt>
+<dd><p>Bases: <a class="reference internal" href="VeraGridEngine.IO.sienna.devices.html#VeraGridEngine.IO.sienna.devices.schema_object.SiennaSchemaModel" title="VeraGridEngine.IO.sienna.devices.schema_object.SiennaSchemaModel"><code class="xref py py-class docutils literal notranslate"><span class="pre">SiennaSchemaModel</span></code></a></p>
+<p>Expose every declared ActiveRenewableControllerAB property through fixed slots.</p>
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.sienna.devices.dynamics.dynamic_inverter_component.outer_control.active_renewable_controller_ab.SiennaActiveRenewableControllerAB.D_dn">
+<span class="sig-name descname"><span class="pre">D_dn</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">float</span></span><a class="headerlink" href="#VeraGridEngine.IO.sienna.devices.dynamics.dynamic_inverter_component.outer_control.active_renewable_controller_ab.SiennaActiveRenewableControllerAB.D_dn" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.sienna.devices.dynamics.dynamic_inverter_component.outer_control.active_renewable_controller_ab.SiennaActiveRenewableControllerAB.D_up">
+<span class="sig-name descname"><span class="pre">D_up</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">float</span></span><a class="headerlink" href="#VeraGridEngine.IO.sienna.devices.dynamics.dynamic_inverter_component.outer_control.active_renewable_controller_ab.SiennaActiveRenewableControllerAB.D_up" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.sienna.devices.dynamics.dynamic_inverter_component.outer_control.active_renewable_controller_ab.SiennaActiveRenewableControllerAB.Freq_Flag">
+<span class="sig-name descname"><span class="pre">Freq_Flag</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">bool</span></span><a class="headerlink" href="#VeraGridEngine.IO.sienna.devices.dynamics.dynamic_inverter_component.outer_control.active_renewable_controller_ab.SiennaActiveRenewableControllerAB.Freq_Flag" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.sienna.devices.dynamics.dynamic_inverter_component.outer_control.active_renewable_controller_ab.SiennaActiveRenewableControllerAB.K_ig">
+<span class="sig-name descname"><span class="pre">K_ig</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">float</span></span><a class="headerlink" href="#VeraGridEngine.IO.sienna.devices.dynamics.dynamic_inverter_component.outer_control.active_renewable_controller_ab.SiennaActiveRenewableControllerAB.K_ig" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.sienna.devices.dynamics.dynamic_inverter_component.outer_control.active_renewable_controller_ab.SiennaActiveRenewableControllerAB.K_pg">
+<span class="sig-name descname"><span class="pre">K_pg</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">float</span></span><a class="headerlink" href="#VeraGridEngine.IO.sienna.devices.dynamics.dynamic_inverter_component.outer_control.active_renewable_controller_ab.SiennaActiveRenewableControllerAB.K_pg" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.sienna.devices.dynamics.dynamic_inverter_component.outer_control.active_renewable_controller_ab.SiennaActiveRenewableControllerAB.P_lim">
+<span class="sig-name descname"><span class="pre">P_lim</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference internal" href="VeraGridEngine.IO.sienna.devices.core.common.html#VeraGridEngine.IO.sienna.devices.core.common.min_max.SiennaMinMax" title="VeraGridEngine.IO.sienna.devices.core.common.min_max.SiennaMinMax"><span class="pre">SiennaMinMax</span></a></span><a class="headerlink" href="#VeraGridEngine.IO.sienna.devices.dynamics.dynamic_inverter_component.outer_control.active_renewable_controller_ab.SiennaActiveRenewableControllerAB.P_lim" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.sienna.devices.dynamics.dynamic_inverter_component.outer_control.active_renewable_controller_ab.SiennaActiveRenewableControllerAB.P_lim_inner">
+<span class="sig-name descname"><span class="pre">P_lim_inner</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference internal" href="VeraGridEngine.IO.sienna.devices.core.common.html#VeraGridEngine.IO.sienna.devices.core.common.min_max.SiennaMinMax" title="VeraGridEngine.IO.sienna.devices.core.common.min_max.SiennaMinMax"><span class="pre">SiennaMinMax</span></a></span><a class="headerlink" href="#VeraGridEngine.IO.sienna.devices.dynamics.dynamic_inverter_component.outer_control.active_renewable_controller_ab.SiennaActiveRenewableControllerAB.P_lim_inner" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.sienna.devices.dynamics.dynamic_inverter_component.outer_control.active_renewable_controller_ab.SiennaActiveRenewableControllerAB.P_ref">
+<span class="sig-name descname"><span class="pre">P_ref</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">float</span></span><a class="headerlink" href="#VeraGridEngine.IO.sienna.devices.dynamics.dynamic_inverter_component.outer_control.active_renewable_controller_ab.SiennaActiveRenewableControllerAB.P_ref" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.sienna.devices.dynamics.dynamic_inverter_component.outer_control.active_renewable_controller_ab.SiennaActiveRenewableControllerAB.T_g">
+<span class="sig-name descname"><span class="pre">T_g</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">float</span></span><a class="headerlink" href="#VeraGridEngine.IO.sienna.devices.dynamics.dynamic_inverter_component.outer_control.active_renewable_controller_ab.SiennaActiveRenewableControllerAB.T_g" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.sienna.devices.dynamics.dynamic_inverter_component.outer_control.active_renewable_controller_ab.SiennaActiveRenewableControllerAB.T_p">
+<span class="sig-name descname"><span class="pre">T_p</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">float</span></span><a class="headerlink" href="#VeraGridEngine.IO.sienna.devices.dynamics.dynamic_inverter_component.outer_control.active_renewable_controller_ab.SiennaActiveRenewableControllerAB.T_p" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.sienna.devices.dynamics.dynamic_inverter_component.outer_control.active_renewable_controller_ab.SiennaActiveRenewableControllerAB.T_pord">
+<span class="sig-name descname"><span class="pre">T_pord</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">float</span></span><a class="headerlink" href="#VeraGridEngine.IO.sienna.devices.dynamics.dynamic_inverter_component.outer_control.active_renewable_controller_ab.SiennaActiveRenewableControllerAB.T_pord" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.sienna.devices.dynamics.dynamic_inverter_component.outer_control.active_renewable_controller_ab.SiennaActiveRenewableControllerAB.branch_id_control">
+<span class="sig-name descname"><span class="pre">branch_id_control</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">int</span></span><a class="headerlink" href="#VeraGridEngine.IO.sienna.devices.dynamics.dynamic_inverter_component.outer_control.active_renewable_controller_ab.SiennaActiveRenewableControllerAB.branch_id_control" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.sienna.devices.dynamics.dynamic_inverter_component.outer_control.active_renewable_controller_ab.SiennaActiveRenewableControllerAB.bus_control">
+<span class="sig-name descname"><span class="pre">bus_control</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">int</span></span><a class="headerlink" href="#VeraGridEngine.IO.sienna.devices.dynamics.dynamic_inverter_component.outer_control.active_renewable_controller_ab.SiennaActiveRenewableControllerAB.bus_control" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.sienna.devices.dynamics.dynamic_inverter_component.outer_control.active_renewable_controller_ab.SiennaActiveRenewableControllerAB.dP_lim">
+<span class="sig-name descname"><span class="pre">dP_lim</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference internal" href="VeraGridEngine.IO.sienna.devices.core.common.html#VeraGridEngine.IO.sienna.devices.core.common.min_max.SiennaMinMax" title="VeraGridEngine.IO.sienna.devices.core.common.min_max.SiennaMinMax"><span class="pre">SiennaMinMax</span></a></span><a class="headerlink" href="#VeraGridEngine.IO.sienna.devices.dynamics.dynamic_inverter_component.outer_control.active_renewable_controller_ab.SiennaActiveRenewableControllerAB.dP_lim" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.sienna.devices.dynamics.dynamic_inverter_component.outer_control.active_renewable_controller_ab.SiennaActiveRenewableControllerAB.fdbd_pnts">
+<span class="sig-name descname"><span class="pre">fdbd_pnts</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference internal" href="VeraGridEngine.IO.sienna.devices.core.common.html#VeraGridEngine.IO.sienna.devices.core.common.fdbd_pnts.SiennaFdbdPnts" title="VeraGridEngine.IO.sienna.devices.core.common.fdbd_pnts.SiennaFdbdPnts"><span class="pre">SiennaFdbdPnts</span></a></span><a class="headerlink" href="#VeraGridEngine.IO.sienna.devices.dynamics.dynamic_inverter_component.outer_control.active_renewable_controller_ab.SiennaActiveRenewableControllerAB.fdbd_pnts" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.sienna.devices.dynamics.dynamic_inverter_component.outer_control.active_renewable_controller_ab.SiennaActiveRenewableControllerAB.fe_lim">
+<span class="sig-name descname"><span class="pre">fe_lim</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference internal" href="VeraGridEngine.IO.sienna.devices.core.common.html#VeraGridEngine.IO.sienna.devices.core.common.min_max.SiennaMinMax" title="VeraGridEngine.IO.sienna.devices.core.common.min_max.SiennaMinMax"><span class="pre">SiennaMinMax</span></a></span><a class="headerlink" href="#VeraGridEngine.IO.sienna.devices.dynamics.dynamic_inverter_component.outer_control.active_renewable_controller_ab.SiennaActiveRenewableControllerAB.fe_lim" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.sienna.devices.dynamics.dynamic_inverter_component.outer_control.active_renewable_controller_ab.SiennaActiveRenewableControllerAB.from_branch_control">
+<span class="sig-name descname"><span class="pre">from_branch_control</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">int</span></span><a class="headerlink" href="#VeraGridEngine.IO.sienna.devices.dynamics.dynamic_inverter_component.outer_control.active_renewable_controller_ab.SiennaActiveRenewableControllerAB.from_branch_control" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.sienna.devices.dynamics.dynamic_inverter_component.outer_control.active_renewable_controller_ab.SiennaActiveRenewableControllerAB.to_branch_control">
+<span class="sig-name descname"><span class="pre">to_branch_control</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">int</span></span><a class="headerlink" href="#VeraGridEngine.IO.sienna.devices.dynamics.dynamic_inverter_component.outer_control.active_renewable_controller_ab.SiennaActiveRenewableControllerAB.to_branch_control" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.sienna.devices.dynamics.dynamic_inverter_component.outer_control.active_renewable_controller_ab.parse_sienna_active_renewable_controller_ab">
+<span class="sig-prename descclassname"><span class="pre">VeraGridEngine.IO.sienna.devices.dynamics.dynamic_inverter_component.outer_control.active_renewable_controller_ab.</span></span><span class="sig-name descname"><span class="pre">parse_sienna_active_renewable_controller_ab</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">data</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">dict</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">Any</span><span class="p"><span class="pre">]</span></span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="#VeraGridEngine.IO.sienna.devices.dynamics.dynamic_inverter_component.outer_control.active_renewable_controller_ab.SiennaActiveRenewableControllerAB" title="VeraGridEngine.IO.sienna.devices.dynamics.dynamic_inverter_component.outer_control.active_renewable_controller_ab.SiennaActiveRenewableControllerAB"><span class="pre">SiennaActiveRenewableControllerAB</span></a></span></span><a class="reference internal" href="../../../_modules/VeraGridEngine/IO/sienna/devices/dynamics/dynamic_inverter_component/outer_control/active_renewable_controller_ab.html#parse_sienna_active_renewable_controller_ab"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#VeraGridEngine.IO.sienna.devices.dynamics.dynamic_inverter_component.outer_control.active_renewable_controller_ab.parse_sienna_active_renewable_controller_ab" title="Link to this definition"></a></dt>
+<dd><p>Parse declared ActiveRenewableControllerAB properties into fixed slots.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>data</strong> – Schema-validated JSON object.</p>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>Typed ActiveRenewableControllerAB object.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.sienna.devices.dynamics.dynamic_inverter_component.outer_control.active_renewable_controller_ab.sienna_active_renewable_controller_ab_to_json">
+<span class="sig-prename descclassname"><span class="pre">VeraGridEngine.IO.sienna.devices.dynamics.dynamic_inverter_component.outer_control.active_renewable_controller_ab.</span></span><span class="sig-name descname"><span class="pre">sienna_active_renewable_controller_ab_to_json</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">value</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="#VeraGridEngine.IO.sienna.devices.dynamics.dynamic_inverter_component.outer_control.active_renewable_controller_ab.SiennaActiveRenewableControllerAB" title="VeraGridEngine.IO.sienna.devices.dynamics.dynamic_inverter_component.outer_control.active_renewable_controller_ab.SiennaActiveRenewableControllerAB"><span class="pre">SiennaActiveRenewableControllerAB</span></a></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">dict</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">Any</span><span class="p"><span class="pre">]</span></span></span></span><a class="reference internal" href="../../../_modules/VeraGridEngine/IO/sienna/devices/dynamics/dynamic_inverter_component/outer_control/active_renewable_controller_ab.html#sienna_active_renewable_controller_ab_to_json"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#VeraGridEngine.IO.sienna.devices.dynamics.dynamic_inverter_component.outer_control.active_renewable_controller_ab.sienna_active_renewable_controller_ab_to_json" title="Link to this definition"></a></dt>
+<dd><p>Write every ActiveRenewableControllerAB slot to explicit schema property names.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>value</strong> – Typed ActiveRenewableControllerAB object.</p>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>JSON object with declared schema properties.</p>
+</dd>
+</dl>
+</dd></dl>
+
+</section>
+<section id="module-VeraGridEngine.IO.sienna.devices.dynamics.dynamic_inverter_component.outer_control.active_virtual_oscillator">
+<span id="veragridengine-io-sienna-devices-dynamics-dynamic-inverter-component-outer-control-active-virtual-oscillator-module"></span><h2>VeraGridEngine.IO.sienna.devices.dynamics.dynamic_inverter_component.outer_control.active_virtual_oscillator module<a class="headerlink" href="#module-VeraGridEngine.IO.sienna.devices.dynamics.dynamic_inverter_component.outer_control.active_virtual_oscillator" title="Link to this heading"></a></h2>
+<p>Statically typed Sienna ActiveVirtualOscillator schema object.</p>
+<dl class="py class">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.sienna.devices.dynamics.dynamic_inverter_component.outer_control.active_virtual_oscillator.SiennaActiveVirtualOscillator">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">VeraGridEngine.IO.sienna.devices.dynamics.dynamic_inverter_component.outer_control.active_virtual_oscillator.</span></span><span class="sig-name descname"><span class="pre">SiennaActiveVirtualOscillator</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">k1</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">psi</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">P_ref</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../../_modules/VeraGridEngine/IO/sienna/devices/dynamics/dynamic_inverter_component/outer_control/active_virtual_oscillator.html#SiennaActiveVirtualOscillator"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#VeraGridEngine.IO.sienna.devices.dynamics.dynamic_inverter_component.outer_control.active_virtual_oscillator.SiennaActiveVirtualOscillator" title="Link to this definition"></a></dt>
+<dd><p>Bases: <a class="reference internal" href="VeraGridEngine.IO.sienna.devices.html#VeraGridEngine.IO.sienna.devices.schema_object.SiennaSchemaModel" title="VeraGridEngine.IO.sienna.devices.schema_object.SiennaSchemaModel"><code class="xref py py-class docutils literal notranslate"><span class="pre">SiennaSchemaModel</span></code></a></p>
+<p>Expose every declared ActiveVirtualOscillator property through fixed slots.</p>
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.sienna.devices.dynamics.dynamic_inverter_component.outer_control.active_virtual_oscillator.SiennaActiveVirtualOscillator.P_ref">
+<span class="sig-name descname"><span class="pre">P_ref</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">float</span></span><a class="headerlink" href="#VeraGridEngine.IO.sienna.devices.dynamics.dynamic_inverter_component.outer_control.active_virtual_oscillator.SiennaActiveVirtualOscillator.P_ref" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.sienna.devices.dynamics.dynamic_inverter_component.outer_control.active_virtual_oscillator.SiennaActiveVirtualOscillator.k1">
+<span class="sig-name descname"><span class="pre">k1</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">float</span></span><a class="headerlink" href="#VeraGridEngine.IO.sienna.devices.dynamics.dynamic_inverter_component.outer_control.active_virtual_oscillator.SiennaActiveVirtualOscillator.k1" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.sienna.devices.dynamics.dynamic_inverter_component.outer_control.active_virtual_oscillator.SiennaActiveVirtualOscillator.psi">
+<span class="sig-name descname"><span class="pre">psi</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">float</span></span><a class="headerlink" href="#VeraGridEngine.IO.sienna.devices.dynamics.dynamic_inverter_component.outer_control.active_virtual_oscillator.SiennaActiveVirtualOscillator.psi" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.sienna.devices.dynamics.dynamic_inverter_component.outer_control.active_virtual_oscillator.parse_sienna_active_virtual_oscillator">
+<span class="sig-prename descclassname"><span class="pre">VeraGridEngine.IO.sienna.devices.dynamics.dynamic_inverter_component.outer_control.active_virtual_oscillator.</span></span><span class="sig-name descname"><span class="pre">parse_sienna_active_virtual_oscillator</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">data</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">dict</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">Any</span><span class="p"><span class="pre">]</span></span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="#VeraGridEngine.IO.sienna.devices.dynamics.dynamic_inverter_component.outer_control.active_virtual_oscillator.SiennaActiveVirtualOscillator" title="VeraGridEngine.IO.sienna.devices.dynamics.dynamic_inverter_component.outer_control.active_virtual_oscillator.SiennaActiveVirtualOscillator"><span class="pre">SiennaActiveVirtualOscillator</span></a></span></span><a class="reference internal" href="../../../_modules/VeraGridEngine/IO/sienna/devices/dynamics/dynamic_inverter_component/outer_control/active_virtual_oscillator.html#parse_sienna_active_virtual_oscillator"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#VeraGridEngine.IO.sienna.devices.dynamics.dynamic_inverter_component.outer_control.active_virtual_oscillator.parse_sienna_active_virtual_oscillator" title="Link to this definition"></a></dt>
+<dd><p>Parse declared ActiveVirtualOscillator properties into fixed slots.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>data</strong> – Schema-validated JSON object.</p>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>Typed ActiveVirtualOscillator object.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.sienna.devices.dynamics.dynamic_inverter_component.outer_control.active_virtual_oscillator.sienna_active_virtual_oscillator_to_json">
+<span class="sig-prename descclassname"><span class="pre">VeraGridEngine.IO.sienna.devices.dynamics.dynamic_inverter_component.outer_control.active_virtual_oscillator.</span></span><span class="sig-name descname"><span class="pre">sienna_active_virtual_oscillator_to_json</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">value</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="#VeraGridEngine.IO.sienna.devices.dynamics.dynamic_inverter_component.outer_control.active_virtual_oscillator.SiennaActiveVirtualOscillator" title="VeraGridEngine.IO.sienna.devices.dynamics.dynamic_inverter_component.outer_control.active_virtual_oscillator.SiennaActiveVirtualOscillator"><span class="pre">SiennaActiveVirtualOscillator</span></a></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">dict</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">Any</span><span class="p"><span class="pre">]</span></span></span></span><a class="reference internal" href="../../../_modules/VeraGridEngine/IO/sienna/devices/dynamics/dynamic_inverter_component/outer_control/active_virtual_oscillator.html#sienna_active_virtual_oscillator_to_json"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#VeraGridEngine.IO.sienna.devices.dynamics.dynamic_inverter_component.outer_control.active_virtual_oscillator.sienna_active_virtual_oscillator_to_json" title="Link to this definition"></a></dt>
+<dd><p>Write every ActiveVirtualOscillator slot to explicit schema property names.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>value</strong> – Typed ActiveVirtualOscillator object.</p>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>JSON object with declared schema properties.</p>
+</dd>
+</dl>
+</dd></dl>
+
+</section>
+<section id="module-VeraGridEngine.IO.sienna.devices.dynamics.dynamic_inverter_component.outer_control.reactive_power_droop">
+<span id="veragridengine-io-sienna-devices-dynamics-dynamic-inverter-component-outer-control-reactive-power-droop-module"></span><h2>VeraGridEngine.IO.sienna.devices.dynamics.dynamic_inverter_component.outer_control.reactive_power_droop module<a class="headerlink" href="#module-VeraGridEngine.IO.sienna.devices.dynamics.dynamic_inverter_component.outer_control.reactive_power_droop" title="Link to this heading"></a></h2>
+<p>Statically typed Sienna ReactivePowerDroop schema object.</p>
+<dl class="py class">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.sienna.devices.dynamics.dynamic_inverter_component.outer_control.reactive_power_droop.SiennaReactivePowerDroop">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">VeraGridEngine.IO.sienna.devices.dynamics.dynamic_inverter_component.outer_control.reactive_power_droop.</span></span><span class="sig-name descname"><span class="pre">SiennaReactivePowerDroop</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">kq</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">omegaf</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">V_ref</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../../_modules/VeraGridEngine/IO/sienna/devices/dynamics/dynamic_inverter_component/outer_control/reactive_power_droop.html#SiennaReactivePowerDroop"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#VeraGridEngine.IO.sienna.devices.dynamics.dynamic_inverter_component.outer_control.reactive_power_droop.SiennaReactivePowerDroop" title="Link to this definition"></a></dt>
+<dd><p>Bases: <a class="reference internal" href="VeraGridEngine.IO.sienna.devices.html#VeraGridEngine.IO.sienna.devices.schema_object.SiennaSchemaModel" title="VeraGridEngine.IO.sienna.devices.schema_object.SiennaSchemaModel"><code class="xref py py-class docutils literal notranslate"><span class="pre">SiennaSchemaModel</span></code></a></p>
+<p>Expose every declared ReactivePowerDroop property through fixed slots.</p>
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.sienna.devices.dynamics.dynamic_inverter_component.outer_control.reactive_power_droop.SiennaReactivePowerDroop.V_ref">
+<span class="sig-name descname"><span class="pre">V_ref</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">float</span></span><a class="headerlink" href="#VeraGridEngine.IO.sienna.devices.dynamics.dynamic_inverter_component.outer_control.reactive_power_droop.SiennaReactivePowerDroop.V_ref" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.sienna.devices.dynamics.dynamic_inverter_component.outer_control.reactive_power_droop.SiennaReactivePowerDroop.kq">
+<span class="sig-name descname"><span class="pre">kq</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">float</span></span><a class="headerlink" href="#VeraGridEngine.IO.sienna.devices.dynamics.dynamic_inverter_component.outer_control.reactive_power_droop.SiennaReactivePowerDroop.kq" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.sienna.devices.dynamics.dynamic_inverter_component.outer_control.reactive_power_droop.SiennaReactivePowerDroop.omegaf">
+<span class="sig-name descname"><span class="pre">omegaf</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">float</span></span><a class="headerlink" href="#VeraGridEngine.IO.sienna.devices.dynamics.dynamic_inverter_component.outer_control.reactive_power_droop.SiennaReactivePowerDroop.omegaf" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.sienna.devices.dynamics.dynamic_inverter_component.outer_control.reactive_power_droop.parse_sienna_reactive_power_droop">
+<span class="sig-prename descclassname"><span class="pre">VeraGridEngine.IO.sienna.devices.dynamics.dynamic_inverter_component.outer_control.reactive_power_droop.</span></span><span class="sig-name descname"><span class="pre">parse_sienna_reactive_power_droop</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">data</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">dict</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">Any</span><span class="p"><span class="pre">]</span></span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="#VeraGridEngine.IO.sienna.devices.dynamics.dynamic_inverter_component.outer_control.reactive_power_droop.SiennaReactivePowerDroop" title="VeraGridEngine.IO.sienna.devices.dynamics.dynamic_inverter_component.outer_control.reactive_power_droop.SiennaReactivePowerDroop"><span class="pre">SiennaReactivePowerDroop</span></a></span></span><a class="reference internal" href="../../../_modules/VeraGridEngine/IO/sienna/devices/dynamics/dynamic_inverter_component/outer_control/reactive_power_droop.html#parse_sienna_reactive_power_droop"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#VeraGridEngine.IO.sienna.devices.dynamics.dynamic_inverter_component.outer_control.reactive_power_droop.parse_sienna_reactive_power_droop" title="Link to this definition"></a></dt>
+<dd><p>Parse declared ReactivePowerDroop properties into fixed slots.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>data</strong> – Schema-validated JSON object.</p>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>Typed ReactivePowerDroop object.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.sienna.devices.dynamics.dynamic_inverter_component.outer_control.reactive_power_droop.sienna_reactive_power_droop_to_json">
+<span class="sig-prename descclassname"><span class="pre">VeraGridEngine.IO.sienna.devices.dynamics.dynamic_inverter_component.outer_control.reactive_power_droop.</span></span><span class="sig-name descname"><span class="pre">sienna_reactive_power_droop_to_json</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">value</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="#VeraGridEngine.IO.sienna.devices.dynamics.dynamic_inverter_component.outer_control.reactive_power_droop.SiennaReactivePowerDroop" title="VeraGridEngine.IO.sienna.devices.dynamics.dynamic_inverter_component.outer_control.reactive_power_droop.SiennaReactivePowerDroop"><span class="pre">SiennaReactivePowerDroop</span></a></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">dict</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">Any</span><span class="p"><span class="pre">]</span></span></span></span><a class="reference internal" href="../../../_modules/VeraGridEngine/IO/sienna/devices/dynamics/dynamic_inverter_component/outer_control/reactive_power_droop.html#sienna_reactive_power_droop_to_json"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#VeraGridEngine.IO.sienna.devices.dynamics.dynamic_inverter_component.outer_control.reactive_power_droop.sienna_reactive_power_droop_to_json" title="Link to this definition"></a></dt>
+<dd><p>Write every ReactivePowerDroop slot to explicit schema property names.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>value</strong> – Typed ReactivePowerDroop object.</p>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>JSON object with declared schema properties.</p>
+</dd>
+</dl>
+</dd></dl>
+
+</section>
+<section id="module-VeraGridEngine.IO.sienna.devices.dynamics.dynamic_inverter_component.outer_control.reactive_power_pi">
+<span id="veragridengine-io-sienna-devices-dynamics-dynamic-inverter-component-outer-control-reactive-power-pi-module"></span><h2>VeraGridEngine.IO.sienna.devices.dynamics.dynamic_inverter_component.outer_control.reactive_power_pi module<a class="headerlink" href="#module-VeraGridEngine.IO.sienna.devices.dynamics.dynamic_inverter_component.outer_control.reactive_power_pi" title="Link to this heading"></a></h2>
+<p>Statically typed Sienna ReactivePowerPI schema object.</p>
+<dl class="py class">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.sienna.devices.dynamics.dynamic_inverter_component.outer_control.reactive_power_pi.SiennaReactivePowerPI">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">VeraGridEngine.IO.sienna.devices.dynamics.dynamic_inverter_component.outer_control.reactive_power_pi.</span></span><span class="sig-name descname"><span class="pre">SiennaReactivePowerPI</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">Kp_q</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">Ki_q</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">omegaf</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">V_ref</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">Q_ref</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../../_modules/VeraGridEngine/IO/sienna/devices/dynamics/dynamic_inverter_component/outer_control/reactive_power_pi.html#SiennaReactivePowerPI"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#VeraGridEngine.IO.sienna.devices.dynamics.dynamic_inverter_component.outer_control.reactive_power_pi.SiennaReactivePowerPI" title="Link to this definition"></a></dt>
+<dd><p>Bases: <a class="reference internal" href="VeraGridEngine.IO.sienna.devices.html#VeraGridEngine.IO.sienna.devices.schema_object.SiennaSchemaModel" title="VeraGridEngine.IO.sienna.devices.schema_object.SiennaSchemaModel"><code class="xref py py-class docutils literal notranslate"><span class="pre">SiennaSchemaModel</span></code></a></p>
+<p>Expose every declared ReactivePowerPI property through fixed slots.</p>
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.sienna.devices.dynamics.dynamic_inverter_component.outer_control.reactive_power_pi.SiennaReactivePowerPI.Ki_q">
+<span class="sig-name descname"><span class="pre">Ki_q</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">float</span></span><a class="headerlink" href="#VeraGridEngine.IO.sienna.devices.dynamics.dynamic_inverter_component.outer_control.reactive_power_pi.SiennaReactivePowerPI.Ki_q" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.sienna.devices.dynamics.dynamic_inverter_component.outer_control.reactive_power_pi.SiennaReactivePowerPI.Kp_q">
+<span class="sig-name descname"><span class="pre">Kp_q</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">float</span></span><a class="headerlink" href="#VeraGridEngine.IO.sienna.devices.dynamics.dynamic_inverter_component.outer_control.reactive_power_pi.SiennaReactivePowerPI.Kp_q" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.sienna.devices.dynamics.dynamic_inverter_component.outer_control.reactive_power_pi.SiennaReactivePowerPI.Q_ref">
+<span class="sig-name descname"><span class="pre">Q_ref</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">float</span></span><a class="headerlink" href="#VeraGridEngine.IO.sienna.devices.dynamics.dynamic_inverter_component.outer_control.reactive_power_pi.SiennaReactivePowerPI.Q_ref" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.sienna.devices.dynamics.dynamic_inverter_component.outer_control.reactive_power_pi.SiennaReactivePowerPI.V_ref">
+<span class="sig-name descname"><span class="pre">V_ref</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">float</span></span><a class="headerlink" href="#VeraGridEngine.IO.sienna.devices.dynamics.dynamic_inverter_component.outer_control.reactive_power_pi.SiennaReactivePowerPI.V_ref" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.sienna.devices.dynamics.dynamic_inverter_component.outer_control.reactive_power_pi.SiennaReactivePowerPI.omegaf">
+<span class="sig-name descname"><span class="pre">omegaf</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">float</span></span><a class="headerlink" href="#VeraGridEngine.IO.sienna.devices.dynamics.dynamic_inverter_component.outer_control.reactive_power_pi.SiennaReactivePowerPI.omegaf" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.sienna.devices.dynamics.dynamic_inverter_component.outer_control.reactive_power_pi.parse_sienna_reactive_power_pi">
+<span class="sig-prename descclassname"><span class="pre">VeraGridEngine.IO.sienna.devices.dynamics.dynamic_inverter_component.outer_control.reactive_power_pi.</span></span><span class="sig-name descname"><span class="pre">parse_sienna_reactive_power_pi</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">data</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">dict</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">Any</span><span class="p"><span class="pre">]</span></span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="#VeraGridEngine.IO.sienna.devices.dynamics.dynamic_inverter_component.outer_control.reactive_power_pi.SiennaReactivePowerPI" title="VeraGridEngine.IO.sienna.devices.dynamics.dynamic_inverter_component.outer_control.reactive_power_pi.SiennaReactivePowerPI"><span class="pre">SiennaReactivePowerPI</span></a></span></span><a class="reference internal" href="../../../_modules/VeraGridEngine/IO/sienna/devices/dynamics/dynamic_inverter_component/outer_control/reactive_power_pi.html#parse_sienna_reactive_power_pi"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#VeraGridEngine.IO.sienna.devices.dynamics.dynamic_inverter_component.outer_control.reactive_power_pi.parse_sienna_reactive_power_pi" title="Link to this definition"></a></dt>
+<dd><p>Parse declared ReactivePowerPI properties into fixed slots.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>data</strong> – Schema-validated JSON object.</p>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>Typed ReactivePowerPI object.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.sienna.devices.dynamics.dynamic_inverter_component.outer_control.reactive_power_pi.sienna_reactive_power_pi_to_json">
+<span class="sig-prename descclassname"><span class="pre">VeraGridEngine.IO.sienna.devices.dynamics.dynamic_inverter_component.outer_control.reactive_power_pi.</span></span><span class="sig-name descname"><span class="pre">sienna_reactive_power_pi_to_json</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">value</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="#VeraGridEngine.IO.sienna.devices.dynamics.dynamic_inverter_component.outer_control.reactive_power_pi.SiennaReactivePowerPI" title="VeraGridEngine.IO.sienna.devices.dynamics.dynamic_inverter_component.outer_control.reactive_power_pi.SiennaReactivePowerPI"><span class="pre">SiennaReactivePowerPI</span></a></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">dict</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">Any</span><span class="p"><span class="pre">]</span></span></span></span><a class="reference internal" href="../../../_modules/VeraGridEngine/IO/sienna/devices/dynamics/dynamic_inverter_component/outer_control/reactive_power_pi.html#sienna_reactive_power_pi_to_json"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#VeraGridEngine.IO.sienna.devices.dynamics.dynamic_inverter_component.outer_control.reactive_power_pi.sienna_reactive_power_pi_to_json" title="Link to this definition"></a></dt>
+<dd><p>Write every ReactivePowerPI slot to explicit schema property names.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>value</strong> – Typed ReactivePowerPI object.</p>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>JSON object with declared schema properties.</p>
+</dd>
+</dl>
+</dd></dl>
+
+</section>
+<section id="module-VeraGridEngine.IO.sienna.devices.dynamics.dynamic_inverter_component.outer_control.reactive_renewable_controller_ab">
+<span id="veragridengine-io-sienna-devices-dynamics-dynamic-inverter-component-outer-control-reactive-renewable-controller-ab-module"></span><h2>VeraGridEngine.IO.sienna.devices.dynamics.dynamic_inverter_component.outer_control.reactive_renewable_controller_ab module<a class="headerlink" href="#module-VeraGridEngine.IO.sienna.devices.dynamics.dynamic_inverter_component.outer_control.reactive_renewable_controller_ab" title="Link to this heading"></a></h2>
+<p>Statically typed Sienna ReactiveRenewableControllerAB schema object.</p>
+<dl class="py class">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.sienna.devices.dynamics.dynamic_inverter_component.outer_control.reactive_renewable_controller_ab.SiennaReactiveRenewableControllerAB">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">VeraGridEngine.IO.sienna.devices.dynamics.dynamic_inverter_component.outer_control.reactive_renewable_controller_ab.</span></span><span class="sig-name descname"><span class="pre">SiennaReactiveRenewableControllerAB</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">bus_control</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">from_branch_control</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">to_branch_control</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">branch_id_control</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">VC_Flag</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">bool</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">Ref_Flag</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">bool</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">PF_Flag</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">bool</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">V_Flag</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">bool</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">T_fltr</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">K_p</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">K_i</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">T_ft</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">T_fv</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">V_frz</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">R_c</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">X_c</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">K_c</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">e_lim</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="VeraGridEngine.IO.sienna.devices.core.common.html#VeraGridEngine.IO.sienna.devices.core.common.min_max.SiennaMinMax" title="VeraGridEngine.IO.sienna.devices.core.common.min_max.SiennaMinMax"><span class="pre">SiennaMinMax</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">dbd_pnts</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="VeraGridEngine.IO.sienna.devices.core.common.html#VeraGridEngine.IO.sienna.devices.core.common.dbd_pnts.SiennaDbdPnts" title="VeraGridEngine.IO.sienna.devices.core.common.dbd_pnts.SiennaDbdPnts"><span class="pre">SiennaDbdPnts</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">Q_lim</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="VeraGridEngine.IO.sienna.devices.core.common.html#VeraGridEngine.IO.sienna.devices.core.common.min_max.SiennaMinMax" title="VeraGridEngine.IO.sienna.devices.core.common.min_max.SiennaMinMax"><span class="pre">SiennaMinMax</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">T_p</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">Q_lim_inner</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="VeraGridEngine.IO.sienna.devices.core.common.html#VeraGridEngine.IO.sienna.devices.core.common.min_max.SiennaMinMax" title="VeraGridEngine.IO.sienna.devices.core.common.min_max.SiennaMinMax"><span class="pre">SiennaMinMax</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">V_lim</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="VeraGridEngine.IO.sienna.devices.core.common.html#VeraGridEngine.IO.sienna.devices.core.common.min_max.SiennaMinMax" title="VeraGridEngine.IO.sienna.devices.core.common.min_max.SiennaMinMax"><span class="pre">SiennaMinMax</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">K_qp</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">K_qi</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">Q_ref</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">V_ref</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../../_modules/VeraGridEngine/IO/sienna/devices/dynamics/dynamic_inverter_component/outer_control/reactive_renewable_controller_ab.html#SiennaReactiveRenewableControllerAB"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#VeraGridEngine.IO.sienna.devices.dynamics.dynamic_inverter_component.outer_control.reactive_renewable_controller_ab.SiennaReactiveRenewableControllerAB" title="Link to this definition"></a></dt>
+<dd><p>Bases: <a class="reference internal" href="VeraGridEngine.IO.sienna.devices.html#VeraGridEngine.IO.sienna.devices.schema_object.SiennaSchemaModel" title="VeraGridEngine.IO.sienna.devices.schema_object.SiennaSchemaModel"><code class="xref py py-class docutils literal notranslate"><span class="pre">SiennaSchemaModel</span></code></a></p>
+<p>Expose every declared ReactiveRenewableControllerAB property through fixed slots.</p>
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.sienna.devices.dynamics.dynamic_inverter_component.outer_control.reactive_renewable_controller_ab.SiennaReactiveRenewableControllerAB.K_c">
+<span class="sig-name descname"><span class="pre">K_c</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">float</span></span><a class="headerlink" href="#VeraGridEngine.IO.sienna.devices.dynamics.dynamic_inverter_component.outer_control.reactive_renewable_controller_ab.SiennaReactiveRenewableControllerAB.K_c" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.sienna.devices.dynamics.dynamic_inverter_component.outer_control.reactive_renewable_controller_ab.SiennaReactiveRenewableControllerAB.K_i">
+<span class="sig-name descname"><span class="pre">K_i</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">float</span></span><a class="headerlink" href="#VeraGridEngine.IO.sienna.devices.dynamics.dynamic_inverter_component.outer_control.reactive_renewable_controller_ab.SiennaReactiveRenewableControllerAB.K_i" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.sienna.devices.dynamics.dynamic_inverter_component.outer_control.reactive_renewable_controller_ab.SiennaReactiveRenewableControllerAB.K_p">
+<span class="sig-name descname"><span class="pre">K_p</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">float</span></span><a class="headerlink" href="#VeraGridEngine.IO.sienna.devices.dynamics.dynamic_inverter_component.outer_control.reactive_renewable_controller_ab.SiennaReactiveRenewableControllerAB.K_p" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.sienna.devices.dynamics.dynamic_inverter_component.outer_control.reactive_renewable_controller_ab.SiennaReactiveRenewableControllerAB.K_qi">
+<span class="sig-name descname"><span class="pre">K_qi</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">float</span></span><a class="headerlink" href="#VeraGridEngine.IO.sienna.devices.dynamics.dynamic_inverter_component.outer_control.reactive_renewable_controller_ab.SiennaReactiveRenewableControllerAB.K_qi" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.sienna.devices.dynamics.dynamic_inverter_component.outer_control.reactive_renewable_controller_ab.SiennaReactiveRenewableControllerAB.K_qp">
+<span class="sig-name descname"><span class="pre">K_qp</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">float</span></span><a class="headerlink" href="#VeraGridEngine.IO.sienna.devices.dynamics.dynamic_inverter_component.outer_control.reactive_renewable_controller_ab.SiennaReactiveRenewableControllerAB.K_qp" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.sienna.devices.dynamics.dynamic_inverter_component.outer_control.reactive_renewable_controller_ab.SiennaReactiveRenewableControllerAB.PF_Flag">
+<span class="sig-name descname"><span class="pre">PF_Flag</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">bool</span></span><a class="headerlink" href="#VeraGridEngine.IO.sienna.devices.dynamics.dynamic_inverter_component.outer_control.reactive_renewable_controller_ab.SiennaReactiveRenewableControllerAB.PF_Flag" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.sienna.devices.dynamics.dynamic_inverter_component.outer_control.reactive_renewable_controller_ab.SiennaReactiveRenewableControllerAB.Q_lim">
+<span class="sig-name descname"><span class="pre">Q_lim</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference internal" href="VeraGridEngine.IO.sienna.devices.core.common.html#VeraGridEngine.IO.sienna.devices.core.common.min_max.SiennaMinMax" title="VeraGridEngine.IO.sienna.devices.core.common.min_max.SiennaMinMax"><span class="pre">SiennaMinMax</span></a></span><a class="headerlink" href="#VeraGridEngine.IO.sienna.devices.dynamics.dynamic_inverter_component.outer_control.reactive_renewable_controller_ab.SiennaReactiveRenewableControllerAB.Q_lim" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.sienna.devices.dynamics.dynamic_inverter_component.outer_control.reactive_renewable_controller_ab.SiennaReactiveRenewableControllerAB.Q_lim_inner">
+<span class="sig-name descname"><span class="pre">Q_lim_inner</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference internal" href="VeraGridEngine.IO.sienna.devices.core.common.html#VeraGridEngine.IO.sienna.devices.core.common.min_max.SiennaMinMax" title="VeraGridEngine.IO.sienna.devices.core.common.min_max.SiennaMinMax"><span class="pre">SiennaMinMax</span></a></span><a class="headerlink" href="#VeraGridEngine.IO.sienna.devices.dynamics.dynamic_inverter_component.outer_control.reactive_renewable_controller_ab.SiennaReactiveRenewableControllerAB.Q_lim_inner" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.sienna.devices.dynamics.dynamic_inverter_component.outer_control.reactive_renewable_controller_ab.SiennaReactiveRenewableControllerAB.Q_ref">
+<span class="sig-name descname"><span class="pre">Q_ref</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">float</span></span><a class="headerlink" href="#VeraGridEngine.IO.sienna.devices.dynamics.dynamic_inverter_component.outer_control.reactive_renewable_controller_ab.SiennaReactiveRenewableControllerAB.Q_ref" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.sienna.devices.dynamics.dynamic_inverter_component.outer_control.reactive_renewable_controller_ab.SiennaReactiveRenewableControllerAB.R_c">
+<span class="sig-name descname"><span class="pre">R_c</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">float</span></span><a class="headerlink" href="#VeraGridEngine.IO.sienna.devices.dynamics.dynamic_inverter_component.outer_control.reactive_renewable_controller_ab.SiennaReactiveRenewableControllerAB.R_c" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.sienna.devices.dynamics.dynamic_inverter_component.outer_control.reactive_renewable_controller_ab.SiennaReactiveRenewableControllerAB.Ref_Flag">
+<span class="sig-name descname"><span class="pre">Ref_Flag</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">bool</span></span><a class="headerlink" href="#VeraGridEngine.IO.sienna.devices.dynamics.dynamic_inverter_component.outer_control.reactive_renewable_controller_ab.SiennaReactiveRenewableControllerAB.Ref_Flag" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.sienna.devices.dynamics.dynamic_inverter_component.outer_control.reactive_renewable_controller_ab.SiennaReactiveRenewableControllerAB.T_fltr">
+<span class="sig-name descname"><span class="pre">T_fltr</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">float</span></span><a class="headerlink" href="#VeraGridEngine.IO.sienna.devices.dynamics.dynamic_inverter_component.outer_control.reactive_renewable_controller_ab.SiennaReactiveRenewableControllerAB.T_fltr" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.sienna.devices.dynamics.dynamic_inverter_component.outer_control.reactive_renewable_controller_ab.SiennaReactiveRenewableControllerAB.T_ft">
+<span class="sig-name descname"><span class="pre">T_ft</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">float</span></span><a class="headerlink" href="#VeraGridEngine.IO.sienna.devices.dynamics.dynamic_inverter_component.outer_control.reactive_renewable_controller_ab.SiennaReactiveRenewableControllerAB.T_ft" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.sienna.devices.dynamics.dynamic_inverter_component.outer_control.reactive_renewable_controller_ab.SiennaReactiveRenewableControllerAB.T_fv">
+<span class="sig-name descname"><span class="pre">T_fv</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">float</span></span><a class="headerlink" href="#VeraGridEngine.IO.sienna.devices.dynamics.dynamic_inverter_component.outer_control.reactive_renewable_controller_ab.SiennaReactiveRenewableControllerAB.T_fv" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.sienna.devices.dynamics.dynamic_inverter_component.outer_control.reactive_renewable_controller_ab.SiennaReactiveRenewableControllerAB.T_p">
+<span class="sig-name descname"><span class="pre">T_p</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">float</span></span><a class="headerlink" href="#VeraGridEngine.IO.sienna.devices.dynamics.dynamic_inverter_component.outer_control.reactive_renewable_controller_ab.SiennaReactiveRenewableControllerAB.T_p" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.sienna.devices.dynamics.dynamic_inverter_component.outer_control.reactive_renewable_controller_ab.SiennaReactiveRenewableControllerAB.VC_Flag">
+<span class="sig-name descname"><span class="pre">VC_Flag</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">bool</span></span><a class="headerlink" href="#VeraGridEngine.IO.sienna.devices.dynamics.dynamic_inverter_component.outer_control.reactive_renewable_controller_ab.SiennaReactiveRenewableControllerAB.VC_Flag" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.sienna.devices.dynamics.dynamic_inverter_component.outer_control.reactive_renewable_controller_ab.SiennaReactiveRenewableControllerAB.V_Flag">
+<span class="sig-name descname"><span class="pre">V_Flag</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">bool</span></span><a class="headerlink" href="#VeraGridEngine.IO.sienna.devices.dynamics.dynamic_inverter_component.outer_control.reactive_renewable_controller_ab.SiennaReactiveRenewableControllerAB.V_Flag" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.sienna.devices.dynamics.dynamic_inverter_component.outer_control.reactive_renewable_controller_ab.SiennaReactiveRenewableControllerAB.V_frz">
+<span class="sig-name descname"><span class="pre">V_frz</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">float</span></span><a class="headerlink" href="#VeraGridEngine.IO.sienna.devices.dynamics.dynamic_inverter_component.outer_control.reactive_renewable_controller_ab.SiennaReactiveRenewableControllerAB.V_frz" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.sienna.devices.dynamics.dynamic_inverter_component.outer_control.reactive_renewable_controller_ab.SiennaReactiveRenewableControllerAB.V_lim">
+<span class="sig-name descname"><span class="pre">V_lim</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference internal" href="VeraGridEngine.IO.sienna.devices.core.common.html#VeraGridEngine.IO.sienna.devices.core.common.min_max.SiennaMinMax" title="VeraGridEngine.IO.sienna.devices.core.common.min_max.SiennaMinMax"><span class="pre">SiennaMinMax</span></a></span><a class="headerlink" href="#VeraGridEngine.IO.sienna.devices.dynamics.dynamic_inverter_component.outer_control.reactive_renewable_controller_ab.SiennaReactiveRenewableControllerAB.V_lim" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.sienna.devices.dynamics.dynamic_inverter_component.outer_control.reactive_renewable_controller_ab.SiennaReactiveRenewableControllerAB.V_ref">
+<span class="sig-name descname"><span class="pre">V_ref</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">float</span></span><a class="headerlink" href="#VeraGridEngine.IO.sienna.devices.dynamics.dynamic_inverter_component.outer_control.reactive_renewable_controller_ab.SiennaReactiveRenewableControllerAB.V_ref" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.sienna.devices.dynamics.dynamic_inverter_component.outer_control.reactive_renewable_controller_ab.SiennaReactiveRenewableControllerAB.X_c">
+<span class="sig-name descname"><span class="pre">X_c</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">float</span></span><a class="headerlink" href="#VeraGridEngine.IO.sienna.devices.dynamics.dynamic_inverter_component.outer_control.reactive_renewable_controller_ab.SiennaReactiveRenewableControllerAB.X_c" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.sienna.devices.dynamics.dynamic_inverter_component.outer_control.reactive_renewable_controller_ab.SiennaReactiveRenewableControllerAB.branch_id_control">
+<span class="sig-name descname"><span class="pre">branch_id_control</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">str</span></span><a class="headerlink" href="#VeraGridEngine.IO.sienna.devices.dynamics.dynamic_inverter_component.outer_control.reactive_renewable_controller_ab.SiennaReactiveRenewableControllerAB.branch_id_control" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.sienna.devices.dynamics.dynamic_inverter_component.outer_control.reactive_renewable_controller_ab.SiennaReactiveRenewableControllerAB.bus_control">
+<span class="sig-name descname"><span class="pre">bus_control</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">int</span></span><a class="headerlink" href="#VeraGridEngine.IO.sienna.devices.dynamics.dynamic_inverter_component.outer_control.reactive_renewable_controller_ab.SiennaReactiveRenewableControllerAB.bus_control" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.sienna.devices.dynamics.dynamic_inverter_component.outer_control.reactive_renewable_controller_ab.SiennaReactiveRenewableControllerAB.dbd_pnts">
+<span class="sig-name descname"><span class="pre">dbd_pnts</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference internal" href="VeraGridEngine.IO.sienna.devices.core.common.html#VeraGridEngine.IO.sienna.devices.core.common.dbd_pnts.SiennaDbdPnts" title="VeraGridEngine.IO.sienna.devices.core.common.dbd_pnts.SiennaDbdPnts"><span class="pre">SiennaDbdPnts</span></a></span><a class="headerlink" href="#VeraGridEngine.IO.sienna.devices.dynamics.dynamic_inverter_component.outer_control.reactive_renewable_controller_ab.SiennaReactiveRenewableControllerAB.dbd_pnts" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.sienna.devices.dynamics.dynamic_inverter_component.outer_control.reactive_renewable_controller_ab.SiennaReactiveRenewableControllerAB.e_lim">
+<span class="sig-name descname"><span class="pre">e_lim</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference internal" href="VeraGridEngine.IO.sienna.devices.core.common.html#VeraGridEngine.IO.sienna.devices.core.common.min_max.SiennaMinMax" title="VeraGridEngine.IO.sienna.devices.core.common.min_max.SiennaMinMax"><span class="pre">SiennaMinMax</span></a></span><a class="headerlink" href="#VeraGridEngine.IO.sienna.devices.dynamics.dynamic_inverter_component.outer_control.reactive_renewable_controller_ab.SiennaReactiveRenewableControllerAB.e_lim" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.sienna.devices.dynamics.dynamic_inverter_component.outer_control.reactive_renewable_controller_ab.SiennaReactiveRenewableControllerAB.from_branch_control">
+<span class="sig-name descname"><span class="pre">from_branch_control</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">int</span></span><a class="headerlink" href="#VeraGridEngine.IO.sienna.devices.dynamics.dynamic_inverter_component.outer_control.reactive_renewable_controller_ab.SiennaReactiveRenewableControllerAB.from_branch_control" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.sienna.devices.dynamics.dynamic_inverter_component.outer_control.reactive_renewable_controller_ab.SiennaReactiveRenewableControllerAB.to_branch_control">
+<span class="sig-name descname"><span class="pre">to_branch_control</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">int</span></span><a class="headerlink" href="#VeraGridEngine.IO.sienna.devices.dynamics.dynamic_inverter_component.outer_control.reactive_renewable_controller_ab.SiennaReactiveRenewableControllerAB.to_branch_control" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.sienna.devices.dynamics.dynamic_inverter_component.outer_control.reactive_renewable_controller_ab.parse_sienna_reactive_renewable_controller_ab">
+<span class="sig-prename descclassname"><span class="pre">VeraGridEngine.IO.sienna.devices.dynamics.dynamic_inverter_component.outer_control.reactive_renewable_controller_ab.</span></span><span class="sig-name descname"><span class="pre">parse_sienna_reactive_renewable_controller_ab</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">data</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">dict</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">Any</span><span class="p"><span class="pre">]</span></span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="#VeraGridEngine.IO.sienna.devices.dynamics.dynamic_inverter_component.outer_control.reactive_renewable_controller_ab.SiennaReactiveRenewableControllerAB" title="VeraGridEngine.IO.sienna.devices.dynamics.dynamic_inverter_component.outer_control.reactive_renewable_controller_ab.SiennaReactiveRenewableControllerAB"><span class="pre">SiennaReactiveRenewableControllerAB</span></a></span></span><a class="reference internal" href="../../../_modules/VeraGridEngine/IO/sienna/devices/dynamics/dynamic_inverter_component/outer_control/reactive_renewable_controller_ab.html#parse_sienna_reactive_renewable_controller_ab"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#VeraGridEngine.IO.sienna.devices.dynamics.dynamic_inverter_component.outer_control.reactive_renewable_controller_ab.parse_sienna_reactive_renewable_controller_ab" title="Link to this definition"></a></dt>
+<dd><p>Parse declared ReactiveRenewableControllerAB properties into fixed slots.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>data</strong> – Schema-validated JSON object.</p>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>Typed ReactiveRenewableControllerAB object.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.sienna.devices.dynamics.dynamic_inverter_component.outer_control.reactive_renewable_controller_ab.sienna_reactive_renewable_controller_ab_to_json">
+<span class="sig-prename descclassname"><span class="pre">VeraGridEngine.IO.sienna.devices.dynamics.dynamic_inverter_component.outer_control.reactive_renewable_controller_ab.</span></span><span class="sig-name descname"><span class="pre">sienna_reactive_renewable_controller_ab_to_json</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">value</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="#VeraGridEngine.IO.sienna.devices.dynamics.dynamic_inverter_component.outer_control.reactive_renewable_controller_ab.SiennaReactiveRenewableControllerAB" title="VeraGridEngine.IO.sienna.devices.dynamics.dynamic_inverter_component.outer_control.reactive_renewable_controller_ab.SiennaReactiveRenewableControllerAB"><span class="pre">SiennaReactiveRenewableControllerAB</span></a></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">dict</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">Any</span><span class="p"><span class="pre">]</span></span></span></span><a class="reference internal" href="../../../_modules/VeraGridEngine/IO/sienna/devices/dynamics/dynamic_inverter_component/outer_control/reactive_renewable_controller_ab.html#sienna_reactive_renewable_controller_ab_to_json"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#VeraGridEngine.IO.sienna.devices.dynamics.dynamic_inverter_component.outer_control.reactive_renewable_controller_ab.sienna_reactive_renewable_controller_ab_to_json" title="Link to this definition"></a></dt>
+<dd><p>Write every ReactiveRenewableControllerAB slot to explicit schema property names.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>value</strong> – Typed ReactiveRenewableControllerAB object.</p>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>JSON object with declared schema properties.</p>
+</dd>
+</dl>
+</dd></dl>
+
+</section>
+<section id="module-VeraGridEngine.IO.sienna.devices.dynamics.dynamic_inverter_component.outer_control.reactive_virtual_oscillator">
+<span id="veragridengine-io-sienna-devices-dynamics-dynamic-inverter-component-outer-control-reactive-virtual-oscillator-module"></span><h2>VeraGridEngine.IO.sienna.devices.dynamics.dynamic_inverter_component.outer_control.reactive_virtual_oscillator module<a class="headerlink" href="#module-VeraGridEngine.IO.sienna.devices.dynamics.dynamic_inverter_component.outer_control.reactive_virtual_oscillator" title="Link to this heading"></a></h2>
+<p>Statically typed Sienna ReactiveVirtualOscillator schema object.</p>
+<dl class="py class">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.sienna.devices.dynamics.dynamic_inverter_component.outer_control.reactive_virtual_oscillator.SiennaReactiveVirtualOscillator">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">VeraGridEngine.IO.sienna.devices.dynamics.dynamic_inverter_component.outer_control.reactive_virtual_oscillator.</span></span><span class="sig-name descname"><span class="pre">SiennaReactiveVirtualOscillator</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">k2</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">V_ref</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">Q_ref</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../../_modules/VeraGridEngine/IO/sienna/devices/dynamics/dynamic_inverter_component/outer_control/reactive_virtual_oscillator.html#SiennaReactiveVirtualOscillator"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#VeraGridEngine.IO.sienna.devices.dynamics.dynamic_inverter_component.outer_control.reactive_virtual_oscillator.SiennaReactiveVirtualOscillator" title="Link to this definition"></a></dt>
+<dd><p>Bases: <a class="reference internal" href="VeraGridEngine.IO.sienna.devices.html#VeraGridEngine.IO.sienna.devices.schema_object.SiennaSchemaModel" title="VeraGridEngine.IO.sienna.devices.schema_object.SiennaSchemaModel"><code class="xref py py-class docutils literal notranslate"><span class="pre">SiennaSchemaModel</span></code></a></p>
+<p>Expose every declared ReactiveVirtualOscillator property through fixed slots.</p>
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.sienna.devices.dynamics.dynamic_inverter_component.outer_control.reactive_virtual_oscillator.SiennaReactiveVirtualOscillator.Q_ref">
+<span class="sig-name descname"><span class="pre">Q_ref</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">float</span></span><a class="headerlink" href="#VeraGridEngine.IO.sienna.devices.dynamics.dynamic_inverter_component.outer_control.reactive_virtual_oscillator.SiennaReactiveVirtualOscillator.Q_ref" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.sienna.devices.dynamics.dynamic_inverter_component.outer_control.reactive_virtual_oscillator.SiennaReactiveVirtualOscillator.V_ref">
+<span class="sig-name descname"><span class="pre">V_ref</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">float</span></span><a class="headerlink" href="#VeraGridEngine.IO.sienna.devices.dynamics.dynamic_inverter_component.outer_control.reactive_virtual_oscillator.SiennaReactiveVirtualOscillator.V_ref" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.sienna.devices.dynamics.dynamic_inverter_component.outer_control.reactive_virtual_oscillator.SiennaReactiveVirtualOscillator.k2">
+<span class="sig-name descname"><span class="pre">k2</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">float</span></span><a class="headerlink" href="#VeraGridEngine.IO.sienna.devices.dynamics.dynamic_inverter_component.outer_control.reactive_virtual_oscillator.SiennaReactiveVirtualOscillator.k2" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.sienna.devices.dynamics.dynamic_inverter_component.outer_control.reactive_virtual_oscillator.parse_sienna_reactive_virtual_oscillator">
+<span class="sig-prename descclassname"><span class="pre">VeraGridEngine.IO.sienna.devices.dynamics.dynamic_inverter_component.outer_control.reactive_virtual_oscillator.</span></span><span class="sig-name descname"><span class="pre">parse_sienna_reactive_virtual_oscillator</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">data</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">dict</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">Any</span><span class="p"><span class="pre">]</span></span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="#VeraGridEngine.IO.sienna.devices.dynamics.dynamic_inverter_component.outer_control.reactive_virtual_oscillator.SiennaReactiveVirtualOscillator" title="VeraGridEngine.IO.sienna.devices.dynamics.dynamic_inverter_component.outer_control.reactive_virtual_oscillator.SiennaReactiveVirtualOscillator"><span class="pre">SiennaReactiveVirtualOscillator</span></a></span></span><a class="reference internal" href="../../../_modules/VeraGridEngine/IO/sienna/devices/dynamics/dynamic_inverter_component/outer_control/reactive_virtual_oscillator.html#parse_sienna_reactive_virtual_oscillator"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#VeraGridEngine.IO.sienna.devices.dynamics.dynamic_inverter_component.outer_control.reactive_virtual_oscillator.parse_sienna_reactive_virtual_oscillator" title="Link to this definition"></a></dt>
+<dd><p>Parse declared ReactiveVirtualOscillator properties into fixed slots.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>data</strong> – Schema-validated JSON object.</p>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>Typed ReactiveVirtualOscillator object.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.sienna.devices.dynamics.dynamic_inverter_component.outer_control.reactive_virtual_oscillator.sienna_reactive_virtual_oscillator_to_json">
+<span class="sig-prename descclassname"><span class="pre">VeraGridEngine.IO.sienna.devices.dynamics.dynamic_inverter_component.outer_control.reactive_virtual_oscillator.</span></span><span class="sig-name descname"><span class="pre">sienna_reactive_virtual_oscillator_to_json</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">value</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="#VeraGridEngine.IO.sienna.devices.dynamics.dynamic_inverter_component.outer_control.reactive_virtual_oscillator.SiennaReactiveVirtualOscillator" title="VeraGridEngine.IO.sienna.devices.dynamics.dynamic_inverter_component.outer_control.reactive_virtual_oscillator.SiennaReactiveVirtualOscillator"><span class="pre">SiennaReactiveVirtualOscillator</span></a></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">dict</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">Any</span><span class="p"><span class="pre">]</span></span></span></span><a class="reference internal" href="../../../_modules/VeraGridEngine/IO/sienna/devices/dynamics/dynamic_inverter_component/outer_control/reactive_virtual_oscillator.html#sienna_reactive_virtual_oscillator_to_json"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#VeraGridEngine.IO.sienna.devices.dynamics.dynamic_inverter_component.outer_control.reactive_virtual_oscillator.sienna_reactive_virtual_oscillator_to_json" title="Link to this definition"></a></dt>
+<dd><p>Write every ReactiveVirtualOscillator slot to explicit schema property names.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>value</strong> – Typed ReactiveVirtualOscillator object.</p>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>JSON object with declared schema properties.</p>
+</dd>
+</dl>
+</dd></dl>
+
+</section>
+<section id="module-VeraGridEngine.IO.sienna.devices.dynamics.dynamic_inverter_component.outer_control.virtual_inertia">
+<span id="veragridengine-io-sienna-devices-dynamics-dynamic-inverter-component-outer-control-virtual-inertia-module"></span><h2>VeraGridEngine.IO.sienna.devices.dynamics.dynamic_inverter_component.outer_control.virtual_inertia module<a class="headerlink" href="#module-VeraGridEngine.IO.sienna.devices.dynamics.dynamic_inverter_component.outer_control.virtual_inertia" title="Link to this heading"></a></h2>
+<p>Statically typed Sienna VirtualInertia schema object.</p>
+<dl class="py class">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.sienna.devices.dynamics.dynamic_inverter_component.outer_control.virtual_inertia.SiennaVirtualInertia">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">VeraGridEngine.IO.sienna.devices.dynamics.dynamic_inverter_component.outer_control.virtual_inertia.</span></span><span class="sig-name descname"><span class="pre">SiennaVirtualInertia</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">Ta</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">kd</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">komega</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">P_ref</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../../_modules/VeraGridEngine/IO/sienna/devices/dynamics/dynamic_inverter_component/outer_control/virtual_inertia.html#SiennaVirtualInertia"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#VeraGridEngine.IO.sienna.devices.dynamics.dynamic_inverter_component.outer_control.virtual_inertia.SiennaVirtualInertia" title="Link to this definition"></a></dt>
+<dd><p>Bases: <a class="reference internal" href="VeraGridEngine.IO.sienna.devices.html#VeraGridEngine.IO.sienna.devices.schema_object.SiennaSchemaModel" title="VeraGridEngine.IO.sienna.devices.schema_object.SiennaSchemaModel"><code class="xref py py-class docutils literal notranslate"><span class="pre">SiennaSchemaModel</span></code></a></p>
+<p>Expose every declared VirtualInertia property through fixed slots.</p>
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.sienna.devices.dynamics.dynamic_inverter_component.outer_control.virtual_inertia.SiennaVirtualInertia.P_ref">
+<span class="sig-name descname"><span class="pre">P_ref</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">float</span></span><a class="headerlink" href="#VeraGridEngine.IO.sienna.devices.dynamics.dynamic_inverter_component.outer_control.virtual_inertia.SiennaVirtualInertia.P_ref" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.sienna.devices.dynamics.dynamic_inverter_component.outer_control.virtual_inertia.SiennaVirtualInertia.Ta">
+<span class="sig-name descname"><span class="pre">Ta</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">float</span></span><a class="headerlink" href="#VeraGridEngine.IO.sienna.devices.dynamics.dynamic_inverter_component.outer_control.virtual_inertia.SiennaVirtualInertia.Ta" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.sienna.devices.dynamics.dynamic_inverter_component.outer_control.virtual_inertia.SiennaVirtualInertia.kd">
+<span class="sig-name descname"><span class="pre">kd</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">float</span></span><a class="headerlink" href="#VeraGridEngine.IO.sienna.devices.dynamics.dynamic_inverter_component.outer_control.virtual_inertia.SiennaVirtualInertia.kd" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.sienna.devices.dynamics.dynamic_inverter_component.outer_control.virtual_inertia.SiennaVirtualInertia.komega">
+<span class="sig-name descname"><span class="pre">komega</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">float</span></span><a class="headerlink" href="#VeraGridEngine.IO.sienna.devices.dynamics.dynamic_inverter_component.outer_control.virtual_inertia.SiennaVirtualInertia.komega" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.sienna.devices.dynamics.dynamic_inverter_component.outer_control.virtual_inertia.parse_sienna_virtual_inertia">
+<span class="sig-prename descclassname"><span class="pre">VeraGridEngine.IO.sienna.devices.dynamics.dynamic_inverter_component.outer_control.virtual_inertia.</span></span><span class="sig-name descname"><span class="pre">parse_sienna_virtual_inertia</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">data</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">dict</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">Any</span><span class="p"><span class="pre">]</span></span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="#VeraGridEngine.IO.sienna.devices.dynamics.dynamic_inverter_component.outer_control.virtual_inertia.SiennaVirtualInertia" title="VeraGridEngine.IO.sienna.devices.dynamics.dynamic_inverter_component.outer_control.virtual_inertia.SiennaVirtualInertia"><span class="pre">SiennaVirtualInertia</span></a></span></span><a class="reference internal" href="../../../_modules/VeraGridEngine/IO/sienna/devices/dynamics/dynamic_inverter_component/outer_control/virtual_inertia.html#parse_sienna_virtual_inertia"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#VeraGridEngine.IO.sienna.devices.dynamics.dynamic_inverter_component.outer_control.virtual_inertia.parse_sienna_virtual_inertia" title="Link to this definition"></a></dt>
+<dd><p>Parse declared VirtualInertia properties into fixed slots.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>data</strong> – Schema-validated JSON object.</p>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>Typed VirtualInertia object.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.sienna.devices.dynamics.dynamic_inverter_component.outer_control.virtual_inertia.sienna_virtual_inertia_to_json">
+<span class="sig-prename descclassname"><span class="pre">VeraGridEngine.IO.sienna.devices.dynamics.dynamic_inverter_component.outer_control.virtual_inertia.</span></span><span class="sig-name descname"><span class="pre">sienna_virtual_inertia_to_json</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">value</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="#VeraGridEngine.IO.sienna.devices.dynamics.dynamic_inverter_component.outer_control.virtual_inertia.SiennaVirtualInertia" title="VeraGridEngine.IO.sienna.devices.dynamics.dynamic_inverter_component.outer_control.virtual_inertia.SiennaVirtualInertia"><span class="pre">SiennaVirtualInertia</span></a></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">dict</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">Any</span><span class="p"><span class="pre">]</span></span></span></span><a class="reference internal" href="../../../_modules/VeraGridEngine/IO/sienna/devices/dynamics/dynamic_inverter_component/outer_control/virtual_inertia.html#sienna_virtual_inertia_to_json"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#VeraGridEngine.IO.sienna.devices.dynamics.dynamic_inverter_component.outer_control.virtual_inertia.sienna_virtual_inertia_to_json" title="Link to this definition"></a></dt>
+<dd><p>Write every VirtualInertia slot to explicit schema property names.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>value</strong> – Typed VirtualInertia object.</p>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>JSON object with declared schema properties.</p>
+</dd>
+</dl>
+</dd></dl>
+
+</section>
+<section id="module-VeraGridEngine.IO.sienna.devices.dynamics.dynamic_inverter_component.outer_control">
+<span id="module-contents"></span><h2>Module contents<a class="headerlink" href="#module-VeraGridEngine.IO.sienna.devices.dynamics.dynamic_inverter_component.outer_control" title="Link to this heading"></a></h2>
+<p>Sienna schema package: dynamics.dynamic_inverter_component.outer_control.</p>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="VeraGridEngine.IO.sienna.devices.dynamics.dynamic_inverter_component.inner_control.html" class="btn btn-neutral float-left" title="VeraGridEngine.IO.sienna.devices.dynamics.dynamic_inverter_component.inner_control package" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="VeraGridEngine.IO.sienna.devices.dynamics.dynamic_inverter_component.output_current_limiter.html" class="btn btn-neutral float-right" title="VeraGridEngine.IO.sienna.devices.dynamics.dynamic_inverter_component.output_current_limiter package" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2025, Santiago Peñate Vera et. al..</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

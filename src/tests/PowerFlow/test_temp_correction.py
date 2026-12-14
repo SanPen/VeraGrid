@@ -20,14 +20,14 @@ def test_cable_temp():
     B_MV_M32 = Bus(name="B_MV_M32",
                    Vnom=10)  # kV
 
-    cable = Branch(bus_from=B_C3,
-                   bus_to=B_MV_M32,
-                   name="C_M32",
-                   r=0.784,
-                   x=0.174,
-                   temp_base=20,  # °C
-                   temp_oper=90,  # °C
-                   alpha=0.00323)  # Copper
+    cable = Line(bus_from=B_C3,
+                 bus_to=B_MV_M32,
+                 name="C_M32",
+                 r=0.784,
+                 x=0.174,
+                 temp_base=20,  # °C
+                 temp_oper=90,  # °C
+                 alpha=0.00323)  # Copper
 
     assert approx(cable.R_corrected) == 0.961262
 

@@ -6,7 +6,7 @@
   <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>🔥 Power flow &mdash; VeraGrid 6.7.13 documentation</title>
+  <title>🔥 Power flow &mdash; VeraGrid 7.0.0 documentation</title>
       <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=b86133f3" />
       <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=9edc463e" />
       <link rel="stylesheet" type="text/css" href="../_static/graphviz.css?v=4ae1632d" />
@@ -15,13 +15,13 @@
   
       <script src="../_static/jquery.js?v=5d32c60e"></script>
       <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
-      <script src="../_static/documentation_options.js?v=16fbabd8"></script>
+      <script src="../_static/documentation_options.js?v=efe5be6f"></script>
       <script src="../_static/doctools.js?v=fd6eb6e6"></script>
       <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../_static/js/theme.js"></script>
     <link rel="index" title="Index" href="../genindex.html" />
     <link rel="search" title="Search" href="../search.html" />
-    <link rel="next" title="📏 Linear analysis" href="linear_analysis.html" />
+    <link rel="next" title="🌊 Three-phase harmonics" href="harmonics.html" />
     <link rel="prev" title="🕸️ Procedural Grid Expansion" href="procedural_grid.html" /> 
 </head>
 
@@ -51,6 +51,7 @@
 <li class="toctree-l1"><a class="reference internal" href="grid_analysis.html">🔎 Grid analysis</a></li>
 <li class="toctree-l1"><a class="reference internal" href="structure.html">🌁 Structure of VeraGrid</a></li>
 <li class="toctree-l1"><a class="reference internal" href="modelling.html">📐 Grid Modelling</a></li>
+<li class="toctree-l1"><a class="reference internal" href="device_relationships.html">🌟 Device Relationship Graph</a></li>
 <li class="toctree-l1"><a class="reference internal" href="model_debugging.html">🪲 Model debugging</a></li>
 <li class="toctree-l1"><a class="reference internal" href="file_operations.html">💾 File loading and saving</a></li>
 <li class="toctree-l1"><a class="reference internal" href="topology.html">🌵 Topology</a></li>
@@ -58,6 +59,24 @@
 <li class="toctree-l1"><a class="reference internal" href="grid_reduction.html">👾 Grid Reduction</a></li>
 <li class="toctree-l1"><a class="reference internal" href="procedural_grid.html">🕸️ Procedural Grid Expansion</a></li>
 <li class="toctree-l1 current"><a class="current reference internal" href="#">🔥 Power flow</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="#zero-to-hero-guide-power-flow">0. Zero-to-Hero Guide: Power Flow</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#academic-physical-foundations">0.1 Academic &amp; Physical Foundations</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#level-1-why-power-flow-is-needed-steady-state-operating-point">Level 1 — Why Power Flow Is Needed (Steady-State Operating Point)</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#level-2-core-ac-network-formulation-bus-classification">Level 2 — Core AC Network Formulation &amp; Bus Classification</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#level-3-newton-raphson-solver-mechanics-in-veragrid">Level 3 — Newton-Raphson &amp; Solver Mechanics in VeraGrid</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#level-4-time-series-three-phase-unbalanced-outer-controls">Level 4 — Time-Series, Three-Phase Unbalanced &amp; Outer Controls</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#level-5-convergence-common-pitfalls">Level 5 — Convergence &amp; Common Pitfalls</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="#step-by-step-practical-guide">0.2 Step-by-Step Practical Guide</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#step-1-checklist-of-required-grid-elements">Step 1 — Checklist of Required Grid Elements</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#step-2-path-a-running-power-flow-via-the-veragrid-gui">Step 2 — Path A: Running Power Flow via the VeraGrid GUI</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#step-3-path-b-complete-python-api-workflow">Step 3 — Path B: Complete Python API Workflow</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#step-4-interpreting-powerflowresults">Step 4 — Interpreting <code class="docutils literal notranslate"><span class="pre">PowerFlowResults</span></code></a></li>
+</ul>
+</li>
+</ul>
+</li>
 <li class="toctree-l2"><a class="reference internal" href="#registered-result-properties">Registered Result Properties</a><ul>
 <li class="toctree-l3"><a class="reference internal" href="#powerflowtimeseriesresults-registered-properties"><code class="docutils literal notranslate"><span class="pre">PowerFlowTimeSeriesResults</span></code> registered properties</a></li>
 <li class="toctree-l3"><a class="reference internal" href="#powerflowresults3ph-registered-properties"><code class="docutils literal notranslate"><span class="pre">PowerFlowResults3Ph</span></code> registered properties</a></li>
@@ -82,11 +101,21 @@
 </li>
 </ul>
 </li>
+<li class="toctree-l2"><a class="reference internal" href="#upfc-series-shunt-power-flow-model">UPFC Series-Shunt Power Flow Model</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#nonlinear-ac-dc-power-flow-pfacdcwithnegativepoles">Nonlinear AC/DC Power Flow (<code class="docutils literal notranslate"><span class="pre">PfAcDcWithNegativePoles</span></code>)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#linear-power-flow-ptdf-linear-opf-and-pss-e-mapping">Linear Power Flow, PTDF, Linear OPF, and PSS/E Mapping</a></li>
 </ul>
 </li>
+<li class="toctree-l2"><a class="reference internal" href="#other-facts-devices-in-power-flow">Other FACTS Devices in Power Flow</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="harmonics.html">🌊 Three-phase harmonics</a></li>
 <li class="toctree-l1"><a class="reference internal" href="linear_analysis.html">📏 Linear analysis</a></li>
 <li class="toctree-l1"><a class="reference internal" href="optimal_power_flow.html">🏁 Optimal power flow</a></li>
+<li class="toctree-l1"><a class="reference internal" href="sddp.html">💧🔋 Stochastic Dual Dynamic Programming (SDDP)</a></li>
 <li class="toctree-l1"><a class="reference internal" href="short_circuit.html">⚡ Short-Circuit</a></li>
+<li class="toctree-l1"><a class="reference internal" href="protection_coordination.html">🛡️ Protection Coordination</a></li>
+<li class="toctree-l1"><a class="reference internal" href="protection_sequence.html">⚡ Protection Operation Sequences</a></li>
 <li class="toctree-l1"><a class="reference internal" href="stochastic_power_flow.html">🎲 Stochastic power flow</a></li>
 <li class="toctree-l1"><a class="reference internal" href="continuation_power_flow.html">➿ Continuation power flow</a></li>
 <li class="toctree-l1"><a class="reference internal" href="sigma_analysis.html">🌘 Sigma analysis</a></li>
@@ -104,7 +133,7 @@
 <li class="toctree-l1"><a class="reference internal" href="plugins.html">🧩 Plugins</a></li>
 <li class="toctree-l1"><a class="reference internal" href="license.html">📜 License</a></li>
 <li class="toctree-l1"><a class="reference internal" href="data_models.html">Data Models</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../rst_source/api/auto/modules.html">VeraGrid</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../rst_source/api/auto/modules.html">VeraGridEngine</a></li>
 </ul>
 
         </div>
@@ -268,7 +297,40 @@ This is the power flow settings page:</p>
 <td><p></p></td>
 <td><p></p></td>
 </tr>
-<tr class="row-odd"><td><p>3-phase <br/>unbalanced.</p></td>
+<tr class="row-odd"><td><p>Shunt voltage <br/>control using a <br/>STATCOM or <br/>Synchronous Compensator.</p></td>
+<td><p>✅</p></td>
+<td><p>✅</p></td>
+<td><p>✅</p></td>
+<td><p>✅</p></td>
+<td><p>✅</p></td>
+<td><p>✅</p></td>
+<td><p>✅</p></td>
+<td><p>✅</p></td>
+<td><p>✅</p></td>
+</tr>
+<tr class="row-even"><td><p>Shunt voltage / <br/>Q–V droop control <br/>using an SVC <br/>(Bmin/Bmax limits).</p></td>
+<td><p>✅</p></td>
+<td><p>✅</p></td>
+<td><p>✅</p></td>
+<td><p></p></td>
+<td><p></p></td>
+<td><p></p></td>
+<td><p></p></td>
+<td><p></p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-odd"><td><p>Series active power / <br/>reactance / voltage <br/>control (UPFC, TCSC, <br/>SSSC, IPFC).</p></td>
+<td><p>✅</p></td>
+<td><p>✅</p></td>
+<td><p>✅</p></td>
+<td><p></p></td>
+<td><p></p></td>
+<td><p></p></td>
+<td><p></p></td>
+<td><p>✅</p></td>
+<td><p>✅</p></td>
+</tr>
+<tr class="row-even"><td><p>3-phase <br/>unbalanced.</p></td>
 <td><p>✅</p></td>
 <td><p>✅</p></td>
 <td><p>✅</p></td>
@@ -305,7 +367,8 @@ specify the initial voltage guess. If selected those values are used to initiali
 Batteries participate using fixed positive-sequence P/Q or the same local U1 voltage
 control as generators, including enabled Q limits. Their connection determines the
 passive zero-sequence path, and their Z2 determines the negative-sequence response.
-Required sequence impedances must be finite and nonzero (Z0 only for Yg).
+Z2 and the Z0 of Yg sources must be finite. Magnitudes below 1e-12 pu
+impose the corresponding ideal constraint U2 = 0 or U0 = 0.
 See the <a class="reference internal" href="file_operations.html"><span class="std std-doc">DGS modelling notes</span></a> for import fields and power conventions.</p></li>
 <li><p><strong>Distributed slack</strong>: If selected, the slack power is distributed simply among the existing generators.</p></li>
 <li><p><strong>Control Q limits</strong>: This is the mode of reactive power control for the generators that are set in PV mode.
@@ -322,7 +385,154 @@ For Holomorphic embedding this is not necessary.</p></li>
 <li><p><strong>Apply impedance tolerances</strong>:</p></li>
 <li><p><strong>Add report</strong>: Inspect the results looking for violations to report in the power flow logger.</p></li>
 </ul>
+<hr class="docutils" />
+<section id="zero-to-hero-guide-power-flow">
+<h2>0. Zero-to-Hero Guide: Power Flow<a class="headerlink" href="#zero-to-hero-guide-power-flow" title="Link to this heading"></a></h2>
+<p>This section takes you from the physical intuition of steady-state AC power balance and the Newton-Raphson Jacobian to configuring controls, running single-phase or three-phase power flows, and diagnosing convergence in VeraGrid.</p>
+<section id="academic-physical-foundations">
+<h3>0.1 Academic &amp; Physical Foundations<a class="headerlink" href="#academic-physical-foundations" title="Link to this heading"></a></h3>
+<section id="level-1-why-power-flow-is-needed-steady-state-operating-point">
+<h4>Level 1 — Why Power Flow Is Needed (Steady-State Operating Point)<a class="headerlink" href="#level-1-why-power-flow-is-needed-steady-state-operating-point" title="Link to this heading"></a></h4>
+<p>Power flow (load flow) determines the steady-state AC operating point of an electrical grid—every bus voltage magnitude <img class="math" src="../_images/math/3cce8561b37521e9bd7543df630c31b93facab89.svg" alt="|V_i|"/> and phase angle <img class="math" src="../_images/math/71b2d54105337cb4f5a4d98c526efca03bbf0b26.svg" alt="\theta_i"/>, plus branch power flows, currents, and losses—given fixed load demands and generator active-power/voltage schedules. Unlike a linear circuit with fixed current sources, power-grid loads and generators specify <strong>complex power</strong> <img class="math" src="../_images/math/5f0f773ad7e69ff222ca59b6a2b931f3c738ad9a.svg" alt="S = P + jQ"/>, making the nodal equations inherently <strong>non-linear</strong>. Solving them answers whether voltages stay within statutory bounds, whether lines/transformers exceed thermal ratings, and how much active and reactive power the slack bus(es) must supply to cover network losses.</p>
+</section>
+<section id="level-2-core-ac-network-formulation-bus-classification">
+<h4>Level 2 — Core AC Network Formulation &amp; Bus Classification<a class="headerlink" href="#level-2-core-ac-network-formulation-bus-classification" title="Link to this heading"></a></h4>
+<p>Using the nodal admittance matrix <img class="math" src="../_images/math/94896d8449ceb5bdaa7a996b0d91916146be583e.svg" alt="Y_{\text{bus}} = G + jB \in \mathbb{C}^{n \times n}"/> and complex bus voltages <img class="math" src="../_images/math/d6739a066bc920f2de49f6abedbaf730a66e7381.svg" alt="V_i = |V_i| e^{j\theta_i}"/>, the complex current injection at bus <img class="math" src="../_images/math/5aa339d4daf45a810dda332e3c80a0698e526e04.svg" alt="i"/> is <img class="math" src="../_images/math/a2592e1a3bf8cd5324d1a807107463f685d1a12d.svg" alt="I_i = \sum_{k=1}^n Y_{ik} V_k"/>, and the net complex power injection is <img class="math" src="../_images/math/4941a66363958a1d4565900197f030ca6135d67a.svg" alt="S_i = V_i I_i^* = P_i + jQ_i"/>:</p>
+<div class="math">
+<p><img src="../_images/math/7491312a92caa712e198df5fa90df2974e4c6e90.svg" alt="P_i(V, \theta) = |V_i| \sum_{k=1}^{n} |V_k| \left( G_{ik} \cos\theta_{ik} + B_{ik} \sin\theta_{ik} \right), \qquad Q_i(V, \theta) = |V_i| \sum_{k=1}^{n} |V_k| \left( G_{ik} \sin\theta_{ik} + B_{ik} \cos\theta_{ik} \right)"/></p>
+</div><p>where <img class="math" src="../_images/math/1300c5fccb24046a1435664f28e729ba2a1c3b59.svg" alt="\theta_{ik} = \theta_i - \theta_k"/>. Every bus in the numerical model is classified into one of three types (determining which two quantities are known and which two are solved):</p>
+<ul class="simple">
+<li><p><strong>PQ (Load bus):</strong> <img class="math" src="../_images/math/e3b2433eb48b58df6b00f37c635aab03ba2b1114.svg" alt="P_i^{\text{spec}}, Q_i^{\text{spec}}"/> are fixed; <img class="math" src="../_images/math/999db290b4d3f828ae85d529354519c87e947191.svg" alt="|V_i|, \theta_i"/> are unknown.</p></li>
+<li><p><strong>PV (Generator/Voltage-controlled bus):</strong> <img class="math" src="../_images/math/c77062a96da9aa88f7e774949e51c9a938d7d83b.svg" alt="P_i^{\text{spec}}, |V_i|^{\text{spec}}"/> are fixed; <img class="math" src="../_images/math/1e71b03afc9626d8cce5cb2e0175c533d603708b.svg" alt="\theta_i, Q_i"/> are unknown (unless <img class="math" src="../_images/math/473caa117b68d28d36ee16ce5b769cff15766c9a.svg" alt="Q_i"/> hits <img class="math" src="../_images/math/0898a9c654a49dd61279e8f0e6c546bf5c177856.svg" alt="Q_{\min}"/> or <img class="math" src="../_images/math/c61bf905f1972989459e0cdcf855f15b06dab2d0.svg" alt="Q_{\max}"/> when <strong>Control Q limits</strong> is enabled, converting the bus to PQ).</p></li>
+<li><p><strong>Slack / VD (Reference bus):</strong> <img class="math" src="../_images/math/a7201c6b311aef95c6f254b4935935addc43becc.svg" alt="|V_i|^{\text{spec}}, \theta_i^{\text{spec}}"/> are fixed; <img class="math" src="../_images/math/0d481e3fc41f0c04cc88797dcafe4c430e7ab320.svg" alt="P_i, Q_i"/> are solved to absorb system losses and any generation-load mismatch.</p></li>
+</ul>
+</section>
+<section id="level-3-newton-raphson-solver-mechanics-in-veragrid">
+<h4>Level 3 — Newton-Raphson &amp; Solver Mechanics in VeraGrid<a class="headerlink" href="#level-3-newton-raphson-solver-mechanics-in-veragrid" title="Link to this heading"></a></h4>
+<p>In polar coordinates, the power mismatch vector <img class="math" src="../_images/math/a963985d56bc8cb3a7a0e2e7266d526f81b0c418.svg" alt="\Delta F(x) = [\Delta P_{\text{pvpq}}, \, \Delta Q_{\text{pq}}]^\top = 0"/> is solved iteratively by linearizing around the current iterate <img class="math" src="../_images/math/881554765b16d0f2934ded90777f3794b7ee49cf.svg" alt="x^{(k)} = [\theta_{\text{pvpq}}, |V|_{\text{pq}}]^\top"/> using the AC Jacobian <img class="math" src="../_images/math/56898026774008f190b21f414b51886181eae137.svg" alt="J = \partial F / \partial x"/>:</p>
+<div class="math">
+<p><img src="../_images/math/b0bb9dc711e4e29a156443dee7552749524fffc5.svg" alt="\begin{bmatrix} \Delta P \\ \Delta Q \end{bmatrix}^{(k)} = \begin{bmatrix} J_{11} &amp; J_{12} \\ J_{21} &amp; J_{22} \end{bmatrix}^{(k)} \begin{bmatrix} \Delta \theta \\ \Delta |V| / |V| \end{bmatrix}^{(k)}, \qquad x^{(k+1)} = x^{(k)} + \alpha^{(k)} \Delta x^{(k)}"/></p>
+</div><p>VeraGrid provides multiple solvers tailored to different grid conditioning and modeling needs:</p>
+<ul class="simple">
+<li><p><strong>Newton-Raphson (<code class="docutils literal notranslate"><span class="pre">SolverType.NR</span></code>) &amp; variants:</strong> Quadratic convergence near the solution. Includes Newton-Raphson in power, in current, <strong>Iwamoto</strong> (optimal step multiplier <img class="math" src="../_images/math/f3fecb3fd764209094b885586c1bacfbe78da622.svg" alt="\alpha^{(k)}"/> for ill-conditioned grids), <strong>Powell Dog-leg</strong>, and <strong>Levenberg-Marquardt</strong> (damped trust-region steps controlled by <strong>Trust radius</strong>).</p></li>
+<li><p><strong>Holomorphic Embedding &amp; Fast-Decoupled / Gauss-Seidel:</strong> Non-iterative analytical continuation (Holomorphic Embedding, no angle initialization needed) or decoupled <img class="math" src="../_images/math/7873f2785e33c4e1eb5aa9edc84d8a0bf772c66c.svg" alt="P\text{-}\theta / Q\text{-}V"/> iterations for fast screening.</p></li>
+<li><p><strong>Linear “AC” &amp; “DC” Approximations:</strong> Non-iterative linearizations (with or without voltage magnitudes) for rapid screening—note that linear solvers do not enforce generator <img class="math" src="../_images/math/90cab5ae70bdb6e45756490226ba488f522c4c4e.svg" alt="Q"/> limits, tap changers, or converter controls.</p></li>
+<li><p><strong>3-Phase Unbalanced (<code class="docutils literal notranslate"><span class="pre">3-phase</span></code> flag):</strong> Solves full <img class="math" src="../_images/math/a5c37ff3d40bfb398ee50cc7c5011eacc70d35c4.svg" alt="abc"/> phase-domain equations (including neutral wire <img class="math" src="../_images/math/3bfb3a64189a14b2704f4610827762d5e3145114.svg" alt="N"/>, Yg/ungrounded connections, and generator <img class="math" src="../_images/math/6927ac0009df7166fc0f0ae91633feb15d7f4e77.svg" alt="Z_2, Z_0"/> sequence impedances) for unbalanced distribution networks.</p></li>
+</ul>
+</section>
+<section id="level-4-time-series-three-phase-unbalanced-outer-controls">
+<h4>Level 4 — Time-Series, Three-Phase Unbalanced &amp; Outer Controls<a class="headerlink" href="#level-4-time-series-three-phase-unbalanced-outer-controls" title="Link to this heading"></a></h4>
+<p>Real grids include discrete and continuous outer controls—<strong>Control Q limits</strong> (node-level PV-to-PQ switching), <strong>Control tap module</strong> / <strong>Control tap phase</strong> (transformer tap changers), <strong>Control remote voltages</strong>, <strong>Distributed slack</strong>, and <strong>Orthogonalize controls</strong> (snapping taps and non-linear shunts to discrete steps). Enabling <strong>Initialize angles</strong> seeds <img class="math" src="../_images/math/8a87f04e7d7cca18343c084cceca5237fae62491.svg" alt="\theta"/> from a linear power flow, while <strong>Retry with other methods is failed</strong> automatically falls back across solvers if Newton-Raphson diverges.</p>
+<p>For multi-period studies, VeraGrid sweeps time steps into <code class="docutils literal notranslate"><span class="pre">PowerFlowTimeSeriesResults</span></code> (2D matrices <code class="docutils literal notranslate"><span class="pre">S</span></code>, <code class="docutils literal notranslate"><span class="pre">voltage</span></code>, <code class="docutils literal notranslate"><span class="pre">Sf</span></code>, <code class="docutils literal notranslate"><span class="pre">loading</span></code>, <code class="docutils literal notranslate"><span class="pre">losses</span></code> indexed by <code class="docutils literal notranslate"><span class="pre">time_array</span></code>). For unbalanced distribution feeders, enabling <strong>3-phase</strong> produces <code class="docutils literal notranslate"><span class="pre">PowerFlowResults3Ph</span></code> with phase-resolved <code class="docutils literal notranslate"><span class="pre">A/B/C/N</span></code> arrays—where batteries participate with fixed positive-sequence <img class="math" src="../_images/math/72d384b0205dc5ba52d49cf46093b1f299e01e93.svg" alt="P/Q"/> or local <img class="math" src="../_images/math/a6160ed3226a99923bd68662e568454ff528021c.svg" alt="U_1"/> voltage control (requiring finite nonzero <img class="math" src="../_images/math/46011fd9190f47f8fb08bb484d5ceac65ef9a9f2.svg" alt="Z_2"/>, plus <img class="math" src="../_images/math/085b33bbc24a27ccb272f94c5d8de46bc6dd9144.svg" alt="Z_0"/> for <code class="docutils literal notranslate"><span class="pre">Yg</span></code> sources).</p>
+</section>
+<section id="level-5-convergence-common-pitfalls">
+<h4>Level 5 — Convergence &amp; Common Pitfalls<a class="headerlink" href="#level-5-convergence-common-pitfalls" title="Link to this heading"></a></h4>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head text-left"><p>Pitfall / Symptom</p></th>
+<th class="head text-left"><p>Root Cause</p></th>
+<th class="head text-left"><p>Fix in VeraGrid</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td class="text-left"><p><strong>Divergence on heavily loaded or radial grids</strong></p></td>
+<td class="text-left"><p>Flat start (<img class="math" src="../_images/math/12cdd840fc5a41e21efc240e989d3fb53a182adb.svg" alt="1\angle 0^\circ"/>) outside NR basin of attraction</p></td>
+<td class="text-left"><p>Enable <strong>Initialize angles</strong>, <strong>Retry with other methods is failed</strong>, or use Iwamoto / Levenberg-Marquardt / Holomorphic Embedding.</p></td>
+</tr>
+<tr class="row-odd"><td class="text-left"><p><strong>Generator <img class="math" src="../_images/math/90cab5ae70bdb6e45756490226ba488f522c4c4e.svg" alt="Q"/> limits violated despite <code class="docutils literal notranslate"><span class="pre">Control</span> <span class="pre">Q</span> <span class="pre">limits</span></code></strong></p></td>
+<td class="text-left"><p>Multiple PV generators sharing the same bus</p></td>
+<td class="text-left"><p>Node-level Q control repartitions per bus; use <strong>AC-OPF</strong> for exact multi-generator Q dispatch.</p></td>
+</tr>
+<tr class="row-even"><td class="text-left"><p><strong>Oscillating tap changers or shunts</strong></p></td>
+<td class="text-left"><p>Continuous vs. discrete step hunting</p></td>
+<td class="text-left"><p>Enable <strong>Orthogonalize controls</strong> or check tap step bounds and deadbands.</p></td>
+</tr>
+<tr class="row-odd"><td class="text-left"><p><strong>Residual stalls at <code class="docutils literal notranslate"><span class="pre">1e-3</span></code> on micro/low-MW grids</strong></p></td>
+<td class="text-left"><p>Fixed p.u. tolerance vs. tiny power injections</p></td>
+<td class="text-left"><p>Enable <strong>Automatic precision (find)</strong> or adjust the <strong>Tolerance</strong> exponent.</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+</section>
+<hr class="docutils" />
+<section id="step-by-step-practical-guide">
+<h3>0.2 Step-by-Step Practical Guide<a class="headerlink" href="#step-by-step-practical-guide" title="Link to this heading"></a></h3>
+<section id="step-1-checklist-of-required-grid-elements">
+<h4>Step 1 — Checklist of Required Grid Elements<a class="headerlink" href="#step-1-checklist-of-required-grid-elements" title="Link to this heading"></a></h4>
+<p>Before running a power flow, verify your <code class="docutils literal notranslate"><span class="pre">MultiCircuit</span></code> contains:</p>
+<ol class="arabic simple">
+<li><p><strong>Connected Island(s) with Slack Reference</strong>: At least one <strong>Slack (VD)</strong> bus per active island (or enable <strong>Ignore single island nodes</strong> to treat isolated 1-bus islands as blacked out).</p></li>
+<li><p><strong>Buses</strong>: Valid nominal voltages (<code class="docutils literal notranslate"><span class="pre">Vnom</span> <span class="pre">&gt;</span> <span class="pre">0</span></code>); optionally set <code class="docutils literal notranslate"><span class="pre">Vm0</span></code> and <code class="docutils literal notranslate"><span class="pre">Va0</span></code> if using <strong>Use initial guess</strong>.</p></li>
+<li><p><strong>Loads &amp; Generators</strong>: Active/reactive loads (<img class="math" src="../_images/math/d935d6c85fff9ec09fa9cffb6ed2b30671840558.svg" alt="P, Q"/>) and generators (<img class="math" src="../_images/math/c2aa3dff9bffb099e9dff196fd36aed56ec16baf.svg" alt="P"/>, <img class="math" src="../_images/math/f10fa1d14bb5eedaec280e236e650f700d04ee77.svg" alt="V_{\text{set}}"/>, and <img class="math" src="../_images/math/958257a0c35055a8e345c7f2f7c9f2e2dea18f04.svg" alt="Q_{\min} \le Q_{\max}"/>).</p></li>
+<li><p><strong>Branches &amp; Controls</strong>: Lines/transformers with valid series impedance (<img class="math" src="../_images/math/f669d92eb0ff853707eea965fbb21cec898fe918.svg" alt="R, X"/>), shunt susceptance (<img class="math" src="../_images/math/4bc3e94a67870b41b7c20179693e889251e2c136.svg" alt="B"/>), thermal ratings, and any active tap/converter control setpoints.</p></li>
+</ol>
+</section>
+<section id="step-2-path-a-running-power-flow-via-the-veragrid-gui">
+<h4>Step 2 — Path A: Running Power Flow via the VeraGrid GUI<a class="headerlink" href="#step-2-path-a-running-power-flow-via-the-veragrid-gui" title="Link to this heading"></a></h4>
+<ol class="arabic simple">
+<li><p><strong>Open Power Flow Settings</strong>: Navigate to the <strong>Power flow</strong> settings page (<code class="docutils literal notranslate"><span class="pre">Settings</span></code> <img class="math" src="../_images/math/8c8a765a28b30e31a1ab27a5df8aed228f8b57fb.svg" alt="\rightarrow"/> <code class="docutils literal notranslate"><span class="pre">Power</span> <span class="pre">flow</span></code>).</p></li>
+<li><p><strong>Select Solver &amp; Numerical Settings</strong>:</p>
+<ul class="simple">
+<li><p>Choose <strong>Solver</strong> (default: <strong>Newton-Raphson in power</strong>).</p></li>
+<li><p>Set <strong>Tolerance</strong> exponent (e.g., <code class="docutils literal notranslate"><span class="pre">4</span></code> for <code class="docutils literal notranslate"><span class="pre">1e-4</span></code> p.u. or enable <strong>Automatic precision (find)</strong>), <strong>Max. Iterations</strong>, and <strong>Trust radius</strong>.</p></li>
+</ul>
+</li>
+<li><p><strong>Configure Control Flags</strong>:</p>
+<ul class="simple">
+<li><p>Enable <strong>Control Q limits</strong>, <strong>Control tap module</strong>, <strong>Control tap phase</strong>, <strong>Control remote voltages</strong>, or <strong>Distributed slack</strong> as required by your study.</p></li>
+<li><p>Enable <strong>Initialize angles</strong> and <strong>Retry with other methods is failed</strong> for robust convergence; enable <strong>Add report</strong> to log limit violations.</p></li>
+<li><p>Check <strong>3-phase</strong> only when running unbalanced <img class="math" src="../_images/math/a5c37ff3d40bfb398ee50cc7c5011eacc70d35c4.svg" alt="abc"/> distribution studies.</p></li>
+</ul>
+</li>
+<li><p><strong>Run &amp; Inspect</strong>: Click the <strong>Power Flow</strong> button in the main toolbar, then inspect bus voltages (<code class="docutils literal notranslate"><span class="pre">Vm</span></code>, <code class="docutils literal notranslate"><span class="pre">Va</span></code>), branch <code class="docutils literal notranslate"><span class="pre">loading</span></code> and <code class="docutils literal notranslate"><span class="pre">losses</span></code>, and any logged violations.</p></li>
+</ol>
+</section>
+<section id="step-3-path-b-complete-python-api-workflow">
+<h4>Step 3 — Path B: Complete Python API Workflow<a class="headerlink" href="#step-3-path-b-complete-python-api-workflow" title="Link to this heading"></a></h4>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">VeraGridEngine</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">vg</span>
+
+<span class="c1"># 1. Load a grid file</span>
+<span class="n">grid</span> <span class="o">=</span> <span class="n">vg</span><span class="o">.</span><span class="n">open_file</span><span class="p">(</span><span class="s2">"path/to/IEEE14_from_raw.veragrid"</span><span class="p">)</span>
+
+<span class="c1"># 2. Quick one-liner with default Newton-Raphson options</span>
+<span class="n">quick_res</span> <span class="o">=</span> <span class="n">vg</span><span class="o">.</span><span class="n">power_flow</span><span class="p">(</span><span class="n">grid</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Quick PF Converged:"</span><span class="p">,</span> <span class="n">quick_res</span><span class="o">.</span><span class="n">converged</span><span class="p">,</span> <span class="s2">"Error:"</span><span class="p">,</span> <span class="n">quick_res</span><span class="o">.</span><span class="n">error</span><span class="p">)</span>
+
+<span class="c1"># 3. Explicit configuration with PowerFlowOptions + PowerFlowDriver</span>
+<span class="n">options</span> <span class="o">=</span> <span class="n">vg</span><span class="o">.</span><span class="n">PowerFlowOptions</span><span class="p">(</span>
+    <span class="n">solver_type</span><span class="o">=</span><span class="n">vg</span><span class="o">.</span><span class="n">SolverType</span><span class="o">.</span><span class="n">NR</span><span class="p">,</span>
+    <span class="n">tolerance</span><span class="o">=</span><span class="mf">1e-6</span><span class="p">,</span>
+    <span class="n">max_iter</span><span class="o">=</span><span class="mi">25</span><span class="p">,</span>
+    <span class="n">control_q</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
+    <span class="n">retry_with_other_methods</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
+    <span class="n">verbose</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span>
+<span class="p">)</span>
+<span class="n">driver</span> <span class="o">=</span> <span class="n">vg</span><span class="o">.</span><span class="n">PowerFlowDriver</span><span class="p">(</span><span class="n">grid</span><span class="p">,</span> <span class="n">options</span><span class="p">)</span>
+<span class="n">driver</span><span class="o">.</span><span class="n">run</span><span class="p">()</span>
+
+<span class="c1"># 4. Inspect Bus and Branch DataFrames + raw result arrays</span>
+<span class="n">res</span> <span class="o">=</span> <span class="n">driver</span><span class="o">.</span><span class="n">results</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Converged:"</span><span class="p">,</span> <span class="n">res</span><span class="o">.</span><span class="n">converged</span><span class="p">,</span> <span class="s2">"Error:"</span><span class="p">,</span> <span class="n">res</span><span class="o">.</span><span class="n">error</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">res</span><span class="o">.</span><span class="n">get_bus_df</span><span class="p">())</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">res</span><span class="o">.</span><span class="n">get_branch_df</span><span class="p">())</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Max branch loading (%):"</span><span class="p">,</span> <span class="nb">abs</span><span class="p">(</span><span class="n">res</span><span class="o">.</span><span class="n">loading</span><span class="p">)</span><span class="o">.</span><span class="n">max</span><span class="p">()</span> <span class="o">*</span> <span class="mf">100.0</span><span class="p">)</span>
+</pre></div>
+</div>
+</section>
+<section id="step-4-interpreting-powerflowresults">
+<h4>Step 4 — Interpreting <code class="docutils literal notranslate"><span class="pre">PowerFlowResults</span></code><a class="headerlink" href="#step-4-interpreting-powerflowresults" title="Link to this heading"></a></h4>
+<ul class="simple">
+<li><p><strong><code class="docutils literal notranslate"><span class="pre">res.converged</span></code> &amp; <code class="docutils literal notranslate"><span class="pre">res.error</span></code></strong>: Always check <code class="docutils literal notranslate"><span class="pre">converged</span> <span class="pre">==</span> <span class="pre">True</span></code> and <code class="docutils literal notranslate"><span class="pre">error</span></code> below your tolerance before trusting bus/branch values.</p></li>
+<li><p><strong><code class="docutils literal notranslate"><span class="pre">res.voltage</span></code> &amp; <code class="docutils literal notranslate"><span class="pre">res.Sbus</span></code></strong>: Complex bus voltages (in p.u., converted to <code class="docutils literal notranslate"><span class="pre">Vm</span></code> and <code class="docutils literal notranslate"><span class="pre">Va</span></code> degrees in <code class="docutils literal notranslate"><span class="pre">get_bus_df()</span></code>) and net bus complex power injections (in MVA).</p></li>
+<li><p><strong><code class="docutils literal notranslate"><span class="pre">res.Sf</span></code>, <code class="docutils literal notranslate"><span class="pre">res.St</span></code>, <code class="docutils literal notranslate"><span class="pre">res.loading</span></code>, <code class="docutils literal notranslate"><span class="pre">res.losses</span></code></strong>: From/to complex branch flows, per-unit branch loading against thermal ratings, and complex <img class="math" src="../_images/math/263b1b084c8b147004b64ec892ea7801f0c80444.svg" alt="I^2 Z"/> losses (<code class="docutils literal notranslate"><span class="pre">Ploss</span></code>, <code class="docutils literal notranslate"><span class="pre">Qloss</span></code> in <code class="docutils literal notranslate"><span class="pre">get_branch_df()</span></code>).</p></li>
+<li><p><strong>3-Phase &amp; Time-Series Variants</strong>: For time-series runs (<code class="docutils literal notranslate"><span class="pre">PowerFlowTimeSeriesResults</span></code>), arrays gain a time dimension (<code class="docutils literal notranslate"><span class="pre">voltage</span></code>, <code class="docutils literal notranslate"><span class="pre">Sf</span></code>, <code class="docutils literal notranslate"><span class="pre">loading</span></code> as <code class="docutils literal notranslate"><span class="pre">CxMat</span></code>); for 3-phase runs (<code class="docutils literal notranslate"><span class="pre">PowerFlowResults3Ph</span></code>), inspect phase-resolved fields (<code class="docutils literal notranslate"><span class="pre">voltage_A</span></code>, <code class="docutils literal notranslate"><span class="pre">voltage_B</span></code>, <code class="docutils literal notranslate"><span class="pre">voltage_C</span></code>, <code class="docutils literal notranslate"><span class="pre">voltage_N</span></code>, <code class="docutils literal notranslate"><span class="pre">loading_A/B/C</span></code>).</p></li>
+</ul>
+<hr class="docutils" />
 <!-- BEGIN RESULTS REGISTERED PROPERTIES -->
+</section>
+</section>
+</section>
 <section id="registered-result-properties">
 <h2>Registered Result Properties<a class="headerlink" href="#registered-result-properties" title="Link to this heading"></a></h2>
 <section id="powerflowtimeseriesresults-registered-properties">
@@ -761,14 +971,14 @@ For Holomorphic embedding this is not necessary.</p></li>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">os</span>
 <span class="kn">import</span><span class="w"> </span><span class="nn">VeraGridEngine</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">vg</span>
 
-<span class="n">folder</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="s1">&#39;..&#39;</span><span class="p">,</span> <span class="s1">&#39;Grids_and_profiles&#39;</span><span class="p">,</span> <span class="s1">&#39;grids&#39;</span><span class="p">)</span>
-<span class="n">fname</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">folder</span><span class="p">,</span> <span class="s1">&#39;IEEE39_1W.veragrid&#39;</span><span class="p">)</span>
+<span class="n">folder</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="s1">'..'</span><span class="p">,</span> <span class="s1">'Grids_and_profiles'</span><span class="p">,</span> <span class="s1">'grids'</span><span class="p">)</span>
+<span class="n">fname</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">folder</span><span class="p">,</span> <span class="s1">'IEEE39_1W.veragrid'</span><span class="p">)</span>
 <span class="n">main_circuit</span> <span class="o">=</span> <span class="n">vg</span><span class="o">.</span><span class="n">open_file</span><span class="p">(</span><span class="n">fname</span><span class="p">)</span>
 
 <span class="n">results</span> <span class="o">=</span> <span class="n">vg</span><span class="o">.</span><span class="n">power_flow</span><span class="p">(</span><span class="n">main_circuit</span><span class="p">)</span>
 
 <span class="nb">print</span><span class="p">(</span><span class="n">main_circuit</span><span class="o">.</span><span class="n">name</span><span class="p">)</span>
-<span class="nb">print</span><span class="p">(</span><span class="s1">&#39;Converged:&#39;</span><span class="p">,</span> <span class="n">results</span><span class="o">.</span><span class="n">converged</span><span class="p">,</span> <span class="s1">&#39;error:&#39;</span><span class="p">,</span> <span class="n">results</span><span class="o">.</span><span class="n">error</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s1">'Converged:'</span><span class="p">,</span> <span class="n">results</span><span class="o">.</span><span class="n">converged</span><span class="p">,</span> <span class="s1">'error:'</span><span class="p">,</span> <span class="n">results</span><span class="o">.</span><span class="n">error</span><span class="p">)</span>
 <span class="nb">print</span><span class="p">(</span><span class="n">results</span><span class="o">.</span><span class="n">get_bus_df</span><span class="p">())</span>
 <span class="nb">print</span><span class="p">(</span><span class="n">results</span><span class="o">.</span><span class="n">get_branch_df</span><span class="p">())</span>
 </pre></div>
@@ -777,8 +987,8 @@ For Holomorphic embedding this is not necessary.</p></li>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">os</span>
 <span class="kn">import</span><span class="w"> </span><span class="nn">VeraGridEngine</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">vg</span>
 
-<span class="n">folder</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="s1">&#39;..&#39;</span><span class="p">,</span> <span class="s1">&#39;Grids_and_profiles&#39;</span><span class="p">,</span> <span class="s1">&#39;grids&#39;</span><span class="p">)</span>
-<span class="n">fname</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">folder</span><span class="p">,</span> <span class="s1">&#39;IEEE14_from_raw.veragrid&#39;</span><span class="p">)</span>
+<span class="n">folder</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="s1">'..'</span><span class="p">,</span> <span class="s1">'Grids_and_profiles'</span><span class="p">,</span> <span class="s1">'grids'</span><span class="p">)</span>
+<span class="n">fname</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">folder</span><span class="p">,</span> <span class="s1">'IEEE14_from_raw.veragrid'</span><span class="p">)</span>
 <span class="n">main_circuit</span> <span class="o">=</span> <span class="n">vg</span><span class="o">.</span><span class="n">open_file</span><span class="p">(</span><span class="n">fname</span><span class="p">)</span>
 
 <span class="n">options</span> <span class="o">=</span> <span class="n">vg</span><span class="o">.</span><span class="n">PowerFlowOptions</span><span class="p">(</span><span class="n">vg</span><span class="o">.</span><span class="n">SolverType</span><span class="o">.</span><span class="n">NR</span><span class="p">,</span> <span class="n">verbose</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
@@ -786,7 +996,7 @@ For Holomorphic embedding this is not necessary.</p></li>
 <span class="n">power_flow</span><span class="o">.</span><span class="n">run</span><span class="p">()</span>
 
 <span class="nb">print</span><span class="p">(</span><span class="n">main_circuit</span><span class="o">.</span><span class="n">name</span><span class="p">)</span>
-<span class="nb">print</span><span class="p">(</span><span class="s1">&#39;Converged:&#39;</span><span class="p">,</span> <span class="n">power_flow</span><span class="o">.</span><span class="n">results</span><span class="o">.</span><span class="n">converged</span><span class="p">,</span> <span class="s1">&#39;error:&#39;</span><span class="p">,</span> <span class="n">power_flow</span><span class="o">.</span><span class="n">results</span><span class="o">.</span><span class="n">error</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s1">'Converged:'</span><span class="p">,</span> <span class="n">power_flow</span><span class="o">.</span><span class="n">results</span><span class="o">.</span><span class="n">converged</span><span class="p">,</span> <span class="s1">'error:'</span><span class="p">,</span> <span class="n">power_flow</span><span class="o">.</span><span class="n">results</span><span class="o">.</span><span class="n">error</span><span class="p">)</span>
 <span class="nb">print</span><span class="p">(</span><span class="n">power_flow</span><span class="o">.</span><span class="n">results</span><span class="o">.</span><span class="n">get_bus_df</span><span class="p">())</span>
 <span class="nb">print</span><span class="p">(</span><span class="n">power_flow</span><span class="o">.</span><span class="n">results</span><span class="o">.</span><span class="n">get_branch_df</span><span class="p">())</span>
 </pre></div>
@@ -1014,8 +1224,8 @@ Branch results:
 <span class="kn">import</span><span class="w"> </span><span class="nn">VeraGridEngine</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">vg</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.Simulations.Derivatives.ac_jacobian</span><span class="w"> </span><span class="kn">import</span> <span class="n">AC_jacobian</span>
 
-<span class="n">folder</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="s1">&#39;..&#39;</span><span class="p">,</span> <span class="s1">&#39;Grids_and_profiles&#39;</span><span class="p">,</span> <span class="s1">&#39;grids&#39;</span><span class="p">)</span>
-<span class="n">fname</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">folder</span><span class="p">,</span> <span class="s1">&#39;IEEE39_1W.veragrid&#39;</span><span class="p">)</span>
+<span class="n">folder</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="s1">'..'</span><span class="p">,</span> <span class="s1">'Grids_and_profiles'</span><span class="p">,</span> <span class="s1">'grids'</span><span class="p">)</span>
+<span class="n">fname</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">folder</span><span class="p">,</span> <span class="s1">'IEEE39_1W.veragrid'</span><span class="p">)</span>
 <span class="n">main_circuit</span> <span class="o">=</span> <span class="n">vg</span><span class="o">.</span><span class="n">open_file</span><span class="p">(</span><span class="n">fname</span><span class="p">)</span>
 
 <span class="n">nc</span> <span class="o">=</span> <span class="n">vg</span><span class="o">.</span><span class="n">compile_numerical_circuit_at</span><span class="p">(</span><span class="n">circuit</span><span class="o">=</span><span class="n">main_circuit</span><span class="p">)</span>
@@ -1880,7 +2090,7 @@ that comes with the files when the flat start fails.</p>
 <span class="kn">import</span><span class="w"> </span><span class="nn">multiprocessing</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">mp</span>
 <span class="kn">import</span><span class="w"> </span><span class="nn">VeraGridEngine</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">gce</span>
 
-<span class="n">folder</span> <span class="o">=</span> <span class="s2">&quot;[some path...]/matpower8.0b1/data&quot;</span>
+<span class="n">folder</span> <span class="o">=</span> <span class="s2">"[some path...]/matpower8.0b1/data"</span>
 
 
 <span class="k">def</span><span class="w"> </span><span class="nf">run_grid</span><span class="p">(</span><span class="n">fname</span><span class="p">):</span>
@@ -1908,50 +2118,50 @@ that comes with the files when the flat start fails.</p>
             <span class="n">flat_start</span> <span class="o">=</span> <span class="kc">False</span>
 
         <span class="n">info</span> <span class="o">=</span> <span class="p">{</span>
-            <span class="s2">&quot;name&quot;</span><span class="p">:</span> <span class="n">name</span><span class="p">,</span>
-            <span class="s2">&quot;n_buses&quot;</span><span class="p">:</span> <span class="n">grid</span><span class="o">.</span><span class="n">get_bus_number</span><span class="p">(),</span>
-            <span class="s2">&quot;n_branches&quot;</span><span class="p">:</span> <span class="n">grid</span><span class="o">.</span><span class="n">get_branch_number</span><span class="p">(),</span>
-            <span class="s2">&quot;P imbalance (%)&quot;</span><span class="p">:</span> <span class="n">grid</span><span class="o">.</span><span class="n">get_imbalance</span><span class="p">()</span> <span class="o">*</span> <span class="mf">100.0</span><span class="p">,</span>
-            <span class="s2">&quot;Flat start&quot;</span><span class="p">:</span> <span class="n">flat_start</span><span class="p">,</span>
-            <span class="s2">&quot;converged&quot;</span><span class="p">:</span> <span class="n">res</span><span class="o">.</span><span class="n">converged</span><span class="p">,</span>
-            <span class="s2">&quot;error (p.u.)&quot;</span><span class="p">:</span> <span class="n">res</span><span class="o">.</span><span class="n">error</span><span class="p">,</span>
-            <span class="s2">&quot;iterations&quot;</span><span class="p">:</span> <span class="n">res</span><span class="o">.</span><span class="n">iterations</span><span class="p">,</span>
-            <span class="s2">&quot;time (ms)&quot;</span><span class="p">:</span> <span class="n">res</span><span class="o">.</span><span class="n">elapsed</span> <span class="o">*</span> <span class="mf">1000.0</span><span class="p">,</span>
+            <span class="s2">"name"</span><span class="p">:</span> <span class="n">name</span><span class="p">,</span>
+            <span class="s2">"n_buses"</span><span class="p">:</span> <span class="n">grid</span><span class="o">.</span><span class="n">get_bus_number</span><span class="p">(),</span>
+            <span class="s2">"n_branches"</span><span class="p">:</span> <span class="n">grid</span><span class="o">.</span><span class="n">get_branch_number</span><span class="p">(),</span>
+            <span class="s2">"P imbalance (%)"</span><span class="p">:</span> <span class="n">grid</span><span class="o">.</span><span class="n">get_imbalance</span><span class="p">()</span> <span class="o">*</span> <span class="mf">100.0</span><span class="p">,</span>
+            <span class="s2">"Flat start"</span><span class="p">:</span> <span class="n">flat_start</span><span class="p">,</span>
+            <span class="s2">"converged"</span><span class="p">:</span> <span class="n">res</span><span class="o">.</span><span class="n">converged</span><span class="p">,</span>
+            <span class="s2">"error (p.u.)"</span><span class="p">:</span> <span class="n">res</span><span class="o">.</span><span class="n">error</span><span class="p">,</span>
+            <span class="s2">"iterations"</span><span class="p">:</span> <span class="n">res</span><span class="o">.</span><span class="n">iterations</span><span class="p">,</span>
+            <span class="s2">"time (ms)"</span><span class="p">:</span> <span class="n">res</span><span class="o">.</span><span class="n">elapsed</span> <span class="o">*</span> <span class="mf">1000.0</span><span class="p">,</span>
         <span class="p">}</span>
 
 
     <span class="k">else</span><span class="p">:</span>
         <span class="n">info</span> <span class="o">=</span> <span class="p">{</span>
-            <span class="s2">&quot;name&quot;</span><span class="p">:</span> <span class="n">name</span><span class="p">,</span>
-            <span class="s2">&quot;n_buses&quot;</span><span class="p">:</span> <span class="n">grid</span><span class="o">.</span><span class="n">get_bus_number</span><span class="p">(),</span>
-            <span class="s2">&quot;n_branches&quot;</span><span class="p">:</span> <span class="n">grid</span><span class="o">.</span><span class="n">get_branch_number</span><span class="p">(),</span>
-            <span class="s2">&quot;P imbalance (%)&quot;</span><span class="p">:</span> <span class="mf">0.0</span><span class="p">,</span>
-            <span class="s2">&quot;Flat start&quot;</span><span class="p">:</span> <span class="kc">True</span><span class="p">,</span>
-            <span class="s2">&quot;converged&quot;</span><span class="p">:</span> <span class="kc">True</span><span class="p">,</span>
-            <span class="s2">&quot;error (p.u.)&quot;</span><span class="p">:</span> <span class="mi">0</span><span class="p">,</span>
-            <span class="s2">&quot;iterations&quot;</span><span class="p">:</span> <span class="mi">0</span><span class="p">,</span>
-            <span class="s2">&quot;time (ms)&quot;</span><span class="p">:</span> <span class="mi">0</span><span class="p">,</span>
+            <span class="s2">"name"</span><span class="p">:</span> <span class="n">name</span><span class="p">,</span>
+            <span class="s2">"n_buses"</span><span class="p">:</span> <span class="n">grid</span><span class="o">.</span><span class="n">get_bus_number</span><span class="p">(),</span>
+            <span class="s2">"n_branches"</span><span class="p">:</span> <span class="n">grid</span><span class="o">.</span><span class="n">get_branch_number</span><span class="p">(),</span>
+            <span class="s2">"P imbalance (%)"</span><span class="p">:</span> <span class="mf">0.0</span><span class="p">,</span>
+            <span class="s2">"Flat start"</span><span class="p">:</span> <span class="kc">True</span><span class="p">,</span>
+            <span class="s2">"converged"</span><span class="p">:</span> <span class="kc">True</span><span class="p">,</span>
+            <span class="s2">"error (p.u.)"</span><span class="p">:</span> <span class="mi">0</span><span class="p">,</span>
+            <span class="s2">"iterations"</span><span class="p">:</span> <span class="mi">0</span><span class="p">,</span>
+            <span class="s2">"time (ms)"</span><span class="p">:</span> <span class="mi">0</span><span class="p">,</span>
         <span class="p">}</span>
 
     <span class="k">return</span> <span class="n">info</span>
 
 
 <span class="c1"># run this one to compile all JIT routines and have fair measurements</span>
-<span class="n">gce</span><span class="o">.</span><span class="n">power_flow</span><span class="p">(</span><span class="n">gce</span><span class="o">.</span><span class="n">open_file</span><span class="p">(</span><span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">folder</span><span class="p">,</span> <span class="s2">&quot;case_ieee30.m&quot;</span><span class="p">)))</span>
+<span class="n">gce</span><span class="o">.</span><span class="n">power_flow</span><span class="p">(</span><span class="n">gce</span><span class="o">.</span><span class="n">open_file</span><span class="p">(</span><span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">folder</span><span class="p">,</span> <span class="s2">"case_ieee30.m"</span><span class="p">)))</span>
 
 <span class="n">data</span> <span class="o">=</span> <span class="nb">list</span><span class="p">()</span>
 <span class="n">files_list</span> <span class="o">=</span> <span class="nb">list</span><span class="p">()</span>
 <span class="k">for</span> <span class="n">root</span><span class="p">,</span> <span class="n">dirs</span><span class="p">,</span> <span class="n">files</span> <span class="ow">in</span> <span class="n">os</span><span class="o">.</span><span class="n">walk</span><span class="p">(</span><span class="n">folder</span><span class="p">):</span>
     <span class="k">for</span> <span class="n">file</span> <span class="ow">in</span> <span class="n">files</span><span class="p">:</span>
-        <span class="k">if</span> <span class="n">file</span><span class="o">.</span><span class="n">endswith</span><span class="p">(</span><span class="s2">&quot;.m&quot;</span><span class="p">):</span>
+        <span class="k">if</span> <span class="n">file</span><span class="o">.</span><span class="n">endswith</span><span class="p">(</span><span class="s2">".m"</span><span class="p">):</span>
             <span class="n">path</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">root</span><span class="p">,</span> <span class="n">file</span><span class="p">)</span>
             <span class="n">files_list</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">path</span><span class="p">)</span>
 
 <span class="k">with</span> <span class="n">mp</span><span class="o">.</span><span class="n">Pool</span><span class="p">(</span><span class="n">mp</span><span class="o">.</span><span class="n">cpu_count</span><span class="p">())</span> <span class="k">as</span> <span class="n">p</span><span class="p">:</span>
     <span class="n">data</span> <span class="o">=</span> <span class="n">p</span><span class="o">.</span><span class="n">map</span><span class="p">(</span><span class="n">run_grid</span><span class="p">,</span> <span class="n">files_list</span><span class="p">)</span>
 
-<span class="n">df</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">(</span><span class="n">data</span><span class="p">)</span><span class="o">.</span><span class="n">sort_values</span><span class="p">(</span><span class="n">by</span><span class="o">=</span><span class="s1">&#39;n_buses&#39;</span><span class="p">,</span> <span class="n">ascending</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
-<span class="n">df</span><span class="o">.</span><span class="n">to_excel</span><span class="p">(</span><span class="s2">&quot;All matpower grids.xlsx&quot;</span><span class="p">,</span> <span class="n">index</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
+<span class="n">df</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">(</span><span class="n">data</span><span class="p">)</span><span class="o">.</span><span class="n">sort_values</span><span class="p">(</span><span class="n">by</span><span class="o">=</span><span class="s1">'n_buses'</span><span class="p">,</span> <span class="n">ascending</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
+<span class="n">df</span><span class="o">.</span><span class="n">to_excel</span><span class="p">(</span><span class="s2">"All matpower grids.xlsx"</span><span class="p">,</span> <span class="n">index</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
 </pre></div>
 </div>
 </section>
@@ -2015,36 +2225,81 @@ At least one slack bus is required in order to solve the power flow problem.</p>
 </tr>
 </tbody>
 </table>
-<p>Passive neutral nodes with zero injected current are eliminated algebraically
-before iteration. Partitioning the existing admittance matrix into retained
-conductors <img class="math" src="../_images/math/b3e65e3b6408fcfa00452530b73f55d1755f9965.svg" alt="a"/> and passive neutrals <img class="math" src="../_images/math/5a939c5280da7202ca4531f175a7780ad5e1f80a.svg" alt="n"/> gives</p>
+<p>Passive neutral and ABC nodes with zero injected current are eliminated
+algebraically before iteration. This includes internal three-winding transformer
+nodes without requiring their identifiers. Partitioning the
+existing admittance matrix into retained conductors <img class="math" src="../_images/math/b3e65e3b6408fcfa00452530b73f55d1755f9965.svg" alt="a"/> and passive conductors <img class="math" src="../_images/math/5a939c5280da7202ca4531f175a7780ad5e1f80a.svg" alt="n"/> gives</p>
 <div class="math">
 <p><img src="../_images/math/98f4f181223e97ca9bbaf627b91cdd3b9a87f833.svg" alt="Y_{\mathrm{red}} = Y_{aa} - Y_{an}Y_{nn}^{-1}Y_{na},
 \qquad V_n = -Y_{nn}^{-1}Y_{na}V_a."/></p>
-</div><p>The same power-flow solvers operate on this reduced system. Neutral voltages
-are reconstructed before calculating branch currents and powers. Neutrals used
+</div><p>The same power-flow solvers operate on this reduced system. Eliminated voltages
+are reconstructed before calculating branch currents and powers. Compensated
+summation of the existing reconstruction coefficients reduces roundoff when large
+admittances amplify small voltage errors. These same reconstructed voltages are
+used to check the original current-balance equations against the unchanged
+convergence tolerance. Neutrals used
 by explicit star constant-power or constant-current loads remain in the nonlinear
-system; singular neutral blocks also remain explicit. This reduction introduces
+system. ABC nodes with active injection devices, controls or fixed voltages are
+retained even if their scheduled net power is zero. Selection uses the existing
+compiled data only inside the three-phase solver. Both local blocks and the
+combined elimination are checked: if the combined block is singular to numerical
+precision, the solver retries the original neutral-only reduction and leaves the
+phase variables explicit for the existing common-mode handling. Only connected
+boundary columns require dense solve workspace. No extra metadata is needed in
+positive-sequence studies. This reduction introduces
 no grounding and does not constrain the common-mode voltage of floating ABC buses.
-It is separate from the physical earth-wire reduction of overhead tower templates.</p>
+It is separate from the physical earth-wire reduction of overhead tower templates.
+If every unknown is eliminated, the reconstructed solution is checked directly
+without Newton iterations.</p>
+<p>A synchronous slack with physical sequence impedances fixes the <strong>complex U1
+phasor</strong>, rather than the three phase voltages separately. Its I1 supplies the
+network balance, while I2 = -U2/Z2 and the winding connection determines I0.
+For Yg, I0 = -U0/Z0. For either impedance below 1e-12 pu in magnitude, the
+corresponding sequence voltage is set to zero and the current follows from KCL.
+Delta and floating-star connections block I0. This reuses
+the existing generator sequence response and ideal-source current elimination;
+the original numerical solvers and differentiation routine remain in use.
+Slack terminal powers are recovered from the resulting network currents.</p>
+<p>External grids in fixed-voltage mode, bare slack buses and legacy ideal
+generators with negligible Z0 and Z2 retain their fixed ABC boundary. A fixed
+external source also takes precedence when sharing a bus with a synchronous
+machine. Its identity is retained only during ABC compilation, without allocating
+an extra device vector in positive-sequence studies.</p>
 <p>Floating common voltage modes are handled separately in the ABC formulation.
 The calculation checks the compiled branch terminal matrices, each shunt, the
 assembled nodal matrix, and the connections of nonlinear injections and controls.
 A candidate displacement moves all present NABC conductors at each bus together.
 Connected groups are checked for an independent null direction; a delta connection
-or a small singular value of the assembled matrix alone is not sufficient.</p>
+or a small singular value of the assembled matrix alone is not sufficient.
+Constraint rows are scaled by the original phase-coefficient magnitudes, before
+cancellation in their common-mode response. This keeps summation roundoff from
+being amplified into an apparent independent constraint. The rank tolerance and
+the separate checks for physical earth paths remain unchanged.</p>
 <p>For a confirmed free group, one redundant complex current-balance equation is
 replaced by <img class="math" src="../_images/math/76c7f08f2d28ce6585dee8b2472d8e32e0326fb6.svg" alt="U_0=(U_a+U_b+U_c)/3=0"/> at one representative bus. This selects a
 voltage reference without adding an earth admittance or changing any device data.
 All original current-balance and control equations remain in the convergence
 check, including the replaced equation. The existing numerical solvers and their
 numerical differentiation routine are reused.</p>
+<p>For a three-wire group with a finite earth response and no nonlinear I0 injection, the solver instead
+replaces one complex KCL equation with the normalized sum of the group’s ABC
+current balances. It sums the admittance coefficients <strong>before</strong> multiplying by
+the voltages, avoiding cancellation of large internal currents during iteration.
+All other KCL equations remain, so this is an equivalent row transformation,
+not a new voltage reference: the actual line capacitances still determine <img class="math" src="../_images/math/e4ee82684b755ce678cec51a87a8b2313a452abd.svg" alt="U_0"/>.
+The existing group detection and original-equation convergence checks are reused;
+the transformed balance rows have analytical derivatives. Delta loads and floating-star or positive-sequence
+sources whose phase currents sum to zero can use this balance, even when active.
+Grounded nonlinear injections, grounded generator responses, grounded shunts and
+explicit neutrals remain excluded. Sums below the assembly-roundoff bound are not
+amplified. This processing is local to the three-phase solver and does not impose
+U0 = 0 when a real earth path determines that voltage.</p>
 <p>The detection uses local summation-roundoff bounds, independently of the power-flow
 tolerance. Static-generator zero-sequence earth paths are detected from the response
 of their stored ABC admittance to a common voltage displacement, without a separate
 indicator. A contribution lost to roundoff when assembling this matrix cannot be
 distinguished from zero. Explicit branch shunts and the existing connection checks
-are retained. Slack buses and earth-referenced injections prevent
+are retained. Fixed-ABC slack buses and earth-referenced injections prevent
 a group from receiving a free reference; unsupported or ambiguous groups retain
 their original equations. Detection is rebuilt with each formulation, so a newly
 compiled phase-to-earth fault can remove a previously free reference. This does
@@ -2074,6 +2329,15 @@ Therefore, it can be solved using the Newton-Raphson method.</p>
 </section>
 <section id="solving-the-three-phase-unbalanced-power-flow-problem">
 <h3>Solving the Three-phase Unbalanced Power Flow Problem<a class="headerlink" href="#solving-the-three-phase-unbalanced-power-flow-problem" title="Link to this heading"></a></h3>
+<p>The three-phase formulation uses the analytical current-balance Jacobian by
+default. Its source derivatives include synchronous PQ machines, the complex
+U1 slack, continuous shunts and the supported voltage-droop controls. Ideal
+sequence-current projections and common-mode voltage or balance constraints
+apply the same transformations to the residual and its derivatives. The
+passive-conductor reduction retains its original-network KCL check.</p>
+<p>The explicit <code class="docutils literal notranslate"><span class="pre">Jacobian(autodiff=True)</span></code> comparison path uses finite differences.
+Production NR, LM and DogLeg calculations use the analytical path, including
+the signed magnitude coordinates of explicit neutrals.</p>
 <p>From the previous consideration, the solution of the function <img class="math" src="../_images/math/dc66e4d8694d79aa7a49b166bba44568fcac2d15.svg" alt="\vec{S_i} = f(\vec{U_i})"/> can be written in the form of
 the expression above, the fundamental Newton-Raphson expression for the solution of the power flow problem,
 where <img class="math" src="../_images/math/32c06f8c59d4bd3d13eedea7765a8a74a11f2383.svg" alt="J"/> is the Jacobian matrix:</p>
@@ -2192,40 +2456,40 @@ unbalanced power flow, obtaining the voltage results depicted bellow.</p>
 <span class="c1"># ----------------------------------------------------------------------------------------------------------------------</span>
 <span class="c1"># Buses</span>
 <span class="c1"># ----------------------------------------------------------------------------------------------------------------------</span>
-<span class="n">bus_632</span> <span class="o">=</span> <span class="n">gce</span><span class="o">.</span><span class="n">Bus</span><span class="p">(</span><span class="n">name</span><span class="o">=</span><span class="s1">&#39;632&#39;</span><span class="p">,</span> <span class="n">Vnom</span><span class="o">=</span><span class="mf">4.16</span><span class="p">,</span> <span class="n">xpos</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span> <span class="n">ypos</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span>
+<span class="n">bus_632</span> <span class="o">=</span> <span class="n">gce</span><span class="o">.</span><span class="n">Bus</span><span class="p">(</span><span class="n">name</span><span class="o">=</span><span class="s1">'632'</span><span class="p">,</span> <span class="n">Vnom</span><span class="o">=</span><span class="mf">4.16</span><span class="p">,</span> <span class="n">xpos</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span> <span class="n">ypos</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span>
 <span class="n">bus_632</span><span class="o">.</span><span class="n">is_slack</span> <span class="o">=</span> <span class="kc">True</span>
 <span class="n">grid</span><span class="o">.</span><span class="n">add_bus</span><span class="p">(</span><span class="n">obj</span><span class="o">=</span><span class="n">bus_632</span><span class="p">)</span>
 <span class="n">gen</span> <span class="o">=</span> <span class="n">gce</span><span class="o">.</span><span class="n">Generator</span><span class="p">(</span><span class="n">vset</span><span class="o">=</span><span class="mf">1.0</span><span class="p">)</span>
 <span class="n">grid</span><span class="o">.</span><span class="n">add_generator</span><span class="p">(</span><span class="n">bus</span><span class="o">=</span><span class="n">bus_632</span><span class="p">,</span> <span class="n">api_obj</span><span class="o">=</span><span class="n">gen</span><span class="p">)</span>
 
-<span class="n">bus_633</span> <span class="o">=</span> <span class="n">gce</span><span class="o">.</span><span class="n">Bus</span><span class="p">(</span><span class="n">name</span><span class="o">=</span><span class="s1">&#39;633&#39;</span><span class="p">,</span> <span class="n">Vnom</span><span class="o">=</span><span class="mf">4.16</span><span class="p">,</span> <span class="n">xpos</span><span class="o">=</span><span class="mi">100</span> <span class="o">*</span> <span class="mi">5</span><span class="p">,</span> <span class="n">ypos</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span>
+<span class="n">bus_633</span> <span class="o">=</span> <span class="n">gce</span><span class="o">.</span><span class="n">Bus</span><span class="p">(</span><span class="n">name</span><span class="o">=</span><span class="s1">'633'</span><span class="p">,</span> <span class="n">Vnom</span><span class="o">=</span><span class="mf">4.16</span><span class="p">,</span> <span class="n">xpos</span><span class="o">=</span><span class="mi">100</span> <span class="o">*</span> <span class="mi">5</span><span class="p">,</span> <span class="n">ypos</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span>
 <span class="n">grid</span><span class="o">.</span><span class="n">add_bus</span><span class="p">(</span><span class="n">obj</span><span class="o">=</span><span class="n">bus_633</span><span class="p">)</span>
 
-<span class="n">bus_634</span> <span class="o">=</span> <span class="n">gce</span><span class="o">.</span><span class="n">Bus</span><span class="p">(</span><span class="n">name</span><span class="o">=</span><span class="s1">&#39;634&#39;</span><span class="p">,</span> <span class="n">Vnom</span><span class="o">=</span><span class="mf">0.48</span><span class="p">,</span> <span class="n">xpos</span><span class="o">=</span><span class="mi">200</span> <span class="o">*</span> <span class="mi">5</span><span class="p">,</span> <span class="n">ypos</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span>
+<span class="n">bus_634</span> <span class="o">=</span> <span class="n">gce</span><span class="o">.</span><span class="n">Bus</span><span class="p">(</span><span class="n">name</span><span class="o">=</span><span class="s1">'634'</span><span class="p">,</span> <span class="n">Vnom</span><span class="o">=</span><span class="mf">0.48</span><span class="p">,</span> <span class="n">xpos</span><span class="o">=</span><span class="mi">200</span> <span class="o">*</span> <span class="mi">5</span><span class="p">,</span> <span class="n">ypos</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span>
 <span class="n">grid</span><span class="o">.</span><span class="n">add_bus</span><span class="p">(</span><span class="n">obj</span><span class="o">=</span><span class="n">bus_634</span><span class="p">)</span>
 
-<span class="n">bus_645</span> <span class="o">=</span> <span class="n">gce</span><span class="o">.</span><span class="n">Bus</span><span class="p">(</span><span class="n">name</span><span class="o">=</span><span class="s1">&#39;645&#39;</span><span class="p">,</span> <span class="n">Vnom</span><span class="o">=</span><span class="mf">4.16</span><span class="p">,</span> <span class="n">xpos</span><span class="o">=-</span><span class="mi">100</span> <span class="o">*</span> <span class="mi">5</span><span class="p">,</span> <span class="n">ypos</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span>
+<span class="n">bus_645</span> <span class="o">=</span> <span class="n">gce</span><span class="o">.</span><span class="n">Bus</span><span class="p">(</span><span class="n">name</span><span class="o">=</span><span class="s1">'645'</span><span class="p">,</span> <span class="n">Vnom</span><span class="o">=</span><span class="mf">4.16</span><span class="p">,</span> <span class="n">xpos</span><span class="o">=-</span><span class="mi">100</span> <span class="o">*</span> <span class="mi">5</span><span class="p">,</span> <span class="n">ypos</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span>
 <span class="n">grid</span><span class="o">.</span><span class="n">add_bus</span><span class="p">(</span><span class="n">obj</span><span class="o">=</span><span class="n">bus_645</span><span class="p">)</span>
 
-<span class="n">bus_646</span> <span class="o">=</span> <span class="n">gce</span><span class="o">.</span><span class="n">Bus</span><span class="p">(</span><span class="n">name</span><span class="o">=</span><span class="s1">&#39;646&#39;</span><span class="p">,</span> <span class="n">Vnom</span><span class="o">=</span><span class="mf">4.16</span><span class="p">,</span> <span class="n">xpos</span><span class="o">=-</span><span class="mi">200</span> <span class="o">*</span> <span class="mi">5</span><span class="p">,</span> <span class="n">ypos</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span>
+<span class="n">bus_646</span> <span class="o">=</span> <span class="n">gce</span><span class="o">.</span><span class="n">Bus</span><span class="p">(</span><span class="n">name</span><span class="o">=</span><span class="s1">'646'</span><span class="p">,</span> <span class="n">Vnom</span><span class="o">=</span><span class="mf">4.16</span><span class="p">,</span> <span class="n">xpos</span><span class="o">=-</span><span class="mi">200</span> <span class="o">*</span> <span class="mi">5</span><span class="p">,</span> <span class="n">ypos</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span>
 <span class="n">grid</span><span class="o">.</span><span class="n">add_bus</span><span class="p">(</span><span class="n">obj</span><span class="o">=</span><span class="n">bus_646</span><span class="p">)</span>
 
-<span class="n">bus_652</span> <span class="o">=</span> <span class="n">gce</span><span class="o">.</span><span class="n">Bus</span><span class="p">(</span><span class="n">name</span><span class="o">=</span><span class="s1">&#39;652&#39;</span><span class="p">,</span> <span class="n">Vnom</span><span class="o">=</span><span class="mf">4.16</span><span class="p">,</span> <span class="n">xpos</span><span class="o">=-</span><span class="mi">100</span> <span class="o">*</span> <span class="mi">5</span><span class="p">,</span> <span class="n">ypos</span><span class="o">=</span><span class="mi">200</span> <span class="o">*</span> <span class="mi">5</span><span class="p">)</span>
+<span class="n">bus_652</span> <span class="o">=</span> <span class="n">gce</span><span class="o">.</span><span class="n">Bus</span><span class="p">(</span><span class="n">name</span><span class="o">=</span><span class="s1">'652'</span><span class="p">,</span> <span class="n">Vnom</span><span class="o">=</span><span class="mf">4.16</span><span class="p">,</span> <span class="n">xpos</span><span class="o">=-</span><span class="mi">100</span> <span class="o">*</span> <span class="mi">5</span><span class="p">,</span> <span class="n">ypos</span><span class="o">=</span><span class="mi">200</span> <span class="o">*</span> <span class="mi">5</span><span class="p">)</span>
 <span class="n">grid</span><span class="o">.</span><span class="n">add_bus</span><span class="p">(</span><span class="n">obj</span><span class="o">=</span><span class="n">bus_652</span><span class="p">)</span>
 
-<span class="n">bus_671</span> <span class="o">=</span> <span class="n">gce</span><span class="o">.</span><span class="n">Bus</span><span class="p">(</span><span class="n">name</span><span class="o">=</span><span class="s1">&#39;671&#39;</span><span class="p">,</span> <span class="n">Vnom</span><span class="o">=</span><span class="mf">4.16</span><span class="p">,</span> <span class="n">xpos</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span> <span class="n">ypos</span><span class="o">=</span><span class="mi">100</span> <span class="o">*</span> <span class="mi">5</span><span class="p">)</span>
+<span class="n">bus_671</span> <span class="o">=</span> <span class="n">gce</span><span class="o">.</span><span class="n">Bus</span><span class="p">(</span><span class="n">name</span><span class="o">=</span><span class="s1">'671'</span><span class="p">,</span> <span class="n">Vnom</span><span class="o">=</span><span class="mf">4.16</span><span class="p">,</span> <span class="n">xpos</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span> <span class="n">ypos</span><span class="o">=</span><span class="mi">100</span> <span class="o">*</span> <span class="mi">5</span><span class="p">)</span>
 <span class="n">grid</span><span class="o">.</span><span class="n">add_bus</span><span class="p">(</span><span class="n">obj</span><span class="o">=</span><span class="n">bus_671</span><span class="p">)</span>
 
-<span class="n">bus_675</span> <span class="o">=</span> <span class="n">gce</span><span class="o">.</span><span class="n">Bus</span><span class="p">(</span><span class="n">name</span><span class="o">=</span><span class="s1">&#39;675&#39;</span><span class="p">,</span> <span class="n">Vnom</span><span class="o">=</span><span class="mf">4.16</span><span class="p">,</span> <span class="n">xpos</span><span class="o">=</span><span class="mi">200</span> <span class="o">*</span> <span class="mi">5</span><span class="p">,</span> <span class="n">ypos</span><span class="o">=</span><span class="mi">100</span> <span class="o">*</span> <span class="mi">5</span><span class="p">)</span>
+<span class="n">bus_675</span> <span class="o">=</span> <span class="n">gce</span><span class="o">.</span><span class="n">Bus</span><span class="p">(</span><span class="n">name</span><span class="o">=</span><span class="s1">'675'</span><span class="p">,</span> <span class="n">Vnom</span><span class="o">=</span><span class="mf">4.16</span><span class="p">,</span> <span class="n">xpos</span><span class="o">=</span><span class="mi">200</span> <span class="o">*</span> <span class="mi">5</span><span class="p">,</span> <span class="n">ypos</span><span class="o">=</span><span class="mi">100</span> <span class="o">*</span> <span class="mi">5</span><span class="p">)</span>
 <span class="n">grid</span><span class="o">.</span><span class="n">add_bus</span><span class="p">(</span><span class="n">obj</span><span class="o">=</span><span class="n">bus_675</span><span class="p">)</span>
 
-<span class="n">bus_611</span> <span class="o">=</span> <span class="n">gce</span><span class="o">.</span><span class="n">Bus</span><span class="p">(</span><span class="n">name</span><span class="o">=</span><span class="s1">&#39;611&#39;</span><span class="p">,</span> <span class="n">Vnom</span><span class="o">=</span><span class="mf">4.16</span><span class="p">,</span> <span class="n">xpos</span><span class="o">=-</span><span class="mi">200</span> <span class="o">*</span> <span class="mi">5</span><span class="p">,</span> <span class="n">ypos</span><span class="o">=</span><span class="mi">100</span> <span class="o">*</span> <span class="mi">5</span><span class="p">)</span>
+<span class="n">bus_611</span> <span class="o">=</span> <span class="n">gce</span><span class="o">.</span><span class="n">Bus</span><span class="p">(</span><span class="n">name</span><span class="o">=</span><span class="s1">'611'</span><span class="p">,</span> <span class="n">Vnom</span><span class="o">=</span><span class="mf">4.16</span><span class="p">,</span> <span class="n">xpos</span><span class="o">=-</span><span class="mi">200</span> <span class="o">*</span> <span class="mi">5</span><span class="p">,</span> <span class="n">ypos</span><span class="o">=</span><span class="mi">100</span> <span class="o">*</span> <span class="mi">5</span><span class="p">)</span>
 <span class="n">grid</span><span class="o">.</span><span class="n">add_bus</span><span class="p">(</span><span class="n">obj</span><span class="o">=</span><span class="n">bus_611</span><span class="p">)</span>
 
-<span class="n">bus_680</span> <span class="o">=</span> <span class="n">gce</span><span class="o">.</span><span class="n">Bus</span><span class="p">(</span><span class="n">name</span><span class="o">=</span><span class="s1">&#39;680&#39;</span><span class="p">,</span> <span class="n">Vnom</span><span class="o">=</span><span class="mf">4.16</span><span class="p">,</span> <span class="n">xpos</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span> <span class="n">ypos</span><span class="o">=</span><span class="mi">200</span> <span class="o">*</span> <span class="mi">5</span><span class="p">)</span>
+<span class="n">bus_680</span> <span class="o">=</span> <span class="n">gce</span><span class="o">.</span><span class="n">Bus</span><span class="p">(</span><span class="n">name</span><span class="o">=</span><span class="s1">'680'</span><span class="p">,</span> <span class="n">Vnom</span><span class="o">=</span><span class="mf">4.16</span><span class="p">,</span> <span class="n">xpos</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span> <span class="n">ypos</span><span class="o">=</span><span class="mi">200</span> <span class="o">*</span> <span class="mi">5</span><span class="p">)</span>
 <span class="n">grid</span><span class="o">.</span><span class="n">add_bus</span><span class="p">(</span><span class="n">obj</span><span class="o">=</span><span class="n">bus_680</span><span class="p">)</span>
 
-<span class="n">bus_684</span> <span class="o">=</span> <span class="n">gce</span><span class="o">.</span><span class="n">Bus</span><span class="p">(</span><span class="n">name</span><span class="o">=</span><span class="s1">&#39;684&#39;</span><span class="p">,</span> <span class="n">Vnom</span><span class="o">=</span><span class="mf">4.16</span><span class="p">,</span> <span class="n">xpos</span><span class="o">=-</span><span class="mi">100</span> <span class="o">*</span> <span class="mi">5</span><span class="p">,</span> <span class="n">ypos</span><span class="o">=</span><span class="mi">100</span> <span class="o">*</span> <span class="mi">5</span><span class="p">)</span>
+<span class="n">bus_684</span> <span class="o">=</span> <span class="n">gce</span><span class="o">.</span><span class="n">Bus</span><span class="p">(</span><span class="n">name</span><span class="o">=</span><span class="s1">'684'</span><span class="p">,</span> <span class="n">Vnom</span><span class="o">=</span><span class="mf">4.16</span><span class="p">,</span> <span class="n">xpos</span><span class="o">=-</span><span class="mi">100</span> <span class="o">*</span> <span class="mi">5</span><span class="p">,</span> <span class="n">ypos</span><span class="o">=</span><span class="mi">100</span> <span class="o">*</span> <span class="mi">5</span><span class="p">)</span>
 <span class="n">grid</span><span class="o">.</span><span class="n">add_bus</span><span class="p">(</span><span class="n">obj</span><span class="o">=</span><span class="n">bus_684</span><span class="p">)</span>
 
 <span class="c1"># ----------------------------------------------------------------------------------------------------------------------</span>
@@ -2417,7 +2681,7 @@ unbalanced power flow, obtaining the voltage results depicted bellow.</p>
 <span class="c1"># ----------------------------------------------------------------------------------------------------------------------</span>
 <span class="c1"># Line Configurations</span>
 <span class="c1"># ----------------------------------------------------------------------------------------------------------------------</span>
-<span class="n">config_601</span> <span class="o">=</span> <span class="n">gce</span><span class="o">.</span><span class="n">create_known_abc_overhead_template</span><span class="p">(</span><span class="n">name</span><span class="o">=</span><span class="s1">&#39;Config. 601&#39;</span><span class="p">,</span>
+<span class="n">config_601</span> <span class="o">=</span> <span class="n">gce</span><span class="o">.</span><span class="n">create_known_abc_overhead_template</span><span class="p">(</span><span class="n">name</span><span class="o">=</span><span class="s1">'Config. 601'</span><span class="p">,</span>
                                                     <span class="n">z_abc</span><span class="o">=</span><span class="n">z_601</span><span class="p">,</span>
                                                     <span class="n">ysh_abc</span><span class="o">=</span><span class="n">y_601</span><span class="p">,</span>
                                                     <span class="n">phases</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">3</span><span class="p">]),</span>
@@ -2425,7 +2689,7 @@ unbalanced power flow, obtaining the voltage results depicted bellow.</p>
                                                     <span class="n">frequency</span><span class="o">=</span><span class="mi">60</span><span class="p">)</span>
 <span class="n">grid</span><span class="o">.</span><span class="n">add_overhead_line</span><span class="p">(</span><span class="n">config_601</span><span class="p">)</span>
 
-<span class="n">config_602</span> <span class="o">=</span> <span class="n">gce</span><span class="o">.</span><span class="n">create_known_abc_overhead_template</span><span class="p">(</span><span class="n">name</span><span class="o">=</span><span class="s1">&#39;Config. 602&#39;</span><span class="p">,</span>
+<span class="n">config_602</span> <span class="o">=</span> <span class="n">gce</span><span class="o">.</span><span class="n">create_known_abc_overhead_template</span><span class="p">(</span><span class="n">name</span><span class="o">=</span><span class="s1">'Config. 602'</span><span class="p">,</span>
                                                     <span class="n">z_abc</span><span class="o">=</span><span class="n">z_602</span><span class="p">,</span>
                                                     <span class="n">ysh_abc</span><span class="o">=</span><span class="n">y_602</span><span class="p">,</span>
                                                     <span class="n">phases</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">3</span><span class="p">]),</span>
@@ -2434,7 +2698,7 @@ unbalanced power flow, obtaining the voltage results depicted bellow.</p>
 
 <span class="n">grid</span><span class="o">.</span><span class="n">add_overhead_line</span><span class="p">(</span><span class="n">config_602</span><span class="p">)</span>
 
-<span class="n">config_603</span> <span class="o">=</span> <span class="n">gce</span><span class="o">.</span><span class="n">create_known_abc_overhead_template</span><span class="p">(</span><span class="n">name</span><span class="o">=</span><span class="s1">&#39;Config. 603&#39;</span><span class="p">,</span>
+<span class="n">config_603</span> <span class="o">=</span> <span class="n">gce</span><span class="o">.</span><span class="n">create_known_abc_overhead_template</span><span class="p">(</span><span class="n">name</span><span class="o">=</span><span class="s1">'Config. 603'</span><span class="p">,</span>
                                                     <span class="n">z_abc</span><span class="o">=</span><span class="n">z_603</span><span class="p">,</span>
                                                     <span class="n">ysh_abc</span><span class="o">=</span><span class="n">y_603</span><span class="p">,</span>
                                                     <span class="n">phases</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="mi">2</span><span class="p">,</span> <span class="mi">3</span><span class="p">]),</span>
@@ -2443,7 +2707,7 @@ unbalanced power flow, obtaining the voltage results depicted bellow.</p>
 
 <span class="n">grid</span><span class="o">.</span><span class="n">add_overhead_line</span><span class="p">(</span><span class="n">config_603</span><span class="p">)</span>
 
-<span class="n">config_604</span> <span class="o">=</span> <span class="n">gce</span><span class="o">.</span><span class="n">create_known_abc_overhead_template</span><span class="p">(</span><span class="n">name</span><span class="o">=</span><span class="s1">&#39;Config. 604&#39;</span><span class="p">,</span>
+<span class="n">config_604</span> <span class="o">=</span> <span class="n">gce</span><span class="o">.</span><span class="n">create_known_abc_overhead_template</span><span class="p">(</span><span class="n">name</span><span class="o">=</span><span class="s1">'Config. 604'</span><span class="p">,</span>
                                                     <span class="n">z_abc</span><span class="o">=</span><span class="n">z_604</span><span class="p">,</span>
                                                     <span class="n">ysh_abc</span><span class="o">=</span><span class="n">y_604</span><span class="p">,</span>
                                                     <span class="n">phases</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="mi">1</span><span class="p">,</span> <span class="mi">3</span><span class="p">]),</span>
@@ -2452,7 +2716,7 @@ unbalanced power flow, obtaining the voltage results depicted bellow.</p>
 
 <span class="n">grid</span><span class="o">.</span><span class="n">add_overhead_line</span><span class="p">(</span><span class="n">config_604</span><span class="p">)</span>
 
-<span class="n">config_605</span> <span class="o">=</span> <span class="n">gce</span><span class="o">.</span><span class="n">create_known_abc_overhead_template</span><span class="p">(</span><span class="n">name</span><span class="o">=</span><span class="s1">&#39;Config. 605&#39;</span><span class="p">,</span>
+<span class="n">config_605</span> <span class="o">=</span> <span class="n">gce</span><span class="o">.</span><span class="n">create_known_abc_overhead_template</span><span class="p">(</span><span class="n">name</span><span class="o">=</span><span class="s1">'Config. 605'</span><span class="p">,</span>
                                                     <span class="n">z_abc</span><span class="o">=</span><span class="n">z_605</span><span class="p">,</span>
                                                     <span class="n">ysh_abc</span><span class="o">=</span><span class="n">y_605</span><span class="p">,</span>
                                                     <span class="n">phases</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="mi">3</span><span class="p">]),</span>
@@ -2461,7 +2725,7 @@ unbalanced power flow, obtaining the voltage results depicted bellow.</p>
 
 <span class="n">grid</span><span class="o">.</span><span class="n">add_overhead_line</span><span class="p">(</span><span class="n">config_605</span><span class="p">)</span>
 
-<span class="n">config_606</span> <span class="o">=</span> <span class="n">gce</span><span class="o">.</span><span class="n">create_known_abc_overhead_template</span><span class="p">(</span><span class="n">name</span><span class="o">=</span><span class="s1">&#39;Config. 606&#39;</span><span class="p">,</span>
+<span class="n">config_606</span> <span class="o">=</span> <span class="n">gce</span><span class="o">.</span><span class="n">create_known_abc_overhead_template</span><span class="p">(</span><span class="n">name</span><span class="o">=</span><span class="s1">'Config. 606'</span><span class="p">,</span>
                                                     <span class="n">z_abc</span><span class="o">=</span><span class="n">z_606</span><span class="p">,</span>
                                                     <span class="n">ysh_abc</span><span class="o">=</span><span class="n">y_606</span><span class="p">,</span>
                                                     <span class="n">phases</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">3</span><span class="p">]),</span>
@@ -2470,7 +2734,7 @@ unbalanced power flow, obtaining the voltage results depicted bellow.</p>
 
 <span class="n">grid</span><span class="o">.</span><span class="n">add_overhead_line</span><span class="p">(</span><span class="n">config_606</span><span class="p">)</span>
 
-<span class="n">config_607</span> <span class="o">=</span> <span class="n">gce</span><span class="o">.</span><span class="n">create_known_abc_overhead_template</span><span class="p">(</span><span class="n">name</span><span class="o">=</span><span class="s1">&#39;Config. 607&#39;</span><span class="p">,</span>
+<span class="n">config_607</span> <span class="o">=</span> <span class="n">gce</span><span class="o">.</span><span class="n">create_known_abc_overhead_template</span><span class="p">(</span><span class="n">name</span><span class="o">=</span><span class="s1">'Config. 607'</span><span class="p">,</span>
                                                     <span class="n">z_abc</span><span class="o">=</span><span class="n">z_607</span><span class="p">,</span>
                                                     <span class="n">ysh_abc</span><span class="o">=</span><span class="n">y_607</span><span class="p">,</span>
                                                     <span class="n">phases</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="mi">1</span><span class="p">]),</span>
@@ -2500,7 +2764,7 @@ unbalanced power flow, obtaining the voltage results depicted bellow.</p>
 <span class="n">line_632_633</span><span class="o">.</span><span class="n">apply_template</span><span class="p">(</span><span class="n">config_602</span><span class="p">,</span> <span class="n">grid</span><span class="o">.</span><span class="n">Sbase</span><span class="p">,</span> <span class="n">grid</span><span class="o">.</span><span class="n">fBase</span><span class="p">,</span> <span class="n">logger</span><span class="p">)</span>
 <span class="n">grid</span><span class="o">.</span><span class="n">add_line</span><span class="p">(</span><span class="n">obj</span><span class="o">=</span><span class="n">line_632_633</span><span class="p">)</span>
 
-<span class="n">XFM_1</span> <span class="o">=</span> <span class="n">gce</span><span class="o">.</span><span class="n">Transformer2W</span><span class="p">(</span><span class="n">name</span><span class="o">=</span><span class="s1">&#39;XFM-1&#39;</span><span class="p">,</span>
+<span class="n">XFM_1</span> <span class="o">=</span> <span class="n">gce</span><span class="o">.</span><span class="n">Transformer2W</span><span class="p">(</span><span class="n">name</span><span class="o">=</span><span class="s1">'XFM-1'</span><span class="p">,</span>
                           <span class="n">bus_from</span><span class="o">=</span><span class="n">bus_633</span><span class="p">,</span>
                           <span class="n">bus_to</span><span class="o">=</span><span class="n">bus_634</span><span class="p">,</span>
                           <span class="n">HV</span><span class="o">=</span><span class="mf">4.16</span><span class="p">,</span>
@@ -2562,7 +2826,7 @@ unbalanced power flow, obtaining the voltage results depicted bellow.</p>
 <span class="c1"># ----------------------------------------------------------------------------------------------------------------------</span>
 <span class="c1"># Save the grid</span>
 <span class="c1"># ----------------------------------------------------------------------------------------------------------------------</span>
-<span class="n">gce</span><span class="o">.</span><span class="n">save_file</span><span class="p">(</span><span class="n">grid</span><span class="p">,</span> <span class="s2">&quot;IEEE 13 Node Test Feeder.veragrid&quot;</span><span class="p">)</span>
+<span class="n">gce</span><span class="o">.</span><span class="n">save_file</span><span class="p">(</span><span class="n">grid</span><span class="p">,</span> <span class="s2">"IEEE 13 Node Test Feeder.veragrid"</span><span class="p">)</span>
 </pre></div>
 </div>
 <section id="phase-a">
@@ -2618,6 +2882,55 @@ unbalanced power flow, obtaining the voltage results depicted bellow.</p>
 </section>
 </section>
 </section>
+<section id="upfc-series-shunt-power-flow-model">
+<h2>UPFC Series-Shunt Power Flow Model<a class="headerlink" href="#upfc-series-shunt-power-flow-model" title="Link to this heading"></a></h2>
+<p>A <strong>Unified Power Flow Controller (UPFC)</strong> connected between sending bus <img class="math" src="../_images/math/5b7752c757e0b691a80ab8227eadb8a8389dc58a.svg" alt="f"/> (<code class="docutils literal notranslate"><span class="pre">bus_from</span></code>) and receiving bus <img class="math" src="../_images/math/907a4add6d5db5b7f197f7924f1371b8ac404fe6.svg" alt="t"/> (<code class="docutils literal notranslate"><span class="pre">bus_to</span></code>) couples a <strong>shunt converter</strong> at bus <img class="math" src="../_images/math/5b7752c757e0b691a80ab8227eadb8a8389dc58a.svg" alt="f"/> and a <strong>series converter</strong> (with series impedance <img class="math" src="../_images/math/b0d2010a46e76512b2fd9c64b6e41c1c709b8ba6.svg" alt="Z_s = R + j X"/>) between <img class="math" src="../_images/math/5b7752c757e0b691a80ab8227eadb8a8389dc58a.svg" alt="f"/> and <img class="math" src="../_images/math/907a4add6d5db5b7f197f7924f1371b8ac404fe6.svg" alt="t"/> through a common DC link.</p>
+<section id="nonlinear-ac-dc-power-flow-pfacdcwithnegativepoles">
+<h3>Nonlinear AC/DC Power Flow (<code class="docutils literal notranslate"><span class="pre">PfAcDcWithNegativePoles</span></code>)<a class="headerlink" href="#nonlinear-ac-dc-power-flow-pfacdcwithnegativepoles" title="Link to this heading"></a></h3>
+<p>Active UPFC branches are excluded from the passive <code class="docutils literal notranslate"><span class="pre">Ybus</span></code> admittance matrix and modeled via a precomputed-index, vectorized Power Injection Model:</p>
+<ol class="arabic simple">
+<li><p><strong>Shunt converter at <code class="docutils literal notranslate"><span class="pre">bus_from</span></code> (<img class="math" src="../_images/math/5b7752c757e0b691a80ab8227eadb8a8389dc58a.svg" alt="f"/>)</strong>:</p>
+<ul class="simple">
+<li><p>When <code class="docutils literal notranslate"><span class="pre">Vsh</span> <span class="pre">&gt;</span> <span class="pre">0</span></code> and bus <img class="math" src="../_images/math/5b7752c757e0b691a80ab8227eadb8a8389dc58a.svg" alt="f"/> is not already voltage-controlled (e.g., not a Slack or PV bus), the shunt converter regulates <img class="math" src="../_images/math/efa87cfaa56315ea5705ae450e4fdcdd1ed01a99.svg" alt="|V_f| = V_{\text{sh}}"/> (<code class="docutils literal notranslate"><span class="pre">is_vm_controlled[f]</span> <span class="pre">=</span> <span class="pre">True</span></code>, <code class="docutils literal notranslate"><span class="pre">is_q_controlled[f]</span> <span class="pre">=</span> <span class="pre">False</span></code>).</p></li>
+<li><p>When <code class="docutils literal notranslate"><span class="pre">control_q</span></code> is enabled and the shunt reactive injection <img class="math" src="../_images/math/63a8a539da03b03b27f0f5690b2fe9d6f5c5a73a.svg" alt="Q_{\text{sh}}"/> violates <img class="math" src="../_images/math/984174a4e1240c62dbe16f562f6a287e052f5ef7.svg" alt="[Q_{\text{sh,min}}, Q_{\text{sh,max}}]"/>, <img class="math" src="../_images/math/63a8a539da03b03b27f0f5690b2fe9d6f5c5a73a.svg" alt="Q_{\text{sh}}"/> is clamped to the violated limit and bus <img class="math" src="../_images/math/5b7752c757e0b691a80ab8227eadb8a8389dc58a.svg" alt="f"/> is released back to PQ control.</p></li>
+</ul>
+</li>
+<li><p><strong>Series converter between <code class="docutils literal notranslate"><span class="pre">bus_from</span></code> (<img class="math" src="../_images/math/5b7752c757e0b691a80ab8227eadb8a8389dc58a.svg" alt="f"/>) and <code class="docutils literal notranslate"><span class="pre">bus_to</span></code> (<img class="math" src="../_images/math/907a4add6d5db5b7f197f7924f1371b8ac404fe6.svg" alt="t"/>)</strong>:</p>
+<ul class="simple">
+<li><p>Enforces the receiving-end active and reactive power flow setpoints <img class="math" src="../_images/math/916016c4d718bcb442df52012833f6af6dcf0fa9.svg" alt="P_{\text{fset}}, Q_{\text{fset}}"/>:
+$<img class="math" src="../_images/math/3ca979407856228f6ffa94658432e646468f504e.svg" alt="S_t = -(P_{\text{fset}} + j Q_{\text{fset}})"/>$</p></li>
+<li><p>The series branch current is <img class="math" src="../_images/math/934aef694677c3d491823943efa204d6e555b7e3.svg" alt="\bar{I}_s = \left(\frac{P_{\text{fset}} + j Q_{\text{fset}}}{\bar{V}_t}\right)^*"/>, giving series resistive losses <img class="math" src="../_images/math/907de450c2f9477f85fba710c8a939000d3657f8.svg" alt="P_{\text{loss,se}} = |\bar{I}_s|^2 R"/>.</p></li>
+<li><p>By DC-link active power balance (with lossless shunt converter), the active power drawn from <code class="docutils literal notranslate"><span class="pre">bus_from</span></code> is:
+$<img class="math" src="../_images/math/6278f020e0d15359be1d6a89915dd2afa77d6920.svg" alt="P_f = P_{\text{fset}} + |\bar{I}_s|^2 R = P_{\text{fset}} + \frac{P_{\text{fset}}^2 + Q_{\text{fset}}^2}{V_{m,t}^2} R"/><img class="math" src="../_images/math/d1d63866b9989d96e3124d2c28527de15e18de45.svg" alt="with analytic Jacobian sensitivity"/>\frac{\partial P_f}{\partial V_{m,t}} = -2 R \frac{P_{\text{fset}}^2 + Q_{\text{fset}}^2}{V_{m,t}^3}$.</p></li>
+<li><p>After convergence, if <code class="docutils literal notranslate"><span class="pre">Vcr_max</span> <span class="pre">&lt;</span> <span class="pre">9999.0</span></code>, the required series voltage magnitude <img class="math" src="../_images/math/2b9716ff63421b071246e17d2767a8aed15cc93b.svg" alt="|\bar{V}_{cr}| = |\bar{V}_t - \bar{V}_f + (R + j X)\bar{I}_s|"/> is checked against <code class="docutils literal notranslate"><span class="pre">Vcr_max</span></code>.</p></li>
+</ul>
+</li>
+</ol>
+</section>
+<section id="linear-power-flow-ptdf-linear-opf-and-pss-e-mapping">
+<h3>Linear Power Flow, PTDF, Linear OPF, and PSS/E Mapping<a class="headerlink" href="#linear-power-flow-ptdf-linear-opf-and-pss-e-mapping" title="Link to this heading"></a></h3>
+<ul class="simple">
+<li><p><strong>Linear (DC) power flow (<code class="docutils literal notranslate"><span class="pre">acdc_lin_pf</span></code>)</strong>: Active UPFCs are excluded from the passive <img class="math" src="../_images/math/1af07fc0ffb56265323d3976700cc034223eb2e8.svg" alt="1/X"/> susceptances, inject <img class="math" src="../_images/math/67c85d46954364444940ee036a1532ac1dd61ed8.svg" alt="\pm P_{\text{fset}}"/> at <img class="math" src="../_images/math/5b7752c757e0b691a80ab8227eadb8a8389dc58a.svg" alt="f"/> and <img class="math" src="../_images/math/907a4add6d5db5b7f197f7924f1371b8ac404fe6.svg" alt="t"/>, and report <img class="math" src="../_images/math/765116d7ccfad4436ee90b37e0128ee57a15991f.svg" alt="P_f = P_{\text{fset}}"/>.</p></li>
+<li><p><strong>Linear Analysis (PTDF)</strong>: Islands with active UPFCs use <code class="docutils literal notranslate"><span class="pre">make_acdc_ptdf</span></code> with zero <code class="docutils literal notranslate"><span class="pre">Af</span></code> sensitivity on UPFC branches.</p></li>
+<li><p><strong>Linear OPF / NTC</strong>: Active UPFCs are modeled as dispatchable branch flow variables bounded by <img class="math" src="../_images/math/0c74092fccd4a0c8c6ef6ccc1864684f377c9c5b.svg" alt="[-\text{rate}, +\text{rate}]"/>.</p></li>
+<li><p><strong>Time-series profiles</strong>: <code class="docutils literal notranslate"><span class="pre">Vsh_prof</span></code>, <code class="docutils literal notranslate"><span class="pre">Pfset_prof</span></code>, and <code class="docutils literal notranslate"><span class="pre">Qfset_prof</span></code> are supported via <code class="docutils literal notranslate"><span class="pre">get_vset_at</span></code>, <code class="docutils literal notranslate"><span class="pre">get_Pset_at</span></code>, and <code class="docutils literal notranslate"><span class="pre">get_Qset_at</span></code>.</p></li>
+<li><p><strong>PSS/E <code class="docutils literal notranslate"><span class="pre">.raw</span></code> FACTS</strong>: <code class="docutils literal notranslate"><span class="pre">VSET</span></code> maps to <code class="docutils literal notranslate"><span class="pre">Vsh</span></code>, <code class="docutils literal notranslate"><span class="pre">PDES</span></code>/<code class="docutils literal notranslate"><span class="pre">QDES</span></code> map to <code class="docutils literal notranslate"><span class="pre">Pfset</span></code>/<code class="docutils literal notranslate"><span class="pre">Qfset</span></code>, <code class="docutils literal notranslate"><span class="pre">IMX</span></code> maps to <code class="docutils literal notranslate"><span class="pre">rate</span></code>, <code class="docutils literal notranslate"><span class="pre">SHMX</span></code> maps to <code class="docutils literal notranslate"><span class="pre">Qsh_max</span></code>/<code class="docutils literal notranslate"><span class="pre">Qsh_min</span></code>, and <code class="docutils literal notranslate"><span class="pre">VSMX</span></code> maps to <code class="docutils literal notranslate"><span class="pre">Vcr_max</span></code>.</p></li>
+</ul>
+</section>
+</section>
+<hr class="docutils" />
+<section id="other-facts-devices-in-power-flow">
+<h2>Other FACTS Devices in Power Flow<a class="headerlink" href="#other-facts-devices-in-power-flow" title="Link to this heading"></a></h2>
+<p>In addition to <code class="docutils literal notranslate"><span class="pre">UPFC</span></code>, <code class="docutils literal notranslate"><span class="pre">PfAcDcWithNegativePoles</span></code> and the linear/OPF solvers support:</p>
+<ul class="simple">
+<li><p><strong><code class="docutils literal notranslate"><span class="pre">STATCOM</span></code></strong>: Regulates bus voltage <img class="math" src="../_images/math/5836a9288e3dca3271926fbe945dd18d8131eb6a.svg" alt="|V_i| = V_{\text{set}}"/> with <img class="math" src="../_images/math/036001c78514c5de2ab5c899cb2b005a905ba3a5.svg" alt="P = 0"/> and reactive limits <img class="math" src="../_images/math/20c7a8aa44666cdab4d0da8a35d50b2f76024e1c.svg" alt="[Q_{\min}, Q_{\max}]"/> (clamping to PQ on limit violation), or injects fixed <img class="math" src="../_images/math/2e71d9fbab5ebdfb4ea9b30c263cd970040e2881.svg" alt="Q_{\text{set}}"/> when uncontrolled.</p></li>
+<li><p><strong><code class="docutils literal notranslate"><span class="pre">SVC</span></code></strong>: Regulates bus voltage <img class="math" src="../_images/math/5836a9288e3dca3271926fbe945dd18d8131eb6a.svg" alt="|V_i| = V_{\text{set}}"/> or Q–V droop <img class="math" src="../_images/math/249438f6873d83f990956e7c227f520cef3a0b7f.svg" alt="B = B_{\text{set}} + \text{droop}\,(V_{\text{set}} - |V_i|)"/> within <img class="math" src="../_images/math/8d64396293642dcce5170c89c584f3452c9ae71d.svg" alt="[B_{\min}, B_{\max}]"/> (clamping to fixed admittance <img class="math" src="../_images/math/b79250206c61e1cb829781bb64b5613f809c4766.svg" alt="j B_{\lim} |V_i|^2"/> when limits are reached).</p></li>
+<li><p><strong><code class="docutils literal notranslate"><span class="pre">SynchronousCompensator</span></code></strong>: Same steady-state PV/PQ reactive control as <code class="docutils literal notranslate"><span class="pre">STATCOM</span></code> (<img class="math" src="../_images/math/036001c78514c5de2ab5c899cb2b005a905ba3a5.svg" alt="P = 0"/>, <img class="math" src="../_images/math/44a3eada8c2722fe4e5abd7eb7d27bb59ca8647e.svg" alt="Q \in [Q_{\min}, Q_{\max}]"/>), plus sequence impedances (<img class="math" src="../_images/math/b08ac6612d19293598adad1c6b609e6936f0a4f3.svg" alt="Z_1, Z_2, Z_0"/>) and inertia <img class="math" src="../_images/math/cb5de54f699cf4b3c7c1a3e87313d11d536c0d88.svg" alt="H"/> for short-circuit and dynamic studies.</p></li>
+<li><p><strong><code class="docutils literal notranslate"><span class="pre">TCSC</span></code></strong>: Adjusts series reactance <img class="math" src="../_images/math/5466a505ab452f04a5de62be7b6828393feeca7c.svg" alt="X_{\text{eff}} \in [X_{\min}, X_{\max}]"/> to regulate <img class="math" src="../_images/math/765116d7ccfad4436ee90b37e0128ee57a15991f.svg" alt="P_f = P_{\text{fset}}"/> (<code class="docutils literal notranslate"><span class="pre">ActivePower</span></code> mode), or operates at fixed <img class="math" src="../_images/math/4192866f26f0930d531447c274651e2d86bd498a.svg" alt="R + jX"/> (<code class="docutils literal notranslate"><span class="pre">Reactance</span></code> mode).</p></li>
+<li><p><strong><code class="docutils literal notranslate"><span class="pre">SSSC</span></code></strong>: Injects lossless series quadrature voltage <img class="math" src="../_images/math/33c0f243babd87416c52b9702d59ff038a4c21d0.svg" alt="\bar{V}_{cr} \perp \bar{I}"/> (<img class="math" src="../_images/math/683e2b68afd339811eb2601c384c6e206de559cc.svg" alt="|\bar{V}_{cr}| \le V_{cr,\max}"/>) to regulate <img class="math" src="../_images/math/765116d7ccfad4436ee90b37e0128ee57a15991f.svg" alt="P_f = P_{\text{fset}}"/> (<code class="docutils literal notranslate"><span class="pre">ActivePower</span></code> mode), or fixes <img class="math" src="../_images/math/c70a7e722b0880d45d9ab1057b25a0e0c9719416.svg" alt="\bar{V}_{cr} = V_{cr,\text{mag}}\angle V_{cr,\text{angle}}"/> (<code class="docutils literal notranslate"><span class="pre">SeriesVoltage</span></code> mode).</p></li>
+<li><p><strong><code class="docutils literal notranslate"><span class="pre">IPFC</span></code></strong>: Couples multiple series VSCs on a shared DC link (<img class="math" src="../_images/math/a8e39e997d0f4ef0cfd481e8c21809ed4ead0a76.svg" alt="\sum P_{\text{inj},k} = 0"/>): the master converter regulates <img class="math" src="../_images/math/7396094d6e0664909d1fa496a2654c4f737fd356.svg" alt="(P_{f,\text{set}}, Q_{f,\text{set}})"/> while slave converters regulate <img class="math" src="../_images/math/af87d51fde061eff3407d0ed7eca5ca1ce16f749.svg" alt="P_{f,\text{set}}"/> and balance the DC link (<code class="docutils literal notranslate"><span class="pre">PowerFlow</span></code> mode), or each injects fixed <img class="math" src="../_images/math/71e669f9b659e1003c6292e645dcd71124b57ae3.svg" alt="\bar{V}_{cr}"/> (<code class="docutils literal notranslate"><span class="pre">SeriesVoltage</span></code> mode).</p></li>
+</ul>
+</section>
 </section>
 
 
@@ -2625,7 +2938,7 @@ unbalanced power flow, obtaining the voltage results depicted bellow.</p>
           </div>
           <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
         <a href="procedural_grid.html" class="btn btn-neutral float-left" title="🕸️ Procedural Grid Expansion" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
-        <a href="linear_analysis.html" class="btn btn-neutral float-right" title="📏 Linear analysis" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+        <a href="harmonics.html" class="btn btn-neutral float-right" title="🌊 Three-phase harmonics" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
     </div>
 
   <hr/>

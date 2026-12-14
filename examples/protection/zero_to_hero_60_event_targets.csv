@@ -1,0 +1,9 @@
+case,case_id,event,target
+B10 phase A-ground permanent,d8e2733e1926404f95edd811768e0831,1,phase time
+B10 phase A-ground permanent,d8e2733e1926404f95edd811768e0831,1,ground time
+C10 phase A-ground permanent,27804be5450a43b5b75dda39c7f68130,1,phase time
+C10 phase A-ground permanent,27804be5450a43b5b75dda39c7f68130,1,ground time
+T29 three-phase permanent,cbe455ac176a40d799d255e55dba2b94,1,phase time
+T29 three-phase permanent,cbe455ac176a40d799d255e55dba2b94,2,phase time
+"B10 temporary, clears at 0.30 s",80e04eeccb254d02a2655ac93e5b6979,1,phase time
+"B10 temporary, clears at 0.30 s",80e04eeccb254d02a2655ac93e5b6979,1,ground time

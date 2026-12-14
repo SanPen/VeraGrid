@@ -6,7 +6,7 @@
   <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>📏 Linear analysis &mdash; VeraGrid 6.7.13 documentation</title>
+  <title>📏 Linear analysis &mdash; VeraGrid 7.0.0 documentation</title>
       <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=b86133f3" />
       <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=9edc463e" />
       <link rel="stylesheet" type="text/css" href="../_static/graphviz.css?v=4ae1632d" />
@@ -15,14 +15,14 @@
   
       <script src="../_static/jquery.js?v=5d32c60e"></script>
       <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
-      <script src="../_static/documentation_options.js?v=16fbabd8"></script>
+      <script src="../_static/documentation_options.js?v=efe5be6f"></script>
       <script src="../_static/doctools.js?v=fd6eb6e6"></script>
       <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../_static/js/theme.js"></script>
     <link rel="index" title="Index" href="../genindex.html" />
     <link rel="search" title="Search" href="../search.html" />
     <link rel="next" title="🏁 Optimal power flow" href="optimal_power_flow.html" />
-    <link rel="prev" title="🔥 Power flow" href="power_flow.html" /> 
+    <link rel="prev" title="🌊 Three-phase harmonics" href="harmonics.html" /> 
 </head>
 
 <body class="wy-body-for-nav"> 
@@ -51,6 +51,7 @@
 <li class="toctree-l1"><a class="reference internal" href="grid_analysis.html">🔎 Grid analysis</a></li>
 <li class="toctree-l1"><a class="reference internal" href="structure.html">🌁 Structure of VeraGrid</a></li>
 <li class="toctree-l1"><a class="reference internal" href="modelling.html">📐 Grid Modelling</a></li>
+<li class="toctree-l1"><a class="reference internal" href="device_relationships.html">🌟 Device Relationship Graph</a></li>
 <li class="toctree-l1"><a class="reference internal" href="model_debugging.html">🪲 Model debugging</a></li>
 <li class="toctree-l1"><a class="reference internal" href="file_operations.html">💾 File loading and saving</a></li>
 <li class="toctree-l1"><a class="reference internal" href="topology.html">🌵 Topology</a></li>
@@ -58,7 +59,26 @@
 <li class="toctree-l1"><a class="reference internal" href="grid_reduction.html">👾 Grid Reduction</a></li>
 <li class="toctree-l1"><a class="reference internal" href="procedural_grid.html">🕸️ Procedural Grid Expansion</a></li>
 <li class="toctree-l1"><a class="reference internal" href="power_flow.html">🔥 Power flow</a></li>
+<li class="toctree-l1"><a class="reference internal" href="harmonics.html">🌊 Three-phase harmonics</a></li>
 <li class="toctree-l1 current"><a class="current reference internal" href="#">📏 Linear analysis</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="#zero-to-hero-guide-linear-analysis">0. Zero-to-Hero Guide: Linear Analysis</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#academic-physical-foundations">0.1 Academic &amp; Physical Foundations</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#level-1-why-linear-sensitivity-factors-replace-repeated-ac-solves">Level 1 — Why Linear Sensitivity Factors Replace Repeated AC Solves</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#level-2-lossless-dc-network-equations-single-reference-ptdf">Level 2 — Lossless DC Network Equations &amp; Single-Reference PTDF</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#level-3-distributed-slack-line-outage-distribution-factors-lodf">Level 3 — Distributed Slack &amp; Line Outage Distribution Factors (LODF)</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#level-4-nodal-balance-check-sparsification-options">Level 4 — Nodal Balance Check &amp; Sparsification Options</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#level-5-interpretation-common-pitfalls">Level 5 — Interpretation &amp; Common Pitfalls</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="#step-by-step-practical-guide">0.2 Step-by-Step Practical Guide</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#step-1-checklist-of-required-grid-elements">Step 1 — Checklist of Required Grid Elements</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#step-2-path-a-running-linear-analysis-via-the-veragrid-gui">Step 2 — Path A: Running Linear Analysis via the VeraGrid GUI</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#step-3-path-b-complete-python-api-workflow">Step 3 — Path B: Complete Python API Workflow</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#step-4-interpreting-linear-analysis-results">Step 4 — Interpreting Linear Analysis Results</a></li>
+</ul>
+</li>
+</ul>
+</li>
 <li class="toctree-l2"><a class="reference internal" href="#interpretation-notes">Interpretation Notes</a></li>
 <li class="toctree-l2"><a class="reference internal" href="#options">Options</a></li>
 <li class="toctree-l2"><a class="reference internal" href="#theory">Theory</a><ul>
@@ -94,7 +114,10 @@
 </ul>
 </li>
 <li class="toctree-l1"><a class="reference internal" href="optimal_power_flow.html">🏁 Optimal power flow</a></li>
+<li class="toctree-l1"><a class="reference internal" href="sddp.html">💧🔋 Stochastic Dual Dynamic Programming (SDDP)</a></li>
 <li class="toctree-l1"><a class="reference internal" href="short_circuit.html">⚡ Short-Circuit</a></li>
+<li class="toctree-l1"><a class="reference internal" href="protection_coordination.html">🛡️ Protection Coordination</a></li>
+<li class="toctree-l1"><a class="reference internal" href="protection_sequence.html">⚡ Protection Operation Sequences</a></li>
 <li class="toctree-l1"><a class="reference internal" href="stochastic_power_flow.html">🎲 Stochastic power flow</a></li>
 <li class="toctree-l1"><a class="reference internal" href="continuation_power_flow.html">➿ Continuation power flow</a></li>
 <li class="toctree-l1"><a class="reference internal" href="sigma_analysis.html">🌘 Sigma analysis</a></li>
@@ -112,7 +135,7 @@
 <li class="toctree-l1"><a class="reference internal" href="plugins.html">🧩 Plugins</a></li>
 <li class="toctree-l1"><a class="reference internal" href="license.html">📜 License</a></li>
 <li class="toctree-l1"><a class="reference internal" href="data_models.html">Data Models</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../rst_source/api/auto/modules.html">VeraGrid</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../rst_source/api/auto/modules.html">VeraGridEngine</a></li>
 </ul>
 
         </div>
@@ -156,6 +179,132 @@ contingency analysis, time-series approximations, and transfer sensitivity calcu
 <p>These factors describe how injections or outages propagate through branch flows.</p>
 <p>It is not intended to replace the non-linear power flow in all situations.
 Its main value is speed and interpretability.</p>
+<hr class="docutils" />
+<section id="zero-to-hero-guide-linear-analysis">
+<h2>0. Zero-to-Hero Guide: Linear Analysis<a class="headerlink" href="#zero-to-hero-guide-linear-analysis" title="Link to this heading"></a></h2>
+<p>This section takes you from the physical assumptions of the lossless DC network model to computing Power Transfer Distribution Factors (<strong>PTDF</strong>), Line Outage Distribution Factors (<strong>LODF</strong>), and fast linear time-series screenings in VeraGrid.</p>
+<section id="academic-physical-foundations">
+<h3>0.1 Academic &amp; Physical Foundations<a class="headerlink" href="#academic-physical-foundations" title="Link to this heading"></a></h3>
+<section id="level-1-why-linear-sensitivity-factors-replace-repeated-ac-solves">
+<h4>Level 1 — Why Linear Sensitivity Factors Replace Repeated AC Solves<a class="headerlink" href="#level-1-why-linear-sensitivity-factors-replace-repeated-ac-solves" title="Link to this heading"></a></h4>
+<p>Solving full non-linear AC power flow for thousands of hourly snapshots or <img class="math" src="../_images/math/f91e7f01955f0d20f5986c6d91696e7f446f669b.svg" alt="N-1"/> branch contingencies can be computationally expensive. Linear analysis replaces the non-linear AC equations with constant sensitivity matrices (<strong>PTDF</strong> and <strong>LODF</strong>) derived once per topology. Branch active-power flows and post-outage flow redistributions then reduce to fast matrix-vector products, making linear analysis ideal for transfer sensitivity studies, contingency screening, and multi-year time-series trend evaluation.</p>
+</section>
+<section id="level-2-lossless-dc-network-equations-single-reference-ptdf">
+<h4>Level 2 — Lossless DC Network Equations &amp; Single-Reference PTDF<a class="headerlink" href="#level-2-lossless-dc-network-equations-single-reference-ptdf" title="Link to this heading"></a></h4>
+<p>Assuming flat voltage magnitudes (<img class="math" src="../_images/math/91bbb07770ed07d8c1a83d93906014bfb5a4a865.svg" alt="|V_i| \approx 1\text{ p.u.}"/>), lossless branches (<img class="math" src="../_images/math/304311ed61d4eb1c01e4aea50547b471ae255e78.svg" alt="R \ll X"/>), and small angle differences (<img class="math" src="../_images/math/1570ae1d66f76a9ea4b06683658c08a30f10ef0f.svg" alt="\sin \theta_{ij} \approx \theta_{ij}"/>), each connected island is described by its branch-bus incidence matrix <img class="math" src="../_images/math/e8818e2646bc4122c92ff44425d6e5cdf9df4da9.svg" alt="A \in \mathbb{R}^{m \times n}"/> and branch susceptance weights <img class="math" src="../_images/math/6609398f5ca5e2c5a8ae51b025a65e0e6d2d40c9.svg" alt="b \in \mathbb{R}^m"/> (including transformer tap effects in VeraGrid’s numerical matrices):</p>
+<div class="math">
+<p><img src="../_images/math/1d731da6a1a249acb92a9d90d1db29cbf9f40a2a.svg" alt="P_f = B_f \theta, \qquad P = A^\top P_f = B_{\text{bus}} \theta, \qquad B_f = \operatorname{diag}(b) A, \qquad B_{\text{bus}} = A^\top \operatorname{diag}(b) A"/></p>
+</div><p>Because <img class="math" src="../_images/math/ad9b08a88fae0a6182b4bc637f44c3ea7fd05241.svg" alt="B_{\text{bus}}"/> is singular for a connected lossless island, one reference bus <img class="math" src="../_images/math/106b04b320e75010b1d8029e59244f234f75e6f9.svg" alt="s"/> is fixed and the non-reference set <img class="math" src="../_images/math/5200df1884a015d5092e8b6e49edf9c55f6629be.svg" alt="\mathcal{N}"/> is inverted to form the single-reference PTDF <img class="math" src="../_images/math/fe034d7c1fab43f247312ae1dbacd7b5ee781ea4.svg" alt="H^{(0)} \in \mathbb{R}^{m \times n}"/>:</p>
+<div class="math">
+<p><img src="../_images/math/998990c64e09c8e56c7556e6fe1202ef876e45ca.svg" alt="H^{(0)}_{:, \mathcal{N}} = B_{f, :, \mathcal{N}} B_{\mathrm{bus}, \mathcal{N}\mathcal{N}}^{-1}, \qquad H^{(0)}_{:, s} = 0, \qquad P_f = H^{(0)} P"/></p>
+</div><p>Entry <img class="math" src="../_images/math/3bd1d857afda244026d3d1ce39164d2737f4b9a3.svg" alt="H_{k,j}^{(0)}"/> gives the fraction of a unit active-power injection at bus <img class="math" src="../_images/math/e3fc28292267f066fee7718c64f4bbfece521f24.svg" alt="j"/> (withdrawn at reference bus <img class="math" src="../_images/math/106b04b320e75010b1d8029e59244f234f75e6f9.svg" alt="s"/>) that flows through branch <img class="math" src="../_images/math/9630132210b904754c9ab272b61cb527d12263ca.svg" alt="k"/>.</p>
+</section>
+<section id="level-3-distributed-slack-line-outage-distribution-factors-lodf">
+<h4>Level 3 — Distributed Slack &amp; Line Outage Distribution Factors (LODF)<a class="headerlink" href="#level-3-distributed-slack-line-outage-distribution-factors-lodf" title="Link to this heading"></a></h4>
+<p>In real grids, an active-power mismatch <img class="math" src="../_images/math/376a4046bb4ed3f7a7258a6ef0a359b23f865d5a.svg" alt="\Delta P = \mathbf{1}^\top P"/> (or loss difference from an AC base case) is not absorbed by a single bus. When <code class="docutils literal notranslate"><span class="pre">distribute_slack=True</span></code> in <code class="docutils literal notranslate"><span class="pre">LinearAnalysisOptions</span></code>, VeraGrid distributes balancing power uniformly across the regulating <strong>PV</strong> (<code class="docutils literal notranslate"><span class="pre">bus_type</span> <span class="pre">==</span> <span class="pre">2</span></code>) and <strong>Slack</strong> (<code class="docutils literal notranslate"><span class="pre">bus_type</span> <span class="pre">==</span> <span class="pre">3</span></code>) buses <img class="math" src="../_images/math/6dcb07d85c521a57d23e5281206d5de945f43b92.svg" alt="\mathcal{G}"/> (never PQ buses, and never across disconnected islands) via the transaction matrix <img class="math" src="../_images/math/0fcab9067b50b87e868c4fd70f213a086addb964.svg" alt="D"/>:</p>
+<div class="math">
+<p><img src="../_images/math/4fa77b2be8b8fe486946851bf123c13319c54997.svg" alt="w_i = \begin{cases} \dfrac{1}{|\mathcal{G}|}, &amp; i \in \mathcal{G} \\ 0, &amp; i \notin \mathcal{G} \end{cases}, \qquad D = I - w \mathbf{1}^\top, \qquad H = H^{(0)} D, \qquad P_f = H P = H^{(0)} P^{\mathrm{eff}}"/></p>
+</div><p>From the branch-to-branch PTDFs, VeraGrid computes the <strong>LODF</strong> matrix, which gives the fraction of an outaged branch <img class="math" src="../_images/math/bfd74f09749ef7fb6d498c407ff2c57d9523e958.svg" alt="\ell"/>’s pre-contingency flow that redistributes onto each remaining branch <img class="math" src="../_images/math/9630132210b904754c9ab272b61cb527d12263ca.svg" alt="k"/>:</p>
+<div class="math">
+<p><img src="../_images/math/1c2402eb07ac12b0a97717dd347a4d1119428170.svg" alt="\Delta P_{f, k} = \text{LODF}_{k, \ell} \, P_{f, \ell}^{\text{pre}}, \qquad P_{f, k}^{\text{post}} = P_{f, k}^{\text{pre}} + \text{LODF}_{k, \ell} \, P_{f, \ell}^{\text{pre}}"/></p>
+</div><p>Using <code class="docutils literal notranslate"><span class="pre">PTDF</span></code> and <code class="docutils literal notranslate"><span class="pre">LODF</span></code> together, VeraGrid can evaluate thousands of time steps (<code class="docutils literal notranslate"><span class="pre">LinearAnalysisTimeSeriesDriver</span></code>) and <img class="math" src="../_images/math/f91e7f01955f0d20f5986c6d91696e7f446f669b.svg" alt="N-1"/> contingencies without factorizing <img class="math" src="../_images/math/ad9b08a88fae0a6182b4bc637f44c3ea7fd05241.svg" alt="B_{\text{bus}}"/> at every step.</p>
+</section>
+<section id="level-4-nodal-balance-check-sparsification-options">
+<h4>Level 4 — Nodal Balance Check &amp; Sparsification Options<a class="headerlink" href="#level-4-nodal-balance-check-sparsification-options" title="Link to this heading"></a></h4>
+<p><code class="docutils literal notranslate"><span class="pre">LinearAnalysisOptions</span></code> exposes <code class="docutils literal notranslate"><span class="pre">distribute_slack</span></code>, <code class="docutils literal notranslate"><span class="pre">correct_values</span></code> (internal out-of-range corrections), <code class="docutils literal notranslate"><span class="pre">ptdf_threshold</span></code>, and <code class="docutils literal notranslate"><span class="pre">lodf_threshold</span></code> (zeroing small sensitivities for sparse storage and speed). When verifying Kirchhoff balance on the solved flows, compare branch-flow divergence <img class="math" src="../_images/math/f33a4e15ae9a98b1019f3ff0bc63ced32206b22c.svg" alt="\operatorname{div}(P_f) = A^\top P_f"/> against the slack-adjusted effective injection <img class="math" src="../_images/math/3bb3789bcdb9546de2c61dab42d7bbd314d3d5a4.svg" alt="P^{\text{eff}}"/>:</p>
+<div class="math">
+<p><img src="../_images/math/44d1d016e8161db008091bfdbc2d5b6fa707fe87.svg" alt="A^\top P_f - P^{\text{eff}} \approx 0, \qquad P^{\text{eff}} = \begin{cases} D P, &amp; \text{if } \texttt{distribute\_slack=True} \\ P - w^{\text{slack}}(\mathbf{1}^\top P), &amp; \text{if } \texttt{distribute\_slack=False} \end{cases}"/></p>
+</div></section>
+<section id="level-5-interpretation-common-pitfalls">
+<h4>Level 5 — Interpretation &amp; Common Pitfalls<a class="headerlink" href="#level-5-interpretation-common-pitfalls" title="Link to this heading"></a></h4>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head text-left"><p>Pitfall / Symptom</p></th>
+<th class="head text-left"><p>Root Cause</p></th>
+<th class="head text-left"><p>Fix in VeraGrid</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td class="text-left"><p><strong>Kirchhoff check <img class="math" src="../_images/math/0050e850124ed83c2381224821d811c2670f3b1c.svg" alt="A^\top P_f - P \ne 0"/></strong></p></td>
+<td class="text-left"><p>Raw <img class="math" src="../_images/math/c2aa3dff9bffb099e9dff196fd36aed56ec16baf.svg" alt="P"/> has non-zero sum (e.g., AC losses)</p></td>
+<td class="text-left"><p>Compare <img class="math" src="../_images/math/cd9223ab98018492a11be608babebb826ef3074e.svg" alt="A^\top P_f"/> against <img class="math" src="../_images/math/43bed0cbc84a450a9f41b48f07438e05aad7ecc1.svg" alt="P^{\text{eff}} = D P"/> (or <img class="math" src="../_images/math/3326d9ba043c77b66645733ebc41fc964510a496.svg" alt="P - w^{\text{slack}}\mathbf{1}^\top P"/>), not raw <img class="math" src="../_images/math/c2aa3dff9bffb099e9dff196fd36aed56ec16baf.svg" alt="P"/>.</p></td>
+</tr>
+<tr class="row-odd"><td class="text-left"><p><strong>Linear overloads miss AC voltage/reactive limits</strong></p></td>
+<td class="text-left"><p>Lossless DC model ignores <img class="math" src="../_images/math/90cab5ae70bdb6e45756490226ba488f522c4c4e.svg" alt="Q"/>, $</p></td>
+<td class="text-left"><p>V</p></td>
+</tr>
+<tr class="row-even"><td class="text-left"><p><strong>Zero or missing small PTDF/LODF entries</strong></p></td>
+<td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">ptdf_threshold</span></code> / <code class="docutils literal notranslate"><span class="pre">lodf_threshold</span></code> pruned them</p></td>
+<td class="text-left"><p>Lower the threshold options if exact small-sensitivity tails are needed.</p></td>
+</tr>
+<tr class="row-odd"><td class="text-left"><p><strong>Islanding / singular outage in LODF</strong></p></td>
+<td class="text-left"><p>Outaging a radial branch splits the island</p></td>
+<td class="text-left"><p>Check <code class="docutils literal notranslate"><span class="pre">LODF</span></code> diagonal/off-diagonal values; radial outages cannot redistribute flow across a cutset.</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+</section>
+<hr class="docutils" />
+<section id="step-by-step-practical-guide">
+<h3>0.2 Step-by-Step Practical Guide<a class="headerlink" href="#step-by-step-practical-guide" title="Link to this heading"></a></h3>
+<section id="step-1-checklist-of-required-grid-elements">
+<h4>Step 1 — Checklist of Required Grid Elements<a class="headerlink" href="#step-1-checklist-of-required-grid-elements" title="Link to this heading"></a></h4>
+<p>Before running linear analysis, ensure your <code class="docutils literal notranslate"><span class="pre">MultiCircuit</span></code> contains:</p>
+<ol class="arabic simple">
+<li><p><strong>Connected Island(s) with Reference</strong>: At least one <strong>Slack</strong> bus (and <strong>PV</strong> buses if using <code class="docutils literal notranslate"><span class="pre">distribute_slack=True</span></code>) per connected island.</p></li>
+<li><p><strong>Active Power Injections (<img class="math" src="../_images/math/c2aa3dff9bffb099e9dff196fd36aed56ec16baf.svg" alt="P"/>)</strong>: Loads and generators with active-power schedules (<img class="math" src="../_images/math/c2aa3dff9bffb099e9dff196fd36aed56ec16baf.svg" alt="P"/>); reactive power <img class="math" src="../_images/math/90cab5ae70bdb6e45756490226ba488f522c4c4e.svg" alt="Q"/> is ignored.</p></li>
+<li><p><strong>Branch Impedances &amp; Ratings</strong>: Series reactances (<img class="math" src="../_images/math/ed38fa24f1c94891bd312012aab3f6673be3eb83.svg" alt="X"/>) so <img class="math" src="../_images/math/e29c6d9c0b0b05acbb817df27409bc0da9f6abb3.svg" alt="b_k \ne 0"/>, plus branch thermal ratings for <code class="docutils literal notranslate"><span class="pre">loading</span></code> calculations.</p></li>
+<li><p><strong>Time Profile (for Time-Series)</strong>: A <code class="docutils literal notranslate"><span class="pre">time_profile</span></code> on the <code class="docutils literal notranslate"><span class="pre">MultiCircuit</span></code> when running <code class="docutils literal notranslate"><span class="pre">LinearAnalysisTimeSeriesDriver</span></code>.</p></li>
+</ol>
+</section>
+<section id="step-2-path-a-running-linear-analysis-via-the-veragrid-gui">
+<h4>Step 2 — Path A: Running Linear Analysis via the VeraGrid GUI<a class="headerlink" href="#step-2-path-a-running-linear-analysis-via-the-veragrid-gui" title="Link to this heading"></a></h4>
+<ol class="arabic simple">
+<li><p><strong>Configure Settings</strong>: Open the <strong>Linear analysis</strong> / <strong>Power flow</strong> settings page to set <code class="docutils literal notranslate"><span class="pre">distribute_slack</span></code>, <code class="docutils literal notranslate"><span class="pre">correct_values</span></code>, <code class="docutils literal notranslate"><span class="pre">ptdf_threshold</span></code>, and <code class="docutils literal notranslate"><span class="pre">lodf_threshold</span></code>.</p></li>
+<li><p><strong>Run Simulation</strong>: Launch <strong>Linear analysis</strong> (snapshot) or <strong>Linear analysis time series</strong> from the main toolbar.</p></li>
+<li><p><strong>Inspect Results</strong>: View branch active flows (<code class="docutils literal notranslate"><span class="pre">Pf</span></code>), branch <code class="docutils literal notranslate"><span class="pre">loading</span></code>, modified bus injections (<code class="docutils literal notranslate"><span class="pre">Pbus</span></code>), and the <strong>PTDF</strong> / <strong>LODF</strong> sensitivity tables in the results panel.</p></li>
+</ol>
+</section>
+<section id="step-3-path-b-complete-python-api-workflow">
+<h4>Step 3 — Path B: Complete Python API Workflow<a class="headerlink" href="#step-3-path-b-complete-python-api-workflow" title="Link to this heading"></a></h4>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">VeraGridEngine</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">gce</span>
+
+<span class="c1"># 1. Load grid</span>
+<span class="n">grid</span> <span class="o">=</span> <span class="n">gce</span><span class="o">.</span><span class="n">open_file</span><span class="p">(</span><span class="s2">"path/to/IEEE 5 Bus.xlsx"</span><span class="p">)</span>
+
+<span class="c1"># 2. Quick one-liner for snapshot linear power flow</span>
+<span class="n">quick_res</span> <span class="o">=</span> <span class="n">gce</span><span class="o">.</span><span class="n">linear_power_flow</span><span class="p">(</span><span class="n">grid</span><span class="o">=</span><span class="n">grid</span><span class="p">)</span>
+
+<span class="c1"># 3. Explicit snapshot run with LinearAnalysisOptions + LinearAnalysisDriver</span>
+<span class="n">options</span> <span class="o">=</span> <span class="n">gce</span><span class="o">.</span><span class="n">LinearAnalysisOptions</span><span class="p">(</span><span class="n">distribute_slack</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span> <span class="n">correct_values</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<span class="n">drv</span> <span class="o">=</span> <span class="n">gce</span><span class="o">.</span><span class="n">LinearAnalysisDriver</span><span class="p">(</span><span class="n">grid</span><span class="o">=</span><span class="n">grid</span><span class="p">,</span> <span class="n">options</span><span class="o">=</span><span class="n">options</span><span class="p">)</span>
+<span class="n">drv</span><span class="o">.</span><span class="n">run</span><span class="p">()</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Branch flows &amp; loading:</span><span class="se">\n</span><span class="s2">"</span><span class="p">,</span> <span class="n">drv</span><span class="o">.</span><span class="n">results</span><span class="o">.</span><span class="n">get_branch_df</span><span class="p">())</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"PTDF matrix:</span><span class="se">\n</span><span class="s2">"</span><span class="p">,</span> <span class="n">drv</span><span class="o">.</span><span class="n">results</span><span class="o">.</span><span class="n">mdl</span><span class="p">(</span><span class="n">gce</span><span class="o">.</span><span class="n">ResultTypes</span><span class="o">.</span><span class="n">PTDF</span><span class="p">)</span><span class="o">.</span><span class="n">to_df</span><span class="p">())</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"LODF matrix:</span><span class="se">\n</span><span class="s2">"</span><span class="p">,</span> <span class="n">drv</span><span class="o">.</span><span class="n">results</span><span class="o">.</span><span class="n">mdl</span><span class="p">(</span><span class="n">gce</span><span class="o">.</span><span class="n">ResultTypes</span><span class="o">.</span><span class="n">LODF</span><span class="p">)</span><span class="o">.</span><span class="n">to_df</span><span class="p">())</span>
+
+<span class="c1"># 4. Fast time-series linear screening (if grid has time_profile)</span>
+<span class="k">if</span> <span class="n">grid</span><span class="o">.</span><span class="n">time_profile</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+    <span class="n">ts_drv</span> <span class="o">=</span> <span class="n">gce</span><span class="o">.</span><span class="n">LinearAnalysisTimeSeriesDriver</span><span class="p">(</span><span class="n">grid</span><span class="o">=</span><span class="n">grid</span><span class="p">)</span>
+    <span class="n">ts_drv</span><span class="o">.</span><span class="n">run</span><span class="p">()</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">"Time-series branch flows shape:"</span><span class="p">,</span> <span class="n">ts_drv</span><span class="o">.</span><span class="n">results</span><span class="o">.</span><span class="n">Sf</span><span class="o">.</span><span class="n">shape</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">"Time-series loading shape:"</span><span class="p">,</span> <span class="n">ts_drv</span><span class="o">.</span><span class="n">results</span><span class="o">.</span><span class="n">loading</span><span class="o">.</span><span class="n">shape</span><span class="p">)</span>
+</pre></div>
+</div>
+</section>
+<section id="step-4-interpreting-linear-analysis-results">
+<h4>Step 4 — Interpreting Linear Analysis Results<a class="headerlink" href="#step-4-interpreting-linear-analysis-results" title="Link to this heading"></a></h4>
+<ul class="simple">
+<li><p><strong>PTDF (<code class="docutils literal notranslate"><span class="pre">ResultTypes.PTDF</span></code>)</strong>: Values close to <img class="math" src="../_images/math/c573aca0c824d534388e3e8db83716888de93bb4.svg" alt="\pm 1.0"/> mean nearly 100% of a bus-to-slack transfer flows through that branch; values near <img class="math" src="../_images/math/31fdf41b39df23c95e52c5aef07f59d9adf82f3c.svg" alt="0"/> indicate negligible sensitivity.</p></li>
+<li><p><strong>LODF (<code class="docutils literal notranslate"><span class="pre">ResultTypes.LODF</span></code>)</strong>: Entry <img class="math" src="../_images/math/60fe6206f0623e0dd415d20cc4d52fd5251129e0.svg" alt="(k, \ell)"/> shows the share of branch <img class="math" src="../_images/math/bfd74f09749ef7fb6d498c407ff2c57d9523e958.svg" alt="\ell"/>’s pre-outage flow that shifts to branch <img class="math" src="../_images/math/9630132210b904754c9ab272b61cb527d12263ca.svg" alt="k"/> if branch <img class="math" src="../_images/math/bfd74f09749ef7fb6d498c407ff2c57d9523e958.svg" alt="\ell"/> trips. Large positive/negative LODFs identify critical <img class="math" src="../_images/math/f91e7f01955f0d20f5986c6d91696e7f446f669b.svg" alt="N-1"/> parallel corridors.</p></li>
+<li><p><strong><code class="docutils literal notranslate"><span class="pre">Pf</span></code> &amp; <code class="docutils literal notranslate"><span class="pre">loading</span></code></strong>: Lossless active-power branch flows and per-unit loading against thermal limits. Remember that <code class="docutils literal notranslate"><span class="pre">Pbus</span></code> reflects the slack-balanced effective injections <img class="math" src="../_images/math/3bb3789bcdb9546de2c61dab42d7bbd314d3d5a4.svg" alt="P^{\text{eff}}"/> when <code class="docutils literal notranslate"><span class="pre">distribute_slack=True</span></code>.</p></li>
+</ul>
+</section>
+</section>
+</section>
+<hr class="docutils" />
 <section id="interpretation-notes">
 <h2>Interpretation Notes<a class="headerlink" href="#interpretation-notes" title="Link to this heading"></a></h2>
 <ul class="simple">
@@ -520,25 +669,25 @@ and may be dismissed from the critical set.</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">os</span>
 <span class="kn">import</span><span class="w"> </span><span class="nn">VeraGridEngine</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">gce</span>
 
-<span class="n">folder</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="s1">&#39;..&#39;</span><span class="p">,</span> <span class="s1">&#39;Grids_and_profiles&#39;</span><span class="p">,</span> <span class="s1">&#39;grids&#39;</span><span class="p">)</span>
-<span class="n">fname</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">folder</span><span class="p">,</span> <span class="s1">&#39;IEEE 5 Bus.xlsx&#39;</span><span class="p">)</span>
+<span class="n">folder</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="s1">'..'</span><span class="p">,</span> <span class="s1">'Grids_and_profiles'</span><span class="p">,</span> <span class="s1">'grids'</span><span class="p">)</span>
+<span class="n">fname</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">folder</span><span class="p">,</span> <span class="s1">'IEEE 5 Bus.xlsx'</span><span class="p">)</span>
 
 <span class="n">main_circuit</span> <span class="o">=</span> <span class="n">gce</span><span class="o">.</span><span class="n">open_file</span><span class="p">(</span><span class="n">fname</span><span class="p">)</span>
 
 <span class="n">results</span> <span class="o">=</span> <span class="n">gce</span><span class="o">.</span><span class="n">linear_power_flow</span><span class="p">(</span><span class="n">grid</span><span class="o">=</span><span class="n">main_circuit</span><span class="p">)</span>
 
-<span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Bus results:</span><span class="se">\n</span><span class="s2">&quot;</span><span class="p">,</span> <span class="n">results</span><span class="o">.</span><span class="n">get_bus_df</span><span class="p">())</span>
-<span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Branch results:</span><span class="se">\n</span><span class="s2">&quot;</span><span class="p">,</span> <span class="n">results</span><span class="o">.</span><span class="n">get_branch_df</span><span class="p">())</span>
-<span class="nb">print</span><span class="p">(</span><span class="s2">&quot;PTDF:</span><span class="se">\n</span><span class="s2">&quot;</span><span class="p">,</span> <span class="n">results</span><span class="o">.</span><span class="n">mdl</span><span class="p">(</span><span class="n">gce</span><span class="o">.</span><span class="n">ResultTypes</span><span class="o">.</span><span class="n">PTDF</span><span class="p">)</span><span class="o">.</span><span class="n">to_df</span><span class="p">())</span>
-<span class="nb">print</span><span class="p">(</span><span class="s2">&quot;LODF:</span><span class="se">\n</span><span class="s2">&quot;</span><span class="p">,</span> <span class="n">results</span><span class="o">.</span><span class="n">mdl</span><span class="p">(</span><span class="n">gce</span><span class="o">.</span><span class="n">ResultTypes</span><span class="o">.</span><span class="n">LODF</span><span class="p">)</span><span class="o">.</span><span class="n">to_df</span><span class="p">())</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Bus results:</span><span class="se">\n</span><span class="s2">"</span><span class="p">,</span> <span class="n">results</span><span class="o">.</span><span class="n">get_bus_df</span><span class="p">())</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Branch results:</span><span class="se">\n</span><span class="s2">"</span><span class="p">,</span> <span class="n">results</span><span class="o">.</span><span class="n">get_branch_df</span><span class="p">())</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"PTDF:</span><span class="se">\n</span><span class="s2">"</span><span class="p">,</span> <span class="n">results</span><span class="o">.</span><span class="n">mdl</span><span class="p">(</span><span class="n">gce</span><span class="o">.</span><span class="n">ResultTypes</span><span class="o">.</span><span class="n">PTDF</span><span class="p">)</span><span class="o">.</span><span class="n">to_df</span><span class="p">())</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"LODF:</span><span class="se">\n</span><span class="s2">"</span><span class="p">,</span> <span class="n">results</span><span class="o">.</span><span class="n">mdl</span><span class="p">(</span><span class="n">gce</span><span class="o">.</span><span class="n">ResultTypes</span><span class="o">.</span><span class="n">LODF</span><span class="p">)</span><span class="o">.</span><span class="n">to_df</span><span class="p">())</span>
 </pre></div>
 </div>
 <p>Using the driver directly:</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">os</span>
 <span class="kn">import</span><span class="w"> </span><span class="nn">VeraGridEngine</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">gce</span>
 
-<span class="n">folder</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="s1">&#39;..&#39;</span><span class="p">,</span> <span class="s1">&#39;Grids_and_profiles&#39;</span><span class="p">,</span> <span class="s1">&#39;grids&#39;</span><span class="p">)</span>
-<span class="n">fname</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">folder</span><span class="p">,</span> <span class="s1">&#39;IEEE 5 Bus.xlsx&#39;</span><span class="p">)</span>
+<span class="n">folder</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="s1">'..'</span><span class="p">,</span> <span class="s1">'Grids_and_profiles'</span><span class="p">,</span> <span class="s1">'grids'</span><span class="p">)</span>
+<span class="n">fname</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">folder</span><span class="p">,</span> <span class="s1">'IEEE 5 Bus.xlsx'</span><span class="p">)</span>
 
 <span class="n">main_circuit</span> <span class="o">=</span> <span class="n">gce</span><span class="o">.</span><span class="n">open_file</span><span class="p">(</span><span class="n">fname</span><span class="p">)</span>
 
@@ -547,10 +696,10 @@ and may be dismissed from the critical set.</p>
 <span class="n">drv</span> <span class="o">=</span> <span class="n">gce</span><span class="o">.</span><span class="n">LinearAnalysisDriver</span><span class="p">(</span><span class="n">grid</span><span class="o">=</span><span class="n">main_circuit</span><span class="p">,</span> <span class="n">options</span><span class="o">=</span><span class="n">options_</span><span class="p">)</span>
 <span class="n">drv</span><span class="o">.</span><span class="n">run</span><span class="p">()</span>
 
-<span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Bus results:</span><span class="se">\n</span><span class="s2">&quot;</span><span class="p">,</span> <span class="n">drv</span><span class="o">.</span><span class="n">results</span><span class="o">.</span><span class="n">get_bus_df</span><span class="p">())</span>
-<span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Branch results:</span><span class="se">\n</span><span class="s2">&quot;</span><span class="p">,</span> <span class="n">drv</span><span class="o">.</span><span class="n">results</span><span class="o">.</span><span class="n">get_branch_df</span><span class="p">())</span>
-<span class="nb">print</span><span class="p">(</span><span class="s2">&quot;PTDF:</span><span class="se">\n</span><span class="s2">&quot;</span><span class="p">,</span> <span class="n">drv</span><span class="o">.</span><span class="n">results</span><span class="o">.</span><span class="n">mdl</span><span class="p">(</span><span class="n">gce</span><span class="o">.</span><span class="n">ResultTypes</span><span class="o">.</span><span class="n">PTDF</span><span class="p">)</span><span class="o">.</span><span class="n">to_df</span><span class="p">())</span>
-<span class="nb">print</span><span class="p">(</span><span class="s2">&quot;LODF:</span><span class="se">\n</span><span class="s2">&quot;</span><span class="p">,</span> <span class="n">drv</span><span class="o">.</span><span class="n">results</span><span class="o">.</span><span class="n">mdl</span><span class="p">(</span><span class="n">gce</span><span class="o">.</span><span class="n">ResultTypes</span><span class="o">.</span><span class="n">LODF</span><span class="p">)</span><span class="o">.</span><span class="n">to_df</span><span class="p">())</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Bus results:</span><span class="se">\n</span><span class="s2">"</span><span class="p">,</span> <span class="n">drv</span><span class="o">.</span><span class="n">results</span><span class="o">.</span><span class="n">get_bus_df</span><span class="p">())</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Branch results:</span><span class="se">\n</span><span class="s2">"</span><span class="p">,</span> <span class="n">drv</span><span class="o">.</span><span class="n">results</span><span class="o">.</span><span class="n">get_branch_df</span><span class="p">())</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"PTDF:</span><span class="se">\n</span><span class="s2">"</span><span class="p">,</span> <span class="n">drv</span><span class="o">.</span><span class="n">results</span><span class="o">.</span><span class="n">mdl</span><span class="p">(</span><span class="n">gce</span><span class="o">.</span><span class="n">ResultTypes</span><span class="o">.</span><span class="n">PTDF</span><span class="p">)</span><span class="o">.</span><span class="n">to_df</span><span class="p">())</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"LODF:</span><span class="se">\n</span><span class="s2">"</span><span class="p">,</span> <span class="n">drv</span><span class="o">.</span><span class="n">results</span><span class="o">.</span><span class="n">mdl</span><span class="p">(</span><span class="n">gce</span><span class="o">.</span><span class="n">ResultTypes</span><span class="o">.</span><span class="n">LODF</span><span class="p">)</span><span class="o">.</span><span class="n">to_df</span><span class="p">())</span>
 </pre></div>
 </div>
 <p>Output:</p>
@@ -603,7 +752,7 @@ Branch 3-4   -0.457143   -0.655205    1.000000   -0.457143   -0.457143   -1.0000
 <p>The time-series driver is <code class="docutils literal notranslate"><span class="pre">LinearAnalysisTimeSeriesDriver</span></code>.</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">VeraGridEngine</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">gce</span>
 
-<span class="n">grid</span> <span class="o">=</span> <span class="n">gce</span><span class="o">.</span><span class="n">open_file</span><span class="p">(</span><span class="s2">&quot;IEEE39_1W.veragrid&quot;</span><span class="p">)</span>
+<span class="n">grid</span> <span class="o">=</span> <span class="n">gce</span><span class="o">.</span><span class="n">open_file</span><span class="p">(</span><span class="s2">"IEEE39_1W.veragrid"</span><span class="p">)</span>
 
 <span class="n">drv</span> <span class="o">=</span> <span class="n">gce</span><span class="o">.</span><span class="n">LinearAnalysisTimeSeriesDriver</span><span class="p">(</span><span class="n">grid</span><span class="o">=</span><span class="n">grid</span><span class="p">)</span>
 <span class="n">drv</span><span class="o">.</span><span class="n">run</span><span class="p">()</span>
@@ -750,10 +899,10 @@ worse than the others in these specific benchmarks.</p>
 <span class="kn">from</span><span class="w"> </span><span class="nn">matplotlib</span><span class="w"> </span><span class="kn">import</span> <span class="n">pyplot</span> <span class="k">as</span> <span class="n">plt</span>
 <span class="kn">import</span><span class="w"> </span><span class="nn">VeraGridEngine</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">gce</span>
 
-<span class="n">plt</span><span class="o">.</span><span class="n">style</span><span class="o">.</span><span class="n">use</span><span class="p">(</span><span class="s1">&#39;fivethirtyeight&#39;</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">style</span><span class="o">.</span><span class="n">use</span><span class="p">(</span><span class="s1">'fivethirtyeight'</span><span class="p">)</span>
 
-<span class="n">folder</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="s1">&#39;..&#39;</span><span class="p">,</span> <span class="s1">&#39;Grids_and_profiles&#39;</span><span class="p">,</span> <span class="s1">&#39;grids&#39;</span><span class="p">)</span>
-<span class="n">fname</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">folder</span><span class="p">,</span> <span class="s1">&#39;IEEE39_1W.veragrid&#39;</span><span class="p">)</span>
+<span class="n">folder</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="s1">'..'</span><span class="p">,</span> <span class="s1">'Grids_and_profiles'</span><span class="p">,</span> <span class="s1">'grids'</span><span class="p">)</span>
+<span class="n">fname</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">folder</span><span class="p">,</span> <span class="s1">'IEEE39_1W.veragrid'</span><span class="p">)</span>
 <span class="n">main_circuit</span> <span class="o">=</span> <span class="n">gce</span><span class="o">.</span><span class="n">open_file</span><span class="p">(</span><span class="n">fname</span><span class="p">)</span>
 
 <span class="n">ptdf_driver</span> <span class="o">=</span> <span class="n">gce</span><span class="o">.</span><span class="n">LinearAnalysisTimeSeriesDriver</span><span class="p">(</span><span class="n">grid</span><span class="o">=</span><span class="n">main_circuit</span><span class="p">)</span>
@@ -765,23 +914,23 @@ worse than the others in these specific benchmarks.</p>
 
 <span class="n">fig</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">figure</span><span class="p">(</span><span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mi">30</span><span class="p">,</span> <span class="mi">6</span><span class="p">))</span>
 <span class="n">ax1</span> <span class="o">=</span> <span class="n">fig</span><span class="o">.</span><span class="n">add_subplot</span><span class="p">(</span><span class="mi">131</span><span class="p">)</span>
-<span class="n">ax1</span><span class="o">.</span><span class="n">set_title</span><span class="p">(</span><span class="s1">&#39;Newton-Raphson based flow&#39;</span><span class="p">)</span>
+<span class="n">ax1</span><span class="o">.</span><span class="n">set_title</span><span class="p">(</span><span class="s1">'Newton-Raphson based flow'</span><span class="p">)</span>
 <span class="n">ax1</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">ts_driver</span><span class="o">.</span><span class="n">results</span><span class="o">.</span><span class="n">Sf</span><span class="o">.</span><span class="n">real</span><span class="p">)</span>
-<span class="n">ax1</span><span class="o">.</span><span class="n">set_ylabel</span><span class="p">(</span><span class="s1">&#39;MW&#39;</span><span class="p">)</span>
-<span class="n">ax1</span><span class="o">.</span><span class="n">set_xlabel</span><span class="p">(</span><span class="s1">&#39;Time&#39;</span><span class="p">)</span>
+<span class="n">ax1</span><span class="o">.</span><span class="n">set_ylabel</span><span class="p">(</span><span class="s1">'MW'</span><span class="p">)</span>
+<span class="n">ax1</span><span class="o">.</span><span class="n">set_xlabel</span><span class="p">(</span><span class="s1">'Time'</span><span class="p">)</span>
 
 <span class="n">ax2</span> <span class="o">=</span> <span class="n">fig</span><span class="o">.</span><span class="n">add_subplot</span><span class="p">(</span><span class="mi">132</span><span class="p">)</span>
-<span class="n">ax2</span><span class="o">.</span><span class="n">set_title</span><span class="p">(</span><span class="s1">&#39;PTDF based flow&#39;</span><span class="p">)</span>
+<span class="n">ax2</span><span class="o">.</span><span class="n">set_title</span><span class="p">(</span><span class="s1">'PTDF based flow'</span><span class="p">)</span>
 <span class="n">ax2</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">ptdf_driver</span><span class="o">.</span><span class="n">results</span><span class="o">.</span><span class="n">Sf</span><span class="o">.</span><span class="n">real</span><span class="p">)</span>
-<span class="n">ax2</span><span class="o">.</span><span class="n">set_ylabel</span><span class="p">(</span><span class="s1">&#39;MW&#39;</span><span class="p">)</span>
-<span class="n">ax2</span><span class="o">.</span><span class="n">set_xlabel</span><span class="p">(</span><span class="s1">&#39;Time&#39;</span><span class="p">)</span>
+<span class="n">ax2</span><span class="o">.</span><span class="n">set_ylabel</span><span class="p">(</span><span class="s1">'MW'</span><span class="p">)</span>
+<span class="n">ax2</span><span class="o">.</span><span class="n">set_xlabel</span><span class="p">(</span><span class="s1">'Time'</span><span class="p">)</span>
 
 <span class="n">ax3</span> <span class="o">=</span> <span class="n">fig</span><span class="o">.</span><span class="n">add_subplot</span><span class="p">(</span><span class="mi">133</span><span class="p">)</span>
-<span class="n">ax3</span><span class="o">.</span><span class="n">set_title</span><span class="p">(</span><span class="s1">&#39;Difference&#39;</span><span class="p">)</span>
+<span class="n">ax3</span><span class="o">.</span><span class="n">set_title</span><span class="p">(</span><span class="s1">'Difference'</span><span class="p">)</span>
 <span class="n">diff</span> <span class="o">=</span> <span class="n">ts_driver</span><span class="o">.</span><span class="n">results</span><span class="o">.</span><span class="n">Sf</span><span class="o">.</span><span class="n">real</span> <span class="o">-</span> <span class="n">ptdf_driver</span><span class="o">.</span><span class="n">results</span><span class="o">.</span><span class="n">Sf</span><span class="o">.</span><span class="n">real</span>
 <span class="n">ax3</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">diff</span><span class="p">)</span>
-<span class="n">ax3</span><span class="o">.</span><span class="n">set_ylabel</span><span class="p">(</span><span class="s1">&#39;MW&#39;</span><span class="p">)</span>
-<span class="n">ax3</span><span class="o">.</span><span class="n">set_xlabel</span><span class="p">(</span><span class="s1">&#39;Time&#39;</span><span class="p">)</span>
+<span class="n">ax3</span><span class="o">.</span><span class="n">set_ylabel</span><span class="p">(</span><span class="s1">'MW'</span><span class="p">)</span>
+<span class="n">ax3</span><span class="o">.</span><span class="n">set_xlabel</span><span class="p">(</span><span class="s1">'Time'</span><span class="p">)</span>
 
 <span class="n">fig</span><span class="o">.</span><span class="n">set_tight_layout</span><span class="p">(</span><span class="n">tight</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
 
@@ -930,7 +1079,7 @@ full non-linear power flow is still necessary.</p>
            </div>
           </div>
           <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
-        <a href="power_flow.html" class="btn btn-neutral float-left" title="🔥 Power flow" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="harmonics.html" class="btn btn-neutral float-left" title="🌊 Three-phase harmonics" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
         <a href="optimal_power_flow.html" class="btn btn-neutral float-right" title="🏁 Optimal power flow" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
     </div>
 

@@ -4,7 +4,7 @@
 # SPDX-License-Identifier: MPL-2.0
 import datetime
 import numpy as np
-from typing import Dict, List, Tuple
+from typing import Dict, List, Tuple, Any
 from VeraGridEngine.IO.cim.cim16.cim_enums import cgmesProfile
 from VeraGridEngine.IO.base.units import UnitSymbol, UnitMultiplier
 import VeraGridEngine.IO.cim.cim16.cim_enums as cim_enums
@@ -416,7 +416,7 @@ class IdentifiedObject:
 
         return xml
 
-    def get_dict(self) -> Dict[str, any]:
+    def get_dict(self) -> Dict[str, Any]:
         """
         Get dictionary with the data
         :return: Dictionary
@@ -464,7 +464,11 @@ class IdentifiedObject:
                 if value.rdfid in visited:
                     return True, visited
                 else:
-                    value.detect_circular_references(visited_ids=visited)
+                    found, visited = value.detect_circular_references(visited_ids=visited)
+                    if found:
+                        return True, visited
+                    else:
+                        pass
             else:
                 pass
 

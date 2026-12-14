@@ -5,7 +5,7 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>VeraGridEngine.Simulations.EMT.JMARTI_Sim.jmarti_fit_workflow &mdash; VeraGrid 6.5.26 documentation</title>
+  <title>VeraGridEngine.Simulations.EMT.JMARTI_Sim.jmarti_fit_workflow &mdash; VeraGrid 7.0.2 documentation</title>
       <link rel="stylesheet" type="text/css" href="../../../../../_static/pygments.css?v=b86133f3" />
       <link rel="stylesheet" type="text/css" href="../../../../../_static/css/theme.css?v=9edc463e" />
       <link rel="stylesheet" type="text/css" href="../../../../../_static/graphviz.css?v=4ae1632d" />
@@ -14,7 +14,7 @@
   
       <script src="../../../../../_static/jquery.js?v=5d32c60e"></script>
       <script src="../../../../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
-      <script src="../../../../../_static/documentation_options.js?v=c62e3d9e"></script>
+      <script src="../../../../../_static/documentation_options.js?v=7c65b01c"></script>
       <script src="../../../../../_static/doctools.js?v=fd6eb6e6"></script>
       <script src="../../../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../../../../_static/js/theme.js"></script>
@@ -48,6 +48,7 @@
 <li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/grid_analysis.html">🔎 Grid analysis</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/structure.html">🌁 Structure of VeraGrid</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/modelling.html">📐 Grid Modelling</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/device_relationships.html">🌟 Device Relationship Graph</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/model_debugging.html">🪲 Model debugging</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/file_operations.html">💾 File loading and saving</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/topology.html">🌵 Topology</a></li>
@@ -55,9 +56,13 @@
 <li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/grid_reduction.html">👾 Grid Reduction</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/procedural_grid.html">🕸️ Procedural Grid Expansion</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/power_flow.html">🔥 Power flow</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/harmonics.html">🌊 Three-phase harmonics</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/linear_analysis.html">📏 Linear analysis</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/optimal_power_flow.html">🏁 Optimal power flow</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/sddp.html">💧🔋 Stochastic Dual Dynamic Programming (SDDP)</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/short_circuit.html">⚡ Short-Circuit</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/protection_coordination.html">🛡️ Protection Coordination</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/protection_sequence.html">⚡ Protection Operation Sequences</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/stochastic_power_flow.html">🎲 Stochastic power flow</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/continuation_power_flow.html">➿ Continuation power flow</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/sigma_analysis.html">🌘 Sigma analysis</a></li>
@@ -70,11 +75,12 @@
 <li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/reliability.html">🚧 Reliability</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/state_estimation.html">🌀 State estimation</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/dynamic_simulations.html">🧲 Dynamic simulations</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/fmu.html">🔌 Functional Mock-up Units (FMUs)</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/development.html">💻 Development</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/plugins.html">🧩 Plugins</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/license.html">📜 License</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/data_models.html">Data Models</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../../../../rst_source/api/auto/modules.html">VeraGrid</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../rst_source/api/auto/modules.html">VeraGridEngine</a></li>
 </ul>
 
         </div>
@@ -102,7 +108,11 @@
            <div itemprop="articleBody">
              
   <h1>Source code for VeraGridEngine.Simulations.EMT.JMARTI_Sim.jmarti_fit_workflow</h1><div class="highlight"><pre>
-<span></span><span class="c1"># SPDX-License-Identifier: MPL-2.0</span>
+<span></span><span class="c1"># This Source Code Form is subject to the terms of the Mozilla Public</span>
+<span class="c1"># License, v. 2.0. If a copy of the MPL was not distributed with this</span>
+<span class="c1"># file, You can obtain one at https://mozilla.org/MPL/2.0/.</span>
+<span class="c1"># SPDX-License-Identifier: MPL-2.0</span>
+<span class="c1"># SPDX-License-Identifier: MPL-2.0</span>
 
 <span class="kn">from</span><span class="w"> </span><span class="nn">__future__</span><span class="w"> </span><span class="kn">import</span> <span class="n">annotations</span>
 
@@ -110,6 +120,8 @@
 
 <span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
 
+<span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.basic_structures</span><span class="w"> </span><span class="kn">import</span> <span class="n">Logger</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.Simulations.EMT.JMARTI_Sim.jmarti_model_data</span><span class="w"> </span><span class="kn">import</span> <span class="n">JMartiSampleSource</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.Devices.Branches.line</span><span class="w"> </span><span class="kn">import</span> <span class="n">Line</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.Devices.Branches.overhead_line_type</span><span class="w"> </span><span class="kn">import</span> <span class="n">OverheadLineType</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.Devices.Branches.overhead_line_type</span><span class="w"> </span><span class="kn">import</span> <span class="n">calc_y_matrix</span>
@@ -122,12 +134,15 @@
 <span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.Simulations.EMT.JMARTI_Sim.jmarti_frequency_samples</span><span class="w"> </span><span class="kn">import</span> <span class="n">JMartiFrequencySamples</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.Simulations.EMT.JMARTI_Sim.jmarti_frequency_samples</span><span class="w"> </span><span class="kn">import</span> <span class="n">build_jmarti_frequency_samples</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.Simulations.EMT.JMARTI_Sim.jmarti_loewner_seed</span><span class="w"> </span><span class="kn">import</span> <span class="n">build_jmarti_mode_loewner_seed</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.Simulations.EMT.JMARTI_Sim.jmarti_loewner_seed</span><span class="w"> </span><span class="kn">import</span> <span class="n">JMartiModeLoewnerSeed</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.Simulations.EMT.JMARTI_Sim.jmarti_modal_processing</span><span class="w"> </span><span class="kn">import</span> <span class="n">JMartiModalSamples</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.Simulations.EMT.JMARTI_Sim.jmarti_modal_processing</span><span class="w"> </span><span class="kn">import</span> <span class="n">JMartiModeDelayEstimate</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.Simulations.EMT.JMARTI_Sim.jmarti_modal_processing</span><span class="w"> </span><span class="kn">import</span> <span class="n">build_jmarti_modal_samples</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.Simulations.EMT.JMARTI_Sim.jmarti_modal_processing</span><span class="w"> </span><span class="kn">import</span> <span class="n">estimate_jmarti_mode_delays</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.Simulations.EMT.JMARTI_Sim.jmarti_passivity</span><span class="w"> </span><span class="kn">import</span> <span class="n">JMartiPassivityReport</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.Simulations.EMT.JMARTI_Sim.jmarti_passivity</span><span class="w"> </span><span class="kn">import</span> <span class="n">evaluate_jmarti_passivity_report</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.Simulations.EMT.JMARTI_Sim.jmarti_passivity</span><span class="w"> </span><span class="kn">import</span> <span class="n">enforce_jmarti_hres_passivity</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.Simulations.EMT.JMARTI_Sim.jmarti_passivity</span><span class="w"> </span><span class="kn">import</span> <span class="n">enforce_jmarti_yc_passivity</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.Simulations.EMT.JMARTI_Sim.jmarti_vector_fit</span><span class="w"> </span><span class="kn">import</span> <span class="n">JMartiRationalModeFit</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.Simulations.EMT.JMARTI_Sim.jmarti_vector_fit</span><span class="w"> </span><span class="kn">import</span> <span class="n">build_jmarti_mode_vector_fit</span>
 
@@ -401,6 +416,7 @@
         <span class="n">y_per_length</span><span class="o">=</span><span class="n">_select_square_submatrices</span><span class="p">(</span><span class="n">y_per_length</span><span class="p">,</span> <span class="n">phase_selection</span><span class="p">),</span>
         <span class="n">line_length_m</span><span class="o">=</span><span class="n">line_length_m</span><span class="p">,</span>
         <span class="n">phase_labels</span><span class="o">=</span><span class="n">selected_labels</span><span class="p">,</span>
+        <span class="n">sample_source</span><span class="o">=</span><span class="n">JMartiSampleSource</span><span class="o">.</span><span class="n">ImportedFrequencyMatrices</span><span class="p">,</span>
     <span class="p">)</span></div>
 
 
@@ -643,6 +659,10 @@
     <span class="n">selected_labels</span><span class="p">:</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="o">...</span><span class="p">]</span>
 
     <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">template</span><span class="p">,</span> <span class="n">OverheadLineType</span><span class="p">)</span> <span class="ow">and</span> <span class="nb">len</span><span class="p">(</span><span class="n">template</span><span class="o">.</span><span class="n">wires_in_tower</span><span class="o">.</span><span class="n">data</span><span class="p">)</span> <span class="o">&gt;</span> <span class="mi">0</span><span class="p">:</span>
+        <span class="k">if</span> <span class="n">frequency_hz</span><span class="o">.</span><span class="n">size</span> <span class="o">==</span> <span class="mi">0</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">&quot;JMARTI overhead-line frequency sweep requires at least one frequency sample&quot;</span><span class="p">)</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="k">pass</span>
         <span class="n">z_per_length</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span>
         <span class="n">y_per_length</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span>
         <span class="n">available_labels</span><span class="p">:</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="o">...</span><span class="p">]</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span>
@@ -651,6 +671,8 @@
         <span class="n">y_full</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span>
         <span class="n">z_phase_ids</span><span class="p">:</span> <span class="n">Sequence</span><span class="p">[</span><span class="nb">int</span><span class="p">]</span>
         <span class="n">y_phase_ids</span><span class="p">:</span> <span class="n">Sequence</span><span class="p">[</span><span class="nb">int</span><span class="p">]</span>
+        <span class="n">phase_selection</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">empty</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">int64</span><span class="p">)</span>
+        <span class="n">selected_labels</span><span class="p">:</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="o">...</span><span class="p">]</span> <span class="o">=</span> <span class="p">()</span>
 
         <span class="k">while</span> <span class="n">sample_index</span> <span class="o">&lt;</span> <span class="n">frequency_hz</span><span class="o">.</span><span class="n">size</span><span class="p">:</span>
             <span class="n">z_full</span><span class="p">,</span> <span class="n">z_phase_ids</span><span class="p">,</span> <span class="n">_</span><span class="p">,</span> <span class="n">_</span><span class="p">,</span> <span class="n">_</span> <span class="o">=</span> <span class="n">calc_z_matrix</span><span class="p">(</span><span class="n">template</span><span class="o">.</span><span class="n">wires_in_tower</span><span class="p">,</span>
@@ -689,6 +711,7 @@
             <span class="n">y_per_length</span><span class="o">=</span><span class="n">y_per_length_pu</span><span class="p">,</span>
             <span class="n">line_length_m</span><span class="o">=</span><span class="nb">float</span><span class="p">(</span><span class="n">line</span><span class="o">.</span><span class="n">length</span><span class="p">)</span> <span class="o">*</span> <span class="mf">1000.0</span><span class="p">,</span>
             <span class="n">phase_labels</span><span class="o">=</span><span class="n">selected_labels</span><span class="p">,</span>
+            <span class="n">sample_source</span><span class="o">=</span><span class="n">JMartiSampleSource</span><span class="o">.</span><span class="n">OverheadGeometrySweep</span><span class="p">,</span>
         <span class="p">)</span>
     <span class="k">elif</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">template</span><span class="p">,</span> <span class="n">OverheadLineType</span><span class="p">)</span> <span class="ow">and</span> <span class="n">template</span><span class="o">.</span><span class="n">z_nabc</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="ow">and</span> <span class="n">template</span><span class="o">.</span><span class="n">y_nabc</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
         <span class="n">available_labels</span> <span class="o">=</span> <span class="n">_build_available_phase_labels</span><span class="p">(</span><span class="n">template</span><span class="o">.</span><span class="n">z_phases_nabc</span><span class="p">,</span> <span class="n">template</span><span class="o">.</span><span class="n">z_nabc</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">0</span><span class="p">])</span>
@@ -713,6 +736,7 @@
             <span class="n">y_per_length</span><span class="o">=</span><span class="n">y_per_length_pu</span><span class="p">,</span>
             <span class="n">line_length_m</span><span class="o">=</span><span class="nb">float</span><span class="p">(</span><span class="n">line</span><span class="o">.</span><span class="n">length</span><span class="p">)</span> <span class="o">*</span> <span class="mf">1000.0</span><span class="p">,</span>
             <span class="n">phase_labels</span><span class="o">=</span><span class="n">selected_labels</span><span class="p">,</span>
+            <span class="n">sample_source</span><span class="o">=</span><span class="n">JMartiSampleSource</span><span class="o">.</span><span class="n">NominalPhaseRlgc</span><span class="p">,</span>
         <span class="p">)</span>
     <span class="k">elif</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">template</span><span class="p">,</span> <span class="n">SequenceLineType</span><span class="p">):</span>
         <span class="n">z_full_sweep</span><span class="p">,</span> <span class="n">y_full_sweep</span><span class="p">,</span> <span class="n">available_labels</span> <span class="o">=</span> <span class="n">_build_sequence_line_frequency_sweep</span><span class="p">(</span>
@@ -735,6 +759,7 @@
             <span class="n">y_per_length</span><span class="o">=</span><span class="n">y_per_length_pu</span><span class="p">,</span>
             <span class="n">line_length_m</span><span class="o">=</span><span class="nb">float</span><span class="p">(</span><span class="n">line</span><span class="o">.</span><span class="n">length</span><span class="p">)</span> <span class="o">*</span> <span class="mf">1000.0</span><span class="p">,</span>
             <span class="n">phase_labels</span><span class="o">=</span><span class="n">selected_labels</span><span class="p">,</span>
+            <span class="n">sample_source</span><span class="o">=</span><span class="n">JMartiSampleSource</span><span class="o">.</span><span class="n">SequenceRlgc</span><span class="p">,</span>
         <span class="p">)</span>
     <span class="k">elif</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">template</span><span class="p">,</span> <span class="n">UndergroundLineType</span><span class="p">):</span>
         <span class="n">z_full_sweep</span><span class="p">,</span> <span class="n">y_full_sweep</span><span class="p">,</span> <span class="n">available_labels</span> <span class="o">=</span> <span class="n">_build_underground_line_frequency_sweep</span><span class="p">(</span>
@@ -757,6 +782,7 @@
             <span class="n">y_per_length</span><span class="o">=</span><span class="n">y_per_length_pu</span><span class="p">,</span>
             <span class="n">line_length_m</span><span class="o">=</span><span class="nb">float</span><span class="p">(</span><span class="n">line</span><span class="o">.</span><span class="n">length</span><span class="p">)</span> <span class="o">*</span> <span class="mf">1000.0</span><span class="p">,</span>
             <span class="n">phase_labels</span><span class="o">=</span><span class="n">selected_labels</span><span class="p">,</span>
+            <span class="n">sample_source</span><span class="o">=</span><span class="n">JMartiSampleSource</span><span class="o">.</span><span class="n">UndergroundSequenceRlgc</span><span class="p">,</span>
         <span class="p">)</span>
     <span class="k">else</span><span class="p">:</span>
         <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span>
@@ -798,10 +824,85 @@
 
 
 
+<span class="k">def</span><span class="w"> </span><span class="nf">_build_jmarti_physical_propagation_fit</span><span class="p">(</span><span class="n">modal_samples</span><span class="p">:</span> <span class="n">JMartiModalSamples</span><span class="p">,</span>
+                                            <span class="n">initial_delay</span><span class="p">:</span> <span class="n">JMartiModeDelayEstimate</span><span class="p">,</span>
+                                            <span class="n">options</span><span class="p">:</span> <span class="n">JMartiFitOptions</span>
+                                            <span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">tuple</span><span class="p">[</span><span class="n">JMartiRationalModeFit</span><span class="p">,</span> <span class="n">JMartiModeDelayEstimate</span><span class="p">]:</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Compare two nonnegative delay proposals, each fitted and passivity-enforced.</span>
+
+<span class="sd">    A sampled phase limit is a fitting proposal, not an exact wavefront theorem.</span>
+<span class="sd">    The original affine-window estimate remains the other proposal. Selection</span>
+<span class="sd">    uses the existing relative complex least-squares objective, without a new</span>
+<span class="sd">    scientific error threshold or a change to any declared model/runtime.</span>
+
+<span class="sd">    :param modal_samples: Existing modalized physical samples, including DC.</span>
+<span class="sd">    :param initial_delay: Existing per-mode affine phase estimate.</span>
+<span class="sd">    :param options: Existing order, window and direct-term settings.</span>
+<span class="sd">    :return: Best constructed propagation fit and its consistent delay record.</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+    <span class="n">frequency</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span> <span class="o">=</span> <span class="n">modal_samples</span><span class="o">.</span><span class="n">get_frequency_hz</span><span class="p">()</span>
+    <span class="n">omega</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span> <span class="o">=</span> <span class="n">modal_samples</span><span class="o">.</span><span class="n">get_angular_frequency_rad_per_s</span><span class="p">()</span>
+    <span class="n">mode_index</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="n">initial_delay</span><span class="o">.</span><span class="n">get_mode_index</span><span class="p">()</span>
+    <span class="n">gamma_length</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span> <span class="o">=</span> <span class="n">modal_samples</span><span class="o">.</span><span class="n">get_gamma_modal</span><span class="p">()[:,</span> <span class="n">mode_index</span><span class="p">]</span> <span class="o">*</span> <span class="n">modal_samples</span><span class="o">.</span><span class="n">get_line_length_m</span><span class="p">()</span>
+    <span class="n">positive</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span> <span class="o">=</span> <span class="n">omega</span> <span class="o">&gt;</span> <span class="mf">0.0</span>
+    <span class="n">initial_tau</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="nb">max</span><span class="p">(</span><span class="mf">0.0</span><span class="p">,</span> <span class="n">initial_delay</span><span class="o">.</span><span class="n">get_tau_s</span><span class="p">())</span>
+    <span class="n">phase_tau</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="nb">max</span><span class="p">(</span><span class="mf">0.0</span><span class="p">,</span> <span class="nb">float</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">min</span><span class="p">(</span><span class="n">gamma_length</span><span class="o">.</span><span class="n">imag</span><span class="p">[</span><span class="n">positive</span><span class="p">]</span> <span class="o">/</span> <span class="n">omega</span><span class="p">[</span><span class="n">positive</span><span class="p">])))</span>
+    <span class="n">best_fit</span><span class="p">:</span> <span class="n">JMartiRationalModeFit</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span>
+    <span class="n">best_tau</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="n">initial_tau</span>
+    <span class="n">tau</span><span class="p">:</span> <span class="nb">float</span>
+    <span class="n">proposal_index</span><span class="p">:</span> <span class="nb">int</span>
+    <span class="n">response</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span>
+    <span class="n">candidate</span><span class="p">:</span> <span class="n">JMartiRationalModeFit</span>
+    <span class="k">for</span> <span class="n">proposal_index</span><span class="p">,</span> <span class="n">tau</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">((</span><span class="n">initial_tau</span><span class="p">,</span> <span class="n">phase_tau</span><span class="p">)):</span>
+        <span class="k">if</span> <span class="n">proposal_index</span> <span class="o">==</span> <span class="mi">0</span> <span class="ow">or</span> <span class="n">tau</span> <span class="o">!=</span> <span class="n">initial_tau</span><span class="p">:</span>
+            <span class="n">response</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">exp</span><span class="p">(</span><span class="o">-</span><span class="n">gamma_length</span> <span class="o">+</span> <span class="mi">1</span><span class="n">j</span> <span class="o">*</span> <span class="n">omega</span> <span class="o">*</span> <span class="n">tau</span><span class="p">)</span>
+            <span class="c1"># Literature practice (Marti; Gustavsen-Semlyen): VF with relocated</span>
+            <span class="c1"># poles and a strictly proper Hres, then minimal residue correction</span>
+            <span class="c1"># so that |Hres(jw)| &lt;= 1 holds at every frequency, out of band too.</span>
+            <span class="n">seed</span><span class="p">:</span> <span class="n">JMartiModeLoewnerSeed</span> <span class="o">=</span> <span class="n">build_jmarti_mode_loewner_seed</span><span class="p">(</span>
+                <span class="n">frequency_hz</span><span class="o">=</span><span class="n">frequency</span><span class="p">,</span> <span class="n">response_values</span><span class="o">=</span><span class="n">response</span><span class="p">,</span> <span class="n">target_name</span><span class="o">=</span><span class="s2">&quot;Hres&quot;</span><span class="p">,</span>
+                <span class="n">mode_index</span><span class="o">=</span><span class="n">mode_index</span><span class="p">,</span> <span class="n">options</span><span class="o">=</span><span class="n">options</span><span class="p">,</span> <span class="n">real_model</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+            <span class="n">candidate</span> <span class="o">=</span> <span class="n">build_jmarti_mode_vector_fit</span><span class="p">(</span>
+                <span class="n">frequency_hz</span><span class="o">=</span><span class="n">frequency</span><span class="p">,</span> <span class="n">response_values</span><span class="o">=</span><span class="n">response</span><span class="p">,</span> <span class="n">loewner_seed</span><span class="o">=</span><span class="n">seed</span><span class="p">,</span>
+                <span class="n">options</span><span class="o">=</span><span class="n">options</span><span class="p">,</span> <span class="n">real_model</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">strictly_proper</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+            <span class="c1"># A failure means the band is too narrow to constrain the fit out of</span>
+            <span class="c1"># band; the error asks for a wider sweep instead of a degraded model.</span>
+            <span class="n">candidate</span> <span class="o">=</span> <span class="n">enforce_jmarti_hres_passivity</span><span class="p">(</span><span class="n">candidate</span><span class="p">,</span> <span class="n">frequency</span><span class="p">,</span> <span class="n">response</span><span class="p">,</span> <span class="n">options</span><span class="p">)</span>
+            <span class="k">if</span> <span class="n">best_fit</span> <span class="ow">is</span> <span class="kc">None</span> <span class="ow">or</span> <span class="n">candidate</span><span class="o">.</span><span class="n">get_fit_error_rms</span><span class="p">()</span> <span class="o">&lt;</span> <span class="n">best_fit</span><span class="o">.</span><span class="n">get_fit_error_rms</span><span class="p">():</span>
+                <span class="n">best_fit</span><span class="p">,</span> <span class="n">best_tau</span> <span class="o">=</span> <span class="n">candidate</span><span class="p">,</span> <span class="n">tau</span>
+            <span class="k">else</span><span class="p">:</span>
+                <span class="k">pass</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="k">pass</span>
+    <span class="k">if</span> <span class="n">best_fit</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">&quot;JMARTI physical propagation has no constructed candidate&quot;</span><span class="p">)</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="k">pass</span>
+    <span class="n">selected</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">ones</span><span class="p">(</span><span class="n">frequency</span><span class="o">.</span><span class="n">size</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">bool_</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">options</span><span class="o">.</span><span class="n">get_use_delay_fit_window</span><span class="p">():</span>
+        <span class="n">selected</span> <span class="o">=</span> <span class="p">((</span><span class="n">frequency</span> <span class="o">&gt;=</span> <span class="n">options</span><span class="o">.</span><span class="n">get_delay_fit_low_hz</span><span class="p">())</span> <span class="o">&amp;</span>
+                    <span class="p">(</span><span class="n">frequency</span> <span class="o">&lt;=</span> <span class="n">options</span><span class="o">.</span><span class="n">get_delay_fit_high_hz</span><span class="p">()))</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="k">pass</span>
+    <span class="k">if</span> <span class="n">np</span><span class="o">.</span><span class="n">count_nonzero</span><span class="p">(</span><span class="n">selected</span><span class="p">)</span> <span class="o">&gt;=</span> <span class="mi">2</span><span class="p">:</span>
+        <span class="k">pass</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="n">selected</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">ones</span><span class="p">(</span><span class="n">frequency</span><span class="o">.</span><span class="n">size</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">bool_</span><span class="p">)</span>
+    <span class="c1"># Refit only the intercept at the selected slope, so the retained RMS is</span>
+    <span class="c1"># for the actual selected delay on the same effective estimation window.</span>
+    <span class="n">phase_error</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span> <span class="o">=</span> <span class="n">gamma_length</span><span class="o">.</span><span class="n">imag</span><span class="p">[</span><span class="n">selected</span><span class="p">]</span> <span class="o">-</span> <span class="n">omega</span><span class="p">[</span><span class="n">selected</span><span class="p">]</span> <span class="o">*</span> <span class="n">best_tau</span>
+    <span class="n">phase_error</span> <span class="o">=</span> <span class="n">phase_error</span> <span class="o">-</span> <span class="n">np</span><span class="o">.</span><span class="n">mean</span><span class="p">(</span><span class="n">phase_error</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">best_fit</span><span class="p">,</span> <span class="n">JMartiModeDelayEstimate</span><span class="p">(</span>
+        <span class="n">mode_index</span><span class="o">=</span><span class="n">mode_index</span><span class="p">,</span> <span class="n">tau_s</span><span class="o">=</span><span class="n">best_tau</span><span class="p">,</span>
+        <span class="n">rms_phase_error_rad</span><span class="o">=</span><span class="nb">float</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">sqrt</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">mean</span><span class="p">(</span><span class="n">phase_error</span> <span class="o">*</span> <span class="n">phase_error</span><span class="p">))))</span>
+
+
 <div class="viewcode-block" id="build_jmarti_fit_bundle_from_frequency_samples">
 <a class="viewcode-back" href="../../../../../rst_source/api/auto/VeraGridEngine.Simulations.EMT.JMARTI_Sim.html#VeraGridEngine.Simulations.EMT.JMARTI_Sim.jmarti_fit_workflow.build_jmarti_fit_bundle_from_frequency_samples">[docs]</a>
 <span class="k">def</span><span class="w"> </span><span class="nf">build_jmarti_fit_bundle_from_frequency_samples</span><span class="p">(</span><span class="n">samples</span><span class="p">:</span> <span class="n">JMartiFrequencySamples</span><span class="p">,</span>
-                                                   <span class="n">options</span><span class="p">:</span> <span class="n">JMartiFitOptions</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">JMartiFitBundle</span><span class="p">:</span>
+                                                   <span class="n">options</span><span class="p">:</span> <span class="n">JMartiFitOptions</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+                                                   <span class="n">logger</span><span class="p">:</span> <span class="n">Logger</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+                                                   <span class="n">real_model</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">True</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">JMartiFitBundle</span><span class="p">:</span>
 <span class="w">    </span><span class="sd">&quot;&quot;&quot;</span>
 <span class="sd">    Run the full first-generation JMARTI fitting pipeline on one sample set.</span>
 
@@ -811,11 +912,21 @@
 
 <span class="sd">    :param samples: Frequency-domain line dataset.</span>
 <span class="sd">    :param options: Optional user-configurable fit options.</span>
-<span class="sd">    :return: Offline JMARTI fit bundle.</span>
+<span class="sd">    :param logger: Optional caller-owned diagnostic log; warnings do not change the fit.</span>
+<span class="sd">    :param real_model: Build real constant modes, a real Yc whose real part is</span>
+<span class="sd">        enforced positive at every frequency, and strictly proper Hres fits with</span>
+<span class="sd">        relocated poles whose gain is enforced to |Hres(jw)| &lt;= 1 at every</span>
+<span class="sd">        frequency (Hamiltonian checks plus minimal residue corrections). Delay selection is a finite-band approximation,</span>
+<span class="sd">        not a physical wavefront certificate. False explicitly preserves the</span>
+<span class="sd">        unconstrained complex mathematical pipeline.</span>
+<span class="sd">    :return: Offline JMARTI fit bundle, not a scientific acceptance certificate.</span>
 <span class="sd">    &quot;&quot;&quot;</span>
     <span class="n">resolved_options</span><span class="p">:</span> <span class="n">JMartiFitOptions</span> <span class="o">=</span> <span class="n">JMartiFitOptions</span><span class="p">()</span> <span class="k">if</span> <span class="n">options</span> <span class="ow">is</span> <span class="kc">None</span> <span class="k">else</span> <span class="n">options</span>
-    <span class="n">modal_samples</span><span class="p">:</span> <span class="n">JMartiModalSamples</span> <span class="o">=</span> <span class="n">build_jmarti_modal_samples</span><span class="p">(</span><span class="n">samples</span><span class="o">=</span><span class="n">samples</span><span class="p">,</span> <span class="n">options</span><span class="o">=</span><span class="n">resolved_options</span><span class="p">)</span>
-    <span class="n">mode_delays</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="n">JMartiModeDelayEstimate</span><span class="p">]</span> <span class="o">=</span> <span class="n">estimate_jmarti_mode_delays</span><span class="p">(</span><span class="n">modal_samples</span><span class="p">,</span> <span class="n">options</span><span class="o">=</span><span class="n">resolved_options</span><span class="p">)</span>
+    <span class="n">modal_samples</span><span class="p">:</span> <span class="n">JMartiModalSamples</span> <span class="o">=</span> <span class="n">build_jmarti_modal_samples</span><span class="p">(</span>
+        <span class="n">samples</span><span class="o">=</span><span class="n">samples</span><span class="p">,</span> <span class="n">options</span><span class="o">=</span><span class="n">resolved_options</span><span class="p">,</span> <span class="n">real_model</span><span class="o">=</span><span class="n">real_model</span><span class="p">)</span>
+    <span class="n">mode_delays</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="n">JMartiModeDelayEstimate</span><span class="p">]</span> <span class="o">=</span> <span class="n">estimate_jmarti_mode_delays</span><span class="p">(</span>
+        <span class="n">modal_samples</span><span class="p">,</span> <span class="n">options</span><span class="o">=</span><span class="n">resolved_options</span><span class="p">,</span> <span class="n">logger</span><span class="o">=</span><span class="n">logger</span><span class="p">,</span>
+    <span class="p">)</span>
     <span class="n">hres_modal</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span> <span class="o">=</span> <span class="n">build_jmarti_hres_modal_responses</span><span class="p">(</span><span class="n">modal_samples</span><span class="o">=</span><span class="n">modal_samples</span><span class="p">,</span> <span class="n">mode_delays</span><span class="o">=</span><span class="n">mode_delays</span><span class="p">)</span>
     <span class="n">frequency_hz</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span> <span class="o">=</span> <span class="n">modal_samples</span><span class="o">.</span><span class="n">get_frequency_hz</span><span class="p">()</span>
     <span class="n">mode_count</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="n">modal_samples</span><span class="o">.</span><span class="n">get_mode_count</span><span class="p">()</span>
@@ -840,24 +951,56 @@
                     <span class="n">target_name</span><span class="o">=</span><span class="s2">&quot;Yc&quot;</span><span class="p">,</span>
                     <span class="n">mode_index</span><span class="o">=</span><span class="n">mode_index</span><span class="p">,</span>
                     <span class="n">options</span><span class="o">=</span><span class="n">resolved_options</span><span class="p">,</span>
+                    <span class="n">real_model</span><span class="o">=</span><span class="n">real_model</span><span class="p">,</span>
+                    <span class="n">logger</span><span class="o">=</span><span class="n">logger</span><span class="p">,</span>
                 <span class="p">),</span>
                 <span class="n">options</span><span class="o">=</span><span class="n">resolved_options</span><span class="p">,</span>
+                <span class="n">real_model</span><span class="o">=</span><span class="n">real_model</span><span class="p">,</span>
             <span class="p">)</span>
         <span class="p">)</span>
-        <span class="n">hres_fits</span><span class="o">.</span><span class="n">append</span><span class="p">(</span>
-            <span class="n">build_jmarti_mode_vector_fit</span><span class="p">(</span>
-                <span class="n">frequency_hz</span><span class="o">=</span><span class="n">frequency_hz</span><span class="p">,</span>
-                <span class="n">response_values</span><span class="o">=</span><span class="n">hres_response_values</span><span class="p">,</span>
-                <span class="n">loewner_seed</span><span class="o">=</span><span class="n">build_jmarti_mode_loewner_seed</span><span class="p">(</span>
+        <span class="k">if</span> <span class="n">real_model</span><span class="p">:</span>
+            <span class="c1"># Positive-real Yc (Re Yc(jw) &gt;= 0 at all frequencies), as EMTP and</span>
+            <span class="c1"># PSCAD enforce; it needs a proper fit with Yc(inf) = 1/Zc &gt; 0. Policy:</span>
+            <span class="c1"># Hres is strictly proper by construction, so its enforcement can only</span>
+            <span class="c1"># fail by non-convergence (an error); a Yc precondition depends on the</span>
+            <span class="c1"># user&#39;s VF options, so an improper Yc is kept and the skip is logged.</span>
+            <span class="k">if</span> <span class="p">(</span><span class="n">yc_fits</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">get_proportional_term</span><span class="p">()</span> <span class="o">==</span> <span class="mf">0.0</span> <span class="ow">and</span>
+                    <span class="nb">float</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">real</span><span class="p">(</span><span class="n">yc_fits</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">get_constant_term</span><span class="p">()))</span> <span class="o">&gt;</span> <span class="mf">0.0</span><span class="p">):</span>
+                <span class="n">yc_fits</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span> <span class="o">=</span> <span class="n">enforce_jmarti_yc_passivity</span><span class="p">(</span>
+                    <span class="n">yc_fits</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">],</span> <span class="n">frequency_hz</span><span class="p">,</span> <span class="n">yc_response_values</span><span class="p">,</span> <span class="n">resolved_options</span><span class="p">)</span>
+            <span class="k">elif</span> <span class="n">logger</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+                <span class="n">logger</span><span class="o">.</span><span class="n">add_warning</span><span class="p">(</span>
+                    <span class="s2">&quot;JMARTI Yc positive-real enforcement skipped: it requires a proper Yc fit with D &gt; 0&quot;</span><span class="p">,</span>
+                    <span class="n">device</span><span class="o">=</span><span class="sa">f</span><span class="s2">&quot;mode </span><span class="si">{</span><span class="n">mode_index</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">,</span> <span class="n">device_class</span><span class="o">=</span><span class="s2">&quot;JMARTI fitting&quot;</span><span class="p">,</span> <span class="n">device_property</span><span class="o">=</span><span class="s2">&quot;Yc&quot;</span><span class="p">,</span>
+                    <span class="n">value</span><span class="o">=</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;D=</span><span class="si">{</span><span class="n">yc_fits</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">get_constant_term</span><span class="p">()</span><span class="si">}</span><span class="s2">; &quot;</span>
+                           <span class="sa">f</span><span class="s2">&quot;E=</span><span class="si">{</span><span class="n">yc_fits</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">get_proportional_term</span><span class="p">()</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">),</span>
+                    <span class="n">expected_value</span><span class="o">=</span><span class="s2">&quot;vf_include_constant_term=True, vf_include_proportional_term=False&quot;</span><span class="p">)</span>
+            <span class="k">else</span><span class="p">:</span>
+                <span class="k">pass</span>
+            <span class="n">physical_fit</span><span class="p">:</span> <span class="n">JMartiRationalModeFit</span>
+            <span class="n">physical_delay</span><span class="p">:</span> <span class="n">JMartiModeDelayEstimate</span>
+            <span class="n">physical_fit</span><span class="p">,</span> <span class="n">physical_delay</span> <span class="o">=</span> <span class="n">_build_jmarti_physical_propagation_fit</span><span class="p">(</span>
+                <span class="n">modal_samples</span><span class="p">,</span> <span class="n">mode_delays</span><span class="p">[</span><span class="n">mode_index</span><span class="p">],</span> <span class="n">resolved_options</span><span class="p">)</span>
+            <span class="n">hres_fits</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">physical_fit</span><span class="p">)</span>
+            <span class="n">mode_delays</span><span class="p">[</span><span class="n">mode_index</span><span class="p">]</span> <span class="o">=</span> <span class="n">physical_delay</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="n">hres_fits</span><span class="o">.</span><span class="n">append</span><span class="p">(</span>
+                <span class="n">build_jmarti_mode_vector_fit</span><span class="p">(</span>
                     <span class="n">frequency_hz</span><span class="o">=</span><span class="n">frequency_hz</span><span class="p">,</span>
                     <span class="n">response_values</span><span class="o">=</span><span class="n">hres_response_values</span><span class="p">,</span>
-                    <span class="n">target_name</span><span class="o">=</span><span class="s2">&quot;Hres&quot;</span><span class="p">,</span>
-                    <span class="n">mode_index</span><span class="o">=</span><span class="n">mode_index</span><span class="p">,</span>
+                    <span class="n">loewner_seed</span><span class="o">=</span><span class="n">build_jmarti_mode_loewner_seed</span><span class="p">(</span>
+                        <span class="n">frequency_hz</span><span class="o">=</span><span class="n">frequency_hz</span><span class="p">,</span>
+                        <span class="n">response_values</span><span class="o">=</span><span class="n">hres_response_values</span><span class="p">,</span>
+                        <span class="n">target_name</span><span class="o">=</span><span class="s2">&quot;Hres&quot;</span><span class="p">,</span>
+                        <span class="n">mode_index</span><span class="o">=</span><span class="n">mode_index</span><span class="p">,</span>
+                        <span class="n">options</span><span class="o">=</span><span class="n">resolved_options</span><span class="p">,</span>
+                        <span class="n">real_model</span><span class="o">=</span><span class="n">real_model</span><span class="p">,</span>
+                        <span class="n">logger</span><span class="o">=</span><span class="n">logger</span><span class="p">,</span>
+                    <span class="p">),</span>
                     <span class="n">options</span><span class="o">=</span><span class="n">resolved_options</span><span class="p">,</span>
-                <span class="p">),</span>
-                <span class="n">options</span><span class="o">=</span><span class="n">resolved_options</span><span class="p">,</span>
+                    <span class="n">real_model</span><span class="o">=</span><span class="n">real_model</span><span class="p">,</span>
+                <span class="p">)</span>
             <span class="p">)</span>
-        <span class="p">)</span>
         <span class="n">mode_index</span> <span class="o">+=</span> <span class="mi">1</span>
 
     <span class="n">combined_fits</span> <span class="o">=</span> <span class="nb">list</span><span class="p">(</span><span class="n">yc_fits</span><span class="p">)</span>
@@ -869,12 +1012,48 @@
         <span class="n">options</span><span class="o">=</span><span class="n">resolved_options</span><span class="p">,</span>
     <span class="p">)</span>
 
+    <span class="c1"># The options own warning/check tolerances; diagnostics never turn them into fit rejection.</span>
+    <span class="k">if</span> <span class="n">logger</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="n">reference_selection</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">&quot;manual&quot;</span> <span class="k">if</span> <span class="n">resolved_options</span><span class="o">.</span><span class="n">get_reference_frequency_hz</span><span class="p">()</span> <span class="o">&gt;</span> <span class="mf">0.0</span> <span class="k">else</span> <span class="s2">&quot;automatic&quot;</span>
+        <span class="n">logger</span><span class="o">.</span><span class="n">add_info</span><span class="p">(</span>
+            <span class="s2">&quot;JMARTI modal reference selection&quot;</span><span class="p">,</span>
+            <span class="n">device_class</span><span class="o">=</span><span class="s2">&quot;JMARTI fitting&quot;</span><span class="p">,</span> <span class="n">device_property</span><span class="o">=</span><span class="s2">&quot;modal_reference&quot;</span><span class="p">,</span>
+            <span class="n">value</span><span class="o">=</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;mode=</span><span class="si">{</span><span class="n">reference_selection</span><span class="si">}</span><span class="s2">; &quot;</span>
+                   <span class="sa">f</span><span class="s2">&quot;requested_reference_hz=</span><span class="si">{</span><span class="n">resolved_options</span><span class="o">.</span><span class="n">get_reference_frequency_hz</span><span class="p">()</span><span class="si">}</span><span class="s2">; &quot;</span>
+                   <span class="sa">f</span><span class="s2">&quot;resolved_reference_hz=</span><span class="si">{</span><span class="n">modal_samples</span><span class="o">.</span><span class="n">get_reference_frequency_hz</span><span class="p">()</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">),</span>
+        <span class="p">)</span>
+        <span class="n">tolerance</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="n">resolved_options</span><span class="o">.</span><span class="n">get_decoupling_warning_tolerance</span><span class="p">()</span>
+        <span class="n">target</span><span class="p">:</span> <span class="nb">str</span>
+        <span class="n">errors</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span>
+        <span class="k">for</span> <span class="n">target</span><span class="p">,</span> <span class="n">errors</span> <span class="ow">in</span> <span class="p">((</span><span class="s2">&quot;Z&quot;</span><span class="p">,</span> <span class="n">modal_samples</span><span class="o">.</span><span class="n">get_decoupling_error_z</span><span class="p">()),</span>
+                               <span class="p">(</span><span class="s2">&quot;Y&quot;</span><span class="p">,</span> <span class="n">modal_samples</span><span class="o">.</span><span class="n">get_decoupling_error_y</span><span class="p">())):</span>
+            <span class="n">peak_index</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">argmax</span><span class="p">(</span><span class="n">errors</span><span class="p">))</span>
+            <span class="k">if</span> <span class="nb">float</span><span class="p">(</span><span class="n">errors</span><span class="p">[</span><span class="n">peak_index</span><span class="p">])</span> <span class="o">&gt;</span> <span class="n">tolerance</span><span class="p">:</span>
+                <span class="n">logger</span><span class="o">.</span><span class="n">add_warning</span><span class="p">(</span>
+                    <span class="s2">&quot;JMARTI modal decoupling exceeds configured warning tolerance&quot;</span><span class="p">,</span> <span class="n">device</span><span class="o">=</span><span class="n">target</span><span class="p">,</span>
+                    <span class="n">device_class</span><span class="o">=</span><span class="s2">&quot;JMARTI fitting&quot;</span><span class="p">,</span> <span class="n">device_property</span><span class="o">=</span><span class="s2">&quot;decoupling&quot;</span><span class="p">,</span>
+                    <span class="n">value</span><span class="o">=</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;maximum_error=</span><span class="si">{</span><span class="nb">float</span><span class="p">(</span><span class="n">errors</span><span class="p">[</span><span class="n">peak_index</span><span class="p">])</span><span class="si">}</span><span class="s2">; &quot;</span>
+                           <span class="sa">f</span><span class="s2">&quot;frequency_hz=</span><span class="si">{</span><span class="nb">float</span><span class="p">(</span><span class="n">frequency_hz</span><span class="p">[</span><span class="n">peak_index</span><span class="p">])</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">),</span>
+                    <span class="n">expected_value</span><span class="o">=</span><span class="n">tolerance</span><span class="p">,</span>
+                <span class="p">)</span>
+            <span class="k">else</span><span class="p">:</span>
+                <span class="k">pass</span>
+        <span class="n">logger</span><span class="o">.</span><span class="n">add_info</span><span class="p">(</span>
+            <span class="s2">&quot;JMARTI sampled passivity-like check limits&quot;</span><span class="p">,</span>
+            <span class="n">device_class</span><span class="o">=</span><span class="s2">&quot;JMARTI fitting&quot;</span><span class="p">,</span> <span class="n">device_property</span><span class="o">=</span><span class="s2">&quot;passivity_like&quot;</span><span class="p">,</span>
+            <span class="n">value</span><span class="o">=</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;minimum_real_yc_tolerance=</span><span class="si">{</span><span class="n">resolved_options</span><span class="o">.</span><span class="n">get_passivity_minimum_real_yc_tolerance</span><span class="p">()</span><span class="si">}</span><span class="s2">; &quot;</span>
+                   <span class="sa">f</span><span class="s2">&quot;maximum_hres_gain_tolerance=</span><span class="si">{</span><span class="n">resolved_options</span><span class="o">.</span><span class="n">get_passivity_maximum_hres_gain_tolerance</span><span class="p">()</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">),</span>
+        <span class="p">)</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="k">pass</span>
+
     <span class="k">return</span> <span class="n">build_jmarti_fit_bundle</span><span class="p">(</span>
         <span class="n">modal_samples</span><span class="o">=</span><span class="n">modal_samples</span><span class="p">,</span>
         <span class="n">mode_delays</span><span class="o">=</span><span class="n">mode_delays</span><span class="p">,</span>
         <span class="n">yc_fits</span><span class="o">=</span><span class="n">yc_fits</span><span class="p">,</span>
         <span class="n">hres_fits</span><span class="o">=</span><span class="n">hres_fits</span><span class="p">,</span>
         <span class="n">passivity_report</span><span class="o">=</span><span class="n">passivity_report</span><span class="p">,</span>
+        <span class="n">logger</span><span class="o">=</span><span class="n">logger</span><span class="p">,</span>
     <span class="p">)</span></div>
 
 </pre></div>

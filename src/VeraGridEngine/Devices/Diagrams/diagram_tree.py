@@ -80,7 +80,7 @@ class DiagramFolder:
         """
         if diagram in self.diagrams:
             self.diagrams.remove(diagram)
-        if getattr(diagram, 'group', None) is self:
+        if diagram.group is self:
             diagram.group = None
 
     def get_all_diagrams(self) -> List[BaseDiagram]:

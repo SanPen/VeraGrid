@@ -8,7 +8,7 @@ import numpy as np
 from scipy.sparse import csc_matrix, random, hstack, vstack
 import VeraGridEngine.api as gce
 from VeraGridEngine.Utils.Sparse import csc_stack_2d_ff
-from VeraGridEngine.Utils.Sparse.csc import sp_slice, sp_slice_rows, dense_to_csc
+from VeraGridEngine.Utils.Sparse.csc2 import sp_slice, sp_slice_rows, dense_to_csc, scipy_to_mat, mat_to_scipy
 
 
 def test_sp_slice():
@@ -25,14 +25,14 @@ def test_sp_slice():
     list_b = np.array([0, 2])
 
     A1 = A[np.ix_(list_a, list_b)]
-    A2 = sp_slice(A, list_a, list_b)
+    A2 = mat_to_scipy(sp_slice(scipy_to_mat(A), list_a, list_b))
 
     ok = np.allclose(A1.toarray(), A2.toarray())
 
     assert ok
 
     A3 = A[list_a, :]
-    A4 = sp_slice_rows(A, list_a)
+    A4 = mat_to_scipy(sp_slice_rows(scipy_to_mat(A), list_a))
 
     ok2 = np.allclose(A3.toarray(), A4.toarray())
 
@@ -57,7 +57,7 @@ def test_stack_4():
     # print('Scipy\t', time() - t)
 
     t = time()
-    E1 = csc_stack_2d_ff([A, B, C, D], 2, 2)
+    E1 = mat_to_scipy(csc_stack_2d_ff([scipy_to_mat(A), scipy_to_mat(B), scipy_to_mat(C), scipy_to_mat(D)], 2, 2))
     # print('Csparse3\t', time() - t)
     # print(A1)
     # print(B1)

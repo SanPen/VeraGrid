@@ -15,6 +15,37 @@ from VeraGridEngine.data_logger import DataLogger
 from VeraGridEngine.enumerations import CGMESVersions, TapChangerTypes
 
 
+@pytest.mark.parametrize("version", [CGMESVersions.v2_4_15, CGMESVersions.v3_0_0])
+def test_converter_export_for_both_cgmes_versions(version: CGMESVersions) -> None:
+    """Export native VSC and simplified HVDC equipment for each supported schema."""
+    grid: dev.MultiCircuit = dev.MultiCircuit(name="converter-export")
+    ac_from: dev.Bus = dev.Bus(name="AC from", Vnom=110.0)
+    ac_to: dev.Bus = dev.Bus(name="AC to", Vnom=110.0)
+    dc_bus: dev.Bus = dev.Bus(name="DC", Vnom=200.0, is_dc=True)
+    dc_to: dev.Bus = dev.Bus(name="DC to", Vnom=200.0, is_dc=True)
+    grid.add_bus(ac_from)
+    grid.add_bus(ac_to)
+    grid.add_bus(dc_bus)
+    grid.add_bus(dc_to)
+    grid.add_vsc(dev.VSC(bus_from=dc_bus, bus_to=ac_from, name="native VSC"))
+    grid.add_hvdc(dev.HvdcLine(bus_from=ac_from, bus_to=ac_to, name="HVDC", r=5.0))
+    grid.add_dc_line(dev.DcLine(bus_from=dc_bus, bus_to=dc_to, name="DC line", r=0.02))
+
+    # Exercise the complete conversion so both converter creation paths are covered.
+    exported: CgmesCircuit = veragrid_to_cgmes(
+        gc_model=grid, num_circ=None, pf_results=None,
+        cgmes_model=CgmesCircuit(cgmes_version=version), logger=DataLogger(), scn_idx=0,
+    )
+    assert len(exported.cgmes_assets.VsConverter_list) == 3
+    assert any(converter.name == "native VSC" for converter in exported.cgmes_assets.VsConverter_list)
+    assert len(exported.cgmes_assets.DCLineSegment_list) == 2
+    for segment in exported.cgmes_assets.DCLineSegment_list:
+        if segment.name == "DC line":
+            assert segment.resistance == pytest.approx(0.02 * 200.0 ** 2 / grid.Sbase)
+        else:
+            assert segment.resistance == 5.0
+
+
 def test_veragrid_to_cgmes_uses_profile_values_when_t_idx_is_provided() -> None:
     """CGMES export must use profile values when ``t_idx`` is provided."""
 
@@ -59,6 +90,7 @@ def test_veragrid_to_cgmes_uses_profile_values_when_t_idx_is_provided() -> None:
         cgmes_model=cgmes_model,
         logger=logger,
         t_idx=1,
+        scn_idx=0,
     )
 
     exported_load = exported.cgmes_assets.ConformLoad_list[0]
@@ -91,6 +123,34 @@ def test_veragrid_to_cgmes_uses_profile_values_when_t_idx_is_provided() -> None:
     assert current_limit_values == expected_values
 
 
+def test_veragrid_to_cgmes_uses_selected_stochastic_scenario() -> None:
+    """CGMES export must read the requested stochastic-scenario profile column."""
+
+    grid: dev.MultiCircuit = dev.MultiCircuit(name="cgmes-scenario-export")
+    grid.add_scenario(dev.StochasticScenario(name="Alternative", probability=0.5))
+
+    bus: dev.Bus = dev.Bus(name="B1", Vnom=110.0)
+    grid.add_bus(bus)
+
+    load: dev.Load = dev.Load(name="LD1", P=10.0, Q=5.0)
+    load.P_prof = np.array([[11.0, 101.0]])
+    load.Q_prof = np.array([[6.0, 51.0]])
+    grid.add_load(bus=bus, api_obj=load)
+
+    cgmes_model: CgmesCircuit = CgmesCircuit(cgmes_version=CGMESVersions.v2_4_15)
+    exported: CgmesCircuit = veragrid_to_cgmes(gc_model=grid,
+                                               num_circ=None,
+                                               pf_results=None,
+                                               cgmes_model=cgmes_model,
+                                               logger=DataLogger(),
+                                               t_idx=0,
+                                               scn_idx=1)
+
+    exported_load = exported.cgmes_assets.ConformLoad_list[0]
+    assert exported_load.p == 101.0
+    assert exported_load.q == 51.0
+
+
 @pytest.mark.parametrize("tc_type", [TapChangerTypes.NoRegulation, TapChangerTypes.VoltageRegulation])
 def test_exporting_the_tap_values_leaves_the_tap_changer_as_it_was(tc_type: TapChangerTypes) -> None:
     """Export an off-nominal fixed tap without touching the table or the position of the device."""
@@ -106,7 +166,7 @@ def test_exporting_the_tap_values_leaves_the_tap_changer_as_it_was(tc_type: TapC
     tap_changer.tap_position = 7
     transformer.tap_module = table[8]
 
-    get_transformer_tap_values_for_cgmes_export(mc_elm=transformer, logger=DataLogger())
+    get_transformer_tap_values_for_cgmes_export(mc_elm=transformer, logger=DataLogger(), t_idx=None, scn_idx=0)
 
     assert tap_changer.tc_type == tc_type
     assert tap_changer.tap_position == 7
@@ -146,7 +206,7 @@ def test_exported_tap_values_read_back_as_the_same_module(shape: str, position: 
     transformer: dev.Transformer2W = _transformer_on_a_table(table=table, position=position)
 
     low, high, normal, neutral, increment, step = get_transformer_tap_values_for_cgmes_export(mc_elm=transformer,
-                                                                                               logger=DataLogger())
+                                                                                               logger=DataLogger(), t_idx=None, scn_idx=0)
 
     imported: TapChanger = TapChanger()
     imported.init_from_cgmes(low=low, high=high, normal=normal, neutral=neutral, stepVoltageIncrement=increment,
@@ -164,7 +224,7 @@ def test_a_module_of_one_exports_the_neutral_step(module: float) -> None:
     transformer.tap_module = module
 
     values: tuple[int, int, int, int, float, int] = get_transformer_tap_values_for_cgmes_export(mc_elm=transformer,
-                                                                                               logger=DataLogger())
+                                                                                               logger=DataLogger(), t_idx=None, scn_idx=0)
 
     assert values[5] == 8
     assert values[4] == 1.25
@@ -180,7 +240,7 @@ def test_a_module_off_one_at_the_neutral_leaves_it_with_the_sign_of_the_table(sh
     transformer.tap_module = module
 
     low, high, normal, neutral, increment, step = get_transformer_tap_values_for_cgmes_export(mc_elm=transformer,
-                                                                                               logger=DataLogger())
+                                                                                               logger=DataLogger(), t_idx=None, scn_idx=0)
 
     imported: TapChanger = TapChanger()
     imported.init_from_cgmes(low=low, high=high, normal=normal, neutral=neutral, stepVoltageIncrement=increment,
@@ -203,7 +263,7 @@ def test_a_module_off_one_at_a_neutral_on_an_end_leaves_on_the_only_step_beside(
     transformer.tap_module = module
 
     low, high, normal, neutral_step, increment, step = get_transformer_tap_values_for_cgmes_export(
-        mc_elm=transformer, logger=DataLogger())
+        mc_elm=transformer, logger=DataLogger(), t_idx=None, scn_idx=0)
 
     imported: TapChanger = TapChanger()
     imported.init_from_cgmes(low=low, high=high, normal=normal, neutral=neutral_step, stepVoltageIncrement=increment,
@@ -225,7 +285,7 @@ def test_a_fixed_changer_of_module_one_keeps_the_generic_sign(dv: float) -> None
     transformer.tap_module = 1.0
 
     values: tuple[int, int, int, int, float, int] = get_transformer_tap_values_for_cgmes_export(mc_elm=transformer,
-                                                                                               logger=DataLogger())
+                                                                                               logger=DataLogger(), t_idx=None, scn_idx=0)
 
     assert values[5] == 8
     assert values[4] == np.sign(dv) * 1.25
@@ -238,7 +298,7 @@ def test_a_module_of_one_on_a_flat_table_exports_the_neutral_step() -> None:
     transformer.tap_module = 1.0
 
     values: tuple[int, int, int, int, float, int] = get_transformer_tap_values_for_cgmes_export(mc_elm=transformer,
-                                                                                               logger=DataLogger())
+                                                                                               logger=DataLogger(), t_idx=None, scn_idx=0)
 
     assert values[5] == 8
     assert values[4] == 1.25
@@ -253,7 +313,7 @@ def test_a_module_of_one_takes_the_sign_of_the_table(shape: str, sign: float, dv
     transformer.tap_module = 1.0
 
     values: tuple[int, int, int, int, float, int] = get_transformer_tap_values_for_cgmes_export(mc_elm=transformer,
-                                                                                               logger=DataLogger())
+                                                                                               logger=DataLogger(), t_idx=None, scn_idx=0)
 
     assert values[4] == sign * 1.25
 
@@ -267,7 +327,7 @@ def test_a_module_of_one_exports_the_neutral_step_below_zero() -> None:
     transformer.tap_module = 1.0
 
     values: tuple[int, int, int, int, float, int] = get_transformer_tap_values_for_cgmes_export(mc_elm=transformer,
-                                                                                               logger=DataLogger())
+                                                                                               logger=DataLogger(), t_idx=None, scn_idx=0)
 
     assert values[3] == 0
     assert values[5] == 0

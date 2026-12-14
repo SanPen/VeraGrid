@@ -215,18 +215,20 @@ class Winding(Transformer2W):
         return super().get_clock_phase()
 
     def transformer_admittance(self, vtap_f: float, vtap_t: float,
-                               logger: Logger) -> tuple[Mat, Mat, Mat, Mat]:
+                               logger: Logger,
+                               frequency_ratio: float = 1.0) -> tuple[Mat, Mat, Mat, Mat]:
         """Build NABC blocks for one branch of a multi-winding star equivalent.
 
         :param vtap_f: From-side virtual tap.
         :param vtap_t: To-side virtual tap.
         :param logger: Calculation diagnostics.
+        :param frequency_ratio: Harmonic-to-fundamental frequency ratio.
         :return: Yff, Yft, Ytf and Ytt, each in NABC order.
         """
         internal_from: bool = self.bus_from is not None and self.bus_from.internal
         internal_to: bool = self.bus_to is not None and self.bus_to.internal
         if not internal_from and not internal_to:
-            return super().transformer_admittance(vtap_f, vtap_t, logger)
+            return super().transformer_admittance(vtap_f, vtap_t, logger, frequency_ratio=frequency_ratio)
         else:
             pass
 
@@ -240,8 +242,8 @@ class Winding(Transformer2W):
         else:
             pass
 
-        z1: complex = complex(self.R, self.X)
-        z2: complex = complex(self.R2, self.X2)
+        z1: complex = complex(self.R, self.X * frequency_ratio)
+        z2: complex = complex(self.R2, self.X2 * frequency_ratio)
         if abs(z2) < 1e-12:
             # Passive transformer leakage is identical in sequences 1 and 2 in PF.
             z2 = z1
@@ -263,7 +265,8 @@ class Winding(Transformer2W):
             vtap_f, vtap_t, logger,
             conn_f=WindingType.NeutralStar if conn_f == WindingType.FloatingStar else conn_f,
             conn_t=WindingType.NeutralStar if conn_t == WindingType.FloatingStar else conn_t,
-            clock_phase=clock_phase)
+            clock_phase=clock_phase,
+            frequency_ratio=frequency_ratio)
         scaling: Mat = fortescue_012_to_abc(0.0, 1.0, z1 / z2)
         block: Mat
         for block in (yff, yft, ytf, ytt):
@@ -273,7 +276,7 @@ class Winding(Transformer2W):
         external: WindingType = conn_t if internal_from else conn_f
         explicit_neutral: bool = external == WindingType.NeutralStar and 0 in self.phases
         if external in (WindingType.GroundedStar, WindingType.Delta) or explicit_neutral:
-            z0: complex = complex(self.R0, self.X0)
+            z0: complex = complex(self.R0, self.X0 * frequency_ratio)
             if not np.isfinite(z0) or abs(z0) < 1e-12:
                 raise ValueError(f"Three-phase winding Z0 must be finite and nonzero: {self.name}; "
                                  "set R0/X0 or export TypTr3 uk0hm/uk0ml/uk0hl and ur0hm/ur0ml/ur0hl")

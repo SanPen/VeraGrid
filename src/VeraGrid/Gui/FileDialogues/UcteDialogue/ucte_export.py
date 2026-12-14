@@ -14,7 +14,7 @@ from VeraGrid.Gui.FileDialogues.UcteDialogue.ucte_export_gui import Ui_UcteExpor
 from VeraGridEngine.enumerations import FileType, UcteExportMode
 
 if TYPE_CHECKING:
-    from VeraGrid.Gui.Main.SubClasses.io import IoMain
+    from VeraGrid.Gui.Main.VeraGridMain import VeraGridMainGUI
 
 
 class UcteExportDialogue(QtWidgets.QDialog):
@@ -22,7 +22,7 @@ class UcteExportDialogue(QtWidgets.QDialog):
     Dialogue to export the active circuit to UCTE.
     """
 
-    def __init__(self, app: IoMain) -> None:
+    def __init__(self, app: VeraGridMainGUI) -> None:
         """
         Build the UCTE export dialogue.
 
@@ -36,7 +36,7 @@ class UcteExportDialogue(QtWidgets.QDialog):
         self.setWindowTitle(self.tr("UCTE export"))
         self.setModal(True)
 
-        self.app: IoMain = app
+        self.app: VeraGridMainGUI = app
 
         self.ucte_export_modes: list[UcteExportMode] = [
             UcteExportMode.SingleFile,
@@ -202,7 +202,7 @@ class UcteExportDialogue(QtWidgets.QDialog):
         else:
             pass
 
-        default_name: str = os.path.join(self.app.project_directory, self.app.ui.grid_name_line_edit.text())
+        default_name: str = os.path.join(self.app.project_directory, self.app.settings_window.get_grid_name())
         file_filter: str = self.get_dialogue_file_filter(export_mode=export_mode)
         selected_file_name, type_selected = QtWidgets.QFileDialog.getSaveFileName(self,
                                                                                    self.tr("Export to UCTE"),
@@ -222,6 +222,7 @@ class UcteExportDialogue(QtWidgets.QDialog):
                     file_type=FileType.UCTE,
                     ucte_export_mode=export_mode,
                     t_idx=selected_t_idx,
+                    scn_idx=self.app.database_tab.get_time_series_scn_idx(),
                 )
             )
 

@@ -10,7 +10,7 @@ import math
 from VeraGridEngine.Devices.Dynamic.rms_template import RmsModelTemplate
 from VeraGridEngine.Devices.Dynamic.var_factory import VarFactory
 from VeraGridEngine.Templates.Rms.common.control_realization import ControlRealization
-from VeraGridEngine.Templates.Rms.synchronous_machines.genrou_exc_gov_rms_template import _anti_windup_state_derivative
+from VeraGridEngine.Templates.Rms.synchronous_machines.genrou_exc_gov_rms_template import anti_windup_state_derivative
 from VeraGridEngine.Utils.Symbolic.symbolic import Const, Expr, Var
 import VeraGridEngine.Utils.Symbolic.symbolic as sym
 
@@ -264,7 +264,7 @@ def build_exc_i_e_e_e_a_c7_b_template(
     exciter_derivative: Expr = (winding_input - equivalent_field_expression) / te
     builder.differential(
         exciter_voltage,
-        _anti_windup_state_derivative(
+        anti_windup_state_derivative(
             exciter_voltage, exciter_derivative, vemin,
             (vfemax - kd * field_current) / ke,
         ),

@@ -2,17 +2,23 @@
 # License, v. 2.0. If a copy of the MPL was not distributed with this
 # file, You can obtain one at https://mozilla.org/MPL/2.0/.  
 # SPDX-License-Identifier: MPL-2.0
+from __future__ import annotations
 import datetime
 
 import numpy as np
 import pandas as pd
-from typing import Union
+from typing import Union, TYPE_CHECKING
 from VeraGridEngine.Devices.multi_circuit import MultiCircuit
 from VeraGridEngine.enumerations import SolverType, TimeGrouping, EngineType, SimulationTypes
 from VeraGridEngine.Simulations.OPF.opf_options import OptimalPowerFlowOptions
-from VeraGridEngine.Simulations.OPF.Formulations.linear_opf_ts import run_linear_opf_ts, SystemVars
+from VeraGridEngine.Simulations.OPF.Formulations.Linear.linear_opf_ts import run_linear_opf_ts
+from VeraGridEngine.Simulations.OPF.Formulations.Linear.linear_opf_vars import SystemVars
+from VeraGridEngine.Simulations.OPF.Formulations.Linear.linear_opf_zonal import populate_results_spatial_grouping_metadata
 from VeraGridEngine.Simulations.OPF.simple_dispatch_ts import run_greedy_dispatch_ts
 from VeraGridEngine.Simulations.OPF.ac_opf_worker import run_nonlinear_opf
+from VeraGridEngine.Compilers.circuit_to_data import compile_numerical_circuit_at
+from VeraGridEngine.Compilers.update_data import update_numerical_circuit_at
+from VeraGridEngine.DataStructures.numerical_circuit import NumericalCircuit
 from VeraGridEngine.Simulations.OPF.opf_ts_results import OptimalPowerFlowTimeSeriesResults
 from VeraGridEngine.Simulations.PowerFlow.power_flow_options import PowerFlowOptions
 from VeraGridEngine.Simulations.driver_template import TimeSeriesDriverTemplate
@@ -21,11 +27,16 @@ from VeraGridEngine.basic_structures import IntVec, Vec, get_time_groups
 from VeraGridEngine.Compilers.Gslv.activation import GSLV_AVAILABLE, GSLV_UNAVAILABLE_REASON
 from VeraGridEngine.Compilers.Gslv.Simulations.opf import gslv_opf
 
+if TYPE_CHECKING:
+    from VeraGridEngine.DataStructures.investments_modifiers import InvestmentsModifiers
+
 
 class OptimalPowerFlowTimeSeriesDriver(TimeSeriesDriverTemplate):
     __slots__ = (
         "options",
+        "scn_idx",
         "all_solved",
+        "investments_modifiers",
     )
 
     name = 'Optimal power flow time series'
@@ -36,7 +47,9 @@ class OptimalPowerFlowTimeSeriesDriver(TimeSeriesDriverTemplate):
                  options: Union[OptimalPowerFlowOptions, None] = None,
                  time_indices: Union[IntVec, None] = None,
                  clustering_results: Union[ClusteringResults, None] = None,
-                 engine: EngineType = EngineType.VeraGrid):
+                 engine: EngineType = EngineType.VeraGrid,
+                 scn_idx: int = 0,
+                 investments_modifiers: InvestmentsModifiers | None = None):
         """
         Initialize the OPF time-series driver.
 
@@ -45,6 +58,7 @@ class OptimalPowerFlowTimeSeriesDriver(TimeSeriesDriverTemplate):
         :param time_indices: Time indices to simulate.
         :param clustering_results: Optional clustering results.
         :param engine: Calculation engine to use.
+        :param scn_idx: Stochastic scenario column to compile.
         """
         TimeSeriesDriverTemplate.__init__(self,
                                           grid=grid,
@@ -55,6 +69,8 @@ class OptimalPowerFlowTimeSeriesDriver(TimeSeriesDriverTemplate):
 
         # Options to use
         self.options = options if options else OptimalPowerFlowOptions()
+        self.scn_idx: int = scn_idx
+        self.investments_modifiers: InvestmentsModifiers | None = investments_modifiers
 
         # find the number of time steps
         nt = len(self.time_indices) if self.time_indices is not None else 1
@@ -63,12 +79,15 @@ class OptimalPowerFlowTimeSeriesDriver(TimeSeriesDriverTemplate):
         self.results: OptimalPowerFlowTimeSeriesResults = OptimalPowerFlowTimeSeriesResults(
             bus_names=self.grid.get_bus_names(),
             branch_names=self.grid.get_branch_names(add_hvdc=False, add_vsc=False, add_switch=True),
-            load_names=self.grid.get_load_names(),
+            load_names=(self.grid.get_load_names() if self.options.solver == SolverType.GREEDY_DISPATCH_OPF
+                        else self.grid.get_load_like_devices_names()),
             generator_names=self.grid.get_generator_names(),
             battery_names=self.grid.get_battery_names(),
             shunt_like_names=self.grid.get_shunt_like_devices_names(),
             hvdc_names=self.grid.get_hvdc_names(),
-            vsc_names=self.grid.get_vsc_names(),
+            vsc_names=self.grid.get_converter_names(),
+            converter_is_lcc=np.concatenate((np.zeros(self.grid.get_vsc_number(), dtype=int),
+                                             np.ones(self.grid.get_lcc_number(), dtype=int))),
             fuel_names=self.grid.get_fuel_names(),
             emission_names=self.grid.get_emission_names(),
             technology_names=self.grid.get_technology_names(),
@@ -80,6 +99,15 @@ class OptimalPowerFlowTimeSeriesDriver(TimeSeriesDriverTemplate):
                 datetime.datetime.now()],
             bus_types=np.ones(self.grid.get_bus_number(), dtype=int),
             clustering_results=clustering_results
+        )
+        if self.results.time_indices is None and self.time_indices is not None:
+            self.results.time_indices = self.time_indices
+        else:
+            pass
+        populate_results_spatial_grouping_metadata(
+            results=self.results,
+            grid=self.grid,
+            zonal_grouping=self.options.zonal_grouping,
         )
 
         self.all_solved = True
@@ -110,6 +138,8 @@ class OptimalPowerFlowTimeSeriesDriver(TimeSeriesDriverTemplate):
         # DC optimal power flow
         opf_vars, model = run_linear_opf_ts(
             grid=self.grid,
+            scn_idx=self.scn_idx,
+            use_numerical_circuit_update=self.options.use_numerical_circuit_update,
             time_indices=self.time_indices,
             dispatch_mode=self.options.dispatch_mode,
             solver_type=self.options.mip_solver,
@@ -123,8 +153,13 @@ class OptimalPowerFlowTimeSeriesDriver(TimeSeriesDriverTemplate):
             quadratic_costs=self.options.quadratic_costs,
             lodf_threshold=self.options.lodf_tolerance,
             inter_aggregation_info=self.options.inter_aggregation_info,
+            fcf_cuts=self.options.sddp_cuts,
+            discount_factor=self.options.sddp_discount_factor,
             use_glsk_as_cost=self.options.use_glsk_as_cost,
             add_losses_approximation=self.options.add_losses_approximation,
+            consider_branch_angle_limits=self.options.consider_branch_angle_limits,
+            consider_ancillary_services=self.options.consider_ancillary_services,
+            investments_modifiers=self.investments_modifiers,
             logger=self.logger,
             progress_text=self.report_text,
             progress_func=self.report_progress,
@@ -142,6 +177,7 @@ class OptimalPowerFlowTimeSeriesDriver(TimeSeriesDriverTemplate):
 
         self.results.battery_power = opf_vars.batt_vars.p
         self.results.battery_energy = opf_vars.batt_vars.e
+        self.results.battery_energy_value = opf_vars.batt_vars.energy_value
 
         self.results.generator_power = opf_vars.gen_vars.p
         self.results.generator_shedding = opf_vars.gen_vars.shedding
@@ -154,8 +190,8 @@ class OptimalPowerFlowTimeSeriesDriver(TimeSeriesDriverTemplate):
         self.results.generator_shutting_down = opf_vars.gen_vars.shutting_down
         self.results.generator_invested = opf_vars.gen_vars.invested
 
-        self.results.Sf = opf_vars.branch_vars.flows
-        self.results.St = -opf_vars.branch_vars.flows
+        self.results.Sf = opf_vars.branch_vars.flows + 0.5 * opf_vars.branch_vars.losses
+        self.results.St = -opf_vars.branch_vars.flows + 0.5 * opf_vars.branch_vars.losses
         self.results.overloads = opf_vars.branch_vars.flow_slacks_pos - opf_vars.branch_vars.flow_slacks_neg
         self.results.overloads_cost = opf_vars.branch_vars.overload_cost
         self.results.losses = opf_vars.branch_vars.losses
@@ -171,6 +207,13 @@ class OptimalPowerFlowTimeSeriesDriver(TimeSeriesDriverTemplate):
 
         self.results.fluid_node_current_level = opf_vars.fluid_node_vars.current_level
         self.results.fluid_node_fluid_value = opf_vars.fluid_node_vars.fluid_value
+
+        self.results.ancillary_service_names = self.grid.get_ancillary_service_names()
+        self.results.ancillary_service_allocation = opf_vars.ancillary_service_vars.allocation
+        self.results.ancillary_service_prices = opf_vars.ancillary_service_vars.prices
+        self.results.ancillary_service_shortage = opf_vars.ancillary_service_vars.shortage
+        self.results.ancillary_service_gen_allocation = opf_vars.ancillary_service_vars.gen_alloc
+        self.results.ancillary_service_batt_allocation = opf_vars.ancillary_service_vars.batt_alloc
         self.results.fluid_node_flow_in = opf_vars.fluid_node_vars.flow_in
         self.results.fluid_node_flow_out = opf_vars.fluid_node_vars.flow_out
         self.results.fluid_node_p2x_flow = opf_vars.fluid_node_vars.p2x_flow
@@ -207,6 +250,8 @@ class OptimalPowerFlowTimeSeriesDriver(TimeSeriesDriverTemplate):
         # DC optimal power flow
         opf_vars, model = run_linear_opf_ts(
             grid=self.grid,
+            scn_idx=self.scn_idx,
+            use_numerical_circuit_update=self.options.use_numerical_circuit_update,
             time_indices=time_indices,
             dispatch_mode=self.options.dispatch_mode,
             solver_type=self.options.mip_solver,
@@ -222,8 +267,13 @@ class OptimalPowerFlowTimeSeriesDriver(TimeSeriesDriverTemplate):
             inter_aggregation_info=self.options.inter_aggregation_info,
             energy_0=energy_0,
             fluid_level_0=fluid_level_0,
+            fcf_cuts=self.options.sddp_cuts,
+            discount_factor=self.options.sddp_discount_factor,
             use_glsk_as_cost=self.options.use_glsk_as_cost,
             add_losses_approximation=self.options.add_losses_approximation,
+            consider_branch_angle_limits=self.options.consider_branch_angle_limits,
+            consider_ancillary_services=self.options.consider_ancillary_services,
+            investments_modifiers=self.investments_modifiers,
             logger=self.logger,
             verbose=self.options.verbose,
             robust=self.options.robust,
@@ -239,6 +289,7 @@ class OptimalPowerFlowTimeSeriesDriver(TimeSeriesDriverTemplate):
 
         self.results.battery_power[result_indices, :] = opf_vars.batt_vars.p
         self.results.battery_energy[result_indices, :] = opf_vars.batt_vars.e
+        self.results.battery_energy_value[result_indices, :] = opf_vars.batt_vars.energy_value
 
         self.results.generator_power[result_indices, :] = opf_vars.gen_vars.p
         self.results.generator_shedding[result_indices, :] = opf_vars.gen_vars.shedding
@@ -249,8 +300,8 @@ class OptimalPowerFlowTimeSeriesDriver(TimeSeriesDriverTemplate):
         self.results.generator_shutting_down[result_indices, :] = opf_vars.gen_vars.shutting_down
         self.results.generator_invested[result_indices, :] = opf_vars.gen_vars.invested
 
-        self.results.Sf[result_indices, :] = opf_vars.branch_vars.flows
-        self.results.St[result_indices, :] = -opf_vars.branch_vars.flows
+        self.results.Sf[result_indices, :] = opf_vars.branch_vars.flows + 0.5 * opf_vars.branch_vars.losses
+        self.results.St[result_indices, :] = -opf_vars.branch_vars.flows + 0.5 * opf_vars.branch_vars.losses
         self.results.overloads[result_indices, :] = (opf_vars.branch_vars.flow_slacks_pos
                                                      - opf_vars.branch_vars.flow_slacks_neg)
         self.results.overloads_cost[result_indices, :] = opf_vars.branch_vars.overload_cost
@@ -299,7 +350,8 @@ class OptimalPowerFlowTimeSeriesDriver(TimeSeriesDriverTemplate):
             time_indices=self.time_indices,
             text_prog=self.report_text,
             prog_func=self.report_progress,
-            logger=self.logger
+            logger=self.logger,
+            scn_idx=self.scn_idx
         )
 
         self.results.generator_power[self.time_indices, :] = gen_dispatch  # already in MW
@@ -308,7 +360,7 @@ class OptimalPowerFlowTimeSeriesDriver(TimeSeriesDriverTemplate):
         self.results.battery_energy[self.time_indices, :] = battery_energy
 
         self.results.load_shedding[self.time_indices, :] = load_shedding
-        self.results.load_power[self.time_indices, :] = load_profile
+        self.results.load_power[self.time_indices, :] = load_profile - load_shedding
 
         self.results.converged[self.time_indices] = True
 
@@ -353,7 +405,8 @@ class OptimalPowerFlowTimeSeriesDriver(TimeSeriesDriverTemplate):
             time_indices=time_indices,
             text_prog=self.report_text,
             prog_func=self.report_progress,
-            logger=self.logger
+            logger=self.logger,
+            scn_idx=self.scn_idx
         )
 
         self.results.generator_power[result_indices, :] = gen_dispatch  # already in MW
@@ -362,7 +415,7 @@ class OptimalPowerFlowTimeSeriesDriver(TimeSeriesDriverTemplate):
         self.results.battery_energy[result_indices, :] = battery_energy
 
         self.results.load_shedding[result_indices, :] = load_shedding
-        self.results.load_power[result_indices, :] = load_profile
+        self.results.load_power[result_indices, :] = load_profile - load_shedding
 
         self.results.converged[result_indices] = True
 
@@ -397,17 +450,30 @@ class OptimalPowerFlowTimeSeriesDriver(TimeSeriesDriverTemplate):
         :return: ``None``.
         """
         self.report_progress(0.0)
+        nc: NumericalCircuit | None = None
         for it, t in enumerate(self.time_indices):
 
             # report progress
             self.report_text('Nonlinear OPF at ' + str(self.grid.time_profile[t]) + '...')
             self.report_progress2(it, len(self.time_indices))
 
+            # Recompile after topology reduction, which changes the circuit in place.
+            if not self.options.use_numerical_circuit_update or nc is None or nc.topology_performed:
+                nc = compile_numerical_circuit_at(circuit=self.grid, t_idx=t, scn_idx=self.scn_idx,
+                                                  investments_modifiers=self.investments_modifiers,
+                                                  logger=self.logger)
+            else:
+                update_numerical_circuit_at(nc=nc, circuit=self.grid, t_idx=t, scn_idx=self.scn_idx,
+                                            investments_modifiers=self.investments_modifiers,
+                                            logger=self.logger)
+
             # run opf
             res = run_nonlinear_opf(
                 grid=self.grid,
                 opf_options=self.options,
                 t_idx=t,
+                scn_idx=self.scn_idx,
+                numerical_circuit=nc,
                 # for the first power flow, use the given strategy
                 # for the successive ones, use the previous solution
                 # Sbus_pf0=self.results.Sbus[it - 1, :] if it > 0 else None,
@@ -418,6 +484,7 @@ class OptimalPowerFlowTimeSeriesDriver(TimeSeriesDriverTemplate):
             self.results.voltage[it, :] = res.V
             self.results.Sbus[it, :] = res.S * Sbase
             self.results.bus_shadow_prices[it, :] = res.lam_p
+            self.results.load_power[it, :] = res.load_power
             # self.results.load_shedding = npa_res.load_shedding[0, :]
             # self.results.battery_power = npa_res.battery_p[0, :]
             # self.results.battery_energy = npa_res.battery_energy[0, :]
@@ -436,7 +503,18 @@ class OptimalPowerFlowTimeSeriesDriver(TimeSeriesDriverTemplate):
 
             self.results.hvdc_Pf[it, :] = res.hvdc_Pf
             self.results.hvdc_loading[it, :] = res.hvdc_loading
+            self.results.vsc_Pf[it, :] = res.vsc_Pf * Sbase
+            self.results.vsc_loading[it, :] = res.vsc_loading
             self.results.converged[it] = res.converged
+            self.results.error_values[it] = res.error
+
+            if not res.converged:
+                self.logger.add_error('Nonlinear OPF did not converge',
+                                      device=str(self.grid.time_profile[t]),
+                                      value=f'Iterations: {res.iterations}; residual: {res.error}',
+                                      expected_value=f'Residual < {self.options.ips_tolerance}')
+            else:
+                pass
 
             if self.is_cancel():
                 return None
@@ -459,17 +537,30 @@ class OptimalPowerFlowTimeSeriesDriver(TimeSeriesDriverTemplate):
         :param result_indices: Result rows where each solved time index must be stored.
         :return: ``None``.
         """
+        nc: NumericalCircuit | None = None
         for it, t in enumerate(time_indices):
             result_idx: int = int(result_indices[it])
 
             # report progress
             self.report_text('Nonlinear OPF at ' + str(self.grid.time_profile[t]) + '...')
 
+            # Recompile after topology reduction, which changes the circuit in place.
+            if not self.options.use_numerical_circuit_update or nc is None or nc.topology_performed:
+                nc = compile_numerical_circuit_at(circuit=self.grid, t_idx=t, scn_idx=self.scn_idx,
+                                                  investments_modifiers=self.investments_modifiers,
+                                                  logger=self.logger)
+            else:
+                update_numerical_circuit_at(nc=nc, circuit=self.grid, t_idx=t, scn_idx=self.scn_idx,
+                                            investments_modifiers=self.investments_modifiers,
+                                            logger=self.logger)
+
             # run opf
             res = run_nonlinear_opf(
                 grid=self.grid,
                 opf_options=self.options,
                 t_idx=t,
+                scn_idx=self.scn_idx,
+                numerical_circuit=nc,
                 # for the first power flow, use the given strategy
                 # for the successive ones, use the previous solution
                 # Sbus_pf0=self.results.Sbus[it - 1, :] if it > 0 else None,
@@ -480,6 +571,7 @@ class OptimalPowerFlowTimeSeriesDriver(TimeSeriesDriverTemplate):
             self.results.voltage[result_idx, :] = res.V
             self.results.Sbus[result_idx, :] = res.S * Sbase
             self.results.bus_shadow_prices[result_idx, :] = res.lam_p
+            self.results.load_power[result_idx, :] = res.load_power
             # self.results.load_shedding = npa_res.load_shedding[0, :]
             # self.results.battery_power = npa_res.battery_p[0, :]
             # self.results.battery_energy = npa_res.battery_energy[0, :]
@@ -498,7 +590,18 @@ class OptimalPowerFlowTimeSeriesDriver(TimeSeriesDriverTemplate):
 
             self.results.hvdc_Pf[result_idx, :] = res.hvdc_Pf
             self.results.hvdc_loading[result_idx, :] = res.hvdc_loading
+            self.results.vsc_Pf[result_idx, :] = res.vsc_Pf * Sbase
+            self.results.vsc_loading[result_idx, :] = res.vsc_loading
             self.results.converged[result_idx] = res.converged
+            self.results.error_values[result_idx] = res.error
+
+            if not res.converged:
+                self.logger.add_error('Nonlinear OPF did not converge',
+                                      device=str(self.grid.time_profile[t]),
+                                      value=f'Iterations: {res.iterations}; residual: {res.error}',
+                                      expected_value=f'Residual < {self.options.ips_tolerance}')
+            else:
+                pass
 
             if self.is_cancel():
                 return None
@@ -692,9 +795,9 @@ class OptimalPowerFlowTimeSeriesDriver(TimeSeriesDriverTemplate):
                 self.engine = EngineType.VeraGrid
                 self.logger.add_warning(f'GSLV unavailable: {GSLV_UNAVAILABLE_REASON}; falling back to VeraGrid')
             else:
-                if self.options.solver != SolverType.LINEAR_OPF:
+                if self.options.solver not in (SolverType.LINEAR_OPF, SolverType.NONLINEAR_OPF):
                     self.engine = EngineType.VeraGrid
-                    self.logger.add_warning('GSLV OPF time series only supports LINEAR_OPF, falling back to VeraGrid')
+                    self.logger.add_warning('GSLV OPF time series requires linear or nonlinear OPF; falling back to VeraGrid')
                 else:
                     pass
         else:
@@ -725,17 +828,18 @@ class OptimalPowerFlowTimeSeriesDriver(TimeSeriesDriverTemplate):
                 # GSLV returns compact result matrices for the requested time window.
                 source_time_indices = result_time_indices
 
-            if self.options.solver == SolverType.LINEAR_OPF:
-                self.report_text('Running Linear OPF with GSLV...')
+            if self.options.solver in (SolverType.LINEAR_OPF, SolverType.NONLINEAR_OPF):
+                self.report_text('Running OPF with GSLV...')
 
                 gslv_res = gslv_opf(circuit=self.grid,
                                     opf_options=self.options,
                                     time_series=use_time_series,
                                     time_indices=self.time_indices,
-                                    logger=self.logger)
+                                    logger=self.logger,
+                                    scn_idx=self.scn_idx)
 
                 self.results.voltage[result_time_indices, :] = gslv_res.voltage[source_time_indices, :]
-                self.results.Sbus[result_time_indices, :] = gslv_res.Sbus[source_time_indices, :].real
+                self.results.Sbus[result_time_indices, :] = gslv_res.Sbus[source_time_indices, :]
                 self.results.bus_shadow_prices[result_time_indices, :] = gslv_res.bus_shadow_prices[
                     source_time_indices, :
                 ]
@@ -781,8 +885,8 @@ class OptimalPowerFlowTimeSeriesDriver(TimeSeriesDriverTemplate):
                     source_time_indices, :
                 ]
 
-                self.results.Sf[result_time_indices, :] = gslv_res.Sf[source_time_indices, :].real
-                self.results.St[result_time_indices, :] = gslv_res.St[source_time_indices, :].real
+                self.results.Sf[result_time_indices, :] = gslv_res.Sf[source_time_indices, :]
+                self.results.St[result_time_indices, :] = gslv_res.St[source_time_indices, :]
                 self.results.loading[result_time_indices, :] = gslv_res.loading[source_time_indices, :].real
                 self.results.losses[result_time_indices, :] = gslv_res.losses[source_time_indices, :]
                 self.results.tap_angle[result_time_indices, :] = gslv_res.tap_angle[source_time_indices, :]
@@ -842,6 +946,7 @@ class OptimalPowerFlowTimeSeriesDriver(TimeSeriesDriverTemplate):
                     self.results.power_by_technology[result_time_indices, :] = 0.0
 
                 self.results.converged[result_time_indices] = gslv_res.converged[source_time_indices]
+                self.results.error_values[result_time_indices] = gslv_res.error_values[source_time_indices]
 
         else:
             if self.options.time_grouping == TimeGrouping.NoGrouping:

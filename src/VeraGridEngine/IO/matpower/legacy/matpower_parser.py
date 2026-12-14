@@ -89,7 +89,7 @@ def txt2mat(txt: str, line_splitter=';', to_float=True):
 
 def parse_areas_data(circuit: MultiCircuit,
                      data: Dict[str, np.ndarray],
-                     logger: Logger):
+                     logger: Logger) -> Dict[int, Tuple[dev.Area, int]]:
     """
     Parse Matpower / FUBM Matpower area data into VeraGrid
     :param circuit: MultiCircuit instance
@@ -97,7 +97,7 @@ def parse_areas_data(circuit: MultiCircuit,
     :param logger: Logger
     :return: area index -> object dictionary
     """
-    area_idx_dict = dict()
+    area_idx_dict: Dict[int, Tuple[dev.Area, int]] = dict()
     if 'areas' in data.keys():
         table = data['areas']
 
@@ -107,22 +107,26 @@ def parse_areas_data(circuit: MultiCircuit,
 
         for i in range(table.shape[0]):
             area_idx = int(table[i, 0])
-            area_ref_bus_idx = table[i, 1]
+            area_ref_bus_idx = int(table[i, 1])
             a = dev.Area(name='Area ' + str(area_idx), code=str(area_idx))
             area_idx_dict[area_idx] = (a, area_ref_bus_idx)
             circuit.add_area(a)
 
-            if i == 0:
-                # set the default area
-                circuit.default_area = circuit.areas[0]
-
+    # Older cases may omit mpc.areas while still carrying BUS_AREA on every bus.
+    for number in np.unique(data['bus'][:, matpower_buses.BUS_AREA].astype(int)):
+        if int(number) not in area_idx_dict:
+            area: dev.Area = dev.Area(name=f"Area {number}", code=str(number))
+            area_idx_dict[int(number)] = (area, -1)
+            circuit.add_area(area)
+        else:
+            pass
     return area_idx_dict
 
 
 def parse_buses_data(circuit: MultiCircuit,
                      data: Dict[str, np.ndarray],
-                     area_idx_dict,
-                     logger: Logger):
+                     area_idx_dict: Dict[int, Tuple[dev.Area, int]],
+                     logger: Logger) -> Dict[int, int]:
     """
     Parse Matpower / FUBM Matpower bus data into VeraGrid
     :param circuit: MultiCircuit instance
@@ -152,7 +156,8 @@ def parse_buses_data(circuit: MultiCircuit,
         names = ['bus ' + str(int(table[i, matpower_buses.BUS_I])) for i in range(n)]
 
     # Buses
-    bus_idx_dict = dict()
+    bus_idx_dict: Dict[int, int] = dict()
+    zone_idx_dict: Dict[int, dev.Zone] = dict()
     for i in range(n):
         # Create bus
         area_idx = int(table[i, matpower_buses.BUS_AREA])
@@ -167,6 +172,14 @@ def parse_buses_data(circuit: MultiCircuit,
             area = None
 
         code = str(bus_idx)
+        zone_number: int = int(table[i, matpower_buses.ZONE])
+        zone: dev.Zone | None = zone_idx_dict.get(zone_number, None)
+        if zone is None:
+            zone = dev.Zone(name=f"Zone {zone_number}", code=str(zone_number))
+            zone_idx_dict[zone_number] = zone
+            circuit.add_zone(zone)
+        else:
+            pass
 
         bus = dev.Bus(name=names[i],
                       code=code,
@@ -174,15 +187,16 @@ def parse_buses_data(circuit: MultiCircuit,
                       vmax=table[i, matpower_buses.VMAX],
                       vmin=table[i, matpower_buses.VMIN],
                       area=area,
+                      zone=zone,
                       is_slack=is_slack,
                       Vm0=table[i, matpower_buses.VM],
                       Va0=np.deg2rad(table[i, matpower_buses.VA]))
 
         # store the given bus index in relation to its real index in the table for later
-        bus_idx_dict[table[i, matpower_buses.BUS_I]] = i
+        bus_idx_dict[int(table[i, matpower_buses.BUS_I])] = i
 
         # determine if the bus is set as slack manually
-        bus.set_is_slack_at(t=None, val=table[i, matpower_buses.BUS_TYPE] == matpower_buses.REF)
+        bus.set_is_slack_at(t=None, val=table[i, matpower_buses.BUS_TYPE] == matpower_buses.REF, scn_idx=0)
 
         # Add the bus to the circuit buses
         circuit.add_bus(bus)
@@ -476,8 +490,6 @@ def parse_branches_data(circuit: MultiCircuit,
                                  # Beq_max=table[i, matpower_branches.BEQ_MAX],
                                  # Beq_min=table[i, matpower_branches.BEQ_MIN],
                                  rate=rate,
-                                 kdp=table[i, matpower_branches.KDP],
-                                 k=table[i, matpower_branches.K2],
                                  # tap_phase_control_mode=tap_phase_control_mode,
                                  # tap_module_control_mode=tap_module_control_mode,
                                  # Pset=Pset,
@@ -986,6 +998,7 @@ def get_branches(circuit: MultiCircuit, bus_dict: Dict[dev.Bus, int]) -> List[Di
 
 
 def to_matpower(circuit: MultiCircuit,
+                scn_idx: int,
                 logger: Logger = Logger(),
                 t_idx: int | None = None) -> Dict[str, Union[float, List]]:
     """
@@ -995,5 +1008,6 @@ def to_matpower(circuit: MultiCircuit,
     :param t_idx:
     :return:
     """
-    case = build_matpower_case_dict(circuit=circuit, t_idx=t_idx, logger=logger)
+    case = build_matpower_case_dict(circuit=circuit, t_idx=t_idx, logger=logger,
+                                    scn_idx=scn_idx)
     return case

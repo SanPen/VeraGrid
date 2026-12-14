@@ -31,6 +31,7 @@ from VeraGridEngine.DataStructures.numerical_circuit import NumericalCircuit
 from VeraGridEngine.Simulations.PowerFlow.power_flow_results import NumericPowerFlowResults
 import VeraGridEngine.Simulations.PowerFlow.NumericalMethods.common_functions as cf
 from VeraGridEngine.Simulations.PowerFlow.NumericalMethods.discrete_controls import (control_q_inside_method,
+                                                                                     get_reactive_power_control_contributions,
                                                                                      DiscreteShuntControlState,
                                                                                      QvDroopControlState,
                                                                                      compute_slack_distribution)
@@ -1147,13 +1148,13 @@ def helm_dpr_fixed_model(nc: NumericalCircuit,
             It=np.zeros(nc.nbr, dtype=complex),
             loading=np.zeros(nc.nbr, dtype=complex),
             losses=np.zeros(nc.nbr, dtype=complex),
-            Pfp_vsc=np.zeros(nc.nvsc, dtype=float),
-            Pfn_vsc=np.zeros(nc.nvsc, dtype=float),
-            St_vsc=np.zeros(nc.nvsc, dtype=complex),
-            If_vsc=np.zeros(nc.nvsc, dtype=float),
-            It_vsc=np.zeros(nc.nvsc, dtype=complex),
-            losses_vsc=np.zeros(nc.nvsc, dtype=float),
-            loading_vsc=np.zeros(nc.nvsc, dtype=float),
+            Pfp_vsc=np.zeros(nc.nconv, dtype=float),
+            Pfn_vsc=np.zeros(nc.nconv, dtype=float),
+            St_vsc=np.zeros(nc.nconv, dtype=complex),
+            If_vsc=np.zeros(nc.nconv, dtype=float),
+            It_vsc=np.zeros(nc.nconv, dtype=complex),
+            losses_vsc=np.zeros(nc.nconv, dtype=float),
+            loading_vsc=np.zeros(nc.nconv, dtype=float),
             Sf_hvdc=np.zeros(nc.nhvdc, dtype=complex),
             St_hvdc=np.zeros(nc.nhvdc, dtype=complex),
             losses_hvdc=np.zeros(nc.nhvdc, dtype=complex),
@@ -1250,13 +1251,13 @@ def helm_dpr_fixed_model(nc: NumericalCircuit,
             It=It,
             loading=loading,
             losses=losses,
-            Pfp_vsc=np.zeros(nc.nvsc, dtype=float),
-            Pfn_vsc=np.zeros(nc.nvsc, dtype=float),
-            St_vsc=np.zeros(nc.nvsc, dtype=complex),
-            If_vsc=np.zeros(nc.nvsc, dtype=float),
-            It_vsc=np.zeros(nc.nvsc, dtype=complex),
-            losses_vsc=np.zeros(nc.nvsc, dtype=float),
-            loading_vsc=np.zeros(nc.nvsc, dtype=float),
+            Pfp_vsc=np.zeros(nc.nconv, dtype=float),
+            Pfn_vsc=np.zeros(nc.nconv, dtype=float),
+            St_vsc=np.zeros(nc.nconv, dtype=complex),
+            If_vsc=np.zeros(nc.nconv, dtype=float),
+            It_vsc=np.zeros(nc.nconv, dtype=complex),
+            losses_vsc=np.zeros(nc.nconv, dtype=float),
+            loading_vsc=np.zeros(nc.nconv, dtype=float),
             Sf_hvdc=np.zeros(nc.nhvdc, dtype=complex),
             St_hvdc=np.zeros(nc.nhvdc, dtype=complex),
             losses_hvdc=np.zeros(nc.nhvdc, dtype=complex),
@@ -1397,6 +1398,12 @@ def helm_dpr(nc: NumericalCircuit,
 
                 # Reactive limits convert voltage-controlled generators to fixed-Q buses, just like the Newton
                 # formulation update. This changes the bus-type partition, so another fixed-model DPR solve is needed.
+                fixed_q: Vec
+                voltage_q: Vec
+                zero_injection: CxVec = np.zeros(nc.nbus, dtype=complex)
+                fixed_q, voltage_q = get_reactive_power_control_contributions(
+                    nc, np.abs(solution.V), zero_injection, zero_injection, np.zeros(nc.nbus, dtype=float))
+                fixed_q += active_S0.imag - S0.imag
                 changed, active_pv, active_pq, active_pqv, active_p = control_q_inside_method(
                     Scalc=Scalc_pu,
                     S0=active_S0,
@@ -1405,7 +1412,10 @@ def helm_dpr(nc: NumericalCircuit,
                     pqv=active_pqv,
                     p=active_p,
                     Qmin=Qmin,
-                    Qmax=Qmax
+                    Qmax=Qmax,
+                    Qfixed=fixed_q,
+                    Qvoltage=voltage_q,
+                    voltage_control_bus=nc.get_voltage_control_bus_indices()
                 )
                 if len(changed) > 0:
                     controls_pending = True

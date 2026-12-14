@@ -375,6 +375,12 @@ def load_dpx(file_name, contraction_factor=1000) -> tuple[Union[MultiCircuit, An
     print('Packing data...')
     data_structures, logger = repack(data_structures=structures_dict, logger=logger)
 
+    if 'Schema' not in data_structures:
+        logger.add_error('DPX file has no Schema node block')
+        return None, logger
+    else:
+        pass
+
     buses_id_dict = dict()
     #  create nodes
     for tpe in data_structures['Schema']:
@@ -393,7 +399,7 @@ def load_dpx(file_name, contraction_factor=1000) -> tuple[Union[MultiCircuit, An
                 x = float(df['GX'].values[i]) / contraction_factor
                 y = float(df['GY'].values[i]) / contraction_factor
                 id_ = df['ID'].values[i]
-                bus = dev.Bus(name=name, Vnom=Vnom, xpos=x, ypos=y, height=40, width=60)
+                bus = dev.Bus(name=name, code=str(id_), Vnom=Vnom, xpos=x, ypos=y, height=40, width=60)
 
                 circuit.add_bus(bus)
                 buses_id_dict[id_] = bus
@@ -412,7 +418,7 @@ def load_dpx(file_name, contraction_factor=1000) -> tuple[Union[MultiCircuit, An
                 x = float(df['GX'].values[i]) / contraction_factor
                 y = float(df['GY'].values[i]) / contraction_factor
                 id_ = df['ID'].values[i]
-                bus = dev.Bus(name=name, Vnom=Vnom, xpos=x, ypos=y, height=40, width=60, is_slack=True)
+                bus = dev.Bus(name=name, code=str(id_), Vnom=Vnom, xpos=x, ypos=y, height=40, width=60, is_slack=True)
                 circuit.add_bus(bus)
                 buses_id_dict[id_] = bus
 
@@ -438,7 +444,7 @@ def load_dpx(file_name, contraction_factor=1000) -> tuple[Union[MultiCircuit, An
                 x = float(df['GX'].values[i]) / contraction_factor
                 y = float(df['GY'].values[i]) / contraction_factor
                 id_ = df['ID'].values[i]
-                bus = dev.Bus(name=name, Vnom=Vnom, xpos=x, ypos=y, height=40, width=60)
+                bus = dev.Bus(name=name, code=str(id_), Vnom=Vnom, xpos=x, ypos=y, height=40, width=60)
                 circuit.add_bus(bus)
                 buses_id_dict[id_] = bus
 
@@ -449,14 +455,17 @@ def load_dpx(file_name, contraction_factor=1000) -> tuple[Union[MultiCircuit, An
                     p = float(df['P'].values[i]) * Sbase
                     q = float(df['Q'].values[i]) * Sbase
                     v = float(df['V'].values[i])  # p.u.
-                    gen = dev.Generator(name=name, P=p, vset=v)
+                    gen = dev.Generator(name=name, P=p, Q=q, vset=v,
+                                        Qmin=float(df['QMIN'].values[i]) * Sbase,
+                                        Qmax=float(df['QMAX'].values[i]) * Sbase,
+                                        active=bool(int(df['ENAB'].values[i])))
 
                     circuit.add_generator(bus, gen)
                 else:
                     name = 'GENSTAT' + str(len(circuit.buses)) + '_' + str(df['NAME'].values[i])
                     p = float(df['P'].values[i]) * Sbase
                     q = float(df['Q'].values[i]) * Sbase
-                    gen = dev.StaticGenerator(name=name, P=p, Q=q)
+                    gen = dev.StaticGenerator(name=name, P=p, Q=q, active=bool(int(df['ENAB'].values[i])))
                     circuit.add_static_generator(bus, gen)
 
         # Transformation station
@@ -477,7 +486,7 @@ def load_dpx(file_name, contraction_factor=1000) -> tuple[Union[MultiCircuit, An
                 x = float(df['GX'].values[i]) / contraction_factor
                 y = float(df['GY'].values[i]) / contraction_factor
                 id_ = df['ID'].values[i]
-                bus = dev.Bus(name=name, Vnom=Vnom, xpos=x, ypos=y, height=40, width=60)
+                bus = dev.Bus(name=name, code=str(id_), Vnom=Vnom, xpos=x, ypos=y, height=40, width=60)
 
                 name = 'LD' + str(len(circuit.buses) + 1) + '_' + str(df['NAME'].values[i])
                 p = float(df['P'].values[i]) * Sbase
@@ -500,7 +509,8 @@ def load_dpx(file_name, contraction_factor=1000) -> tuple[Union[MultiCircuit, An
                 x = float(df['GX'].values[i]) / contraction_factor
                 y = float(df['GY'].values[i]) / contraction_factor
                 id_ = df['ID'].values[i]
-                bus = dev.Bus(name=name, Vnom=Vnom, xpos=x, ypos=y, height=40, width=60, is_slack=True)
+                bus = dev.Bus(name=name, code=str(id_), Vnom=Vnom, xpos=x, ypos=y, height=40, width=60, is_slack=True,
+                              Vm0=float(df['VREF'].values[i]))
 
                 circuit.add_bus(bus)
                 buses_id_dict[id_] = bus
@@ -518,7 +528,7 @@ def load_dpx(file_name, contraction_factor=1000) -> tuple[Union[MultiCircuit, An
                 x = float(df['GX'].values[i]) / contraction_factor
                 y = float(df['GY'].values[i]) / contraction_factor
                 id_ = df['ID'].values[i]
-                bus = dev.Bus(name=name, Vnom=Vnom, xpos=x, ypos=y, height=40, width=60)
+                bus = dev.Bus(name=name, code=str(id_), Vnom=Vnom, xpos=x, ypos=y, height=40, width=60)
 
                 circuit.add_bus(bus)
                 buses_id_dict[id_] = bus
@@ -527,7 +537,7 @@ def load_dpx(file_name, contraction_factor=1000) -> tuple[Union[MultiCircuit, An
             logger.add_error('Not recognised under Schema', tpe)
 
     # create Branches
-    for tpe in data_structures['Branches']:
+    for tpe in data_structures.get('Branches', dict()):
 
         # Condenser series or shunt
         # __headers__['Branches']['CAP'] = ['CLASS', 'ID', 'NAME', 'ID1', 'ID2', 'EXIST', 'STAT', 'PERM', 'EQ', 'YEAR']
@@ -552,7 +562,8 @@ def load_dpx(file_name, contraction_factor=1000) -> tuple[Union[MultiCircuit, An
                 except ValueError as e:
                     x = 1e-20
 
-                br = dev.SeriesReactance(bus_from=b1, bus_to=b2, name=name, x=x)
+                br = dev.SeriesReactance(bus_from=b1, bus_to=b2, name=name, code=str(df['ID'].values[i]), x=x,
+                                        active=bool(int(df['STAT'].values[i])))
                 circuit.add_series_reactance(br)
 
         # Estimator
@@ -566,8 +577,8 @@ def load_dpx(file_name, contraction_factor=1000) -> tuple[Union[MultiCircuit, An
                 id2 = df['ID2'].values[i]
                 b1 = buses_id_dict[id1]
                 b2 = buses_id_dict[id2]
-                br = dev.Branch(bus_from=b1, bus_to=b2, name=name, branch_type=dev.BranchType.Branch)
-                circuit.add_branch(br)
+                br = dev.Line(bus_from=b1, bus_to=b2, name=name, code=str(df['ID'].values[i]))
+                circuit.add_line(br)
 
         # Breaker
         # __headers__['Branches']['DISJ'] = ['CLASS', 'ID', 'NAME', 'ID1', 'ID2', 'EXIST', 'STAT', 'PERM', 'FAILRT',
@@ -594,7 +605,7 @@ def load_dpx(file_name, contraction_factor=1000) -> tuple[Union[MultiCircuit, An
                 state = bool(int(df['STAT'].values[i]))
                 b1 = buses_id_dict[id1]
                 b2 = buses_id_dict[id2]
-                br = dev.Switch(bus_from=b1, bus_to=b2, name=name, active=state)
+                br = dev.Switch(bus_from=b1, bus_to=b2, name=name, code=str(df['ID'].values[i]), active=state)
                 circuit.add_switch(br)
 
         # Lines, cables and bars
@@ -643,7 +654,8 @@ def load_dpx(file_name, contraction_factor=1000) -> tuple[Union[MultiCircuit, An
                 x = x if x > 0.0 else 1e-20
                 b = b if b > 0.0 else 1e-20
 
-                br = dev.Line(bus_from=b1, bus_to=b2, name=name, r=r, x=x, b=b, rate=Smax, length=length)
+                br = dev.Line(bus_from=b1, bus_to=b2, name=name, code=str(df['ID'].values[i]), r=r, x=x, b=b, rate=Smax, length=length,
+                              active=bool(int(df['STAT'].values[i])))
                 circuit.add_line(br)
 
         # Intensity Transformer
@@ -664,7 +676,8 @@ def load_dpx(file_name, contraction_factor=1000) -> tuple[Union[MultiCircuit, An
                 df_cat = data_structures['CatalogBranch'][tpe]
                 cat_elm = df_cat[df_cat['EQ'] == eq_id]
 
-                br = dev.Transformer2W(bus_from=b1, bus_to=b2, name=name)
+                br = dev.Transformer2W(bus_from=b1, bus_to=b2, name=name, code=str(df['ID'].values[i]),
+                                       active=bool(int(df['STAT'].values[i])))
                 circuit.add_transformer2w(br)
 
         # Self-transformer
@@ -686,10 +699,19 @@ def load_dpx(file_name, contraction_factor=1000) -> tuple[Union[MultiCircuit, An
                 b2 = buses_id_dict[id2]
 
                 # get equipment reference in the catalogue
-                # eq_id = df['EQ'].values[i]
-                eq_id = df['XE3'].values[i]  # to correct the bad data formatting these file has...
+                eq_id = df['EQ'].values[i]
                 df_cat = data_structures['CatalogBranch'][tpe]
                 cat_elm = df_cat[df_cat['EQ'] == eq_id]
+                if cat_elm.empty:
+                    # Some legacy files shifted the equipment reference into XE3.
+                    legacy_eq_id = df['XE3'].values[i]
+                    cat_elm = df_cat[df_cat['EQ'] == legacy_eq_id]
+                    if not cat_elm.empty:
+                        eq_id = legacy_eq_id
+                    else:
+                        pass
+                else:
+                    pass
 
                 if cat_elm.shape[0] > 0:
                     r1 = float(cat_elm['RD1'].values[0])
@@ -711,9 +733,10 @@ def load_dpx(file_name, contraction_factor=1000) -> tuple[Union[MultiCircuit, An
                     r = 1e-20
                     x = 1e-20
                     s = 1e-20
-                    logger.add_error('Not found.', tpe + ':' + eq_id)
+                    logger.add_error('Transformer catalogue entry not found', device=tpe + ':' + str(eq_id))
 
-                br = dev.Transformer2W(bus_from=b1, bus_to=b2, name=name, r=r, x=x, rate=s)
+                br = dev.Transformer2W(bus_from=b1, bus_to=b2, name=name, code=str(df['ID'].values[i]), r=r, x=x, rate=s,
+                                       active=bool(int(df['STAT'].values[i])))
                 circuit.add_transformer2w(br)
 
         # 3-winding transformer
@@ -776,11 +799,12 @@ def load_dpx(file_name, contraction_factor=1000) -> tuple[Union[MultiCircuit, An
                 x23 = x23 if x23 > 0.0 else 1e-20
                 s23 = s23 if s23 > 0.0 else 1e-20
 
-                circuit.add_transformer3w(obj=dev.Transformer3W(bus1=b1, bus2=b2, bus3=b3, name=name,
+                circuit.add_transformer3w(obj=dev.Transformer3W(bus1=b1, bus2=b2, bus3=b3, name=name, code=str(df['ID'].values[i]),
                                                                 r12=r12, x12=x12,
                                                                 r23=r23, x23=x23,
                                                                 r31=r13, x31=x13,
-                                                                rate12=s1, rate23=s2, rate31=s3))
+                                                                rate12=s1, rate23=s2, rate31=s3,
+                                                                active=bool(int(df['STAT'].values[i]))))
 
         # Neutral impedance
         # __headers__['Branches']['ZN'] = ['CLASS', 'ID', 'NAME', 'ID1', 'ID2', 'EXIST', 'STAT', 'PERM', 'FAILRT',
@@ -794,7 +818,8 @@ def load_dpx(file_name, contraction_factor=1000) -> tuple[Union[MultiCircuit, An
                 id2 = df['ID2'].values[i]
                 b1 = buses_id_dict[id1]
                 b2 = buses_id_dict[id2]
-                br = dev.SeriesReactance(bus_from=b1, bus_to=b2, name=name)
+                br = dev.SeriesReactance(bus_from=b1, bus_to=b2, name=name, code=str(df['ID'].values[i]),
+                                        active=bool(int(df['STAT'].values[i])))
                 circuit.add_series_reactance(br)
 
     # return the circuit and the logs

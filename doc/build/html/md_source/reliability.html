@@ -6,7 +6,7 @@
   <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>🚧 Reliability &mdash; VeraGrid 6.7.13 documentation</title>
+  <title>🚧 Reliability &mdash; VeraGrid 7.0.0 documentation</title>
       <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=b86133f3" />
       <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=9edc463e" />
       <link rel="stylesheet" type="text/css" href="../_static/graphviz.css?v=4ae1632d" />
@@ -15,7 +15,7 @@
   
       <script src="../_static/jquery.js?v=5d32c60e"></script>
       <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
-      <script src="../_static/documentation_options.js?v=16fbabd8"></script>
+      <script src="../_static/documentation_options.js?v=efe5be6f"></script>
       <script src="../_static/doctools.js?v=fd6eb6e6"></script>
       <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../_static/js/theme.js"></script>
@@ -51,6 +51,7 @@
 <li class="toctree-l1"><a class="reference internal" href="grid_analysis.html">🔎 Grid analysis</a></li>
 <li class="toctree-l1"><a class="reference internal" href="structure.html">🌁 Structure of VeraGrid</a></li>
 <li class="toctree-l1"><a class="reference internal" href="modelling.html">📐 Grid Modelling</a></li>
+<li class="toctree-l1"><a class="reference internal" href="device_relationships.html">🌟 Device Relationship Graph</a></li>
 <li class="toctree-l1"><a class="reference internal" href="model_debugging.html">🪲 Model debugging</a></li>
 <li class="toctree-l1"><a class="reference internal" href="file_operations.html">💾 File loading and saving</a></li>
 <li class="toctree-l1"><a class="reference internal" href="topology.html">🌵 Topology</a></li>
@@ -58,9 +59,13 @@
 <li class="toctree-l1"><a class="reference internal" href="grid_reduction.html">👾 Grid Reduction</a></li>
 <li class="toctree-l1"><a class="reference internal" href="procedural_grid.html">🕸️ Procedural Grid Expansion</a></li>
 <li class="toctree-l1"><a class="reference internal" href="power_flow.html">🔥 Power flow</a></li>
+<li class="toctree-l1"><a class="reference internal" href="harmonics.html">🌊 Three-phase harmonics</a></li>
 <li class="toctree-l1"><a class="reference internal" href="linear_analysis.html">📏 Linear analysis</a></li>
 <li class="toctree-l1"><a class="reference internal" href="optimal_power_flow.html">🏁 Optimal power flow</a></li>
+<li class="toctree-l1"><a class="reference internal" href="sddp.html">💧🔋 Stochastic Dual Dynamic Programming (SDDP)</a></li>
 <li class="toctree-l1"><a class="reference internal" href="short_circuit.html">⚡ Short-Circuit</a></li>
+<li class="toctree-l1"><a class="reference internal" href="protection_coordination.html">🛡️ Protection Coordination</a></li>
+<li class="toctree-l1"><a class="reference internal" href="protection_sequence.html">⚡ Protection Operation Sequences</a></li>
 <li class="toctree-l1"><a class="reference internal" href="stochastic_power_flow.html">🎲 Stochastic power flow</a></li>
 <li class="toctree-l1"><a class="reference internal" href="continuation_power_flow.html">➿ Continuation power flow</a></li>
 <li class="toctree-l1"><a class="reference internal" href="sigma_analysis.html">🌘 Sigma analysis</a></li>
@@ -71,6 +76,23 @@
 <li class="toctree-l1"><a class="reference internal" href="net_transfer_capacity.html">🚢 Net transfer capacity optimization</a></li>
 <li class="toctree-l1"><a class="reference internal" href="nodal_hosting_capacity.html">🏭 Nodal hosting capacity</a></li>
 <li class="toctree-l1 current"><a class="current reference internal" href="#">🚧 Reliability</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="#zero-to-hero-guide-reliability-study-in-veragrid">0. Zero-to-Hero Guide: Reliability Study in VeraGrid</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#academic-physical-foundations">0.1 Academic &amp; Physical Foundations</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#level-1-intuition-why-probabilistic-reliability-assessment-matters">Level 1 — Intuition: Why Probabilistic Reliability Assessment Matters</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#level-2-monte-carlo-reliability-customer-continuity-indices">Level 2 — Monte Carlo Reliability &amp; Customer Continuity Indices</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#level-3-veragrid-implementation-solver-options">Level 3 — VeraGrid Implementation &amp; Solver Options</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#level-4-interpretation-common-pitfalls">Level 4 — Interpretation &amp; Common Pitfalls</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="#step-by-step-practical-guide">0.2 Step-by-Step Practical Guide</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#step-1-required-inputs-checklist">Step 1 — Required Inputs Checklist</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#step-2-path-a-study-configuration-workflow">Step 2 — Path A: Study Configuration Workflow</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#step-3-path-b-python-api-snippet">Step 3 — Path B: Python API Snippet</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#step-4-result-interpretation-diagnostics">Step 4 — Result Interpretation &amp; Diagnostics</a></li>
+</ul>
+</li>
+</ul>
+</li>
 <li class="toctree-l2"><a class="reference internal" href="#what-the-study-evaluates">What The Study Evaluates</a></li>
 <li class="toctree-l2"><a class="reference internal" href="#reliability-inputs">Reliability Inputs</a></li>
 <li class="toctree-l2"><a class="reference internal" href="#reported-metrics">Reported Metrics</a><ul>
@@ -95,7 +117,7 @@
 <li class="toctree-l1"><a class="reference internal" href="plugins.html">🧩 Plugins</a></li>
 <li class="toctree-l1"><a class="reference internal" href="license.html">📜 License</a></li>
 <li class="toctree-l1"><a class="reference internal" href="data_models.html">Data Models</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../rst_source/api/auto/modules.html">VeraGrid</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../rst_source/api/auto/modules.html">VeraGridEngine</a></li>
 </ul>
 
         </div>
@@ -129,6 +151,128 @@ consequences are when devices fail and recover over time. It is a Monte Carlo st
 parameters of the network elements, mainly their <code class="docutils literal notranslate"><span class="pre">mttf</span></code> and <code class="docutils literal notranslate"><span class="pre">mttr</span></code>.</p>
 <p>At a high level, the study repeatedly samples device availability trajectories over the selected time horizon, applies
 those outages to the network, and accumulates reliability indicators from the resulting states.</p>
+<hr class="docutils" />
+<section id="zero-to-hero-guide-reliability-study-in-veragrid">
+<h2>0. Zero-to-Hero Guide: Reliability Study in VeraGrid<a class="headerlink" href="#zero-to-hero-guide-reliability-study-in-veragrid" title="Link to this heading"></a></h2>
+<p>This guide bridges probabilistic power-system reliability theory and VeraGrid’s Monte Carlo reliability driver, metrics, and convergence diagnostics.</p>
+<section id="academic-physical-foundations">
+<h3>0.1 Academic &amp; Physical Foundations<a class="headerlink" href="#academic-physical-foundations" title="Link to this heading"></a></h3>
+<section id="level-1-intuition-why-probabilistic-reliability-assessment-matters">
+<h4>Level 1 — Intuition: Why Probabilistic Reliability Assessment Matters<a class="headerlink" href="#level-1-intuition-why-probabilistic-reliability-assessment-matters" title="Link to this heading"></a></h4>
+<p>Deterministic <img class="math" src="../_images/math/f91e7f01955f0d20f5986c6d91696e7f446f669b.svg" alt="N-1"/> checks test whether a grid survives specific individual outages, but they cannot quantify <em>how often</em>, <em>for how long</em>, or <em>how severely</em> customers will lose supply over a planning period. Probabilistic reliability assessment combines stochastic component failure/repair behavior with time-varying demand to estimate expected unserved energy and customer continuity indices.</p>
+</section>
+<section id="level-2-monte-carlo-reliability-customer-continuity-indices">
+<h4>Level 2 — Monte Carlo Reliability &amp; Customer Continuity Indices<a class="headerlink" href="#level-2-monte-carlo-reliability-customer-continuity-indices" title="Link to this heading"></a></h4>
+<p>Each repairable asset (generator, battery, or branch) is characterized by its Mean Time To Failure (<img class="math" src="../_images/math/45a3d22d3f9826f3e5d10942c73ee443fa57f1c8.svg" alt="\text{mttf}"/>) and Mean Time To Repair (<img class="math" src="../_images/math/da14e18638c409f621a6b8f394b917b08b18a958.svg" alt="\text{mttr}"/>), which govern its sampled availability trajectory across the study horizon. Over <img class="math" src="../_images/math/f52bdb98ac51b62f0e0c927286d9e20316200fb7.svg" alt="n_{\text{sim}}"/> Monte Carlo samples, VeraGrid accumulates adequacy metrics—Loss of Load Expectation (<img class="math" src="../_images/math/5b65e4aade4b6e6531545953bd0ff6c4f718c921.svg" alt="\text{LOLE}"/>), Energy Not Supplied (<img class="math" src="../_images/math/3a448a76c1f8b35cdfedd269d31269e409653934.svg" alt="\text{ENS}"/>), Loss of Load Frequency (<img class="math" src="../_images/math/c5f24aeea6e5557f77c7accdd39c605f0437ea7e.svg" alt="\text{LOLF}"/>), <img class="math" src="../_images/math/61d5bf6746ddc5f43e694710c98b6547b6c1caad.svg" alt="\text{LOLET}"/>, and <img class="math" src="../_images/math/7500e76bedb8c69163537eec500e0fe81507b7ba.svg" alt="\text{LOLFT}"/>—together with bus-level customer continuity indices computed from connected load <code class="docutils literal notranslate"><span class="pre">n_customers</span></code>:</p>
+<div class="math">
+<p><img src="../_images/math/05e879e7cec76d9acc89e5cc78617f7ec8cec5d8.svg" alt="\text{SAIDI} = \frac{\text{Total Customer Interruption Hours}}{\text{Total Customers}}, \qquad \text{SAIFI} = \frac{\text{Total Customer Interruptions}}{\text{Total Customers}}, \qquad \text{CAIDI} = \frac{\text{SAIDI}}{\text{SAIFI}}"/></p>
+</div><p>Note the distinction across the eight reported metrics:</p>
+<ul class="simple">
+<li><p><strong>Adequacy &amp; grid interruption metrics</strong>: <code class="docutils literal notranslate"><span class="pre">ENS</span></code> (total unserved demand energy), <code class="docutils literal notranslate"><span class="pre">LOLE</span></code> (hours with unmet demand), <code class="docutils literal notranslate"><span class="pre">LOLF</span></code> (interruption events with unmet demand), <code class="docutils literal notranslate"><span class="pre">LOLET</span></code> (total hours with failures, regardless of unmet demand), and <code class="docutils literal notranslate"><span class="pre">LOLFT</span></code> (total failure events, regardless of unmet demand).</p></li>
+<li><p><strong>Customer continuity metrics</strong>: <code class="docutils literal notranslate"><span class="pre">SAIDI</span></code> (average interruption duration per customer), <code class="docutils literal notranslate"><span class="pre">SAIFI</span></code> (average interruption frequency per customer), and <code class="docutils literal notranslate"><span class="pre">CAIDI</span></code> (average duration per customer interruption).</p></li>
+</ul>
+</section>
+<section id="level-3-veragrid-implementation-solver-options">
+<h4>Level 3 — VeraGrid Implementation &amp; Solver Options<a class="headerlink" href="#level-3-veragrid-implementation-solver-options" title="Link to this heading"></a></h4>
+<p><code class="docutils literal notranslate"><span class="pre">ReliabilityStudyDriver</span></code> executes <code class="docutils literal notranslate"><span class="pre">n_sim</span></code> Monte Carlo samples under <code class="docutils literal notranslate"><span class="pre">pf_options</span></code> (<code class="docutils literal notranslate"><span class="pre">PowerFlowOptions</span></code>) and one of two <code class="docutils literal notranslate"><span class="pre">ReliabilityMode</span></code> modes:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">ReliabilityMode.GenerationAdequacy</span></code>: Evaluates whether available generation and storage cover the demand profile over time (reporting <code class="docutils literal notranslate"><span class="pre">LOLE</span></code>).</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">ReliabilityMode.GridMetrics</span></code>: Evaluates network outages, islanding, <code class="docutils literal notranslate"><span class="pre">ENS</span></code>, interruption counts, and customer continuity indices (<code class="docutils literal notranslate"><span class="pre">SAIDI</span></code>, <code class="docutils literal notranslate"><span class="pre">SAIFI</span></code>, <code class="docutils literal notranslate"><span class="pre">CAIDI</span></code>) using bus totals summed from each connected load’s <code class="docutils literal notranslate"><span class="pre">n_customers</span></code>.</p></li>
+<li><p><strong>Results (<code class="docutils literal notranslate"><span class="pre">ReliabilityResults</span></code>)</strong>: Stores sample-by-sample convergence arrays (<code class="docutils literal notranslate"><span class="pre">LOLE_evolution</span></code>, <code class="docutils literal notranslate"><span class="pre">ENS_evolution</span></code>, <code class="docutils literal notranslate"><span class="pre">LOLF_evolution</span></code>, <code class="docutils literal notranslate"><span class="pre">LOLET_evolution</span></code>, <code class="docutils literal notranslate"><span class="pre">LOLFT_evolution</span></code>, <code class="docutils literal notranslate"><span class="pre">SAIDI_evolution</span></code>, <code class="docutils literal notranslate"><span class="pre">SAIFI_evolution</span></code>, <code class="docutils literal notranslate"><span class="pre">CAIDI_evolution</span></code>) and exposes tabular/plotting models via <code class="docutils literal notranslate"><span class="pre">results.mdl(...)</span></code> for <code class="docutils literal notranslate"><span class="pre">ResultTypes.ReliabilityLOLEResults</span></code>, <code class="docutils literal notranslate"><span class="pre">ReliabilityENSResults</span></code>, <code class="docutils literal notranslate"><span class="pre">ReliabilityLOLFResults</span></code>, <code class="docutils literal notranslate"><span class="pre">ReliabilityLOLETResults</span></code>, <code class="docutils literal notranslate"><span class="pre">ReliabilityLOLFTResults</span></code>, <code class="docutils literal notranslate"><span class="pre">ReliabilitySAIDIResults</span></code>, <code class="docutils literal notranslate"><span class="pre">ReliabilitySAIFIResults</span></code>, and <code class="docutils literal notranslate"><span class="pre">ReliabilityCAIDIResults</span></code>.</p></li>
+</ul>
+</section>
+<section id="level-4-interpretation-common-pitfalls">
+<h4>Level 4 — Interpretation &amp; Common Pitfalls<a class="headerlink" href="#level-4-interpretation-common-pitfalls" title="Link to this heading"></a></h4>
+<ul class="simple">
+<li><p><strong>Horizon Interpretation</strong>: Metrics apply to the simulated time-series horizon; only interpret them as annual values if the input time series covers a full year.</p></li>
+<li><p><strong>Sample Convergence</strong>: Noisy <code class="docutils literal notranslate"><span class="pre">*_evolution</span></code> curves indicate <code class="docutils literal notranslate"><span class="pre">n_sim</span></code> is too small—increase <code class="docutils literal notranslate"><span class="pre">n_sim</span></code> until the running estimates flatten before comparing planning alternatives.</p></li>
+<li><p><strong>Joint Metric Reading</strong>: High <code class="docutils literal notranslate"><span class="pre">LOLF</span></code> with moderate <code class="docutils literal notranslate"><span class="pre">LOLE</span></code> indicates frequent short interruptions; high <code class="docutils literal notranslate"><span class="pre">CAIDI</span></code> indicates long restoration times per event; identical <code class="docutils literal notranslate"><span class="pre">ENS</span></code> can yield very different <code class="docutils literal notranslate"><span class="pre">SAIDI</span></code>/<code class="docutils literal notranslate"><span class="pre">SAIFI</span></code> depending on <code class="docutils literal notranslate"><span class="pre">n_customers</span></code> distribution across buses.</p></li>
+</ul>
+</section>
+</section>
+<hr class="docutils" />
+<section id="step-by-step-practical-guide">
+<h3>0.2 Step-by-Step Practical Guide<a class="headerlink" href="#step-by-step-practical-guide" title="Link to this heading"></a></h3>
+<section id="step-1-required-inputs-checklist">
+<h4>Step 1 — Required Inputs Checklist<a class="headerlink" href="#step-1-required-inputs-checklist" title="Link to this heading"></a></h4>
+<ol class="arabic simple">
+<li><p><strong>Time-Series Horizon</strong>: A <code class="docutils literal notranslate"><span class="pre">MultiCircuit</span></code> grid with time-series profiles covering the desired study period (e.g., one year for annual indices).</p></li>
+<li><p><strong>Component Reliability Data</strong>: Realistic <code class="docutils literal notranslate"><span class="pre">mttf</span></code> and <code class="docutils literal notranslate"><span class="pre">mttr</span></code> values populated on generators, batteries, and branches.</p></li>
+<li><p><strong>Customer Counts</strong>: <code class="docutils literal notranslate"><span class="pre">n_customers</span></code> populated on loads whenever <code class="docutils literal notranslate"><span class="pre">SAIDI</span></code>, <code class="docutils literal notranslate"><span class="pre">SAIFI</span></code>, and <code class="docutils literal notranslate"><span class="pre">CAIDI</span></code> are required.</p></li>
+</ol>
+</section>
+<section id="step-2-path-a-study-configuration-workflow">
+<h4>Step 2 — Path A: Study Configuration Workflow<a class="headerlink" href="#step-2-path-a-study-configuration-workflow" title="Link to this heading"></a></h4>
+<ol class="arabic simple">
+<li><p><strong>Populate Asset Data</strong>: Verify <code class="docutils literal notranslate"><span class="pre">mttf</span></code>, <code class="docutils literal notranslate"><span class="pre">mttr</span></code>, and load <code class="docutils literal notranslate"><span class="pre">n_customers</span></code> across your <code class="docutils literal notranslate"><span class="pre">MultiCircuit</span></code> model.</p></li>
+<li><p><strong>Select Mode &amp; Sample Budget</strong>: Choose <code class="docutils literal notranslate"><span class="pre">ReliabilityMode.GenerationAdequacy</span></code> (resource adequacy) or <code class="docutils literal notranslate"><span class="pre">ReliabilityMode.GridMetrics</span></code> (full network + customer indices) and set <code class="docutils literal notranslate"><span class="pre">n_sim</span></code> large enough for convergence.</p></li>
+<li><p><strong>Run &amp; Verify Convergence</strong>: Execute <code class="docutils literal notranslate"><span class="pre">ReliabilityStudyDriver</span></code> and plot the <code class="docutils literal notranslate"><span class="pre">*_evolution</span></code> series (e.g., via <code class="docutils literal notranslate"><span class="pre">table.plot()</span></code>) to confirm Monte Carlo stabilization.</p></li>
+</ol>
+</section>
+<section id="step-3-path-b-python-api-snippet">
+<h4>Step 3 — Path B: Python API Snippet<a class="headerlink" href="#step-3-path-b-python-api-snippet" title="Link to this heading"></a></h4>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">VeraGridEngine</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">vg</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">matplotlib</span><span class="w"> </span><span class="kn">import</span> <span class="n">pyplot</span> <span class="k">as</span> <span class="n">plt</span>
+
+<span class="c1"># 1. Load grid with time series, mttf/mttr, and load n_customers</span>
+<span class="n">grid</span> <span class="o">=</span> <span class="n">vg</span><span class="o">.</span><span class="n">open_file</span><span class="p">(</span><span class="s2">"my_grid.veragrid"</span><span class="p">)</span>
+
+<span class="c1"># 2. Configure and run ReliabilityStudyDriver</span>
+<span class="n">drv</span> <span class="o">=</span> <span class="n">vg</span><span class="o">.</span><span class="n">ReliabilityStudyDriver</span><span class="p">(</span>
+    <span class="n">grid</span><span class="o">=</span><span class="n">grid</span><span class="p">,</span>
+    <span class="n">pf_options</span><span class="o">=</span><span class="n">vg</span><span class="o">.</span><span class="n">PowerFlowOptions</span><span class="p">(),</span>
+    <span class="n">reliability_mode</span><span class="o">=</span><span class="n">vg</span><span class="o">.</span><span class="n">ReliabilityMode</span><span class="o">.</span><span class="n">GridMetrics</span><span class="p">,</span>
+    <span class="n">n_sim</span><span class="o">=</span><span class="mi">1000</span><span class="p">,</span>
+<span class="p">)</span>
+<span class="n">drv</span><span class="o">.</span><span class="n">run</span><span class="p">()</span>
+
+<span class="c1"># 3. Inspect final converged estimates and tabular/plot outputs</span>
+<span class="n">results</span> <span class="o">=</span> <span class="n">drv</span><span class="o">.</span><span class="n">results</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"LOLE:"</span><span class="p">,</span> <span class="n">results</span><span class="o">.</span><span class="n">LOLE_evolution</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">])</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"ENS:"</span><span class="p">,</span> <span class="n">results</span><span class="o">.</span><span class="n">ENS_evolution</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">])</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"SAIDI:"</span><span class="p">,</span> <span class="n">results</span><span class="o">.</span><span class="n">SAIDI_evolution</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">])</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"SAIFI:"</span><span class="p">,</span> <span class="n">results</span><span class="o">.</span><span class="n">SAIFI_evolution</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">])</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"CAIDI:"</span><span class="p">,</span> <span class="n">results</span><span class="o">.</span><span class="n">CAIDI_evolution</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">])</span>
+
+<span class="n">table</span> <span class="o">=</span> <span class="n">results</span><span class="o">.</span><span class="n">mdl</span><span class="p">(</span><span class="n">vg</span><span class="o">.</span><span class="n">ResultTypes</span><span class="o">.</span><span class="n">ReliabilitySAIDIResults</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">table</span><span class="o">.</span><span class="n">get_data_frame</span><span class="p">())</span>
+<span class="n">table</span><span class="o">.</span><span class="n">plot</span><span class="p">()</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">show</span><span class="p">()</span>
+</pre></div>
+</div>
+</section>
+<section id="step-4-result-interpretation-diagnostics">
+<h4>Step 4 — Result Interpretation &amp; Diagnostics<a class="headerlink" href="#step-4-result-interpretation-diagnostics" title="Link to this heading"></a></h4>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head text-left"><p>Observation</p></th>
+<th class="head text-left"><p>Likely Cause</p></th>
+<th class="head text-left"><p>Recommended Action</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td class="text-left"><p><strong>Oscillating <code class="docutils literal notranslate"><span class="pre">*_evolution</span></code> tail</strong></p></td>
+<td class="text-left"><p>Monte Carlo variance still high at current <code class="docutils literal notranslate"><span class="pre">n_sim</span></code></p></td>
+<td class="text-left"><p>Increase <code class="docutils literal notranslate"><span class="pre">n_sim</span></code> until the evolution curve stabilizes.</p></td>
+</tr>
+<tr class="row-odd"><td class="text-left"><p><strong><code class="docutils literal notranslate"><span class="pre">SAIDI</span></code> / <code class="docutils literal notranslate"><span class="pre">SAIFI</span></code> / <code class="docutils literal notranslate"><span class="pre">CAIDI</span></code> are zero</strong></p></td>
+<td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">n_customers</span></code> not populated or running <code class="docutils literal notranslate"><span class="pre">GenerationAdequacy</span></code></p></td>
+<td class="text-left"><p>Populate <code class="docutils literal notranslate"><span class="pre">n_customers</span></code> on loads and use <code class="docutils literal notranslate"><span class="pre">ReliabilityMode.GridMetrics</span></code>.</p></td>
+</tr>
+<tr class="row-even"><td class="text-left"><p><strong><code class="docutils literal notranslate"><span class="pre">LOLET</span> <span class="pre">&gt;</span> <span class="pre">0</span></code> while <code class="docutils literal notranslate"><span class="pre">LOLE</span> <span class="pre">==</span> <span class="pre">0</span></code></strong></p></td>
+<td class="text-left"><p>Failures occur, but remaining capacity still serves all load</p></td>
+<td class="text-left"><p>Expected in well-redundant grids; compare <code class="docutils literal notranslate"><span class="pre">LOLET</span></code> vs. <code class="docutils literal notranslate"><span class="pre">LOLE</span></code> to measure margin.</p></td>
+</tr>
+<tr class="row-odd"><td class="text-left"><p><strong>Unexpectedly low annual <code class="docutils literal notranslate"><span class="pre">ENS</span></code></strong></p></td>
+<td class="text-left"><p>Input time series covers less than 8,760 hours</p></td>
+<td class="text-left"><p>Verify time-series length before interpreting indices as yearly totals.</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+</section>
+</section>
+<hr class="docutils" />
 <section id="what-the-study-evaluates">
 <h2>What The Study Evaluates<a class="headerlink" href="#what-the-study-evaluates" title="Link to this heading"></a></h2>
 <p>VeraGrid currently exposes two reliability modes:</p>
@@ -260,7 +404,7 @@ customer impact if one concentrates the interruption on a few buses and the othe
 <p>Using the driver directly:</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">VeraGridEngine</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">vg</span>
 
-<span class="n">grid</span> <span class="o">=</span> <span class="n">vg</span><span class="o">.</span><span class="n">open_file</span><span class="p">(</span><span class="s2">&quot;my_grid.veragrid&quot;</span><span class="p">)</span>
+<span class="n">grid</span> <span class="o">=</span> <span class="n">vg</span><span class="o">.</span><span class="n">open_file</span><span class="p">(</span><span class="s2">"my_grid.veragrid"</span><span class="p">)</span>
 
 <span class="n">pf_options</span> <span class="o">=</span> <span class="n">vg</span><span class="o">.</span><span class="n">PowerFlowOptions</span><span class="p">()</span>
 
@@ -274,14 +418,14 @@ customer impact if one concentrates the interruption on a few buses and the othe
 
 <span class="n">results</span> <span class="o">=</span> <span class="n">drv</span><span class="o">.</span><span class="n">results</span>
 
-<span class="nb">print</span><span class="p">(</span><span class="s2">&quot;LOLE:&quot;</span><span class="p">,</span> <span class="n">results</span><span class="o">.</span><span class="n">LOLE_evolution</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">])</span>
-<span class="nb">print</span><span class="p">(</span><span class="s2">&quot;ENS:&quot;</span><span class="p">,</span> <span class="n">results</span><span class="o">.</span><span class="n">ENS_evolution</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">])</span>
-<span class="nb">print</span><span class="p">(</span><span class="s2">&quot;LOLF:&quot;</span><span class="p">,</span> <span class="n">results</span><span class="o">.</span><span class="n">LOLF_evolution</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">])</span>
-<span class="nb">print</span><span class="p">(</span><span class="s2">&quot;LOLET:&quot;</span><span class="p">,</span> <span class="n">results</span><span class="o">.</span><span class="n">LOLET_evolution</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">])</span>
-<span class="nb">print</span><span class="p">(</span><span class="s2">&quot;LOLFT:&quot;</span><span class="p">,</span> <span class="n">results</span><span class="o">.</span><span class="n">LOLFT_evolution</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">])</span>
-<span class="nb">print</span><span class="p">(</span><span class="s2">&quot;SAIDI:&quot;</span><span class="p">,</span> <span class="n">results</span><span class="o">.</span><span class="n">SAIDI_evolution</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">])</span>
-<span class="nb">print</span><span class="p">(</span><span class="s2">&quot;SAIFI:&quot;</span><span class="p">,</span> <span class="n">results</span><span class="o">.</span><span class="n">SAIFI_evolution</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">])</span>
-<span class="nb">print</span><span class="p">(</span><span class="s2">&quot;CAIDI:&quot;</span><span class="p">,</span> <span class="n">results</span><span class="o">.</span><span class="n">CAIDI_evolution</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">])</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"LOLE:"</span><span class="p">,</span> <span class="n">results</span><span class="o">.</span><span class="n">LOLE_evolution</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">])</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"ENS:"</span><span class="p">,</span> <span class="n">results</span><span class="o">.</span><span class="n">ENS_evolution</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">])</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"LOLF:"</span><span class="p">,</span> <span class="n">results</span><span class="o">.</span><span class="n">LOLF_evolution</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">])</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"LOLET:"</span><span class="p">,</span> <span class="n">results</span><span class="o">.</span><span class="n">LOLET_evolution</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">])</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"LOLFT:"</span><span class="p">,</span> <span class="n">results</span><span class="o">.</span><span class="n">LOLFT_evolution</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">])</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"SAIDI:"</span><span class="p">,</span> <span class="n">results</span><span class="o">.</span><span class="n">SAIDI_evolution</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">])</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"SAIFI:"</span><span class="p">,</span> <span class="n">results</span><span class="o">.</span><span class="n">SAIFI_evolution</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">])</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"CAIDI:"</span><span class="p">,</span> <span class="n">results</span><span class="o">.</span><span class="n">CAIDI_evolution</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">])</span>
 </pre></div>
 </div>
 <p>The main constructor arguments are:</p>
@@ -295,7 +439,7 @@ customer impact if one concentrates the interruption on a few buses and the othe
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">VeraGridEngine</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">vg</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">matplotlib</span><span class="w"> </span><span class="kn">import</span> <span class="n">pyplot</span> <span class="k">as</span> <span class="n">plt</span>
 
-<span class="n">grid</span> <span class="o">=</span> <span class="n">vg</span><span class="o">.</span><span class="n">open_file</span><span class="p">(</span><span class="s2">&quot;my_grid.veragrid&quot;</span><span class="p">)</span>
+<span class="n">grid</span> <span class="o">=</span> <span class="n">vg</span><span class="o">.</span><span class="n">open_file</span><span class="p">(</span><span class="s2">"my_grid.veragrid"</span><span class="p">)</span>
 
 <span class="n">drv</span> <span class="o">=</span> <span class="n">vg</span><span class="o">.</span><span class="n">ReliabilityStudyDriver</span><span class="p">(</span>
     <span class="n">grid</span><span class="o">=</span><span class="n">grid</span><span class="p">,</span>
@@ -306,7 +450,7 @@ customer impact if one concentrates the interruption on a few buses and the othe
 <span class="n">drv</span><span class="o">.</span><span class="n">run</span><span class="p">()</span>
 
 <span class="n">results</span> <span class="o">=</span> <span class="n">drv</span><span class="o">.</span><span class="n">results</span>
-<span class="nb">print</span><span class="p">(</span><span class="s2">&quot;LOLE evolution:&quot;</span><span class="p">,</span> <span class="n">results</span><span class="o">.</span><span class="n">LOLE_evolution</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"LOLE evolution:"</span><span class="p">,</span> <span class="n">results</span><span class="o">.</span><span class="n">LOLE_evolution</span><span class="p">)</span>
 
 <span class="c1"># Getting tabular outputs from the result object:</span>
 

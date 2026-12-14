@@ -75,36 +75,34 @@ def convert_to_png(root_folder: str, size: int = 64, overwrite: bool = False):
 
     for dirpath, _, filenames in os.walk(root_folder):
         for fname in filenames:
-            if not fname.lower().endswith(".svg"):
-                continue
-            total += 1
-            svg_path = os.path.join(dirpath, fname)
-            png_path = os.path.splitext(svg_path)[0] + ".png"
+            if fname.lower().endswith(".svg"):
+                total += 1
+                svg_path = os.path.join(dirpath, fname)
+                png_path = os.path.splitext(svg_path)[0] + ".png"
 
-            if os.path.exists(png_path) and not overwrite:
-                print(f"⏭️  Skipping existing {png_path}")
-                continue
-
-            print(f"🖼️  {svg_path} -> {png_path}")
-            try:
-                subprocess.run(
-                    [
-                        inkscape_exe,
-                        svg_path,
-                        "--export-type=png",
-                        f"--export-filename={png_path}",
-                        f"--export-width={size}",
-                        f"--export-height={size}",
-                    ],
-                    check=True,
-                    stdout=subprocess.DEVNULL,
-                    stderr=subprocess.DEVNULL,
-                )
-                print(f"  ✅ Converted")
-                converted += 1
-            except subprocess.CalledProcessError:
-                print(f"  ❌ Failed")
-                failed += 1
+                if os.path.exists(png_path) and not overwrite:
+                    print(f"⏭️  Skipping existing {png_path}")
+                else:
+                    print(f"🖼️  {svg_path} -> {png_path}")
+                    try:
+                        subprocess.run(
+                            [
+                                inkscape_exe,
+                                svg_path,
+                                "--export-type=png",
+                                f"--export-filename={png_path}",
+                                f"--export-width={size}",
+                                f"--export-height={size}",
+                            ],
+                            check=True,
+                            stdout=subprocess.DEVNULL,
+                            stderr=subprocess.DEVNULL,
+                        )
+                        print(f"  ✅ Converted")
+                        converted += 1
+                    except subprocess.CalledProcessError:
+                        print(f"  ❌ Failed")
+                        failed += 1
 
     print(f"\n--- Summary ---")
     print(f"Total SVGs   : {total}")

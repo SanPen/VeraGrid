@@ -27,15 +27,15 @@ from VeraGridEngine.IO.fmu.Elements.bindings import (
     FmuFloat64ParameterValue,
     FmuImportConfig,
     FmuRefBinding,
-    _build_fmi_three_configuration_session_values,
-    _reject_indexed_fmu_ref_bindings,
-    _validate_fmi_three_configuration_values,
+    build_fmi_three_configuration_session_values,
+    reject_indexed_fmu_ref_bindings,
+    validate_fmi_three_configuration_values,
     validate_fmu_float64_parameter_values,
     resolve_fmi_three_float64_session_value_selectors,
 )
 from VeraGridEngine.IO.fmu.Elements.device_configuration import (
     FmuCsDeviceConfigRecord, build_import_config_from_record,
-    load_fmu_cs_device_config, _resolve_parameter_values_from_block,
+    load_fmu_cs_device_config, resolve_parameter_values_from_block,
 )
 from VeraGridEngine.IO.fmu.model_description import (
     FmuInterfaceMode,
@@ -139,7 +139,7 @@ class FmuCsDeviceSpec:
         self.output_param_uids: dict[VarPowerFlowReferenceType, int] = output_param_uids
         self.worker_limits: FmiThreeWorkerHostLimits | None = worker_limits
         self.float64_profile: FmiThreeWorkerFloat64Profile | None = float64_profile
-        _validate_fmi_three_configuration_values(
+        validate_fmi_three_configuration_values(
             configuration_float64_values=configuration_float64_values,
             configuration_uint64_values=configuration_uint64_values,
         )
@@ -291,7 +291,7 @@ class FmuCsDeviceAdapter:
                     )
                 else:
                     pass
-                _reject_indexed_fmu_ref_bindings(
+                reject_indexed_fmu_ref_bindings(
                     input_bindings=self.spec.input_bindings,
                     output_bindings=self.spec.output_bindings,
                 )
@@ -321,7 +321,7 @@ class FmuCsDeviceAdapter:
             else:
                 # Writable arrays remain fail-closed because an incomplete set
                 # of device signals cannot provide the full native value vector.
-                _reject_indexed_fmu_ref_bindings(
+                reject_indexed_fmu_ref_bindings(
                     input_bindings=self.spec.input_bindings,
                     output_bindings=tuple(),
                 )
@@ -378,7 +378,7 @@ class FmuCsDeviceAdapter:
 
                 configuration_session_values: (
                     FmiThreeConfigurationSessionValues
-                ) = _build_fmi_three_configuration_session_values(
+                ) = build_fmi_three_configuration_session_values(
                     configuration_float64_values=(
                         self.spec.configuration_float64_values
                     ),
@@ -828,7 +828,7 @@ def _build_output_binding_block_data(
     return algebraic_vars, algebraic_eqs, external_mapping, event_dict
 
 
-def _build_template_block(
+def build_template_block(
     vfactory: VarFactory,
     name: str,
     output_bindings: tuple[FmuRefBinding, ...],
@@ -926,7 +926,7 @@ def build_rms_fmu_cs_injection_template(
     )
     template: RmsModelTemplate = RmsModelTemplate(name=name)
     template.tpe = device_tpe
-    template.block = _build_template_block(vfactory, name, output_bindings, output_defaults)
+    template.block = build_template_block(vfactory, name, output_bindings, output_defaults)
     return template
 
 
@@ -964,14 +964,14 @@ def build_emt_fmu_cs_injection_template(
     )
     template: EmtModelTemplate = EmtModelTemplate(name=name)
     template.tpe = device_tpe
-    template.block = _build_template_block(
+    template.block = build_template_block(
         vfactory=vfactory,
         name=name,
         output_bindings=output_bindings,
         output_defaults=output_defaults,
         input_bindings=input_bindings,
     )
-    _ensure_emt_external_mapping_keys(template.block)
+    ensure_emt_external_mapping_keys(template.block)
     template.block.api_obj_mapping = dict()
     template.block.api_obj_mapping[ParamPowerFlowReferenceType.Pl0_A] = None
     template.block.api_obj_mapping[ParamPowerFlowReferenceType.Pl0_B] = None
@@ -983,7 +983,7 @@ def build_emt_fmu_cs_injection_template(
     return template
 
 
-def _ensure_emt_external_mapping_keys(block: Block) -> None:
+def ensure_emt_external_mapping_keys(block: Block) -> None:
     """Populate the EMT shell external mapping with the phase keys expected by the EMT parser.
 
     :param block: EMT shell block used by an imported FMU device.
@@ -1334,7 +1334,7 @@ def restore_fmu_cs_spec_from_record(record: FmuCsDeviceConfigRecord, block: Bloc
     """
 
     parameter_values: tuple[FmuFloat64ParameterValue, ...] = (
-        _resolve_parameter_values_from_block(
+        resolve_parameter_values_from_block(
             parameter_bindings=record.parameter_bindings,
             block=block,
         )

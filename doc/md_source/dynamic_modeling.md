@@ -137,6 +137,8 @@ Use constant parameters for immutable coefficients. Use runtime logic for discre
 
 A template is a reusable starting point. Once assigned to a device, the device model can be inspected or edited independently. The Comparison page groups compatible saved models and helps propagate selected parameter values across devices without replacing their full block graphs.
 
+A selection of blocks built in the editor can also be exported as a user template in a `.vgblock` file and imported into other projects. User templates appear in the editor library under **Templates → User templates**. See *Reusable user templates* in [Dynamic workspace and editors](dynamic_editor.md) for the GUI workflow, the export rules, and the scripting functions.
+
 For the currently supplied models and blocks, see the [Dynamic model library](dynamic_model_library_index.md). The library reference is intentionally kept separate from authoring guidance.
 
 ## Validation

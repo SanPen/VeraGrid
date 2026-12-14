@@ -1,0 +1,443 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../../../../">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VeraGridEngine.Simulations.Sddp.sddp_inflow_generator &mdash; VeraGrid 7.0.2 documentation</title>
+      <link rel="stylesheet" type="text/css" href="../../../../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../../../../_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="../../../../_static/graphviz.css?v=4ae1632d" />
+      <link rel="stylesheet" type="text/css" href="../../../../_static/style.css?v=ba3a54df" />
+
+  
+      <script src="../../../../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../../../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../../../../_static/documentation_options.js?v=7c65b01c"></script>
+      <script src="../../../../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../../../../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../../../../genindex.html" />
+    <link rel="search" title="Search" href="../../../../search.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../../../../index.html" class="icon icon-home">
+            VeraGrid
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../../../../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/installation.html">💽 Installation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/user_interface.html">📊 User interface</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/veragrid_scripting_guide.html">📑 VeraGrid scripting guide</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/grid_analysis.html">🔎 Grid analysis</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/structure.html">🌁 Structure of VeraGrid</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/modelling.html">📐 Grid Modelling</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/device_relationships.html">🌟 Device Relationship Graph</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/model_debugging.html">🪲 Model debugging</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/file_operations.html">💾 File loading and saving</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/topology.html">🌵 Topology</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/clustering.html">🎳 Clustering</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/grid_reduction.html">👾 Grid Reduction</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/procedural_grid.html">🕸️ Procedural Grid Expansion</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/power_flow.html">🔥 Power flow</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/harmonics.html">🌊 Three-phase harmonics</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/linear_analysis.html">📏 Linear analysis</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/optimal_power_flow.html">🏁 Optimal power flow</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/sddp.html">💧🔋 Stochastic Dual Dynamic Programming (SDDP)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/short_circuit.html">⚡ Short-Circuit</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/protection_coordination.html">🛡️ Protection Coordination</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/protection_sequence.html">⚡ Protection Operation Sequences</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/stochastic_power_flow.html">🎲 Stochastic power flow</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/continuation_power_flow.html">➿ Continuation power flow</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/sigma_analysis.html">🌘 Sigma analysis</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/solar_wizard.html">☀️ Solar power wizard</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/contingency_analysis.html">💥 Contingency analysis</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/investment_optimization.html">🏦 Investment optimization</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/cascading.html">🎢 Cascading</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/net_transfer_capacity.html">🚢 Net transfer capacity optimization</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/nodal_hosting_capacity.html">🏭 Nodal hosting capacity</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/reliability.html">🚧 Reliability</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/state_estimation.html">🌀 State estimation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/dynamic_simulations.html">🧲 Dynamic simulations</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/fmu.html">🔌 Functional Mock-up Units (FMUs)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/development.html">💻 Development</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/plugins.html">🧩 Plugins</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/license.html">📜 License</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/data_models.html">Data Models</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../rst_source/api/auto/modules.html">VeraGridEngine</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../../../index.html">VeraGrid</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../../../../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="../../../index.html">Module code</a></li>
+      <li class="breadcrumb-item active">VeraGridEngine.Simulations.Sddp.sddp_inflow_generator</li>
+      <li class="wy-breadcrumbs-aside">
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <h1>Source code for VeraGridEngine.Simulations.Sddp.sddp_inflow_generator</h1><div class="highlight"><pre>
+<span></span><span class="c1"># This Source Code Form is subject to the terms of the Mozilla Public</span>
+<span class="c1"># License, v. 2.0. If a copy of the MPL was not distributed with this</span>
+<span class="c1"># file, You can obtain one at https://mozilla.org/MPL/2.0/.</span>
+<span class="c1"># SPDX-License-Identifier: MPL-2.0</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">__future__</span><span class="w"> </span><span class="kn">import</span> <span class="n">annotations</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">typing</span><span class="w"> </span><span class="kn">import</span> <span class="n">List</span><span class="p">,</span> <span class="n">Tuple</span><span class="p">,</span> <span class="n">Union</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.basic_structures</span><span class="w"> </span><span class="kn">import</span> <span class="n">Vec</span><span class="p">,</span> <span class="n">Mat</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.Devices.multi_circuit</span><span class="w"> </span><span class="kn">import</span> <span class="n">MultiCircuit</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.Devices.Profiles.scenario</span><span class="w"> </span><span class="kn">import</span> <span class="n">StochasticScenario</span>
+
+
+<div class="viewcode-block" id="build_markov_regime_transition_matrix">
+<a class="viewcode-back" href="../../../../rst_source/api/auto/VeraGridEngine.Simulations.Sddp.html#VeraGridEngine.Simulations.Sddp.sddp_inflow_generator.build_markov_regime_transition_matrix">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">build_markov_regime_transition_matrix</span><span class="p">(</span>
+    <span class="n">n_scenarios</span><span class="p">:</span> <span class="nb">int</span><span class="p">,</span>
+    <span class="n">persistence</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">0.65</span><span class="p">,</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Tuple</span><span class="p">[</span><span class="n">Mat</span><span class="p">,</span> <span class="n">Vec</span><span class="p">]:</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">    Construct a row-stochastic Markov transition matrix ``P`` of shape ``(n_scenarios, n_scenarios)``</span>
+<span class="sd">    and its stationary probability distribution ``pi`` for ordered hydrological inflow regimes</span>
+<span class="sd">    (from driest regime ``0`` to wettest regime ``n_scenarios - 1``).</span>
+
+<span class="sd">    :param n_scenarios: Number of hydrological regimes / scenarios.</span>
+<span class="sd">    :param persistence: Diagonal self-transition probability in ``(0, 1)``.</span>
+<span class="sd">    :return: Tuple ``(transition_matrix, stationary_probabilities)``.</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+    <span class="n">n_scn</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="nb">max</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="nb">int</span><span class="p">(</span><span class="n">n_scenarios</span><span class="p">))</span>
+    <span class="k">if</span> <span class="n">n_scn</span> <span class="o">==</span> <span class="mi">1</span><span class="p">:</span>
+        <span class="k">return</span> <span class="n">np</span><span class="o">.</span><span class="n">ones</span><span class="p">((</span><span class="mi">1</span><span class="p">,</span> <span class="mi">1</span><span class="p">),</span> <span class="n">dtype</span><span class="o">=</span><span class="nb">float</span><span class="p">),</span> <span class="n">np</span><span class="o">.</span><span class="n">ones</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="nb">float</span><span class="p">)</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="n">p_stay</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">clip</span><span class="p">(</span><span class="n">persistence</span><span class="p">,</span> <span class="mf">1.0</span> <span class="o">/</span> <span class="nb">float</span><span class="p">(</span><span class="n">n_scn</span><span class="p">),</span> <span class="mf">0.98</span><span class="p">))</span>
+        <span class="n">raw_mat</span><span class="p">:</span> <span class="n">Mat</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">((</span><span class="n">n_scn</span><span class="p">,</span> <span class="n">n_scn</span><span class="p">),</span> <span class="n">dtype</span><span class="o">=</span><span class="nb">float</span><span class="p">)</span>
+        <span class="n">i</span><span class="p">:</span> <span class="nb">int</span>
+        <span class="n">j</span><span class="p">:</span> <span class="nb">int</span>
+        <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">n_scn</span><span class="p">):</span>
+            <span class="n">raw_mat</span><span class="p">[</span><span class="n">i</span><span class="p">,</span> <span class="n">i</span><span class="p">]</span> <span class="o">=</span> <span class="n">p_stay</span>
+            <span class="n">off_diag_weights</span><span class="p">:</span> <span class="n">Vec</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">(</span><span class="n">n_scn</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="nb">float</span><span class="p">)</span>
+            <span class="k">for</span> <span class="n">j</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">n_scn</span><span class="p">):</span>
+                <span class="k">if</span> <span class="n">i</span> <span class="o">!=</span> <span class="n">j</span><span class="p">:</span>
+                    <span class="n">dist</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="nb">abs</span><span class="p">(</span><span class="n">i</span> <span class="o">-</span> <span class="n">j</span><span class="p">))</span>
+                    <span class="n">off_diag_weights</span><span class="p">[</span><span class="n">j</span><span class="p">]</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">exp</span><span class="p">(</span><span class="o">-</span><span class="mf">0.9</span> <span class="o">*</span> <span class="n">dist</span><span class="p">)</span>
+                <span class="k">else</span><span class="p">:</span>
+                    <span class="k">pass</span>
+            <span class="n">w_sum</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">sum</span><span class="p">(</span><span class="n">off_diag_weights</span><span class="p">))</span>
+            <span class="k">if</span> <span class="n">w_sum</span> <span class="o">&gt;</span> <span class="mf">0.0</span><span class="p">:</span>
+                <span class="n">raw_mat</span><span class="p">[</span><span class="n">i</span><span class="p">,</span> <span class="p">:]</span> <span class="o">+=</span> <span class="p">(</span><span class="mf">1.0</span> <span class="o">-</span> <span class="n">p_stay</span><span class="p">)</span> <span class="o">*</span> <span class="p">(</span><span class="n">off_diag_weights</span> <span class="o">/</span> <span class="n">w_sum</span><span class="p">)</span>
+            <span class="k">else</span><span class="p">:</span>
+                <span class="n">raw_mat</span><span class="p">[</span><span class="n">i</span><span class="p">,</span> <span class="p">:]</span> <span class="o">=</span> <span class="mf">1.0</span> <span class="o">/</span> <span class="nb">float</span><span class="p">(</span><span class="n">n_scn</span><span class="p">)</span>
+
+        <span class="c1"># Symmetrize / compute stationary distribution by power iteration</span>
+        <span class="n">pi</span><span class="p">:</span> <span class="n">Vec</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">ones</span><span class="p">(</span><span class="n">n_scn</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="nb">float</span><span class="p">)</span> <span class="o">/</span> <span class="nb">float</span><span class="p">(</span><span class="n">n_scn</span><span class="p">)</span>
+        <span class="n">step</span><span class="p">:</span> <span class="nb">int</span>
+        <span class="k">for</span> <span class="n">step</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">200</span><span class="p">):</span>
+            <span class="n">pi_next</span><span class="p">:</span> <span class="n">Vec</span> <span class="o">=</span> <span class="n">pi</span> <span class="o">@</span> <span class="n">raw_mat</span>
+            <span class="n">s_val</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">sum</span><span class="p">(</span><span class="n">pi_next</span><span class="p">))</span>
+            <span class="k">if</span> <span class="n">s_val</span> <span class="o">&gt;</span> <span class="mf">0.0</span><span class="p">:</span>
+                <span class="n">pi</span> <span class="o">=</span> <span class="n">pi_next</span> <span class="o">/</span> <span class="n">s_val</span>
+            <span class="k">else</span><span class="p">:</span>
+                <span class="k">break</span>
+
+        <span class="k">return</span> <span class="n">raw_mat</span><span class="p">,</span> <span class="n">pi</span></div>
+
+
+
+<div class="viewcode-block" id="fit_par_parameters">
+<a class="viewcode-back" href="../../../../rst_source/api/auto/VeraGridEngine.Simulations.Sddp.html#VeraGridEngine.Simulations.Sddp.sddp_inflow_generator.fit_par_parameters">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">fit_par_parameters</span><span class="p">(</span>
+    <span class="n">series_1d</span><span class="p">:</span> <span class="n">Vec</span><span class="p">,</span>
+    <span class="n">period</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">24</span><span class="p">,</span>
+    <span class="n">ar_order</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">1</span><span class="p">,</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Tuple</span><span class="p">[</span><span class="n">Vec</span><span class="p">,</span> <span class="n">Vec</span><span class="p">,</span> <span class="n">Mat</span><span class="p">]:</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">    Fit a Periodic Autoregressive ``PAR(p)`` model to a 1D chronological inflow series.</span>
+
+<span class="sd">    For each season/period slot ``tau in 0 .. period - 1``, estimates:</span>
+<span class="sd">    - ``seasonal_mean[tau]``: Periodic mean inflow.</span>
+<span class="sd">    - ``seasonal_std[tau]``: Periodic standard deviation.</span>
+<span class="sd">    - ``phi[tau, 0 .. p-1]``: Yule-Walker / least-squares autoregressive coefficients on</span>
+<span class="sd">      standardized anomalies.</span>
+
+<span class="sd">    :param series_1d: 1D historical inflow array of length ``T``.</span>
+<span class="sd">    :param period: Seasonal cycle length (e.g. 24 hours, 7 days, 12 months, or 52 weeks).</span>
+<span class="sd">    :param ar_order: Autoregressive lag order ``p &gt;= 1``.</span>
+<span class="sd">    :return: Tuple ``(seasonal_mean, seasonal_std, phi_matrix)``.</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+    <span class="n">n_total</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="n">series_1d</span><span class="o">.</span><span class="n">size</span><span class="p">)</span>
+    <span class="n">p_len</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="nb">max</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="nb">min</span><span class="p">(</span><span class="nb">int</span><span class="p">(</span><span class="n">period</span><span class="p">),</span> <span class="nb">max</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="n">n_total</span><span class="p">)))</span>
+    <span class="n">order_p</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="nb">max</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="nb">int</span><span class="p">(</span><span class="n">ar_order</span><span class="p">))</span>
+
+    <span class="n">seasonal_mean</span><span class="p">:</span> <span class="n">Vec</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">(</span><span class="n">p_len</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="nb">float</span><span class="p">)</span>
+    <span class="n">seasonal_std</span><span class="p">:</span> <span class="n">Vec</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">(</span><span class="n">p_len</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="nb">float</span><span class="p">)</span>
+    <span class="n">phi_mat</span><span class="p">:</span> <span class="n">Mat</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">((</span><span class="n">p_len</span><span class="p">,</span> <span class="n">order_p</span><span class="p">),</span> <span class="n">dtype</span><span class="o">=</span><span class="nb">float</span><span class="p">)</span>
+
+    <span class="k">if</span> <span class="n">n_total</span> <span class="o">==</span> <span class="mi">0</span><span class="p">:</span>
+        <span class="k">return</span> <span class="n">seasonal_mean</span><span class="p">,</span> <span class="n">seasonal_std</span><span class="p">,</span> <span class="n">phi_mat</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="k">pass</span>
+
+    <span class="n">tau</span><span class="p">:</span> <span class="nb">int</span>
+    <span class="k">for</span> <span class="n">tau</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">p_len</span><span class="p">):</span>
+        <span class="n">vals_tau</span><span class="p">:</span> <span class="n">Vec</span> <span class="o">=</span> <span class="n">series_1d</span><span class="p">[</span><span class="n">tau</span><span class="p">::</span><span class="n">p_len</span><span class="p">]</span>
+        <span class="n">m_val</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">mean</span><span class="p">(</span><span class="n">vals_tau</span><span class="p">))</span> <span class="k">if</span> <span class="n">vals_tau</span><span class="o">.</span><span class="n">size</span> <span class="o">&gt;</span> <span class="mi">0</span> <span class="k">else</span> <span class="mf">0.0</span>
+        <span class="n">s_val</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">std</span><span class="p">(</span><span class="n">vals_tau</span><span class="p">))</span> <span class="k">if</span> <span class="n">vals_tau</span><span class="o">.</span><span class="n">size</span> <span class="o">&gt;</span> <span class="mi">1</span> <span class="k">else</span> <span class="mf">0.0</span>
+        <span class="k">if</span> <span class="n">s_val</span> <span class="o">&lt;=</span> <span class="mf">1e-9</span><span class="p">:</span>
+            <span class="n">s_val</span> <span class="o">=</span> <span class="nb">max</span><span class="p">(</span><span class="mf">1e-6</span><span class="p">,</span> <span class="mf">0.20</span> <span class="o">*</span> <span class="nb">abs</span><span class="p">(</span><span class="n">m_val</span><span class="p">))</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="k">pass</span>
+        <span class="n">seasonal_mean</span><span class="p">[</span><span class="n">tau</span><span class="p">]</span> <span class="o">=</span> <span class="n">m_val</span>
+        <span class="n">seasonal_std</span><span class="p">[</span><span class="n">tau</span><span class="p">]</span> <span class="o">=</span> <span class="n">s_val</span>
+
+    <span class="c1"># Standardize series by periodic mean and std</span>
+    <span class="n">z_series</span><span class="p">:</span> <span class="n">Vec</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">(</span><span class="n">n_total</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="nb">float</span><span class="p">)</span>
+    <span class="n">t_idx</span><span class="p">:</span> <span class="nb">int</span>
+    <span class="k">for</span> <span class="n">t_idx</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">n_total</span><span class="p">):</span>
+        <span class="n">tau_t</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="n">t_idx</span> <span class="o">%</span> <span class="n">p_len</span>
+        <span class="n">z_series</span><span class="p">[</span><span class="n">t_idx</span><span class="p">]</span> <span class="o">=</span> <span class="p">(</span><span class="n">series_1d</span><span class="p">[</span><span class="n">t_idx</span><span class="p">]</span> <span class="o">-</span> <span class="n">seasonal_mean</span><span class="p">[</span><span class="n">tau_t</span><span class="p">])</span> <span class="o">/</span> <span class="nb">max</span><span class="p">(</span><span class="mf">1e-9</span><span class="p">,</span> <span class="n">seasonal_std</span><span class="p">[</span><span class="n">tau_t</span><span class="p">])</span>
+
+    <span class="c1"># Estimate lag coefficients per period slot with ridge regularization for stability</span>
+    <span class="k">for</span> <span class="n">tau</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">p_len</span><span class="p">):</span>
+        <span class="n">target_indices</span><span class="p">:</span> <span class="n">List</span><span class="p">[</span><span class="nb">int</span><span class="p">]</span> <span class="o">=</span> <span class="p">[</span>
+            <span class="n">idx</span> <span class="k">for</span> <span class="n">idx</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">order_p</span><span class="p">,</span> <span class="n">n_total</span><span class="p">)</span> <span class="k">if</span> <span class="p">(</span><span class="n">idx</span> <span class="o">%</span> <span class="n">p_len</span><span class="p">)</span> <span class="o">==</span> <span class="n">tau</span>
+        <span class="p">]</span>
+        <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">target_indices</span><span class="p">)</span> <span class="o">&gt;=</span> <span class="n">order_p</span> <span class="o">+</span> <span class="mi">1</span><span class="p">:</span>
+            <span class="n">x_rows</span><span class="p">:</span> <span class="n">List</span><span class="p">[</span><span class="n">List</span><span class="p">[</span><span class="nb">float</span><span class="p">]]</span> <span class="o">=</span> <span class="nb">list</span><span class="p">()</span>
+            <span class="n">y_vals</span><span class="p">:</span> <span class="n">List</span><span class="p">[</span><span class="nb">float</span><span class="p">]</span> <span class="o">=</span> <span class="nb">list</span><span class="p">()</span>
+            <span class="n">row_t</span><span class="p">:</span> <span class="nb">int</span>
+            <span class="k">for</span> <span class="n">row_t</span> <span class="ow">in</span> <span class="n">target_indices</span><span class="p">:</span>
+                <span class="n">lag_k</span><span class="p">:</span> <span class="nb">int</span>
+                <span class="n">x_rows</span><span class="o">.</span><span class="n">append</span><span class="p">([</span><span class="nb">float</span><span class="p">(</span><span class="n">z_series</span><span class="p">[</span><span class="n">row_t</span> <span class="o">-</span> <span class="n">lag_k</span><span class="p">])</span> <span class="k">for</span> <span class="n">lag_k</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="n">order_p</span> <span class="o">+</span> <span class="mi">1</span><span class="p">)])</span>
+                <span class="n">y_vals</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="nb">float</span><span class="p">(</span><span class="n">z_series</span><span class="p">[</span><span class="n">row_t</span><span class="p">]))</span>
+            <span class="n">x_mat</span><span class="p">:</span> <span class="n">Mat</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">(</span><span class="n">x_rows</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="nb">float</span><span class="p">)</span>
+            <span class="n">y_vec</span><span class="p">:</span> <span class="n">Vec</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">(</span><span class="n">y_vals</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="nb">float</span><span class="p">)</span>
+            <span class="n">xtx</span><span class="p">:</span> <span class="n">Mat</span> <span class="o">=</span> <span class="n">x_mat</span><span class="o">.</span><span class="n">T</span> <span class="o">@</span> <span class="n">x_mat</span> <span class="o">+</span> <span class="mf">0.25</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">eye</span><span class="p">(</span><span class="n">order_p</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="nb">float</span><span class="p">)</span>
+            <span class="n">xty</span><span class="p">:</span> <span class="n">Vec</span> <span class="o">=</span> <span class="n">x_mat</span><span class="o">.</span><span class="n">T</span> <span class="o">@</span> <span class="n">y_vec</span>
+            <span class="n">coef</span><span class="p">:</span> <span class="n">Vec</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">linalg</span><span class="o">.</span><span class="n">solve</span><span class="p">(</span><span class="n">xtx</span><span class="p">,</span> <span class="n">xty</span><span class="p">)</span>
+            <span class="c1"># Enforce stationarity bound sum(|phi|) &lt;= 0.92</span>
+            <span class="n">l1_norm</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">sum</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">abs</span><span class="p">(</span><span class="n">coef</span><span class="p">)))</span>
+            <span class="k">if</span> <span class="n">l1_norm</span> <span class="o">&gt;</span> <span class="mf">0.92</span><span class="p">:</span>
+                <span class="n">coef</span> <span class="o">=</span> <span class="n">coef</span> <span class="o">*</span> <span class="p">(</span><span class="mf">0.92</span> <span class="o">/</span> <span class="n">l1_norm</span><span class="p">)</span>
+            <span class="k">else</span><span class="p">:</span>
+                <span class="k">pass</span>
+            <span class="n">phi_mat</span><span class="p">[</span><span class="n">tau</span><span class="p">,</span> <span class="p">:]</span> <span class="o">=</span> <span class="n">coef</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="c1"># Default exponentially decaying positive autocorrelation</span>
+            <span class="n">lag_idx</span><span class="p">:</span> <span class="nb">int</span>
+            <span class="k">for</span> <span class="n">lag_idx</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">order_p</span><span class="p">):</span>
+                <span class="n">phi_mat</span><span class="p">[</span><span class="n">tau</span><span class="p">,</span> <span class="n">lag_idx</span><span class="p">]</span> <span class="o">=</span> <span class="mf">0.65</span> <span class="o">*</span> <span class="p">(</span><span class="mf">0.25</span> <span class="o">**</span> <span class="n">lag_idx</span><span class="p">)</span>
+
+    <span class="k">return</span> <span class="n">seasonal_mean</span><span class="p">,</span> <span class="n">seasonal_std</span><span class="p">,</span> <span class="n">phi_mat</span></div>
+
+
+
+<div class="viewcode-block" id="fit_and_generate_par_inflow_scenarios">
+<a class="viewcode-back" href="../../../../rst_source/api/auto/VeraGridEngine.Simulations.Sddp.html#VeraGridEngine.Simulations.Sddp.sddp_inflow_generator.fit_and_generate_par_inflow_scenarios">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">fit_and_generate_par_inflow_scenarios</span><span class="p">(</span>
+    <span class="n">grid</span><span class="p">:</span> <span class="n">MultiCircuit</span><span class="p">,</span>
+    <span class="n">n_scenarios</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">3</span><span class="p">,</span>
+    <span class="n">ar_order</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">1</span><span class="p">,</span>
+    <span class="n">period</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">24</span><span class="p">,</span>
+    <span class="n">cv</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">0.25</span><span class="p">,</span>
+    <span class="n">persistence</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">0.65</span><span class="p">,</span>
+    <span class="n">random_seed</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">42</span><span class="p">,</span>
+    <span class="n">historical_inflows</span><span class="p">:</span> <span class="n">Union</span><span class="p">[</span><span class="n">Mat</span><span class="p">,</span> <span class="kc">None</span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Mat</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">    Fit a Periodic Autoregressive ``PAR(p)`` model to historical or baseline reservoir inflows,</span>
+<span class="sd">    generate ``n_scenarios`` synthetic hydrological regime trajectories (ordered from Dry to Wet),</span>
+<span class="sd">    populate ``grid.scenarios`` and ``FluidNode.inflow_prof`` across all fluid nodes, and return</span>
+<span class="sd">    the calibrated ``(n_scenarios, n_scenarios)`` Markov regime transition matrix.</span>
+
+<span class="sd">    :param grid: MultiCircuit instance with ``time_profile`` and ``fluid_nodes``.</span>
+<span class="sd">    :param n_scenarios: Number of stochastic inflow scenarios to generate.</span>
+<span class="sd">    :param ar_order: Order ``p`` of the Periodic Autoregressive model ``PAR(p)``.</span>
+<span class="sd">    :param period: Seasonal period length in time steps.</span>
+<span class="sd">    :param cv: Default coefficient of variation when baseline inflows have zero variance.</span>
+<span class="sd">    :param persistence: Diagonal Markov regime persistence probability in ``(0, 1)``.</span>
+<span class="sd">    :param random_seed: Random number generator seed for reproducibility.</span>
+<span class="sd">    :param historical_inflows: Optional historical inflow matrix of shape ``(T_hist, n_fluid_nodes)`` in m3/s.</span>
+<span class="sd">    :return: Row-stochastic Markov transition matrix ``P`` of shape ``(n_scenarios, n_scenarios)``.</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+    <span class="n">n_scn</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="nb">max</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="nb">int</span><span class="p">(</span><span class="n">n_scenarios</span><span class="p">))</span>
+    <span class="n">order_p</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="nb">max</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="nb">int</span><span class="p">(</span><span class="n">ar_order</span><span class="p">))</span>
+    <span class="n">nt</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="n">grid</span><span class="o">.</span><span class="n">get_time_number</span><span class="p">()</span>
+    <span class="n">n_fluid</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="n">grid</span><span class="o">.</span><span class="n">get_fluid_nodes_number</span><span class="p">()</span>
+    <span class="n">rng</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">random</span><span class="o">.</span><span class="n">Generator</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">random</span><span class="o">.</span><span class="n">default_rng</span><span class="p">(</span><span class="nb">int</span><span class="p">(</span><span class="n">random_seed</span><span class="p">))</span>
+
+    <span class="n">trans_mat</span><span class="p">,</span> <span class="n">stationary_probs</span> <span class="o">=</span> <span class="n">build_markov_regime_transition_matrix</span><span class="p">(</span>
+        <span class="n">n_scenarios</span><span class="o">=</span><span class="n">n_scn</span><span class="p">,</span>
+        <span class="n">persistence</span><span class="o">=</span><span class="n">persistence</span><span class="p">,</span>
+    <span class="p">)</span>
+
+    <span class="k">if</span> <span class="n">nt</span> <span class="o">==</span> <span class="mi">0</span><span class="p">:</span>
+        <span class="k">return</span> <span class="n">trans_mat</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="k">pass</span>
+
+    <span class="c1"># Configure grid.scenarios and format profiles to 2D (nt, n_scn)</span>
+    <span class="n">regime_names</span><span class="p">:</span> <span class="n">List</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span> <span class="o">=</span> <span class="nb">list</span><span class="p">()</span>
+    <span class="k">if</span> <span class="n">n_scn</span> <span class="o">==</span> <span class="mi">1</span><span class="p">:</span>
+        <span class="n">regime_names</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="s2">&quot;Nominal&quot;</span><span class="p">)</span>
+    <span class="k">elif</span> <span class="n">n_scn</span> <span class="o">==</span> <span class="mi">2</span><span class="p">:</span>
+        <span class="n">regime_names</span><span class="o">.</span><span class="n">extend</span><span class="p">([</span><span class="s2">&quot;Dry&quot;</span><span class="p">,</span> <span class="s2">&quot;Wet&quot;</span><span class="p">])</span>
+    <span class="k">elif</span> <span class="n">n_scn</span> <span class="o">==</span> <span class="mi">3</span><span class="p">:</span>
+        <span class="n">regime_names</span><span class="o">.</span><span class="n">extend</span><span class="p">([</span><span class="s2">&quot;Dry&quot;</span><span class="p">,</span> <span class="s2">&quot;Normal&quot;</span><span class="p">,</span> <span class="s2">&quot;Wet&quot;</span><span class="p">])</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="n">s_i</span><span class="p">:</span> <span class="nb">int</span>
+        <span class="k">for</span> <span class="n">s_i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">n_scn</span><span class="p">):</span>
+            <span class="n">q_pct</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="nb">round</span><span class="p">(</span><span class="mf">100.0</span> <span class="o">*</span> <span class="p">(</span><span class="nb">float</span><span class="p">(</span><span class="n">s_i</span><span class="p">)</span> <span class="o">+</span> <span class="mf">0.5</span><span class="p">)</span> <span class="o">/</span> <span class="nb">float</span><span class="p">(</span><span class="n">n_scn</span><span class="p">)))</span>
+            <span class="n">regime_names</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Hydro Regime P</span><span class="si">{</span><span class="n">q_pct</span><span class="si">:</span><span class="s2">02d</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+
+    <span class="n">new_scenarios</span><span class="p">:</span> <span class="n">List</span><span class="p">[</span><span class="n">StochasticScenario</span><span class="p">]</span> <span class="o">=</span> <span class="nb">list</span><span class="p">()</span>
+    <span class="n">scn_idx</span><span class="p">:</span> <span class="nb">int</span>
+    <span class="k">for</span> <span class="n">scn_idx</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">n_scn</span><span class="p">):</span>
+        <span class="n">new_scenarios</span><span class="o">.</span><span class="n">append</span><span class="p">(</span>
+            <span class="n">StochasticScenario</span><span class="p">(</span>
+                <span class="n">name</span><span class="o">=</span><span class="n">regime_names</span><span class="p">[</span><span class="n">scn_idx</span><span class="p">],</span>
+                <span class="n">probability</span><span class="o">=</span><span class="nb">float</span><span class="p">(</span><span class="n">stationary_probs</span><span class="p">[</span><span class="n">scn_idx</span><span class="p">]),</span>
+            <span class="p">)</span>
+        <span class="p">)</span>
+    <span class="n">grid</span><span class="o">.</span><span class="n">scenarios</span> <span class="o">=</span> <span class="n">new_scenarios</span>
+
+    <span class="k">if</span> <span class="n">n_fluid</span> <span class="o">==</span> <span class="mi">0</span><span class="p">:</span>
+        <span class="k">return</span> <span class="n">trans_mat</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="k">pass</span>
+
+    <span class="c1"># Quantile z-shifts for regimes (from driest to wettest) plus correlated AR(p) innovations</span>
+    <span class="k">if</span> <span class="n">n_scn</span> <span class="o">==</span> <span class="mi">1</span><span class="p">:</span>
+        <span class="n">regime_z_shifts</span><span class="p">:</span> <span class="n">Vec</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="nb">float</span><span class="p">)</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="n">regime_z_shifts</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">linspace</span><span class="p">(</span><span class="o">-</span><span class="mf">1.35</span><span class="p">,</span> <span class="mf">1.35</span><span class="p">,</span> <span class="n">n_scn</span><span class="p">)</span>
+
+    <span class="n">m_idx</span><span class="p">:</span> <span class="nb">int</span>
+    <span class="k">for</span> <span class="n">m_idx</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">n_fluid</span><span class="p">):</span>
+        <span class="n">fn</span> <span class="o">=</span> <span class="n">grid</span><span class="o">.</span><span class="n">fluid_nodes</span><span class="p">[</span><span class="n">m_idx</span><span class="p">]</span>
+        <span class="k">if</span> <span class="p">(</span>
+            <span class="n">historical_inflows</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span>
+            <span class="ow">and</span> <span class="n">historical_inflows</span><span class="o">.</span><span class="n">ndim</span> <span class="o">==</span> <span class="mi">2</span>
+            <span class="ow">and</span> <span class="n">m_idx</span> <span class="o">&lt;</span> <span class="n">historical_inflows</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span>
+            <span class="ow">and</span> <span class="n">historical_inflows</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="o">&gt;</span> <span class="mi">0</span>
+        <span class="p">):</span>
+            <span class="n">base_series</span><span class="p">:</span> <span class="n">Vec</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">historical_inflows</span><span class="p">[:,</span> <span class="n">m_idx</span><span class="p">],</span> <span class="n">dtype</span><span class="o">=</span><span class="nb">float</span><span class="p">)</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="n">existing_arr</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span> <span class="o">=</span> <span class="n">fn</span><span class="o">.</span><span class="n">inflow_prof</span><span class="o">.</span><span class="n">toarray</span><span class="p">()</span>
+            <span class="k">if</span> <span class="n">existing_arr</span><span class="o">.</span><span class="n">ndim</span> <span class="o">==</span> <span class="mi">2</span> <span class="ow">and</span> <span class="n">existing_arr</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="o">==</span> <span class="n">nt</span> <span class="ow">and</span> <span class="n">existing_arr</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span> <span class="o">&gt;</span> <span class="mi">0</span><span class="p">:</span>
+                <span class="n">base_series</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">existing_arr</span><span class="p">[:,</span> <span class="mi">0</span><span class="p">],</span> <span class="n">dtype</span><span class="o">=</span><span class="nb">float</span><span class="p">)</span><span class="o">.</span><span class="n">copy</span><span class="p">()</span>
+            <span class="k">elif</span> <span class="n">existing_arr</span><span class="o">.</span><span class="n">ndim</span> <span class="o">==</span> <span class="mi">1</span> <span class="ow">and</span> <span class="n">existing_arr</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="o">==</span> <span class="n">nt</span><span class="p">:</span>
+                <span class="n">base_series</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">existing_arr</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="nb">float</span><span class="p">)</span><span class="o">.</span><span class="n">copy</span><span class="p">()</span>
+            <span class="k">else</span><span class="p">:</span>
+                <span class="n">base_series</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">full</span><span class="p">(</span><span class="n">nt</span><span class="p">,</span> <span class="nb">float</span><span class="p">(</span><span class="n">fn</span><span class="o">.</span><span class="n">inflow</span><span class="p">),</span> <span class="n">dtype</span><span class="o">=</span><span class="nb">float</span><span class="p">)</span>
+
+        <span class="n">seasonal_mean</span><span class="p">,</span> <span class="n">seasonal_std</span><span class="p">,</span> <span class="n">phi_mat</span> <span class="o">=</span> <span class="n">fit_par_parameters</span><span class="p">(</span>
+            <span class="n">series_1d</span><span class="o">=</span><span class="n">base_series</span><span class="p">,</span>
+            <span class="n">period</span><span class="o">=</span><span class="n">period</span><span class="p">,</span>
+            <span class="n">ar_order</span><span class="o">=</span><span class="n">order_p</span><span class="p">,</span>
+        <span class="p">)</span>
+        <span class="n">p_len</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="n">seasonal_mean</span><span class="o">.</span><span class="n">size</span><span class="p">)</span>
+
+        <span class="c1"># Ensure minimum variability proportional to cv * mean when input series is flat</span>
+        <span class="n">tau_i</span><span class="p">:</span> <span class="nb">int</span>
+        <span class="k">for</span> <span class="n">tau_i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">p_len</span><span class="p">):</span>
+            <span class="n">min_std</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="n">cv</span><span class="p">)</span> <span class="o">*</span> <span class="nb">abs</span><span class="p">(</span><span class="nb">float</span><span class="p">(</span><span class="n">seasonal_mean</span><span class="p">[</span><span class="n">tau_i</span><span class="p">]))</span>
+            <span class="k">if</span> <span class="n">seasonal_std</span><span class="p">[</span><span class="n">tau_i</span><span class="p">]</span> <span class="o">&lt;</span> <span class="n">min_std</span><span class="p">:</span>
+                <span class="n">seasonal_std</span><span class="p">[</span><span class="n">tau_i</span><span class="p">]</span> <span class="o">=</span> <span class="n">min_std</span>
+            <span class="k">else</span><span class="p">:</span>
+                <span class="k">pass</span>
+
+        <span class="n">inflow_2d</span><span class="p">:</span> <span class="n">Mat</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">((</span><span class="n">nt</span><span class="p">,</span> <span class="n">n_scn</span><span class="p">),</span> <span class="n">dtype</span><span class="o">=</span><span class="nb">float</span><span class="p">)</span>
+        <span class="n">w_idx</span><span class="p">:</span> <span class="nb">int</span>
+        <span class="k">for</span> <span class="n">w_idx</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">n_scn</span><span class="p">):</span>
+            <span class="n">z_shift</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="n">regime_z_shifts</span><span class="p">[</span><span class="n">w_idx</span><span class="p">])</span>
+            <span class="n">z_hist</span><span class="p">:</span> <span class="n">Vec</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">full</span><span class="p">(</span><span class="n">nt</span> <span class="o">+</span> <span class="n">order_p</span><span class="p">,</span> <span class="n">z_shift</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="nb">float</span><span class="p">)</span>
+            <span class="n">t_step</span><span class="p">:</span> <span class="nb">int</span>
+            <span class="k">for</span> <span class="n">t_step</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">nt</span><span class="p">):</span>
+                <span class="n">tau_slot</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="n">t_step</span> <span class="o">%</span> <span class="n">p_len</span>
+                <span class="n">ar_sum</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">0.0</span>
+                <span class="n">lag_k</span><span class="p">:</span> <span class="nb">int</span>
+                <span class="k">for</span> <span class="n">lag_k</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">order_p</span><span class="p">):</span>
+                    <span class="n">ar_sum</span> <span class="o">+=</span> <span class="nb">float</span><span class="p">(</span><span class="n">phi_mat</span><span class="p">[</span><span class="n">tau_slot</span><span class="p">,</span> <span class="n">lag_k</span><span class="p">])</span> <span class="o">*</span> <span class="p">(</span>
+                        <span class="nb">float</span><span class="p">(</span><span class="n">z_hist</span><span class="p">[</span><span class="n">t_step</span> <span class="o">+</span> <span class="n">order_p</span> <span class="o">-</span> <span class="mi">1</span> <span class="o">-</span> <span class="n">lag_k</span><span class="p">])</span> <span class="o">-</span> <span class="n">z_shift</span>
+                    <span class="p">)</span>
+                <span class="n">phi_total</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">sum</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">square</span><span class="p">(</span><span class="n">phi_mat</span><span class="p">[</span><span class="n">tau_slot</span><span class="p">,</span> <span class="p">:])))</span>
+                <span class="n">innov_scale</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">sqrt</span><span class="p">(</span><span class="nb">max</span><span class="p">(</span><span class="mf">0.05</span><span class="p">,</span> <span class="mf">1.0</span> <span class="o">-</span> <span class="n">phi_total</span><span class="p">)))</span> <span class="o">*</span> <span class="mf">0.35</span>
+                <span class="n">eps_t</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="n">rng</span><span class="o">.</span><span class="n">normal</span><span class="p">(</span><span class="mf">0.0</span><span class="p">,</span> <span class="n">innov_scale</span><span class="p">))</span>
+                <span class="n">z_t</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="n">z_shift</span> <span class="o">+</span> <span class="n">ar_sum</span> <span class="o">+</span> <span class="n">eps_t</span>
+                <span class="n">z_hist</span><span class="p">[</span><span class="n">t_step</span> <span class="o">+</span> <span class="n">order_p</span><span class="p">]</span> <span class="o">=</span> <span class="n">z_t</span>
+                <span class="n">inflow_val</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="n">seasonal_mean</span><span class="p">[</span><span class="n">tau_slot</span><span class="p">])</span> <span class="o">+</span> <span class="nb">float</span><span class="p">(</span><span class="n">seasonal_std</span><span class="p">[</span><span class="n">tau_slot</span><span class="p">])</span> <span class="o">*</span> <span class="n">z_t</span>
+                <span class="n">inflow_2d</span><span class="p">[</span><span class="n">t_step</span><span class="p">,</span> <span class="n">w_idx</span><span class="p">]</span> <span class="o">=</span> <span class="nb">max</span><span class="p">(</span><span class="mf">0.0</span><span class="p">,</span> <span class="n">inflow_val</span><span class="p">)</span>
+
+        <span class="k">if</span> <span class="n">n_scn</span> <span class="o">==</span> <span class="mi">1</span><span class="p">:</span>
+            <span class="n">fn</span><span class="o">.</span><span class="n">inflow_prof</span><span class="o">.</span><span class="n">set</span><span class="p">(</span><span class="n">inflow_2d</span><span class="p">[:,</span> <span class="mi">0</span><span class="p">])</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="n">fn</span><span class="o">.</span><span class="n">inflow_prof</span><span class="o">.</span><span class="n">set</span><span class="p">(</span><span class="n">inflow_2d</span><span class="p">)</span>
+
+    <span class="k">for</span> <span class="n">from_idx</span><span class="p">,</span> <span class="n">from_scenario</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">grid</span><span class="o">.</span><span class="n">scenarios</span><span class="p">):</span>
+        <span class="k">for</span> <span class="n">to_idx</span><span class="p">,</span> <span class="n">to_scenario</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">grid</span><span class="o">.</span><span class="n">scenarios</span><span class="p">):</span>
+            <span class="n">from_scenario</span><span class="o">.</span><span class="n">transition_probabilities</span><span class="o">.</span><span class="n">add_object</span><span class="p">(</span>
+                <span class="n">api_object</span><span class="o">=</span><span class="n">to_scenario</span><span class="p">,</span> <span class="n">val</span><span class="o">=</span><span class="nb">float</span><span class="p">(</span><span class="n">trans_mat</span><span class="p">[</span><span class="n">from_idx</span><span class="p">,</span> <span class="n">to_idx</span><span class="p">]))</span>
+    <span class="k">return</span> <span class="n">trans_mat</span></div>
+
+</pre></div>
+
+           </div>
+          </div>
+          <footer>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2025, Santiago Peñate Vera et. al..</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

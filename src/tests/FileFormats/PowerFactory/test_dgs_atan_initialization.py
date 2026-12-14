@@ -4,15 +4,18 @@
 # SPDX-License-Identifier: MPL-2.0
 """Preserve PowerFactory's one-argument atan in initialization equations."""
 
+from VeraGridEngine.IO.dgs.devices.dgs_circuit import DgsCircuit
+from VeraGridEngine.IO.dgs.parser.blocks.dgs_to_blocks import ParsedDgsBlockDefinition, parse_dgs_block_definitions_from_circuit
+
+
+
 import math
 
 import pytest
 
-from VeraGridEngine.IO.dgs.dgs_circuit import DgsCircuit
-from VeraGridEngine.IO.dgs.dgs_objects import BlkDef
-from VeraGridEngine.IO.dgs.dgs_to_blocks import (
-    ParsedDgsBlockDefinition, parse_dgs_block_definitions_from_circuit,
-)
+
+import VeraGridEngine.IO.dgs.devices as dgs_dev
+
 from VeraGridEngine.Utils.Symbolic.symbolic import Expr
 
 
@@ -24,7 +27,7 @@ def test_atan_initialization_preserves_ratio_and_principal_angle(alpha: float, b
     :param beta: Numerator of the exported ratio.
     :return: None.
     """
-    definition: BlkDef = BlkDef()
+    definition: dgs_dev.BlkDef = dgs_dev.BlkDef()
     definition.ID = 'pll'
     definition.loc_name = 'PLL'
     definition.inputs = list(('alpha', 'beta'))

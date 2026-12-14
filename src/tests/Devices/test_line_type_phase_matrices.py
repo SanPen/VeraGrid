@@ -163,7 +163,7 @@ def test_sequence_template_compiles_total_per_unit_admittances(
         complex(conductance * 1e-6, susceptance) * other_projector
         + complex(zero_conductance * 1e-6, zero_susceptance) * zero_projector
     )
-    numerical: NumericalCircuit = compile_numerical_circuit_at(circuit=grid, fill_three_phase=True)
+    numerical: NumericalCircuit = compile_numerical_circuit_at(circuit=grid, scn_idx=0, fill_three_phase=True)
     np.testing.assert_allclose(numerical.passive_branch_data.G, conductance * 1e-6 * length * impedance_base, rtol=1e-10, atol=1e-12)
     np.testing.assert_allclose(numerical.passive_branch_data.G0, zero_conductance * 1e-6 * length * impedance_base, rtol=1e-10, atol=1e-12)
     np.testing.assert_allclose(numerical.passive_branch_data.Yff3, expected_series + expected_shunt / 2.0)
@@ -259,7 +259,7 @@ def test_direct_line_conductance_survives_compilation_and_persistence(
             else:
                 pass
             numerical: NumericalCircuit = compile_numerical_circuit_at(
-                circuit=circuit, fill_three_phase=True,
+                circuit=circuit, scn_idx=0, fill_three_phase=True,
             )
             np.testing.assert_allclose(numerical.passive_branch_data.G, expected_g, rtol=1e-10, atol=1e-12)
             np.testing.assert_allclose(numerical.passive_branch_data.G0, expected_g0, rtol=1e-10, atol=1e-12)
@@ -301,7 +301,10 @@ def _assert_template_matrix_contract(template, expected_z: np.ndarray, expected_
     np.testing.assert_array_equal(template.z_phases_nabc, np.array([1, 2, 3]))
     np.testing.assert_array_equal(template.y_phases_nabc, np.array([1, 2, 3]))
 
-    line = Line(template=template, length=10.0)
+    bus_from = Bus(name="From", Vnom=template.Vnom if getattr(template, "Vnom", 0.0) > 0.0 else 20.0)
+    bus_to = Bus(name="To", Vnom=bus_from.Vnom)
+    line = Line(bus_from=bus_from, bus_to=bus_to, length=10.0)
+    line.apply_template(obj=template, Sbase=100.0, freq=50.0)
     angular_frequency = 2.0 * np.pi * 50.0
     expected_tau = line.length * np.sqrt(np.imag(expected_z[0, 0]) * np.imag(expected_y[0, 0])) / angular_frequency
     assert np.isclose(line.get_tau(w=angular_frequency), expected_tau)
@@ -433,7 +436,7 @@ def test_physical_line_templates_with_zero_sequence_scalars_are_not_reduced() ->
         )
         grid.add_line(line)
 
-    numerical_circuit: Any = compile_numerical_circuit_at(circuit=grid, fill_three_phase=True)
+    numerical_circuit: Any = compile_numerical_circuit_at(circuit=grid, scn_idx=0, fill_three_phase=True)
 
     np.testing.assert_array_equal(
         numerical_circuit.passive_branch_data.reducible,
@@ -562,7 +565,7 @@ def test_line_change_base_preserves_physical_equivalent(
         actual_y: np.ndarray = np.array((complex(line.G, line.B), complex(line.G0, line.B0), complex(line.G2, line.B2))) / zbase
         np.testing.assert_allclose(actual_z, physical_z, rtol=1e-10, atol=1e-12)
         np.testing.assert_allclose(actual_y, physical_y, rtol=1e-10, atol=1e-12)
-        numerical: NumericalCircuit = compile_numerical_circuit_at(circuit=grid, fill_three_phase=True)
+        numerical: NumericalCircuit = compile_numerical_circuit_at(circuit=grid, scn_idx=0, fill_three_phase=True)
         np.testing.assert_allclose(numerical.passive_branch_data.G[0] / zbase, physical_y[0].real, rtol=1e-10, atol=1e-12)
         np.testing.assert_allclose(numerical.passive_branch_data.G0[0] / zbase, physical_y[1].real, rtol=1e-10, atol=1e-12)
         np.testing.assert_allclose(line.ys.values[1:, 1:] / zbase, physical_series, rtol=1e-10, atol=1e-12)
@@ -657,15 +660,31 @@ def test_line_change_base_rejects_invalid_bases(old_base: float, new_base: float
     line: Line = Line(r=0.01, x=0.1, b=0.002, g=0.003,
                       r0=0.02, x0=0.2, b0=0.004, g0=0.005,
                       r2=0.03, x2=0.3, b2=0.006, g2=0.007)
+    line.earth_return_r = 0.01
+    line.earth_return_x = 0.02
     line.fill_3_phase_from_sequence()
     before: np.ndarray = np.array((line.R, line.X, line.B, line.G, line.R0, line.X0, line.B0, line.G0, line.R2, line.X2, line.B2, line.G2))
     series_before: np.ndarray = line.ys.values.copy()
     shunt_before: np.ndarray = line.ysh.values.copy()
     line.change_base(Sbase_old=old_base, Sbase_new=new_base)
+    assert line.earth_return_r == 0.01
+    assert line.earth_return_x == 0.02
     after: np.ndarray = np.array((line.R, line.X, line.B, line.G, line.R0, line.X0, line.B0, line.G0, line.R2, line.X2, line.B2, line.G2))
     np.testing.assert_array_equal(after, before)
     np.testing.assert_array_equal(line.ys.values, series_before)
     np.testing.assert_array_equal(line.ysh.values, shunt_before)
+
+
+def test_line_change_base_rejects_earth_return_overflow() -> None:
+    """Leave all values unchanged when an earth-return value would overflow."""
+    line: Line = Line(r=0.1, x=0.2)
+    line.earth_return_r = 1e308
+    line.earth_return_x = 0.02
+    line.change_base(100.0, 200.0)
+    assert line.R == 0.1
+    assert line.X == 0.2
+    assert line.earth_return_r == 1e308
+    assert line.earth_return_x == 0.02
 
 
 @pytest.mark.parametrize("voltage_ratio", (0.97, 1.0, 1.03))

@@ -105,8 +105,8 @@ def test_ieee14_cgmes() -> None:
         ),
     )
     grid_1 = file_open_1.open()
-    numerical_circuit_1 = gce.compile_numerical_circuit_at(grid_1)
-    power_flow_results_1 = gce.power_flow(grid_1)
+    numerical_circuit_1 = gce.compile_numerical_circuit_at(grid_1, scn_idx=0)
+    power_flow_results_1 = gce.power_flow(grid_1, scn_idx=0)
 
     gce.detect_substations(grid=grid_1)
 
@@ -134,8 +134,8 @@ def test_ieee14_cgmes() -> None:
         ),
     )
     grid_2 = file_open_2.open()
-    numerical_circuit_2 = gce.compile_numerical_circuit_at(grid_2)
-    power_flow_results_2 = gce.power_flow(grid_2)
+    numerical_circuit_2 = gce.compile_numerical_circuit_at(grid_2, scn_idx=0)
+    power_flow_results_2 = gce.power_flow(grid_2, scn_idx=0)
 
     structures_match, structure_logger = numerical_circuit_1.compare(numerical_circuit_2)
     if not structures_match:
@@ -158,8 +158,8 @@ def test_ieee14_cgmes() -> None:
         ),
     )
     grid_3 = file_open_3.open()
-    numerical_circuit_3 = gce.compile_numerical_circuit_at(grid_3)
-    power_flow_results_3 = gce.power_flow(grid_3)
+    numerical_circuit_3 = gce.compile_numerical_circuit_at(grid_3, scn_idx=0)
+    power_flow_results_3 = gce.power_flow(grid_3, scn_idx=0)
 
     cim_converter_match, cim_converter_logger = numerical_circuit_1.compare(numerical_circuit_3)
     if not cim_converter_match:

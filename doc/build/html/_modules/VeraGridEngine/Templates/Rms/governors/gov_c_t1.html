@@ -1,0 +1,545 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../../../../../">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VeraGridEngine.Templates.Rms.governors.gov_c_t1 &mdash; VeraGrid 7.0.0 documentation</title>
+      <link rel="stylesheet" type="text/css" href="../../../../../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../../../../../_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="../../../../../_static/graphviz.css?v=4ae1632d" />
+      <link rel="stylesheet" type="text/css" href="../../../../../_static/style.css?v=ba3a54df" />
+
+  
+      <script src="../../../../../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../../../../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../../../../../_static/documentation_options.js?v=efe5be6f"></script>
+      <script src="../../../../../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../../../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../../../../../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../../../../../genindex.html" />
+    <link rel="search" title="Search" href="../../../../../search.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../../../../../index.html" class="icon icon-home">
+            VeraGrid
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../../../../../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/installation.html">💽 Installation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/user_interface.html">📊 User interface</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/veragrid_scripting_guide.html">📑 VeraGrid scripting guide</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/grid_analysis.html">🔎 Grid analysis</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/structure.html">🌁 Structure of VeraGrid</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/modelling.html">📐 Grid Modelling</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/device_relationships.html">🌟 Device Relationship Graph</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/model_debugging.html">🪲 Model debugging</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/file_operations.html">💾 File loading and saving</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/topology.html">🌵 Topology</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/clustering.html">🎳 Clustering</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/grid_reduction.html">👾 Grid Reduction</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/procedural_grid.html">🕸️ Procedural Grid Expansion</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/power_flow.html">🔥 Power flow</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/harmonics.html">🌊 Three-phase harmonics</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/linear_analysis.html">📏 Linear analysis</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/optimal_power_flow.html">🏁 Optimal power flow</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/sddp.html">💧🔋 Stochastic Dual Dynamic Programming (SDDP)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/short_circuit.html">⚡ Short-Circuit</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/protection_coordination.html">🛡️ Protection Coordination</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/protection_sequence.html">⚡ Protection Operation Sequences</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/opendss_benchmarks.html">OpenDSS harmonic and protection benchmarks</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/stochastic_power_flow.html">🎲 Stochastic power flow</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/continuation_power_flow.html">➿ Continuation power flow</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/sigma_analysis.html">🌘 Sigma analysis</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/solar_wizard.html">☀️ Solar power wizard</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/contingency_analysis.html">💥 Contingency analysis</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/investment_optimization.html">🏦 Investment optimization</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/cascading.html">🎢 Cascading</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/net_transfer_capacity.html">🚢 Net transfer capacity optimization</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/nodal_hosting_capacity.html">🏭 Nodal hosting capacity</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/reliability.html">🚧 Reliability</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/state_estimation.html">🌀 State estimation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/dynamic_simulations.html">🧲 Dynamic simulations</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/fmu.html">🔌 Functional Mock-up Units (FMUs)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/development.html">💻 Development</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/plugins.html">🧩 Plugins</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/license.html">📜 License</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/data_models.html">Data Models</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../rst_source/api/auto/modules.html">VeraGridEngine</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../../../../index.html">VeraGrid</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../../../../../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="../../../../index.html">Module code</a></li>
+          <li class="breadcrumb-item"><a href="../../Rms.html">VeraGridEngine.Templates.Rms</a></li>
+      <li class="breadcrumb-item active">VeraGridEngine.Templates.Rms.governors.gov_c_t1</li>
+      <li class="wy-breadcrumbs-aside">
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <h1>Source code for VeraGridEngine.Templates.Rms.governors.gov_c_t1</h1><div class="highlight"><pre>
+<span></span><span class="c1"># This Source Code Form is subject to the terms of the Mozilla Public</span>
+<span class="c1"># License, v. 2.0. If a copy of the MPL was not distributed with this</span>
+<span class="c1"># file, You can obtain one at https://mozilla.org/MPL/2.0/.</span>
+<span class="c1"># SPDX-License-Identifier: MPL-2.0</span>
+
+<span class="sd">&quot;&quot;&quot;CGMES GovCT1 implementation of the GGOV1 combustion-turbine governor.&quot;&quot;&quot;</span>
+
+<span class="kn">import</span><span class="w"> </span><span class="nn">math</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.Devices.Dynamic.rms_template</span><span class="w"> </span><span class="kn">import</span> <span class="n">RmsModelTemplate</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.Devices.Dynamic.var_factory</span><span class="w"> </span><span class="kn">import</span> <span class="n">VarFactory</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.IO.cim.cgmes.dynamics.schema</span><span class="w"> </span><span class="kn">import</span> <span class="n">DroopSignalFeedbackKind</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.Templates.Rms.common.control_realization</span><span class="w"> </span><span class="kn">import</span> <span class="n">ControlRealization</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.Templates.Rms.governors.ggov1</span><span class="w"> </span><span class="kn">import</span> <span class="p">(</span>
+    <span class="n">FuelFlowCharacteristic</span><span class="p">,</span>
+    <span class="n">GovernorDroopFeedback</span><span class="p">,</span>
+    <span class="n">TrackedGovernorParameters</span><span class="p">,</span>
+    <span class="n">build_ggov1_template</span><span class="p">,</span>
+<span class="p">)</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.Utils.Symbolic.block</span><span class="w"> </span><span class="kn">import</span> <span class="n">Block</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.Utils.procedural_logic</span><span class="w"> </span><span class="kn">import</span> <span class="n">delay</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.Utils.Symbolic.symbolic</span><span class="w"> </span><span class="kn">import</span> <span class="n">Const</span><span class="p">,</span> <span class="n">Expr</span><span class="p">,</span> <span class="n">Var</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">VeraGridEngine.Utils.Symbolic.symbolic</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">sym</span>
+
+
+<div class="viewcode-block" id="GovCT1Parameters">
+<a class="viewcode-back" href="../../../../../rst_source/api/auto/VeraGridEngine.Templates.Rms.governors.html#VeraGridEngine.Templates.Rms.governors.gov_c_t1.GovCT1Parameters">[docs]</a>
+<span class="k">class</span><span class="w"> </span><span class="nc">GovCT1Parameters</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;All canonical scalar fields used by the supported GovCT1 paths.&quot;&quot;&quot;</span>
+
+    <span class="vm">__slots__</span> <span class="o">=</span> <span class="p">(</span>
+        <span class="s1">&#39;mwbase&#39;</span><span class="p">,</span> <span class="s1">&#39;r&#39;</span><span class="p">,</span> <span class="s1">&#39;rselect&#39;</span><span class="p">,</span> <span class="s1">&#39;tpelec&#39;</span><span class="p">,</span> <span class="s1">&#39;maxerr&#39;</span><span class="p">,</span> <span class="s1">&#39;minerr&#39;</span><span class="p">,</span> <span class="s1">&#39;kpgov&#39;</span><span class="p">,</span>
+        <span class="s1">&#39;kigov&#39;</span><span class="p">,</span> <span class="s1">&#39;kdgov&#39;</span><span class="p">,</span> <span class="s1">&#39;tdgov&#39;</span><span class="p">,</span> <span class="s1">&#39;vmax&#39;</span><span class="p">,</span> <span class="s1">&#39;vmin&#39;</span><span class="p">,</span> <span class="s1">&#39;tact&#39;</span><span class="p">,</span> <span class="s1">&#39;kturb&#39;</span><span class="p">,</span> <span class="s1">&#39;wfnl&#39;</span><span class="p">,</span>
+        <span class="s1">&#39;tb&#39;</span><span class="p">,</span> <span class="s1">&#39;tc&#39;</span><span class="p">,</span> <span class="s1">&#39;wfspd&#39;</span><span class="p">,</span> <span class="s1">&#39;teng&#39;</span><span class="p">,</span> <span class="s1">&#39;tfload&#39;</span><span class="p">,</span> <span class="s1">&#39;kpload&#39;</span><span class="p">,</span> <span class="s1">&#39;kiload&#39;</span><span class="p">,</span> <span class="s1">&#39;ldref&#39;</span><span class="p">,</span>
+        <span class="s1">&#39;dm&#39;</span><span class="p">,</span> <span class="s1">&#39;ropen&#39;</span><span class="p">,</span> <span class="s1">&#39;rclose&#39;</span><span class="p">,</span> <span class="s1">&#39;kimw&#39;</span><span class="p">,</span> <span class="s1">&#39;aset&#39;</span><span class="p">,</span> <span class="s1">&#39;ka&#39;</span><span class="p">,</span> <span class="s1">&#39;ta&#39;</span><span class="p">,</span> <span class="s1">&#39;db&#39;</span><span class="p">,</span> <span class="s1">&#39;tsa&#39;</span><span class="p">,</span>
+        <span class="s1">&#39;tsb&#39;</span><span class="p">,</span> <span class="s1">&#39;rup&#39;</span><span class="p">,</span> <span class="s1">&#39;rdown&#39;</span><span class="p">,</span>
+    <span class="p">)</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span>
+            <span class="bp">self</span><span class="p">,</span>
+            <span class="n">mwbase</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">100.0</span><span class="p">,</span>
+            <span class="n">r</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">0.05</span><span class="p">,</span>
+            <span class="n">rselect</span><span class="p">:</span> <span class="n">DroopSignalFeedbackKind</span> <span class="o">=</span> <span class="n">DroopSignalFeedbackKind</span><span class="o">.</span><span class="n">electricalPower</span><span class="p">,</span>
+            <span class="n">tpelec</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">0.1</span><span class="p">,</span>
+            <span class="n">maxerr</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">0.05</span><span class="p">,</span>
+            <span class="n">minerr</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="o">-</span><span class="mf">0.05</span><span class="p">,</span>
+            <span class="n">kpgov</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">10.0</span><span class="p">,</span>
+            <span class="n">kigov</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">2.0</span><span class="p">,</span>
+            <span class="n">kdgov</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">0.0</span><span class="p">,</span>
+            <span class="n">tdgov</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">1.0</span><span class="p">,</span>
+            <span class="n">vmax</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">1.0</span><span class="p">,</span>
+            <span class="n">vmin</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">0.15</span><span class="p">,</span>
+            <span class="n">tact</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">0.5</span><span class="p">,</span>
+            <span class="n">kturb</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">1.5</span><span class="p">,</span>
+            <span class="n">wfnl</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">0.2</span><span class="p">,</span>
+            <span class="n">tb</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">0.5</span><span class="p">,</span>
+            <span class="n">tc</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">0.0</span><span class="p">,</span>
+            <span class="n">wfspd</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">True</span><span class="p">,</span>
+            <span class="n">teng</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">0.0</span><span class="p">,</span>
+            <span class="n">tfload</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">3.0</span><span class="p">,</span>
+            <span class="n">kpload</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">2.0</span><span class="p">,</span>
+            <span class="n">kiload</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">0.67</span><span class="p">,</span>
+            <span class="n">ldref</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">1.0</span><span class="p">,</span>
+            <span class="n">dm</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">0.0</span><span class="p">,</span>
+            <span class="n">ropen</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">0.1</span><span class="p">,</span>
+            <span class="n">rclose</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="o">-</span><span class="mf">0.1</span><span class="p">,</span>
+            <span class="n">kimw</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">0.01</span><span class="p">,</span>
+            <span class="n">aset</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">0.01</span><span class="p">,</span>
+            <span class="n">ka</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">0.0</span><span class="p">,</span>
+            <span class="n">ta</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">0.1</span><span class="p">,</span>
+            <span class="n">db</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">0.0</span><span class="p">,</span>
+            <span class="n">tsa</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">4.0</span><span class="p">,</span>
+            <span class="n">tsb</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">5.0</span><span class="p">,</span>
+            <span class="n">rup</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">99.0</span><span class="p">,</span>
+            <span class="n">rdown</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="o">-</span><span class="mf">99.0</span><span class="p">,</span>
+    <span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;Store canonical GovCT1 values, including unsupported source paths.</span>
+
+<span class="sd">        :param mwbase: Governor active-power base in MW.</span>
+<span class="sd">        :param r: Permanent speed droop.</span>
+<span class="sd">        :param rselect: Canonical feedback selection.</span>
+<span class="sd">        :param tpelec: Electrical-power measurement time constant in seconds.</span>
+<span class="sd">        :param maxerr: Upper governor error limit.</span>
+<span class="sd">        :param minerr: Lower governor error limit.</span>
+<span class="sd">        :param kpgov: Speed governor proportional gain.</span>
+<span class="sd">        :param kigov: Speed governor integral gain.</span>
+<span class="sd">        :param kdgov: Speed governor derivative gain.</span>
+<span class="sd">        :param tdgov: Derivative filter time constant in seconds.</span>
+<span class="sd">        :param vmax: Maximum fuel-valve command.</span>
+<span class="sd">        :param vmin: Minimum fuel-valve command.</span>
+<span class="sd">        :param tact: Valve actuator time constant in seconds.</span>
+<span class="sd">        :param kturb: Turbine fuel-to-power gain.</span>
+<span class="sd">        :param wfnl: No-load fuel flow.</span>
+<span class="sd">        :param tb: Turbine lag time in seconds.</span>
+<span class="sd">        :param tc: Turbine lead time in seconds.</span>
+<span class="sd">        :param wfspd: Select fuel flow proportional to shaft speed.</span>
+<span class="sd">        :param teng: Fuel transport delay in seconds.</span>
+<span class="sd">        :param tfload: Load-controller measurement time in seconds.</span>
+<span class="sd">        :param kpload: Load-controller proportional gain.</span>
+<span class="sd">        :param kiload: Load-controller integral gain.</span>
+<span class="sd">        :param ldref: Load-controller fuel reference.</span>
+<span class="sd">        :param dm: Turbine speed sensitivity coefficient.</span>
+<span class="sd">        :param ropen: Maximum valve opening rate.</span>
+<span class="sd">        :param rclose: Maximum valve closing rate.</span>
+<span class="sd">        :param kimw: Electrical power reset gain.</span>
+<span class="sd">        :param aset: Acceleration override set point.</span>
+<span class="sd">        :param ka: Acceleration override gain.</span>
+<span class="sd">        :param ta: Acceleration measurement time in seconds.</span>
+<span class="sd">        :param db: Symmetric speed governor deadband.</span>
+<span class="sd">        :param tsa: Temperature measurement lead time in seconds.</span>
+<span class="sd">        :param tsb: Temperature measurement lag time in seconds.</span>
+<span class="sd">        :param rup: Maximum load-controller rise rate.</span>
+<span class="sd">        :param rdown: Maximum load-controller fall rate.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">mwbase</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="n">mwbase</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">r</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="n">r</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">rselect</span><span class="p">:</span> <span class="n">DroopSignalFeedbackKind</span> <span class="o">=</span> <span class="n">rselect</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">tpelec</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="n">tpelec</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">maxerr</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="n">maxerr</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">minerr</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="n">minerr</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">kpgov</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="n">kpgov</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">kigov</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="n">kigov</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">kdgov</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="n">kdgov</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">tdgov</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="n">tdgov</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">vmax</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="n">vmax</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">vmin</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="n">vmin</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">tact</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="n">tact</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">kturb</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="n">kturb</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">wfnl</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="n">wfnl</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">tb</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="n">tb</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">tc</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="n">tc</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">wfspd</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="n">wfspd</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">teng</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="n">teng</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">tfload</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="n">tfload</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">kpload</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="n">kpload</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">kiload</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="n">kiload</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">ldref</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="n">ldref</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">dm</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="n">dm</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">ropen</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="n">ropen</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">rclose</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="n">rclose</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">kimw</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="n">kimw</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">aset</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="n">aset</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">ka</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="n">ka</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">ta</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="n">ta</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">db</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="n">db</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">tsa</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="n">tsa</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">tsb</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="n">tsb</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">rup</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="n">rup</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">rdown</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="n">rdown</span></div>
+
+
+
+<div class="viewcode-block" id="build_gov_c_t1_template">
+<a class="viewcode-back" href="../../../../../rst_source/api/auto/VeraGridEngine.Templates.Rms.governors.html#VeraGridEngine.Templates.Rms.governors.gov_c_t1.build_gov_c_t1_template">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">build_gov_c_t1_template</span><span class="p">(</span>
+        <span class="n">vfactory</span><span class="p">:</span> <span class="n">VarFactory</span><span class="p">,</span>
+        <span class="n">name</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+        <span class="n">parameters</span><span class="p">:</span> <span class="n">GovCT1Parameters</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="n">RmsModelTemplate</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Build the supported CGMES GovCT1 GGOV1 transfer graph.</span>
+
+<span class="sd">    :param vfactory: Symbol factory owning model variables.</span>
+<span class="sd">    :param name: Optional unique instance name.</span>
+<span class="sd">    :param parameters: Canonical GovCT1 scalar values.</span>
+<span class="sd">    :return: Governor graph with the source-required host inputs and outputs.</span>
+<span class="sd">    :raises ValueError: An enabled acceleration limiter has invalid coefficients.</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+    <span class="n">settings</span><span class="p">:</span> <span class="n">GovCT1Parameters</span> <span class="o">=</span> <span class="n">GovCT1Parameters</span><span class="p">()</span> <span class="k">if</span> <span class="n">parameters</span> <span class="ow">is</span> <span class="kc">None</span> <span class="k">else</span> <span class="n">parameters</span>
+    <span class="k">if</span> <span class="n">settings</span><span class="o">.</span><span class="n">ka</span> <span class="o">&lt;</span> <span class="mf">0.0</span> <span class="ow">or</span> <span class="ow">not</span> <span class="n">math</span><span class="o">.</span><span class="n">isfinite</span><span class="p">(</span><span class="n">settings</span><span class="o">.</span><span class="n">ka</span><span class="p">):</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s1">&#39;GovCT1 acceleration limiter gain ka must be finite and nonnegative&#39;</span><span class="p">)</span>
+    <span class="k">elif</span> <span class="n">settings</span><span class="o">.</span><span class="n">ka</span> <span class="o">&gt;</span> <span class="mf">0.0</span> <span class="ow">and</span> <span class="p">(</span><span class="ow">not</span> <span class="n">math</span><span class="o">.</span><span class="n">isfinite</span><span class="p">(</span><span class="n">settings</span><span class="o">.</span><span class="n">ta</span><span class="p">)</span> <span class="ow">or</span> <span class="n">settings</span><span class="o">.</span><span class="n">ta</span> <span class="o">&lt;=</span> <span class="mf">0.0</span><span class="p">):</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s1">&#39;GovCT1 acceleration limiter requires a positive ta time constant&#39;</span><span class="p">)</span>
+    <span class="k">elif</span> <span class="ow">not</span> <span class="n">math</span><span class="o">.</span><span class="n">isfinite</span><span class="p">(</span><span class="n">settings</span><span class="o">.</span><span class="n">teng</span><span class="p">)</span> <span class="ow">or</span> <span class="n">settings</span><span class="o">.</span><span class="n">teng</span> <span class="o">&lt;</span> <span class="mf">0.0</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s1">&#39;GovCT1 fuel transport delay teng must be finite and nonnegative&#39;</span><span class="p">)</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="k">pass</span>
+    <span class="n">feedback</span><span class="p">:</span> <span class="n">GovernorDroopFeedback</span>
+    <span class="k">if</span> <span class="n">settings</span><span class="o">.</span><span class="n">rselect</span> <span class="o">==</span> <span class="n">DroopSignalFeedbackKind</span><span class="o">.</span><span class="n">electricalPower</span><span class="p">:</span>
+        <span class="n">feedback</span> <span class="o">=</span> <span class="n">GovernorDroopFeedback</span><span class="o">.</span><span class="n">ELECTRICAL_POWER</span>
+    <span class="k">elif</span> <span class="n">settings</span><span class="o">.</span><span class="n">rselect</span> <span class="o">==</span> <span class="n">DroopSignalFeedbackKind</span><span class="o">.</span><span class="n">none</span><span class="p">:</span>
+        <span class="n">feedback</span> <span class="o">=</span> <span class="n">GovernorDroopFeedback</span><span class="o">.</span><span class="n">ISOCHRONOUS</span>
+    <span class="k">elif</span> <span class="n">settings</span><span class="o">.</span><span class="n">rselect</span> <span class="o">==</span> <span class="n">DroopSignalFeedbackKind</span><span class="o">.</span><span class="n">fuelValveStroke</span><span class="p">:</span>
+        <span class="n">feedback</span> <span class="o">=</span> <span class="n">GovernorDroopFeedback</span><span class="o">.</span><span class="n">VALVE_STROKE</span>
+    <span class="k">elif</span> <span class="n">settings</span><span class="o">.</span><span class="n">rselect</span> <span class="o">==</span> <span class="n">DroopSignalFeedbackKind</span><span class="o">.</span><span class="n">governorOutput</span><span class="p">:</span>
+        <span class="n">feedback</span> <span class="o">=</span> <span class="n">GovernorDroopFeedback</span><span class="o">.</span><span class="n">REQUESTED_STROKE</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s1">&#39;GovCT1 requires a canonical rselect value&#39;</span><span class="p">)</span>
+    <span class="n">fuel_characteristic</span><span class="p">:</span> <span class="n">FuelFlowCharacteristic</span> <span class="o">=</span> <span class="p">(</span>
+        <span class="n">FuelFlowCharacteristic</span><span class="o">.</span><span class="n">SHAFT_DRIVEN</span> <span class="k">if</span> <span class="n">settings</span><span class="o">.</span><span class="n">wfspd</span>
+        <span class="k">else</span> <span class="n">FuelFlowCharacteristic</span><span class="o">.</span><span class="n">INDEPENDENT</span>
+    <span class="p">)</span>
+    <span class="n">tracked</span><span class="p">:</span> <span class="n">TrackedGovernorParameters</span> <span class="o">=</span> <span class="n">TrackedGovernorParameters</span><span class="p">(</span>
+        <span class="n">feedback</span><span class="o">=</span><span class="n">feedback</span><span class="p">,</span>
+        <span class="n">fuel_characteristic</span><span class="o">=</span><span class="n">fuel_characteristic</span><span class="p">,</span>
+        <span class="n">droop</span><span class="o">=</span><span class="n">settings</span><span class="o">.</span><span class="n">r</span><span class="p">,</span>
+        <span class="n">power_time</span><span class="o">=</span><span class="n">settings</span><span class="o">.</span><span class="n">tpelec</span><span class="p">,</span>
+        <span class="n">error_limits</span><span class="o">=</span><span class="p">(</span><span class="n">settings</span><span class="o">.</span><span class="n">minerr</span><span class="p">,</span> <span class="n">settings</span><span class="o">.</span><span class="n">maxerr</span><span class="p">),</span>
+        <span class="n">governor_gains</span><span class="o">=</span><span class="p">(</span><span class="n">settings</span><span class="o">.</span><span class="n">kpgov</span><span class="p">,</span> <span class="n">settings</span><span class="o">.</span><span class="n">kigov</span><span class="p">,</span> <span class="n">settings</span><span class="o">.</span><span class="n">kdgov</span><span class="p">),</span>
+        <span class="n">derivative_time</span><span class="o">=</span><span class="n">settings</span><span class="o">.</span><span class="n">tdgov</span><span class="p">,</span>
+        <span class="n">valve_limits</span><span class="o">=</span><span class="p">(</span><span class="n">settings</span><span class="o">.</span><span class="n">vmin</span><span class="p">,</span> <span class="n">settings</span><span class="o">.</span><span class="n">vmax</span><span class="p">),</span>
+        <span class="n">actuator_time</span><span class="o">=</span><span class="n">settings</span><span class="o">.</span><span class="n">tact</span><span class="p">,</span>
+        <span class="n">valve_rates</span><span class="o">=</span><span class="p">(</span><span class="n">settings</span><span class="o">.</span><span class="n">rclose</span><span class="p">,</span> <span class="n">settings</span><span class="o">.</span><span class="n">ropen</span><span class="p">),</span>
+        <span class="n">turbine_gain</span><span class="o">=</span><span class="n">settings</span><span class="o">.</span><span class="n">kturb</span><span class="p">,</span>
+        <span class="n">no_load_fuel</span><span class="o">=</span><span class="n">settings</span><span class="o">.</span><span class="n">wfnl</span><span class="p">,</span>
+        <span class="n">turbine_times</span><span class="o">=</span><span class="p">(</span><span class="n">settings</span><span class="o">.</span><span class="n">tc</span><span class="p">,</span> <span class="n">settings</span><span class="o">.</span><span class="n">tb</span><span class="p">),</span>
+        <span class="n">load_time</span><span class="o">=</span><span class="n">settings</span><span class="o">.</span><span class="n">tfload</span><span class="p">,</span>
+        <span class="n">load_gains</span><span class="o">=</span><span class="p">(</span><span class="n">settings</span><span class="o">.</span><span class="n">kpload</span><span class="p">,</span> <span class="n">settings</span><span class="o">.</span><span class="n">kiload</span><span class="p">),</span>
+        <span class="n">load_reference</span><span class="o">=</span><span class="n">settings</span><span class="o">.</span><span class="n">ldref</span><span class="p">,</span>
+        <span class="n">damping</span><span class="o">=</span><span class="n">settings</span><span class="o">.</span><span class="n">dm</span><span class="p">,</span>
+        <span class="n">reset_gain</span><span class="o">=</span><span class="n">settings</span><span class="o">.</span><span class="n">kimw</span><span class="p">,</span>
+        <span class="n">deadband</span><span class="o">=</span><span class="n">settings</span><span class="o">.</span><span class="n">db</span><span class="p">,</span>
+        <span class="n">temperature_times</span><span class="o">=</span><span class="p">(</span><span class="n">settings</span><span class="o">.</span><span class="n">tsa</span><span class="p">,</span> <span class="n">settings</span><span class="o">.</span><span class="n">tsb</span><span class="p">),</span>
+        <span class="n">load_rates</span><span class="o">=</span><span class="p">(</span><span class="n">settings</span><span class="o">.</span><span class="n">rdown</span><span class="p">,</span> <span class="n">settings</span><span class="o">.</span><span class="n">rup</span><span class="p">),</span>
+    <span class="p">)</span>
+    <span class="n">template_name</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s1">&#39;GovCT1&#39;</span> <span class="k">if</span> <span class="n">name</span> <span class="ow">is</span> <span class="kc">None</span> <span class="k">else</span> <span class="n">name</span>
+    <span class="n">template</span><span class="p">:</span> <span class="n">RmsModelTemplate</span> <span class="o">=</span> <span class="n">build_ggov1_template</span><span class="p">(</span>
+        <span class="n">vf</span><span class="o">=</span><span class="n">vfactory</span><span class="p">,</span>
+        <span class="n">name</span><span class="o">=</span><span class="n">template_name</span><span class="p">,</span>
+        <span class="n">parameters</span><span class="o">=</span><span class="n">tracked</span><span class="p">,</span>
+    <span class="p">)</span>
+    <span class="k">if</span> <span class="n">settings</span><span class="o">.</span><span class="n">ka</span> <span class="o">&gt;</span> <span class="mf">0.0</span><span class="p">:</span>
+        <span class="n">normal_fuel</span><span class="p">:</span> <span class="n">Var</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span>
+        <span class="n">normal_demand</span><span class="p">:</span> <span class="n">Var</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span>
+        <span class="n">load_limit</span><span class="p">:</span> <span class="n">Var</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span>
+        <span class="n">selected_fuel</span><span class="p">:</span> <span class="n">Var</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span>
+        <span class="n">candidate_variable</span><span class="p">:</span> <span class="n">Var</span>
+        <span class="k">for</span> <span class="n">candidate_variable</span> <span class="ow">in</span> <span class="n">template</span><span class="o">.</span><span class="n">block</span><span class="o">.</span><span class="n">get_all_vars</span><span class="p">():</span>
+            <span class="k">if</span> <span class="n">candidate_variable</span><span class="o">.</span><span class="n">name</span> <span class="o">==</span> <span class="sa">f</span><span class="s1">&#39;LowValueSelectPu_</span><span class="si">{</span><span class="n">template_name</span><span class="si">}</span><span class="s1">&#39;</span><span class="p">:</span>
+                <span class="n">selected_fuel</span> <span class="o">=</span> <span class="n">candidate_variable</span>
+            <span class="k">else</span><span class="p">:</span>
+                <span class="k">pass</span>
+            <span class="k">if</span> <span class="n">candidate_variable</span><span class="o">.</span><span class="n">name</span> <span class="o">==</span> <span class="sa">f</span><span class="s1">&#39;GovernorDemandPu_</span><span class="si">{</span><span class="n">template_name</span><span class="si">}</span><span class="s1">&#39;</span><span class="p">:</span>
+                <span class="n">normal_demand</span> <span class="o">=</span> <span class="n">candidate_variable</span>
+            <span class="k">else</span><span class="p">:</span>
+                <span class="k">pass</span>
+            <span class="k">if</span> <span class="n">candidate_variable</span><span class="o">.</span><span class="n">name</span> <span class="o">==</span> <span class="sa">f</span><span class="s1">&#39;LimitedLoadDemandPu_</span><span class="si">{</span><span class="n">template_name</span><span class="si">}</span><span class="s1">&#39;</span><span class="p">:</span>
+                <span class="n">load_limit</span> <span class="o">=</span> <span class="n">candidate_variable</span>
+            <span class="k">else</span><span class="p">:</span>
+                <span class="k">pass</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="k">pass</span>
+        <span class="k">if</span> <span class="n">selected_fuel</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="ow">and</span> <span class="n">normal_demand</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="n">control</span><span class="p">:</span> <span class="n">ControlRealization</span> <span class="o">=</span> <span class="n">ControlRealization</span><span class="p">(</span><span class="n">vfactory</span><span class="p">,</span> <span class="n">template_name</span><span class="p">)</span>
+            <span class="n">acceleration_input</span><span class="p">:</span> <span class="n">Var</span> <span class="o">=</span> <span class="n">control</span><span class="o">.</span><span class="n">input</span><span class="p">(</span><span class="s1">&#39;OmegaDerivativePu&#39;</span><span class="p">,</span> <span class="n">Const</span><span class="p">(</span><span class="mf">0.0</span><span class="p">))</span>
+            <span class="n">acceleration_time</span><span class="p">:</span> <span class="n">Var</span> <span class="o">=</span> <span class="n">control</span><span class="o">.</span><span class="n">parameter</span><span class="p">(</span><span class="s1">&#39;GovCT1.ta&#39;</span><span class="p">,</span> <span class="n">settings</span><span class="o">.</span><span class="n">ta</span><span class="p">)</span>
+            <span class="n">acceleration_gain</span><span class="p">:</span> <span class="n">Var</span> <span class="o">=</span> <span class="n">control</span><span class="o">.</span><span class="n">parameter</span><span class="p">(</span><span class="s1">&#39;GovCT1.ka&#39;</span><span class="p">,</span> <span class="n">settings</span><span class="o">.</span><span class="n">ka</span><span class="p">)</span>
+            <span class="n">acceleration_setpoint</span><span class="p">:</span> <span class="n">Var</span> <span class="o">=</span> <span class="n">control</span><span class="o">.</span><span class="n">parameter</span><span class="p">(</span><span class="s1">&#39;GovCT1.aset&#39;</span><span class="p">,</span> <span class="n">settings</span><span class="o">.</span><span class="n">aset</span><span class="p">)</span>
+            <span class="n">filtered_acceleration</span><span class="p">:</span> <span class="n">Var</span> <span class="o">=</span> <span class="n">control</span><span class="o">.</span><span class="n">lag</span><span class="p">(</span>
+                <span class="s1">&#39;FilteredAccelerationPu&#39;</span><span class="p">,</span>
+                <span class="n">acceleration_input</span><span class="p">,</span>
+                <span class="n">acceleration_time</span><span class="p">,</span>
+                <span class="n">settings</span><span class="o">.</span><span class="n">ta</span><span class="p">,</span>
+                <span class="n">Const</span><span class="p">(</span><span class="mf">0.0</span><span class="p">),</span>
+            <span class="p">)</span>
+            <span class="n">base_fuel_initial</span><span class="p">:</span> <span class="n">Expr</span> <span class="o">|</span> <span class="n">Const</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="n">template</span><span class="o">.</span><span class="n">block</span><span class="o">.</span><span class="n">init_eqs</span><span class="o">.</span><span class="n">get</span><span class="p">(</span>
+                <span class="n">selected_fuel</span><span class="p">,</span>
+                <span class="kc">None</span><span class="p">,</span>
+            <span class="p">)</span>
+            <span class="k">if</span> <span class="n">base_fuel_initial</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+                <span class="n">base_fuel_initial</span> <span class="o">=</span> <span class="n">Const</span><span class="p">(</span><span class="mf">0.0</span><span class="p">)</span>
+            <span class="k">else</span><span class="p">:</span>
+                <span class="k">pass</span>
+            <span class="n">base_fuel</span><span class="p">:</span> <span class="n">Var</span> <span class="o">=</span> <span class="n">control</span><span class="o">.</span><span class="n">algebraic</span><span class="p">(</span>
+                <span class="s1">&#39;NormalFuelRequestPu&#39;</span><span class="p">,</span>
+                <span class="n">sym</span><span class="o">.</span><span class="n">hard_sat</span><span class="p">(</span>
+                    <span class="n">sym</span><span class="o">.</span><span class="n">min</span><span class="p">(</span>
+                        <span class="n">normal_demand</span><span class="p">,</span>
+                        <span class="n">Const</span><span class="p">(</span><span class="mf">1.0</span><span class="p">)</span> <span class="k">if</span> <span class="n">load_limit</span> <span class="ow">is</span> <span class="kc">None</span> <span class="k">else</span> <span class="n">load_limit</span><span class="p">,</span>
+                    <span class="p">),</span>
+                    <span class="n">settings</span><span class="o">.</span><span class="n">vmin</span><span class="p">,</span>
+                    <span class="n">settings</span><span class="o">.</span><span class="n">vmax</span><span class="p">,</span>
+                <span class="p">),</span>
+                <span class="n">base_fuel_initial</span><span class="p">,</span>
+            <span class="p">)</span>
+            <span class="c1"># Bounding the offset to [Vmin - FSR, 0] makes this inactive branch track FSR.</span>
+            <span class="n">acceleration_offset</span><span class="p">:</span> <span class="n">Var</span> <span class="o">=</span> <span class="n">control</span><span class="o">.</span><span class="n">differential</span><span class="p">(</span>
+                <span class="n">vfactory</span><span class="o">.</span><span class="n">add_var</span><span class="p">(</span><span class="sa">f</span><span class="s1">&#39;AccelerationFuelOffsetPu_</span><span class="si">{</span><span class="n">template_name</span><span class="si">}</span><span class="s1">&#39;</span><span class="p">),</span>
+                <span class="n">acceleration_gain</span> <span class="o">*</span> <span class="p">(</span><span class="n">acceleration_setpoint</span> <span class="o">-</span> <span class="n">filtered_acceleration</span><span class="p">),</span>
+                <span class="n">Const</span><span class="p">(</span><span class="mf">0.0</span><span class="p">),</span>
+                <span class="n">Const</span><span class="p">(</span><span class="n">settings</span><span class="o">.</span><span class="n">vmin</span><span class="p">)</span> <span class="o">-</span> <span class="n">base_fuel</span><span class="p">,</span>
+                <span class="n">Const</span><span class="p">(</span><span class="mf">0.0</span><span class="p">),</span>
+            <span class="p">)</span>
+            <span class="n">acceleration_request</span><span class="p">:</span> <span class="n">Var</span> <span class="o">=</span> <span class="n">control</span><span class="o">.</span><span class="n">algebraic</span><span class="p">(</span>
+                <span class="s1">&#39;FsrAccelerationPu&#39;</span><span class="p">,</span>
+                <span class="n">base_fuel</span> <span class="o">+</span> <span class="n">acceleration_offset</span><span class="p">,</span>
+                <span class="n">base_fuel_initial</span><span class="p">,</span>
+            <span class="p">)</span>
+            <span class="k">for</span> <span class="n">equation_index</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">template</span><span class="o">.</span><span class="n">block</span><span class="o">.</span><span class="n">algebraic_eqs</span><span class="p">)):</span>
+                <span class="n">current_equation</span><span class="p">:</span> <span class="n">Expr</span> <span class="o">=</span> <span class="n">template</span><span class="o">.</span><span class="n">block</span><span class="o">.</span><span class="n">algebraic_eqs</span><span class="p">[</span><span class="n">equation_index</span><span class="p">]</span>
+                <span class="k">if</span> <span class="n">current_equation</span><span class="o">.</span><span class="n">contains_var</span><span class="p">(</span><span class="n">selected_fuel</span><span class="p">):</span>
+                    <span class="n">template</span><span class="o">.</span><span class="n">block</span><span class="o">.</span><span class="n">algebraic_eqs</span><span class="p">[</span><span class="n">equation_index</span><span class="p">]</span> <span class="o">=</span> <span class="p">(</span>
+                        <span class="n">selected_fuel</span>
+                        <span class="o">-</span> <span class="n">sym</span><span class="o">.</span><span class="n">hard_sat</span><span class="p">(</span>
+                            <span class="n">sym</span><span class="o">.</span><span class="n">min</span><span class="p">(</span><span class="n">base_fuel</span><span class="p">,</span> <span class="n">acceleration_request</span><span class="p">),</span>
+                            <span class="n">settings</span><span class="o">.</span><span class="n">vmin</span><span class="p">,</span>
+                            <span class="n">settings</span><span class="o">.</span><span class="n">vmax</span><span class="p">,</span>
+                        <span class="p">)</span>
+                    <span class="p">)</span>
+                <span class="k">else</span><span class="p">:</span>
+                    <span class="k">pass</span>
+            <span class="k">else</span><span class="p">:</span>
+                <span class="k">pass</span>
+            <span class="n">template</span><span class="o">.</span><span class="n">block</span><span class="o">.</span><span class="n">children</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">control</span><span class="o">.</span><span class="n">block</span><span class="p">)</span>
+            <span class="n">template</span><span class="o">.</span><span class="n">block</span><span class="o">.</span><span class="n">out_vars</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">acceleration_request</span><span class="p">)</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s1">&#39;GovCT1 GGOV1 graph is missing its acceleration limiter ports&#39;</span><span class="p">)</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="k">pass</span>
+    <span class="k">if</span> <span class="n">settings</span><span class="o">.</span><span class="n">teng</span> <span class="o">&gt;</span> <span class="mf">0.0</span><span class="p">:</span>
+        <span class="n">fuel_flow</span><span class="p">:</span> <span class="n">Var</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span>
+        <span class="n">turbine_power</span><span class="p">:</span> <span class="n">Var</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span>
+        <span class="n">turbine_power_state</span><span class="p">:</span> <span class="n">Var</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span>
+        <span class="n">candidate_variable</span><span class="p">:</span> <span class="n">Var</span>
+        <span class="k">for</span> <span class="n">candidate_variable</span> <span class="ow">in</span> <span class="n">template</span><span class="o">.</span><span class="n">block</span><span class="o">.</span><span class="n">get_all_vars</span><span class="p">():</span>
+            <span class="k">if</span> <span class="n">candidate_variable</span><span class="o">.</span><span class="n">name</span> <span class="o">==</span> <span class="sa">f</span><span class="s1">&#39;FuelFlowPu_</span><span class="si">{</span><span class="n">template_name</span><span class="si">}</span><span class="s1">&#39;</span><span class="p">:</span>
+                <span class="n">fuel_flow</span> <span class="o">=</span> <span class="n">candidate_variable</span>
+            <span class="k">else</span><span class="p">:</span>
+                <span class="k">pass</span>
+            <span class="k">if</span> <span class="n">candidate_variable</span><span class="o">.</span><span class="n">name</span> <span class="o">==</span> <span class="sa">f</span><span class="s1">&#39;TurbinePowerPu_</span><span class="si">{</span><span class="n">template_name</span><span class="si">}</span><span class="s1">&#39;</span><span class="p">:</span>
+                <span class="n">turbine_power</span> <span class="o">=</span> <span class="n">candidate_variable</span>
+            <span class="k">else</span><span class="p">:</span>
+                <span class="k">pass</span>
+            <span class="k">if</span> <span class="n">candidate_variable</span><span class="o">.</span><span class="n">name</span> <span class="o">==</span> <span class="sa">f</span><span class="s1">&#39;TurbinePowerPuState_</span><span class="si">{</span><span class="n">template_name</span><span class="si">}</span><span class="s1">&#39;</span><span class="p">:</span>
+                <span class="n">turbine_power_state</span> <span class="o">=</span> <span class="n">candidate_variable</span>
+            <span class="k">else</span><span class="p">:</span>
+                <span class="k">pass</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="k">pass</span>
+        <span class="k">if</span> <span class="n">fuel_flow</span> <span class="ow">is</span> <span class="kc">None</span> <span class="ow">or</span> <span class="n">turbine_power</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s1">&#39;GovCT1 GGOV1 graph is missing the fuel-flow or turbine-power signal&#39;</span><span class="p">)</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="c1"># Fuel sensing stays immediate; only the fuel-to-turbine path includes transport delay.</span>
+            <span class="n">delayed_fuel</span><span class="p">:</span> <span class="n">Var</span> <span class="o">=</span> <span class="n">vfactory</span><span class="o">.</span><span class="n">add_var</span><span class="p">(</span><span class="sa">f</span><span class="s1">&#39;FuelTransportedPu_</span><span class="si">{</span><span class="n">template_name</span><span class="si">}</span><span class="s1">&#39;</span><span class="p">)</span>
+            <span class="n">fuel_flow_initial</span><span class="p">:</span> <span class="n">Expr</span> <span class="o">|</span> <span class="n">Const</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="n">template</span><span class="o">.</span><span class="n">block</span><span class="o">.</span><span class="n">init_eqs</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">fuel_flow</span><span class="p">,</span> <span class="kc">None</span><span class="p">)</span>
+            <span class="k">if</span> <span class="n">fuel_flow_initial</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+                <span class="n">fuel_flow_initial</span> <span class="o">=</span> <span class="n">Const</span><span class="p">(</span><span class="mf">0.0</span><span class="p">)</span>
+            <span class="k">else</span><span class="p">:</span>
+                <span class="k">pass</span>
+            <span class="n">template</span><span class="o">.</span><span class="n">block</span><span class="o">.</span><span class="n">event_dict</span><span class="p">[</span><span class="n">delayed_fuel</span><span class="p">]</span> <span class="o">=</span> <span class="n">fuel_flow_initial</span>
+            <span class="n">template</span><span class="o">.</span><span class="n">block</span><span class="o">.</span><span class="n">procedural_logic</span><span class="o">.</span><span class="n">append</span><span class="p">(</span>
+                <span class="n">delay</span><span class="p">(</span>
+                    <span class="n">input_expr</span><span class="o">=</span><span class="n">fuel_flow</span><span class="p">,</span>
+                    <span class="n">T</span><span class="o">=</span><span class="n">settings</span><span class="o">.</span><span class="n">teng</span><span class="p">,</span>
+                    <span class="n">output</span><span class="o">=</span><span class="n">delayed_fuel</span><span class="p">,</span>
+                    <span class="n">name</span><span class="o">=</span><span class="sa">f</span><span class="s1">&#39;GovCT1.FuelTransportDelay_</span><span class="si">{</span><span class="n">template_name</span><span class="si">}</span><span class="s1">&#39;</span><span class="p">,</span>
+                <span class="p">)</span>
+            <span class="p">)</span>
+            <span class="n">runtime_block</span><span class="p">:</span> <span class="n">Block</span> <span class="o">=</span> <span class="n">template</span><span class="o">.</span><span class="n">block</span>
+            <span class="n">turbine_algebraic_replaced</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">False</span>
+            <span class="k">for</span> <span class="n">algebraic_index</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">runtime_block</span><span class="o">.</span><span class="n">algebraic_eqs</span><span class="p">)):</span>
+                <span class="n">algebraic_equation</span> <span class="o">=</span> <span class="n">runtime_block</span><span class="o">.</span><span class="n">algebraic_eqs</span><span class="p">[</span><span class="n">algebraic_index</span><span class="p">]</span>
+                <span class="k">if</span> <span class="p">(</span>
+                        <span class="n">algebraic_equation</span><span class="o">.</span><span class="n">contains_var</span><span class="p">(</span><span class="n">turbine_power</span><span class="p">)</span>
+                        <span class="ow">and</span> <span class="n">algebraic_equation</span><span class="o">.</span><span class="n">contains_var</span><span class="p">(</span><span class="n">fuel_flow</span><span class="p">)</span>
+                <span class="p">):</span>
+                    <span class="n">runtime_block</span><span class="o">.</span><span class="n">algebraic_eqs</span><span class="p">[</span><span class="n">algebraic_index</span><span class="p">]</span> <span class="o">=</span> <span class="n">algebraic_equation</span><span class="o">.</span><span class="n">subs</span><span class="p">(</span>
+                        <span class="p">{</span><span class="n">fuel_flow</span><span class="p">:</span> <span class="n">delayed_fuel</span><span class="p">},</span>
+                    <span class="p">)</span>
+                    <span class="n">turbine_algebraic_replaced</span> <span class="o">=</span> <span class="kc">True</span>
+                <span class="k">else</span><span class="p">:</span>
+                    <span class="k">pass</span>
+            <span class="k">else</span><span class="p">:</span>
+                <span class="k">pass</span>
+            <span class="k">if</span> <span class="ow">not</span> <span class="n">turbine_algebraic_replaced</span><span class="p">:</span>
+                <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s1">&#39;GovCT1 GGOV1 graph has no fuel-driven turbine output equation&#39;</span><span class="p">)</span>
+            <span class="k">else</span><span class="p">:</span>
+                <span class="k">pass</span>
+            <span class="k">if</span> <span class="n">turbine_power_state</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+                <span class="n">turbine_state_replaced</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">False</span>
+                <span class="k">for</span> <span class="n">state_index</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">runtime_block</span><span class="o">.</span><span class="n">state_vars</span><span class="p">)):</span>
+                    <span class="n">state_variable</span><span class="p">:</span> <span class="n">Var</span> <span class="o">=</span> <span class="n">runtime_block</span><span class="o">.</span><span class="n">state_vars</span><span class="p">[</span><span class="n">state_index</span><span class="p">]</span>
+                    <span class="n">state_equation</span><span class="p">:</span> <span class="n">Expr</span> <span class="o">=</span> <span class="n">runtime_block</span><span class="o">.</span><span class="n">state_eqs</span><span class="p">[</span><span class="n">state_index</span><span class="p">]</span>
+                    <span class="k">if</span> <span class="p">(</span>
+                            <span class="n">state_variable</span><span class="o">.</span><span class="n">uid</span> <span class="o">==</span> <span class="n">turbine_power_state</span><span class="o">.</span><span class="n">uid</span>
+                            <span class="ow">and</span> <span class="n">state_equation</span><span class="o">.</span><span class="n">contains_var</span><span class="p">(</span><span class="n">fuel_flow</span><span class="p">)</span>
+                    <span class="p">):</span>
+                        <span class="n">runtime_block</span><span class="o">.</span><span class="n">state_eqs</span><span class="p">[</span><span class="n">state_index</span><span class="p">]</span> <span class="o">=</span> <span class="n">state_equation</span><span class="o">.</span><span class="n">subs</span><span class="p">(</span>
+                            <span class="p">{</span><span class="n">fuel_flow</span><span class="p">:</span> <span class="n">delayed_fuel</span><span class="p">},</span>
+                        <span class="p">)</span>
+                        <span class="n">turbine_state_replaced</span> <span class="o">=</span> <span class="kc">True</span>
+                    <span class="k">else</span><span class="p">:</span>
+                        <span class="k">pass</span>
+                <span class="k">else</span><span class="p">:</span>
+                    <span class="k">pass</span>
+                <span class="k">if</span> <span class="ow">not</span> <span class="n">turbine_state_replaced</span><span class="p">:</span>
+                    <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s1">&#39;GovCT1 GGOV1 graph has no fuel-driven turbine state equation&#39;</span><span class="p">)</span>
+                <span class="k">else</span><span class="p">:</span>
+                    <span class="k">pass</span>
+            <span class="k">elif</span> <span class="n">settings</span><span class="o">.</span><span class="n">tb</span> <span class="o">&gt;</span> <span class="mf">0.0</span><span class="p">:</span>
+                <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s1">&#39;GovCT1 GGOV1 graph is missing its positive-time turbine state&#39;</span><span class="p">)</span>
+            <span class="k">else</span><span class="p">:</span>
+                <span class="k">pass</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="k">pass</span>
+    <span class="n">template</span><span class="o">.</span><span class="n">comment</span> <span class="o">=</span> <span class="s1">&#39;CGMES GovCT1 GGOV1 equations, including acceleration fuel limiting when ka is positive.&#39;</span>
+    <span class="k">if</span> <span class="n">settings</span><span class="o">.</span><span class="n">teng</span> <span class="o">&gt;</span> <span class="mf">0.0</span><span class="p">:</span>
+        <span class="n">template</span><span class="o">.</span><span class="n">comment</span> <span class="o">+=</span> <span class="p">(</span>
+            <span class="s1">&#39; Fuel transport delay uses accepted-sample history with zero-order hold.&#39;</span>
+        <span class="p">)</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="k">pass</span>
+    <span class="k">return</span> <span class="n">template</span></div>
+
+</pre></div>
+
+           </div>
+          </div>
+          <footer>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2025, Santiago Peñate Vera et. al..</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

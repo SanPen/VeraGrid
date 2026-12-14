@@ -4,6 +4,7 @@
 # SPDX-License-Identifier: MPL-2.0
 from typing import Tuple
 import numba as nb
+from operator import itemgetter
 import numpy as np
 from VeraGridEngine.DataStructures.numerical_circuit import NumericalCircuit
 from VeraGridEngine.enumerations import DeviceType
@@ -174,7 +175,7 @@ def get_reliability_scenario(nc: NumericalCircuit, horizon=10000):
                                          DeviceType.ShuntDevice)
 
     # sort all
-    all_events.sort(key=lambda tup: tup[0])
+    all_events.sort(key=itemgetter(0))
 
     return all_events
 

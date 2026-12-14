@@ -12,7 +12,7 @@ import math
 from VeraGridEngine.Devices.Dynamic.rms_template import RmsModelTemplate
 from VeraGridEngine.Devices.Dynamic.var_factory import VarFactory
 from VeraGridEngine.Templates.Rms.common.control_realization import ControlRealization
-from VeraGridEngine.Templates.Rms.synchronous_machines.genrou_exc_gov_rms_template import _esst3a_fex
+from VeraGridEngine.Templates.Rms.synchronous_machines.genrou_exc_gov_rms_template import esst3a_fex
 from VeraGridEngine.Utils.Symbolic.symbolic import Const, Expr, Var
 import VeraGridEngine.Utils.Symbolic.symbolic as sym
 
@@ -163,8 +163,8 @@ def build_ac_rotating_exciter_template(
     )
     excitation_voltage: Var = control.algebraic(
         'EfdPu',
-        exciter_voltage * _esst3a_fex(normalized_current),
-        Const(selected.ve0) * _esst3a_fex(Const(selected.kc * selected.ir0 / selected.ve0)),
+        exciter_voltage * esst3a_fex(normalized_current),
+        Const(selected.ve0) * esst3a_fex(Const(selected.kc * selected.ir0 / selected.ve0)),
     )
     return control.finish(
         (excitation_voltage, field_feedback),

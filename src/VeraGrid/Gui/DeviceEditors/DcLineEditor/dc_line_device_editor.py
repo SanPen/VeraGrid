@@ -77,7 +77,7 @@ class DcLineDeviceEditor(TemplateDeviceEditor):
     Specialized DC-line editor that extends ``TemplateDeviceEditor``.
     """
 
-    def __init__(self, api_object: DcLine, circuit: MultiCircuit | None = None) -> None:
+    def __init__(self, api_object: DcLine, circuit: MultiCircuit) -> None:
         """
         Build the DC-line editor.
 
@@ -163,8 +163,8 @@ if __name__ == "__main__":
 
     # Build one minimal circuit context so delegates and profile logic can be inspected.
     circuit_demo: MultiCircuit = MultiCircuit(name="DC line device editor demo", Sbase=100.0, fbase=50.0)
-    bus_from_demo: Bus = Bus(name="DC bus from", Vnom=320.0, is_dc=True)
-    bus_to_demo: Bus = Bus(name="DC bus to", Vnom=320.0, is_dc=True)
+    bus_from_demo: Bus = Bus(name="DC bus from", Vnom=320, is_dc=True)
+    bus_to_demo: Bus = Bus(name="DC bus to", Vnom=320, is_dc=True)
     circuit_demo.add_bus(obj=bus_from_demo)
     circuit_demo.add_bus(obj=bus_to_demo)
 
@@ -174,7 +174,7 @@ if __name__ == "__main__":
         name="Demo DC line",
         r=0.02,
         rate=500.0,
-        length=10.0,
+        length=10,
     )
     circuit_demo.add_dc_line(obj=dc_line_demo)
 

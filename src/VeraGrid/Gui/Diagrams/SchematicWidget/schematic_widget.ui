@@ -1,0 +1,495 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ui version="4.0">
+ <class>SchematicWidget</class>
+ <widget class="QSplitter" name="SchematicWidget">
+  <property name="geometry">
+   <rect>
+    <x>0</x>
+    <y>0</y>
+    <width>924</width>
+    <height>586</height>
+   </rect>
+  </property>
+  <property name="orientation">
+   <enum>Qt::Orientation::Horizontal</enum>
+  </property>
+  <widget class="QToolBox" name="left_panel_toolbox">
+   <widget class="QFrame" name="frame1">
+    <property name="geometry">
+     <rect>
+      <x>0</x>
+      <y>0</y>
+      <width>75</width>
+      <height>522</height>
+     </rect>
+    </property>
+    <attribute name="icon">
+     <iconset resource="../../Icons/icons.qrc">
+      <normaloff>:/Icons/icons/Catalogue.png</normaloff>:/Icons/icons/Catalogue.png</iconset>
+    </attribute>
+    <attribute name="label">
+     <string>Library</string>
+    </attribute>
+    <layout class="QVBoxLayout" name="frame1_layout">
+     <property name="leftMargin">
+      <number>0</number>
+     </property>
+     <property name="topMargin">
+      <number>0</number>
+     </property>
+     <property name="rightMargin">
+      <number>0</number>
+     </property>
+     <property name="bottomMargin">
+      <number>0</number>
+     </property>
+     <item>
+      <widget class="QTreeView" name="library_view"/>
+     </item>
+    </layout>
+   </widget>
+   <widget class="QFrame" name="frame2">
+    <property name="geometry">
+     <rect>
+      <x>0</x>
+      <y>0</y>
+      <width>79</width>
+      <height>508</height>
+     </rect>
+    </property>
+    <attribute name="icon">
+     <iconset resource="../../Icons/icons.qrc">
+      <normaloff>:/Icons/icons/data.png</normaloff>:/Icons/icons/data.png</iconset>
+    </attribute>
+    <attribute name="label">
+     <string>Properties</string>
+    </attribute>
+    <layout class="QVBoxLayout" name="frame2_layout">
+     <property name="leftMargin">
+      <number>0</number>
+     </property>
+     <property name="topMargin">
+      <number>0</number>
+     </property>
+     <property name="rightMargin">
+      <number>0</number>
+     </property>
+     <property name="bottomMargin">
+      <number>0</number>
+     </property>
+     <item>
+      <widget class="QComboBox" name="filter_combo"/>
+     </item>
+     <item>
+      <widget class="QTableView" name="object_editor_table"/>
+     </item>
+    </layout>
+   </widget>
+  </widget>
+  <widget class="QFrame" name="canvas">
+   <layout class="QVBoxLayout" name="canvas_layout">
+    <property name="spacing">
+     <number>4</number>
+    </property>
+    <property name="leftMargin">
+     <number>0</number>
+    </property>
+    <property name="topMargin">
+     <number>0</number>
+    </property>
+    <property name="rightMargin">
+     <number>0</number>
+    </property>
+    <property name="bottomMargin">
+     <number>0</number>
+    </property>
+    <item>
+     <widget class="QToolBar" name="schematicToolbar">
+      <property name="movable">
+       <bool>false</bool>
+      </property>
+      <property name="iconSize">
+       <size>
+        <width>16</width>
+        <height>16</height>
+       </size>
+      </property>
+      <property name="toolButtonStyle">
+       <enum>Qt::ToolButtonStyle::ToolButtonIconOnly</enum>
+      </property>
+      <property name="floatable">
+       <bool>false</bool>
+      </property>
+      <action name="action_settings">
+       <property name="icon">
+        <iconset resource="../../Icons/icons.qrc">
+         <normaloff>:/Icons/icons/edit.png</normaloff>:/Icons/icons/edit.png</iconset>
+       </property>
+       <property name="text">
+        <string>Schematic settings</string>
+       </property>
+      </action>
+      <action name="action_grid">
+       <property name="checkable">
+        <bool>true</bool>
+       </property>
+       <property name="icon">
+        <iconset resource="../../Icons/icons.qrc">
+         <normaloff>:/Icons/icons/array.png</normaloff>:/Icons/icons/array.png</iconset>
+       </property>
+       <property name="text">
+        <string>Orthogonal grid and snapping</string>
+       </property>
+      </action>
+      <action name="action_colors">
+       <property name="checkable">
+        <bool>true</bool>
+       </property>
+       <property name="icon">
+        <iconset resource="../../Icons/icons.qrc">
+         <normaloff>:/Icons/icons/schematic_object_colours.png</normaloff>:/Icons/icons/schematic_object_colours.png</iconset>
+       </property>
+       <property name="text">
+        <string>Use object colors</string>
+       </property>
+      </action>
+      <action name="action_zoom_in">
+       <property name="icon">
+        <iconset resource="../../Icons/icons.qrc">
+         <normaloff>:/Icons/icons/zoom_in.png</normaloff>:/Icons/icons/zoom_in.png</iconset>
+       </property>
+       <property name="text">
+        <string>Zoom in</string>
+       </property>
+       <property name="toolTip">
+        <string>Zoom in (Ctrl++)</string>
+       </property>
+      </action>
+      <action name="action_zoom_out">
+       <property name="icon">
+        <iconset resource="../../Icons/icons.qrc">
+         <normaloff>:/Icons/icons/zoom_out.png</normaloff>:/Icons/icons/zoom_out.png</iconset>
+       </property>
+       <property name="text">
+        <string>Zoom out</string>
+       </property>
+       <property name="toolTip">
+        <string>Zoom out (Ctrl+-)</string>
+       </property>
+      </action>
+      <action name="action_center">
+       <property name="icon">
+        <iconset resource="../../Icons/icons.qrc">
+         <normaloff>:/Icons/icons/resize.png</normaloff>:/Icons/icons/resize.png</iconset>
+       </property>
+       <property name="text">
+        <string>Center view</string>
+       </property>
+       <property name="toolTip">
+        <string>Center view (Ctrl+E)</string>
+       </property>
+      </action>
+      <action name="action_expand">
+       <property name="icon">
+        <iconset resource="../../Icons/icons.qrc">
+         <normaloff>:/Icons/icons/plus (gray).png</normaloff>:/Icons/icons/plus (gray).png</iconset>
+       </property>
+       <property name="text">
+        <string>Expand</string>
+       </property>
+      </action>
+      <action name="action_shrink">
+       <property name="icon">
+        <iconset resource="../../Icons/icons.qrc">
+         <normaloff>:/Icons/icons/minus (gray).png</normaloff>:/Icons/icons/minus (gray).png</iconset>
+       </property>
+       <property name="text">
+        <string>Shrink</string>
+       </property>
+      </action>
+      <action name="action_layout">
+       <property name="icon">
+        <iconset resource="../../Icons/icons.qrc">
+         <normaloff>:/Icons/icons/automatic_layout.png</normaloff>:/Icons/icons/automatic_layout.png</iconset>
+       </property>
+       <property name="text">
+        <string>Automatic grid layout</string>
+       </property>
+      </action>
+      <action name="action_rotate">
+       <property name="icon">
+        <iconset resource="../../Icons/icons.qrc">
+         <normaloff>:/Icons/icons/schematic_rotate.png</normaloff>:/Icons/icons/schematic_rotate.png</iconset>
+       </property>
+       <property name="text">
+        <string>Rotate</string>
+       </property>
+      </action>
+      <action name="action_geography">
+       <property name="icon">
+        <iconset resource="../../Icons/icons.qrc">
+         <normaloff>:/Icons/icons/map.png</normaloff>:/Icons/icons/map.png</iconset>
+       </property>
+       <property name="text">
+        <string>Set schematic coordinates from geography</string>
+       </property>
+      </action>
+      <action name="action_repair">
+       <property name="icon">
+        <iconset resource="../../Icons/icons.qrc">
+         <normaloff>:/Icons/icons/fix.png</normaloff>:/Icons/icons/fix.png</iconset>
+       </property>
+       <property name="text">
+        <string>Repair diagram</string>
+       </property>
+      </action>
+      <action name="action_auto_group">
+       <property name="icon">
+        <iconset resource="../../Icons/icons.qrc">
+         <normaloff>:/Icons/icons/schematic_auto_group.png</normaloff>:/Icons/icons/schematic_auto_group.png</iconset>
+       </property>
+       <property name="text">
+        <string>Automatically group buses</string>
+       </property>
+      </action>
+      <action name="action_ungroup">
+       <property name="icon">
+        <iconset resource="../../Icons/icons.qrc">
+         <normaloff>:/Icons/icons/schematic_ungroup_all.png</normaloff>:/Icons/icons/schematic_ungroup_all.png</iconset>
+       </property>
+       <property name="text">
+        <string>Ungroup all groups</string>
+       </property>
+      </action>
+      <action name="action_reticular">
+       <property name="icon">
+        <iconset resource="../../Icons/icons.qrc">
+         <normaloff>:/Icons/icons/schematic_route_reticular.png</normaloff>:/Icons/icons/schematic_route_reticular.png</iconset>
+       </property>
+       <property name="text">
+        <string>Reticular branches</string>
+       </property>
+      </action>
+      <action name="action_straight">
+       <property name="icon">
+        <iconset resource="../../Icons/icons.qrc">
+         <normaloff>:/Icons/icons/schematic_route_straight.png</normaloff>:/Icons/icons/schematic_route_straight.png</iconset>
+       </property>
+       <property name="text">
+        <string>Straight branches</string>
+       </property>
+      </action>
+      <action name="action_show_tags">
+       <property name="icon">
+        <iconset resource="../../Icons/icons.qrc">
+         <normaloff>:/Icons/icons/check_all.png</normaloff>:/Icons/icons/check_all.png</iconset>
+       </property>
+       <property name="text">
+        <string>Enable all results tags</string>
+       </property>
+      </action>
+      <action name="action_hide_tags">
+       <property name="icon">
+        <iconset resource="../../Icons/icons.qrc">
+         <normaloff>:/Icons/icons/uncheck_all.png</normaloff>:/Icons/icons/uncheck_all.png</iconset>
+       </property>
+       <property name="text">
+        <string>Disable all results tags</string>
+       </property>
+      </action>
+      <action name="action_color_buses">
+       <property name="icon">
+        <iconset resource="../../Icons/icons.qrc">
+         <normaloff>:/Icons/icons/grid_icon.png</normaloff>:/Icons/icons/grid_icon.png</iconset>
+       </property>
+       <property name="text">
+        <string>Color buses by...</string>
+       </property>
+      </action>
+      <action name="action_color_lines">
+       <property name="icon">
+        <iconset resource="../../Icons/icons.qrc">
+         <normaloff>:/Icons/icons/grid_icon.png</normaloff>:/Icons/icons/grid_icon.png</iconset>
+       </property>
+       <property name="text">
+        <string>Color lines by...</string>
+       </property>
+      </action>
+      <action name="action_select_buses">
+       <property name="icon">
+        <iconset resource="../../Icons/icons.qrc">
+         <normaloff>:/Icons/icons/grid_icon.png</normaloff>:/Icons/icons/grid_icon.png</iconset>
+       </property>
+       <property name="text">
+        <string>Select buses by...</string>
+       </property>
+      </action>
+      <action name="action_clear">
+       <property name="icon">
+        <iconset resource="../../Icons/icons.qrc">
+         <normaloff>:/Icons/icons/highlight2.png</normaloff>:/Icons/icons/highlight2.png</iconset>
+       </property>
+       <property name="text">
+        <string>Clear highlights</string>
+       </property>
+      </action>
+      <action name="action_picture">
+       <property name="icon">
+        <iconset resource="../../Icons/icons.qrc">
+         <normaloff>:/Icons/icons/picture.png</normaloff>:/Icons/icons/picture.png</iconset>
+       </property>
+       <property name="text">
+        <string>Take picture</string>
+       </property>
+      </action>
+      <action name="action_video">
+       <property name="icon">
+        <iconset resource="../../Icons/icons.qrc">
+         <normaloff>:/Icons/icons/record.png</normaloff>:/Icons/icons/record.png</iconset>
+       </property>
+       <property name="text">
+        <string>Record video</string>
+       </property>
+      </action>
+      <addaction name="action_settings"/>
+      <addaction name="action_grid"/>
+      <addaction name="action_colors"/>
+      <addaction name="separator"/>
+      <addaction name="action_zoom_in"/>
+      <addaction name="action_zoom_out"/>
+      <addaction name="action_center"/>
+      <addaction name="separator"/>
+      <addaction name="action_expand"/>
+      <addaction name="action_shrink"/>
+      <addaction name="action_layout"/>
+      <addaction name="action_rotate"/>
+      <addaction name="action_geography"/>
+      <addaction name="action_repair"/>
+      <addaction name="separator"/>
+      <addaction name="action_auto_group"/>
+      <addaction name="action_ungroup"/>
+      <addaction name="separator"/>
+      <addaction name="action_reticular"/>
+      <addaction name="action_straight"/>
+      <addaction name="action_show_tags"/>
+      <addaction name="action_hide_tags"/>
+      <addaction name="action_color_buses"/>
+      <addaction name="action_color_lines"/>
+      <addaction name="action_select_buses"/>
+      <addaction name="action_clear"/>
+      <addaction name="separator"/>
+      <addaction name="action_picture"/>
+      <addaction name="action_video"/>
+     </widget>
+    </item>
+    <item>
+     <widget class="QFrame" name="view_host">
+      <property name="sizePolicy">
+       <sizepolicy hsizetype="Preferred" vsizetype="Expanding">
+        <horstretch>0</horstretch>
+        <verstretch>0</verstretch>
+       </sizepolicy>
+      </property>
+      <layout class="QVBoxLayout" name="view_layout">
+       <property name="leftMargin">
+        <number>0</number>
+       </property>
+       <property name="topMargin">
+        <number>0</number>
+       </property>
+       <property name="rightMargin">
+        <number>0</number>
+       </property>
+       <property name="bottomMargin">
+        <number>0</number>
+       </property>
+      </layout>
+     </widget>
+    </item>
+    <item>
+     <widget class="QFrame" name="time_frame">
+      <property name="minimumSize">
+       <size>
+        <width>0</width>
+        <height>32</height>
+       </size>
+      </property>
+      <layout class="QHBoxLayout" name="time_layout" stretch="0,0,0,2,0,1">
+       <property name="leftMargin">
+        <number>0</number>
+       </property>
+       <property name="topMargin">
+        <number>0</number>
+       </property>
+       <property name="rightMargin">
+        <number>0</number>
+       </property>
+       <property name="bottomMargin">
+        <number>0</number>
+       </property>
+       <item>
+        <widget class="QComboBox" name="palette_comboBox">
+         <property name="toolTip">
+          <string>Color palette</string>
+         </property>
+        </widget>
+       </item>
+       <item>
+        <widget class="QComboBox" name="results_combo">
+         <property name="toolTip">
+          <string>Available results</string>
+         </property>
+        </widget>
+       </item>
+       <item>
+        <widget class="QPushButton" name="colour_button">
+         <property name="toolTip">
+          <string>Color the grid with the selected study</string>
+         </property>
+         <property name="icon">
+          <iconset resource="../../Icons/icons.qrc">
+           <normaloff>:/Icons/icons/color_grid.png</normaloff>:/Icons/icons/color_grid.png</iconset>
+         </property>
+         <property name="flat">
+          <bool>true</bool>
+         </property>
+        </widget>
+       </item>
+       <item>
+        <widget class="QSlider" name="time_slider">
+         <property name="orientation">
+          <enum>Qt::Orientation::Horizontal</enum>
+         </property>
+        </widget>
+       </item>
+       <item>
+        <widget class="QLabel" name="time_label">
+         <property name="text">
+          <string>Snapshot</string>
+         </property>
+        </widget>
+       </item>
+       <item>
+        <spacer name="time_spacer">
+         <property name="orientation">
+          <enum>Qt::Orientation::Horizontal</enum>
+         </property>
+         <property name="sizeHint" stdset="0">
+          <size>
+           <width>40</width>
+           <height>20</height>
+          </size>
+         </property>
+        </spacer>
+       </item>
+      </layout>
+     </widget>
+    </item>
+   </layout>
+  </widget>
+ </widget>
+ <resources>
+  <include location="../../Icons/icons.qrc"/>
+ </resources>
+ <connections/>
+</ui>

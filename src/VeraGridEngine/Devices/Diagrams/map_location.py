@@ -17,6 +17,8 @@ class MapLocation:
         '_longitude',
         '_altitude',
         'draw_labels',
+        'label_offset_x',
+        'label_offset_y',
         'api_object',
     )
 
@@ -25,7 +27,9 @@ class MapLocation:
                  longitude: float = 0.0,
                  altitude: float = 0.0,
                  api_object=None,
-                 draw_labels: bool = True):
+                 draw_labels: bool = True,
+                 label_offset_x: float = 0.0,
+                 label_offset_y: float = 0.0):
         """
 
         :param latitude:
@@ -39,6 +43,8 @@ class MapLocation:
         self._longitude = longitude if longitude is not None else 0.0
         self._altitude = altitude if altitude is not None else 0.0
         self.draw_labels = draw_labels
+        self.label_offset_x: float = label_offset_x
+        self.label_offset_y: float = label_offset_y
         self.api_object = api_object
 
     @property
@@ -100,7 +106,9 @@ class MapLocation:
         return {'latitude': self.latitude,
                 'longitude': self.longitude,
                 'altitude': self.altitude,
-                'draw_labels': self.draw_labels}
+                'draw_labels': self.draw_labels,
+                'label_offset_x': self.label_offset_x,
+                'label_offset_y': self.label_offset_y}
 
     def copy(self, api_object=None) -> "MapLocation":
         """
@@ -110,7 +118,9 @@ class MapLocation:
                            longitude=self.longitude,
                            altitude=self.altitude,
                            api_object=self.api_object if api_object is None else api_object,
-                           draw_labels=self.draw_labels)
+                           draw_labels=self.draw_labels,
+                           label_offset_x=self.label_offset_x,
+                           label_offset_y=self.label_offset_y)
 
     def __deepcopy__(self, memo: Dict[int, Any]) -> "MapLocation":
         """

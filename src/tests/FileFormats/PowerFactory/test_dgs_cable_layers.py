@@ -2,6 +2,8 @@
 # License, v. 2.0. If a copy of the MPL was not distributed with this
 # file, You can obtain one at https://mozilla.org/MPL/2.0/.
 # SPDX-License-Identifier: MPL-2.0
+
+from VeraGridEngine.IO.dgs.parser.equipment.dgs_network_conversions import convert_dgs_to_line
 from pathlib import Path
 
 import numpy as np
@@ -9,9 +11,9 @@ import pytest
 
 import VeraGridEngine.Devices as dev
 from VeraGridEngine.basic_structures import Logger
-from VeraGridEngine.IO.dgs.dgs_circuit import parse_header
-from VeraGridEngine.IO.dgs.dgs_objects import ElmLne, TypCab
-from VeraGridEngine.IO.dgs.dgs_to_veragrid import convert_dgs_to_line
+from VeraGridEngine.IO.dgs.devices.dgs_circuit import parse_header
+import VeraGridEngine.IO.dgs.devices as dgs_dev
+
 from VeraGridEngine.IO.file_open import FileOpen
 
 
@@ -94,7 +96,7 @@ def test_dgs_missing_armour_columns_remain_unknown() -> None:
     :return: None.
     """
     _, header_map = parse_header(line='$$TypCab;FID(a:40);loc_name(a:80)')
-    cable: TypCab = TypCab.parse_line(line='1;Legacy cable', header_map=header_map)
+    cable: dgs_dev.TypCab = dgs_dev.TypCab.parse_line(line='1;Legacy cable', header_map=header_map)
     assert cable.has_arm is None
     assert cable.cHasEl_2 is None
 
@@ -106,7 +108,7 @@ def test_dgs_scalar_zero_sequence_link_remains_reducible() -> None:
     """
     # Build the smallest declarative DGS line that resolves to a sequence
     # template, so the converter owns the classification under test.
-    source_line: ElmLne = ElmLne()
+    source_line: dgs_dev.ElmLne = dgs_dev.ElmLne()
     source_line.ID = 'scalar-zero-line'
     source_line.loc_name = 'Scalar zero link'
     source_line.typ_id = 'scalar-zero-type'

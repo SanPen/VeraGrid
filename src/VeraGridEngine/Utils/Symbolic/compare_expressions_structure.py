@@ -18,8 +18,9 @@ from typing import Dict, List, Optional, Set, Tuple, Union
 
 from VeraGridEngine.Utils.Symbolic.symbolic import (
     Expr, Const, Var, BinOp, UnOp, Func, Func2, NUMBER,
-    _to_expr,
+    to_expr,
 )
+import math
 
 CommutativeOps = {"+", "*"}
 NonSimplifiableOps = {"+", "-", "*", "/", "**"}
@@ -54,7 +55,7 @@ class DAGNode:
         return f"DAGNode({self.op}, [], hash={self.structural_hash[:8]})"
 
 
-def _canonical_const(value: NUMBER | None) -> Tuple[str, int | float | complex | tuple[float, float] | None]:
+def canonical_const(value: NUMBER | None) -> Tuple[str, int | float | complex | tuple[float, float] | None]:
     """Return canonical (type_key, normalized_value) for constants."""
     if value is None:
         return ("none", None)
@@ -82,7 +83,30 @@ def _sort_exprs(exprs: List[Expr], key_func) -> List[Expr]:
     return sorted(exprs, key=key_func)
 
 
-def canonical(expr: Expr, depth: int = 0) -> Expr:
+def canonical(expr: Expr, depth: int = 0,
+              memory: Dict[Tuple[int, int], Expr] | None = None) -> Expr:
+    """Canonicalize shared nodes once while preserving depth-dependent rules.
+
+    :param expr: Source expression retained throughout this traversal.
+    :param depth: Existing recursion-depth limit context.
+    :param memory: Optional traversal-local node and depth lookup.
+    :return: Canonical expression with shared operands retained.
+    """
+    cache: Dict[Tuple[int, int], Expr] = dict() if memory is None else memory
+    key: Tuple[int, int] = (id(expr), depth)
+    result: Expr | None = cache.get(key, None)
+    if result is None:
+        # Depth belongs in the key because the legacy cutoff changes which
+        # transformations are allowed on a node reached through a longer path.
+        result = _canonical_expression(expr, depth, cache)
+        cache[key] = result
+    else:
+        pass
+    return result
+
+
+def _canonical_expression(expr: Expr, depth: int,
+                          memory: Dict[Tuple[int, int], Expr]) -> Expr:
     """
     Transform an expression into canonical form.
     
@@ -97,6 +121,7 @@ def canonical(expr: Expr, depth: int = 0) -> Expr:
     
     :param expr: Expression to canonicalize
     :param depth: Current recursion depth for cycle detection
+    :param memory: Shared canonicalization results for this traversal.
     :return: New canonical expression
     """
     if depth > 100:
@@ -118,7 +143,7 @@ def canonical(expr: Expr, depth: int = 0) -> Expr:
         )
 
     if isinstance(expr, UnOp):
-        canonical_operand = canonical(expr.operand, depth + 1)
+        canonical_operand = canonical(expr.operand, depth + 1, memory)
         if expr.op == "-":
             if isinstance(canonical_operand, Const):
                 return Const(-canonical_operand.value)
@@ -128,8 +153,8 @@ def canonical(expr: Expr, depth: int = 0) -> Expr:
         return UnOp(expr.op, canonical_operand)
 
     if isinstance(expr, BinOp):
-        left = canonical(expr.left, depth + 1)
-        right = canonical(expr.right, depth + 1)
+        left = canonical(expr.left, depth + 1, memory)
+        right = canonical(expr.right, depth + 1, memory)
 
         if expr.op == "+":
             terms = _flatten_assoc(BinOp(left, "+", right), "+")
@@ -200,10 +225,9 @@ def canonical(expr: Expr, depth: int = 0) -> Expr:
         return BinOp(left, expr.op, right)
 
     if isinstance(expr, Func):
-        arg_canon = canonical(expr.arg)
+        arg_canon = canonical(expr.arg, 0, memory)
         if isinstance(arg_canon, Const) and arg_canon.value is not None:
             try:
-                import math
                 result = _eval_func(expr.op, arg_canon.value)
                 return Const(result)
             except (ValueError, TypeError):
@@ -211,8 +235,8 @@ def canonical(expr: Expr, depth: int = 0) -> Expr:
         return Func(arg_canon, expr.op)
 
     if isinstance(expr, Func2):
-        arg1_canon = canonical(expr.arg1)
-        arg2_canon = canonical(expr.arg2)
+        arg1_canon = canonical(expr.arg1, 0, memory)
+        arg2_canon = canonical(expr.arg2, 0, memory)
         return Func2(expr.name, arg1_canon, arg2_canon)
 
     return expr
@@ -573,128 +597,6 @@ def _remove_const_from_product(expr: Expr) -> Expr:
         if isinstance(expr.right, Const):
             return expr.left
     return expr
-    
-    left = expr.left
-    right = expr.right
-    
-    if isinstance(left, BinOp) and left.op == "+":
-        left_combined = _collect_and_combine_terms(left)
-        right_combined = _collect_and_combine_terms(right)
-        combined = BinOp(left_combined, "+", right_combined)
-        return _collect_and_combine_terms(combined)
-    
-    right_combined = _collect_and_combine_terms(right) if isinstance(right, BinOp) else right
-    
-    left_hash = _hash_expr(left)
-    right_hash = _hash_expr(right)
-    
-    left_vars = _get_product_vars(left)
-    right_vars = _get_product_vars(right)
-    
-    if left_vars and str(sorted(left_vars)) == str(sorted(right_vars)):
-        left_const = _get_const_factor_in_product(left)
-        right_const = _get_const_factor_in_product(right)
-        
-        if left_const is not None and right_const is not None:
-            new_const = Const(left_const * right_const)
-            left_non_const = _remove_const_from_product(left)
-            right_non_const = _remove_const_from_product(right)
-            
-            if _hash_expr(left_non_const) == _hash_expr(right_non_const):
-                combined_product = canonical(BinOp(new_const, "*", left_non_const))
-                return combined_product
-    
-    return canonical(BinOp(left, "+", right_combined))
-
-
-def _get_product_vars(expr: Expr) -> List[str]:
-    """Get sorted list of variable names in a product."""
-    if isinstance(expr, Var):
-        return [expr.name]
-    if isinstance(expr, BinOp) and expr.op == "*":
-        return _get_product_vars(expr.left) + _get_product_vars(expr.right)
-    return []
-
-
-def _get_const_factor_in_product(expr: Expr) -> Optional[float]:
-    """Get constant factor from a product expression."""
-    if isinstance(expr, Const):
-        return expr.value
-    if isinstance(expr, BinOp) and expr.op == "*":
-        if isinstance(expr.left, Const) and expr.left.value is not None:
-            return expr.left.value
-        if isinstance(expr.right, Const) and expr.right.value is not None:
-            return expr.right.value
-    return None
-
-
-def _remove_const_from_product(expr: Expr) -> Expr:
-    """Remove constant factor from a product, returning the non-constant part."""
-    if isinstance(expr, BinOp) and expr.op == "*":
-        if isinstance(expr.left, Const):
-            return expr.right
-        if isinstance(expr.right, Const):
-            return expr.left
-    return expr
-    
-    left = expr.left
-    right = expr.right
-    op = expr.op
-    
-    if op == "**":
-        expanded_base = _expand_product_sum(left)
-        if expanded_base is not left:
-            new_expr = BinOp(expanded_base, op, right)
-        else:
-            new_expr = expr
-        
-        if isinstance(right, Const) and isinstance(right.value, (int, float)):
-            n = int(right.value)
-            if n == 2 and isinstance(left, BinOp) and left.op == "+":
-                a = left.left
-                b = left.right
-                a_sq = _expand_power(BinOp(a, "**", Const(2)))
-                b_sq = _expand_power(BinOp(b, "**", Const(2)))
-                a_b = canonical(BinOp(a, "*", b))
-                b_a = canonical(BinOp(b, "*", a))
-                two_ab = canonical(BinOp(Const(2), "*", a_b))
-                return canonical(BinOp(BinOp(a_sq, "+", two_ab), "+", b_sq))
-            
-            if n >= 2 and n <= 10 and isinstance(left, BinOp) and left.op == "+":
-                result = left
-                for _ in range(n - 1):
-                    result = canonical(BinOp(result, "*", left))
-                return result
-    
-    if op == "*":
-        left_exp = _expand_product_sum(left)
-        right_exp = _expand_product_sum(right)
-        
-        if isinstance(left_exp, BinOp) and left_exp.op == "+":
-            term1 = BinOp(left_exp.left, "*", right_exp)
-            term2 = BinOp(left_exp.right, "*", right_exp)
-            return canonical(BinOp(term1, "+", term2))
-        
-        if isinstance(right_exp, BinOp) and right_exp.op == "+":
-            term1 = BinOp(left_exp, "*", right_exp.left)
-            term2 = BinOp(left_exp, "*", right_exp.right)
-            return canonical(BinOp(term1, "+", term2))
-        
-        if isinstance(left_exp, BinOp) and left_exp.op == "-":
-            term1 = BinOp(left_exp.left, "*", right_exp)
-            term2 = BinOp(left_exp.right, "*", right_exp)
-            return canonical(BinOp(term1, "-", term2))
-        
-        if isinstance(right_exp, BinOp) and right_exp.op == "-":
-            term1 = BinOp(left_exp, "*", right_exp.left)
-            term2 = BinOp(left_exp, "*", right_exp.right)
-            return canonical(BinOp(term1, "-", term2))
-        
-        expanded_left = _expand_power(BinOp(left_exp, "**", Const(2)))
-        if expanded_left is not BinOp(left_exp, "**", Const(2)):
-            return canonical(BinOp(expanded_left, "*", right_exp))
-    
-    return expr
 
 
 def _get_sorted_vars_key(expr: Expr) -> Tuple[str, ...]:
@@ -974,7 +876,6 @@ def equivalent_expanded(e1: Expr, e2: Expr) -> bool:
 
 def _eval_func(op: str, value: float) -> float:
     """Evaluate a unary function at a constant value."""
-    import math
     if op == "sin":
         return math.sin(value)
     if op == "cos":
@@ -1045,7 +946,7 @@ def _hash_expr(expr: Expr, memo: Dict[int, str] | None = None) -> str:
     if isinstance(expr, Const):
         type_key: str
         norm_val: int | float | complex | tuple[float, float] | None
-        type_key, norm_val = _canonical_const(expr.value)
+        type_key, norm_val = canonical_const(expr.value)
         payload = f"Const:{type_key}:{norm_val}"
     elif isinstance(expr, Var):
         payload = f"Var:{expr.name}"

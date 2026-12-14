@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ui version="4.0">
+ <class>UpfcEditorWidget</class>
+ <widget class="QWidget" name="UpfcEditorWidget">
+  <property name="geometry">
+   <rect><x>0</x><y>0</y><width>440</width><height>400</height></rect>
+  </property>
+  <property name="windowTitle"><string>UPFC Control</string></property>
+  <layout class="QVBoxLayout" name="verticalLayout">
+   <item>
+    <widget class="QGroupBox" name="controlGroupBox">
+     <property name="title"><string>UPFC Control &amp; Limits</string></property>
+     <layout class="QFormLayout" name="formLayout">
+      <item row="0" column="0"><widget class="QLabel" name="controlModeLabel"><property name="text"><string>Control mode</string></property></widget></item>
+      <item row="0" column="1"><widget class="QComboBox" name="controlModeComboBox"/></item>
+      <item row="1" column="0"><widget class="QLabel" name="vshLabel"><property name="text"><string>Vsh (p.u.)</string></property></widget></item>
+      <item row="1" column="1"><widget class="QDoubleSpinBox" name="vshSpinBox"><property name="decimals"><number>4</number></property><property name="minimum"><double>0.0</double></property><property name="maximum"><double>2.0</double></property><property name="singleStep"><double>0.01</double></property></widget></item>
+      <item row="2" column="0"><widget class="QLabel" name="pfsetLabel"><property name="text"><string>Pfset (MW)</string></property></widget></item>
+      <item row="2" column="1"><widget class="QDoubleSpinBox" name="pfsetSpinBox"><property name="decimals"><number>3</number></property><property name="minimum"><double>-99999.0</double></property><property name="maximum"><double>99999.0</double></property></widget></item>
+      <item row="3" column="0"><widget class="QLabel" name="qfsetLabel"><property name="text"><string>Qfset (MVAr)</string></property></widget></item>
+      <item row="3" column="1"><widget class="QDoubleSpinBox" name="qfsetSpinBox"><property name="decimals"><number>3</number></property><property name="minimum"><double>-99999.0</double></property><property name="maximum"><double>99999.0</double></property></widget></item>
+      <item row="4" column="0"><widget class="QLabel" name="qshMinLabel"><property name="text"><string>Qsh_min (MVAr)</string></property></widget></item>
+      <item row="4" column="1"><widget class="QDoubleSpinBox" name="qshMinSpinBox"><property name="decimals"><number>3</number></property><property name="minimum"><double>-99999.0</double></property><property name="maximum"><double>99999.0</double></property></widget></item>
+      <item row="5" column="0"><widget class="QLabel" name="qshMaxLabel"><property name="text"><string>Qsh_max (MVAr)</string></property></widget></item>
+      <item row="5" column="1"><widget class="QDoubleSpinBox" name="qshMaxSpinBox"><property name="decimals"><number>3</number></property><property name="minimum"><double>-99999.0</double></property><property name="maximum"><double>99999.0</double></property></widget></item>
+      <item row="6" column="0"><widget class="QLabel" name="vcrMaxLabel"><property name="text"><string>Vcr_max (p.u.)</string></property></widget></item>
+      <item row="6" column="1"><widget class="QDoubleSpinBox" name="vcrMaxSpinBox"><property name="decimals"><number>4</number></property><property name="minimum"><double>0.0</double></property><property name="maximum"><double>99999.0</double></property><property name="singleStep"><double>0.05</double></property></widget></item>
+      <item row="7" column="0"><widget class="QLabel" name="vcrMagLabel"><property name="text"><string>Vcr_mag (p.u.)</string></property></widget></item>
+      <item row="7" column="1"><widget class="QDoubleSpinBox" name="vcrMagSpinBox"><property name="decimals"><number>4</number></property><property name="minimum"><double>0.0</double></property><property name="maximum"><double>2.0</double></property><property name="singleStep"><double>0.01</double></property></widget></item>
+      <item row="8" column="0"><widget class="QLabel" name="vcrAngleLabel"><property name="text"><string>Vcr_angle (deg)</string></property></widget></item>
+      <item row="8" column="1"><widget class="QDoubleSpinBox" name="vcrAngleSpinBox"><property name="decimals"><number>2</number></property><property name="minimum"><double>-180.0</double></property><property name="maximum"><double>180.0</double></property></widget></item>
+     </layout>
+    </widget>
+   </item>
+   <item><spacer name="verticalSpacer"><property name="orientation"><enum>Qt::Orientation::Vertical</enum></property><property name="sizeHint" stdset="0"><size><width>20</width><height>20</height></size></property></spacer></item>
+   <item>
+    <layout class="QHBoxLayout" name="buttonLayout">
+     <item><spacer name="horizontalSpacer"><property name="orientation"><enum>Qt::Orientation::Horizontal</enum></property><property name="sizeHint" stdset="0"><size><width>40</width><height>20</height></size></property></spacer></item>
+     <item><widget class="QPushButton" name="acceptButton"><property name="text"><string>Apply</string></property></widget></item>
+    </layout>
+   </item>
+  </layout>
+ </widget>
+ <resources/>
+ <connections/>
+</ui>

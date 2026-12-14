@@ -40,6 +40,7 @@ def test_candidate_generation_pipeline():
     drv = CandidateGenerationDriver(
         grid=grid,
         options=CandidateGenerationOptions(top_n_corridors=3, verify_top_k=1),
+        scn_idx=0,
     )
     drv.run()
     results = drv.results
@@ -100,6 +101,7 @@ def test_verified_candidates_filter():
     drv = CandidateGenerationDriver(
         grid=grid,
         options=CandidateGenerationOptions(top_n_corridors=3, verify_top_k=verify_top_k),
+        scn_idx=0,
     )
     drv.run()
     results = drv.results
@@ -131,7 +133,7 @@ def test_candidate_apply_creates_investments():
     investments (activate the copy, deactivate the original) without touching the base grid.
     """
     grid = _stressed_ieee14()
-    drv = CandidateGenerationDriver(grid=grid, options=CandidateGenerationOptions(verify_top_k=0))
+    drv = CandidateGenerationDriver(grid=grid, options=CandidateGenerationOptions(verify_top_k=0), scn_idx=0)
     drv.run()
 
     new_line_cand = next(c for c in drv.results.candidates if c.kind == CandidateKind.NewLine)
@@ -224,7 +226,7 @@ def test_static_generator_candidate_relieves_overload():
     """
     grid = _stressed_ieee14()
     options = CandidateGenerationOptions(top_n_corridors=3, verify_top_k=0)
-    drv = CandidateGenerationDriver(grid=grid, options=options)
+    drv = CandidateGenerationDriver(grid=grid, options=options, scn_idx=0)
     drv.run()
     results = drv.results
 
@@ -244,7 +246,7 @@ def test_battery_candidate_dual_purpose_fields():
     """
     grid = _stressed_ieee14()
     options = CandidateGenerationOptions(top_n_corridors=3, verify_top_k=0)
-    drv = CandidateGenerationDriver(grid=grid, options=options)
+    drv = CandidateGenerationDriver(grid=grid, options=options, scn_idx=0)
     drv.run()
     results = drv.results
 
@@ -289,7 +291,7 @@ def test_shunt_reactor_candidate_generated_and_verified():
     grid = _bus_with_overvoltage()
     options = CandidateGenerationOptions(verify_top_k=1)
 
-    drv = CandidateGenerationDriver(grid=grid, options=options)
+    drv = CandidateGenerationDriver(grid=grid, options=options, scn_idx=0)
     drv.run()
     results = drv.results
 
@@ -349,6 +351,7 @@ def test_candidate_generation_time_series_critical_snapshot():
     drv = CandidateGenerationDriver(
         grid=grid,
         options=CandidateGenerationOptions(use_time_series=True, verify_top_k=1),
+        scn_idx=0,
     )
     drv.run()
     results = drv.results
@@ -387,6 +390,7 @@ def test_candidate_generation_time_series_requires_grid_time_series():
     drv = CandidateGenerationDriver(
         grid=grid,
         options=CandidateGenerationOptions(use_time_series=True),
+        scn_idx=0,
     )
     drv.run()
     results = drv.results
@@ -407,7 +411,7 @@ def test_no_violations_no_candidates():
     for tr in grid.get_transformers2w():
         tr.rate = 100000.0
 
-    drv = CandidateGenerationDriver(grid=grid)
+    drv = CandidateGenerationDriver(grid=grid, scn_idx=0)
     drv.run()
     results = drv.results
 

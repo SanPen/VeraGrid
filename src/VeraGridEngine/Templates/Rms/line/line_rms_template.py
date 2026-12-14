@@ -11,7 +11,6 @@ from VeraGridEngine.enumerations import DeviceType, ParamPowerFlowReferenceType,
 from VeraGridEngine.Devices.Dynamic.rms_template import RmsModelTemplate
 from VeraGridEngine.Utils.Symbolic.symbolic import Expr, Var, cos, sin
 from VeraGridEngine.Utils.Symbolic.block import Block
-import VeraGridEngine.Utils.Symbolic.symbolic as sym
 
 
 def get_line_rms_template(vfactory: VarFactory, name: str = "Line_rms_template") -> RmsModelTemplate:
@@ -59,28 +58,34 @@ def get_line_rms_template(vfactory: VarFactory, name: str = "Line_rms_template")
 
     block.event_dict[u] = vfactory.add_const(1)
 
-    block.algebraic_vars = list((Pf, Pt, Qf, Qt))
+    # Preserve the established trajectory layout while pairing each unknown
+    # with its own terminal residual below.
+    block.algebraic_vars = [Pf, Pt, Qf, Qt]
 
 
     # Physical shunt loss is split equally between the two terminal powers.
     pi2: float = np.pi / 2
     voltage_from: Expr = inputs[0] / tap_from
     voltage_to: Expr = inputs[2] / tap_to
-    block.algebraic_eqs = list((
+    block.algebraic_eqs = [
         Pf - u * (voltage_from ** 2 * (g + gsh / 2) - g * voltage_from * voltage_to * cos(inputs[1] - inputs[3]) + b * voltage_from * voltage_to * cos(inputs[1] - inputs[3] + pi2)),
-        Qf - u * (voltage_from ** 2 * (-bsh / 2 - b) - g * voltage_from * voltage_to * sin(inputs[1] - inputs[3]) + b * voltage_from * voltage_to * sin(inputs[1] - inputs[3] + pi2)),
         Pt - u * (voltage_to ** 2 * (g + gsh / 2) - g * voltage_to * voltage_from * cos(inputs[3] - inputs[1]) + b * voltage_to * voltage_from * cos(inputs[3] - inputs[1] + pi2)),
+        Qf - u * (voltage_from ** 2 * (-bsh / 2 - b) - g * voltage_from * voltage_to * sin(inputs[1] - inputs[3]) + b * voltage_from * voltage_to * sin(inputs[1] - inputs[3] + pi2)),
         Qt - u * (voltage_to ** 2 * (-bsh / 2 - b) - g * voltage_to * voltage_from * sin(inputs[3] - inputs[1]) + b * voltage_to * voltage_from * sin(inputs[3] - inputs[1] + pi2)),
-    ))
+    ]
 
     block.in_vars = inputs
-    block.out_vars = list((Pf, Pt, Qf, Qt))
+    # Keep the public terminal interface aligned with the default OUTPUT_CONN:
+    # active and reactive power at the from terminal, followed by both powers
+    # at the to terminal. The algebraic variable and residual order above is a
+    # separate solver contract and intentionally remains Pf, Pt, Qf, Qt.
+    block.out_vars = [Pf, Qf, Pt, Qt]
 
     block.name = name
 
     templ.block.children.append(block)
 
-    templ.block.external_mapping = dict({
+    templ.block.external_mapping = {
         VarPowerFlowReferenceType.Vaf: inputs[1],
         VarPowerFlowReferenceType.Vat: inputs[3],
         VarPowerFlowReferenceType.Vmf: inputs[0],
@@ -89,25 +94,91 @@ def get_line_rms_template(vfactory: VarFactory, name: str = "Line_rms_template")
         VarPowerFlowReferenceType.Pt: Pt,
         VarPowerFlowReferenceType.Qf: Qf,
         VarPowerFlowReferenceType.Qt: Qt,
-    })
+    }
 
     # Static mappings belong to the same child that declares their parameter
     # targets. The root only exposes the external terminal interface, while the
     # recursive RMS/EMT mapper visits this physical line block directly.
-    block.api_obj_mapping = dict({
+    block.api_obj_mapping = {
+        ParamPowerFlowReferenceType.device_active: u,
         ParamPowerFlowReferenceType.g: g,
         ParamPowerFlowReferenceType.b: b,
         ParamPowerFlowReferenceType.bsh: bsh,
         ParamPowerFlowReferenceType.shunt_g_pu: gsh,
         ParamPowerFlowReferenceType.vtap_f: tap_from,
         ParamPowerFlowReferenceType.vtap_t: tap_to,
-    })
+    }
 
     templ.block.in_vars = inputs
-    templ.block.out_vars = list((Pf, Pt, Qf, Qt))
+    templ.block.out_vars = [Pf, Qf, Pt, Qt]
 
     templ.comment = 'AC line RMS pi-equivalent model'
     return templ
+
+
+def get_dc_capacitor_rms_template(
+        vfactory: VarFactory,
+        capacitance_f: float,
+        from_base_kv: float,
+        to_base_kv: float,
+        system_base_mva: float,
+) -> RmsModelTemplate:
+    """Build the RMS model of a capacitor connected between two DC terminals.
+
+    :param vfactory: Symbolic variable factory shared by the circuit.
+    :param capacitance_f: Capacitance between terminals in farads.
+    :param from_base_kv: Voltage base of the from terminal in kV.
+    :param to_base_kv: Voltage base of the to terminal in kV.
+    :param system_base_mva: Network power base in MVA.
+    :return: Model with one stored voltage difference and both terminal powers.
+    """
+    template: RmsModelTemplate = RmsModelTemplate()
+    template.name = "DGS DC capacitor RMS model"
+    template.tpe = DeviceType.SwitchDevice
+    voltage_from: Var = vfactory.add_var("Vdcf", reference=VarPowerFlowReferenceType.Vmf)
+    voltage_to: Var = vfactory.add_var("Vdct", reference=VarPowerFlowReferenceType.Vmt)
+    voltage_span: Var = vfactory.add_var("Vdc_capacitor")
+    current: Var = vfactory.add_var("If_dc")
+    power_from: Var = vfactory.add_var("Pf", reference=VarPowerFlowReferenceType.Pf)
+    power_to: Var = vfactory.add_var("Pt", reference=VarPowerFlowReferenceType.Pt)
+    capacitance: Var = vfactory.add_var("Cdc")
+
+    # Use the from-side base for the stored voltage and current. The to-side
+    # voltage must be converted to that same base for both charge and power.
+    voltage_ratio: float = to_base_kv / from_base_kv
+    terminal_span: Expr = voltage_from - voltage_ratio * voltage_to
+    capacitance_pu_seconds: Expr = capacitance * (from_base_kv * from_base_kv / system_base_mva)
+    block: Block = template.block
+    block.name = template.name
+    block.parameters[capacitance] = vfactory.add_const(capacitance_f)
+    block.in_vars = list((voltage_from, voltage_to))
+    block.out_vars = list((power_from, power_to))
+    block.state_vars = list((voltage_span,))
+    block.state_eqs = list((current / capacitance_pu_seconds,))
+    # KCL determines the capacitor current while this constraint ties its
+    # stored voltage to the same pole voltages seen by the network.
+    block.algebraic_vars = list((current, power_from, power_to))
+    block.algebraic_eqs = list((
+        voltage_span - terminal_span,
+        power_from - voltage_from * current,
+        power_to + voltage_ratio * voltage_to * current,
+    ))
+    # The capacitor carries zero DC current at the solved load-flow point.
+    block.init_eqs = dict((
+        (voltage_span, terminal_span),
+        (current, vfactory.add_const(0.0)),
+        (power_from, vfactory.add_const(0.0)),
+        (power_to, vfactory.add_const(0.0)),
+    ))
+    block.external_mapping = dict((
+        (VarPowerFlowReferenceType.Vmf, voltage_from),
+        (VarPowerFlowReferenceType.Vmt, voltage_to),
+        (VarPowerFlowReferenceType.If_dc, current),
+        (VarPowerFlowReferenceType.Pf, power_from),
+        (VarPowerFlowReferenceType.Pt, power_to),
+    ))
+    template.comment = "Two-terminal DC capacitor. Capacitance Cdc in farads."
+    return template
 
 
 def get_dc_line_rms_template(
@@ -295,7 +366,10 @@ def get_ideal_ac_connector_rms_template(
         reference=VarPowerFlowReferenceType.Qt,
     )
     conduction_status: Var = vfactory.add_var("u")
-    topology_constraint_status: Var = vfactory.add_var("c_topology")
+    topology_constraint_status: Var = vfactory.add_var(
+        "c_topology",
+        reference=VarPowerFlowReferenceType.topology_constraint_status,
+    )
     constraint_mode: Expr = conduction_status * topology_constraint_status
 
     # Closed connectors conserve P/Q and contract both polar-voltage
@@ -344,6 +418,8 @@ def get_ideal_ac_connector_rms_template(
         VarPowerFlowReferenceType.Pt: active_power_to,
         VarPowerFlowReferenceType.Qf: reactive_power_from,
         VarPowerFlowReferenceType.Qt: reactive_power_to,
+        # Published by reference so the RMS assembler never relies on its name.
+        VarPowerFlowReferenceType.topology_constraint_status: topology_constraint_status,
     })
     template.block.api_obj_mapping = dict()
     template.block.in_vars = inputs

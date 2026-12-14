@@ -9,7 +9,7 @@ from typing import Any
 from VeraGridEngine.IO.fmu.expression import ExprToCVisitor
 from VeraGridEngine.IO.fmu.CosimulationInterface.export_ir import ExportLogicEntry, ExportModel
 from VeraGridEngine.IO.fmu.CosimulationInterface.variable_map import CVariableResolver
-from VeraGridEngine.Utils.Symbolic.symbolic import CmpOp, Comparison, Expr, Var, _dict_to_expr
+from VeraGridEngine.Utils.Symbolic.symbolic import CmpOp, Comparison, Expr, Var, dict_to_expr
 
 
 
@@ -21,15 +21,15 @@ def _expr_like_from_dict(data: dict[str, Any]) -> Any:
     """
     kind = str(data.get("kind", "Expr"))
     if kind == "Expr":
-        return _dict_to_expr(data["expr"])
+        return dict_to_expr(data["expr"])
     if kind == "Comparison":
         rhs_raw = data["rhs"]
         rhs: Any
         if bool(data.get("rhs_is_expr", False)):
-            rhs = _dict_to_expr(rhs_raw)
+            rhs = dict_to_expr(rhs_raw)
         else:
             rhs = rhs_raw
-        return Comparison(lhs=_dict_to_expr(data["lhs"]), op=CmpOp(str(data["op"])), rhs=rhs)
+        return Comparison(lhs=dict_to_expr(data["lhs"]), op=CmpOp(str(data["op"])), rhs=rhs)
     raise ValueError(f"Unsupported procedural expression kind: {kind!r}")
 
 

@@ -1,0 +1,1060 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../../../../../../">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VeraGridEngine.Simulations.OPF.Formulations.Linear.linear_opf_ts &mdash; VeraGrid 7.0.2 documentation</title>
+      <link rel="stylesheet" type="text/css" href="../../../../../../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../../../../../../_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="../../../../../../_static/graphviz.css?v=4ae1632d" />
+      <link rel="stylesheet" type="text/css" href="../../../../../../_static/style.css?v=ba3a54df" />
+
+  
+      <script src="../../../../../../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../../../../../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../../../../../../_static/documentation_options.js?v=7c65b01c"></script>
+      <script src="../../../../../../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../../../../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../../../../../../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../../../../../../genindex.html" />
+    <link rel="search" title="Search" href="../../../../../../search.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../../../../../../index.html" class="icon icon-home">
+            VeraGrid
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../../../../../../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../../md_source/installation.html">💽 Installation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../../md_source/user_interface.html">📊 User interface</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../../md_source/veragrid_scripting_guide.html">📑 VeraGrid scripting guide</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../../md_source/grid_analysis.html">🔎 Grid analysis</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../../md_source/structure.html">🌁 Structure of VeraGrid</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../../md_source/modelling.html">📐 Grid Modelling</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../../md_source/device_relationships.html">🌟 Device Relationship Graph</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../../md_source/model_debugging.html">🪲 Model debugging</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../../md_source/file_operations.html">💾 File loading and saving</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../../md_source/topology.html">🌵 Topology</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../../md_source/clustering.html">🎳 Clustering</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../../md_source/grid_reduction.html">👾 Grid Reduction</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../../md_source/procedural_grid.html">🕸️ Procedural Grid Expansion</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../../md_source/power_flow.html">🔥 Power flow</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../../md_source/harmonics.html">🌊 Three-phase harmonics</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../../md_source/linear_analysis.html">📏 Linear analysis</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../../md_source/optimal_power_flow.html">🏁 Optimal power flow</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../../md_source/sddp.html">💧🔋 Stochastic Dual Dynamic Programming (SDDP)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../../md_source/short_circuit.html">⚡ Short-Circuit</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../../md_source/protection_coordination.html">🛡️ Protection Coordination</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../../md_source/protection_sequence.html">⚡ Protection Operation Sequences</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../../md_source/stochastic_power_flow.html">🎲 Stochastic power flow</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../../md_source/continuation_power_flow.html">➿ Continuation power flow</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../../md_source/sigma_analysis.html">🌘 Sigma analysis</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../../md_source/solar_wizard.html">☀️ Solar power wizard</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../../md_source/contingency_analysis.html">💥 Contingency analysis</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../../md_source/investment_optimization.html">🏦 Investment optimization</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../../md_source/cascading.html">🎢 Cascading</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../../md_source/net_transfer_capacity.html">🚢 Net transfer capacity optimization</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../../md_source/nodal_hosting_capacity.html">🏭 Nodal hosting capacity</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../../md_source/reliability.html">🚧 Reliability</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../../md_source/state_estimation.html">🌀 State estimation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../../md_source/dynamic_simulations.html">🧲 Dynamic simulations</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../../md_source/fmu.html">🔌 Functional Mock-up Units (FMUs)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../../md_source/development.html">💻 Development</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../../md_source/plugins.html">🧩 Plugins</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../../md_source/license.html">📜 License</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../../md_source/data_models.html">Data Models</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../../rst_source/api/auto/modules.html">VeraGridEngine</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../../../../../index.html">VeraGrid</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../../../../../../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="../../../../../index.html">Module code</a></li>
+      <li class="breadcrumb-item active">VeraGridEngine.Simulations.OPF.Formulations.Linear.linear_opf_ts</li>
+      <li class="wy-breadcrumbs-aside">
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <h1>Source code for VeraGridEngine.Simulations.OPF.Formulations.Linear.linear_opf_ts</h1><div class="highlight"><pre>
+<span></span><span class="c1"># This Source Code Form is subject to the terms of the Mozilla Public</span>
+<span class="c1"># License, v. 2.0. If a copy of the MPL was not distributed with this</span>
+<span class="c1"># file, You can obtain one at https://mozilla.org/MPL/2.0/.</span>
+<span class="c1"># SPDX-License-Identifier: MPL-2.0</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">__future__</span><span class="w"> </span><span class="kn">import</span> <span class="n">annotations</span>
+
+<span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">This file implements a DC-OPF for time series</span>
+<span class="sd">That means that solves the OPF problem for a complete time series at once</span>
+<span class="sd">&quot;&quot;&quot;</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">os</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">typing</span><span class="w"> </span><span class="kn">import</span> <span class="n">Dict</span><span class="p">,</span> <span class="n">List</span><span class="p">,</span> <span class="n">Union</span><span class="p">,</span> <span class="n">Tuple</span><span class="p">,</span> <span class="n">Callable</span><span class="p">,</span> <span class="n">TYPE_CHECKING</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.IO.file_system</span><span class="w"> </span><span class="kn">import</span> <span class="n">opf_file_path</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">VeraGridEngine.Devices</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">dev</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.Devices.multi_circuit</span><span class="w"> </span><span class="kn">import</span> <span class="n">MultiCircuit</span><span class="p">,</span> <span class="n">FacilityDispatchGroup</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.Devices.Aggregation.inter_aggregation_info</span><span class="w"> </span><span class="kn">import</span> <span class="n">InterAggregationInfo</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.Devices.Events.contingency_group</span><span class="w"> </span><span class="kn">import</span> <span class="n">ContingencyGroup</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.Compilers.circuit_to_data</span><span class="w"> </span><span class="kn">import</span> <span class="n">compile_numerical_circuit_at</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.Compilers.update_data</span><span class="w"> </span><span class="kn">import</span> <span class="n">update_numerical_circuit_at</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.DataStructures.numerical_circuit</span><span class="w"> </span><span class="kn">import</span> <span class="n">NumericalCircuit</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.basic_structures</span><span class="w"> </span><span class="kn">import</span> <span class="n">Logger</span><span class="p">,</span> <span class="n">Vec</span><span class="p">,</span> <span class="n">IntVec</span><span class="p">,</span> <span class="n">Mat</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.Utils.MIP.selected_interface</span><span class="w"> </span><span class="kn">import</span> <span class="n">LpVar</span><span class="p">,</span> <span class="n">LpExp</span><span class="p">,</span> <span class="n">LpModel</span><span class="p">,</span> <span class="n">get_model_instance</span><span class="p">,</span> <span class="n">join</span><span class="p">,</span> <span class="n">lpDot</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.Utils.MIP.pulp_interface</span><span class="w"> </span><span class="kn">import</span> <span class="n">PulpLpModel</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.enumerations</span><span class="w"> </span><span class="kn">import</span> <span class="n">ZonalGrouping</span><span class="p">,</span> <span class="n">MIPSolvers</span><span class="p">,</span> <span class="n">MIPFramework</span><span class="p">,</span> <span class="n">OpfDispatchMode</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.Simulations.LinearFactors.linear_analysis</span><span class="w"> </span><span class="kn">import</span> <span class="n">LinearAnalysis</span><span class="p">,</span> <span class="n">LinearMultiContingencies</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.Simulations.OPF.Formulations.Linear.linear_opf_vars</span><span class="w"> </span><span class="kn">import</span> <span class="p">(</span>
+    <span class="n">OpfVars</span><span class="p">,</span>
+    <span class="n">get_time_increment_hours</span><span class="p">,</span>
+<span class="p">)</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.Simulations.OPF.Formulations.Linear.linear_opf_generation</span><span class="w"> </span><span class="kn">import</span> <span class="p">(</span>
+    <span class="n">build_area_spinning_reserve_requirement_matrix</span><span class="p">,</span>
+    <span class="n">add_area_spinning_reserve_formulation</span><span class="p">,</span>
+    <span class="n">add_linear_simple_generation_formulation</span><span class="p">,</span>
+    <span class="n">add_linear_generation_expansion_planning_formulation</span><span class="p">,</span>
+    <span class="n">add_linear_generation_unit_commitment_formulation</span><span class="p">,</span>
+    <span class="n">add_linear_generation_redispatch_formulation</span><span class="p">,</span>
+<span class="p">)</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.Simulations.OPF.Formulations.Linear.linear_opf_storage_and_loads</span><span class="w"> </span><span class="kn">import</span> <span class="p">(</span>
+    <span class="n">add_linear_battery_formulation</span><span class="p">,</span>
+    <span class="n">add_facility_battery_constraints</span><span class="p">,</span>
+    <span class="n">add_nodal_capacity_formulation</span><span class="p">,</span>
+    <span class="n">add_linear_load_formulation</span><span class="p">,</span>
+<span class="p">)</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.Simulations.OPF.Formulations.Linear.linear_opf_network</span><span class="w"> </span><span class="kn">import</span> <span class="p">(</span>
+    <span class="n">add_linear_branches_formulation</span><span class="p">,</span>
+    <span class="n">add_linear_branches_contingencies_formulation</span><span class="p">,</span>
+    <span class="n">add_linear_hvdc_formulation</span><span class="p">,</span>
+    <span class="n">add_linear_vsc_formulation</span><span class="p">,</span>
+    <span class="n">add_linear_node_balance</span><span class="p">,</span>
+    <span class="n">add_copper_plate_balance</span><span class="p">,</span>
+    <span class="n">recover_fixed_direction_prices</span><span class="p">,</span>
+<span class="p">)</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.Simulations.OPF.Formulations.Linear.linear_opf_hydro</span><span class="w"> </span><span class="kn">import</span> <span class="p">(</span>
+    <span class="n">add_hydro_formulation</span><span class="p">,</span>
+    <span class="n">add_sddp_fcf_cuts_formulation</span><span class="p">,</span>
+<span class="p">)</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.Simulations.OPF.Formulations.Linear.linear_opf_zonal</span><span class="w"> </span><span class="kn">import</span> <span class="p">(</span>
+    <span class="n">ZonalMapping</span><span class="p">,</span>
+    <span class="n">build_zonal_mapping</span><span class="p">,</span>
+    <span class="n">add_zonal_grouping_formulation</span><span class="p">,</span>
+<span class="p">)</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.Simulations.OPF.Formulations.Linear.linear_opf_ancillary_services</span><span class="w"> </span><span class="kn">import</span> <span class="p">(</span>
+    <span class="n">add_ancillary_services_formulation</span><span class="p">,</span>
+<span class="p">)</span>
+
+<span class="k">if</span> <span class="n">TYPE_CHECKING</span><span class="p">:</span>
+    <span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.Simulations.Sddp.sddp_cut</span><span class="w"> </span><span class="kn">import</span> <span class="n">SddpCut</span>
+    <span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.DataStructures.investments_modifiers</span><span class="w"> </span><span class="kn">import</span> <span class="n">InvestmentsModifiers</span>
+<span class="k">else</span><span class="p">:</span>
+    <span class="k">pass</span>
+
+
+<div class="viewcode-block" id="run_linear_opf_ts">
+<a class="viewcode-back" href="../../../../../../rst_source/api/auto/VeraGridEngine.Simulations.OPF.Formulations.Linear.html#VeraGridEngine.Simulations.OPF.Formulations.Linear.linear_opf_ts.run_linear_opf_ts">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">run_linear_opf_ts</span><span class="p">(</span><span class="n">grid</span><span class="p">:</span> <span class="n">MultiCircuit</span><span class="p">,</span>
+                      <span class="n">time_indices</span><span class="p">:</span> <span class="n">Union</span><span class="p">[</span><span class="n">IntVec</span><span class="p">,</span> <span class="kc">None</span><span class="p">],</span>
+                      <span class="n">dispatch_mode</span><span class="p">:</span> <span class="n">OpfDispatchMode</span> <span class="o">=</span> <span class="n">OpfDispatchMode</span><span class="o">.</span><span class="n">Normal</span><span class="p">,</span>
+                      <span class="n">solver_type</span><span class="p">:</span> <span class="n">MIPSolvers</span> <span class="o">=</span> <span class="n">MIPSolvers</span><span class="o">.</span><span class="n">HIGHS</span><span class="p">,</span>
+                      <span class="n">zonal_grouping</span><span class="p">:</span> <span class="n">ZonalGrouping</span> <span class="o">=</span> <span class="n">ZonalGrouping</span><span class="o">.</span><span class="n">NoGrouping</span><span class="p">,</span>
+                      <span class="n">skip_generation_limits</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">False</span><span class="p">,</span>
+                      <span class="n">consider_contingencies</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">False</span><span class="p">,</span>
+                      <span class="n">contingency_groups_used</span><span class="p">:</span> <span class="n">Union</span><span class="p">[</span><span class="n">List</span><span class="p">[</span><span class="n">ContingencyGroup</span><span class="p">],</span> <span class="kc">None</span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+                      <span class="n">ramp_constraints</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">False</span><span class="p">,</span>
+                      <span class="n">consider_time_up_down</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">False</span><span class="p">,</span>
+                      <span class="n">area_spinning_reserve</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">False</span><span class="p">,</span>
+                      <span class="n">quadratic_costs</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">False</span><span class="p">,</span>
+                      <span class="n">lodf_threshold</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">0.001</span><span class="p">,</span>
+                      <span class="n">inter_aggregation_info</span><span class="p">:</span> <span class="n">InterAggregationInfo</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+                      <span class="n">energy_0</span><span class="p">:</span> <span class="n">Union</span><span class="p">[</span><span class="n">Vec</span><span class="p">,</span> <span class="kc">None</span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+                      <span class="n">fluid_level_0</span><span class="p">:</span> <span class="n">Union</span><span class="p">[</span><span class="n">Vec</span><span class="p">,</span> <span class="kc">None</span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+                      <span class="n">fcf_cuts</span><span class="p">:</span> <span class="n">Union</span><span class="p">[</span><span class="n">List</span><span class="p">[</span><span class="n">SddpCut</span><span class="p">],</span> <span class="kc">None</span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+                      <span class="n">discount_factor</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">1.0</span><span class="p">,</span>
+                      <span class="n">fluid_volume_scale_m3</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">1.0</span><span class="p">,</span>
+                      <span class="n">path_delay_steps</span><span class="p">:</span> <span class="n">Union</span><span class="p">[</span><span class="n">Dict</span><span class="p">[</span><span class="nb">int</span><span class="p">,</span> <span class="nb">int</span><span class="p">],</span> <span class="n">IntVec</span><span class="p">,</span> <span class="kc">None</span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+                      <span class="n">delayed_path_flows_0</span><span class="p">:</span> <span class="n">Union</span><span class="p">[</span><span class="n">Mat</span><span class="p">,</span> <span class="kc">None</span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+                      <span class="n">nodal_capacity_sign</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">1.0</span><span class="p">,</span>
+                      <span class="n">capacity_nodes_idx</span><span class="p">:</span> <span class="n">Union</span><span class="p">[</span><span class="n">IntVec</span><span class="p">,</span> <span class="kc">None</span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+                      <span class="n">use_glsk_as_cost</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">False</span><span class="p">,</span>
+                      <span class="n">add_losses_approximation</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">False</span><span class="p">,</span>
+                      <span class="n">consider_branch_angle_limits</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">False</span><span class="p">,</span>
+                      <span class="n">consider_ancillary_services</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">False</span><span class="p">,</span>
+                      <span class="n">logger</span><span class="p">:</span> <span class="n">Logger</span> <span class="o">=</span> <span class="n">Logger</span><span class="p">(),</span>
+                      <span class="n">progress_text</span><span class="p">:</span> <span class="n">Union</span><span class="p">[</span><span class="kc">None</span><span class="p">,</span> <span class="n">Callable</span><span class="p">[[</span><span class="nb">str</span><span class="p">],</span> <span class="kc">None</span><span class="p">]]</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+                      <span class="n">progress_func</span><span class="p">:</span> <span class="n">Union</span><span class="p">[</span><span class="kc">None</span><span class="p">,</span> <span class="n">Callable</span><span class="p">[[</span><span class="nb">float</span><span class="p">],</span> <span class="kc">None</span><span class="p">]]</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+                      <span class="n">verbose</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">0</span><span class="p">,</span>
+                      <span class="n">robust</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">False</span><span class="p">,</span>
+                      <span class="n">mip_framework</span><span class="p">:</span> <span class="n">MIPFramework</span> <span class="o">=</span> <span class="n">MIPFramework</span><span class="o">.</span><span class="n">PuLP</span><span class="p">,</span>
+                      <span class="n">scn_idx</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">0</span><span class="p">,</span>
+                      <span class="n">use_numerical_circuit_update</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">True</span><span class="p">,</span>
+                      <span class="n">weight_time_steps</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">False</span><span class="p">,</span>
+                      <span class="n">investments_modifiers</span><span class="p">:</span> <span class="n">InvestmentsModifiers</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Tuple</span><span class="p">[</span><span class="n">OpfVars</span><span class="p">,</span> <span class="n">LpModel</span><span class="p">]:</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">    Formulate linear optimal power flow</span>
+<span class="sd">    :param investments_modifiers:</span>
+<span class="sd">    :param grid: MultiCircuit instance</span>
+<span class="sd">    :param scn_idx: Stochastic scenario column to compile</span>
+<span class="sd">    :param use_numerical_circuit_update: Reuse numerical data between time steps when possible.</span>
+<span class="sd">    :param weight_time_steps: Weight operating costs by interval duration.</span>
+<span class="sd">    :param time_indices: Time indices (in the general scheme)</span>
+<span class="sd">    :param dispatch_mode: OpfDispatchMode</span>
+<span class="sd">    :param solver_type: MIP solver to use</span>
+<span class="sd">    :param zonal_grouping: Zonal grouping?</span>
+<span class="sd">    :param skip_generation_limits: Skip the generation limits?</span>
+<span class="sd">    :param consider_contingencies: Consider the contingencies?</span>
+<span class="sd">    :param contingency_groups_used: List of contingency groups to use</span>
+<span class="sd">    :param ramp_constraints: Formulate ramp constraints?</span>
+<span class="sd">    :param consider_time_up_down: Consider the time up/down?</span>
+<span class="sd">    :param area_spinning_reserve: Area spinning reserve?</span>
+<span class="sd">    :param quadratic_costs: Enable the piecewise-linear quadratic cost approximation?</span>
+<span class="sd">    :param lodf_threshold: LODF threshold value to consider contingencies</span>
+<span class="sd">    :param inter_aggregation_info: Inter rea (or country, etc) information</span>
+<span class="sd">    :param energy_0: Vector of initial energy for batteries (size: Number of batteries)</span>
+<span class="sd">    :param fluid_level_0: initial fluid level of the nodes</span>
+<span class="sd">    :param fcf_cuts: Optional SDDP future-cost-function cuts</span>
+<span class="sd">    :param discount_factor: Discount factor applied to future-cost-function cuts</span>
+<span class="sd">    :param fluid_volume_scale_m3: Physical m3 represented by one formulation fluid-state unit.</span>
+<span class="sd">    :param path_delay_steps: Fluid path travel-time delay steps</span>
+<span class="sd">    :param delayed_path_flows_0: Initial delayed fluid-path flows</span>
+<span class="sd">    :param nodal_capacity_sign: if &gt; 0 the generation is maximized, if &lt; 0 the load is maximized</span>
+<span class="sd">    :param capacity_nodes_idx: Array of bus indices to optimize their nodal capacity for</span>
+<span class="sd">    :param use_glsk_as_cost: If true the generators use the GLSK as dispatch values</span>
+<span class="sd">    :param add_losses_approximation: If true the distribution factors losses approximation is used</span>
+<span class="sd">    :param consider_branch_angle_limits: If true enforce branch angle difference limits (angle_min &lt;= theta_i - theta_j + phi_k &lt;= angle_max)</span>
+<span class="sd">    :param consider_ancillary_services: If true co-optimize AncillaryService reserve products</span>
+<span class="sd">    :param logger: logger instance</span>
+<span class="sd">    :param progress_text: Text progress callback</span>
+<span class="sd">    :param progress_func: Numerical progress callback</span>
+<span class="sd">    :param verbose: verbosity level</span>
+<span class="sd">    :param robust: Robust optimization?</span>
+<span class="sd">    :param mip_framework: MIP framework to use</span>
+<span class="sd">    :return: OpfVars</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+    <span class="n">bus_dict</span> <span class="o">=</span> <span class="p">{</span><span class="n">bus</span><span class="p">:</span> <span class="n">i</span> <span class="k">for</span> <span class="n">i</span><span class="p">,</span> <span class="n">bus</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">grid</span><span class="o">.</span><span class="n">buses</span><span class="p">)}</span>
+    <span class="n">areas_dict</span> <span class="o">=</span> <span class="p">{</span><span class="n">elm</span><span class="p">:</span> <span class="n">i</span> <span class="k">for</span> <span class="n">i</span><span class="p">,</span> <span class="n">elm</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">grid</span><span class="o">.</span><span class="n">areas</span><span class="p">)}</span>
+
+    <span class="k">if</span> <span class="n">time_indices</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="n">time_indices</span> <span class="o">=</span> <span class="p">[</span><span class="kc">None</span><span class="p">]</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">time_indices</span><span class="p">)</span> <span class="o">&gt;</span> <span class="mi">0</span><span class="p">:</span>
+            <span class="c1"># time indices are ok</span>
+            <span class="k">pass</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="n">time_indices</span> <span class="o">=</span> <span class="p">[</span><span class="kc">None</span><span class="p">]</span>
+
+    <span class="n">active_nodal_capacity</span> <span class="o">=</span> <span class="kc">True</span>
+    <span class="k">if</span> <span class="n">capacity_nodes_idx</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="n">active_nodal_capacity</span> <span class="o">=</span> <span class="kc">False</span>
+        <span class="n">capacity_nodes_idx</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="nb">int</span><span class="p">)</span>
+
+    <span class="k">if</span> <span class="n">contingency_groups_used</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="n">contingency_groups_used</span> <span class="o">=</span> <span class="n">grid</span><span class="o">.</span><span class="n">get_contingency_groups</span><span class="p">()</span>
+
+    <span class="n">nt</span> <span class="o">=</span> <span class="nb">len</span><span class="p">(</span><span class="n">time_indices</span><span class="p">)</span> <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">time_indices</span><span class="p">)</span> <span class="o">&gt;</span> <span class="mi">0</span> <span class="k">else</span> <span class="mi">1</span>
+    <span class="n">n</span> <span class="o">=</span> <span class="n">grid</span><span class="o">.</span><span class="n">get_bus_number</span><span class="p">()</span>
+    <span class="n">nbr</span> <span class="o">=</span> <span class="n">grid</span><span class="o">.</span><span class="n">get_branch_number</span><span class="p">(</span><span class="n">add_vsc</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span> <span class="n">add_hvdc</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span> <span class="n">add_switch</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+    <span class="n">ng</span> <span class="o">=</span> <span class="n">grid</span><span class="o">.</span><span class="n">get_generators_number</span><span class="p">()</span>
+    <span class="n">nb</span> <span class="o">=</span> <span class="n">grid</span><span class="o">.</span><span class="n">get_batteries_number</span><span class="p">()</span>
+    <span class="n">nl</span> <span class="o">=</span> <span class="n">grid</span><span class="o">.</span><span class="n">get_load_like_device_number</span><span class="p">()</span>
+    <span class="n">n_hvdc</span> <span class="o">=</span> <span class="n">grid</span><span class="o">.</span><span class="n">get_hvdc_number</span><span class="p">()</span>
+    <span class="n">n_vsc</span> <span class="o">=</span> <span class="n">grid</span><span class="o">.</span><span class="n">get_converter_number</span><span class="p">()</span>
+    <span class="n">n_fluid_node</span> <span class="o">=</span> <span class="n">grid</span><span class="o">.</span><span class="n">get_fluid_nodes_number</span><span class="p">()</span>
+    <span class="n">n_fluid_path</span> <span class="o">=</span> <span class="n">grid</span><span class="o">.</span><span class="n">get_fluid_paths_number</span><span class="p">()</span>
+    <span class="n">n_fluid_inj</span> <span class="o">=</span> <span class="n">grid</span><span class="o">.</span><span class="n">get_fluid_injection_number</span><span class="p">()</span>
+
+    <span class="c1"># gather the fuels and emission rates matrices</span>
+    <span class="n">gen_emissions_rates_matrix</span> <span class="o">=</span> <span class="n">grid</span><span class="o">.</span><span class="n">get_gen_emission_rates_sparse_matrix</span><span class="p">()</span>
+    <span class="n">gen_fuel_rates_matrix</span> <span class="o">=</span> <span class="n">grid</span><span class="o">.</span><span class="n">get_gen_fuel_rates_sparse_matrix</span><span class="p">()</span>
+    <span class="n">gen_tech_shares_matrix</span> <span class="o">=</span> <span class="n">grid</span><span class="o">.</span><span class="n">get_gen_technology_connectivity_matrix</span><span class="p">()</span>
+    <span class="n">batt_tech_shares_matrix</span> <span class="o">=</span> <span class="n">grid</span><span class="o">.</span><span class="n">get_batt_technology_connectivity_matrix</span><span class="p">()</span>
+    <span class="n">bus_area_indices</span> <span class="o">=</span> <span class="n">grid</span><span class="o">.</span><span class="n">get_bus_area_indices</span><span class="p">()</span>
+    <span class="n">area_spinning_reserve_requirements</span> <span class="o">=</span> <span class="p">(</span>
+        <span class="n">build_area_spinning_reserve_requirement_matrix</span><span class="p">(</span>
+            <span class="n">grid</span><span class="o">=</span><span class="n">grid</span><span class="p">,</span> <span class="n">time_indices</span><span class="o">=</span><span class="n">time_indices</span><span class="p">,</span> <span class="n">scn_idx</span><span class="o">=</span><span class="n">scn_idx</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">area_spinning_reserve</span> <span class="k">else</span> <span class="kc">None</span>
+    <span class="p">)</span>
+
+    <span class="k">if</span> <span class="n">dispatch_mode</span> <span class="o">==</span> <span class="n">OpfDispatchMode</span><span class="o">.</span><span class="n">InterAreaRedispatch</span><span class="p">:</span>
+        <span class="n">inter_area_branches</span> <span class="o">=</span> <span class="n">inter_aggregation_info</span><span class="o">.</span><span class="n">lst_br</span>
+        <span class="n">inter_area_hvdc</span> <span class="o">=</span> <span class="n">inter_aggregation_info</span><span class="o">.</span><span class="n">lst_br_hvdc</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="n">inter_area_branches</span> <span class="o">=</span> <span class="nb">list</span><span class="p">()</span>
+        <span class="n">inter_area_hvdc</span> <span class="o">=</span> <span class="nb">list</span><span class="p">()</span>
+
+    <span class="c1"># declare structures of LP vars</span>
+    <span class="n">n_as</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="n">grid</span><span class="o">.</span><span class="n">get_ancillary_service_number</span><span class="p">()</span> <span class="k">if</span> <span class="n">consider_ancillary_services</span> <span class="k">else</span> <span class="mi">0</span>
+    <span class="n">mip_vars</span> <span class="o">=</span> <span class="n">OpfVars</span><span class="p">(</span><span class="n">nt</span><span class="o">=</span><span class="n">nt</span><span class="p">,</span> <span class="n">nbus</span><span class="o">=</span><span class="n">n</span><span class="p">,</span> <span class="n">ng</span><span class="o">=</span><span class="n">ng</span><span class="p">,</span> <span class="n">nb</span><span class="o">=</span><span class="n">nb</span><span class="p">,</span> <span class="n">nl</span><span class="o">=</span><span class="n">nl</span><span class="p">,</span>
+                       <span class="n">nbr</span><span class="o">=</span><span class="n">nbr</span><span class="p">,</span> <span class="n">n_hvdc</span><span class="o">=</span><span class="n">n_hvdc</span><span class="p">,</span> <span class="n">n_vsc</span><span class="o">=</span><span class="n">n_vsc</span><span class="p">,</span>
+                       <span class="n">n_fluid_node</span><span class="o">=</span><span class="n">n_fluid_node</span><span class="p">,</span>
+                       <span class="n">n_fluid_path</span><span class="o">=</span><span class="n">n_fluid_path</span><span class="p">,</span>
+                       <span class="n">n_fluid_inj</span><span class="o">=</span><span class="n">n_fluid_inj</span><span class="p">,</span>
+                       <span class="n">n_cap_buses</span><span class="o">=</span><span class="nb">len</span><span class="p">(</span><span class="n">capacity_nodes_idx</span><span class="p">),</span>
+                       <span class="n">n_as</span><span class="o">=</span><span class="n">n_as</span><span class="p">)</span>
+
+    <span class="c1"># create the MIP problem object</span>
+    <span class="n">lp_model</span><span class="p">:</span> <span class="n">LpModel</span> <span class="o">=</span> <span class="n">get_model_instance</span><span class="p">(</span><span class="n">tpe</span><span class="o">=</span><span class="n">mip_framework</span><span class="p">,</span> <span class="n">solver_type</span><span class="o">=</span><span class="n">solver_type</span><span class="p">)</span>
+    <span class="n">logger</span><span class="o">.</span><span class="n">add_info</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;MIP Framework&quot;</span><span class="p">,</span> <span class="n">value</span><span class="o">=</span><span class="n">lp_model</span><span class="o">.</span><span class="n">name</span><span class="p">)</span>
+    <span class="n">logger</span><span class="o">.</span><span class="n">add_info</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;MIP Solver&quot;</span><span class="p">,</span> <span class="n">value</span><span class="o">=</span><span class="n">solver_type</span><span class="o">.</span><span class="n">value</span><span class="p">)</span>
+
+    <span class="c1"># Facility membership is static across all modeled time steps.</span>
+    <span class="n">facility_groups</span><span class="p">:</span> <span class="n">Dict</span><span class="p">[</span><span class="n">dev</span><span class="o">.</span><span class="n">Facility</span><span class="p">,</span> <span class="n">FacilityDispatchGroup</span><span class="p">]</span> <span class="o">=</span> <span class="n">grid</span><span class="o">.</span><span class="n">build_facility_dispatch_groups</span><span class="p">()</span>
+
+    <span class="c1"># Precompute the bus-to-zone mapping once when zonal grouping is active.</span>
+    <span class="n">zonal_mapping</span><span class="p">:</span> <span class="n">Union</span><span class="p">[</span><span class="n">ZonalMapping</span><span class="p">,</span> <span class="kc">None</span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span>
+    <span class="k">if</span> <span class="n">zonal_grouping</span> <span class="ow">not</span> <span class="ow">in</span> <span class="p">(</span><span class="n">ZonalGrouping</span><span class="o">.</span><span class="n">NoGrouping</span><span class="p">,</span> <span class="n">ZonalGrouping</span><span class="o">.</span><span class="n">All</span><span class="p">):</span>
+        <span class="n">zonal_mapping</span> <span class="o">=</span> <span class="n">build_zonal_mapping</span><span class="p">(</span>
+            <span class="n">grid</span><span class="o">=</span><span class="n">grid</span><span class="p">,</span>
+            <span class="n">zonal_grouping</span><span class="o">=</span><span class="n">zonal_grouping</span><span class="p">,</span>
+            <span class="n">logger</span><span class="o">=</span><span class="n">logger</span><span class="p">,</span>
+        <span class="p">)</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="k">pass</span>
+
+    <span class="c1"># objective function</span>
+    <span class="n">f_obj</span><span class="p">:</span> <span class="n">Union</span><span class="p">[</span><span class="n">LpExp</span><span class="p">,</span> <span class="nb">float</span><span class="p">]</span> <span class="o">=</span> <span class="mf">0.0</span>
+    <span class="n">weighted_objective</span><span class="p">:</span> <span class="n">Union</span><span class="p">[</span><span class="n">LpExp</span><span class="p">,</span> <span class="nb">float</span><span class="p">]</span> <span class="o">=</span> <span class="mf">0.0</span>
+
+    <span class="n">nc</span><span class="p">:</span> <span class="n">NumericalCircuit</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span>
+    <span class="k">for</span> <span class="n">local_t_idx</span><span class="p">,</span> <span class="n">global_t_idx</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">time_indices</span><span class="p">):</span>  <span class="c1"># use time_indices = [None] to simulate the snapshot</span>
+
+        <span class="k">if</span> <span class="n">weight_time_steps</span><span class="p">:</span>
+            <span class="n">f_obj</span> <span class="o">=</span> <span class="mf">0.0</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="k">pass</span>
+
+        <span class="c1"># time indices:</span>
+        <span class="c1"># imagine that the complete VeraGrid DB time goes from 0 to 1000</span>
+        <span class="c1"># but, for whatever reason, time_indices is [100..200]</span>
+        <span class="c1"># local_t_idx would go from 0..100</span>
+        <span class="c1"># global_t_idx would go from 100..200</span>
+
+        <span class="c1"># Reduction changes connectivity in place, so a reduced circuit cannot be reused.</span>
+        <span class="k">if</span> <span class="ow">not</span> <span class="n">use_numerical_circuit_update</span> <span class="ow">or</span> <span class="n">nc</span> <span class="ow">is</span> <span class="kc">None</span> <span class="ow">or</span> <span class="n">nc</span><span class="o">.</span><span class="n">topology_performed</span> <span class="ow">or</span> <span class="n">global_t_idx</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="n">nc</span> <span class="o">=</span> <span class="n">compile_numerical_circuit_at</span><span class="p">(</span>
+                <span class="n">circuit</span><span class="o">=</span><span class="n">grid</span><span class="p">,</span>
+                <span class="n">t_idx</span><span class="o">=</span><span class="n">global_t_idx</span><span class="p">,</span>
+                <span class="n">scn_idx</span><span class="o">=</span><span class="n">scn_idx</span><span class="p">,</span>
+                <span class="n">bus_dict</span><span class="o">=</span><span class="n">bus_dict</span><span class="p">,</span>
+                <span class="n">areas_dict</span><span class="o">=</span><span class="n">areas_dict</span><span class="p">,</span>
+                <span class="n">fill_gep</span><span class="o">=</span><span class="n">dispatch_mode</span> <span class="o">==</span> <span class="n">OpfDispatchMode</span><span class="o">.</span><span class="n">GenerationExpansionPlanning</span><span class="p">,</span>
+                <span class="n">consider_grounded_buses</span><span class="o">=</span><span class="n">grid</span><span class="o">.</span><span class="n">get_converter_number</span><span class="p">()</span> <span class="o">&gt;</span> <span class="mi">0</span><span class="p">,</span>
+                <span class="n">investments_modifiers</span><span class="o">=</span><span class="n">investments_modifiers</span><span class="p">,</span>
+                <span class="n">logger</span><span class="o">=</span><span class="n">logger</span>
+            <span class="p">)</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="n">update_numerical_circuit_at</span><span class="p">(</span><span class="n">nc</span><span class="o">=</span><span class="n">nc</span><span class="p">,</span> <span class="n">circuit</span><span class="o">=</span><span class="n">grid</span><span class="p">,</span> <span class="n">t_idx</span><span class="o">=</span><span class="n">global_t_idx</span><span class="p">,</span>
+                                        <span class="n">scn_idx</span><span class="o">=</span><span class="n">scn_idx</span><span class="p">,</span>
+                                        <span class="n">investments_modifiers</span><span class="o">=</span><span class="n">investments_modifiers</span><span class="p">,</span>
+                                        <span class="n">logger</span><span class="o">=</span><span class="n">logger</span><span class="p">)</span>
+
+        <span class="n">indices</span> <span class="o">=</span> <span class="n">nc</span><span class="o">.</span><span class="n">get_simulation_indices</span><span class="p">()</span>
+        <span class="n">area_generator_indices</span> <span class="o">=</span> <span class="p">(</span>
+            <span class="n">nc</span><span class="o">.</span><span class="n">generator_data</span><span class="o">.</span><span class="n">get_dispatchable_active_indices_per_area</span><span class="p">(</span>
+                <span class="n">bus_area_indices</span><span class="o">=</span><span class="n">bus_area_indices</span><span class="p">,</span>
+                <span class="n">area_count</span><span class="o">=</span><span class="nb">len</span><span class="p">(</span><span class="n">grid</span><span class="o">.</span><span class="n">areas</span><span class="p">)</span>
+            <span class="p">)</span>
+            <span class="k">if</span> <span class="n">area_spinning_reserve</span> <span class="k">else</span> <span class="kc">None</span>
+        <span class="p">)</span>
+
+        <span class="c1"># formulate the bus angles ---------------------------------------------------------------------------------</span>
+        <span class="k">for</span> <span class="n">k</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">nc</span><span class="o">.</span><span class="n">bus_data</span><span class="o">.</span><span class="n">nbus</span><span class="p">):</span>
+            <span class="c1"># we declare Vm for DC buses and Va for AC buses</span>
+            <span class="k">if</span> <span class="n">nc</span><span class="o">.</span><span class="n">bus_data</span><span class="o">.</span><span class="n">is_dc</span><span class="p">[</span><span class="n">k</span><span class="p">]:</span>
+                <span class="n">mip_vars</span><span class="o">.</span><span class="n">bus_vars</span><span class="o">.</span><span class="n">Vm</span><span class="p">[</span><span class="n">local_t_idx</span><span class="p">,</span> <span class="n">k</span><span class="p">]</span> <span class="o">=</span> <span class="n">lp_model</span><span class="o">.</span><span class="n">add_var</span><span class="p">(</span>
+                    <span class="n">lb</span><span class="o">=</span><span class="n">nc</span><span class="o">.</span><span class="n">bus_data</span><span class="o">.</span><span class="n">Vmin</span><span class="p">[</span><span class="n">k</span><span class="p">],</span>
+                    <span class="n">ub</span><span class="o">=</span><span class="n">nc</span><span class="o">.</span><span class="n">bus_data</span><span class="o">.</span><span class="n">Vmax</span><span class="p">[</span><span class="n">k</span><span class="p">],</span>
+                    <span class="n">name</span><span class="o">=</span><span class="sa">f</span><span class="s2">&quot;Vm_</span><span class="si">{</span><span class="n">local_t_idx</span><span class="si">}</span><span class="s2">_</span><span class="si">{</span><span class="n">k</span><span class="si">}</span><span class="s2">&quot;</span>
+                <span class="p">)</span>
+            <span class="k">else</span><span class="p">:</span>
+                <span class="n">mip_vars</span><span class="o">.</span><span class="n">bus_vars</span><span class="o">.</span><span class="n">Va</span><span class="p">[</span><span class="n">local_t_idx</span><span class="p">,</span> <span class="n">k</span><span class="p">]</span> <span class="o">=</span> <span class="n">lp_model</span><span class="o">.</span><span class="n">add_var</span><span class="p">(</span>
+                    <span class="n">lb</span><span class="o">=</span><span class="n">nc</span><span class="o">.</span><span class="n">bus_data</span><span class="o">.</span><span class="n">angle_min</span><span class="p">[</span><span class="n">k</span><span class="p">],</span>
+                    <span class="n">ub</span><span class="o">=</span><span class="n">nc</span><span class="o">.</span><span class="n">bus_data</span><span class="o">.</span><span class="n">angle_max</span><span class="p">[</span><span class="n">k</span><span class="p">],</span>
+                    <span class="n">name</span><span class="o">=</span><span class="sa">f</span><span class="s2">&quot;Va_</span><span class="si">{</span><span class="n">local_t_idx</span><span class="si">}</span><span class="s2">_</span><span class="si">{</span><span class="n">k</span><span class="si">}</span><span class="s2">&quot;</span>
+                <span class="p">)</span>
+
+        <span class="c1"># formulate loads ------------------------------------------------------------------------------------------</span>
+        <span class="n">f_obj</span> <span class="o">+=</span> <span class="n">add_linear_load_formulation</span><span class="p">(</span>
+            <span class="n">t</span><span class="o">=</span><span class="n">local_t_idx</span><span class="p">,</span>
+            <span class="n">Sbase</span><span class="o">=</span><span class="n">nc</span><span class="o">.</span><span class="n">Sbase</span><span class="p">,</span>
+            <span class="n">load_data_t</span><span class="o">=</span><span class="n">nc</span><span class="o">.</span><span class="n">load_data</span><span class="p">,</span>
+            <span class="n">bus_vars</span><span class="o">=</span><span class="n">mip_vars</span><span class="o">.</span><span class="n">bus_vars</span><span class="p">,</span>
+            <span class="n">load_vars</span><span class="o">=</span><span class="n">mip_vars</span><span class="o">.</span><span class="n">load_vars</span><span class="p">,</span>
+            <span class="n">prob</span><span class="o">=</span><span class="n">lp_model</span>
+        <span class="p">)</span>
+
+        <span class="c1"># formulate generation -------------------------------------------------------------------------------------</span>
+
+        <span class="c1"># formulate batteries energy</span>
+        <span class="k">if</span> <span class="n">local_t_idx</span> <span class="o">==</span> <span class="mi">0</span> <span class="ow">and</span> <span class="n">energy_0</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="c1"># declare the initial energy of the batteries</span>
+            <span class="n">energy_0</span> <span class="o">=</span> <span class="n">nc</span><span class="o">.</span><span class="n">battery_data</span><span class="o">.</span><span class="n">soc_0</span> <span class="o">*</span> <span class="n">nc</span><span class="o">.</span><span class="n">battery_data</span><span class="o">.</span><span class="n">enom</span>  <span class="c1"># in MWh here</span>
+
+        <span class="k">if</span> <span class="n">dispatch_mode</span> <span class="o">==</span> <span class="n">OpfDispatchMode</span><span class="o">.</span><span class="n">Normal</span><span class="p">:</span>
+
+            <span class="n">f_obj</span> <span class="o">+=</span> <span class="n">add_linear_simple_generation_formulation</span><span class="p">(</span>
+                <span class="n">local_t</span><span class="o">=</span><span class="n">local_t_idx</span><span class="p">,</span>
+                <span class="n">Sbase</span><span class="o">=</span><span class="n">nc</span><span class="o">.</span><span class="n">Sbase</span><span class="p">,</span>
+                <span class="n">time_array</span><span class="o">=</span><span class="n">grid</span><span class="o">.</span><span class="n">time_profile</span><span class="p">,</span>
+                <span class="n">bus_vars</span><span class="o">=</span><span class="n">mip_vars</span><span class="o">.</span><span class="n">bus_vars</span><span class="p">,</span>
+                <span class="n">gen_data_t</span><span class="o">=</span><span class="n">nc</span><span class="o">.</span><span class="n">generator_data</span><span class="p">,</span>
+                <span class="n">gen_vars</span><span class="o">=</span><span class="n">mip_vars</span><span class="o">.</span><span class="n">gen_vars</span><span class="p">,</span>
+                <span class="n">prob</span><span class="o">=</span><span class="n">lp_model</span><span class="p">,</span>
+                <span class="n">ramp_constraints</span><span class="o">=</span><span class="n">ramp_constraints</span><span class="p">,</span>
+                <span class="n">consider_time_up_down</span><span class="o">=</span><span class="n">consider_time_up_down</span><span class="p">,</span>
+                <span class="n">area_spinning_reserve</span><span class="o">=</span><span class="n">area_spinning_reserve</span><span class="p">,</span>
+                <span class="n">quadratic_costs</span><span class="o">=</span><span class="n">quadratic_costs</span><span class="p">,</span>
+                <span class="n">skip_generation_limits</span><span class="o">=</span><span class="n">skip_generation_limits</span><span class="p">,</span>
+                <span class="n">use_glsk_as_cost</span><span class="o">=</span><span class="n">use_glsk_as_cost</span><span class="p">,</span>
+                <span class="n">logger</span><span class="o">=</span><span class="n">logger</span>
+            <span class="p">)</span>
+
+            <span class="n">f_obj</span> <span class="o">+=</span> <span class="n">add_linear_battery_formulation</span><span class="p">(</span>
+                <span class="n">t</span><span class="o">=</span><span class="n">local_t_idx</span><span class="p">,</span>
+                <span class="n">Sbase</span><span class="o">=</span><span class="n">nc</span><span class="o">.</span><span class="n">Sbase</span><span class="p">,</span>
+                <span class="n">time_array</span><span class="o">=</span><span class="n">grid</span><span class="o">.</span><span class="n">time_profile</span><span class="p">,</span>
+                <span class="n">bus_vars</span><span class="o">=</span><span class="n">mip_vars</span><span class="o">.</span><span class="n">bus_vars</span><span class="p">,</span>
+                <span class="n">batt_data_t</span><span class="o">=</span><span class="n">nc</span><span class="o">.</span><span class="n">battery_data</span><span class="p">,</span>
+                <span class="n">batt_vars</span><span class="o">=</span><span class="n">mip_vars</span><span class="o">.</span><span class="n">batt_vars</span><span class="p">,</span>
+                <span class="n">prob</span><span class="o">=</span><span class="n">lp_model</span><span class="p">,</span>
+                <span class="n">unit_commitment</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span>
+                <span class="n">ramp_constraints</span><span class="o">=</span><span class="n">ramp_constraints</span><span class="p">,</span>
+                <span class="n">skip_generation_limits</span><span class="o">=</span><span class="n">skip_generation_limits</span><span class="p">,</span>
+                <span class="n">generation_expansion_planning</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span>
+                <span class="n">energy_0</span><span class="o">=</span><span class="n">energy_0</span><span class="p">,</span>
+                <span class="n">global_t</span><span class="o">=</span><span class="n">global_t_idx</span>
+            <span class="p">)</span>
+
+            <span class="k">if</span> <span class="n">area_spinning_reserve</span><span class="p">:</span>
+                <span class="n">add_area_spinning_reserve_formulation</span><span class="p">(</span>
+                    <span class="n">local_t</span><span class="o">=</span><span class="n">local_t_idx</span><span class="p">,</span>
+                    <span class="n">Sbase</span><span class="o">=</span><span class="n">nc</span><span class="o">.</span><span class="n">Sbase</span><span class="p">,</span>
+                    <span class="n">gen_data_t</span><span class="o">=</span><span class="n">nc</span><span class="o">.</span><span class="n">generator_data</span><span class="p">,</span>
+                    <span class="n">gen_vars</span><span class="o">=</span><span class="n">mip_vars</span><span class="o">.</span><span class="n">gen_vars</span><span class="p">,</span>
+                    <span class="n">prob</span><span class="o">=</span><span class="n">lp_model</span><span class="p">,</span>
+                    <span class="n">area_generator_indices</span><span class="o">=</span><span class="n">area_generator_indices</span><span class="p">,</span>
+                    <span class="n">area_requirements_mw</span><span class="o">=</span><span class="n">area_spinning_reserve_requirements</span><span class="p">[</span><span class="n">local_t_idx</span><span class="p">,</span> <span class="p">:]</span>
+                <span class="p">)</span>
+
+        <span class="k">elif</span> <span class="n">dispatch_mode</span> <span class="o">==</span> <span class="n">OpfDispatchMode</span><span class="o">.</span><span class="n">UnitCommitment</span><span class="p">:</span>
+
+            <span class="n">f_obj</span> <span class="o">+=</span> <span class="n">add_linear_generation_unit_commitment_formulation</span><span class="p">(</span>
+                <span class="n">local_t</span><span class="o">=</span><span class="n">local_t_idx</span><span class="p">,</span>
+                <span class="n">Sbase</span><span class="o">=</span><span class="n">nc</span><span class="o">.</span><span class="n">Sbase</span><span class="p">,</span>
+                <span class="n">time_array</span><span class="o">=</span><span class="n">grid</span><span class="o">.</span><span class="n">time_profile</span><span class="p">,</span>
+                <span class="n">bus_vars</span><span class="o">=</span><span class="n">mip_vars</span><span class="o">.</span><span class="n">bus_vars</span><span class="p">,</span>
+                <span class="n">gen_data_t</span><span class="o">=</span><span class="n">nc</span><span class="o">.</span><span class="n">generator_data</span><span class="p">,</span>
+                <span class="n">gen_vars</span><span class="o">=</span><span class="n">mip_vars</span><span class="o">.</span><span class="n">gen_vars</span><span class="p">,</span>
+                <span class="n">prob</span><span class="o">=</span><span class="n">lp_model</span><span class="p">,</span>
+                <span class="n">ramp_constraints</span><span class="o">=</span><span class="n">ramp_constraints</span><span class="p">,</span>
+                <span class="n">consider_time_up_down</span><span class="o">=</span><span class="n">consider_time_up_down</span><span class="p">,</span>
+                <span class="n">area_spinning_reserve</span><span class="o">=</span><span class="n">area_spinning_reserve</span><span class="p">,</span>
+                <span class="n">quadratic_costs</span><span class="o">=</span><span class="n">quadratic_costs</span><span class="p">,</span>
+                <span class="n">skip_generation_limits</span><span class="o">=</span><span class="n">skip_generation_limits</span><span class="p">,</span>
+                <span class="n">use_glsk_as_cost</span><span class="o">=</span><span class="n">use_glsk_as_cost</span><span class="p">,</span>
+                <span class="n">logger</span><span class="o">=</span><span class="n">logger</span>
+            <span class="p">)</span>
+
+            <span class="n">f_obj</span> <span class="o">+=</span> <span class="n">add_linear_battery_formulation</span><span class="p">(</span>
+                <span class="n">t</span><span class="o">=</span><span class="n">local_t_idx</span><span class="p">,</span>
+                <span class="n">Sbase</span><span class="o">=</span><span class="n">nc</span><span class="o">.</span><span class="n">Sbase</span><span class="p">,</span>
+                <span class="n">time_array</span><span class="o">=</span><span class="n">grid</span><span class="o">.</span><span class="n">time_profile</span><span class="p">,</span>
+                <span class="n">bus_vars</span><span class="o">=</span><span class="n">mip_vars</span><span class="o">.</span><span class="n">bus_vars</span><span class="p">,</span>
+                <span class="n">batt_data_t</span><span class="o">=</span><span class="n">nc</span><span class="o">.</span><span class="n">battery_data</span><span class="p">,</span>
+                <span class="n">batt_vars</span><span class="o">=</span><span class="n">mip_vars</span><span class="o">.</span><span class="n">batt_vars</span><span class="p">,</span>
+                <span class="n">prob</span><span class="o">=</span><span class="n">lp_model</span><span class="p">,</span>
+                <span class="n">unit_commitment</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
+                <span class="n">ramp_constraints</span><span class="o">=</span><span class="n">ramp_constraints</span><span class="p">,</span>
+                <span class="n">skip_generation_limits</span><span class="o">=</span><span class="n">skip_generation_limits</span><span class="p">,</span>
+                <span class="n">generation_expansion_planning</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span>
+                <span class="n">energy_0</span><span class="o">=</span><span class="n">energy_0</span><span class="p">,</span>
+                <span class="n">global_t</span><span class="o">=</span><span class="n">global_t_idx</span>
+            <span class="p">)</span>
+
+            <span class="k">if</span> <span class="n">area_spinning_reserve</span><span class="p">:</span>
+                <span class="n">add_area_spinning_reserve_formulation</span><span class="p">(</span>
+                    <span class="n">local_t</span><span class="o">=</span><span class="n">local_t_idx</span><span class="p">,</span>
+                    <span class="n">Sbase</span><span class="o">=</span><span class="n">nc</span><span class="o">.</span><span class="n">Sbase</span><span class="p">,</span>
+                    <span class="n">gen_data_t</span><span class="o">=</span><span class="n">nc</span><span class="o">.</span><span class="n">generator_data</span><span class="p">,</span>
+                    <span class="n">gen_vars</span><span class="o">=</span><span class="n">mip_vars</span><span class="o">.</span><span class="n">gen_vars</span><span class="p">,</span>
+                    <span class="n">prob</span><span class="o">=</span><span class="n">lp_model</span><span class="p">,</span>
+                    <span class="n">area_generator_indices</span><span class="o">=</span><span class="n">area_generator_indices</span><span class="p">,</span>
+                    <span class="n">area_requirements_mw</span><span class="o">=</span><span class="n">area_spinning_reserve_requirements</span><span class="p">[</span><span class="n">local_t_idx</span><span class="p">,</span> <span class="p">:]</span>
+                <span class="p">)</span>
+
+        <span class="k">elif</span> <span class="n">dispatch_mode</span> <span class="o">==</span> <span class="n">OpfDispatchMode</span><span class="o">.</span><span class="n">NodalCapacity</span><span class="p">:</span>
+            <span class="n">f_obj</span> <span class="o">+=</span> <span class="n">add_linear_simple_generation_formulation</span><span class="p">(</span>
+                <span class="n">local_t</span><span class="o">=</span><span class="n">local_t_idx</span><span class="p">,</span>
+                <span class="n">Sbase</span><span class="o">=</span><span class="n">nc</span><span class="o">.</span><span class="n">Sbase</span><span class="p">,</span>
+                <span class="n">time_array</span><span class="o">=</span><span class="n">grid</span><span class="o">.</span><span class="n">time_profile</span><span class="p">,</span>
+                <span class="n">bus_vars</span><span class="o">=</span><span class="n">mip_vars</span><span class="o">.</span><span class="n">bus_vars</span><span class="p">,</span>
+                <span class="n">gen_data_t</span><span class="o">=</span><span class="n">nc</span><span class="o">.</span><span class="n">generator_data</span><span class="p">,</span>
+                <span class="n">gen_vars</span><span class="o">=</span><span class="n">mip_vars</span><span class="o">.</span><span class="n">gen_vars</span><span class="p">,</span>
+                <span class="n">prob</span><span class="o">=</span><span class="n">lp_model</span><span class="p">,</span>
+                <span class="n">ramp_constraints</span><span class="o">=</span><span class="n">ramp_constraints</span><span class="p">,</span>
+                <span class="n">consider_time_up_down</span><span class="o">=</span><span class="n">consider_time_up_down</span><span class="p">,</span>
+                <span class="n">area_spinning_reserve</span><span class="o">=</span><span class="n">area_spinning_reserve</span><span class="p">,</span>
+                <span class="n">quadratic_costs</span><span class="o">=</span><span class="n">quadratic_costs</span><span class="p">,</span>
+                <span class="n">skip_generation_limits</span><span class="o">=</span><span class="n">skip_generation_limits</span><span class="p">,</span>
+                <span class="n">use_glsk_as_cost</span><span class="o">=</span><span class="n">use_glsk_as_cost</span><span class="p">,</span>
+                <span class="n">logger</span><span class="o">=</span><span class="n">logger</span>
+            <span class="p">)</span>
+
+            <span class="n">f_obj</span> <span class="o">+=</span> <span class="n">add_linear_battery_formulation</span><span class="p">(</span>
+                <span class="n">t</span><span class="o">=</span><span class="n">local_t_idx</span><span class="p">,</span>
+                <span class="n">Sbase</span><span class="o">=</span><span class="n">nc</span><span class="o">.</span><span class="n">Sbase</span><span class="p">,</span>
+                <span class="n">time_array</span><span class="o">=</span><span class="n">grid</span><span class="o">.</span><span class="n">time_profile</span><span class="p">,</span>
+                <span class="n">bus_vars</span><span class="o">=</span><span class="n">mip_vars</span><span class="o">.</span><span class="n">bus_vars</span><span class="p">,</span>
+                <span class="n">batt_data_t</span><span class="o">=</span><span class="n">nc</span><span class="o">.</span><span class="n">battery_data</span><span class="p">,</span>
+                <span class="n">batt_vars</span><span class="o">=</span><span class="n">mip_vars</span><span class="o">.</span><span class="n">batt_vars</span><span class="p">,</span>
+                <span class="n">prob</span><span class="o">=</span><span class="n">lp_model</span><span class="p">,</span>
+                <span class="n">unit_commitment</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span>
+                <span class="n">ramp_constraints</span><span class="o">=</span><span class="n">ramp_constraints</span><span class="p">,</span>
+                <span class="n">skip_generation_limits</span><span class="o">=</span><span class="n">skip_generation_limits</span><span class="p">,</span>
+                <span class="n">generation_expansion_planning</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span>
+                <span class="n">energy_0</span><span class="o">=</span><span class="n">energy_0</span><span class="p">,</span>
+                <span class="n">global_t</span><span class="o">=</span><span class="n">global_t_idx</span>
+            <span class="p">)</span>
+
+            <span class="k">if</span> <span class="n">area_spinning_reserve</span><span class="p">:</span>
+                <span class="n">add_area_spinning_reserve_formulation</span><span class="p">(</span>
+                    <span class="n">local_t</span><span class="o">=</span><span class="n">local_t_idx</span><span class="p">,</span>
+                    <span class="n">Sbase</span><span class="o">=</span><span class="n">nc</span><span class="o">.</span><span class="n">Sbase</span><span class="p">,</span>
+                    <span class="n">gen_data_t</span><span class="o">=</span><span class="n">nc</span><span class="o">.</span><span class="n">generator_data</span><span class="p">,</span>
+                    <span class="n">gen_vars</span><span class="o">=</span><span class="n">mip_vars</span><span class="o">.</span><span class="n">gen_vars</span><span class="p">,</span>
+                    <span class="n">prob</span><span class="o">=</span><span class="n">lp_model</span><span class="p">,</span>
+                    <span class="n">area_generator_indices</span><span class="o">=</span><span class="n">area_generator_indices</span><span class="p">,</span>
+                    <span class="n">area_requirements_mw</span><span class="o">=</span><span class="n">area_spinning_reserve_requirements</span><span class="p">[</span><span class="n">local_t_idx</span><span class="p">,</span> <span class="p">:]</span>
+                <span class="p">)</span>
+
+        <span class="k">elif</span> <span class="n">dispatch_mode</span> <span class="o">==</span> <span class="n">OpfDispatchMode</span><span class="o">.</span><span class="n">GenerationExpansionPlanning</span><span class="p">:</span>
+            <span class="n">f_obj</span> <span class="o">+=</span> <span class="n">add_linear_generation_expansion_planning_formulation</span><span class="p">(</span>
+                <span class="n">local_t</span><span class="o">=</span><span class="n">local_t_idx</span><span class="p">,</span>
+                <span class="n">Sbase</span><span class="o">=</span><span class="n">nc</span><span class="o">.</span><span class="n">Sbase</span><span class="p">,</span>
+                <span class="n">time_array</span><span class="o">=</span><span class="n">grid</span><span class="o">.</span><span class="n">time_profile</span><span class="p">,</span>
+                <span class="n">bus_vars</span><span class="o">=</span><span class="n">mip_vars</span><span class="o">.</span><span class="n">bus_vars</span><span class="p">,</span>
+                <span class="n">gen_data_t</span><span class="o">=</span><span class="n">nc</span><span class="o">.</span><span class="n">generator_data</span><span class="p">,</span>
+                <span class="n">gen_vars</span><span class="o">=</span><span class="n">mip_vars</span><span class="o">.</span><span class="n">gen_vars</span><span class="p">,</span>
+                <span class="n">prob</span><span class="o">=</span><span class="n">lp_model</span><span class="p">,</span>
+                <span class="n">ramp_constraints</span><span class="o">=</span><span class="n">ramp_constraints</span><span class="p">,</span>
+                <span class="n">quadratic_costs</span><span class="o">=</span><span class="n">quadratic_costs</span><span class="p">,</span>
+                <span class="n">skip_generation_limits</span><span class="o">=</span><span class="n">skip_generation_limits</span><span class="p">,</span>
+                <span class="n">use_glsk_as_cost</span><span class="o">=</span><span class="n">use_glsk_as_cost</span><span class="p">,</span>
+                <span class="n">logger</span><span class="o">=</span><span class="n">logger</span>
+            <span class="p">)</span>
+
+            <span class="n">f_obj</span> <span class="o">+=</span> <span class="n">add_linear_battery_formulation</span><span class="p">(</span>
+                <span class="n">t</span><span class="o">=</span><span class="n">local_t_idx</span><span class="p">,</span>
+                <span class="n">Sbase</span><span class="o">=</span><span class="n">nc</span><span class="o">.</span><span class="n">Sbase</span><span class="p">,</span>
+                <span class="n">time_array</span><span class="o">=</span><span class="n">grid</span><span class="o">.</span><span class="n">time_profile</span><span class="p">,</span>
+                <span class="n">bus_vars</span><span class="o">=</span><span class="n">mip_vars</span><span class="o">.</span><span class="n">bus_vars</span><span class="p">,</span>
+                <span class="n">batt_data_t</span><span class="o">=</span><span class="n">nc</span><span class="o">.</span><span class="n">battery_data</span><span class="p">,</span>
+                <span class="n">batt_vars</span><span class="o">=</span><span class="n">mip_vars</span><span class="o">.</span><span class="n">batt_vars</span><span class="p">,</span>
+                <span class="n">prob</span><span class="o">=</span><span class="n">lp_model</span><span class="p">,</span>
+                <span class="n">unit_commitment</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span>
+                <span class="n">ramp_constraints</span><span class="o">=</span><span class="n">ramp_constraints</span><span class="p">,</span>
+                <span class="n">skip_generation_limits</span><span class="o">=</span><span class="n">skip_generation_limits</span><span class="p">,</span>
+                <span class="n">generation_expansion_planning</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
+                <span class="n">energy_0</span><span class="o">=</span><span class="n">energy_0</span><span class="p">,</span>
+                <span class="n">global_t</span><span class="o">=</span><span class="n">global_t_idx</span>
+            <span class="p">)</span>
+
+            <span class="k">if</span> <span class="n">area_spinning_reserve</span><span class="p">:</span>
+                <span class="n">add_area_spinning_reserve_formulation</span><span class="p">(</span>
+                    <span class="n">local_t</span><span class="o">=</span><span class="n">local_t_idx</span><span class="p">,</span>
+                    <span class="n">Sbase</span><span class="o">=</span><span class="n">nc</span><span class="o">.</span><span class="n">Sbase</span><span class="p">,</span>
+                    <span class="n">gen_data_t</span><span class="o">=</span><span class="n">nc</span><span class="o">.</span><span class="n">generator_data</span><span class="p">,</span>
+                    <span class="n">gen_vars</span><span class="o">=</span><span class="n">mip_vars</span><span class="o">.</span><span class="n">gen_vars</span><span class="p">,</span>
+                    <span class="n">prob</span><span class="o">=</span><span class="n">lp_model</span><span class="p">,</span>
+                    <span class="n">area_generator_indices</span><span class="o">=</span><span class="n">area_generator_indices</span><span class="p">,</span>
+                    <span class="n">area_requirements_mw</span><span class="o">=</span><span class="n">area_spinning_reserve_requirements</span><span class="p">[</span><span class="n">local_t_idx</span><span class="p">,</span> <span class="p">:]</span>
+                <span class="p">)</span>
+
+        <span class="k">elif</span> <span class="n">dispatch_mode</span> <span class="o">==</span> <span class="n">OpfDispatchMode</span><span class="o">.</span><span class="n">InterAreaRedispatch</span><span class="p">:</span>
+            <span class="n">f_obj</span> <span class="o">+=</span> <span class="n">add_linear_generation_redispatch_formulation</span><span class="p">(</span>
+                <span class="n">local_t</span><span class="o">=</span><span class="n">local_t_idx</span><span class="p">,</span>
+                <span class="n">Sbase</span><span class="o">=</span><span class="n">nc</span><span class="o">.</span><span class="n">Sbase</span><span class="p">,</span>
+                <span class="n">bus_vars</span><span class="o">=</span><span class="n">mip_vars</span><span class="o">.</span><span class="n">bus_vars</span><span class="p">,</span>
+                <span class="n">gen_data_t</span><span class="o">=</span><span class="n">nc</span><span class="o">.</span><span class="n">generator_data</span><span class="p">,</span>
+                <span class="n">gen_vars</span><span class="o">=</span><span class="n">mip_vars</span><span class="o">.</span><span class="n">gen_vars</span><span class="p">,</span>
+                <span class="n">prob</span><span class="o">=</span><span class="n">lp_model</span><span class="p">,</span>
+                <span class="n">inter_aggregation_info</span><span class="o">=</span><span class="n">inter_aggregation_info</span><span class="p">,</span>
+                <span class="n">quadratic_costs</span><span class="o">=</span><span class="n">quadratic_costs</span><span class="p">,</span>
+                <span class="n">skip_generation_limits</span><span class="o">=</span><span class="n">skip_generation_limits</span><span class="p">,</span>
+                <span class="n">use_glsk_as_cost</span><span class="o">=</span><span class="n">use_glsk_as_cost</span><span class="p">,</span>
+                <span class="n">logger</span><span class="o">=</span><span class="n">logger</span>
+            <span class="p">)</span>
+
+            <span class="n">f_obj</span> <span class="o">+=</span> <span class="n">add_linear_battery_formulation</span><span class="p">(</span>
+                <span class="n">t</span><span class="o">=</span><span class="n">local_t_idx</span><span class="p">,</span>
+                <span class="n">Sbase</span><span class="o">=</span><span class="n">nc</span><span class="o">.</span><span class="n">Sbase</span><span class="p">,</span>
+                <span class="n">time_array</span><span class="o">=</span><span class="n">grid</span><span class="o">.</span><span class="n">time_profile</span><span class="p">,</span>
+                <span class="n">bus_vars</span><span class="o">=</span><span class="n">mip_vars</span><span class="o">.</span><span class="n">bus_vars</span><span class="p">,</span>
+                <span class="n">batt_data_t</span><span class="o">=</span><span class="n">nc</span><span class="o">.</span><span class="n">battery_data</span><span class="p">,</span>
+                <span class="n">batt_vars</span><span class="o">=</span><span class="n">mip_vars</span><span class="o">.</span><span class="n">batt_vars</span><span class="p">,</span>
+                <span class="n">prob</span><span class="o">=</span><span class="n">lp_model</span><span class="p">,</span>
+                <span class="n">unit_commitment</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span>
+                <span class="n">ramp_constraints</span><span class="o">=</span><span class="n">ramp_constraints</span><span class="p">,</span>
+                <span class="n">skip_generation_limits</span><span class="o">=</span><span class="n">skip_generation_limits</span><span class="p">,</span>
+                <span class="n">generation_expansion_planning</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span>
+                <span class="n">energy_0</span><span class="o">=</span><span class="n">energy_0</span><span class="p">,</span>
+                <span class="n">global_t</span><span class="o">=</span><span class="n">global_t_idx</span>
+            <span class="p">)</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;dispatch mode not supported </span><span class="si">{</span><span class="n">dispatch_mode</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+
+        <span class="n">add_facility_battery_constraints</span><span class="p">(</span><span class="n">t</span><span class="o">=</span><span class="n">local_t_idx</span><span class="p">,</span>
+                                         <span class="n">global_t</span><span class="o">=</span><span class="n">global_t_idx</span><span class="p">,</span>
+                                         <span class="n">scn_idx</span><span class="o">=</span><span class="n">scn_idx</span><span class="p">,</span>
+                                         <span class="n">facility_groups</span><span class="o">=</span><span class="n">facility_groups</span><span class="p">,</span>
+                                         <span class="n">nc</span><span class="o">=</span><span class="n">nc</span><span class="p">,</span>
+                                         <span class="n">mip_vars</span><span class="o">=</span><span class="n">mip_vars</span><span class="p">,</span>
+                                         <span class="n">prob</span><span class="o">=</span><span class="n">lp_model</span><span class="p">,</span>
+                                         <span class="n">skip_generation_limits</span><span class="o">=</span><span class="n">skip_generation_limits</span><span class="p">)</span>
+
+        <span class="c1"># formulate nodal capacity -------------------------------------------------------------------------------------</span>
+        <span class="k">if</span> <span class="n">dispatch_mode</span> <span class="o">==</span> <span class="n">OpfDispatchMode</span><span class="o">.</span><span class="n">NodalCapacity</span><span class="p">:</span>
+            <span class="n">f_obj</span> <span class="o">+=</span> <span class="n">add_nodal_capacity_formulation</span><span class="p">(</span>
+                <span class="n">t</span><span class="o">=</span><span class="n">local_t_idx</span><span class="p">,</span>
+                <span class="n">nodal_capacity_vars</span><span class="o">=</span><span class="n">mip_vars</span><span class="o">.</span><span class="n">nodal_capacity_vars</span><span class="p">,</span>
+                <span class="n">nodal_capacity_sign</span><span class="o">=</span><span class="n">nodal_capacity_sign</span><span class="p">,</span>
+                <span class="n">capacity_nodes_idx</span><span class="o">=</span><span class="n">capacity_nodes_idx</span><span class="p">,</span>
+                <span class="n">prob</span><span class="o">=</span><span class="n">lp_model</span>
+            <span class="p">)</span>
+
+        <span class="c1"># add emissions ------------------------------------------------------------------------------------------------</span>
+        <span class="k">if</span> <span class="n">gen_emissions_rates_matrix</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="o">&gt;</span> <span class="mi">0</span><span class="p">:</span>
+            <span class="c1"># amount of emissions per gas</span>
+            <span class="n">emissions</span> <span class="o">=</span> <span class="n">lpDot</span><span class="p">(</span><span class="n">gen_emissions_rates_matrix</span><span class="p">,</span> <span class="n">mip_vars</span><span class="o">.</span><span class="n">gen_vars</span><span class="o">.</span><span class="n">p</span><span class="p">[</span><span class="n">local_t_idx</span><span class="p">,</span> <span class="p">:])</span>
+
+            <span class="n">f_obj</span> <span class="o">+=</span> <span class="n">lp_model</span><span class="o">.</span><span class="n">sum</span><span class="p">(</span><span class="n">emissions</span><span class="p">)</span>
+
+        <span class="c1"># add fuels ----------------------------------------------------------------------------------------------------</span>
+        <span class="k">if</span> <span class="n">gen_fuel_rates_matrix</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="o">&gt;</span> <span class="mi">0</span><span class="p">:</span>
+            <span class="c1"># amount of fuels</span>
+            <span class="n">fuels_amount</span> <span class="o">=</span> <span class="n">lpDot</span><span class="p">(</span><span class="n">gen_fuel_rates_matrix</span><span class="p">,</span> <span class="n">mip_vars</span><span class="o">.</span><span class="n">gen_vars</span><span class="o">.</span><span class="n">p</span><span class="p">[</span><span class="n">local_t_idx</span><span class="p">,</span> <span class="p">:])</span>
+
+            <span class="n">f_obj</span> <span class="o">+=</span> <span class="n">lp_model</span><span class="o">.</span><span class="n">sum</span><span class="p">(</span><span class="n">fuels_amount</span><span class="p">)</span>
+
+        <span class="c1"># --------------------------------------------------------------------------------------------------------------</span>
+        <span class="c1"># if no zonal grouping, all the grid is considered...</span>
+        <span class="k">if</span> <span class="n">zonal_grouping</span> <span class="o">==</span> <span class="n">ZonalGrouping</span><span class="o">.</span><span class="n">NoGrouping</span><span class="p">:</span>
+
+            <span class="c1"># formulate hvdc -------------------------------------------------------------------------------------------</span>
+            <span class="n">f_obj</span> <span class="o">+=</span> <span class="n">add_linear_hvdc_formulation</span><span class="p">(</span>
+                <span class="n">t</span><span class="o">=</span><span class="n">local_t_idx</span><span class="p">,</span>
+                <span class="n">Sbase</span><span class="o">=</span><span class="n">nc</span><span class="o">.</span><span class="n">Sbase</span><span class="p">,</span>
+                <span class="n">hvdc_data_t</span><span class="o">=</span><span class="n">nc</span><span class="o">.</span><span class="n">hvdc_data</span><span class="p">,</span>
+                <span class="n">hvdc_vars</span><span class="o">=</span><span class="n">mip_vars</span><span class="o">.</span><span class="n">hvdc_vars</span><span class="p">,</span>
+                <span class="n">bus_vars</span><span class="o">=</span><span class="n">mip_vars</span><span class="o">.</span><span class="n">bus_vars</span><span class="p">,</span>
+                <span class="n">prob</span><span class="o">=</span><span class="n">lp_model</span><span class="p">,</span>
+                <span class="n">logger</span><span class="o">=</span><span class="n">logger</span>
+            <span class="p">)</span>
+
+            <span class="c1"># formulate vsc --------------------------------------------------------------------------------------------</span>
+            <span class="n">f_obj</span> <span class="o">+=</span> <span class="n">add_linear_vsc_formulation</span><span class="p">(</span>
+                <span class="n">t</span><span class="o">=</span><span class="n">local_t_idx</span><span class="p">,</span>
+                <span class="n">Sbase</span><span class="o">=</span><span class="n">nc</span><span class="o">.</span><span class="n">Sbase</span><span class="p">,</span>
+                <span class="n">vsc_data_t</span><span class="o">=</span><span class="n">nc</span><span class="o">.</span><span class="n">converter_data</span><span class="p">,</span>
+                <span class="n">vsc_vars</span><span class="o">=</span><span class="n">mip_vars</span><span class="o">.</span><span class="n">vsc_vars</span><span class="p">,</span>
+                <span class="n">bus_vars</span><span class="o">=</span><span class="n">mip_vars</span><span class="o">.</span><span class="n">bus_vars</span><span class="p">,</span>
+                <span class="n">prob</span><span class="o">=</span><span class="n">lp_model</span><span class="p">,</span>
+                <span class="n">logger</span><span class="o">=</span><span class="n">logger</span>
+            <span class="p">)</span>
+
+            <span class="c1"># formulate branches ---------------------------------------------------------------------------------------</span>
+            <span class="n">f_obj</span> <span class="o">+=</span> <span class="n">add_linear_branches_formulation</span><span class="p">(</span>
+                <span class="n">t</span><span class="o">=</span><span class="n">local_t_idx</span><span class="p">,</span>
+                <span class="n">Sbase</span><span class="o">=</span><span class="n">nc</span><span class="o">.</span><span class="n">Sbase</span><span class="p">,</span>
+                <span class="n">bus_data_t</span><span class="o">=</span><span class="n">nc</span><span class="o">.</span><span class="n">bus_data</span><span class="p">,</span>
+                <span class="n">branch_data_t</span><span class="o">=</span><span class="n">nc</span><span class="o">.</span><span class="n">passive_branch_data</span><span class="p">,</span>
+                <span class="n">ctrl_branch_data_t</span><span class="o">=</span><span class="n">nc</span><span class="o">.</span><span class="n">active_branch_data</span><span class="p">,</span>
+                <span class="n">branch_vars</span><span class="o">=</span><span class="n">mip_vars</span><span class="o">.</span><span class="n">branch_vars</span><span class="p">,</span>
+                <span class="n">bus_vars</span><span class="o">=</span><span class="n">mip_vars</span><span class="o">.</span><span class="n">bus_vars</span><span class="p">,</span>
+                <span class="n">prob</span><span class="o">=</span><span class="n">lp_model</span><span class="p">,</span>
+                <span class="n">inf</span><span class="o">=</span><span class="mf">1e20</span><span class="p">,</span>
+                <span class="n">add_losses_approximation</span><span class="o">=</span><span class="n">add_losses_approximation</span><span class="p">,</span>
+                <span class="n">consider_branch_angle_limits</span><span class="o">=</span><span class="n">consider_branch_angle_limits</span><span class="p">,</span>
+            <span class="p">)</span>
+
+            <span class="c1"># formulate nodes ------------------------------------------------------------------------------------------</span>
+
+            <span class="n">add_linear_node_balance</span><span class="p">(</span>
+                <span class="n">t_idx</span><span class="o">=</span><span class="n">local_t_idx</span><span class="p">,</span>
+                <span class="n">vd</span><span class="o">=</span><span class="n">indices</span><span class="o">.</span><span class="n">vd</span><span class="p">,</span>
+                <span class="n">bus_data</span><span class="o">=</span><span class="n">nc</span><span class="o">.</span><span class="n">bus_data</span><span class="p">,</span>
+                <span class="n">bus_vars</span><span class="o">=</span><span class="n">mip_vars</span><span class="o">.</span><span class="n">bus_vars</span><span class="p">,</span>
+                <span class="n">nodal_capacity_vars</span><span class="o">=</span><span class="n">mip_vars</span><span class="o">.</span><span class="n">nodal_capacity_vars</span><span class="p">,</span>
+                <span class="n">nodal_capacity_sign</span><span class="o">=</span><span class="n">nodal_capacity_sign</span><span class="p">,</span>
+                <span class="n">capacity_nodes_idx</span><span class="o">=</span><span class="n">capacity_nodes_idx</span><span class="p">,</span>
+                <span class="n">prob</span><span class="o">=</span><span class="n">lp_model</span><span class="p">,</span>
+                <span class="n">logger</span><span class="o">=</span><span class="n">logger</span>
+            <span class="p">)</span>
+
+            <span class="c1"># add branch contingencies ---------------------------------------------------------------------------------</span>
+            <span class="k">if</span> <span class="n">consider_contingencies</span><span class="p">:</span>
+
+                <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">contingency_groups_used</span><span class="p">)</span> <span class="o">&gt;</span> <span class="mi">0</span><span class="p">:</span>
+                    <span class="c1"># The contingencies&#39; formulation uses the total nodal injection stored in bus_vars,</span>
+                    <span class="c1"># hence, this step goes before the add_linear_node_balance function</span>
+
+                    <span class="c1"># compute the PTDF and LODF</span>
+                    <span class="n">ls</span> <span class="o">=</span> <span class="n">LinearAnalysis</span><span class="p">(</span><span class="n">nc</span><span class="o">=</span><span class="n">nc</span><span class="p">,</span>
+                                        <span class="n">distributed_slack</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span>
+                                        <span class="n">correct_values</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+
+                    <span class="c1"># Compute the more generalistic contingency structures</span>
+                    <span class="n">mctg</span> <span class="o">=</span> <span class="n">LinearMultiContingencies</span><span class="p">(</span><span class="n">grid</span><span class="o">=</span><span class="n">grid</span><span class="p">,</span>
+                                                    <span class="n">contingency_groups_used</span><span class="o">=</span><span class="n">contingency_groups_used</span><span class="p">)</span>
+
+                    <span class="n">mctg</span><span class="o">.</span><span class="n">compute</span><span class="p">(</span><span class="n">lin</span><span class="o">=</span><span class="n">ls</span><span class="p">,</span>
+                                 <span class="n">ptdf_threshold</span><span class="o">=</span><span class="n">lodf_threshold</span><span class="p">,</span>
+                                 <span class="n">lodf_threshold</span><span class="o">=</span><span class="n">lodf_threshold</span><span class="p">)</span>
+
+                    <span class="c1"># formulate the contingencies</span>
+                    <span class="n">f_obj</span> <span class="o">+=</span> <span class="n">add_linear_branches_contingencies_formulation</span><span class="p">(</span>
+                        <span class="n">t_idx</span><span class="o">=</span><span class="n">local_t_idx</span><span class="p">,</span>
+                        <span class="n">Sbase</span><span class="o">=</span><span class="n">nc</span><span class="o">.</span><span class="n">Sbase</span><span class="p">,</span>
+                        <span class="n">branch_data_t</span><span class="o">=</span><span class="n">nc</span><span class="o">.</span><span class="n">passive_branch_data</span><span class="p">,</span>
+                        <span class="n">branch_vars</span><span class="o">=</span><span class="n">mip_vars</span><span class="o">.</span><span class="n">branch_vars</span><span class="p">,</span>
+                        <span class="n">hvdc_vars</span><span class="o">=</span><span class="n">mip_vars</span><span class="o">.</span><span class="n">hvdc_vars</span><span class="p">,</span>
+                        <span class="n">vsc_vars</span><span class="o">=</span><span class="n">mip_vars</span><span class="o">.</span><span class="n">vsc_vars</span><span class="p">,</span>
+                        <span class="n">bus_vars</span><span class="o">=</span><span class="n">mip_vars</span><span class="o">.</span><span class="n">bus_vars</span><span class="p">,</span>
+                        <span class="n">prob</span><span class="o">=</span><span class="n">lp_model</span><span class="p">,</span>
+                        <span class="n">linear_multi_contingencies</span><span class="o">=</span><span class="n">mctg</span>
+                    <span class="p">)</span>
+                <span class="k">else</span><span class="p">:</span>
+                    <span class="n">logger</span><span class="o">.</span><span class="n">add_warning</span><span class="p">(</span><span class="n">msg</span><span class="o">=</span><span class="s2">&quot;Contingencies enabled, but no contingency groups provided&quot;</span><span class="p">)</span>
+
+            <span class="c1"># add inter area branch flow maximization ------------------------------------------------------------------</span>
+            <span class="k">if</span> <span class="n">dispatch_mode</span> <span class="o">==</span> <span class="n">OpfDispatchMode</span><span class="o">.</span><span class="n">InterAreaRedispatch</span><span class="p">:</span>
+
+                <span class="c1"># maximize the power at the from buses</span>
+                <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="n">inter_aggregation_info</span><span class="o">.</span><span class="n">idx_bus_from</span><span class="p">:</span>
+                    <span class="n">f_obj</span> <span class="o">+=</span> <span class="o">-</span> <span class="n">mip_vars</span><span class="o">.</span><span class="n">bus_vars</span><span class="o">.</span><span class="n">Pgen</span><span class="p">[</span><span class="n">local_t_idx</span><span class="p">,</span> <span class="n">i</span><span class="p">]</span>
+
+                <span class="c1"># minimize the power at the to buses</span>
+                <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="n">inter_aggregation_info</span><span class="o">.</span><span class="n">idx_bus_to</span><span class="p">:</span>
+                    <span class="n">f_obj</span> <span class="o">+=</span> <span class="n">mip_vars</span><span class="o">.</span><span class="n">bus_vars</span><span class="o">.</span><span class="n">Pgen</span><span class="p">[</span><span class="n">local_t_idx</span><span class="p">,</span> <span class="n">i</span><span class="p">]</span>
+
+                <span class="k">for</span> <span class="n">k</span><span class="p">,</span> <span class="n">branch</span><span class="p">,</span> <span class="n">sense</span> <span class="ow">in</span> <span class="n">inter_area_branches</span><span class="p">:</span>
+                    <span class="c1"># we want to maximize, hence the minus sign</span>
+                    <span class="n">f_obj</span> <span class="o">+=</span> <span class="n">mip_vars</span><span class="o">.</span><span class="n">branch_vars</span><span class="o">.</span><span class="n">flows</span><span class="p">[</span><span class="n">local_t_idx</span><span class="p">,</span> <span class="n">k</span><span class="p">]</span> <span class="o">*</span> <span class="p">(</span><span class="o">-</span> <span class="n">sense</span><span class="p">)</span>
+
+                <span class="k">for</span> <span class="n">k</span><span class="p">,</span> <span class="n">branch</span><span class="p">,</span> <span class="n">sense</span> <span class="ow">in</span> <span class="n">inter_area_hvdc</span><span class="p">:</span>
+                    <span class="c1"># we want to maximize, hence the minus sign</span>
+                    <span class="n">f_obj</span> <span class="o">+=</span> <span class="n">mip_vars</span><span class="o">.</span><span class="n">hvdc_vars</span><span class="o">.</span><span class="n">flows</span><span class="p">[</span><span class="n">local_t_idx</span><span class="p">,</span> <span class="n">k</span><span class="p">]</span> <span class="o">*</span> <span class="p">(</span><span class="o">-</span> <span class="n">sense</span><span class="p">)</span>
+
+            <span class="c1"># add hydro side -------------------------------------------------------------------------------------------</span>
+            <span class="k">if</span> <span class="n">local_t_idx</span> <span class="o">==</span> <span class="mi">0</span> <span class="ow">and</span> <span class="n">fluid_level_0</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+                <span class="c1"># declare the initial level of the fluid nodes</span>
+                <span class="n">fluid_level_0</span> <span class="o">=</span> <span class="n">nc</span><span class="o">.</span><span class="n">fluid_node_data</span><span class="o">.</span><span class="n">initial_level</span>
+
+            <span class="k">if</span> <span class="n">n_fluid_node</span> <span class="o">&gt;</span> <span class="mi">0</span><span class="p">:</span>
+                <span class="n">f_obj</span> <span class="o">+=</span> <span class="n">add_hydro_formulation</span><span class="p">(</span><span class="n">t</span><span class="o">=</span><span class="n">local_t_idx</span><span class="p">,</span>
+                                               <span class="n">time_global_tidx</span><span class="o">=</span><span class="n">global_t_idx</span><span class="p">,</span>
+                                               <span class="n">time_array</span><span class="o">=</span><span class="n">grid</span><span class="o">.</span><span class="n">time_profile</span><span class="p">,</span>
+                                               <span class="n">Sbase</span><span class="o">=</span><span class="n">nc</span><span class="o">.</span><span class="n">Sbase</span><span class="p">,</span>
+                                               <span class="n">node_vars</span><span class="o">=</span><span class="n">mip_vars</span><span class="o">.</span><span class="n">fluid_node_vars</span><span class="p">,</span>
+                                               <span class="n">path_vars</span><span class="o">=</span><span class="n">mip_vars</span><span class="o">.</span><span class="n">fluid_path_vars</span><span class="p">,</span>
+                                               <span class="n">inj_vars</span><span class="o">=</span><span class="n">mip_vars</span><span class="o">.</span><span class="n">fluid_inject_vars</span><span class="p">,</span>
+                                               <span class="n">node_data</span><span class="o">=</span><span class="n">nc</span><span class="o">.</span><span class="n">fluid_node_data</span><span class="p">,</span>
+                                               <span class="n">path_data</span><span class="o">=</span><span class="n">nc</span><span class="o">.</span><span class="n">fluid_path_data</span><span class="p">,</span>
+                                               <span class="n">turbine_data</span><span class="o">=</span><span class="n">nc</span><span class="o">.</span><span class="n">fluid_turbine_data</span><span class="p">,</span>
+                                               <span class="n">pump_data</span><span class="o">=</span><span class="n">nc</span><span class="o">.</span><span class="n">fluid_pump_data</span><span class="p">,</span>
+                                               <span class="n">p2x_data</span><span class="o">=</span><span class="n">nc</span><span class="o">.</span><span class="n">fluid_p2x_data</span><span class="p">,</span>
+                                               <span class="n">generator_data</span><span class="o">=</span><span class="n">nc</span><span class="o">.</span><span class="n">generator_data</span><span class="p">,</span>
+                                               <span class="n">generator_vars</span><span class="o">=</span><span class="n">mip_vars</span><span class="o">.</span><span class="n">gen_vars</span><span class="p">,</span>
+                                               <span class="n">fluid_level_0</span><span class="o">=</span><span class="n">fluid_level_0</span><span class="p">,</span>
+                                               <span class="n">prob</span><span class="o">=</span><span class="n">lp_model</span><span class="p">,</span>
+                                               <span class="n">logger</span><span class="o">=</span><span class="n">logger</span><span class="p">,</span>
+                                               <span class="n">path_delay_steps</span><span class="o">=</span><span class="n">path_delay_steps</span><span class="p">,</span>
+                                               <span class="n">delayed_path_flows_0</span><span class="o">=</span><span class="n">delayed_path_flows_0</span><span class="p">,</span>
+                                               <span class="n">fluid_volume_scale_m3</span><span class="o">=</span><span class="n">fluid_volume_scale_m3</span><span class="p">)</span>
+
+        <span class="k">elif</span> <span class="n">zonal_grouping</span> <span class="o">==</span> <span class="n">ZonalGrouping</span><span class="o">.</span><span class="n">All</span><span class="p">:</span>
+            <span class="c1"># this is the copper plate approach</span>
+            <span class="n">add_copper_plate_balance</span><span class="p">(</span>
+                <span class="n">t_idx</span><span class="o">=</span><span class="n">local_t_idx</span><span class="p">,</span>
+                <span class="n">bus_vars</span><span class="o">=</span><span class="n">mip_vars</span><span class="o">.</span><span class="n">bus_vars</span><span class="p">,</span>
+                <span class="n">prob</span><span class="o">=</span><span class="n">lp_model</span><span class="p">,</span>
+            <span class="p">)</span>
+
+            <span class="c1"># add hydro side in copper-plate mode as well</span>
+            <span class="k">if</span> <span class="n">local_t_idx</span> <span class="o">==</span> <span class="mi">0</span> <span class="ow">and</span> <span class="n">fluid_level_0</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+                <span class="n">fluid_level_0</span> <span class="o">=</span> <span class="n">nc</span><span class="o">.</span><span class="n">fluid_node_data</span><span class="o">.</span><span class="n">initial_level</span>
+            <span class="k">else</span><span class="p">:</span>
+                <span class="k">pass</span>
+
+            <span class="k">if</span> <span class="n">n_fluid_node</span> <span class="o">&gt;</span> <span class="mi">0</span><span class="p">:</span>
+                <span class="n">f_obj</span> <span class="o">+=</span> <span class="n">add_hydro_formulation</span><span class="p">(</span><span class="n">t</span><span class="o">=</span><span class="n">local_t_idx</span><span class="p">,</span>
+                                               <span class="n">time_global_tidx</span><span class="o">=</span><span class="n">global_t_idx</span><span class="p">,</span>
+                                               <span class="n">time_array</span><span class="o">=</span><span class="n">grid</span><span class="o">.</span><span class="n">time_profile</span><span class="p">,</span>
+                                               <span class="n">Sbase</span><span class="o">=</span><span class="n">nc</span><span class="o">.</span><span class="n">Sbase</span><span class="p">,</span>
+                                               <span class="n">node_vars</span><span class="o">=</span><span class="n">mip_vars</span><span class="o">.</span><span class="n">fluid_node_vars</span><span class="p">,</span>
+                                               <span class="n">path_vars</span><span class="o">=</span><span class="n">mip_vars</span><span class="o">.</span><span class="n">fluid_path_vars</span><span class="p">,</span>
+                                               <span class="n">inj_vars</span><span class="o">=</span><span class="n">mip_vars</span><span class="o">.</span><span class="n">fluid_inject_vars</span><span class="p">,</span>
+                                               <span class="n">node_data</span><span class="o">=</span><span class="n">nc</span><span class="o">.</span><span class="n">fluid_node_data</span><span class="p">,</span>
+                                               <span class="n">path_data</span><span class="o">=</span><span class="n">nc</span><span class="o">.</span><span class="n">fluid_path_data</span><span class="p">,</span>
+                                               <span class="n">turbine_data</span><span class="o">=</span><span class="n">nc</span><span class="o">.</span><span class="n">fluid_turbine_data</span><span class="p">,</span>
+                                               <span class="n">pump_data</span><span class="o">=</span><span class="n">nc</span><span class="o">.</span><span class="n">fluid_pump_data</span><span class="p">,</span>
+                                               <span class="n">p2x_data</span><span class="o">=</span><span class="n">nc</span><span class="o">.</span><span class="n">fluid_p2x_data</span><span class="p">,</span>
+                                               <span class="n">generator_data</span><span class="o">=</span><span class="n">nc</span><span class="o">.</span><span class="n">generator_data</span><span class="p">,</span>
+                                               <span class="n">generator_vars</span><span class="o">=</span><span class="n">mip_vars</span><span class="o">.</span><span class="n">gen_vars</span><span class="p">,</span>
+                                               <span class="n">fluid_level_0</span><span class="o">=</span><span class="n">fluid_level_0</span><span class="p">,</span>
+                                               <span class="n">prob</span><span class="o">=</span><span class="n">lp_model</span><span class="p">,</span>
+                                               <span class="n">logger</span><span class="o">=</span><span class="n">logger</span><span class="p">,</span>
+                                               <span class="n">path_delay_steps</span><span class="o">=</span><span class="n">path_delay_steps</span><span class="p">,</span>
+                                               <span class="n">delayed_path_flows_0</span><span class="o">=</span><span class="n">delayed_path_flows_0</span><span class="p">,</span>
+                                               <span class="n">fluid_volume_scale_m3</span><span class="o">=</span><span class="n">fluid_volume_scale_m3</span><span class="p">)</span>
+            <span class="k">else</span><span class="p">:</span>
+                <span class="k">pass</span>
+
+        <span class="k">else</span><span class="p">:</span>
+            <span class="c1"># Detachable zonal market grouping: collapse intra-zone lines, keep inter-zone corridors.</span>
+            <span class="k">if</span> <span class="n">zonal_mapping</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+                <span class="n">f_obj</span> <span class="o">+=</span> <span class="n">add_zonal_grouping_formulation</span><span class="p">(</span>
+                    <span class="n">t_idx</span><span class="o">=</span><span class="n">local_t_idx</span><span class="p">,</span>
+                    <span class="n">Sbase</span><span class="o">=</span><span class="n">nc</span><span class="o">.</span><span class="n">Sbase</span><span class="p">,</span>
+                    <span class="n">zonal_mapping</span><span class="o">=</span><span class="n">zonal_mapping</span><span class="p">,</span>
+                    <span class="n">bus_data_t</span><span class="o">=</span><span class="n">nc</span><span class="o">.</span><span class="n">bus_data</span><span class="p">,</span>
+                    <span class="n">branch_data_t</span><span class="o">=</span><span class="n">nc</span><span class="o">.</span><span class="n">passive_branch_data</span><span class="p">,</span>
+                    <span class="n">hvdc_data_t</span><span class="o">=</span><span class="n">nc</span><span class="o">.</span><span class="n">hvdc_data</span><span class="p">,</span>
+                    <span class="n">converter_data_t</span><span class="o">=</span><span class="n">nc</span><span class="o">.</span><span class="n">converter_data</span><span class="p">,</span>
+                    <span class="n">bus_vars</span><span class="o">=</span><span class="n">mip_vars</span><span class="o">.</span><span class="n">bus_vars</span><span class="p">,</span>
+                    <span class="n">branch_vars</span><span class="o">=</span><span class="n">mip_vars</span><span class="o">.</span><span class="n">branch_vars</span><span class="p">,</span>
+                    <span class="n">hvdc_vars</span><span class="o">=</span><span class="n">mip_vars</span><span class="o">.</span><span class="n">hvdc_vars</span><span class="p">,</span>
+                    <span class="n">vsc_vars</span><span class="o">=</span><span class="n">mip_vars</span><span class="o">.</span><span class="n">vsc_vars</span><span class="p">,</span>
+                    <span class="n">nodal_capacity_vars</span><span class="o">=</span><span class="n">mip_vars</span><span class="o">.</span><span class="n">nodal_capacity_vars</span><span class="p">,</span>
+                    <span class="n">nodal_capacity_sign</span><span class="o">=</span><span class="n">nodal_capacity_sign</span><span class="p">,</span>
+                    <span class="n">capacity_nodes_idx</span><span class="o">=</span><span class="n">capacity_nodes_idx</span><span class="p">,</span>
+                    <span class="n">prob</span><span class="o">=</span><span class="n">lp_model</span><span class="p">,</span>
+                    <span class="n">logger</span><span class="o">=</span><span class="n">logger</span><span class="p">,</span>
+                    <span class="n">inf</span><span class="o">=</span><span class="mf">1e20</span><span class="p">,</span>
+                <span class="p">)</span>
+            <span class="k">else</span><span class="p">:</span>
+                <span class="k">pass</span>
+
+            <span class="k">if</span> <span class="n">local_t_idx</span> <span class="o">==</span> <span class="mi">0</span> <span class="ow">and</span> <span class="n">fluid_level_0</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+                <span class="n">fluid_level_0</span> <span class="o">=</span> <span class="n">nc</span><span class="o">.</span><span class="n">fluid_node_data</span><span class="o">.</span><span class="n">initial_level</span>
+            <span class="k">else</span><span class="p">:</span>
+                <span class="k">pass</span>
+
+            <span class="k">if</span> <span class="n">n_fluid_node</span> <span class="o">&gt;</span> <span class="mi">0</span><span class="p">:</span>
+                <span class="n">f_obj</span> <span class="o">+=</span> <span class="n">add_hydro_formulation</span><span class="p">(</span><span class="n">t</span><span class="o">=</span><span class="n">local_t_idx</span><span class="p">,</span>
+                                               <span class="n">time_global_tidx</span><span class="o">=</span><span class="n">global_t_idx</span><span class="p">,</span>
+                                               <span class="n">time_array</span><span class="o">=</span><span class="n">grid</span><span class="o">.</span><span class="n">time_profile</span><span class="p">,</span>
+                                               <span class="n">Sbase</span><span class="o">=</span><span class="n">nc</span><span class="o">.</span><span class="n">Sbase</span><span class="p">,</span>
+                                               <span class="n">node_vars</span><span class="o">=</span><span class="n">mip_vars</span><span class="o">.</span><span class="n">fluid_node_vars</span><span class="p">,</span>
+                                               <span class="n">path_vars</span><span class="o">=</span><span class="n">mip_vars</span><span class="o">.</span><span class="n">fluid_path_vars</span><span class="p">,</span>
+                                               <span class="n">inj_vars</span><span class="o">=</span><span class="n">mip_vars</span><span class="o">.</span><span class="n">fluid_inject_vars</span><span class="p">,</span>
+                                               <span class="n">node_data</span><span class="o">=</span><span class="n">nc</span><span class="o">.</span><span class="n">fluid_node_data</span><span class="p">,</span>
+                                               <span class="n">path_data</span><span class="o">=</span><span class="n">nc</span><span class="o">.</span><span class="n">fluid_path_data</span><span class="p">,</span>
+                                               <span class="n">turbine_data</span><span class="o">=</span><span class="n">nc</span><span class="o">.</span><span class="n">fluid_turbine_data</span><span class="p">,</span>
+                                               <span class="n">pump_data</span><span class="o">=</span><span class="n">nc</span><span class="o">.</span><span class="n">fluid_pump_data</span><span class="p">,</span>
+                                               <span class="n">p2x_data</span><span class="o">=</span><span class="n">nc</span><span class="o">.</span><span class="n">fluid_p2x_data</span><span class="p">,</span>
+                                               <span class="n">generator_data</span><span class="o">=</span><span class="n">nc</span><span class="o">.</span><span class="n">generator_data</span><span class="p">,</span>
+                                               <span class="n">generator_vars</span><span class="o">=</span><span class="n">mip_vars</span><span class="o">.</span><span class="n">gen_vars</span><span class="p">,</span>
+                                               <span class="n">fluid_level_0</span><span class="o">=</span><span class="n">fluid_level_0</span><span class="p">,</span>
+                                               <span class="n">prob</span><span class="o">=</span><span class="n">lp_model</span><span class="p">,</span>
+                                               <span class="n">logger</span><span class="o">=</span><span class="n">logger</span><span class="p">,</span>
+                                               <span class="n">path_delay_steps</span><span class="o">=</span><span class="n">path_delay_steps</span><span class="p">,</span>
+                                               <span class="n">delayed_path_flows_0</span><span class="o">=</span><span class="n">delayed_path_flows_0</span><span class="p">,</span>
+                                               <span class="n">fluid_volume_scale_m3</span><span class="o">=</span><span class="n">fluid_volume_scale_m3</span><span class="p">)</span>
+            <span class="k">else</span><span class="p">:</span>
+                <span class="k">pass</span>
+
+        <span class="c1"># Co-optimize ancillary services (reserves) if enabled.</span>
+        <span class="k">if</span> <span class="n">consider_ancillary_services</span> <span class="ow">and</span> <span class="n">n_as</span> <span class="o">&gt;</span> <span class="mi">0</span><span class="p">:</span>
+            <span class="n">f_obj</span> <span class="o">+=</span> <span class="n">add_ancillary_services_formulation</span><span class="p">(</span>
+                <span class="n">local_t</span><span class="o">=</span><span class="n">local_t_idx</span><span class="p">,</span>
+                <span class="n">global_t</span><span class="o">=</span><span class="n">global_t_idx</span><span class="p">,</span>
+                <span class="n">scn_idx</span><span class="o">=</span><span class="n">scn_idx</span><span class="p">,</span>
+                <span class="n">Sbase</span><span class="o">=</span><span class="n">nc</span><span class="o">.</span><span class="n">Sbase</span><span class="p">,</span>
+                <span class="n">grid</span><span class="o">=</span><span class="n">grid</span><span class="p">,</span>
+                <span class="n">gen_data_t</span><span class="o">=</span><span class="n">nc</span><span class="o">.</span><span class="n">generator_data</span><span class="p">,</span>
+                <span class="n">batt_data_t</span><span class="o">=</span><span class="n">nc</span><span class="o">.</span><span class="n">battery_data</span><span class="p">,</span>
+                <span class="n">gen_vars</span><span class="o">=</span><span class="n">mip_vars</span><span class="o">.</span><span class="n">gen_vars</span><span class="p">,</span>
+                <span class="n">batt_vars</span><span class="o">=</span><span class="n">mip_vars</span><span class="o">.</span><span class="n">batt_vars</span><span class="p">,</span>
+                <span class="n">as_vars</span><span class="o">=</span><span class="n">mip_vars</span><span class="o">.</span><span class="n">ancillary_service_vars</span><span class="p">,</span>
+                <span class="n">prob</span><span class="o">=</span><span class="n">lp_model</span><span class="p">,</span>
+                <span class="n">logger</span><span class="o">=</span><span class="n">logger</span><span class="p">,</span>
+            <span class="p">)</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="k">pass</span>
+
+        <span class="c1"># production equals demand -------------------------------------------------------------------------------------</span>
+        <span class="c1"># NOTE: The production == demand, happens with the Kirchhoff equation for the grid and with the</span>
+        <span class="c1"># copper plate balance for the copper plate scenario</span>
+
+        <span class="k">if</span> <span class="n">weight_time_steps</span><span class="p">:</span>
+            <span class="n">step_hours</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">1.0</span> <span class="k">if</span> <span class="n">global_t_idx</span> <span class="ow">is</span> <span class="kc">None</span> <span class="k">else</span> <span class="n">get_time_increment_hours</span><span class="p">(</span><span class="n">grid</span><span class="o">.</span><span class="n">time_profile</span><span class="p">,</span> <span class="n">global_t_idx</span><span class="p">)</span>
+            <span class="n">weighted_objective</span> <span class="o">+=</span> <span class="n">f_obj</span> <span class="o">*</span> <span class="n">step_hours</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="k">pass</span>
+
+        <span class="k">if</span> <span class="n">progress_func</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="n">progress_func</span><span class="p">((</span><span class="n">local_t_idx</span> <span class="o">+</span> <span class="mi">1</span><span class="p">)</span> <span class="o">/</span> <span class="n">nt</span> <span class="o">*</span> <span class="mf">100.0</span><span class="p">)</span>
+
+    <span class="k">if</span> <span class="n">weight_time_steps</span><span class="p">:</span>
+        <span class="n">f_obj</span> <span class="o">=</span> <span class="n">weighted_objective</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="k">pass</span>
+
+    <span class="c1"># Append SDDP Future Cost Function (FCF) Benders cuts when provided</span>
+    <span class="k">if</span> <span class="n">fcf_cuts</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="ow">and</span> <span class="nb">len</span><span class="p">(</span><span class="n">fcf_cuts</span><span class="p">)</span> <span class="o">&gt;</span> <span class="mi">0</span><span class="p">:</span>
+        <span class="n">f_obj</span> <span class="o">+=</span> <span class="n">add_sddp_fcf_cuts_formulation</span><span class="p">(</span>
+            <span class="n">nt</span><span class="o">=</span><span class="n">nt</span><span class="p">,</span>
+            <span class="n">nb</span><span class="o">=</span><span class="n">nb</span><span class="p">,</span>
+            <span class="n">n_fluid_node</span><span class="o">=</span><span class="n">n_fluid_node</span><span class="p">,</span>
+            <span class="n">mip_vars</span><span class="o">=</span><span class="n">mip_vars</span><span class="p">,</span>
+            <span class="n">prob</span><span class="o">=</span><span class="n">lp_model</span><span class="p">,</span>
+            <span class="n">fcf_cuts</span><span class="o">=</span><span class="n">fcf_cuts</span><span class="p">,</span>
+            <span class="n">discount_factor</span><span class="o">=</span><span class="n">discount_factor</span><span class="p">,</span>
+            <span class="n">fluid_volume_scale_m3</span><span class="o">=</span><span class="n">fluid_volume_scale_m3</span><span class="p">,</span>
+        <span class="p">)</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="k">pass</span>
+
+    <span class="c1"># set the objective function</span>
+    <span class="n">lp_model</span><span class="o">.</span><span class="n">minimize</span><span class="p">(</span><span class="n">f_obj</span><span class="p">)</span>
+
+    <span class="c1"># solve</span>
+    <span class="k">if</span> <span class="n">progress_text</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="n">progress_text</span><span class="p">(</span><span class="s2">&quot;Solving...&quot;</span><span class="p">)</span>
+
+    <span class="k">if</span> <span class="n">progress_func</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="n">progress_func</span><span class="p">(</span><span class="mi">0</span><span class="p">)</span>
+
+    <span class="n">status</span> <span class="o">=</span> <span class="n">lp_model</span><span class="o">.</span><span class="n">solve</span><span class="p">(</span><span class="n">robust</span><span class="o">=</span><span class="n">robust</span><span class="p">,</span>
+                            <span class="n">show_logs</span><span class="o">=</span><span class="n">verbose</span> <span class="o">&gt;</span> <span class="mi">0</span><span class="p">,</span>
+                            <span class="n">progress_text</span><span class="o">=</span><span class="n">progress_text</span><span class="p">)</span>
+    <span class="c1"># IMPORTANT: Do NOT add an iterative loop here that injects binary flow_direction variables</span>
+    <span class="c1"># when add_losses_approximation is enabled. Turning the LP into a MILP (and re-solving in a loop)</span>
+    <span class="c1"># makes large/time-series OPF problems intractably slow. Keep the losses approximation a pure LP.</span>
+    <span class="n">exact_direction</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">(</span><span class="n">mip_vars</span><span class="o">.</span><span class="n">branch_vars</span><span class="o">.</span><span class="n">flows</span><span class="o">.</span><span class="n">shape</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="nb">bool</span><span class="p">)</span>
+    <span class="c1"># Preserve the solver&#39;s diagnostics even if export or extraction fails.</span>
+    <span class="n">logger</span> <span class="o">+=</span> <span class="n">lp_model</span><span class="o">.</span><span class="n">logger</span>
+
+    <span class="c1"># gather the results</span>
+    <span class="n">logger</span><span class="o">.</span><span class="n">add_info</span><span class="p">(</span><span class="n">msg</span><span class="o">=</span><span class="s2">&quot;Status&quot;</span><span class="p">,</span> <span class="n">value</span><span class="o">=</span><span class="n">lp_model</span><span class="o">.</span><span class="n">status2string</span><span class="p">(</span><span class="n">status</span><span class="p">))</span>
+
+    <span class="k">if</span> <span class="n">status</span> <span class="o">==</span> <span class="n">lp_model</span><span class="o">.</span><span class="n">OPTIMAL</span><span class="p">:</span>
+        <span class="n">mip_vars</span><span class="o">.</span><span class="n">fobj_value</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="n">lp_model</span><span class="o">.</span><span class="n">fobj_value</span><span class="p">())</span>
+        <span class="n">logger</span><span class="o">.</span><span class="n">add_info</span><span class="p">(</span><span class="s2">&quot;Objective function&quot;</span><span class="p">,</span> <span class="n">value</span><span class="o">=</span><span class="n">mip_vars</span><span class="o">.</span><span class="n">fobj_value</span><span class="p">)</span>
+        <span class="n">mip_vars</span><span class="o">.</span><span class="n">acceptable_solution</span> <span class="o">=</span> <span class="kc">True</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="n">logger</span><span class="o">.</span><span class="n">add_error</span><span class="p">(</span><span class="s2">&quot;The problem does not have an optimal solution.&quot;</span><span class="p">)</span>
+        <span class="n">mip_vars</span><span class="o">.</span><span class="n">acceptable_solution</span> <span class="o">=</span> <span class="kc">False</span>
+        <span class="k">try</span><span class="p">:</span>
+            <span class="n">lp_file_name</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">opf_file_path</span><span class="p">(),</span> <span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">grid</span><span class="o">.</span><span class="n">name</span><span class="si">}</span><span class="s2"> opf debug.lp&quot;</span><span class="p">)</span>
+            <span class="n">lp_model</span><span class="o">.</span><span class="n">save_model</span><span class="p">(</span><span class="n">file_name</span><span class="o">=</span><span class="n">lp_file_name</span><span class="p">)</span>
+            <span class="n">logger</span><span class="o">.</span><span class="n">add_info</span><span class="p">(</span><span class="s2">&quot;Debug LP model saved&quot;</span><span class="p">,</span> <span class="n">value</span><span class="o">=</span><span class="n">lp_file_name</span><span class="p">)</span>
+        <span class="k">except</span> <span class="ne">Exception</span> <span class="k">as</span> <span class="n">error</span><span class="p">:</span>
+            <span class="n">logger</span><span class="o">.</span><span class="n">add_warning</span><span class="p">(</span><span class="s2">&quot;Could not save debug LP model&quot;</span><span class="p">,</span> <span class="n">value</span><span class="o">=</span><span class="nb">str</span><span class="p">(</span><span class="n">error</span><span class="p">))</span>
+
+    <span class="c1"># convert the lp vars to their values</span>
+    <span class="n">vars_v</span> <span class="o">=</span> <span class="n">mip_vars</span><span class="o">.</span><span class="n">get_values</span><span class="p">(</span><span class="n">Sbase</span><span class="o">=</span><span class="n">grid</span><span class="o">.</span><span class="n">Sbase</span><span class="p">,</span>
+                                 <span class="n">model</span><span class="o">=</span><span class="n">lp_model</span><span class="p">,</span>
+                                 <span class="n">gen_emissions_rates_matrix</span><span class="o">=</span><span class="n">gen_emissions_rates_matrix</span><span class="p">,</span>
+                                 <span class="n">gen_fuel_rates_matrix</span><span class="o">=</span><span class="n">gen_fuel_rates_matrix</span><span class="p">,</span>
+                                 <span class="n">gen_tech_shares_matrix</span><span class="o">=</span><span class="n">gen_tech_shares_matrix</span><span class="p">,</span>
+                                 <span class="n">batt_tech_shares_matrix</span><span class="o">=</span><span class="n">batt_tech_shares_matrix</span><span class="p">,</span>
+                                 <span class="n">fluid_volume_scale_m3</span><span class="o">=</span><span class="n">fluid_volume_scale_m3</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">lp_model</span><span class="o">.</span><span class="n">is_mip</span><span class="p">():</span>
+        <span class="c1"># Integer optimizers do not provide row duals; recover them from a fixed-direction LP.</span>
+        <span class="n">vars_v</span><span class="o">.</span><span class="n">bus_vars</span><span class="o">.</span><span class="n">shadow_prices</span><span class="p">[:]</span> <span class="o">=</span> <span class="mf">0.0</span>
+        <span class="n">vars_v</span><span class="o">.</span><span class="n">batt_vars</span><span class="o">.</span><span class="n">energy_value</span><span class="p">[:]</span> <span class="o">=</span> <span class="mf">0.0</span>
+        <span class="n">vars_v</span><span class="o">.</span><span class="n">fluid_node_vars</span><span class="o">.</span><span class="n">fluid_value</span><span class="p">[:]</span> <span class="o">=</span> <span class="mf">0.0</span>
+        <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">lp_model</span><span class="p">,</span> <span class="n">PulpLpModel</span><span class="p">)</span> <span class="ow">and</span> <span class="n">status</span> <span class="o">==</span> <span class="n">lp_model</span><span class="o">.</span><span class="n">OPTIMAL</span><span class="p">:</span>
+            <span class="k">try</span><span class="p">:</span>
+                <span class="k">if</span> <span class="n">recover_fixed_direction_prices</span><span class="p">(</span><span class="n">model</span><span class="o">=</span><span class="n">lp_model</span><span class="p">,</span> <span class="n">symbolic</span><span class="o">=</span><span class="n">mip_vars</span><span class="p">,</span> <span class="n">values</span><span class="o">=</span><span class="n">vars_v</span><span class="p">,</span>
+                                                  <span class="n">exact_direction</span><span class="o">=</span><span class="n">exact_direction</span><span class="p">,</span> <span class="n">logger</span><span class="o">=</span><span class="n">logger</span><span class="p">):</span>
+                    <span class="n">logger</span><span class="o">.</span><span class="n">add_warning</span><span class="p">(</span><span class="s2">&quot;Marginal values are conditional on fixed integer decisions and flow directions&quot;</span><span class="p">)</span>
+                <span class="k">else</span><span class="p">:</span>
+                    <span class="k">pass</span>
+            <span class="k">except</span> <span class="ne">Exception</span> <span class="k">as</span> <span class="n">error</span><span class="p">:</span>
+                <span class="n">vars_v</span><span class="o">.</span><span class="n">bus_vars</span><span class="o">.</span><span class="n">shadow_prices</span><span class="p">[:]</span> <span class="o">=</span> <span class="mf">0.0</span>
+                <span class="n">vars_v</span><span class="o">.</span><span class="n">batt_vars</span><span class="o">.</span><span class="n">energy_value</span><span class="p">[:]</span> <span class="o">=</span> <span class="mf">0.0</span>
+                <span class="n">vars_v</span><span class="o">.</span><span class="n">fluid_node_vars</span><span class="o">.</span><span class="n">fluid_value</span><span class="p">[:]</span> <span class="o">=</span> <span class="mf">0.0</span>
+                <span class="n">logger</span><span class="o">.</span><span class="n">add_warning</span><span class="p">(</span><span class="s2">&quot;Cannot calculate fixed-direction marginal values&quot;</span><span class="p">,</span> <span class="n">value</span><span class="o">=</span><span class="nb">str</span><span class="p">(</span><span class="n">error</span><span class="p">))</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="n">logger</span><span class="o">.</span><span class="n">add_warning</span><span class="p">(</span><span class="s2">&quot;Marginal values unavailable: the solver did not provide mixed-integer duals&quot;</span><span class="p">)</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="k">pass</span>
+
+    <span class="c1"># Keep missing numerical marginal values consistent with the solver interface&#39;s zero fallback.</span>
+    <span class="n">vars_v</span><span class="o">.</span><span class="n">bus_vars</span><span class="o">.</span><span class="n">shadow_prices</span><span class="p">[</span><span class="n">np</span><span class="o">.</span><span class="n">isnan</span><span class="p">(</span><span class="n">vars_v</span><span class="o">.</span><span class="n">bus_vars</span><span class="o">.</span><span class="n">shadow_prices</span><span class="p">)]</span> <span class="o">=</span> <span class="mf">0.0</span>
+    <span class="n">vars_v</span><span class="o">.</span><span class="n">batt_vars</span><span class="o">.</span><span class="n">energy_value</span><span class="p">[</span><span class="n">np</span><span class="o">.</span><span class="n">isnan</span><span class="p">(</span><span class="n">vars_v</span><span class="o">.</span><span class="n">batt_vars</span><span class="o">.</span><span class="n">energy_value</span><span class="p">)]</span> <span class="o">=</span> <span class="mf">0.0</span>
+    <span class="n">vars_v</span><span class="o">.</span><span class="n">fluid_node_vars</span><span class="o">.</span><span class="n">fluid_value</span><span class="p">[</span><span class="n">np</span><span class="o">.</span><span class="n">isnan</span><span class="p">(</span><span class="n">vars_v</span><span class="o">.</span><span class="n">fluid_node_vars</span><span class="o">.</span><span class="n">fluid_value</span><span class="p">)]</span> <span class="o">=</span> <span class="mf">0.0</span>
+
+    <span class="c1"># Keep symbolic handles with the PuLP wrapper for persistent native solver sessions.</span>
+    <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">lp_model</span><span class="p">,</span> <span class="n">PulpLpModel</span><span class="p">):</span>
+        <span class="n">lp_model</span><span class="o">.</span><span class="n">symbolic_vars</span> <span class="o">=</span> <span class="n">mip_vars</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="k">pass</span>
+
+    <span class="c1"># lp_model.save_model(&#39;nodal_opf.lp&#39;)</span>
+    <span class="k">return</span> <span class="n">vars_v</span><span class="p">,</span> <span class="n">lp_model</span></div>
+
+</pre></div>
+
+           </div>
+          </div>
+          <footer>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2025, Santiago Peñate Vera et. al..</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

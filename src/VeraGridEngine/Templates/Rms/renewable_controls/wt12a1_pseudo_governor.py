@@ -16,7 +16,7 @@ import VeraGridEngine.Utils.Symbolic.symbolic as sym
 
 
 class Wt12a1Settings:
-    """Hold the eight ordered CON values from the PSS/E 35.2 WT12A1 sheet."""
+    """Hold the eight ordered CON values for the PSS/E 35.2 WT12A1 model."""
 
     __slots__ = ('droop', 'kp', 'ti', 't1', 't2', 'tp', 'limmax', 'limmin')
 

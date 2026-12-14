@@ -66,7 +66,7 @@ def test_impedance_groundedstar_3ph():
     # Run power flow
     # ----------------------------------------------------------------------------------------------------------------------
     res = gce.power_flow3ph(grid=grid, options=gce.PowerFlowOptions(solver_type=SolverType.NR,
-                                                                    retry_with_other_methods=False))
+                                                                    retry_with_other_methods=False), scn_idx=0)
 
     # ----------------------------------------------------------------------------------------------------------------------
     # Results
@@ -197,7 +197,7 @@ def test_impedance_floatingstar_3ph():
     # Run power flow
     # ----------------------------------------------------------------------------------------------------------------------
     res = gce.power_flow3ph(grid=grid, options=gce.PowerFlowOptions(solver_type=SolverType.NR,
-                                                                    retry_with_other_methods=False))
+                                                                    retry_with_other_methods=False), scn_idx=0)
 
     # ----------------------------------------------------------------------------------------------------------------------
     # Results
@@ -290,7 +290,7 @@ def test_impedance_neutralstar_3ph():
     # Run power flow
     # ----------------------------------------------------------------------------------------------------------------------
     res = gce.power_flow3ph(grid=grid, options=gce.PowerFlowOptions(solver_type=SolverType.NR,
-                                                                    retry_with_other_methods=False))
+                                                                    retry_with_other_methods=False), scn_idx=0)
 
     # ----------------------------------------------------------------------------------------------------------------------
     # Results
@@ -364,7 +364,7 @@ def test_impedance_delta_3ph():
     # Run power flow
     # ----------------------------------------------------------------------------------------------------------------------
     res = gce.power_flow3ph(grid=grid, options=gce.PowerFlowOptions(solver_type=SolverType.NR,
-                                                                    retry_with_other_methods=False))
+                                                                    retry_with_other_methods=False), scn_idx=0)
 
     # ----------------------------------------------------------------------------------------------------------------------
     # Results
@@ -438,7 +438,7 @@ def test_impedance_delta_2ph():
     # Run power flow
     # ----------------------------------------------------------------------------------------------------------------------
     res = gce.power_flow3ph(grid=grid, options=gce.PowerFlowOptions(solver_type=SolverType.NR,
-                                                                    retry_with_other_methods=False))
+                                                                    retry_with_other_methods=False), scn_idx=0)
 
     # ----------------------------------------------------------------------------------------------------------------------
     # Results
@@ -512,7 +512,7 @@ def test_impedance_groundedstar_1ph():
     # Run power flow
     # ----------------------------------------------------------------------------------------------------------------------
     res = gce.power_flow3ph(grid=grid, options=gce.PowerFlowOptions(solver_type=SolverType.NR,
-                                                                    retry_with_other_methods=False))
+                                                                    retry_with_other_methods=False), scn_idx=0)
 
     # ----------------------------------------------------------------------------------------------------------------------
     # Results
@@ -600,7 +600,7 @@ def test_impedance_neutralstar_1ph():
     # Run power flow
     # ----------------------------------------------------------------------------------------------------------------------
     res = gce.power_flow3ph(grid=grid, options=gce.PowerFlowOptions(solver_type=SolverType.NR,
-                                                                    retry_with_other_methods=False))
+                                                                    retry_with_other_methods=False), scn_idx=0)
 
     # ----------------------------------------------------------------------------------------------------------------------
     # Results
@@ -674,7 +674,7 @@ def test_current_groundedstar_3ph():
     # Run power flow
     # ----------------------------------------------------------------------------------------------------------------------
     res = gce.power_flow3ph(grid=grid, options=gce.PowerFlowOptions(solver_type=SolverType.NR,
-                                                                    retry_with_other_methods=False))
+                                                                    retry_with_other_methods=False), scn_idx=0)
 
     # ----------------------------------------------------------------------------------------------------------------------
     # Results
@@ -748,7 +748,7 @@ def test_current_floatingstar_3ph():
     # Run power flow
     # ----------------------------------------------------------------------------------------------------------------------
     res = gce.power_flow3ph(grid=grid, options=gce.PowerFlowOptions(solver_type=SolverType.NR,
-                                                                    retry_with_other_methods=False))
+                                                                    retry_with_other_methods=False), scn_idx=0)
 
     # ----------------------------------------------------------------------------------------------------------------------
     # Results
@@ -841,7 +841,7 @@ def test_current_neutralstar_3ph():
     # Run power flow
     # ----------------------------------------------------------------------------------------------------------------------
     res = gce.power_flow3ph(grid=grid, options=gce.PowerFlowOptions(solver_type=SolverType.NR,
-                                                                    retry_with_other_methods=False))
+                                                                    retry_with_other_methods=False), scn_idx=0)
 
     # ----------------------------------------------------------------------------------------------------------------------
     # Results
@@ -915,7 +915,7 @@ def test_current_delta_3ph():
     # Run power flow
     # ----------------------------------------------------------------------------------------------------------------------
     res = gce.power_flow3ph(grid=grid, options=gce.PowerFlowOptions(solver_type=SolverType.NR,
-                                                                    retry_with_other_methods=False))
+                                                                    retry_with_other_methods=False), scn_idx=0)
 
     # ----------------------------------------------------------------------------------------------------------------------
     # Results
@@ -985,7 +985,7 @@ def test_current_delta_2ph():
     # Run power flow
     # ----------------------------------------------------------------------------------------------------------------------
     res = gce.power_flow3ph(grid=grid, options=gce.PowerFlowOptions(solver_type=SolverType.NR,
-                                                                    retry_with_other_methods=False))
+                                                                    retry_with_other_methods=False), scn_idx=0)
 
     # ----------------------------------------------------------------------------------------------------------------------
     # Results
@@ -1059,7 +1059,7 @@ def test_current_groundedstar_1ph():
     # Run power flow
     # ----------------------------------------------------------------------------------------------------------------------
     res = gce.power_flow3ph(grid=grid, options=gce.PowerFlowOptions(solver_type=SolverType.NR,
-                                                                    retry_with_other_methods=False))
+                                                                    retry_with_other_methods=False), scn_idx=0)
 
     # ----------------------------------------------------------------------------------------------------------------------
     # Results
@@ -1143,7 +1143,7 @@ def test_current_neutralstar_1ph():
     # Run power flow
     # ----------------------------------------------------------------------------------------------------------------------
     res = gce.power_flow3ph(grid=grid, options=gce.PowerFlowOptions(solver_type=SolverType.NR,
-                                                                    retry_with_other_methods=False))
+                                                                    retry_with_other_methods=False), scn_idx=0)
 
     # ----------------------------------------------------------------------------------------------------------------------
     # Results
@@ -1217,7 +1217,7 @@ def test_power_groundedstar_3ph():
     # Run power flow
     # ----------------------------------------------------------------------------------------------------------------------
     res = gce.power_flow3ph(grid=grid, options=gce.PowerFlowOptions(solver_type=SolverType.NR,
-                                                                    retry_with_other_methods=False))
+                                                                    retry_with_other_methods=False), scn_idx=0)
 
     # ----------------------------------------------------------------------------------------------------------------------
     # Results
@@ -1290,7 +1290,7 @@ def test_power_floatingstar_3ph():
     # Run power flow
     # ----------------------------------------------------------------------------------------------------------------------
     res = gce.power_flow3ph(grid=grid, options=gce.PowerFlowOptions(solver_type=SolverType.NR,
-                                                                    retry_with_other_methods=False))
+                                                                    retry_with_other_methods=False), scn_idx=0)
 
     # ----------------------------------------------------------------------------------------------------------------------
     # Results
@@ -1383,7 +1383,7 @@ def test_power_neutralstar_3ph():
     # Run power flow
     # ----------------------------------------------------------------------------------------------------------------------
     res = gce.power_flow3ph(grid=grid, options=gce.PowerFlowOptions(solver_type=SolverType.NR,
-                                                                    retry_with_other_methods=False))
+                                                                    retry_with_other_methods=False), scn_idx=0)
 
     # ----------------------------------------------------------------------------------------------------------------------
     # Results
@@ -1457,7 +1457,7 @@ def test_power_delta_3ph():
     # Run power flow
     # ----------------------------------------------------------------------------------------------------------------------
     res = gce.power_flow3ph(grid=grid, options=gce.PowerFlowOptions(solver_type=SolverType.NR,
-                                                                    retry_with_other_methods=False))
+                                                                    retry_with_other_methods=False), scn_idx=0)
 
     # ----------------------------------------------------------------------------------------------------------------------
     # Results
@@ -1527,7 +1527,7 @@ def test_power_delta_2ph():
     # Run power flow
     # ----------------------------------------------------------------------------------------------------------------------
     res = gce.power_flow3ph(grid=grid, options=gce.PowerFlowOptions(solver_type=SolverType.NR,
-                                                                    retry_with_other_methods=False))
+                                                                    retry_with_other_methods=False), scn_idx=0)
 
     # ----------------------------------------------------------------------------------------------------------------------
     # Results
@@ -1597,7 +1597,7 @@ def test_power_groundedstar_1ph():
     # Run power flow
     # ----------------------------------------------------------------------------------------------------------------------
     res = gce.power_flow3ph(grid=grid, options=gce.PowerFlowOptions(solver_type=SolverType.NR,
-                                                                    retry_with_other_methods=False))
+                                                                    retry_with_other_methods=False), scn_idx=0)
 
     # ----------------------------------------------------------------------------------------------------------------------
     # Results
@@ -1681,7 +1681,7 @@ def test_power_neutralstar_1ph():
     # Run power flow
     # ----------------------------------------------------------------------------------------------------------------------
     res = gce.power_flow3ph(grid=grid, options=gce.PowerFlowOptions(solver_type=SolverType.NR,
-                                                                    retry_with_other_methods=False))
+                                                                    retry_with_other_methods=False), scn_idx=0)
 
     # ----------------------------------------------------------------------------------------------------------------------
     # Results

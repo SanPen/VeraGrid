@@ -1,0 +1,429 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../../../../">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VeraGridEngine.IO.veragrid.user_symbolic_block_io &mdash; VeraGrid 7.0.2 documentation</title>
+      <link rel="stylesheet" type="text/css" href="../../../../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../../../../_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="../../../../_static/graphviz.css?v=4ae1632d" />
+      <link rel="stylesheet" type="text/css" href="../../../../_static/style.css?v=ba3a54df" />
+
+  
+      <script src="../../../../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../../../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../../../../_static/documentation_options.js?v=7c65b01c"></script>
+      <script src="../../../../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../../../../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../../../../genindex.html" />
+    <link rel="search" title="Search" href="../../../../search.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../../../../index.html" class="icon icon-home">
+            VeraGrid
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../../../../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/installation.html">💽 Installation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/user_interface.html">📊 User interface</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/veragrid_scripting_guide.html">📑 VeraGrid scripting guide</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/grid_analysis.html">🔎 Grid analysis</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/structure.html">🌁 Structure of VeraGrid</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/modelling.html">📐 Grid Modelling</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/device_relationships.html">🌟 Device Relationship Graph</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/model_debugging.html">🪲 Model debugging</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/file_operations.html">💾 File loading and saving</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/topology.html">🌵 Topology</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/clustering.html">🎳 Clustering</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/grid_reduction.html">👾 Grid Reduction</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/procedural_grid.html">🕸️ Procedural Grid Expansion</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/power_flow.html">🔥 Power flow</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/harmonics.html">🌊 Three-phase harmonics</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/linear_analysis.html">📏 Linear analysis</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/optimal_power_flow.html">🏁 Optimal power flow</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/sddp.html">💧🔋 Stochastic Dual Dynamic Programming (SDDP)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/short_circuit.html">⚡ Short-Circuit</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/protection_coordination.html">🛡️ Protection Coordination</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/protection_sequence.html">⚡ Protection Operation Sequences</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/stochastic_power_flow.html">🎲 Stochastic power flow</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/continuation_power_flow.html">➿ Continuation power flow</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/sigma_analysis.html">🌘 Sigma analysis</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/solar_wizard.html">☀️ Solar power wizard</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/contingency_analysis.html">💥 Contingency analysis</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/investment_optimization.html">🏦 Investment optimization</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/cascading.html">🎢 Cascading</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/net_transfer_capacity.html">🚢 Net transfer capacity optimization</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/nodal_hosting_capacity.html">🏭 Nodal hosting capacity</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/reliability.html">🚧 Reliability</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/state_estimation.html">🌀 State estimation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/dynamic_simulations.html">🧲 Dynamic simulations</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/fmu.html">🔌 Functional Mock-up Units (FMUs)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/development.html">💻 Development</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/plugins.html">🧩 Plugins</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/license.html">📜 License</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/data_models.html">Data Models</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../rst_source/api/auto/modules.html">VeraGridEngine</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../../../index.html">VeraGrid</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../../../../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="../../../index.html">Module code</a></li>
+      <li class="breadcrumb-item active">VeraGridEngine.IO.veragrid.user_symbolic_block_io</li>
+      <li class="wy-breadcrumbs-aside">
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <h1>Source code for VeraGridEngine.IO.veragrid.user_symbolic_block_io</h1><div class="highlight"><pre>
+<span></span><span class="c1"># This Source Code Form is subject to the terms of the Mozilla Public</span>
+<span class="c1"># License, v. 2.0. If a copy of the MPL was not distributed with this</span>
+<span class="c1"># file, You can obtain one at https://mozilla.org/MPL/2.0/.</span>
+<span class="c1"># SPDX-License-Identifier: MPL-2.0</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">__future__</span><span class="w"> </span><span class="kn">import</span> <span class="n">annotations</span>
+
+<span class="kn">import</span><span class="w"> </span><span class="nn">zipfile</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.basic_structures</span><span class="w"> </span><span class="kn">import</span> <span class="n">Logger</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.Devices.Dynamic.emt_template</span><span class="w"> </span><span class="kn">import</span> <span class="n">EmtModelTemplate</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.Devices.Dynamic.rms_template</span><span class="w"> </span><span class="kn">import</span> <span class="n">RmsModelTemplate</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.Devices.Dynamic.var_factory</span><span class="w"> </span><span class="kn">import</span> <span class="n">VarFactory</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.Devices.multi_circuit</span><span class="w"> </span><span class="kn">import</span> <span class="n">MultiCircuit</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.enumerations</span><span class="w"> </span><span class="kn">import</span> <span class="n">DynamicSimulationMode</span><span class="p">,</span> <span class="n">FileType</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.IO.file_open</span><span class="w"> </span><span class="kn">import</span> <span class="n">FileOpen</span><span class="p">,</span> <span class="n">FileOpenOptions</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.IO.veragrid.zip_interface</span><span class="w"> </span><span class="kn">import</span> <span class="n">save_veragrid_data_to_zip</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.Utils.Symbolic.block</span><span class="w"> </span><span class="kn">import</span> <span class="n">Block</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.Utils.Symbolic.symbolic_io</span><span class="w"> </span><span class="kn">import</span> <span class="n">duplicate_block_across_factories</span>
+
+
+<div class="viewcode-block" id="convert_symbolic_template_domain">
+<a class="viewcode-back" href="../../../../rst_source/api/auto/VeraGridEngine.IO.veragrid.html#VeraGridEngine.IO.veragrid.user_symbolic_block_io.convert_symbolic_template_domain">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">convert_symbolic_template_domain</span><span class="p">(</span>
+        <span class="n">template</span><span class="p">:</span> <span class="n">RmsModelTemplate</span> <span class="o">|</span> <span class="n">EmtModelTemplate</span><span class="p">,</span>
+        <span class="n">target_mode</span><span class="p">:</span> <span class="n">DynamicSimulationMode</span><span class="p">,</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="n">RmsModelTemplate</span> <span class="o">|</span> <span class="n">EmtModelTemplate</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Create a template wrapper for another symbolic simulation domain.</span>
+
+<span class="sd">    The symbolic block remains owned by the source circuit factory. The final</span>
+<span class="sd">    import duplicates that graph exactly once into the destination factory;</span>
+<span class="sd">    this function only changes the RMS or EMT template wrapper.</span>
+
+<span class="sd">    :param template: Source template whose symbolic graph and metadata are preserved.</span>
+<span class="sd">    :param target_mode: RMS or EMT domain requested for the configured template.</span>
+<span class="sd">    :return: New domain-specific wrapper referencing the original symbolic block.</span>
+<span class="sd">    :raises ValueError: If the requested domain is neither RMS nor EMT.</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+    <span class="n">converted_template</span><span class="p">:</span> <span class="n">RmsModelTemplate</span> <span class="o">|</span> <span class="n">EmtModelTemplate</span>
+    <span class="k">if</span> <span class="n">target_mode</span> <span class="ow">is</span> <span class="n">DynamicSimulationMode</span><span class="o">.</span><span class="n">RMS</span><span class="p">:</span>
+        <span class="n">converted_template</span> <span class="o">=</span> <span class="n">RmsModelTemplate</span><span class="p">(</span><span class="n">name</span><span class="o">=</span><span class="n">template</span><span class="o">.</span><span class="n">name</span><span class="p">)</span>
+    <span class="k">elif</span> <span class="n">target_mode</span> <span class="ow">is</span> <span class="n">DynamicSimulationMode</span><span class="o">.</span><span class="n">EMT</span><span class="p">:</span>
+        <span class="n">converted_template</span> <span class="o">=</span> <span class="n">EmtModelTemplate</span><span class="p">(</span><span class="n">name</span><span class="o">=</span><span class="n">template</span><span class="o">.</span><span class="n">name</span><span class="p">)</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">&quot;Symbolic templates require RMS or EMT target mode&quot;</span><span class="p">)</span>
+
+    <span class="c1"># Metadata belongs to the reusable template, while the block remains in</span>
+    <span class="c1"># the source factory until the destination import is committed.</span>
+    <span class="n">converted_template</span><span class="o">.</span><span class="n">code</span> <span class="o">=</span> <span class="n">template</span><span class="o">.</span><span class="n">code</span>
+    <span class="n">converted_template</span><span class="o">.</span><span class="n">comment</span> <span class="o">=</span> <span class="n">template</span><span class="o">.</span><span class="n">comment</span>
+    <span class="n">converted_template</span><span class="o">.</span><span class="n">tpe</span> <span class="o">=</span> <span class="n">template</span><span class="o">.</span><span class="n">tpe</span>
+    <span class="n">converted_template</span><span class="o">.</span><span class="n">block</span> <span class="o">=</span> <span class="n">template</span><span class="o">.</span><span class="n">block</span>
+    <span class="n">converted_template</span><span class="o">.</span><span class="n">is_user_defined</span> <span class="o">=</span> <span class="n">template</span><span class="o">.</span><span class="n">is_user_defined</span>
+    <span class="k">return</span> <span class="n">converted_template</span></div>
+
+
+
+<div class="viewcode-block" id="open_user_symbolic_template_archive">
+<a class="viewcode-back" href="../../../../rst_source/api/auto/VeraGridEngine.IO.veragrid.html#VeraGridEngine.IO.veragrid.user_symbolic_block_io.open_user_symbolic_template_archive">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">open_user_symbolic_template_archive</span><span class="p">(</span><span class="n">file_name</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">tuple</span><span class="p">[</span><span class="n">MultiCircuit</span> <span class="o">|</span> <span class="kc">None</span><span class="p">,</span> <span class="n">Logger</span><span class="p">]:</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Open and validate one self-describing user symbolic template archive.</span>
+
+<span class="sd">    A ``.vgblock`` archive is a normal VeraGrid ZIP file whose circuit holds a</span>
+<span class="sd">    single RMS or EMT template and no network data. The archive circuit is</span>
+<span class="sd">    returned as-is, so its templates can be previewed and later copied into</span>
+<span class="sd">    another circuit with :func:`import_symbolic_templates_from_circuit`.</span>
+
+<span class="sd">    :param file_name: Source ``.vgblock`` archive path.</span>
+<span class="sd">    :return: Pair ``(circuit, logger)``. ``circuit`` is the archive circuit when</span>
+<span class="sd">        the archive is valid, otherwise ``None``; ``logger`` holds the opening</span>
+<span class="sd">        and validation diagnostics.</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+    <span class="n">logger</span><span class="p">:</span> <span class="n">Logger</span> <span class="o">=</span> <span class="n">Logger</span><span class="p">()</span>
+    <span class="n">archive_circuit</span><span class="p">:</span> <span class="n">MultiCircuit</span> <span class="o">|</span> <span class="kc">None</span>
+    <span class="k">try</span><span class="p">:</span>
+        <span class="c1"># The extension is intentionally not registered as a general project</span>
+        <span class="c1"># format, so the VeraGrid parser must be selected explicitly.</span>
+        <span class="n">file_open</span><span class="p">:</span> <span class="n">FileOpen</span> <span class="o">=</span> <span class="n">FileOpen</span><span class="p">(</span>
+            <span class="n">file_name</span><span class="o">=</span><span class="n">file_name</span><span class="p">,</span>
+            <span class="n">options</span><span class="o">=</span><span class="n">FileOpenOptions</span><span class="p">(</span><span class="n">file_type</span><span class="o">=</span><span class="n">FileType</span><span class="o">.</span><span class="n">VeraGrid</span><span class="p">),</span>
+        <span class="p">)</span>
+        <span class="n">archive_circuit</span> <span class="o">=</span> <span class="n">file_open</span><span class="o">.</span><span class="n">open</span><span class="p">()</span>
+        <span class="n">logger</span> <span class="o">+=</span> <span class="n">file_open</span><span class="o">.</span><span class="n">logger</span>
+    <span class="k">except</span> <span class="p">(</span><span class="ne">KeyError</span><span class="p">,</span> <span class="ne">OSError</span><span class="p">,</span> <span class="ne">RuntimeError</span><span class="p">,</span> <span class="ne">TypeError</span><span class="p">,</span> <span class="ne">ValueError</span><span class="p">,</span> <span class="n">zipfile</span><span class="o">.</span><span class="n">BadZipFile</span><span class="p">)</span> <span class="k">as</span> <span class="n">error</span><span class="p">:</span>
+        <span class="n">logger</span><span class="o">.</span><span class="n">add_error</span><span class="p">(</span>
+            <span class="n">msg</span><span class="o">=</span><span class="s2">&quot;The user symbolic template archive could not be imported&quot;</span><span class="p">,</span>
+            <span class="n">value</span><span class="o">=</span><span class="nb">str</span><span class="p">(</span><span class="n">error</span><span class="p">),</span>
+        <span class="p">)</span>
+        <span class="n">archive_circuit</span> <span class="o">=</span> <span class="kc">None</span>
+
+    <span class="k">if</span> <span class="n">archive_circuit</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="ow">and</span> <span class="n">logger</span><span class="o">.</span><span class="n">error_count</span><span class="p">()</span> <span class="o">==</span> <span class="mi">0</span><span class="p">:</span>
+        <span class="c1"># An archive is valid only when it packages exactly one reusable</span>
+        <span class="c1"># template and nothing that belongs to a network project.</span>
+        <span class="n">template_count</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="p">(</span>
+                <span class="nb">len</span><span class="p">(</span><span class="n">archive_circuit</span><span class="o">.</span><span class="n">rms_models</span><span class="p">)</span>
+                <span class="o">+</span> <span class="nb">len</span><span class="p">(</span><span class="n">archive_circuit</span><span class="o">.</span><span class="n">emt_models</span><span class="p">)</span>
+        <span class="p">)</span>
+        <span class="n">circuit_device_count</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="p">(</span>
+                <span class="n">archive_circuit</span><span class="o">.</span><span class="n">get_all_elements_number</span><span class="p">()</span>
+                <span class="o">-</span> <span class="n">template_count</span>
+                <span class="o">-</span> <span class="n">archive_circuit</span><span class="o">.</span><span class="n">get_scenarios_number</span><span class="p">()</span>
+        <span class="p">)</span>
+        <span class="n">diagram_count</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="nb">len</span><span class="p">(</span><span class="n">archive_circuit</span><span class="o">.</span><span class="n">diagrams</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">template_count</span> <span class="o">!=</span> <span class="mi">1</span><span class="p">:</span>
+            <span class="n">logger</span><span class="o">.</span><span class="n">add_error</span><span class="p">(</span>
+                <span class="n">msg</span><span class="o">=</span><span class="s2">&quot;A user symbolic template archive must contain exactly one template&quot;</span><span class="p">,</span>
+                <span class="n">value</span><span class="o">=</span><span class="n">template_count</span><span class="p">,</span>
+                <span class="n">expected_value</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span>
+            <span class="p">)</span>
+            <span class="n">archive_circuit</span> <span class="o">=</span> <span class="kc">None</span>
+        <span class="k">elif</span> <span class="n">circuit_device_count</span> <span class="o">!=</span> <span class="mi">0</span><span class="p">:</span>
+            <span class="n">logger</span><span class="o">.</span><span class="n">add_error</span><span class="p">(</span>
+                <span class="n">msg</span><span class="o">=</span><span class="s2">&quot;A user symbolic template archive cannot contain circuit devices&quot;</span><span class="p">,</span>
+                <span class="n">value</span><span class="o">=</span><span class="n">circuit_device_count</span><span class="p">,</span>
+                <span class="n">expected_value</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span>
+            <span class="p">)</span>
+            <span class="n">archive_circuit</span> <span class="o">=</span> <span class="kc">None</span>
+        <span class="k">elif</span> <span class="n">diagram_count</span> <span class="o">!=</span> <span class="mi">0</span><span class="p">:</span>
+            <span class="n">logger</span><span class="o">.</span><span class="n">add_error</span><span class="p">(</span>
+                <span class="n">msg</span><span class="o">=</span><span class="s2">&quot;A user symbolic template archive cannot contain circuit diagrams&quot;</span><span class="p">,</span>
+                <span class="n">value</span><span class="o">=</span><span class="n">diagram_count</span><span class="p">,</span>
+                <span class="n">expected_value</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span>
+            <span class="p">)</span>
+            <span class="n">archive_circuit</span> <span class="o">=</span> <span class="kc">None</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="k">pass</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="c1"># Opening failed or reported errors: nothing can be previewed.</span>
+        <span class="n">archive_circuit</span> <span class="o">=</span> <span class="kc">None</span>
+
+    <span class="k">return</span> <span class="n">archive_circuit</span><span class="p">,</span> <span class="n">logger</span></div>
+
+
+
+<div class="viewcode-block" id="get_symbolic_templates">
+<a class="viewcode-back" href="../../../../rst_source/api/auto/VeraGridEngine.IO.veragrid.html#VeraGridEngine.IO.veragrid.user_symbolic_block_io.get_symbolic_templates">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">get_symbolic_templates</span><span class="p">(</span><span class="n">circuit</span><span class="p">:</span> <span class="n">MultiCircuit</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">list</span><span class="p">[</span><span class="n">RmsModelTemplate</span> <span class="o">|</span> <span class="n">EmtModelTemplate</span><span class="p">]:</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Collect every RMS and EMT symbolic template of one circuit.</span>
+
+<span class="sd">    The RMS templates come first and the EMT templates after them, each</span>
+<span class="sd">    collection in its own circuit order. This is the order used to preview</span>
+<span class="sd">    and to import the templates of a source circuit.</span>
+
+<span class="sd">    :param circuit: Circuit owning the RMS and EMT template collections.</span>
+<span class="sd">    :return: New list with the RMS templates followed by the EMT templates.</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+    <span class="n">templates</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="n">RmsModelTemplate</span> <span class="o">|</span> <span class="n">EmtModelTemplate</span><span class="p">]</span> <span class="o">=</span> <span class="nb">list</span><span class="p">()</span>
+    <span class="n">rms_template</span><span class="p">:</span> <span class="n">RmsModelTemplate</span>
+    <span class="k">for</span> <span class="n">rms_template</span> <span class="ow">in</span> <span class="n">circuit</span><span class="o">.</span><span class="n">rms_models</span><span class="p">:</span>
+        <span class="n">templates</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">rms_template</span><span class="p">)</span>
+    <span class="n">emt_template</span><span class="p">:</span> <span class="n">EmtModelTemplate</span>
+    <span class="k">for</span> <span class="n">emt_template</span> <span class="ow">in</span> <span class="n">circuit</span><span class="o">.</span><span class="n">emt_models</span><span class="p">:</span>
+        <span class="n">templates</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">emt_template</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">templates</span></div>
+
+
+
+<div class="viewcode-block" id="import_symbolic_templates_from_circuit">
+<a class="viewcode-back" href="../../../../rst_source/api/auto/VeraGridEngine.IO.veragrid.html#VeraGridEngine.IO.veragrid.user_symbolic_block_io.import_symbolic_templates_from_circuit">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">import_symbolic_templates_from_circuit</span><span class="p">(</span>
+        <span class="n">source_circuit</span><span class="p">:</span> <span class="n">MultiCircuit</span><span class="p">,</span>
+        <span class="n">target_circuit</span><span class="p">:</span> <span class="n">MultiCircuit</span><span class="p">,</span>
+        <span class="n">source_templates</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="n">RmsModelTemplate</span> <span class="o">|</span> <span class="n">EmtModelTemplate</span><span class="p">]</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">list</span><span class="p">[</span><span class="n">RmsModelTemplate</span> <span class="o">|</span> <span class="n">EmtModelTemplate</span><span class="p">]:</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Copy portable symbolic templates between independent circuits.</span>
+
+<span class="sd">    Every block graph is rebuilt in the target circuit factory. Template and</span>
+<span class="sd">    symbolic identities are therefore independent from the source project,</span>
+<span class="sd">    while names, compatible device types, comments, codes and editor diagrams</span>
+<span class="sd">    are preserved.</span>
+
+<span class="sd">    :param source_circuit: Loaded circuit providing RMS and EMT templates.</span>
+<span class="sd">    :param target_circuit: Open circuit receiving independent template copies.</span>
+<span class="sd">    :param source_templates: Optional ordered template selection configured by</span>
+<span class="sd">        the caller. ``None`` imports both source-circuit template collections.</span>
+<span class="sd">    :return: Symbolic templates registered in the target circuit.</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+    <span class="n">imported_templates</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="n">RmsModelTemplate</span> <span class="o">|</span> <span class="n">EmtModelTemplate</span><span class="p">]</span> <span class="o">=</span> <span class="nb">list</span><span class="p">()</span>
+
+    <span class="c1"># A configured selection retains row order. Normal archive imports build</span>
+    <span class="c1"># the same typed sequence from the two source-circuit collections.</span>
+    <span class="n">templates_to_import</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="n">RmsModelTemplate</span> <span class="o">|</span> <span class="n">EmtModelTemplate</span><span class="p">]</span>
+    <span class="k">if</span> <span class="n">source_templates</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="n">templates_to_import</span> <span class="o">=</span> <span class="n">get_symbolic_templates</span><span class="p">(</span><span class="n">circuit</span><span class="o">=</span><span class="n">source_circuit</span><span class="p">)</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="n">templates_to_import</span> <span class="o">=</span> <span class="n">source_templates</span>
+
+    <span class="n">source_template</span><span class="p">:</span> <span class="n">RmsModelTemplate</span> <span class="o">|</span> <span class="n">EmtModelTemplate</span>
+    <span class="k">for</span> <span class="n">source_template</span> <span class="ow">in</span> <span class="n">templates_to_import</span><span class="p">:</span>
+        <span class="n">target_block</span><span class="p">:</span> <span class="n">Block</span> <span class="o">=</span> <span class="n">duplicate_block_across_factories</span><span class="p">(</span>
+            <span class="n">block</span><span class="o">=</span><span class="n">source_template</span><span class="o">.</span><span class="n">block</span><span class="p">,</span>
+            <span class="n">source_var_factory</span><span class="o">=</span><span class="n">source_circuit</span><span class="o">.</span><span class="n">var_factory</span><span class="p">,</span>
+            <span class="n">target_var_factory</span><span class="o">=</span><span class="n">target_circuit</span><span class="o">.</span><span class="n">var_factory</span><span class="p">,</span>
+            <span class="n">copy_diagram</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
+        <span class="p">)</span>
+
+        <span class="c1"># Each configured wrapper carries its own domain, so mixed RMS and EMT</span>
+        <span class="c1"># imports retain the independent choice made for every table row.</span>
+        <span class="n">source_mode</span><span class="p">:</span> <span class="n">DynamicSimulationMode</span>
+        <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">source_template</span><span class="p">,</span> <span class="n">RmsModelTemplate</span><span class="p">):</span>
+            <span class="n">source_mode</span> <span class="o">=</span> <span class="n">DynamicSimulationMode</span><span class="o">.</span><span class="n">RMS</span>
+        <span class="k">elif</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">source_template</span><span class="p">,</span> <span class="n">EmtModelTemplate</span><span class="p">):</span>
+            <span class="n">source_mode</span> <span class="o">=</span> <span class="n">DynamicSimulationMode</span><span class="o">.</span><span class="n">EMT</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="ne">TypeError</span><span class="p">(</span><span class="s2">&quot;A symbolic import requires RMS or EMT templates&quot;</span><span class="p">)</span>
+
+        <span class="n">target_template</span><span class="p">:</span> <span class="n">RmsModelTemplate</span> <span class="o">|</span> <span class="n">EmtModelTemplate</span> <span class="o">=</span> <span class="n">convert_symbolic_template_domain</span><span class="p">(</span>
+            <span class="n">template</span><span class="o">=</span><span class="n">source_template</span><span class="p">,</span>
+            <span class="n">target_mode</span><span class="o">=</span><span class="n">source_mode</span><span class="p">,</span>
+        <span class="p">)</span>
+        <span class="n">target_template</span><span class="o">.</span><span class="n">block</span> <span class="o">=</span> <span class="n">target_block</span>
+        <span class="n">target_template</span><span class="o">.</span><span class="n">is_user_defined</span> <span class="o">=</span> <span class="kc">True</span>
+        <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">target_template</span><span class="p">,</span> <span class="n">RmsModelTemplate</span><span class="p">):</span>
+            <span class="n">target_circuit</span><span class="o">.</span><span class="n">add_rms_model</span><span class="p">(</span><span class="n">obj</span><span class="o">=</span><span class="n">target_template</span><span class="p">)</span>
+        <span class="k">elif</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">target_template</span><span class="p">,</span> <span class="n">EmtModelTemplate</span><span class="p">):</span>
+            <span class="n">target_circuit</span><span class="o">.</span><span class="n">add_emt_model</span><span class="p">(</span><span class="n">obj</span><span class="o">=</span><span class="n">target_template</span><span class="p">)</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="ne">TypeError</span><span class="p">(</span><span class="s2">&quot;A symbolic import requires RMS or EMT templates&quot;</span><span class="p">)</span>
+        <span class="n">imported_templates</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">target_template</span><span class="p">)</span>
+
+    <span class="k">return</span> <span class="n">imported_templates</span></div>
+
+
+
+<div class="viewcode-block" id="export_user_symbolic_template">
+<a class="viewcode-back" href="../../../../rst_source/api/auto/VeraGridEngine.IO.veragrid.html#VeraGridEngine.IO.veragrid.user_symbolic_block_io.export_user_symbolic_template">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">export_user_symbolic_template</span><span class="p">(</span>
+        <span class="n">file_name</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span>
+        <span class="n">template</span><span class="p">:</span> <span class="n">RmsModelTemplate</span> <span class="o">|</span> <span class="n">EmtModelTemplate</span><span class="p">,</span>
+        <span class="n">source_var_factory</span><span class="p">:</span> <span class="n">VarFactory</span><span class="p">,</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Export one symbolic template through the normal VeraGrid file contract.</span>
+
+<span class="sd">    The archive owns an otherwise empty :class:`MultiCircuit` containing one</span>
+<span class="sd">    RMS or EMT template. Its block is duplicated into the archive circuit</span>
+<span class="sd">    factory so saving cannot modify the open editor graph and reopening can use</span>
+<span class="sd">    the same parser as every ``.veragrid`` project.</span>
+
+<span class="sd">    :param file_name: Destination ``.vgblock`` path.</span>
+<span class="sd">    :param template: Complete RMS or EMT template selected for export.</span>
+<span class="sd">    :param source_var_factory: Factory owning ``template.block``.</span>
+<span class="sd">    :return: None.</span>
+<span class="sd">    :raises RuntimeError: If normal VeraGrid persistence reports an error.</span>
+<span class="sd">    :raises TypeError: If ``template`` is not an RMS or EMT template.</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+    <span class="c1"># The archive circuit owns the persisted graph and contains no network data.</span>
+    <span class="n">archive_circuit</span><span class="p">:</span> <span class="n">MultiCircuit</span> <span class="o">=</span> <span class="n">MultiCircuit</span><span class="p">(</span><span class="n">name</span><span class="o">=</span><span class="n">template</span><span class="o">.</span><span class="n">name</span><span class="p">)</span>
+    <span class="n">archive_block</span><span class="p">:</span> <span class="n">Block</span> <span class="o">=</span> <span class="n">duplicate_block_across_factories</span><span class="p">(</span>
+        <span class="n">block</span><span class="o">=</span><span class="n">template</span><span class="o">.</span><span class="n">block</span><span class="p">,</span>
+        <span class="n">source_var_factory</span><span class="o">=</span><span class="n">source_var_factory</span><span class="p">,</span>
+        <span class="n">target_var_factory</span><span class="o">=</span><span class="n">archive_circuit</span><span class="o">.</span><span class="n">var_factory</span><span class="p">,</span>
+        <span class="n">copy_diagram</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
+    <span class="p">)</span>
+
+    <span class="c1"># Preserve the template metadata while making the archive provenance explicit.</span>
+    <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">template</span><span class="p">,</span> <span class="n">RmsModelTemplate</span><span class="p">):</span>
+        <span class="n">archive_rms_template</span><span class="p">:</span> <span class="n">RmsModelTemplate</span> <span class="o">=</span> <span class="n">RmsModelTemplate</span><span class="p">(</span><span class="n">name</span><span class="o">=</span><span class="n">template</span><span class="o">.</span><span class="n">name</span><span class="p">)</span>
+        <span class="n">archive_rms_template</span><span class="o">.</span><span class="n">code</span> <span class="o">=</span> <span class="n">template</span><span class="o">.</span><span class="n">code</span>
+        <span class="n">archive_rms_template</span><span class="o">.</span><span class="n">comment</span> <span class="o">=</span> <span class="n">template</span><span class="o">.</span><span class="n">comment</span>
+        <span class="n">archive_rms_template</span><span class="o">.</span><span class="n">tpe</span> <span class="o">=</span> <span class="n">template</span><span class="o">.</span><span class="n">tpe</span>
+        <span class="n">archive_rms_template</span><span class="o">.</span><span class="n">block</span> <span class="o">=</span> <span class="n">archive_block</span>
+        <span class="n">archive_rms_template</span><span class="o">.</span><span class="n">is_user_defined</span> <span class="o">=</span> <span class="kc">True</span>
+        <span class="n">archive_circuit</span><span class="o">.</span><span class="n">add_rms_model</span><span class="p">(</span><span class="n">obj</span><span class="o">=</span><span class="n">archive_rms_template</span><span class="p">)</span>
+    <span class="k">elif</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">template</span><span class="p">,</span> <span class="n">EmtModelTemplate</span><span class="p">):</span>
+        <span class="n">archive_emt_template</span><span class="p">:</span> <span class="n">EmtModelTemplate</span> <span class="o">=</span> <span class="n">EmtModelTemplate</span><span class="p">(</span><span class="n">name</span><span class="o">=</span><span class="n">template</span><span class="o">.</span><span class="n">name</span><span class="p">)</span>
+        <span class="n">archive_emt_template</span><span class="o">.</span><span class="n">code</span> <span class="o">=</span> <span class="n">template</span><span class="o">.</span><span class="n">code</span>
+        <span class="n">archive_emt_template</span><span class="o">.</span><span class="n">comment</span> <span class="o">=</span> <span class="n">template</span><span class="o">.</span><span class="n">comment</span>
+        <span class="n">archive_emt_template</span><span class="o">.</span><span class="n">tpe</span> <span class="o">=</span> <span class="n">template</span><span class="o">.</span><span class="n">tpe</span>
+        <span class="n">archive_emt_template</span><span class="o">.</span><span class="n">block</span> <span class="o">=</span> <span class="n">archive_block</span>
+        <span class="n">archive_emt_template</span><span class="o">.</span><span class="n">is_user_defined</span> <span class="o">=</span> <span class="kc">True</span>
+        <span class="n">archive_circuit</span><span class="o">.</span><span class="n">add_emt_model</span><span class="p">(</span><span class="n">obj</span><span class="o">=</span><span class="n">archive_emt_template</span><span class="p">)</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="ne">TypeError</span><span class="p">(</span><span class="s2">&quot;A user symbolic archive requires an RMS or EMT template&quot;</span><span class="p">)</span>
+
+    <span class="c1"># Reuse the normal VeraGrid persistence contract with no sessions or extra JSON.</span>
+    <span class="n">logger</span><span class="p">:</span> <span class="n">Logger</span> <span class="o">=</span> <span class="n">Logger</span><span class="p">()</span>
+    <span class="n">save_veragrid_data_to_zip</span><span class="p">(</span>
+        <span class="n">filename_zip</span><span class="o">=</span><span class="n">file_name</span><span class="p">,</span>
+        <span class="n">circuit</span><span class="o">=</span><span class="n">archive_circuit</span><span class="p">,</span>
+        <span class="n">sessions_data</span><span class="o">=</span><span class="nb">list</span><span class="p">(),</span>
+        <span class="n">json_files</span><span class="o">=</span><span class="nb">dict</span><span class="p">(),</span>
+        <span class="n">logger</span><span class="o">=</span><span class="n">logger</span><span class="p">,</span>
+    <span class="p">)</span>
+    <span class="k">if</span> <span class="n">logger</span><span class="o">.</span><span class="n">error_count</span><span class="p">()</span> <span class="o">==</span> <span class="mi">0</span><span class="p">:</span>
+        <span class="k">pass</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="ne">RuntimeError</span><span class="p">(</span><span class="nb">str</span><span class="p">(</span><span class="n">logger</span><span class="p">))</span>
+    <span class="k">return</span> <span class="kc">None</span></div>
+
+</pre></div>
+
+           </div>
+          </div>
+          <footer>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2025, Santiago Peñate Vera et. al..</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

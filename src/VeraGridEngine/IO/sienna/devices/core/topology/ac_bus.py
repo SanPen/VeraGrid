@@ -10,6 +10,10 @@ from VeraGridEngine.IO.sienna.devices.schema_object import SiennaSchemaModel
 from typing import Any
 
 from VeraGridEngine.IO.sienna.devices.common import get_required_value
+from VeraGridEngine.IO.sienna.devices.core.common.ac_bus_type import parse_sienna_ac_bus_type
+from VeraGridEngine.IO.sienna.devices.core.common.min_max import parse_sienna_min_max
+from VeraGridEngine.IO.sienna.devices.core.common.ac_bus_type import sienna_ac_bus_type_to_json
+from VeraGridEngine.IO.sienna.devices.core.common.min_max import sienna_min_max_to_json
 
 
 class SiennaACBus(SiennaSchemaModel):
@@ -57,8 +61,6 @@ def parse_sienna_ac_bus(data: dict[str, Any]) -> SiennaACBus:
     :return: Typed ACBus object.
     """
     # concrete-nested-conversion: each declared reference is materialized explicitly.
-    from VeraGridEngine.IO.sienna.devices.core.common.ac_bus_type import parse_sienna_ac_bus_type
-    from VeraGridEngine.IO.sienna.devices.core.common.min_max import parse_sienna_min_max
     return SiennaACBus(identifier=get_required_value(data, 'id', 'ACBus'), number=get_required_value(data, 'number', 'ACBus'), name=get_required_value(data, 'name', 'ACBus'), available=get_required_value(data, 'available', 'ACBus'), bus_type=None if data.get('bustype', None) is None else parse_sienna_ac_bus_type(data.get('bustype', None)), angle=data.get('angle', 0.0), magnitude=data.get('magnitude', 1.0), voltage_limits=None if data.get('voltage_limits', None) is None else parse_sienna_min_max(data.get('voltage_limits', None)), base_voltage=data.get('base_voltage', 0.0), area=data.get('area', None), load_zone=data.get('load_zone', None))
 
 def sienna_ac_bus_to_json(value: SiennaACBus) -> dict[str, Any]:
@@ -67,6 +69,4 @@ def sienna_ac_bus_to_json(value: SiennaACBus) -> dict[str, Any]:
     :param value: Typed ACBus object.
     :return: JSON object with declared schema properties.
     """
-    from VeraGridEngine.IO.sienna.devices.core.common.ac_bus_type import sienna_ac_bus_type_to_json
-    from VeraGridEngine.IO.sienna.devices.core.common.min_max import sienna_min_max_to_json
     return {'id': value.identifier, 'number': value.number, 'name': value.name, 'available': value.available, 'bustype': None if value.bus_type is None else sienna_ac_bus_type_to_json(value.bus_type), 'angle': value.angle, 'magnitude': value.magnitude, 'voltage_limits': None if value.voltage_limits is None else sienna_min_max_to_json(value.voltage_limits), 'base_voltage': value.base_voltage, 'area': value.area, 'load_zone': value.load_zone}

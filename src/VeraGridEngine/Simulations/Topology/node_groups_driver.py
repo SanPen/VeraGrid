@@ -12,11 +12,11 @@ from sklearn.preprocessing import Normalizer
 from VeraGridEngine.Devices.multi_circuit import MultiCircuit
 from VeraGridEngine.Simulations.LinearFactors.linear_analysis_driver import LinearAnalysisResults
 from VeraGridEngine.enumerations import SimulationTypes
-from VeraGridEngine.Simulations.driver_template import DriverTemplate
+from VeraGridEngine.Simulations.driver_template import SimulationDriverTemplate
 from VeraGridEngine.Simulations.Topology.node_groups_results import NodeGroupsResults
 
 
-class NodeGroupsDriver(DriverTemplate):
+class NodeGroupsDriver(SimulationDriverTemplate):
     """
     NodeGroupsDriver
     """
@@ -45,7 +45,7 @@ class NodeGroupsDriver(DriverTemplate):
         :param ptdf_results: Linear analysis results used to build the feature
             matrix when PTDF-based grouping is enabled.
         """
-        DriverTemplate.__init__(self, grid=grid)
+        SimulationDriverTemplate.__init__(self, grid=grid)
 
         self.grid = grid
 

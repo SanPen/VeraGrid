@@ -1,4 +1,4 @@
-"""An exact grounded Z0=0 imposes U0=0 while its current follows network KCL."""
+"""Ideal sequence impedances fix their voltages and recover currents from network KCL."""
 import numpy as np
 import pytest
 import VeraGridEngine.api as vge
@@ -13,11 +13,25 @@ from VeraGridEngine.Simulations.PowerFlow3ph.Formulations.pf_basic_formulation_3
 @pytest.mark.parametrize('mode', (GeneratorControlMode.V, GeneratorControlMode.Q))
 @pytest.mark.parametrize('solver', (vge.SolverType.NR, vge.SolverType.LM, vge.SolverType.PowellDogLeg))
 @pytest.mark.parametrize('sbase', (25.0, 100.0))
-def test_ideal_grounded_source_kcl_and_power(mode, solver, sbase) -> None:
-    """Check the physical constraint and all sequence currents from independent branch results."""
+@pytest.mark.parametrize('z0,z2', ((0.0, None), (1e-20, 1e-20), (1e-20, 0.0)))
+def test_ideal_grounded_source_kcl_and_power(mode: GeneratorControlMode, solver: vge.SolverType,
+                                             sbase: float, z0: float, z2: float | None) -> None:
+    """Recover nonzero ideal sequence currents from independent branch results.
+
+    :param mode: PV voltage control or fixed PQ.
+    :param solver: Three-phase solver.
+    :param sbase: System power base.
+    :param z0: Ideal zero-sequence resistance and reactance.
+    :param z2: Ideal negative-sequence resistance and reactance, or None to keep finite Z2.
+    :return: None.
+    """
     grid = make_grid(sbase=sbase)
     gen = grid.generators[1]
-    gen.R0 = gen.X0 = 0.0
+    gen.R0 = gen.X0 = z0
+    if z2 is None:
+        pass
+    else:
+        gen.R2 = gen.X2 = z2
     gen.control_mode, gen.Q = mode, 3.0
     result = solve(grid, control_q=False, solver=solver)
     voltage = target_voltages(result)
@@ -28,13 +42,18 @@ def test_ideal_grounded_source_kcl_and_power(mode, solver, sbase) -> None:
     u012, i012 = transform@voltage, transform@current
     assert abs(u012[0]) < 1e-9
     assert abs(i012[0]) > 1e-3  # The ideal source must not be silently disconnected.
-    np.testing.assert_allclose(i012[2], -u012[2]/complex(gen.R2,gen.X2), atol=2e-8)
+    if z2 is None:
+        np.testing.assert_allclose(i012[2], -u012[2]/complex(gen.R2,gen.X2), atol=2e-8)
+    else:
+        assert abs(u012[2]) < 1e-9
+        assert abs(i012[2]) > 1e-3
+        assert gen.R2 == gen.X2 == z2
     assert power.sum().real == pytest.approx(gen.P,abs=1e-6)
     if mode == GeneratorControlMode.Q:
         assert power.sum().imag == pytest.approx(gen.Q,abs=1e-6)
     else:
         assert abs(u012[1]) == pytest.approx(gen.Vset,abs=1e-8)
-    assert gen.R0 == gen.X0 == 0.0
+    assert gen.R0 == gen.X0 == z0
 
 
 @pytest.mark.parametrize('mode', (GeneratorControlMode.V, GeneratorControlMode.Q))
@@ -57,13 +76,20 @@ def test_colocated_ideal_sources_share_one_constraint(mode) -> None:
 
 
 @pytest.mark.parametrize('connection', (ShuntConnectionType.Delta, ShuntConnectionType.FloatingStar))
-def test_blocked_connection_has_no_ideal_ground(connection) -> None:
+def test_blocked_connection_has_no_ideal_ground(connection: ShuntConnectionType) -> None:
+    """Check that a negative-sequence constraint does not ground a blocked I0 path.
+
+    :param connection: Floating-star or delta connection.
+    :return: None.
+    """
     grid = make_grid()
     gen = grid.generators[1]
-    gen.R0 = gen.X0 = 0
+    gen.R0 = gen.X0 = gen.R2 = gen.X2 = 1e-20
     gen.conn = connection
     assert len(formulation(grid).common_mode.ideal_phases) == 0
-    assert abs(np.mean(target_voltages(solve(grid,control_q=False)))) > 1e-5
+    voltage: np.ndarray = target_voltages(solve(grid, control_q=False))
+    assert abs(np.mean(voltage)) > 1e-5
+    assert abs(voltage @ np.exp(-2j * np.pi / 3 * np.arange(3)) / 3.0) < 1e-9
 
 
 def test_finite_and_inactive_branches_do_not_become_ideal() -> None:

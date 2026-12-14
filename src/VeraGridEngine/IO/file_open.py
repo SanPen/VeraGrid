@@ -28,6 +28,8 @@ from VeraGridEngine.IO.matpower.matpower_to_veragrid import matpower_to_veragrid
 from VeraGridEngine.IO.Eurostag.eurostag_parser import open_eurostag
 from VeraGridEngine.IO.dgs.dgs_to_veragrid import dgs_to_circuit
 from VeraGridEngine.IO.others.dpx_parser import load_dpx
+from VeraGridEngine.IO.others.plx_parser import PlxModel, plx_to_veragrid
+from VeraGridEngine.IO.pgm.pgm_import import read_pgm_data, convert_pgm_snapshot, apply_pgm_profiles
 from VeraGridEngine.IO.others.ipa_parser import load_iPA
 from VeraGridEngine.IO.veragrid.json_parser import parse_json, parse_json_data_v3
 from VeraGridEngine.IO.raw.raw_parser_writer import read_raw
@@ -37,7 +39,7 @@ from VeraGridEngine.IO.cim.cim16.cim_parser import CIMImport
 from VeraGridEngine.IO.cim.cgmes.cgmes_circuit import CgmesCircuit
 from VeraGridEngine.IO.cim.cgmes.cgmes_to_veragrid import cgmes_to_veragrid
 from VeraGridEngine.IO.veragrid.zip_interface import (
-    _validate_manufacturer_native_member_name,
+    validate_manufacturer_native_member_name,
     get_frames_from_zip,
 )
 from VeraGridEngine.Devices.Dynamic.manufacturer_native_model import ManufacturerNativeBinarySource
@@ -47,12 +49,12 @@ from VeraGridEngine.IO.veragrid.h5_interface import open_h5
 from VeraGridEngine.IO.raw.rawx_parser_writer import parse_rawx
 from VeraGridEngine.IO.others.pypsa_parser import parse_pypsa_netcdf, parse_pypsa_hdf5
 from VeraGridEngine.IO.others.pandapower_parser import Panda2VeraGrid, is_pandapower_file
-from VeraGridEngine.IO.opendss.opendss_to_veragrid import OPENDSSDIRECT_AVAILABLE, OPENDSSDIRECT_UNAVAILABLE_REASON, opendss_to_veragrid
+from VeraGridEngine.IO.opendss.opendss_to_veragrid import opendss_to_veragrid
 from VeraGridEngine.IO.ucte.devices.ucte_circuit import UcteCircuit
 from VeraGridEngine.IO.ucte.ucte_to_veragrid import convert_ucte_to_veragrid
 from VeraGridEngine.IO.others.rte_parser import rte2veragrid
 from VeraGridEngine.IO.others.anarede import PWFParser
-from VeraGridEngine.IO.iidm.iidm_parser_pypowsybl import IidmParser
+from VeraGridEngine.IO.iidm.iidm_to_veragrid import IidmParser
 from VeraGridEngine.Devices.multi_circuit import MultiCircuit
 from VeraGridEngine.Utils.Symbolic.block import Block
 from VeraGridEngine.enumerations import (
@@ -71,6 +73,11 @@ class FileOpenOptions:
     __slots__ = (
         "file_type",
         "crash_on_errors",
+        "plexos_results_folder",
+        "pgm_base_mva",
+        "pgm_frequency_hz",
+        "pgm_profile_start",
+        "pgm_profile_interval_minutes",
         "cgmes_version",
         "cgmes_map_areas_like_raw",
         "cgmes_try_to_map_dc_to_hvdc_line",
@@ -80,6 +87,8 @@ class FileOpenOptions:
         "psse_adjust_taps_to_discrete_positions",
         "psse_use_short_names",
         "psse_flatten_virtual_taps",
+        "psse_con_file",
+        "psse_dyr_file",
         "dgs_use_vsc_for_injections",
         "dgs_use_complete_models_for_injections",
         "dgs_use_dynamic_information",
@@ -106,10 +115,22 @@ class FileOpenOptions:
                  dgs_use_complete_models_for_injections: bool = False,
                  dgs_use_dynamic_information: bool = False,
                  dgs_dynamic_simulation_mode: DynamicSimulationMode | None = None,
+                 plexos_results_folder: str = "",
+                 pgm_base_mva: float = 100.0,
+                 pgm_frequency_hz: float = 50.0,
+                 pgm_profile_start: str = "2000-01-01 00:00:00",
+                 pgm_profile_interval_minutes: int = 60,
+                 psse_con_file: str = "",
+                 psse_dyr_file: str = "",
                  ):
         """
         :param file_type: FileType to load, none is unsure
         :param crash_on_errors: Mainly debug feature to allow finding the exact crash issue when loading files
+        :param plexos_results_folder: Folder containing the PLEXOS interval results.
+        :param pgm_base_mva: Base power used for PGM conversion.
+        :param pgm_frequency_hz: Frequency used for PGM conversion.
+        :param pgm_profile_start: Start time for PGM batch updates.
+        :param pgm_profile_interval_minutes: PGM batch update interval in minutes.
         :param cgmes_version: CGMES version to load
         :param cgmes_map_areas_like_raw: If active the CGMEs mapping will be:
                                             GeographicalRegion <-> Area
@@ -126,11 +147,18 @@ class FileOpenOptions:
         :param cgmes_create_busbar_section_for_every_connectivity_node: If true, create a BusBar for each
                                                                          ConnectivityNode similarly to powsybl.
         :param psse_adjust_taps_to_discrete_positions: Modify the tap angle and module to the discrete positions
+        :param psse_con_file: Optional PSS/E contingency file.
+        :param psse_dyr_file: Optional PSS/E dynamic model file.
         """
 
         # General
         self.file_type: FileType | None = file_type
         self.crash_on_errors = crash_on_errors
+        self.plexos_results_folder: str = plexos_results_folder
+        self.pgm_base_mva: float = pgm_base_mva
+        self.pgm_frequency_hz: float = pgm_frequency_hz
+        self.pgm_profile_start: str = pgm_profile_start
+        self.pgm_profile_interval_minutes: int = pgm_profile_interval_minutes
 
         # CGMES options
         self.cgmes_version: CGMESVersions | None = cgmes_version
@@ -146,6 +174,8 @@ class FileOpenOptions:
         self.psse_adjust_taps_to_discrete_positions = psse_adjust_taps_to_discrete_positions
         self.psse_use_short_names = psse_use_short_names
         self.psse_flatten_virtual_taps = psse_flatten_virtual_taps
+        self.psse_con_file: str = psse_con_file
+        self.psse_dyr_file: str = psse_dyr_file
 
         # DGS
         self.dgs_use_vsc_for_injections: bool = dgs_use_vsc_for_injections
@@ -323,6 +353,9 @@ def determine_file_type(file_name: List[str] | str) -> FileType | None:
 
         elif file_extension == '.dpx':
             return FileType.DPX
+
+        elif file_extension == '.pgm':
+            return FileType.PGM
 
         elif file_extension == '.pwf':
             return FileType.PWF
@@ -715,10 +748,10 @@ class FileOpen:
                 return None
 
         elif self.file_type == FileType.VeraGrid_h5:
-            self.circuit = open_h5(self.file_name, text_func=text_func, prog_func=progress_func)
+            self.circuit = open_h5(self.file_name, text_func=text_func, prog_func=progress_func, logger=self.logger)
 
         elif self.file_type == FileType.VeraGrid_json:
-            self.circuit = parse_json(self.file_name)
+            self.circuit = parse_json(self.file_name, logger=self.logger)
 
         # --- Common Power Flow Formats ---
         elif self.file_type == FileType.Matpower:
@@ -732,6 +765,28 @@ class FileOpen:
 
         elif self.file_type == FileType.Eurostag:
             self.circuit = open_eurostag(files=self.file_name, logger=self.logger)
+
+        elif self.file_type == FileType.PGM:
+            if isinstance(self.file_name, str):
+                pgm_inputs, pgm_updates = read_pgm_data(self.file_name)
+                self.circuit = convert_pgm_snapshot(pgm_inputs, self.options.pgm_base_mva,
+                                                    self.options.pgm_frequency_hz, self.logger)
+                apply_pgm_profiles(self.circuit, pgm_inputs, pgm_updates, self.options.pgm_profile_start,
+                                   self.options.pgm_profile_interval_minutes, self.logger)
+            else:
+                self.logger.add_error('Power Grid Model import requires one file')
+                return None
+
+        elif self.file_type == FileType.Plexos:
+            if isinstance(self.file_name, str) and os.path.isdir(self.options.plexos_results_folder):
+                plexos_model: PlxModel = PlxModel(fname=self.file_name, text_func=text_func, prog_func=progress_func)
+                self.circuit = plx_to_veragrid(
+                    mdl=plexos_model, plexos_results_folder=self.options.plexos_results_folder,
+                    text_func=text_func, prog_func=progress_func, logger=self.logger,
+                )
+            else:
+                self.logger.add_error("PLEXOS import requires a project file and a results folder")
+                return None
 
         elif self.file_type == FileType.DPX:
             self.circuit, log = load_dpx(self.file_name)
@@ -775,6 +830,12 @@ class FileOpen:
                                 text_func=text_func,
                                 progress_func=progress_func,
                                 logger=self.logger)
+            for auxiliary_file in (self.options.psse_con_file, self.options.psse_dyr_file):
+                if auxiliary_file:
+                    pss_grid.read_auxiliary_file(auxiliary_file)
+                else:
+                    pass
+            self.logger += pss_grid.auxiliary_logger
             self.circuit = psse_to_veragrid(
                 psse_circuit=pss_grid,
                 logger=self.logger,
@@ -786,6 +847,12 @@ class FileOpen:
         elif self.file_type == FileType.PSSE_rawx:
             if isinstance(self.file_name, str):
                 pss_grid = parse_rawx(self.file_name, logger=self.logger)
+                for auxiliary_file in (self.options.psse_con_file, self.options.psse_dyr_file):
+                    if auxiliary_file:
+                        pss_grid.read_auxiliary_file(auxiliary_file)
+                    else:
+                        pass
+                self.logger += pss_grid.auxiliary_logger
                 self.circuit = psse_to_veragrid(
                     psse_circuit=pss_grid,
                     logger=self.logger,
@@ -809,17 +876,6 @@ class FileOpen:
                 return None
 
         elif self.file_type == FileType.OpenDSS:
-            if not OPENDSSDIRECT_AVAILABLE:
-                self.logger.add_warning(
-                    msg=(
-                        "OpenDSS import requires the optional OpenDSSDirect.py package. "
-                        "Install it with 'pip install OpenDSSDirect.py'. Details: "
-                        f"{OPENDSSDIRECT_UNAVAILABLE_REASON}"
-                    ),
-                    device_class="OpenDSS import",
-                )
-                return None
-
             if isinstance(self.file_name, str):
                 self.circuit = opendss_to_veragrid(self.file_name, logger=self.logger)
             else:
@@ -893,7 +949,7 @@ class FileOpen:
                     ):
                         variant = provider.get_platform_variant(platform)
                         if variant is not None:
-                            _validate_manufacturer_native_member_name(variant)
+                            validate_manufacturer_native_member_name(variant)
                             if variant.zip_member not in member_names:
                                 raise ValueError(
                                     f"Manufacturer native archive member is missing: {variant.zip_member}"

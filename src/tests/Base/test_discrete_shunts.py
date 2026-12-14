@@ -4,7 +4,28 @@
 # SPDX-License-Identifier: MPL-2.0
 import VeraGridEngine.api as vge
 from VeraGridEngine import SolverType, ShuntControlMode, ConverterControlType
+from VeraGridEngine.Compilers.circuit_to_data import compile_numerical_circuit_at
+from VeraGridEngine.DataStructures.numerical_circuit import NumericalCircuit
 import numpy as np
+
+
+def test_reactive_power_shunt_retains_its_imported_admittance() -> None:
+    """Compile reactive-power fallback shunts as fixed current-step admittances.
+
+    :return: None.
+    """
+    grid: vge.MultiCircuit = vge.MultiCircuit()
+    bus: vge.Bus = vge.Bus(name="shunt bus")
+    shunt: vge.ControllableShunt = vge.ControllableShunt(
+        name="reactive-power shunt", B=12.0, control_mode=ShuntControlMode.ReactivePower)
+
+    # The imported mode has no controller target, so its operating point must remain electrically present.
+    grid.add_bus(obj=bus)
+    grid.add_controllable_shunt(bus=bus, api_obj=shunt)
+    numerical_circuit: NumericalCircuit = compile_numerical_circuit_at(circuit=grid)
+
+    assert numerical_circuit.shunt_data.Y[0].imag == 12.0
+    assert numerical_circuit.shunt_data.get_fix_injections_per_bus()[0].imag == 12.0
 
 def test_discrete_shunt():
 
@@ -82,7 +103,7 @@ def test_discrete_shunt():
     #   Run Power Flow
     # ------------------------------------------------------------------------------------------------------------------
     res = vge.power_flow(grid=grid, options=vge.PowerFlowOptions(solver_type=SolverType.NR,
-                                                                 retry_with_other_methods=False))
+                                                                 retry_with_other_methods=False), scn_idx=0)
 
     power_factory = np.array([1.0, 0.96921, 0.88907])
 
@@ -103,7 +124,7 @@ def test_discrete_shunt_parse_powerfactory():
     #   Run Power Flow
     # ------------------------------------------------------------------------------------------------------------------
     res = vge.power_flow(grid=grid, options=vge.PowerFlowOptions(solver_type=SolverType.NR,
-                                                                 retry_with_other_methods=False))
+                                                                 retry_with_other_methods=False), scn_idx=0)
 
     power_factory = np.array([0.889074, 0.969204, 1.0])
 
@@ -148,7 +169,7 @@ def test_discrete_shunt_acdc():
     #   Run AC/DC Power Flow
     # ------------------------------------------------------------------------------------------------------------------
     res = vge.power_flow(grid=grid, options=vge.PowerFlowOptions(solver_type=SolverType.NR,
-                                                                 retry_with_other_methods=False))
+                                                                 retry_with_other_methods=False), scn_idx=0)
 
     power_factory = np.array([0.889074, 0.969204, 1.0, 1.0])
 

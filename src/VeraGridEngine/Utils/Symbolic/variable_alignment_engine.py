@@ -12,10 +12,11 @@ equivalent systems of equations using structural hashing and backtracking.
 
 from __future__ import annotations
 
-from typing import Dict, List, Set, Tuple
+from typing import Dict, List, Sequence, Set, Tuple
 
 from VeraGridEngine.Utils.Symbolic.symbolic import Expr, Const, Var, BinOp, UnOp, Func, Func2
 from VeraGridEngine.Utils.Symbolic.compare_expressions_structure import (
+    canonical_const,
     canonical,
     structural_hash,
 )
@@ -397,6 +398,13 @@ class VariableAlignmentData:
         else:
             pass
 
+    def get_variable_count(self) -> int:
+        """Count the variables that carry a signature, i.e. those an alignment can map.
+
+        :return: Number of signed variables in this snapshot.
+        """
+        return len(self._keys)
+
     def build_candidate_map(self, other: "VariableAlignmentData") -> Dict[int, Set[int]]:
         """Find signature-equal variables without comparing every variable pair.
 
@@ -462,12 +470,15 @@ class VariableAlignmentEngine:
         if not self._candidate_map:
             return True
 
-        sorted_vars = sorted(
-            self._candidate_map.keys(),
-            key=lambda u: (len(self._candidate_map[u]), u),
-        )
+        sorted_vars: List[int] = [
+            uid
+            for _, uid in sorted(
+                (len(candidates), uid)
+                for uid, candidates in self._candidate_map.items()
+            )
+        ]
 
-        assigned: Dict[int, int] = {}
+        assigned: Dict[int, int] = dict()
         used_sys2: Set[int] = set()
 
         return self._recursive_match(sorted_vars, 0, assigned, used_sys2)
@@ -527,9 +538,119 @@ def align_variables(sys1: List[Expr], sys2: List[Expr],
     return engine.compute_mapping()
 
 
+def _pair_expression_variables(left: Expr, right: Expr, pairs: Dict[int, int], candidate_vars: Set[int],
+                               visited: Set[Tuple[int, int]]) -> bool:
+    """
+    Walk two expressions in their stored operand order and extend the forward variable pairs.
+
+    :param left: Representative expression.
+    :param right: Candidate expression.
+    :param pairs: Representative-to-candidate variable UIDs shared by every equation of one comparison.
+    :param candidate_vars: Candidate variable UIDs met so far; the caller only counts them.
+    :param visited: Node pairs already accepted in this comparison, by object id, as _hash_expr caches its digests.
+    :return: True when right is left with each variable replaced by its paired variable.
+    """
+    # An explicit stack keeps deep limiter chains off the interpreter recursion limit.
+    stack: List[Tuple[Expr, Expr]] = list(((left, right),))
+    source: Expr
+    target: Expr
+    while len(stack) > 0:
+        source, target = stack.pop()
+        key: Tuple[int, int] = (id(source), id(target))
+        if key in visited:
+            # Shared sub-expressions (limiters repeat their input) were already paired: walking them again
+            # cannot change the pairs and would cost exponential time on limiter chains.
+            continue
+        else:
+            visited.add(key)
+        if type(source) is not type(target):
+            return False
+        elif isinstance(source, Var):
+            if source.name != target.name:
+                return False
+            else:
+                pass
+            partner: int | None = pairs.get(source.uid, None)
+            if partner is None:
+                pairs[source.uid] = target.uid
+            elif partner != target.uid:
+                # Same-type siblings share names, so only a fixed partner keeps their variables apart.
+                return False
+            else:
+                pass
+            candidate_vars.add(target.uid)
+        elif isinstance(source, Const):
+            if canonical_const(source.value) != canonical_const(target.value):
+                return False
+            else:
+                pass
+        elif isinstance(source, BinOp):
+            if source.op != target.op:
+                return False
+            else:
+                stack.append((source.right, target.right))
+                stack.append((source.left, target.left))
+        elif isinstance(source, UnOp):
+            if source.op != target.op:
+                return False
+            else:
+                stack.append((source.operand, target.operand))
+        elif isinstance(source, Func):
+            if source.op != target.op:
+                return False
+            else:
+                stack.append((source.arg, target.arg))
+        elif isinstance(source, Func2):
+            if source.name != target.name:
+                return False
+            else:
+                stack.append((source.arg2, target.arg2))
+                stack.append((source.arg1, target.arg1))
+        else:
+            return False
+    return True
+
+
+def align_variables_by_position(sections1: Sequence[List[Expr]],
+                                sections2: Sequence[List[Expr]]) -> Tuple[Dict[int, int], Set[int]]:
+    """
+    Pair the variables of two models whose equation k is the same equation in every section.
+
+    The vectorized problems scatter representative row k to member row k, so the pairing
+    must follow that order instead of searching for any structurally similar equation.
+
+    :param sections1: Representative equations per section (state, algebraic, differential).
+    :param sections2: Candidate equations per section, in the same section order.
+    :return: Forward variable pairs and the candidate variables met, or empty containers on any mismatch.
+    """
+    pairs: Dict[int, int] = dict()
+    candidate_vars: Set[int] = set()
+    visited: Set[Tuple[int, int]] = set()
+    if len(sections1) != len(sections2):
+        return dict(), set()
+    else:
+        pass
+    section1: List[Expr]
+    section2: List[Expr]
+    for section1, section2 in zip(sections1, sections2):
+        if len(section1) != len(section2):
+            return dict(), set()
+        else:
+            pass
+        left: Expr
+        right: Expr
+        for left, right in zip(section1, section2):
+            if not _pair_expression_variables(left, right, pairs, candidate_vars, visited):
+                return dict(), set()
+            else:
+                pass
+    return pairs, candidate_vars
+
+
 __all__ = [
     "VariableAlignmentData",
     "VariableAlignmentEngine",
     "VariableSignature",
     "align_variables",
+    "align_variables_by_position",
 ]

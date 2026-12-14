@@ -171,7 +171,7 @@ def build_pss1apgen_template(vf: VarFactory, name: str | None = None) -> RmsMode
     algebraic_equations.append((pss_secondOrder_y - (pss_secondOrder_gain_k * pss_washout_y)))
     algebraic_equations.append((pss_transferFunction1_y - (((pss_transferFunction1_bb_2 - (pss_transferFunction1_d * pss_transferFunction1_a_2)) * pss_transferFunction1_x_1) + (pss_transferFunction1_d * pss_secondOrder_y))))
     algebraic_equations.append((pss_transferFunction_y - (((pss_transferFunction_bb_2 - (pss_transferFunction_d * pss_transferFunction_a_2)) * pss_transferFunction_x_1) + (pss_transferFunction_d * pss_transferFunction1_y))))
-    algebraic_equations.append((pss_VPssPu - ((sym.heaviside(((pss_transferFunction_y - pss_limiter_uMax) - sym.Const(1e-06))) * pss_limiter_uMax) + ((sym.Const(1.0) - sym.heaviside(((pss_transferFunction_y - pss_limiter_uMax) - sym.Const(1e-06)))) * ((sym.heaviside(((pss_limiter_uMin - pss_transferFunction_y) - sym.Const(1e-06))) * pss_limiter_uMin) + ((sym.Const(1.0) - sym.heaviside(((pss_limiter_uMin - pss_transferFunction_y) - sym.Const(1e-06)))) * pss_transferFunction_y))))))
+    algebraic_equations.append((pss_VPssPu - ((sym.heaviside(pss_transferFunction_y - pss_limiter_uMax) * pss_limiter_uMax) + ((sym.Const(1.0) - sym.heaviside(pss_transferFunction_y - pss_limiter_uMax)) * ((sym.heaviside(pss_limiter_uMin - pss_transferFunction_y) * pss_limiter_uMin) + ((sym.Const(1.0) - sym.heaviside(pss_limiter_uMin - pss_transferFunction_y)) * pss_transferFunction_y))))))
     algebraic_variables: list[Var] = list()
     algebraic_variables.append(pss_transferFunction_x_1)
     algebraic_variables.append(pss_transferFunction1_x_1)
@@ -234,7 +234,7 @@ def build_pss1apgen_template(vf: VarFactory, name: str | None = None) -> RmsMode
     event_parameters[pss_t6] = vf.add_const(0.02, name='')
     event_parameters[pss_transferFunction_a_1] = pss_t4
     event_parameters[pss_transferFunction_a_2] = vf.add_const(1.0, name='')
-    event_parameters[pss_transferFunction_a_end] = ((sym.heaviside(((pss_transferFunction_a_2 - (sym.Const(2.220446049250313e-14) * sym.sqrt(((pss_transferFunction_a_1 ** sym.Const(2.0)) + (pss_transferFunction_a_2 ** sym.Const(2.0)))))) - sym.Const(1e-06))) * pss_transferFunction_a_2) + ((sym.Const(1.0) - sym.heaviside(((pss_transferFunction_a_2 - (sym.Const(2.220446049250313e-14) * sym.sqrt(((pss_transferFunction_a_1 ** sym.Const(2.0)) + (pss_transferFunction_a_2 ** sym.Const(2.0)))))) - sym.Const(1e-06)))) * sym.Const(1.0)))
+    event_parameters[pss_transferFunction_a_end] = ((sym.heaviside(pss_transferFunction_a_2 - (sym.Const(2.220446049250313e-14) * sym.sqrt(((pss_transferFunction_a_1 ** sym.Const(2.0)) + (pss_transferFunction_a_2 ** sym.Const(2.0)))))) * pss_transferFunction_a_2) + ((sym.Const(1.0) - sym.heaviside(pss_transferFunction_a_2 - (sym.Const(2.220446049250313e-14) * sym.sqrt(((pss_transferFunction_a_1 ** sym.Const(2.0)) + (pss_transferFunction_a_2 ** sym.Const(2.0))))))) * sym.Const(1.0)))
     event_parameters[pss_transferFunction_b_1] = pss_t3
     event_parameters[pss_transferFunction_b_2] = vf.add_const(1.0, name='')
     event_parameters[pss_transferFunction_bb_1] = pss_transferFunction_b_1
@@ -244,7 +244,7 @@ def build_pss1apgen_template(vf: VarFactory, name: str | None = None) -> RmsMode
     event_parameters[pss_transferFunction_y_start] = vf.add_const(0.0, name='')
     event_parameters[pss_transferFunction1_a_1] = pss_t2
     event_parameters[pss_transferFunction1_a_2] = vf.add_const(1.0, name='')
-    event_parameters[pss_transferFunction1_a_end] = ((sym.heaviside(((pss_transferFunction1_a_2 - (sym.Const(2.220446049250313e-14) * sym.sqrt(((pss_transferFunction1_a_1 ** sym.Const(2.0)) + (pss_transferFunction1_a_2 ** sym.Const(2.0)))))) - sym.Const(1e-06))) * pss_transferFunction1_a_2) + ((sym.Const(1.0) - sym.heaviside(((pss_transferFunction1_a_2 - (sym.Const(2.220446049250313e-14) * sym.sqrt(((pss_transferFunction1_a_1 ** sym.Const(2.0)) + (pss_transferFunction1_a_2 ** sym.Const(2.0)))))) - sym.Const(1e-06)))) * sym.Const(1.0)))
+    event_parameters[pss_transferFunction1_a_end] = ((sym.heaviside(pss_transferFunction1_a_2 - (sym.Const(2.220446049250313e-14) * sym.sqrt(((pss_transferFunction1_a_1 ** sym.Const(2.0)) + (pss_transferFunction1_a_2 ** sym.Const(2.0)))))) * pss_transferFunction1_a_2) + ((sym.Const(1.0) - sym.heaviside(pss_transferFunction1_a_2 - (sym.Const(2.220446049250313e-14) * sym.sqrt(((pss_transferFunction1_a_1 ** sym.Const(2.0)) + (pss_transferFunction1_a_2 ** sym.Const(2.0))))))) * sym.Const(1.0)))
     event_parameters[pss_transferFunction1_b_1] = pss_t1
     event_parameters[pss_transferFunction1_b_2] = vf.add_const(1.0, name='')
     event_parameters[pss_transferFunction1_bb_1] = pss_transferFunction1_b_1
@@ -271,7 +271,7 @@ def build_pss1apgen_template(vf: VarFactory, name: str | None = None) -> RmsMode
     event_parameters[pss_washout_derivative_initType] = vf.add_const(1.0, name='')
     event_parameters[pss_limiter_limitsAtInit] = vf.add_const(1.0, name='')
     event_parameters[pss_limiter_strict] = vf.add_const(0.0, name='')
-    event_parameters[pss_washout_derivative_zeroGain] = sym.heaviside(((sym.Const(2.220446049250313e-16) - sym.abs(pss_washout_derivative_k)) - sym.Const(1e-06)))
+    event_parameters[pss_washout_derivative_zeroGain] = sym.heaviside(sym.Const(2.220446049250313e-16) - sym.abs(pss_washout_derivative_k))
     mode_parameters: dict[Var, Expr | Const] = dict()
     initial_equations: dict[Var, Expr | Const] = dict()
     initial_equations[pss_secondOrder_secondOrder_y] = pss_secondOrder_Y0

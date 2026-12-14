@@ -7,7 +7,7 @@ from __future__ import annotations
 import os
 from typing import TYPE_CHECKING
 
-from PySide6 import QtWidgets
+from PySide6 import QtCore, QtGui, QtWidgets
 
 import VeraGrid.Gui.gui_functions as gf
 import VeraGrid.Session.file_handler as filedrv
@@ -18,7 +18,7 @@ from VeraGridEngine.IO.cim.cgmes.cgmes_export import get_available_cgmes_profile
 from VeraGridEngine.enumerations import CGMESVersions, CgmesExportMode, FileType
 
 if TYPE_CHECKING:
-    from VeraGrid.Gui.Main.SubClasses.io import IoMain
+    from VeraGrid.Gui.Main.VeraGridMain import VeraGridMainGUI
 
 
 class CgmesExportDialogue(QtWidgets.QDialog):
@@ -26,7 +26,7 @@ class CgmesExportDialogue(QtWidgets.QDialog):
     Dialogue to export the active circuit to CGMES.
     """
 
-    def __init__(self, app: IoMain) -> None:
+    def __init__(self, app: VeraGridMainGUI) -> None:
         """
         Build the CGMES export dialogue.
 
@@ -43,7 +43,7 @@ class CgmesExportDialogue(QtWidgets.QDialog):
         self.grid = app.circuit
         self.sessions_data = app.session
         self.project_directory = app.project_directory
-        self.app: IoMain = app
+        self.app: VeraGridMainGUI = app
         self.current_boundary_set: str = ""
 
         self.cgmes_export_modes: list[CgmesExportMode] = [
@@ -276,7 +276,11 @@ class CgmesExportDialogue(QtWidgets.QDialog):
         """
         export_mode: CgmesExportMode = self.get_selected_export_mode()
         cgmes_version: CGMESVersions = self.ui.cgmes_version_comboBox.currentData()
-        cgmes_profiles_txt: list[str] = gf.get_checked_values(mdl=self.ui.cgmes_profiles_listView.model())
+        profiles_model: QtCore.QAbstractItemModel | None = self.ui.cgmes_profiles_listView.model()
+        if isinstance(profiles_model, QtGui.QStandardItemModel):
+            cgmes_profiles_txt: list[str] = gf.get_checked_values(mdl=profiles_model)
+        else:
+            cgmes_profiles_txt = list()
         cgmes_profiles: list[CgmesProfileType] = [self.cgmes_profiles_dict[e] for e in cgmes_profiles_txt]
         cgmes_one_file_per_profile: bool = self.ui.cgmes_single_profile_per_file_checkBox.isChecked()
         cgmes_map_areas_like_raw: bool = self.ui.cgmes_map_regions_like_raw_checkBox.isChecked()
@@ -302,11 +306,12 @@ class CgmesExportDialogue(QtWidgets.QDialog):
                                             cgmes_map_areas_like_raw=cgmes_map_areas_like_raw,
                                             cgmes_export_mode=export_mode,
                                             t_idx=selected_t_idx,
-                                            file_type=FileType.CGMES)
+                                            file_type=FileType.CGMES,
+                                            scn_idx=self.app.database_tab.get_time_series_scn_idx())
 
         # Keep the default save path aligned with the active grid name so the
         # user gets deterministic archive or file names without extra typing.
-        default_name: str = os.path.join(self.project_directory, self.app.ui.grid_name_line_edit.text())
+        default_name: str = os.path.join(self.project_directory, self.app.settings_window.get_grid_name())
 
         files_types: str = "CGMES (*.zip);;"
         filename, type_selected = QtWidgets.QFileDialog.getSaveFileName(self,

@@ -1,0 +1,435 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<ui version="4.0">
+ <class>GridMapWidget</class>
+ <widget class="QSplitter" name="GridMapWidget">
+  <property name="geometry">
+   <rect>
+    <x>0</x>
+    <y>0</y>
+    <width>1064</width>
+    <height>621</height>
+   </rect>
+  </property>
+  <property name="orientation">
+   <enum>Qt::Orientation::Horizontal</enum>
+  </property>
+  <widget class="QToolBox" name="left_panel_toolbox">
+   <widget class="QFrame" name="frame1">
+    <property name="geometry">
+     <rect>
+      <x>0</x>
+      <y>0</y>
+      <width>118</width>
+      <height>557</height>
+     </rect>
+    </property>
+    <attribute name="icon">
+     <iconset resource="../../Icons/icons.qrc">
+      <normaloff>:/Icons/icons/Catalogue.png</normaloff>:/Icons/icons/Catalogue.png</iconset>
+    </attribute>
+    <attribute name="label">
+     <string>Library</string>
+    </attribute>
+    <layout class="QVBoxLayout" name="frame1_layout">
+     <property name="leftMargin">
+      <number>0</number>
+     </property>
+     <property name="topMargin">
+      <number>0</number>
+     </property>
+     <property name="rightMargin">
+      <number>0</number>
+     </property>
+     <property name="bottomMargin">
+      <number>0</number>
+     </property>
+     <item>
+      <widget class="QListView" name="library_view" />
+     </item>
+    </layout>
+   </widget>
+   <widget class="QFrame" name="frame2">
+    <property name="geometry">
+     <rect>
+      <x>0</x>
+      <y>0</y>
+      <width>118</width>
+      <height>557</height>
+     </rect>
+    </property>
+    <attribute name="icon">
+     <iconset resource="../../Icons/icons.qrc">
+      <normaloff>:/Icons/icons/data.png</normaloff>:/Icons/icons/data.png</iconset>
+    </attribute>
+    <attribute name="label">
+     <string>Properties</string>
+    </attribute>
+    <layout class="QVBoxLayout" name="frame2_layout">
+     <property name="leftMargin">
+      <number>0</number>
+     </property>
+     <property name="topMargin">
+      <number>0</number>
+     </property>
+     <property name="rightMargin">
+      <number>0</number>
+     </property>
+     <property name="bottomMargin">
+      <number>0</number>
+     </property>
+     <item>
+      <widget class="QComboBox" name="filter_combo" />
+     </item>
+     <item>
+      <widget class="QTableView" name="object_editor_table" />
+     </item>
+    </layout>
+   </widget>
+  </widget>
+  <widget class="QFrame" name="canvas">
+   <layout class="QVBoxLayout" name="canvas_layout">
+    <property name="spacing">
+     <number>0</number>
+    </property>
+    <property name="leftMargin">
+     <number>0</number>
+    </property>
+    <property name="topMargin">
+     <number>0</number>
+    </property>
+    <property name="rightMargin">
+     <number>0</number>
+    </property>
+    <property name="bottomMargin">
+     <number>0</number>
+    </property>
+    <item>
+     <widget class="QToolBar" name="mapToolbar">
+      <property name="movable">
+       <bool>false</bool>
+      </property>
+      <property name="iconSize">
+       <size>
+        <width>16</width>
+        <height>16</height>
+       </size>
+      </property>
+      <property name="toolButtonStyle">
+       <enum>Qt::ToolButtonStyle::ToolButtonIconOnly</enum>
+      </property>
+      <property name="floatable">
+       <bool>false</bool>
+      </property>
+      <action name="action_settings">
+       <property name="icon">
+        <iconset resource="../../Icons/icons.qrc">
+         <normaloff>:/Icons/icons/edit.png</normaloff>
+        </iconset>
+       </property>
+       <property name="text">
+        <string>Map settings</string>
+       </property>
+      </action>
+      <action name="action_provider">
+       <property name="text">
+        <string>Map tile provider</string>
+       </property>
+      </action>
+      <action name="action_country">
+       <property name="icon">
+        <iconset resource="../../Icons/icons.qrc">
+         <normaloff>:/Icons/icons/map.png</normaloff>
+        </iconset>
+       </property>
+       <property name="text">
+        <string>Country scale</string>
+       </property>
+      </action>
+      <action name="action_region">
+       <property name="icon">
+        <iconset resource="../../Icons/icons.qrc">
+         <normaloff>:/Icons/icons/community.png</normaloff>
+        </iconset>
+       </property>
+       <property name="text">
+        <string>Region scale</string>
+       </property>
+      </action>
+      <action name="action_municipality">
+       <property name="icon">
+        <iconset resource="../../Icons/icons.qrc">
+         <normaloff>:/Icons/icons/region.png</normaloff>
+        </iconset>
+       </property>
+       <property name="text">
+        <string>Municipality scale</string>
+       </property>
+      </action>
+      <action name="action_street">
+       <property name="icon">
+        <iconset resource="../../Icons/icons.qrc">
+         <normaloff>:/Icons/icons/municipality.png</normaloff>
+        </iconset>
+       </property>
+       <property name="text">
+        <string>Street scale</string>
+       </property>
+      </action>
+      <action name="action_autoscale">
+       <property name="icon">
+        <iconset resource="../../Icons/icons.qrc">
+         <normaloff>:/Icons/icons/map_autoscale.png</normaloff>
+        </iconset>
+       </property>
+       <property name="text">
+        <string>Automatically scale grid elements</string>
+       </property>
+       <property name="checkable">
+        <bool>true</bool>
+       </property>
+      </action>
+      <action name="action_names">
+       <property name="icon">
+        <iconset resource="../../Icons/icons.qrc">
+         <normaloff>:/Icons/icons/schematic_labels.png</normaloff>
+        </iconset>
+       </property>
+       <property name="text">
+        <string>Show substation names</string>
+       </property>
+       <property name="checkable">
+        <bool>true</bool>
+       </property>
+      </action>
+      <action name="action_zoom_in">
+       <property name="icon">
+        <iconset resource="../../Icons/icons.qrc">
+         <normaloff>:/Icons/icons/zoom_in.png</normaloff>
+        </iconset>
+       </property>
+       <property name="text">
+        <string>Zoom in</string>
+       </property>
+       <property name="toolTip">
+        <string>Zoom in (Ctrl++)</string>
+       </property>
+      </action>
+      <action name="action_zoom_out">
+       <property name="icon">
+        <iconset resource="../../Icons/icons.qrc">
+         <normaloff>:/Icons/icons/zoom_out.png</normaloff>
+        </iconset>
+       </property>
+       <property name="text">
+        <string>Zoom out</string>
+       </property>
+       <property name="toolTip">
+        <string>Zoom out (Ctrl+-)</string>
+       </property>
+      </action>
+      <action name="action_center">
+       <property name="icon">
+        <iconset resource="../../Icons/icons.qrc">
+         <normaloff>:/Icons/icons/resize.png</normaloff>
+        </iconset>
+       </property>
+       <property name="text">
+        <string>Center view</string>
+       </property>
+       <property name="toolTip">
+        <string>Center view (Ctrl+E)</string>
+       </property>
+      </action>
+      <action name="action_color">
+       <property name="icon">
+        <iconset resource="../../Icons/icons.qrc">
+         <normaloff>:/Icons/icons/grid_icon.png</normaloff>
+        </iconset>
+       </property>
+       <property name="text">
+        <string>Color map by association or voltage...</string>
+       </property>
+      </action>
+      <action name="action_color_lines">
+       <property name="icon">
+        <iconset resource="../../Icons/icons.qrc">
+         <normaloff>:/Icons/icons/grid_icon.png</normaloff>
+        </iconset>
+       </property>
+       <property name="text">
+        <string>Color lines by voltage level</string>
+       </property>
+      </action>
+      <action name="action_consolidate">
+       <property name="icon">
+        <iconset resource="../../Icons/icons.qrc">
+         <normaloff>:/Icons/icons/assign_to_profile.png</normaloff>
+        </iconset>
+       </property>
+       <property name="text">
+        <string>Consolidate coordinates</string>
+       </property>
+      </action>
+      <action name="action_reset">
+       <property name="icon">
+        <iconset resource="../../Icons/icons.qrc">
+         <normaloff>:/Icons/icons/down.png</normaloff>
+        </iconset>
+       </property>
+       <property name="text">
+        <string>Reset diagram coordinates to database values</string>
+       </property>
+      </action>
+      <action name="action_picture">
+       <property name="icon">
+        <iconset resource="../../Icons/icons.qrc">
+         <normaloff>:/Icons/icons/picture.png</normaloff>
+        </iconset>
+       </property>
+       <property name="text">
+        <string>Take picture</string>
+       </property>
+      </action>
+      <action name="action_video">
+       <property name="icon">
+        <iconset resource="../../Icons/icons.qrc">
+         <normaloff>:/Icons/icons/record.png</normaloff>
+        </iconset>
+       </property>
+       <property name="text">
+        <string>Record video</string>
+       </property>
+      </action>
+      <addaction name="action_settings" />
+      <addaction name="action_provider" />
+      <addaction name="action_country" />
+      <addaction name="action_region" />
+      <addaction name="action_municipality" />
+      <addaction name="action_street" />
+      <addaction name="action_autoscale" />
+      <addaction name="action_names" />
+      <addaction name="separator" />
+      <addaction name="action_zoom_in" />
+      <addaction name="action_zoom_out" />
+      <addaction name="action_center" />
+      <addaction name="separator" />
+      <addaction name="action_color" />
+      <addaction name="action_color_lines" />
+      <addaction name="action_consolidate" />
+      <addaction name="action_reset" />
+      <addaction name="separator" />
+      <addaction name="action_picture" />
+      <addaction name="action_video" />
+     </widget>
+    </item>
+    <item>
+     <widget class="QFrame" name="view_host">
+      <property name="sizePolicy">
+       <sizepolicy hsizetype="Preferred" vsizetype="Expanding">
+        <horstretch>0</horstretch>
+        <verstretch>0</verstretch>
+       </sizepolicy>
+      </property>
+      <layout class="QVBoxLayout" name="view_layout">
+       <property name="leftMargin">
+        <number>0</number>
+       </property>
+       <property name="topMargin">
+        <number>0</number>
+       </property>
+       <property name="rightMargin">
+        <number>0</number>
+       </property>
+       <property name="bottomMargin">
+        <number>0</number>
+       </property>
+      </layout>
+     </widget>
+    </item>
+    <item>
+     <widget class="QFrame" name="time_frame">
+      <property name="minimumSize">
+       <size>
+        <width>0</width>
+        <height>32</height>
+       </size>
+      </property>
+      <layout class="QHBoxLayout" name="time_layout" stretch="0,0,0,2,0,1">
+       <property name="leftMargin">
+        <number>0</number>
+       </property>
+       <property name="topMargin">
+        <number>0</number>
+       </property>
+       <property name="rightMargin">
+        <number>0</number>
+       </property>
+       <property name="bottomMargin">
+        <number>0</number>
+       </property>
+       <item>
+        <widget class="QComboBox" name="palette_comboBox">
+         <property name="toolTip">
+          <string>Color palette</string>
+         </property>
+        </widget>
+       </item>
+       <item>
+        <widget class="QComboBox" name="results_combo">
+         <property name="toolTip">
+          <string>Available results</string>
+         </property>
+        </widget>
+       </item>
+       <item>
+        <widget class="QPushButton" name="colour_button">
+         <property name="toolTip">
+          <string>Color the grid with the selected study</string>
+         </property>
+         <property name="icon">
+          <iconset resource="../../Icons/icons.qrc">
+           <normaloff>:/Icons/icons/color_grid.png</normaloff>:/Icons/icons/color_grid.png</iconset>
+         </property>
+         <property name="flat">
+          <bool>true</bool>
+         </property>
+        </widget>
+       </item>
+       <item>
+        <widget class="QSlider" name="time_slider">
+         <property name="orientation">
+          <enum>Qt::Orientation::Horizontal</enum>
+         </property>
+        </widget>
+       </item>
+       <item>
+        <widget class="QLabel" name="time_label">
+         <property name="text">
+          <string>Snapshot</string>
+         </property>
+        </widget>
+       </item>
+       <item>
+        <spacer name="time_spacer">
+         <property name="orientation">
+          <enum>Qt::Orientation::Horizontal</enum>
+         </property>
+         <property name="sizeHint" stdset="0">
+          <size>
+           <width>40</width>
+           <height>20</height>
+          </size>
+         </property>
+        </spacer>
+       </item>
+      </layout>
+     </widget>
+    </item>
+   </layout>
+  </widget>
+ </widget>
+ <resources>
+  <include location="../../Icons/icons.qrc" />
+ </resources>
+ <connections />
+</ui>

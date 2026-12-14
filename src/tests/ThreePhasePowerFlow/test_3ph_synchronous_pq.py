@@ -7,6 +7,8 @@ import numpy as np
 import pytest
 
 import VeraGridEngine.api as vge
+from VeraGridEngine.Compilers.circuit_to_data import compile_numerical_circuit_at
+from VeraGridEngine.DataStructures.numerical_circuit import NumericalCircuit
 from VeraGridEngine.enumerations import GeneratorControlMode, ShuntConnectionType
 from tests.ThreePhasePowerFlow.test_3ph_positive_sequence_voltage_control import make_grid, solve, target_voltages
 from tests.ThreePhasePowerFlow.test_3ph_common_mode import floating_grid, formulation
@@ -120,7 +122,7 @@ def test_pq_preserves_physical_common_mode(connection: ShuntConnectionType) -> N
 
 @pytest.mark.parametrize('sequence', (0, 2))
 def test_pq_invalid_sequence_names_machine(sequence: int) -> None:
-    """Missing physical impedances produce the existing specific diagnosis.
+    """A nonfinite impedance in compiled data identifies the sequence and machine.
 
     :param sequence: Invalid passive sequence.
     :return: None.
@@ -129,16 +131,12 @@ def test_pq_invalid_sequence_names_machine(sequence: int) -> None:
     gen: vge.Generator = grid.generators[1]
     gen.name = 'PQ machine'
     gen.control_mode = GeneratorControlMode.Q
-    # Non-finite properties are rejected at assignment by devel's device contract.
-    with pytest.raises(ValueError, match=rf'Non-finite value rejected for Generator\.R{sequence}'):
-        if sequence == 0:
-            gen.R0 = float('nan')
-        else:
-            gen.R2 = float('nan')
-    # A finite but invalid impedance still requires the machine-specific physical diagnosis.
-    with pytest.raises(ValueError, match=f'Z{sequence}.*PQ machine'):
-        if sequence == 0:
-            gen.R0, gen.X0 = 1e-20, 0.0
-        else:
-            gen.R2, gen.X2 = 1e-20, 0.0
-        formulation(grid)
+    numerical: NumericalCircuit = compile_numerical_circuit_at(grid, fill_three_phase=True)
+    # Put the invalid input directly in compiled data to exercise the solver guard.
+    if sequence == 0:
+        numerical.generator_data.r0[1] = np.nan
+    else:
+        numerical.generator_data.r2[1] = np.nan
+    with pytest.raises(ValueError, match=f'U1 power-flow Z{sequence} must be finite.*PQ machine') as error:
+        formulation(grid, nc=numerical)
+    assert 'PowerFactory' not in str(error.value)

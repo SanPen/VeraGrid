@@ -13,6 +13,7 @@ from VeraGrid.Gui.DynamicModelEditor.Editor.Routing.routing_elements import Rout
 from VeraGrid.Gui.DynamicModelEditor.Editor.Routing.routing_edit_validation import RoutingEditValidationResult
 from VeraGrid.Gui.DynamicModelEditor.Editor.Routing.routing_geometry import RoutingGeometry
 from VeraGrid.Gui.DynamicModelEditor.Editor.Routing.routing_graph import RoutingGraph
+from VeraGrid.Gui.DynamicModelEditor.Editor.Routing.routing_policy import AutomaticRoutingPolicy
 from VeraGrid.Gui.DynamicModelEditor.Editor.Routing.routing_scene_geometry import RoutingBlockGeometry
 from VeraGrid.Gui.DynamicModelEditor.Editor.Routing.routing_scene_geometry import RoutingBounds
 from VeraGrid.Gui.DynamicModelEditor.Editor.Routing.routing_scene_geometry import RoutingConnectionGeometry
@@ -259,12 +260,17 @@ class RoutingEditor:
         else:
             return False, affected_node_ids
 
-    def move_segment(self, segment_id: int, coordinate_offset: float) -> bool:
+    def move_segment(self, segment_id: int, coordinate_offset: float, alignment_distance: float = 0.0) -> bool:
         """
         Move one interior segment along its perpendicular axis.
 
+        A segment that ends close enough to the line of a parallel neighbour
+        snaps onto it. The segment between them then has no length, so the
+        router removes the elbows that no longer bend the route.
+
         :param segment_id: Segment identifier.
         :param coordinate_offset: Requested offset along the allowed drag axis.
+        :param alignment_distance: Largest distance at which the segment snaps onto a parallel neighbour.
         :return: ``True`` when the segment moved.
         """
         route_segment: RoutingSegment | None = self._graph.get_segment(segment_id)
@@ -285,7 +291,21 @@ class RoutingEditor:
         else:
             pass
 
-        offset_value: float = float(coordinate_offset)
+        # The segment moves along the axis perpendicular to itself: a
+        # horizontal segment changes its y coordinate, a vertical one its x.
+        current_coordinate: float
+        if segment_axis == RoutingAxis.HORIZONTAL:
+            current_coordinate = start_node.get_position().get_y()
+        else:
+            current_coordinate = start_node.get_position().get_x()
+        target_coordinate: float = self._snap_segment_to_alignment(
+            start_node=start_node,
+            end_node=end_node,
+            segment_axis=segment_axis,
+            requested_coordinate=current_coordinate + float(coordinate_offset),
+            alignment_distance=alignment_distance,
+        )
+        offset_value: float = target_coordinate - current_coordinate
         if abs(offset_value) <= 1.0e-9:
             return True
         else:
@@ -293,7 +313,7 @@ class RoutingEditor:
 
         # Segment dragging is one local coordinate update on the two endpoint
         # elbows of that segment. The graph topology and every unrelated node
-        # stay untouched.
+        # stay untouched, unless the move aligns the route with itself.
         graph_snapshot: RoutingGraph = self._graph.clone()
 
         # A segment move edits exactly the two elbow nodes that bound the moved
@@ -327,8 +347,20 @@ class RoutingEditor:
                     )
                 )
 
+            # An aligned segment leaves a neighbour without length. Removing
+            # the elbows that no longer bend the route changes the topology,
+            # so the whole route is validated afterwards.
+            affected_node_ids: list[int]
+            if self._remove_aligned_elbows():
+                affected_node_ids = list()
+                route_node: RoutingNode
+                for route_node in self._graph.get_nodes():
+                    affected_node_ids.append(route_node.get_node_id())
+            else:
+                affected_node_ids = list((start_node.get_node_id(), end_node.get_node_id(),))
+
             validation_result: RoutingEditValidationResult = self._validate_constraints(
-                affected_node_ids=list((start_node.get_node_id(), end_node.get_node_id(),)),
+                affected_node_ids=affected_node_ids,
             )
             if validation_result == RoutingEditValidationResult.VALID:
                 return True
@@ -343,6 +375,162 @@ class RoutingEditor:
         except Exception:
             self._graph._restore_from(graph_snapshot)
             raise
+
+    def _snap_segment_to_alignment(
+            self,
+            start_node: RoutingNode,
+            end_node: RoutingNode,
+            segment_axis: RoutingAxis,
+            requested_coordinate: float,
+            alignment_distance: float,
+    ) -> float:
+        """
+        Return the coordinate of a parallel neighbour close to the requested one.
+
+        The perpendicular segments before and after the moved one lead to its
+        parallel neighbours. Taking the far node of each perpendicular segment
+        gives the line of that neighbour. Only elbows count: aligning with an
+        endpoint stub would remove the stub continuation.
+
+        :param start_node: First elbow of the moved segment.
+        :param end_node: Second elbow of the moved segment.
+        :param segment_axis: Axis of the moved segment.
+        :param requested_coordinate: Coordinate requested by the drag.
+        :param alignment_distance: Largest distance at which the segment snaps.
+        :return: Neighbour coordinate when one is close enough, else the requested one.
+        """
+        best_coordinate: float = requested_coordinate
+        best_distance: float = alignment_distance
+        moved_node: RoutingNode
+        for moved_node in (start_node, end_node):
+            neighbour_node: RoutingNode
+            for neighbour_node in self._graph.adjacent_nodes(moved_node.get_node_id()):
+                is_moved_segment_node: bool = (neighbour_node.get_node_id() == start_node.get_node_id()
+                                               or neighbour_node.get_node_id() == end_node.get_node_id())
+                if is_moved_segment_node or neighbour_node.get_kind() != RoutingNodeKind.ELBOW:
+                    pass
+                else:
+                    neighbour_coordinate: float
+                    if segment_axis == RoutingAxis.HORIZONTAL:
+                        neighbour_coordinate = neighbour_node.get_position().get_y()
+                    else:
+                        neighbour_coordinate = neighbour_node.get_position().get_x()
+                    distance: float = abs(neighbour_coordinate - requested_coordinate)
+                    if distance <= best_distance:
+                        best_coordinate = neighbour_coordinate
+                        best_distance = distance
+                    else:
+                        pass
+        return best_coordinate
+
+    def _remove_aligned_elbows(self) -> bool:
+        """
+        Remove the elbows that no longer bend the route.
+
+        An elbow that coincides with its predecessor, or lies on the line
+        between its neighbours, does not change direction. Ports, stubs and
+        the stub continuation elbows are mandatory and always stay.
+
+        :return: ``True`` when at least one elbow was removed.
+        """
+        ordered_nodes: list[RoutingNode] = self._graph.get_ordered_nodes()
+        node_count: int = len(ordered_nodes)
+
+        # Mandatory nodes come from the route order: an elbow next to a stub
+        # is the continuation that keeps the port attachment straight.
+        mandatory_node_ids: set[int] = set()
+        node_index: int
+        for node_index in range(node_count):
+            route_node: RoutingNode = ordered_nodes[node_index]
+            touches_stub: bool = (
+                (node_index > 0 and ordered_nodes[node_index - 1].get_kind() == RoutingNodeKind.STUB)
+                or (node_index + 1 < node_count and ordered_nodes[node_index + 1].get_kind() == RoutingNodeKind.STUB)
+            )
+            if route_node.get_kind() != RoutingNodeKind.ELBOW or touches_stub:
+                mandatory_node_ids.add(route_node.get_node_id())
+            else:
+                pass
+
+        # First pass: a free elbow at the position of its predecessor closes a
+        # segment without length. When the predecessor is the free one, it
+        # makes way for the mandatory node.
+        distinct_nodes: list[RoutingNode] = list()
+        for route_node in ordered_nodes:
+            if len(distinct_nodes) == 0:
+                distinct_nodes.append(route_node)
+            elif not self._points_are_equal(distinct_nodes[-1].get_position(), route_node.get_position()):
+                distinct_nodes.append(route_node)
+            elif route_node.get_node_id() not in mandatory_node_ids:
+                pass
+            elif distinct_nodes[-1].get_node_id() not in mandatory_node_ids:
+                distinct_nodes[-1] = route_node
+            else:
+                distinct_nodes.append(route_node)
+
+        # Second pass: a free elbow between two nodes of the same line is no
+        # bend. It is compared with the last kept node, so a run of aligned
+        # elbows collapses in one pass.
+        kept_nodes: list[RoutingNode] = list()
+        for node_index in range(len(distinct_nodes)):
+            route_node = distinct_nodes[node_index]
+            is_interior: bool = 0 < node_index < len(distinct_nodes) - 1
+            if is_interior and route_node.get_node_id() not in mandatory_node_ids and self._are_points_aligned(
+                    first_point=kept_nodes[-1].get_position(),
+                    middle_point=route_node.get_position(),
+                    last_point=distinct_nodes[node_index + 1].get_position(),
+            ):
+                pass
+            else:
+                kept_nodes.append(route_node)
+
+        if len(kept_nodes) == node_count:
+            return False
+        else:
+            pass
+
+        # The kept nodes are reconnected in route order with new segments.
+        # Segment identifiers continue after the largest existing one, so no
+        # identifier is reused for a different segment.
+        next_segment_id: int = 1
+        route_segment: RoutingSegment
+        for route_segment in self._graph.get_segments():
+            next_segment_id = max(next_segment_id, route_segment.get_segment_id() + 1)
+            self._graph._remove_segment(route_segment.get_segment_id())
+        kept_node_ids: set[int] = set()
+        for route_node in kept_nodes:
+            kept_node_ids.add(route_node.get_node_id())
+        for route_node in ordered_nodes:
+            if route_node.get_node_id() in kept_node_ids:
+                pass
+            else:
+                self._graph._remove_node(route_node.get_node_id())
+        for node_index in range(len(kept_nodes) - 1):
+            self._graph._add_segment(
+                RoutingSegment(
+                    segment_id=next_segment_id,
+                    start_node_id=kept_nodes[node_index].get_node_id(),
+                    end_node_id=kept_nodes[node_index + 1].get_node_id(),
+                )
+            )
+            next_segment_id += 1
+        return True
+
+    def _are_points_aligned(self, first_point: RoutingPoint, middle_point: RoutingPoint,
+                            last_point: RoutingPoint) -> bool:
+        """
+        Return whether three points lie on one horizontal or vertical line.
+
+        :param first_point: Point before the middle one.
+        :param middle_point: Point whose bend is checked.
+        :param last_point: Point after the middle one.
+        :return: ``True`` when the middle point does not change direction.
+        """
+        epsilon: float = 1.0e-9
+        same_x: bool = (abs(first_point.get_x() - middle_point.get_x()) <= epsilon
+                        and abs(middle_point.get_x() - last_point.get_x()) <= epsilon)
+        same_y: bool = (abs(first_point.get_y() - middle_point.get_y()) <= epsilon
+                        and abs(middle_point.get_y() - last_point.get_y()) <= epsilon)
+        return same_x or same_y
 
     def _choose_closest_candidate(
             self,
@@ -604,6 +792,7 @@ class RoutingEditor:
 
             # Manual geometry cannot collapse, become diagonal, cross another
             # part of its own route or backtrack over an adjacent segment.
+            # Other wires may only be crossed cleanly, as in Simulink.
             # These failures act as drag limits and must never invoke automatic
             # route reconstruction.
             if not self._constraints.is_segment_orthogonal(segment=route_segment):
@@ -650,6 +839,7 @@ class RoutingEditor:
                 if self._constraints.validate_segment(
                         segment=route_segment,
                         connection_geometry=self._connection_geometry,
+                        routing_policy=AutomaticRoutingPolicy.ALLOW_PROPER_CROSSINGS,
                 ):
                     pass
                 else:
@@ -665,6 +855,7 @@ class RoutingEditor:
                         segment=route_segment,
                         block_bounds=start_owner_bounds,
                         connection_geometry=self._connection_geometry,
+                        routing_policy=AutomaticRoutingPolicy.ALLOW_PROPER_CROSSINGS,
                 ):
                     pass
                 else:
@@ -680,6 +871,7 @@ class RoutingEditor:
                         segment=route_segment,
                         block_bounds=end_owner_bounds,
                         connection_geometry=self._connection_geometry,
+                        routing_policy=AutomaticRoutingPolicy.ALLOW_PROPER_CROSSINGS,
                 ):
                     pass
                 else:

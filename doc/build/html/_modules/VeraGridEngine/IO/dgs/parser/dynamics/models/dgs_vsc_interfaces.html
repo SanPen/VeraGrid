@@ -1,0 +1,288 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../../../../../../../">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VeraGridEngine.IO.dgs.parser.dynamics.models.dgs_vsc_interfaces &mdash; VeraGrid 7.0.2 documentation</title>
+      <link rel="stylesheet" type="text/css" href="../../../../../../../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../../../../../../../_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="../../../../../../../_static/graphviz.css?v=4ae1632d" />
+      <link rel="stylesheet" type="text/css" href="../../../../../../../_static/style.css?v=ba3a54df" />
+
+  
+      <script src="../../../../../../../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../../../../../../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../../../../../../../_static/documentation_options.js?v=7c65b01c"></script>
+      <script src="../../../../../../../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../../../../../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../../../../../../../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../../../../../../../genindex.html" />
+    <link rel="search" title="Search" href="../../../../../../../search.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../../../../../../../index.html" class="icon icon-home">
+            VeraGrid
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../../../../../../../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../../../md_source/installation.html">💽 Installation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../../../md_source/user_interface.html">📊 User interface</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../../../md_source/veragrid_scripting_guide.html">📑 VeraGrid scripting guide</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../../../md_source/grid_analysis.html">🔎 Grid analysis</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../../../md_source/structure.html">🌁 Structure of VeraGrid</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../../../md_source/modelling.html">📐 Grid Modelling</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../../../md_source/device_relationships.html">🌟 Device Relationship Graph</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../../../md_source/model_debugging.html">🪲 Model debugging</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../../../md_source/file_operations.html">💾 File loading and saving</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../../../md_source/topology.html">🌵 Topology</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../../../md_source/clustering.html">🎳 Clustering</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../../../md_source/grid_reduction.html">👾 Grid Reduction</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../../../md_source/procedural_grid.html">🕸️ Procedural Grid Expansion</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../../../md_source/power_flow.html">🔥 Power flow</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../../../md_source/harmonics.html">🌊 Three-phase harmonics</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../../../md_source/linear_analysis.html">📏 Linear analysis</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../../../md_source/optimal_power_flow.html">🏁 Optimal power flow</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../../../md_source/sddp.html">💧🔋 Stochastic Dual Dynamic Programming (SDDP)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../../../md_source/short_circuit.html">⚡ Short-Circuit</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../../../md_source/protection_coordination.html">🛡️ Protection Coordination</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../../../md_source/protection_sequence.html">⚡ Protection Operation Sequences</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../../../md_source/stochastic_power_flow.html">🎲 Stochastic power flow</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../../../md_source/continuation_power_flow.html">➿ Continuation power flow</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../../../md_source/sigma_analysis.html">🌘 Sigma analysis</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../../../md_source/solar_wizard.html">☀️ Solar power wizard</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../../../md_source/contingency_analysis.html">💥 Contingency analysis</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../../../md_source/investment_optimization.html">🏦 Investment optimization</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../../../md_source/cascading.html">🎢 Cascading</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../../../md_source/net_transfer_capacity.html">🚢 Net transfer capacity optimization</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../../../md_source/nodal_hosting_capacity.html">🏭 Nodal hosting capacity</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../../../md_source/reliability.html">🚧 Reliability</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../../../md_source/state_estimation.html">🌀 State estimation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../../../md_source/dynamic_simulations.html">🧲 Dynamic simulations</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../../../md_source/fmu.html">🔌 Functional Mock-up Units (FMUs)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../../../md_source/development.html">💻 Development</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../../../md_source/plugins.html">🧩 Plugins</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../../../md_source/license.html">📜 License</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../../../md_source/data_models.html">Data Models</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../../../rst_source/api/auto/modules.html">VeraGridEngine</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../../../../../../index.html">VeraGrid</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../../../../../../../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="../../../../../../index.html">Module code</a></li>
+      <li class="breadcrumb-item active">VeraGridEngine.IO.dgs.parser.dynamics.models.dgs_vsc_interfaces</li>
+      <li class="wy-breadcrumbs-aside">
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <h1>Source code for VeraGridEngine.IO.dgs.parser.dynamics.models.dgs_vsc_interfaces</h1><div class="highlight"><pre>
+<span></span><span class="c1"># This Source Code Form is subject to the terms of the Mozilla Public</span>
+<span class="c1"># License, v. 2.0. If a copy of the MPL was not distributed with this</span>
+<span class="c1"># file, You can obtain one at https://mozilla.org/MPL/2.0/.</span>
+<span class="c1"># SPDX-License-Identifier: MPL-2.0</span>
+<span class="sd">&quot;&quot;&quot;Explicit reference-frame interfaces for native converter equipment.&quot;&quot;&quot;</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.IO.dgs.devices.base.powerfactoryvsctype</span><span class="w"> </span><span class="kn">import</span> <span class="n">PowerFactoryVscType</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.IO.dgs.devices.injections.elmvsc</span><span class="w"> </span><span class="kn">import</span> <span class="n">ElmVsc</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.IO.dgs.devices.injections.elmvscmono</span><span class="w"> </span><span class="kn">import</span> <span class="n">ElmVscmono</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">math</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.enumerations</span><span class="w"> </span><span class="kn">import</span> <span class="n">VarPowerFlowReferenceType</span>
+
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.Utils.Symbolic.block</span><span class="w"> </span><span class="kn">import</span> <span class="n">Block</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.Utils.Symbolic.symbolic</span><span class="w"> </span><span class="kn">import</span> <span class="n">Var</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">VeraGridEngine.Utils.Symbolic.symbolic</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">sym</span>
+
+
+<div class="viewcode-block" id="get_native_vsc_modulation_factor">
+<a class="viewcode-back" href="../../../../../../../rst_source/api/auto/VeraGridEngine.IO.dgs.parser.dynamics.models.html#VeraGridEngine.IO.dgs.parser.dynamics.models.dgs_vsc_interfaces.get_native_vsc_modulation_factor">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">get_native_vsc_modulation_factor</span><span class="p">(</span><span class="n">source</span><span class="p">:</span> <span class="n">ElmVsc</span> <span class="o">|</span> <span class="n">ElmVscmono</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">float</span> <span class="o">|</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Resolve the fundamental voltage factor from the native topology and mode.</span>
+
+<span class="sd">    PF2024 PWM sections 1.3.5 and 5: sinusoidal K0=sqrt(3/8), rectangular</span>
+<span class="sd">    K0=sqrt(6)/pi. The i_mod field applies only to two-level converters.</span>
+<span class="sd">    No-modulation operation is not implemented by the controllable bridge.</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+    <span class="k">if</span> <span class="n">source</span><span class="o">.</span><span class="n">i_mod</span> <span class="ow">in</span> <span class="p">(</span><span class="kc">None</span><span class="p">,</span> <span class="mi">0</span><span class="p">):</span>
+        <span class="k">return</span> <span class="n">math</span><span class="o">.</span><span class="n">sqrt</span><span class="p">(</span><span class="mf">3.0</span><span class="o">/</span><span class="mf">8.0</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">source</span><span class="o">.</span><span class="n">vsctype</span> <span class="ow">in</span> <span class="p">(</span><span class="nb">int</span><span class="p">(</span><span class="n">PowerFactoryVscType</span><span class="o">.</span><span class="n">HalfBridgeMmc</span><span class="p">),</span> <span class="nb">int</span><span class="p">(</span><span class="n">PowerFactoryVscType</span><span class="o">.</span><span class="n">FullBridgeMmc</span><span class="p">)):</span>
+        <span class="k">return</span> <span class="n">math</span><span class="o">.</span><span class="n">sqrt</span><span class="p">(</span><span class="mf">3.0</span><span class="o">/</span><span class="mf">8.0</span><span class="p">)</span> <span class="k">if</span> <span class="n">source</span><span class="o">.</span><span class="n">i_mod</span> <span class="ow">in</span> <span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">)</span> <span class="k">else</span> <span class="kc">None</span>
+    <span class="k">if</span> <span class="n">source</span><span class="o">.</span><span class="n">vsctype</span> <span class="o">==</span> <span class="nb">int</span><span class="p">(</span><span class="n">PowerFactoryVscType</span><span class="o">.</span><span class="n">TwoLevel</span><span class="p">)</span> <span class="ow">and</span> <span class="n">source</span><span class="o">.</span><span class="n">i_mod</span> <span class="o">==</span> <span class="mi">1</span><span class="p">:</span>
+        <span class="k">return</span> <span class="n">math</span><span class="o">.</span><span class="n">sqrt</span><span class="p">(</span><span class="mf">6.0</span><span class="p">)</span><span class="o">/</span><span class="n">math</span><span class="o">.</span><span class="n">pi</span>
+    <span class="k">return</span> <span class="kc">None</span></div>
+
+
+
+<div class="viewcode-block" id="add_native_vsc_dq_interface">
+<a class="viewcode-back" href="../../../../../../../rst_source/api/auto/VeraGridEngine.IO.dgs.parser.dynamics.models.html#VeraGridEngine.IO.dgs.parser.dynamics.models.dgs_vsc_interfaces.add_native_vsc_dq_interface">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">add_native_vsc_dq_interface</span><span class="p">(</span><span class="n">equipment</span><span class="p">:</span> <span class="n">Block</span><span class="p">,</span> <span class="n">system_base_mva</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span>
+                                <span class="n">equipment_base_mva</span><span class="p">:</span> <span class="nb">float</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Block</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Expose PF Pmd/Pmq and generator-oriented equipment-base id/iq.</span>
+
+<span class="sd">    PF2024 PWM section 5.1 defines the rotation through cosref/sinref.</span>
+<span class="sd">    The physical bridge uses stationary modulation and load-oriented terminal</span>
+<span class="sd">    powers; its current probes therefore change sign and power base here.</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+    <span class="n">inputs</span> <span class="o">=</span> <span class="p">{</span><span class="n">variable</span><span class="o">.</span><span class="n">name</span><span class="p">:</span> <span class="n">variable</span> <span class="k">for</span> <span class="n">variable</span> <span class="ow">in</span> <span class="n">equipment</span><span class="o">.</span><span class="n">in_vars</span><span class="p">}</span>
+    <span class="n">outputs</span> <span class="o">=</span> <span class="p">{</span><span class="n">variable</span><span class="o">.</span><span class="n">name</span><span class="p">:</span> <span class="n">variable</span> <span class="k">for</span> <span class="n">variable</span> <span class="ow">in</span> <span class="n">equipment</span><span class="o">.</span><span class="n">out_vars</span><span class="p">}</span>
+    <span class="n">pmr</span><span class="p">,</span> <span class="n">pmi</span> <span class="o">=</span> <span class="n">inputs</span><span class="p">[</span><span class="s1">&#39;Pmr&#39;</span><span class="p">],</span> <span class="n">inputs</span><span class="p">[</span><span class="s1">&#39;Pmi&#39;</span><span class="p">]</span>
+    <span class="n">vm</span><span class="p">,</span> <span class="n">va</span> <span class="o">=</span> <span class="n">inputs</span><span class="p">[</span><span class="s1">&#39;Vm&#39;</span><span class="p">],</span> <span class="n">inputs</span><span class="p">[</span><span class="s1">&#39;Va&#39;</span><span class="p">]</span>
+    <span class="n">pac</span><span class="p">,</span> <span class="n">qac</span> <span class="o">=</span> <span class="n">outputs</span><span class="p">[</span><span class="s1">&#39;Pac&#39;</span><span class="p">],</span> <span class="n">outputs</span><span class="p">[</span><span class="s1">&#39;Qac&#39;</span><span class="p">]</span>
+    <span class="n">pmd</span><span class="p">,</span> <span class="n">pmq</span> <span class="o">=</span> <span class="n">Var</span><span class="p">(</span><span class="s1">&#39;Pmd&#39;</span><span class="p">),</span> <span class="n">Var</span><span class="p">(</span><span class="s1">&#39;Pmq&#39;</span><span class="p">)</span>
+    <span class="n">cosine</span><span class="p">,</span> <span class="n">sine</span> <span class="o">=</span> <span class="n">Var</span><span class="p">(</span><span class="s1">&#39;cosref&#39;</span><span class="p">),</span> <span class="n">Var</span><span class="p">(</span><span class="s1">&#39;sinref&#39;</span><span class="p">)</span>
+    <span class="n">current_d</span><span class="p">,</span> <span class="n">current_q</span> <span class="o">=</span> <span class="n">Var</span><span class="p">(</span><span class="s1">&#39;id&#39;</span><span class="p">),</span> <span class="n">Var</span><span class="p">(</span><span class="s1">&#39;iq&#39;</span><span class="p">)</span>
+    <span class="n">vr</span><span class="p">,</span> <span class="n">vi</span> <span class="o">=</span> <span class="n">vm</span> <span class="o">*</span> <span class="n">sym</span><span class="o">.</span><span class="n">cos</span><span class="p">(</span><span class="n">va</span><span class="p">),</span> <span class="n">vm</span> <span class="o">*</span> <span class="n">sym</span><span class="o">.</span><span class="n">sin</span><span class="p">(</span><span class="n">va</span><span class="p">)</span>
+    <span class="n">base</span> <span class="o">=</span> <span class="n">system_base_mva</span> <span class="o">/</span> <span class="n">equipment_base_mva</span>
+    <span class="n">ir</span> <span class="o">=</span> <span class="o">-</span><span class="n">base</span> <span class="o">*</span> <span class="p">(</span><span class="n">pac</span> <span class="o">*</span> <span class="n">vr</span> <span class="o">+</span> <span class="n">qac</span> <span class="o">*</span> <span class="n">vi</span><span class="p">)</span> <span class="o">/</span> <span class="p">(</span><span class="n">vm</span> <span class="o">*</span> <span class="n">vm</span> <span class="o">+</span> <span class="mf">1e-9</span><span class="p">)</span>
+    <span class="n">ii</span> <span class="o">=</span> <span class="o">-</span><span class="n">base</span> <span class="o">*</span> <span class="p">(</span><span class="n">pac</span> <span class="o">*</span> <span class="n">vi</span> <span class="o">-</span> <span class="n">qac</span> <span class="o">*</span> <span class="n">vr</span><span class="p">)</span> <span class="o">/</span> <span class="p">(</span><span class="n">vm</span> <span class="o">*</span> <span class="n">vm</span> <span class="o">+</span> <span class="mf">1e-9</span><span class="p">)</span>
+    <span class="n">id_expr</span> <span class="o">=</span> <span class="n">ir</span> <span class="o">*</span> <span class="n">cosine</span> <span class="o">+</span> <span class="n">ii</span> <span class="o">*</span> <span class="n">sine</span>
+    <span class="n">iq_expr</span> <span class="o">=</span> <span class="o">-</span><span class="n">ir</span> <span class="o">*</span> <span class="n">sine</span> <span class="o">+</span> <span class="n">ii</span> <span class="o">*</span> <span class="n">cosine</span>
+    <span class="n">equipment</span><span class="o">.</span><span class="n">in_vars</span> <span class="o">=</span> <span class="p">[</span><span class="n">variable</span> <span class="k">for</span> <span class="n">variable</span> <span class="ow">in</span> <span class="n">equipment</span><span class="o">.</span><span class="n">in_vars</span>
+                         <span class="k">if</span> <span class="n">variable</span><span class="o">.</span><span class="n">uid</span> <span class="ow">not</span> <span class="ow">in</span> <span class="p">(</span><span class="n">pmr</span><span class="o">.</span><span class="n">uid</span><span class="p">,</span> <span class="n">pmi</span><span class="o">.</span><span class="n">uid</span><span class="p">)]</span> <span class="o">+</span> <span class="p">[</span><span class="n">pmd</span><span class="p">,</span> <span class="n">pmq</span><span class="p">,</span> <span class="n">cosine</span><span class="p">,</span> <span class="n">sine</span><span class="p">]</span>
+    <span class="n">equipment</span><span class="o">.</span><span class="n">algebraic_vars</span><span class="o">.</span><span class="n">extend</span><span class="p">([</span><span class="n">pmr</span><span class="p">,</span> <span class="n">pmi</span><span class="p">,</span> <span class="n">current_d</span><span class="p">,</span> <span class="n">current_q</span><span class="p">])</span>
+    <span class="n">equipment</span><span class="o">.</span><span class="n">algebraic_eqs</span><span class="o">.</span><span class="n">extend</span><span class="p">([</span>
+        <span class="n">pmr</span> <span class="o">-</span> <span class="p">(</span><span class="n">pmd</span> <span class="o">*</span> <span class="n">cosine</span> <span class="o">-</span> <span class="n">pmq</span> <span class="o">*</span> <span class="n">sine</span><span class="p">),</span>
+        <span class="n">pmi</span> <span class="o">-</span> <span class="p">(</span><span class="n">pmd</span> <span class="o">*</span> <span class="n">sine</span> <span class="o">+</span> <span class="n">pmq</span> <span class="o">*</span> <span class="n">cosine</span><span class="p">),</span>
+        <span class="n">current_d</span> <span class="o">-</span> <span class="n">id_expr</span><span class="p">,</span> <span class="n">current_q</span> <span class="o">-</span> <span class="n">iq_expr</span><span class="p">,</span>
+    <span class="p">])</span>
+    <span class="n">equipment</span><span class="o">.</span><span class="n">out_vars</span><span class="o">.</span><span class="n">extend</span><span class="p">([</span><span class="n">current_d</span><span class="p">,</span> <span class="n">current_q</span><span class="p">])</span>
+    <span class="n">initial</span> <span class="o">=</span> <span class="p">{</span><span class="n">pmd</span><span class="p">:</span> <span class="n">pmr</span> <span class="o">*</span> <span class="n">cosine</span> <span class="o">+</span> <span class="n">pmi</span> <span class="o">*</span> <span class="n">sine</span><span class="p">,</span>
+               <span class="n">pmq</span><span class="p">:</span> <span class="o">-</span><span class="n">pmr</span> <span class="o">*</span> <span class="n">sine</span> <span class="o">+</span> <span class="n">pmi</span> <span class="o">*</span> <span class="n">cosine</span><span class="p">,</span>
+               <span class="n">current_d</span><span class="p">:</span> <span class="n">id_expr</span><span class="p">,</span> <span class="n">current_q</span><span class="p">:</span> <span class="n">iq_expr</span><span class="p">}</span>
+    <span class="n">equipment</span><span class="o">.</span><span class="n">init_eqs</span><span class="o">.</span><span class="n">update</span><span class="p">(</span><span class="n">initial</span><span class="p">)</span>
+    <span class="n">equipment</span><span class="o">.</span><span class="n">post_init_seed_eqs</span><span class="o">.</span><span class="n">update</span><span class="p">(</span><span class="n">initial</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">equipment</span></div>
+
+
+
+<div class="viewcode-block" id="add_native_vsc_polar_interface">
+<a class="viewcode-back" href="../../../../../../../rst_source/api/auto/VeraGridEngine.IO.dgs.parser.dynamics.models.html#VeraGridEngine.IO.dgs.parser.dynamics.models.dgs_vsc_interfaces.add_native_vsc_polar_interface">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">add_native_vsc_polar_interface</span><span class="p">(</span><span class="n">equipment</span><span class="p">:</span> <span class="n">Block</span><span class="p">,</span> <span class="n">system_base_mva</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span>
+                                   <span class="n">equipment_base_mva</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span> <span class="n">nominal_frequency_hz</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span>
+                                   <span class="n">frequency_in_hz</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">False</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Block</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Expose PF magnitude/frequency commands in the fixed nominal RMS frame.</span>
+
+<span class="sd">    PF2024 PWM section 5.1: f0 is per unit, F0Hz is in Hz. The phase</span>
+<span class="sd">    integrates their deviation from the reference frequency. VeraGrid&#39;s</span>
+<span class="sd">    present RMS network frame has fixed nominal frequency (fref=1).</span>
+<span class="sd">    Preserve the operating internal-voltage angle, including reactor drop,</span>
+<span class="sd">    rather than starting the modulation angle at the terminal-voltage angle.</span>
+<span class="sd">    Reference sine/cosine remain explicit current-probe inputs resolved by</span>
+<span class="sd">    exact native wires; they do not rotate the frequency-driven voltage twice.</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+    <span class="k">if</span> <span class="ow">not</span> <span class="n">math</span><span class="o">.</span><span class="n">isfinite</span><span class="p">(</span><span class="n">nominal_frequency_hz</span><span class="p">)</span> <span class="ow">or</span> <span class="n">nominal_frequency_hz</span> <span class="o">&lt;=</span> <span class="mf">0.0</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s1">&#39;Native VSC polar interface requires positive nominal frequency&#39;</span><span class="p">)</span>
+    <span class="n">equipment</span> <span class="o">=</span> <span class="n">add_native_vsc_dq_interface</span><span class="p">(</span><span class="n">equipment</span><span class="p">,</span> <span class="n">system_base_mva</span><span class="p">,</span> <span class="n">equipment_base_mva</span><span class="p">)</span>
+    <span class="n">inputs</span> <span class="o">=</span> <span class="p">{</span><span class="n">variable</span><span class="o">.</span><span class="n">name</span><span class="p">:</span> <span class="n">variable</span> <span class="k">for</span> <span class="n">variable</span> <span class="ow">in</span> <span class="n">equipment</span><span class="o">.</span><span class="n">in_vars</span><span class="p">}</span>
+    <span class="n">pmd</span><span class="p">,</span> <span class="n">pmq</span> <span class="o">=</span> <span class="n">inputs</span><span class="p">[</span><span class="s1">&#39;Pmd&#39;</span><span class="p">],</span> <span class="n">inputs</span><span class="p">[</span><span class="s1">&#39;Pmq&#39;</span><span class="p">]</span>
+    <span class="n">modulation</span> <span class="o">=</span> <span class="p">{</span><span class="n">variable</span><span class="o">.</span><span class="n">name</span><span class="p">:</span> <span class="n">variable</span> <span class="k">for</span> <span class="n">variable</span> <span class="ow">in</span> <span class="n">equipment</span><span class="o">.</span><span class="n">algebraic_vars</span><span class="p">}</span>
+    <span class="n">pmr</span><span class="p">,</span> <span class="n">pmi</span> <span class="o">=</span> <span class="n">modulation</span><span class="p">[</span><span class="s1">&#39;Pmr&#39;</span><span class="p">],</span> <span class="n">modulation</span><span class="p">[</span><span class="s1">&#39;Pmi&#39;</span><span class="p">]</span>
+    <span class="n">magnitude</span> <span class="o">=</span> <span class="n">Var</span><span class="p">(</span><span class="s1">&#39;Pm_in&#39;</span><span class="p">)</span>
+    <span class="n">frequency</span> <span class="o">=</span> <span class="n">Var</span><span class="p">(</span><span class="s1">&#39;F0Hz&#39;</span> <span class="k">if</span> <span class="n">frequency_in_hz</span> <span class="k">else</span> <span class="s1">&#39;f0&#39;</span><span class="p">)</span>
+    <span class="n">angle</span> <span class="o">=</span> <span class="n">Var</span><span class="p">(</span><span class="s1">&#39;modulation_angle&#39;</span><span class="p">)</span>
+    <span class="n">equipment</span><span class="o">.</span><span class="n">in_vars</span> <span class="o">=</span> <span class="p">[</span><span class="n">variable</span> <span class="k">for</span> <span class="n">variable</span> <span class="ow">in</span> <span class="n">equipment</span><span class="o">.</span><span class="n">in_vars</span>
+                         <span class="k">if</span> <span class="n">variable</span><span class="o">.</span><span class="n">uid</span> <span class="ow">not</span> <span class="ow">in</span> <span class="p">(</span><span class="n">pmd</span><span class="o">.</span><span class="n">uid</span><span class="p">,</span> <span class="n">pmq</span><span class="o">.</span><span class="n">uid</span><span class="p">)]</span> <span class="o">+</span> <span class="p">[</span><span class="n">magnitude</span><span class="p">,</span> <span class="n">frequency</span><span class="p">]</span>
+    <span class="n">equipment</span><span class="o">.</span><span class="n">algebraic_vars</span><span class="o">.</span><span class="n">extend</span><span class="p">([</span><span class="n">pmd</span><span class="p">,</span> <span class="n">pmq</span><span class="p">])</span>
+    <span class="n">equipment</span><span class="o">.</span><span class="n">algebraic_eqs</span><span class="o">.</span><span class="n">extend</span><span class="p">([</span>
+        <span class="n">pmr</span> <span class="o">-</span> <span class="n">magnitude</span> <span class="o">*</span> <span class="n">sym</span><span class="o">.</span><span class="n">cos</span><span class="p">(</span><span class="n">angle</span><span class="p">),</span>
+        <span class="n">pmi</span> <span class="o">-</span> <span class="n">magnitude</span> <span class="o">*</span> <span class="n">sym</span><span class="o">.</span><span class="n">sin</span><span class="p">(</span><span class="n">angle</span><span class="p">),</span>
+    <span class="p">])</span>
+    <span class="n">equipment</span><span class="o">.</span><span class="n">state_vars</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">angle</span><span class="p">)</span>
+    <span class="n">equipment</span><span class="o">.</span><span class="n">diff_vars</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">Var</span><span class="p">(</span><span class="s1">&#39;dmodulation_angle_dt&#39;</span><span class="p">,</span> <span class="n">base_var</span><span class="o">=</span><span class="n">angle</span><span class="p">))</span>
+    <span class="n">frequency_deviation</span> <span class="o">=</span> <span class="p">(</span><span class="n">frequency</span> <span class="o">-</span> <span class="n">nominal_frequency_hz</span> <span class="k">if</span> <span class="n">frequency_in_hz</span>
+                           <span class="k">else</span> <span class="n">nominal_frequency_hz</span> <span class="o">*</span> <span class="p">(</span><span class="n">frequency</span> <span class="o">-</span> <span class="mf">1.0</span><span class="p">))</span>
+    <span class="n">equipment</span><span class="o">.</span><span class="n">state_eqs</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="mf">2.0</span> <span class="o">*</span> <span class="n">math</span><span class="o">.</span><span class="n">pi</span> <span class="o">*</span> <span class="n">frequency_deviation</span><span class="p">)</span>
+    <span class="n">initial</span> <span class="o">=</span> <span class="p">{</span><span class="n">magnitude</span><span class="p">:</span> <span class="n">sym</span><span class="o">.</span><span class="n">sqrt</span><span class="p">(</span><span class="n">pmr</span> <span class="o">*</span> <span class="n">pmr</span> <span class="o">+</span> <span class="n">pmi</span> <span class="o">*</span> <span class="n">pmi</span><span class="p">),</span>
+               <span class="n">angle</span><span class="p">:</span> <span class="n">sym</span><span class="o">.</span><span class="n">atan2</span><span class="p">(</span><span class="n">pmi</span><span class="p">,</span> <span class="n">pmr</span><span class="p">),</span>
+               <span class="n">frequency</span><span class="p">:</span> <span class="n">sym</span><span class="o">.</span><span class="n">Const</span><span class="p">(</span><span class="n">nominal_frequency_hz</span> <span class="k">if</span> <span class="n">frequency_in_hz</span> <span class="k">else</span> <span class="mf">1.0</span><span class="p">)}</span>
+    <span class="n">equipment</span><span class="o">.</span><span class="n">init_eqs</span><span class="o">.</span><span class="n">update</span><span class="p">(</span><span class="n">initial</span><span class="p">)</span>
+    <span class="n">equipment</span><span class="o">.</span><span class="n">post_init_seed_eqs</span><span class="o">.</span><span class="n">update</span><span class="p">(</span><span class="n">initial</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">equipment</span></div>
+
+
+
+<div class="viewcode-block" id="add_native_vsc_dc_pole_powers">
+<a class="viewcode-back" href="../../../../../../../rst_source/api/auto/VeraGridEngine.IO.dgs.parser.dynamics.models.html#VeraGridEngine.IO.dgs.parser.dynamics.models.dgs_vsc_interfaces.add_native_vsc_dc_pole_powers">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">add_native_vsc_dc_pole_powers</span><span class="p">(</span><span class="n">equipment</span><span class="p">:</span> <span class="n">Block</span><span class="p">,</span> <span class="n">negative_to_positive_base</span><span class="p">:</span> <span class="nb">float</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Block</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Expose both DC terminal powers on the converter&#39;s positive-pole current base.&quot;&quot;&quot;</span>
+    <span class="k">if</span> <span class="ow">not</span> <span class="n">math</span><span class="o">.</span><span class="n">isfinite</span><span class="p">(</span><span class="n">negative_to_positive_base</span><span class="p">)</span> <span class="ow">or</span> <span class="n">negative_to_positive_base</span> <span class="o">&lt;=</span> <span class="mf">0.0</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s1">&#39;Native VSC DC pole voltage bases must be positive&#39;</span><span class="p">)</span>
+    <span class="n">positive</span> <span class="o">=</span> <span class="n">equipment</span><span class="o">.</span><span class="n">external_mapping</span><span class="p">[</span><span class="n">VarPowerFlowReferenceType</span><span class="o">.</span><span class="n">Vf_dc</span><span class="p">]</span>
+    <span class="n">negative</span> <span class="o">=</span> <span class="n">equipment</span><span class="o">.</span><span class="n">external_mapping</span><span class="p">[</span><span class="n">VarPowerFlowReferenceType</span><span class="o">.</span><span class="n">Vt_dc</span><span class="p">]</span>
+    <span class="n">current</span> <span class="o">=</span> <span class="n">equipment</span><span class="o">.</span><span class="n">external_mapping</span><span class="p">[</span><span class="n">VarPowerFlowReferenceType</span><span class="o">.</span><span class="n">Idc</span><span class="p">]</span>
+    <span class="n">power_positive</span> <span class="o">=</span> <span class="n">Var</span><span class="p">(</span><span class="s1">&#39;Pdc_positive&#39;</span><span class="p">,</span><span class="n">reference</span><span class="o">=</span><span class="n">VarPowerFlowReferenceType</span><span class="o">.</span><span class="n">Pfp_vsc</span><span class="p">)</span>
+    <span class="n">power_negative</span> <span class="o">=</span> <span class="n">Var</span><span class="p">(</span><span class="s1">&#39;Pdc_negative&#39;</span><span class="p">,</span><span class="n">reference</span><span class="o">=</span><span class="n">VarPowerFlowReferenceType</span><span class="o">.</span><span class="n">Pfn_vsc</span><span class="p">)</span>
+    <span class="n">expressions</span> <span class="o">=</span> <span class="p">{</span><span class="n">power_positive</span><span class="p">:</span><span class="n">positive</span><span class="o">*</span><span class="n">current</span><span class="p">,</span>
+                   <span class="n">power_negative</span><span class="p">:</span><span class="o">-</span><span class="n">negative</span><span class="o">*</span><span class="n">negative_to_positive_base</span><span class="o">*</span><span class="n">current</span><span class="p">}</span>
+    <span class="n">equipment</span><span class="o">.</span><span class="n">out_vars</span><span class="o">.</span><span class="n">extend</span><span class="p">(</span><span class="n">expressions</span><span class="p">)</span>
+    <span class="n">equipment</span><span class="o">.</span><span class="n">algebraic_vars</span><span class="o">.</span><span class="n">extend</span><span class="p">(</span><span class="n">expressions</span><span class="p">)</span>
+    <span class="n">equipment</span><span class="o">.</span><span class="n">algebraic_eqs</span><span class="o">.</span><span class="n">extend</span><span class="p">(</span><span class="n">variable</span><span class="o">-</span><span class="n">expression</span> <span class="k">for</span> <span class="n">variable</span><span class="p">,</span><span class="n">expression</span> <span class="ow">in</span> <span class="n">expressions</span><span class="o">.</span><span class="n">items</span><span class="p">())</span>
+    <span class="n">equipment</span><span class="o">.</span><span class="n">init_eqs</span><span class="o">.</span><span class="n">update</span><span class="p">(</span><span class="n">expressions</span><span class="p">)</span>
+    <span class="n">equipment</span><span class="o">.</span><span class="n">post_init_seed_eqs</span><span class="o">.</span><span class="n">update</span><span class="p">(</span><span class="n">expressions</span><span class="p">)</span>
+    <span class="n">equipment</span><span class="o">.</span><span class="n">external_mapping</span><span class="o">.</span><span class="n">update</span><span class="p">({</span><span class="n">VarPowerFlowReferenceType</span><span class="o">.</span><span class="n">Pfp_vsc</span><span class="p">:</span><span class="n">power_positive</span><span class="p">,</span>
+                                        <span class="n">VarPowerFlowReferenceType</span><span class="o">.</span><span class="n">Pfn_vsc</span><span class="p">:</span><span class="n">power_negative</span><span class="p">})</span>
+    <span class="k">return</span> <span class="n">equipment</span></div>
+
+</pre></div>
+
+           </div>
+          </div>
+          <footer>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2025, Santiago Peñate Vera et. al..</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

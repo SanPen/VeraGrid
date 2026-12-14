@@ -384,6 +384,8 @@ def test_coordinator_preserves_buffers_and_refreshes_runtime_parameters() -> Non
     residual: np.ndarray = backend.evaluate_coordinated_residual(
         values, derivatives, values, runtime, 0.01)
     np.testing.assert_allclose(residual, (18.0, 0.0))
+    # The coordinator is shared by every grid; later evaluations must not compile it again.
+    signature_count: int = len(backend._coordinator.nopython_signatures)
     # Immutable constants are not recopied; the variable candidate is gathered in place.
     constants[:] = 999.0
     values[:] = (2.0, 3.0)
@@ -397,7 +399,7 @@ def test_coordinator_preserves_buffers_and_refreshes_runtime_parameters() -> Non
         assert inputs[7][index] is buffers[index]
     # The next Jacobian uses exactly the inputs left by the residual coordinator.
     np.testing.assert_allclose(backend.evaluate(inputs, 0.01)[3].toarray(), ((6.0, 11.0), (0.0, 0.0)))
-    assert len(backend._coordinator.nopython_signatures) == 1
+    assert len(backend._coordinator.nopython_signatures) == signature_count
 
 
 def test_ieee14_coordinator_keeps_all_category_input_buffers(

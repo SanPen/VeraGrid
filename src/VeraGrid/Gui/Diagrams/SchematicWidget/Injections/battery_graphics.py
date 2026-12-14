@@ -13,11 +13,12 @@ from VeraGrid.Gui.dialog_lifecycle import exec_dialog_safely
 
 if TYPE_CHECKING:  # Only imports the below statements during type checking
     from VeraGrid.Gui.Diagrams.SchematicWidget.schematic_widget import SchematicWidget
+    from VeraGrid.Gui.OperatorsView.operator_schematic import OperatorSchematic
 
 
 class BatteryGraphicItem(InjectionTemplateGraphicItem):
 
-    def __init__(self, parent, api_obj: Battery, editor: SchematicWidget, draw_labels: bool = True):
+    def __init__(self, parent, api_obj: Battery, editor: SchematicWidget | OperatorSchematic, draw_labels: bool = True):
         """
 
         :param parent:

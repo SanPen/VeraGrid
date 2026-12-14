@@ -2,6 +2,9 @@
 # License, v. 2.0. If a copy of the MPL was not distributed with this
 # file, You can obtain one at https://mozilla.org/MPL/2.0/.
 # SPDX-License-Identifier: MPL-2.0
+
+from VeraGridEngine.IO.dgs.devices.dgs_circuit import DgsCircuit
+from VeraGridEngine.IO.dgs.parser.equipment.dgs_network_conversions import convert_dgs_to_dc_cable_type
 from math import pi
 from pathlib import Path
 
@@ -15,9 +18,9 @@ from VeraGridEngine.Devices.Branches.dc_line import DcLine
 from VeraGridEngine.Devices.multi_circuit import MultiCircuit
 from VeraGridEngine.Devices.Substation.bus import Bus
 from VeraGridEngine.enumerations import DeviceType
-from VeraGridEngine.IO.dgs.dgs_circuit import DgsCircuit
-from VeraGridEngine.IO.dgs.dgs_objects import TypLne
-from VeraGridEngine.IO.dgs.dgs_to_veragrid import convert_dgs_to_dc_cable_type
+
+import VeraGridEngine.IO.dgs.devices as dgs_dev
+
 from VeraGridEngine.IO.dgs.veragrid_to_dgs import circuit_to_dgs
 from VeraGridEngine.IO.file_open import FileOpen, FileOpenOptions
 from VeraGridEngine.IO.veragrid.pack_unpack import gather_model_as_jsons, get_objects_dictionary, parse_veragrid_data
@@ -60,7 +63,7 @@ def _build_dc_cable_grid() -> tuple[MultiCircuit, UndergroundLineType, DcLine]:
 
 
 def _build_dgs_dc_cable_type(capacitance_uf_per_km: float | None,
-                             susceptance_us_per_km: float | None) -> TypLne:
+                             susceptance_us_per_km: float | None) -> dgs_dev.TypLne:
     """
     Build one complete PowerFactory DC cable declaration for import tests.
 
@@ -70,7 +73,7 @@ def _build_dgs_dc_cable_type(capacitance_uf_per_km: float | None,
     """
     frequency_hz: float = 50.0
     inductance_h_per_km: float = 0.001
-    source_type: TypLne = TypLne()
+    source_type: dgs_dev.TypLne = dgs_dev.TypLne()
     source_type.ID = 'dc-cable-type'
     source_type.loc_name = '320 kV DC cable'
     source_type.systp = 1
@@ -91,7 +94,7 @@ def test_dgs_dc_cable_import_rejects_ac_type_even_when_cable() -> None:
 
     :return: None.
     """
-    source_type: TypLne = _build_dgs_dc_cable_type(
+    source_type: dgs_dev.TypLne = _build_dgs_dc_cable_type(
         capacitance_uf_per_km=0.25,
         susceptance_us_per_km=None,
     )
@@ -112,7 +115,7 @@ def test_dgs_dc_cable_import_rejects_missing_installation_evidence() -> None:
 
     :return: None.
     """
-    source_type: TypLne = _build_dgs_dc_cable_type(
+    source_type: dgs_dev.TypLne = _build_dgs_dc_cable_type(
         capacitance_uf_per_km=0.25,
         susceptance_us_per_km=None,
     )
@@ -150,7 +153,7 @@ def test_dgs_dc_cable_import_rejects_overhead_or_conflicting_installation(
     :param expected_message: Diagnostic explaining the resistive fallback.
     :return: None.
     """
-    source_type: TypLne = _build_dgs_dc_cable_type(
+    source_type: dgs_dev.TypLne = _build_dgs_dc_cable_type(
         capacitance_uf_per_km=0.25,
         susceptance_us_per_km=None,
     )
@@ -187,7 +190,7 @@ def test_dgs_dc_cable_import_accepts_either_capacitance_representation(
     :param susceptance_us_per_km: Alternative susceptance supplied by this case.
     :return: None.
     """
-    source_type: TypLne = _build_dgs_dc_cable_type(
+    source_type: dgs_dev.TypLne = _build_dgs_dc_cable_type(
         capacitance_uf_per_km=capacitance_uf_per_km,
         susceptance_us_per_km=susceptance_us_per_km,
     )
@@ -209,7 +212,7 @@ def test_dgs_dc_cable_import_prefers_capacitance_when_fields_disagree() -> None:
 
     :return: None.
     """
-    source_type: TypLne = _build_dgs_dc_cable_type(
+    source_type: dgs_dev.TypLne = _build_dgs_dc_cable_type(
         capacitance_uf_per_km=0.25,
         susceptance_us_per_km=100.0,
     )
@@ -509,8 +512,8 @@ def test_dgs_export_emits_dc_cable_provider_before_line() -> None:
     cable_type: UndergroundLineType
     line: DcLine
     grid, cable_type, line = _build_dc_cable_grid()
-    dgs_grid: DgsCircuit = circuit_to_dgs(grid=grid)
-    dc_types: list[TypLne] = list(
+    dgs_grid: DgsCircuit = circuit_to_dgs(grid=grid, scn_idx=0, t_idx=None, convert_gen_to_elmgenstat=False, t=None)
+    dc_types: list[dgs_dev.TypLne] = list(
         typlne for typlne in dgs_grid.typlnes if int(typlne.systp) == 1
     )
 
@@ -545,8 +548,8 @@ def test_dgs_export_keeps_resistive_fallback_energy_fields_blank() -> None:
         length=5.0,
     )
     grid.add_dc_line(obj=line)
-    dgs_grid: DgsCircuit = circuit_to_dgs(grid=grid)
-    dc_types: list[TypLne] = list(
+    dgs_grid: DgsCircuit = circuit_to_dgs(grid=grid, scn_idx=0, t_idx=None, convert_gen_to_elmgenstat=False, t=None)
+    dc_types: list[dgs_dev.TypLne] = list(
         typlne for typlne in dgs_grid.typlnes if int(typlne.systp) == 1
     )
 

@@ -6,7 +6,7 @@
   <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>💻 Development &mdash; VeraGrid 6.7.13 documentation</title>
+  <title>💻 Development &mdash; VeraGrid 7.0.0 documentation</title>
       <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=b86133f3" />
       <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=9edc463e" />
       <link rel="stylesheet" type="text/css" href="../_static/graphviz.css?v=4ae1632d" />
@@ -15,7 +15,7 @@
   
       <script src="../_static/jquery.js?v=5d32c60e"></script>
       <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
-      <script src="../_static/documentation_options.js?v=16fbabd8"></script>
+      <script src="../_static/documentation_options.js?v=efe5be6f"></script>
       <script src="../_static/doctools.js?v=fd6eb6e6"></script>
       <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../_static/js/theme.js"></script>
@@ -51,6 +51,7 @@
 <li class="toctree-l1"><a class="reference internal" href="grid_analysis.html">🔎 Grid analysis</a></li>
 <li class="toctree-l1"><a class="reference internal" href="structure.html">🌁 Structure of VeraGrid</a></li>
 <li class="toctree-l1"><a class="reference internal" href="modelling.html">📐 Grid Modelling</a></li>
+<li class="toctree-l1"><a class="reference internal" href="device_relationships.html">🌟 Device Relationship Graph</a></li>
 <li class="toctree-l1"><a class="reference internal" href="model_debugging.html">🪲 Model debugging</a></li>
 <li class="toctree-l1"><a class="reference internal" href="file_operations.html">💾 File loading and saving</a></li>
 <li class="toctree-l1"><a class="reference internal" href="topology.html">🌵 Topology</a></li>
@@ -58,9 +59,13 @@
 <li class="toctree-l1"><a class="reference internal" href="grid_reduction.html">👾 Grid Reduction</a></li>
 <li class="toctree-l1"><a class="reference internal" href="procedural_grid.html">🕸️ Procedural Grid Expansion</a></li>
 <li class="toctree-l1"><a class="reference internal" href="power_flow.html">🔥 Power flow</a></li>
+<li class="toctree-l1"><a class="reference internal" href="harmonics.html">🌊 Three-phase harmonics</a></li>
 <li class="toctree-l1"><a class="reference internal" href="linear_analysis.html">📏 Linear analysis</a></li>
 <li class="toctree-l1"><a class="reference internal" href="optimal_power_flow.html">🏁 Optimal power flow</a></li>
+<li class="toctree-l1"><a class="reference internal" href="sddp.html">💧🔋 Stochastic Dual Dynamic Programming (SDDP)</a></li>
 <li class="toctree-l1"><a class="reference internal" href="short_circuit.html">⚡ Short-Circuit</a></li>
+<li class="toctree-l1"><a class="reference internal" href="protection_coordination.html">🛡️ Protection Coordination</a></li>
+<li class="toctree-l1"><a class="reference internal" href="protection_sequence.html">⚡ Protection Operation Sequences</a></li>
 <li class="toctree-l1"><a class="reference internal" href="stochastic_power_flow.html">🎲 Stochastic power flow</a></li>
 <li class="toctree-l1"><a class="reference internal" href="continuation_power_flow.html">➿ Continuation power flow</a></li>
 <li class="toctree-l1"><a class="reference internal" href="sigma_analysis.html">🌘 Sigma analysis</a></li>
@@ -75,6 +80,23 @@
 <li class="toctree-l1"><a class="reference internal" href="dynamic_simulations.html">🧲 Dynamic simulations</a></li>
 <li class="toctree-l1"><a class="reference internal" href="fmu.html">🔌 Functional Mock-up Units (FMUs)</a></li>
 <li class="toctree-l1 current"><a class="current reference internal" href="#">💻 Development</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="#zero-to-hero-guide-contributing-testing">0. Zero-to-Hero Guide: Contributing &amp; Testing</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#conceptual-technical-foundations">0.1 Conceptual &amp; Technical Foundations</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#level-1-why-forks-devel-and-community-coordination">Level 1 — Why Forks, <code class="docutils literal notranslate"><span class="pre">devel</span></code>, and Community Coordination?</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#level-2-core-git-architecture-origin-vs-upstream-master-vs-devel">Level 2 — Core Git Architecture (<code class="docutils literal notranslate"><span class="pre">origin</span></code> vs. <code class="docutils literal notranslate"><span class="pre">upstream</span></code>, <code class="docutils literal notranslate"><span class="pre">master</span></code> vs. <code class="docutils literal notranslate"><span class="pre">devel</span></code>)</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#level-3-veragrid-contribution-pytest-lifecycle">Level 3 — VeraGrid Contribution &amp; <code class="docutils literal notranslate"><span class="pre">pytest</span></code> Lifecycle</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#level-4-common-pitfalls-best-practices">Level 4 — Common Pitfalls &amp; Best Practices</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="#step-by-step-practical-guide">0.2 Step-by-Step Practical Guide</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#prerequisites-checklist">Prerequisites Checklist</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#path-a-git-cli-workflow-fork-remotes-branch-test-pr">Path A: Git &amp; CLI Workflow (Fork, Remotes, Branch, Test, PR)</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#path-b-adding-a-pytest-unit-test-code-workflow">Path B: Adding a <code class="docutils literal notranslate"><span class="pre">pytest</span></code> Unit Test (Code Workflow)</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#verification-next-steps">Verification &amp; Next Steps</a></li>
+</ul>
+</li>
+</ul>
+</li>
 <li class="toctree-l2"><a class="reference internal" href="#contributing">Contributing</a><ul>
 <li class="toctree-l3"><a class="reference internal" href="#setup-your-git-repository">Setup your git repository</a></li>
 <li class="toctree-l3"><a class="reference internal" href="#contribute">Contribute</a></li>
@@ -87,7 +109,7 @@
 <li class="toctree-l1"><a class="reference internal" href="plugins.html">🧩 Plugins</a></li>
 <li class="toctree-l1"><a class="reference internal" href="license.html">📜 License</a></li>
 <li class="toctree-l1"><a class="reference internal" href="data_models.html">Data Models</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../rst_source/api/auto/modules.html">VeraGrid</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../rst_source/api/auto/modules.html">VeraGridEngine</a></li>
 </ul>
 
         </div>
@@ -116,6 +138,164 @@
              
   <section class="tex2jax_ignore mathjax_ignore" id="development">
 <h1>💻 Development<a class="headerlink" href="#development" title="Link to this heading"></a></h1>
+<section id="zero-to-hero-guide-contributing-testing">
+<h2>0. Zero-to-Hero Guide: Contributing &amp; Testing<a class="headerlink" href="#zero-to-hero-guide-contributing-testing" title="Link to this heading"></a></h2>
+<p>This guide explains how VeraGrid’s open-source contribution model works, how to configure your Git remotes and branches, and how to write and run automated <code class="docutils literal notranslate"><span class="pre">pytest</span></code> unit tests before opening a pull request.</p>
+<section id="conceptual-technical-foundations">
+<h3>0.1 Conceptual &amp; Technical Foundations<a class="headerlink" href="#conceptual-technical-foundations" title="Link to this heading"></a></h3>
+<section id="level-1-why-forks-devel-and-community-coordination">
+<h4>Level 1 — Why Forks, <code class="docutils literal notranslate"><span class="pre">devel</span></code>, and Community Coordination?<a class="headerlink" href="#level-1-why-forks-devel-and-community-coordination" title="Link to this heading"></a></h4>
+<p>VeraGrid is developed openly on GitHub with design discussions taking place on the <a class="reference external" href="https://github.com/SanPen/VeraGrid/issues">issue board</a> and in the <a class="reference external" href="https://matrix.to/#/#veragrid:matrix.org">community chat</a>. Because contributors cannot push directly to the official <code class="docutils literal notranslate"><span class="pre">SanPen/VeraGrid</span></code> repository, all changes flow through personal GitHub forks and pull requests. Discussing larger ideas in an issue first avoids wasted effort and keeps pull requests focused and reviewable.</p>
+</section>
+<section id="level-2-core-git-architecture-origin-vs-upstream-master-vs-devel">
+<h4>Level 2 — Core Git Architecture (<code class="docutils literal notranslate"><span class="pre">origin</span></code> vs. <code class="docutils literal notranslate"><span class="pre">upstream</span></code>, <code class="docutils literal notranslate"><span class="pre">master</span></code> vs. <code class="docutils literal notranslate"><span class="pre">devel</span></code>)<a class="headerlink" href="#level-2-core-git-architecture-origin-vs-upstream-master-vs-devel" title="Link to this heading"></a></h4>
+<p>A clean contributor setup separates two remotes and two main branches:</p>
+<ul class="simple">
+<li><p><strong><code class="docutils literal notranslate"><span class="pre">origin</span></code> remote</strong>: Points to your personal GitHub fork (<code class="docutils literal notranslate"><span class="pre">https://github.com/YOUR-USERNAME/VeraGrid.git</span></code>), where <code class="docutils literal notranslate"><span class="pre">git</span> <span class="pre">push</span></code> routes your commits.</p></li>
+<li><p><strong><code class="docutils literal notranslate"><span class="pre">upstream</span></code> remote</strong>: Points to the official repository (<code class="docutils literal notranslate"><span class="pre">https://github.com/SanPen/VeraGrid.git</span></code>), from which you pull updates.</p></li>
+<li><p><strong><code class="docutils literal notranslate"><span class="pre">master</span></code> vs. <code class="docutils literal notranslate"><span class="pre">devel</span></code></strong>: Keep <code class="docutils literal notranslate"><span class="pre">master</span></code> synced with <code class="docutils literal notranslate"><span class="pre">upstream/master</span></code> as your clean reference, and target <strong><code class="docutils literal notranslate"><span class="pre">devel</span></code></strong> for all pull requests (either from your fork’s <code class="docutils literal notranslate"><span class="pre">devel</span></code> branch for small one-time changes, or from dedicated feature branches when working on multiple issues in parallel).</p></li>
+</ul>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head text-left"><p>Branch / Remote</p></th>
+<th class="head text-left"><p>Role</p></th>
+<th class="head text-left"><p>Push / PR Target</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">origin</span></code></p></td>
+<td class="text-left"><p>Your personal GitHub fork</p></td>
+<td class="text-left"><p>Push your <code class="docutils literal notranslate"><span class="pre">master</span></code>, <code class="docutils literal notranslate"><span class="pre">devel</span></code>, and feature branches here</p></td>
+</tr>
+<tr class="row-odd"><td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">upstream</span></code></p></td>
+<td class="text-left"><p>Official <code class="docutils literal notranslate"><span class="pre">SanPen/VeraGrid</span></code> repository</p></td>
+<td class="text-left"><p>Read-only fetch/merge source; never push directly</p></td>
+</tr>
+<tr class="row-even"><td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">master</span></code></p></td>
+<td class="text-left"><p>Stable mirror of <code class="docutils literal notranslate"><span class="pre">upstream/master</span></code></p></td>
+<td class="text-left"><p>Keep synced; do <strong>not</strong> target with PRs</p></td>
+</tr>
+<tr class="row-odd"><td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">devel</span></code></p></td>
+<td class="text-left"><p>Active integration branch</p></td>
+<td class="text-left"><p>Target <strong>all</strong> pull requests here</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="level-3-veragrid-contribution-pytest-lifecycle">
+<h4>Level 3 — VeraGrid Contribution &amp; <code class="docutils literal notranslate"><span class="pre">pytest</span></code> Lifecycle<a class="headerlink" href="#level-3-veragrid-contribution-pytest-lifecycle" title="Link to this heading"></a></h4>
+<p>Every code contribution follows a 4-stage lifecycle:</p>
+<ol class="arabic simple">
+<li><p><strong>Sync &amp; branch</strong>: Fetch <code class="docutils literal notranslate"><span class="pre">upstream</span></code>, update <code class="docutils literal notranslate"><span class="pre">master</span></code> (or branch directly off <code class="docutils literal notranslate"><span class="pre">upstream/devel</span></code>), and isolate your changes on a feature branch.</p></li>
+<li><p><strong>Implement &amp; test</strong>: Add or update unit tests in <code class="docutils literal notranslate"><span class="pre">src/tests</span></code>. As configured in <code class="docutils literal notranslate"><span class="pre">pytest.ini</span></code>, <code class="docutils literal notranslate"><span class="pre">pytest</span></code> automatically discovers every file matching <code class="docutils literal notranslate"><span class="pre">test_*.py</span></code> and executes every function starting with <code class="docutils literal notranslate"><span class="pre">test_</span></code> (whereas <code class="docutils literal notranslate"><span class="pre">*_test.py</span></code> files are reserved for manual testing/documentation and are skipped).</p></li>
+<li><p><strong>Verify locally</strong>: Run <code class="docutils literal notranslate"><span class="pre">pytest</span></code> before every commit to prevent easily detectable bugs and confirm existing behavior is intact.</p></li>
+<li><p><strong>Push &amp; open a PR</strong>: Push to <code class="docutils literal notranslate"><span class="pre">origin</span></code> and open a pull request targeting <code class="docutils literal notranslate"><span class="pre">devel</span></code> in <code class="docutils literal notranslate"><span class="pre">SanPen/VeraGrid</span></code> only once the work is ready to be merged.</p></li>
+</ol>
+</section>
+<section id="level-4-common-pitfalls-best-practices">
+<h4>Level 4 — Common Pitfalls &amp; Best Practices<a class="headerlink" href="#level-4-common-pitfalls-best-practices" title="Link to this heading"></a></h4>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head text-left"><p>Pitfall</p></th>
+<th class="head text-left"><p>Root Cause</p></th>
+<th class="head text-left"><p>Best Practice</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td class="text-left"><p><strong>Opening a PR against <code class="docutils literal notranslate"><span class="pre">master</span></code></strong></p></td>
+<td class="text-left"><p>Defaulting to <code class="docutils literal notranslate"><span class="pre">master</span></code> instead of the integration branch</p></td>
+<td class="text-left"><p>Always target <strong><code class="docutils literal notranslate"><span class="pre">devel</span></code></strong> for pull requests.</p></td>
+</tr>
+<tr class="row-odd"><td class="text-left"><p><strong>Opening premature/WIP PRs</strong></p></td>
+<td class="text-left"><p>Using a PR for early discussion</p></td>
+<td class="text-left"><p>Open an <strong>issue</strong> linking to your fork for early feedback; only open PRs that are ready to merge.</p></td>
+</tr>
+<tr class="row-even"><td class="text-left"><p><strong>New tests not discovered by <code class="docutils literal notranslate"><span class="pre">pytest</span></code></strong></p></td>
+<td class="text-left"><p>Naming the file <code class="docutils literal notranslate"><span class="pre">*_test.py</span></code> instead of <code class="docutils literal notranslate"><span class="pre">test_*.py</span></code></p></td>
+<td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">*_test.py</span></code> files are reserved for manual testing/docs and are skipped by <code class="docutils literal notranslate"><span class="pre">pytest</span></code>; name unit test files <code class="docutils literal notranslate"><span class="pre">test_&lt;feature&gt;.py</span></code> with <code class="docutils literal notranslate"><span class="pre">test_*</span></code> functions.</p></td>
+</tr>
+<tr class="row-odd"><td class="text-left"><p><strong>Mixing multiple features on <code class="docutils literal notranslate"><span class="pre">devel</span></code></strong></p></td>
+<td class="text-left"><p>Working directly on one branch for unrelated changes</p></td>
+<td class="text-left"><p>Use a dedicated feature branch per issue so each PR stays independent.</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+</section>
+<hr class="docutils" />
+<section id="step-by-step-practical-guide">
+<h3>0.2 Step-by-Step Practical Guide<a class="headerlink" href="#step-by-step-practical-guide" title="Link to this heading"></a></h3>
+<section id="prerequisites-checklist">
+<h4>Prerequisites Checklist<a class="headerlink" href="#prerequisites-checklist" title="Link to this heading"></a></h4>
+<ol class="arabic simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">git</span></code> installed locally and a GitHub account.</p></li>
+<li><p>A personal fork of <code class="docutils literal notranslate"><span class="pre">SanPen/VeraGrid</span></code> created via <strong>Fork</strong> on GitHub.</p></li>
+<li><p>A working Python environment capable of running <code class="docutils literal notranslate"><span class="pre">pytest</span></code> from the repository root.</p></li>
+</ol>
+</section>
+<section id="path-a-git-cli-workflow-fork-remotes-branch-test-pr">
+<h4>Path A: Git &amp; CLI Workflow (Fork, Remotes, Branch, Test, PR)<a class="headerlink" href="#path-a-git-cli-workflow-fork-remotes-branch-test-pr" title="Link to this heading"></a></h4>
+<ol class="arabic">
+<li><p><strong>Clone your fork and configure <code class="docutils literal notranslate"><span class="pre">upstream</span></code></strong>:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>git<span class="w"> </span>clone<span class="w"> </span>https://github.com/YOUR-USERNAME/VeraGrid.git
+<span class="nb">cd</span><span class="w"> </span>VeraGrid
+git<span class="w"> </span>remote<span class="w"> </span>add<span class="w"> </span>upstream<span class="w"> </span>https://github.com/SanPen/VeraGrid.git
+</pre></div>
+</div>
+</li>
+<li><p><strong>Sync <code class="docutils literal notranslate"><span class="pre">master</span></code> with <code class="docutils literal notranslate"><span class="pre">upstream/master</span></code></strong>:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>git<span class="w"> </span>checkout<span class="w"> </span>master
+git<span class="w"> </span>fetch<span class="w"> </span>upstream
+git<span class="w"> </span>merge<span class="w"> </span>upstream/master
+git<span class="w"> </span>push
+</pre></div>
+</div>
+</li>
+<li><p><strong>Create a feature branch off <code class="docutils literal notranslate"><span class="pre">upstream/devel</span></code></strong>:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>git<span class="w"> </span>checkout<span class="w"> </span>-b<span class="w"> </span>my-feature<span class="w"> </span>upstream/devel
+</pre></div>
+</div>
+</li>
+<li><p><strong>Run the full test suite before committing</strong>:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>pytest
+</pre></div>
+</div>
+</li>
+<li><p><strong>Push and open your PR</strong>:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>git<span class="w"> </span>push<span class="w"> </span>-u<span class="w"> </span>origin<span class="w"> </span>my-feature
+</pre></div>
+</div>
+<p>Then open a pull request on GitHub targeting <strong><code class="docutils literal notranslate"><span class="pre">devel</span></code></strong> in <code class="docutils literal notranslate"><span class="pre">SanPen/VeraGrid</span></code>.</p>
+</li>
+</ol>
+</section>
+<section id="path-b-adding-a-pytest-unit-test-code-workflow">
+<h4>Path B: Adding a <code class="docutils literal notranslate"><span class="pre">pytest</span></code> Unit Test (Code Workflow)<a class="headerlink" href="#path-b-adding-a-pytest-unit-test-code-workflow" title="Link to this heading"></a></h4>
+<p>Place new automated tests in <code class="docutils literal notranslate"><span class="pre">src/tests/test_&lt;feature&gt;.py</span></code> using <code class="docutils literal notranslate"><span class="pre">test_*</span></code> function names so <code class="docutils literal notranslate"><span class="pre">pytest</span></code> discovers them automatically:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="c1"># src/tests/test_my_feature.py</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">test_my_feature_basic</span><span class="p">():</span>
+<span class="w">    </span><span class="sd">"""Verify the expected behavior of the new feature."""</span>
+    <span class="n">result</span> <span class="o">=</span> <span class="mi">1</span> <span class="o">+</span> <span class="mi">1</span>
+    <span class="k">assert</span> <span class="n">result</span> <span class="o">==</span> <span class="mi">2</span>
+</pre></div>
+</div>
+<p>Run just your new test file during iteration, then run the full suite before committing:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>pytest<span class="w"> </span>src/tests/test_my_feature.py
+pytest
+</pre></div>
+</div>
+</section>
+<section id="verification-next-steps">
+<h4>Verification &amp; Next Steps<a class="headerlink" href="#verification-next-steps" title="Link to this heading"></a></h4>
+<ul class="simple">
+<li><p>Confirm <code class="docutils literal notranslate"><span class="pre">pytest</span></code> reports all tests passing with no regressions.</p></li>
+<li><p>Check <code class="docutils literal notranslate"><span class="pre">git</span> <span class="pre">status</span></code> and <code class="docutils literal notranslate"><span class="pre">git</span> <span class="pre">branch</span></code> to ensure only intended files are committed on your feature branch.</p></li>
+<li><p>If you want feedback before the PR is ready to merge, open an issue on the <a class="reference external" href="https://github.com/SanPen/VeraGrid/issues">issue board</a> linking to your fork, or ask in the <a class="reference external" href="https://matrix.to/#/#veragrid:matrix.org">Matrix community chat</a>.</p></li>
+</ul>
+</section>
+</section>
+</section>
+<hr class="docutils" />
 <section id="contributing">
 <h2>Contributing<a class="headerlink" href="#contributing" title="Link to this heading"></a></h2>
 <p>Have you found a bug in <strong>VeraGrid</strong> or have a suggestion for a new functionality? Then
@@ -139,14 +319,14 @@ this:</p>
 <li><p>Copy the following configuration at the bottom of to the <code class="docutils literal notranslate"><span class="pre">veragrid/.git/config</span></code> file (the .git folder is hidden,
 so you might have to enable showing hidden folders) and insert your github username:</p></li>
 </ul>
-<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="p">[</span><span class="n">remote</span> <span class="s2">&quot;origin&quot;</span><span class="p">]</span>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="p">[</span><span class="n">remote</span> <span class="s2">"origin"</span><span class="p">]</span>
     <span class="n">url</span> <span class="o">=</span> <span class="n">https</span><span class="p">:</span><span class="o">//</span><span class="n">github</span><span class="o">.</span><span class="n">com</span><span class="o">/</span><span class="n">YOUR</span><span class="o">-</span><span class="n">USERNAME</span><span class="o">/</span><span class="n">VeraGrid</span><span class="o">.</span><span class="n">git</span>
     <span class="n">fetch</span> <span class="o">=</span> <span class="o">+</span><span class="n">refs</span><span class="o">/</span><span class="n">heads</span><span class="o">/*</span><span class="p">:</span><span class="n">refs</span><span class="o">/</span><span class="n">remotes</span><span class="o">/</span><span class="n">origin</span><span class="o">/*</span>
     <span class="n">pushurl</span> <span class="o">=</span> <span class="n">https</span><span class="p">:</span><span class="o">//</span><span class="n">github</span><span class="o">.</span><span class="n">com</span><span class="o">/</span><span class="n">YOUR</span><span class="o">-</span><span class="n">USERNAME</span><span class="o">/</span><span class="n">VeraGrid</span><span class="o">.</span><span class="n">git</span>
-<span class="p">[</span><span class="n">remote</span> <span class="s2">&quot;upstream&quot;</span><span class="p">]</span>
+<span class="p">[</span><span class="n">remote</span> <span class="s2">"upstream"</span><span class="p">]</span>
     <span class="n">url</span> <span class="o">=</span> <span class="n">https</span><span class="p">:</span><span class="o">//</span><span class="n">github</span><span class="o">.</span><span class="n">com</span><span class="o">/</span><span class="n">SanPen</span><span class="o">/</span><span class="n">VeraGrid</span><span class="o">.</span><span class="n">git</span>
     <span class="n">fetch</span> <span class="o">=</span> <span class="o">+</span><span class="n">refs</span><span class="o">/</span><span class="n">heads</span><span class="o">/*</span><span class="p">:</span><span class="n">refs</span><span class="o">/</span><span class="n">remotes</span><span class="o">/</span><span class="n">upstream</span><span class="o">/*</span>
-<span class="p">[</span><span class="n">branch</span> <span class="s2">&quot;master&quot;</span><span class="p">]</span>
+<span class="p">[</span><span class="n">branch</span> <span class="s2">"master"</span><span class="p">]</span>
     <span class="n">remote</span> <span class="o">=</span> <span class="n">origin</span>
     <span class="n">merge</span> <span class="o">=</span> <span class="n">refs</span><span class="o">/</span><span class="n">heads</span><span class="o">/</span><span class="n">master</span>
 </pre></div>

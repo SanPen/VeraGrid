@@ -5,7 +5,7 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>VeraGridEngine.DataStructures.passive_branch_data &mdash; VeraGrid 6.7.12 documentation</title>
+  <title>VeraGridEngine.DataStructures.passive_branch_data &mdash; VeraGrid 7.0.0 documentation</title>
       <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=b86133f3" />
       <link rel="stylesheet" type="text/css" href="../../../_static/css/theme.css?v=9edc463e" />
       <link rel="stylesheet" type="text/css" href="../../../_static/graphviz.css?v=4ae1632d" />
@@ -14,7 +14,7 @@
   
       <script src="../../../_static/jquery.js?v=5d32c60e"></script>
       <script src="../../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
-      <script src="../../../_static/documentation_options.js?v=b2832fc1"></script>
+      <script src="../../../_static/documentation_options.js?v=efe5be6f"></script>
       <script src="../../../_static/doctools.js?v=fd6eb6e6"></script>
       <script src="../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../../_static/js/theme.js"></script>
@@ -116,6 +116,7 @@
 <span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.Utils.Sparse.sparse_array</span><span class="w"> </span><span class="kn">import</span> <span class="n">SparseObjectArray</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.Utils.compare</span><span class="w"> </span><span class="kn">import</span> <span class="n">compare_arr</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.basic_structures</span><span class="w"> </span><span class="kn">import</span> <span class="n">Vec</span><span class="p">,</span> <span class="n">IntVec</span><span class="p">,</span> <span class="n">CxVec</span><span class="p">,</span> <span class="n">BoolVec</span><span class="p">,</span> <span class="n">Logger</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.enumerations</span><span class="w"> </span><span class="kn">import</span> <span class="n">WindingType</span>
 
 
 <div class="viewcode-block" id="PassiveBranchData">
@@ -148,7 +149,8 @@
         <span class="s2">"phN"</span><span class="p">,</span>
         <span class="s2">"conn_f"</span><span class="p">,</span>
         <span class="s2">"conn_t"</span><span class="p">,</span>
-        <span class="s2">"conn"</span><span class="p">,</span>
+        <span class="s2">"vector_group_number"</span><span class="p">,</span>
+        <span class="s2">"is_transformer"</span><span class="p">,</span>
         <span class="s2">"Yff3"</span><span class="p">,</span>
         <span class="s2">"Yft3"</span><span class="p">,</span>
         <span class="s2">"Ytf3"</span><span class="p">,</span>
@@ -179,9 +181,13 @@
         <span class="bp">self</span><span class="o">.</span><span class="n">G2</span><span class="p">:</span> <span class="n">Vec</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">nelm</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="nb">float</span><span class="p">)</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">B2</span><span class="p">:</span> <span class="n">Vec</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">nelm</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="nb">float</span><span class="p">)</span>
 
-        <span class="bp">self</span><span class="o">.</span><span class="n">conn</span><span class="p">:</span> <span class="n">IntVec</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">nelm</span><span class="p">,</span>  <span class="n">dtype</span><span class="o">=</span><span class="nb">int</span><span class="p">)</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">conn_f</span><span class="p">:</span> <span class="n">IntVec</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">nelm</span><span class="p">,</span>  <span class="n">dtype</span><span class="o">=</span><span class="nb">int</span><span class="p">)</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">conn_t</span><span class="p">:</span> <span class="n">IntVec</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">nelm</span><span class="p">,</span>  <span class="n">dtype</span><span class="o">=</span><span class="nb">int</span><span class="p">)</span>
+        <span class="c1"># Lines have no winding declaration; preserve the historical GG sequence model.</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">conn_f</span><span class="p">:</span> <span class="n">IntVec</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">full</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">nelm</span><span class="p">,</span> <span class="n">WindingType</span><span class="o">.</span><span class="n">GroundedStar</span><span class="o">.</span><span class="n">idx</span><span class="p">(),</span> <span class="n">dtype</span><span class="o">=</span><span class="nb">int</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">conn_t</span><span class="p">:</span> <span class="n">IntVec</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">full</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">nelm</span><span class="p">,</span> <span class="n">WindingType</span><span class="o">.</span><span class="n">GroundedStar</span><span class="o">.</span><span class="n">idx</span><span class="p">(),</span> <span class="n">dtype</span><span class="o">=</span><span class="nb">int</span><span class="p">)</span>
+        <span class="c1"># Lines do not rotate symmetrical components; transformers overwrite this at compilation.</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">vector_group_number</span><span class="p">:</span> <span class="n">IntVec</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">nelm</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="nb">int</span><span class="p">)</span>
+        <span class="c1"># Sequence defaults apply to every branch, but only transformers ground a phase-domain neutral.</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">is_transformer</span><span class="p">:</span> <span class="n">BoolVec</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">nelm</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="nb">bool</span><span class="p">)</span>
 
         <span class="bp">self</span><span class="o">.</span><span class="n">m_taps</span> <span class="o">=</span> <span class="n">SparseObjectArray</span><span class="p">(</span><span class="n">n</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">nelm</span><span class="p">)</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">tau_taps</span> <span class="o">=</span> <span class="n">SparseObjectArray</span><span class="p">(</span><span class="n">n</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">nelm</span><span class="p">)</span>
@@ -242,9 +248,11 @@
         <span class="n">data</span><span class="o">.</span><span class="n">G2</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">G2</span><span class="p">[</span><span class="n">elm_idx</span><span class="p">]</span>
         <span class="n">data</span><span class="o">.</span><span class="n">B2</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">B2</span><span class="p">[</span><span class="n">elm_idx</span><span class="p">]</span>
 
-        <span class="n">data</span><span class="o">.</span><span class="n">conn</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">conn</span><span class="p">[</span><span class="n">elm_idx</span><span class="p">]</span>  <span class="c1"># winding connection</span>
         <span class="n">data</span><span class="o">.</span><span class="n">conn_f</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">conn_f</span><span class="p">[</span><span class="n">elm_idx</span><span class="p">]</span>
         <span class="n">data</span><span class="o">.</span><span class="n">conn_t</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">conn_t</span><span class="p">[</span><span class="n">elm_idx</span><span class="p">]</span>
+        <span class="c1"># Islands retain each branch clock so their sequence matrices preserve transformer rotation.</span>
+        <span class="n">data</span><span class="o">.</span><span class="n">vector_group_number</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">vector_group_number</span><span class="p">[</span><span class="n">elm_idx</span><span class="p">]</span>
+        <span class="n">data</span><span class="o">.</span><span class="n">is_transformer</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">is_transformer</span><span class="p">[</span><span class="n">elm_idx</span><span class="p">]</span>
 
         <span class="n">data</span><span class="o">.</span><span class="n">m_taps</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">m_taps</span><span class="o">.</span><span class="n">slice</span><span class="p">(</span><span class="n">elm_idx</span><span class="p">)</span>
         <span class="n">data</span><span class="o">.</span><span class="n">tau_taps</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">tau_taps</span><span class="o">.</span><span class="n">slice</span><span class="p">(</span><span class="n">elm_idx</span><span class="p">)</span>
@@ -293,9 +301,11 @@
         <span class="n">data</span><span class="o">.</span><span class="n">G2</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">G2</span><span class="o">.</span><span class="n">copy</span><span class="p">()</span>
         <span class="n">data</span><span class="o">.</span><span class="n">B2</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">B2</span><span class="o">.</span><span class="n">copy</span><span class="p">()</span>
 
-        <span class="n">data</span><span class="o">.</span><span class="n">conn</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">conn</span><span class="o">.</span><span class="n">copy</span><span class="p">()</span>  <span class="c1"># winding connection</span>
         <span class="n">data</span><span class="o">.</span><span class="n">conn_f</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">conn_f</span><span class="o">.</span><span class="n">copy</span><span class="p">()</span>
         <span class="n">data</span><span class="o">.</span><span class="n">conn_t</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">conn_t</span><span class="o">.</span><span class="n">copy</span><span class="p">()</span>
+        <span class="c1"># Contingency copies must retain the same sequence reference transformation.</span>
+        <span class="n">data</span><span class="o">.</span><span class="n">vector_group_number</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">vector_group_number</span><span class="o">.</span><span class="n">copy</span><span class="p">()</span>
+        <span class="n">data</span><span class="o">.</span><span class="n">is_transformer</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">is_transformer</span><span class="o">.</span><span class="n">copy</span><span class="p">()</span>
 
         <span class="n">data</span><span class="o">.</span><span class="n">m_taps</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">m_taps</span><span class="o">.</span><span class="n">copy</span><span class="p">()</span>
         <span class="n">data</span><span class="o">.</span><span class="n">tau_taps</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">tau_taps</span><span class="o">.</span><span class="n">copy</span><span class="p">()</span>
@@ -353,7 +363,8 @@
         <span class="n">compare_arr</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">B</span><span class="p">,</span> <span class="n">other</span><span class="o">.</span><span class="n">B</span><span class="p">,</span> <span class="n">tol</span><span class="p">,</span> <span class="s1">'BranchData'</span><span class="p">,</span> <span class="s1">'b'</span><span class="p">,</span> <span class="n">logger</span><span class="p">)</span>
         <span class="n">compare_arr</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">G0</span><span class="p">,</span> <span class="n">other</span><span class="o">.</span><span class="n">G0</span><span class="p">,</span> <span class="n">tol</span><span class="p">,</span> <span class="s1">'BranchData'</span><span class="p">,</span> <span class="s1">'g0'</span><span class="p">,</span> <span class="n">logger</span><span class="p">)</span>
         <span class="n">compare_arr</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">virtual_tap_f</span><span class="p">,</span> <span class="n">other</span><span class="o">.</span><span class="n">virtual_tap_f</span><span class="p">,</span> <span class="n">tol</span><span class="p">,</span> <span class="s1">'BranchData'</span><span class="p">,</span> <span class="s1">'vtap_f'</span><span class="p">,</span> <span class="n">logger</span><span class="p">)</span>
-        <span class="n">compare_arr</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">virtual_tap_t</span><span class="p">,</span> <span class="n">other</span><span class="o">.</span><span class="n">virtual_tap_t</span><span class="p">,</span> <span class="n">tol</span><span class="p">,</span> <span class="s1">'BranchData'</span><span class="p">,</span> <span class="s1">'vtap_t'</span><span class="p">,</span> <span class="n">logger</span><span class="p">)</span></div>
+        <span class="n">compare_arr</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">virtual_tap_t</span><span class="p">,</span> <span class="n">other</span><span class="o">.</span><span class="n">virtual_tap_t</span><span class="p">,</span> <span class="n">tol</span><span class="p">,</span> <span class="s1">'BranchData'</span><span class="p">,</span> <span class="s1">'vtap_t'</span><span class="p">,</span> <span class="n">logger</span><span class="p">)</span>
+        <span class="n">compare_arr</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">vector_group_number</span><span class="p">,</span> <span class="n">other</span><span class="o">.</span><span class="n">vector_group_number</span><span class="p">,</span> <span class="n">tol</span><span class="p">,</span> <span class="s1">'BranchData'</span><span class="p">,</span> <span class="s1">'vector_group_number'</span><span class="p">,</span> <span class="n">logger</span><span class="p">)</span></div>
 </div>
 
 </pre></div>

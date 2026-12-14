@@ -12,7 +12,7 @@ from VeraGridEngine.Devices.Dynamic.var_factory import VarFactory
 from VeraGridEngine.Templates.Rms.induction_machines.psse_cim_motor import (
     PsseCimMotorParameters,
     PsseCimMotorType,
-    build_cimw_psse_template,
+    build_cimw_motor_template,
 )
 
 
@@ -30,7 +30,7 @@ def build_cimw_template(
     :param motor_type: PSS/E Type A or Type B rotor-cage circuit.
     :return: Native PSS/E CIMW load-motor template.
     """
-    template: RmsModelTemplate = build_cimw_psse_template(
+    template: RmsModelTemplate = build_cimw_motor_template(
         vf=vf,
         name=name,
         parameters=parameters,

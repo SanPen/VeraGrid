@@ -400,12 +400,13 @@ class ControllableShunt(ShuntParent):
         else:
             raise Exception(str(type(val)) + 'not supported to be set into a Vset_prof')
 
-    def get_Vset_at(self, t: int | None) -> float:
+    def get_Vset_at(self, t: int | None, scn_idx: int) -> float:
         """
         :param t:
+        :param scn_idx: Scenario index
         :return:
         """
-        return get_at(self.Vset, self.Vset_prof, t)
+        return get_at(self.Vset, self.Vset_prof, t, scn_idx)
 
     @property
     def step_prof(self) -> ProfileInt:
@@ -424,12 +425,12 @@ class ControllableShunt(ShuntParent):
         else:
             raise Exception(str(type(val)) + 'not supported to be set into a step_prof')
 
-    def get_step_at(self, t: int | None) -> float:
+    def get_step_at(self, t: int | None, scn_idx: int) -> float:
         """
         :param t:
         :return:
         """
-        return get_at(self.step, self.step_prof, t)
+        return get_at(self.step, self.step_prof, t, scn_idx)
 
     def get_linear_g_steps(self):
         """

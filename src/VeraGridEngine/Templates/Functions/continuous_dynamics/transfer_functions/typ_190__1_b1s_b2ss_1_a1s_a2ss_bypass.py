@@ -103,7 +103,7 @@ def build_typ_190__1_b1s_b2ss_1_a1s_a2ss_bypass_template(vf: VarFactory, name: s
     mode_parameters[v_1_B1s_B2ss_1_A1s_A2ss_bypass_proc_selfix_1] = vf.add_const(0.0, name='')
     mode_parameters[v_1_B1s_B2ss_1_A1s_A2ss_bypass_proc_selfix_2] = vf.add_const(0.0, name='')
     initial_equations: dict[Var, Expr | Const] = dict()
-    initial_equations[v_1_B1s_B2ss_1_A1s_A2ss_bypass_triv] = (((sym.heaviside(((sym.Const(0.0) - sym.abs(v_1_B1s_B2ss_1_A1s_A2ss_bypass_A1)) + sym.Const(1e-06))) * sym.heaviside(((sym.Const(0.0) - sym.abs(v_1_B1s_B2ss_1_A1s_A2ss_bypass_A2)) + sym.Const(1e-06)))) * sym.heaviside(((sym.Const(0.0) - sym.abs(v_1_B1s_B2ss_1_A1s_A2ss_bypass_B1)) + sym.Const(1e-06)))) * sym.heaviside(((sym.Const(0.0) - sym.abs(v_1_B1s_B2ss_1_A1s_A2ss_bypass_B2)) + sym.Const(1e-06))))
+    initial_equations[v_1_B1s_B2ss_1_A1s_A2ss_bypass_triv] = ((((1.0 - sym.heaviside(sym.abs(v_1_B1s_B2ss_1_A1s_A2ss_bypass_A1) - sym.Const(0.0))) * (1.0 - sym.heaviside(sym.abs(v_1_B1s_B2ss_1_A1s_A2ss_bypass_A2) - sym.Const(0.0)))) * (1.0 - sym.heaviside(sym.abs(v_1_B1s_B2ss_1_A1s_A2ss_bypass_B1) - sym.Const(0.0)))) * (1.0 - sym.heaviside(sym.abs(v_1_B1s_B2ss_1_A1s_A2ss_bypass_B2) - sym.Const(0.0))))
     differential_initial_equations: dict[Var, Expr | Const] = dict()
     procedural_logic_entries: list[object] = list()
     procedural_logic_entries.append(selfix(v_1_B1s_B2ss_1_A1s_A2ss_bypass_triv, output=v_1_B1s_B2ss_1_A1s_A2ss_bypass_proc_selfix_0))

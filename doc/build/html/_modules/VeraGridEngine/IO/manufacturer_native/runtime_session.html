@@ -1,0 +1,814 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../../../../">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VeraGridEngine.IO.manufacturer_native.runtime_session &mdash; VeraGrid 7.0.0 documentation</title>
+      <link rel="stylesheet" type="text/css" href="../../../../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../../../../_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="../../../../_static/graphviz.css?v=4ae1632d" />
+      <link rel="stylesheet" type="text/css" href="../../../../_static/style.css?v=ba3a54df" />
+
+  
+      <script src="../../../../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../../../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../../../../_static/documentation_options.js?v=efe5be6f"></script>
+      <script src="../../../../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../../../../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../../../../genindex.html" />
+    <link rel="search" title="Search" href="../../../../search.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../../../../index.html" class="icon icon-home">
+            VeraGrid
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../../../../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/installation.html">💽 Installation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/user_interface.html">📊 User interface</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/veragrid_scripting_guide.html">📑 VeraGrid scripting guide</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/grid_analysis.html">🔎 Grid analysis</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/structure.html">🌁 Structure of VeraGrid</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/modelling.html">📐 Grid Modelling</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/device_relationships.html">🌟 Device Relationship Graph</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/model_debugging.html">🪲 Model debugging</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/file_operations.html">💾 File loading and saving</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/topology.html">🌵 Topology</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/clustering.html">🎳 Clustering</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/grid_reduction.html">👾 Grid Reduction</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/procedural_grid.html">🕸️ Procedural Grid Expansion</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/power_flow.html">🔥 Power flow</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/harmonics.html">🌊 Three-phase harmonics</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/linear_analysis.html">📏 Linear analysis</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/optimal_power_flow.html">🏁 Optimal power flow</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/sddp.html">💧🔋 Stochastic Dual Dynamic Programming (SDDP)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/short_circuit.html">⚡ Short-Circuit</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/protection_coordination.html">🛡️ Protection Coordination</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/protection_sequence.html">⚡ Protection Operation Sequences</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/opendss_benchmarks.html">OpenDSS harmonic and protection benchmarks</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/stochastic_power_flow.html">🎲 Stochastic power flow</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/continuation_power_flow.html">➿ Continuation power flow</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/sigma_analysis.html">🌘 Sigma analysis</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/solar_wizard.html">☀️ Solar power wizard</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/contingency_analysis.html">💥 Contingency analysis</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/investment_optimization.html">🏦 Investment optimization</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/cascading.html">🎢 Cascading</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/net_transfer_capacity.html">🚢 Net transfer capacity optimization</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/nodal_hosting_capacity.html">🏭 Nodal hosting capacity</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/reliability.html">🚧 Reliability</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/state_estimation.html">🌀 State estimation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/dynamic_simulations.html">🧲 Dynamic simulations</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/fmu.html">🔌 Functional Mock-up Units (FMUs)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/development.html">💻 Development</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/plugins.html">🧩 Plugins</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/license.html">📜 License</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/data_models.html">Data Models</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../rst_source/api/auto/modules.html">VeraGridEngine</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../../../index.html">VeraGrid</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../../../../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="../../../index.html">Module code</a></li>
+      <li class="breadcrumb-item active">VeraGridEngine.IO.manufacturer_native.runtime_session</li>
+      <li class="wy-breadcrumbs-aside">
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <h1>Source code for VeraGridEngine.IO.manufacturer_native.runtime_session</h1><div class="highlight"><pre>
+<span></span><span class="c1"># This Source Code Form is subject to the terms of the Mozilla Public</span>
+<span class="c1"># License, v. 2.0. If a copy of the MPL was not distributed with this</span>
+<span class="c1"># file, You can obtain one at https://mozilla.org/MPL/2.0/.</span>
+<span class="c1"># SPDX-License-Identifier: MPL-2.0</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">__future__</span><span class="w"> </span><span class="kn">import</span> <span class="n">annotations</span>
+
+<span class="kn">import</span><span class="w"> </span><span class="nn">math</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">struct</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">sys</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">typing</span><span class="w"> </span><span class="kn">import</span> <span class="n">Iterable</span><span class="p">,</span> <span class="n">Tuple</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.basic_structures</span><span class="w"> </span><span class="kn">import</span> <span class="n">Logger</span><span class="p">,</span> <span class="n">Vec</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.Devices.Dynamic.manufacturer_native_model</span><span class="w"> </span><span class="kn">import</span> <span class="p">(</span>
+    <span class="n">ManufacturerNativeBinarySource</span><span class="p">,</span>
+    <span class="n">ManufacturerNativeBinaryVariant</span><span class="p">,</span>
+    <span class="n">ManufacturerNativeModel</span><span class="p">,</span>
+<span class="p">)</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.enumerations</span><span class="w"> </span><span class="kn">import</span> <span class="p">(</span>
+    <span class="n">IeeeCigreDllDataType</span><span class="p">,</span>
+    <span class="n">IeeeCigreDllModelMode</span><span class="p">,</span>
+    <span class="n">IeeeCigreDllPlatform</span><span class="p">,</span>
+    <span class="n">IeeeCigreDllVerificationStatus</span><span class="p">,</span>
+    <span class="n">NativeModelInterface</span><span class="p">,</span>
+<span class="p">)</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.IO.manufacturer_native.model_info</span><span class="w"> </span><span class="kn">import</span> <span class="n">ManufacturerNativeModelInfo</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.IO.manufacturer_native.model_info_codec</span><span class="w"> </span><span class="kn">import</span> <span class="n">decode_manufacturer_native_model_info</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.IO.manufacturer_native.runtime_host</span><span class="w"> </span><span class="kn">import</span> <span class="p">(</span>
+    <span class="n">ManufacturerNativeWorkerHost</span><span class="p">,</span>
+    <span class="n">prepare_manufacturer_native_worker_host</span><span class="p">,</span>
+<span class="p">)</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.IO.manufacturer_native.worker_artifact</span><span class="w"> </span><span class="kn">import</span> <span class="n">ManufacturerNativeWorkerArtifact</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.IO.native_runtime</span><span class="w"> </span><span class="kn">import</span> <span class="n">NativeWorkerLimits</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.Utils.procedural_logic</span><span class="w"> </span><span class="kn">import</span> <span class="n">ManufacturerNativeControllerLogic</span><span class="p">,</span> <span class="n">ProceduralProblem</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.Utils.Symbolic.symbolic</span><span class="w"> </span><span class="kn">import</span> <span class="n">Var</span>
+
+
+<span class="k">class</span><span class="w"> </span><span class="nc">_RuntimeBinding</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Resolved numerical mapping for one native Block instance.&quot;&quot;&quot;</span>
+
+    <span class="vm">__slots__</span> <span class="o">=</span> <span class="p">(</span>
+        <span class="s2">&quot;instance_id&quot;</span><span class="p">,</span> <span class="s2">&quot;logic&quot;</span><span class="p">,</span> <span class="s2">&quot;model_info&quot;</span><span class="p">,</span> <span class="s2">&quot;group&quot;</span><span class="p">,</span> <span class="s2">&quot;model_mode&quot;</span><span class="p">,</span> <span class="s2">&quot;input_sources&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;output_indices&quot;</span><span class="p">,</span> <span class="s2">&quot;overrides&quot;</span><span class="p">,</span> <span class="s2">&quot;sample_time&quot;</span><span class="p">,</span> <span class="s2">&quot;next_sample_index&quot;</span><span class="p">,</span>
+    <span class="p">)</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span>
+                 <span class="n">instance_id</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span>
+                 <span class="n">logic</span><span class="p">:</span> <span class="n">ManufacturerNativeControllerLogic</span><span class="p">,</span>
+                 <span class="n">model_info</span><span class="p">:</span> <span class="n">ManufacturerNativeModelInfo</span><span class="p">,</span>
+                 <span class="n">group</span><span class="p">:</span> <span class="s2">&quot;_RuntimeWorkerGroup&quot;</span><span class="p">,</span>
+                 <span class="n">model_mode</span><span class="p">:</span> <span class="n">IeeeCigreDllModelMode</span><span class="p">,</span>
+                 <span class="n">input_sources</span><span class="p">:</span> <span class="n">Tuple</span><span class="p">[</span><span class="n">Tuple</span><span class="p">[</span><span class="nb">int</span><span class="p">,</span> <span class="nb">int</span><span class="p">],</span> <span class="o">...</span><span class="p">],</span>
+                 <span class="n">output_indices</span><span class="p">:</span> <span class="n">Tuple</span><span class="p">[</span><span class="nb">int</span><span class="p">,</span> <span class="o">...</span><span class="p">],</span>
+                 <span class="n">overrides</span><span class="p">:</span> <span class="n">Tuple</span><span class="p">[</span><span class="n">Tuple</span><span class="p">[</span><span class="nb">int</span><span class="p">,</span> <span class="nb">int</span><span class="p">,</span> <span class="nb">bool</span><span class="p">,</span> <span class="nb">int</span> <span class="o">|</span> <span class="nb">float</span> <span class="o">|</span> <span class="nb">str</span><span class="p">],</span> <span class="o">...</span><span class="p">])</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;Store a complete fixed mapping before any instance allocation.</span>
+
+<span class="sd">        :param instance_id: Deterministic session-local instance identity.</span>
+<span class="sd">        :param logic: Declarative provider reference.</span>
+<span class="sd">        :param model_info: Separately validated provider metadata.</span>
+<span class="sd">        :param group: Exact binary worker owner.</span>
+<span class="sd">        :param model_mode: RMS or EMT call mode.</span>
+<span class="sd">        :param input_sources: Source-kind and vector-index pairs in ABI order.</span>
+<span class="sd">        :param output_indices: Mutable parameter indexes in ABI order.</span>
+<span class="sd">        :param overrides: Typed parameter override tuples.</span>
+<span class="sd">        :return: None.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">instance_id</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="n">instance_id</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">logic</span><span class="p">:</span> <span class="n">ManufacturerNativeControllerLogic</span> <span class="o">=</span> <span class="n">logic</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">model_info</span><span class="p">:</span> <span class="n">ManufacturerNativeModelInfo</span> <span class="o">=</span> <span class="n">model_info</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">group</span><span class="p">:</span> <span class="n">_RuntimeWorkerGroup</span> <span class="o">=</span> <span class="n">group</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">model_mode</span><span class="p">:</span> <span class="n">IeeeCigreDllModelMode</span> <span class="o">=</span> <span class="n">model_mode</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">input_sources</span><span class="p">:</span> <span class="n">Tuple</span><span class="p">[</span><span class="n">Tuple</span><span class="p">[</span><span class="nb">int</span><span class="p">,</span> <span class="nb">int</span><span class="p">],</span> <span class="o">...</span><span class="p">]</span> <span class="o">=</span> <span class="n">input_sources</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">output_indices</span><span class="p">:</span> <span class="n">Tuple</span><span class="p">[</span><span class="nb">int</span><span class="p">,</span> <span class="o">...</span><span class="p">]</span> <span class="o">=</span> <span class="n">output_indices</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">overrides</span><span class="p">:</span> <span class="n">Tuple</span><span class="p">[</span><span class="n">Tuple</span><span class="p">[</span><span class="nb">int</span><span class="p">,</span> <span class="nb">int</span><span class="p">,</span> <span class="nb">bool</span><span class="p">,</span> <span class="nb">int</span> <span class="o">|</span> <span class="nb">float</span> <span class="o">|</span> <span class="nb">str</span><span class="p">],</span> <span class="o">...</span><span class="p">]</span> <span class="o">=</span> <span class="n">overrides</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">sample_time</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="n">model_info</span><span class="o">.</span><span class="n">effective_sample_time</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">next_sample_index</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">1</span>
+
+
+<span class="k">class</span><span class="w"> </span><span class="nc">_RuntimeWorkerGroup</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;One worker keyed only by exact binary SHA, platform and ABI.&quot;&quot;&quot;</span>
+
+    <span class="vm">__slots__</span> <span class="o">=</span> <span class="p">(</span><span class="s2">&quot;binary_sha256&quot;</span><span class="p">,</span> <span class="s2">&quot;platform&quot;</span><span class="p">,</span> <span class="s2">&quot;interface&quot;</span><span class="p">,</span> <span class="s2">&quot;host&quot;</span><span class="p">,</span> <span class="s2">&quot;bindings&quot;</span><span class="p">,</span> <span class="s2">&quot;buffer_bytes&quot;</span><span class="p">)</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span>
+                 <span class="n">binary_sha256</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span>
+                 <span class="n">platform</span><span class="p">:</span> <span class="n">IeeeCigreDllPlatform</span><span class="p">,</span>
+                 <span class="n">interface</span><span class="p">:</span> <span class="n">NativeModelInterface</span><span class="p">,</span>
+                 <span class="n">host</span><span class="p">:</span> <span class="n">ManufacturerNativeWorkerHost</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;Create one empty deterministic worker group.</span>
+
+<span class="sd">        :param binary_sha256: Selected platform binary content identity.</span>
+<span class="sd">        :param platform: Exact host platform.</span>
+<span class="sd">        :param interface: Exact ABI identity.</span>
+<span class="sd">        :param host: Started isolated worker.</span>
+<span class="sd">        :return: None.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">binary_sha256</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="n">binary_sha256</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">platform</span><span class="p">:</span> <span class="n">IeeeCigreDllPlatform</span> <span class="o">=</span> <span class="n">platform</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">interface</span><span class="p">:</span> <span class="n">NativeModelInterface</span> <span class="o">=</span> <span class="n">interface</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">host</span><span class="p">:</span> <span class="n">ManufacturerNativeWorkerHost</span> <span class="o">=</span> <span class="n">host</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">bindings</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="n">_RuntimeBinding</span><span class="p">]</span> <span class="o">=</span> <span class="nb">list</span><span class="p">()</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">buffer_bytes</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">0</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_host_platform</span><span class="p">()</span> <span class="o">-&gt;</span> <span class="n">IeeeCigreDllPlatform</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Return the supported exact platform of this process.</span>
+
+<span class="sd">    :return: Windows x64 or Linux x64 parent platform.</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+    <span class="k">if</span> <span class="n">struct</span><span class="o">.</span><span class="n">calcsize</span><span class="p">(</span><span class="s2">&quot;P&quot;</span><span class="p">)</span> <span class="o">!=</span> <span class="mi">8</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="ne">RuntimeError</span><span class="p">(</span><span class="s2">&quot;IEEE/CIGRE execution needs a matching 64-bit native worker&quot;</span><span class="p">)</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="k">pass</span>
+    <span class="k">if</span> <span class="n">sys</span><span class="o">.</span><span class="n">platform</span> <span class="o">==</span> <span class="s2">&quot;win32&quot;</span><span class="p">:</span>
+        <span class="k">return</span> <span class="n">IeeeCigreDllPlatform</span><span class="o">.</span><span class="n">WINDOWS_X64</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="k">if</span> <span class="n">sys</span><span class="o">.</span><span class="n">platform</span><span class="o">.</span><span class="n">startswith</span><span class="p">(</span><span class="s2">&quot;linux&quot;</span><span class="p">):</span>
+            <span class="k">return</span> <span class="n">IeeeCigreDllPlatform</span><span class="o">.</span><span class="n">LINUX_X64</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="ne">RuntimeError</span><span class="p">(</span><span class="s2">&quot;IEEE/CIGRE runtime supports Windows x64 and Linux x64&quot;</span><span class="p">)</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_data_size</span><span class="p">(</span><span class="n">data_type</span><span class="p">:</span> <span class="n">IeeeCigreDllDataType</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">int</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Return one conservative ABI primitive storage size.</span>
+
+<span class="sd">    :param data_type: IEEE/CIGRE primitive type.</span>
+<span class="sd">    :return: Storage bound in bytes for worker-owned values.</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+    <span class="k">if</span> <span class="n">data_type</span> <span class="ow">in</span> <span class="p">(</span><span class="n">IeeeCigreDllDataType</span><span class="o">.</span><span class="n">CHAR</span><span class="p">,</span> <span class="n">IeeeCigreDllDataType</span><span class="o">.</span><span class="n">INT8</span><span class="p">,</span> <span class="n">IeeeCigreDllDataType</span><span class="o">.</span><span class="n">UINT8</span><span class="p">):</span>
+        <span class="k">return</span> <span class="mi">1</span>
+    <span class="k">elif</span> <span class="n">data_type</span> <span class="ow">in</span> <span class="p">(</span><span class="n">IeeeCigreDllDataType</span><span class="o">.</span><span class="n">INT16</span><span class="p">,</span> <span class="n">IeeeCigreDllDataType</span><span class="o">.</span><span class="n">UINT16</span><span class="p">):</span>
+        <span class="k">return</span> <span class="mi">2</span>
+    <span class="k">elif</span> <span class="n">data_type</span> <span class="ow">in</span> <span class="p">(</span><span class="n">IeeeCigreDllDataType</span><span class="o">.</span><span class="n">INT32</span><span class="p">,</span> <span class="n">IeeeCigreDllDataType</span><span class="o">.</span><span class="n">UINT32</span><span class="p">,</span> <span class="n">IeeeCigreDllDataType</span><span class="o">.</span><span class="n">REAL32</span><span class="p">):</span>
+        <span class="k">return</span> <span class="mi">4</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="k">return</span> <span class="mi">8</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_estimate_instance_bytes</span><span class="p">(</span><span class="n">model_info</span><span class="p">:</span> <span class="n">ManufacturerNativeModelInfo</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">int</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Conservatively estimate all host-owned ABI buffers before allocation.</span>
+
+<span class="sd">    :param model_info: Validated canonical metadata.</span>
+<span class="sd">    :return: Conservative byte count.</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+    <span class="n">total</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">0</span>
+    <span class="n">signal</span> <span class="o">=</span> <span class="kc">None</span>
+    <span class="k">for</span> <span class="n">signal</span> <span class="ow">in</span> <span class="n">model_info</span><span class="o">.</span><span class="n">input_ports</span><span class="p">:</span>
+        <span class="n">total</span> <span class="o">+=</span> <span class="n">_data_size</span><span class="p">(</span><span class="n">signal</span><span class="o">.</span><span class="n">data_type</span><span class="p">)</span> <span class="o">*</span> <span class="n">signal</span><span class="o">.</span><span class="n">width</span> <span class="o">+</span> <span class="mi">8</span>
+    <span class="k">for</span> <span class="n">signal</span> <span class="ow">in</span> <span class="n">model_info</span><span class="o">.</span><span class="n">output_ports</span><span class="p">:</span>
+        <span class="n">total</span> <span class="o">+=</span> <span class="n">_data_size</span><span class="p">(</span><span class="n">signal</span><span class="o">.</span><span class="n">data_type</span><span class="p">)</span> <span class="o">*</span> <span class="n">signal</span><span class="o">.</span><span class="n">width</span> <span class="o">+</span> <span class="mi">8</span>
+    <span class="n">parameter</span> <span class="o">=</span> <span class="kc">None</span>
+    <span class="k">for</span> <span class="n">parameter</span> <span class="ow">in</span> <span class="n">model_info</span><span class="o">.</span><span class="n">parameters</span><span class="p">:</span>
+        <span class="n">total</span> <span class="o">+=</span> <span class="n">_data_size</span><span class="p">(</span><span class="n">parameter</span><span class="o">.</span><span class="n">data_type</span><span class="p">)</span> <span class="o">+</span> <span class="mi">8</span>
+        <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">parameter</span><span class="o">.</span><span class="n">default_value</span><span class="p">,</span> <span class="nb">str</span><span class="p">):</span>
+            <span class="n">total</span> <span class="o">+=</span> <span class="nb">len</span><span class="p">(</span><span class="n">parameter</span><span class="o">.</span><span class="n">default_value</span><span class="o">.</span><span class="n">encode</span><span class="p">(</span><span class="s2">&quot;utf-8&quot;</span><span class="p">,</span> <span class="n">errors</span><span class="o">=</span><span class="s2">&quot;strict&quot;</span><span class="p">))</span> <span class="o">+</span> <span class="mi">1</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="k">pass</span>
+    <span class="n">total</span> <span class="o">+=</span> <span class="mi">4</span> <span class="o">*</span> <span class="n">model_info</span><span class="o">.</span><span class="n">num_int_states</span>
+    <span class="n">total</span> <span class="o">+=</span> <span class="mi">4</span> <span class="o">*</span> <span class="n">model_info</span><span class="o">.</span><span class="n">num_float_states</span>
+    <span class="n">total</span> <span class="o">+=</span> <span class="mi">8</span> <span class="o">*</span> <span class="n">model_info</span><span class="o">.</span><span class="n">num_double_states</span>
+    <span class="k">return</span> <span class="n">total</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_scheduled_sample_time</span><span class="p">(</span><span class="n">next_sample_index</span><span class="p">:</span> <span class="nb">int</span><span class="p">,</span> <span class="n">sample_time</span><span class="p">:</span> <span class="nb">float</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">float</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Calculate one finite, strictly positive indexed sample boundary.</span>
+
+<span class="sd">    Integer indexes keep the schedule anchored to the model period instead of</span>
+<span class="sd">    accumulating repeated floating-point additions. Conversion and</span>
+<span class="sd">    multiplication can still exceed binary64, so both stages fail explicitly.</span>
+
+<span class="sd">    :param next_sample_index: Positive one-based sample index.</span>
+<span class="sd">    :param sample_time: Finite, strictly positive model period in seconds.</span>
+<span class="sd">    :return: Finite scheduled boundary in seconds.</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+    <span class="k">if</span> <span class="n">next_sample_index</span> <span class="o">&lt;</span> <span class="mi">1</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">&quot;IEEE/CIGRE sample index must be positive&quot;</span><span class="p">)</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="k">pass</span>
+    <span class="k">if</span> <span class="ow">not</span> <span class="n">math</span><span class="o">.</span><span class="n">isfinite</span><span class="p">(</span><span class="n">sample_time</span><span class="p">)</span> <span class="ow">or</span> <span class="n">sample_time</span> <span class="o">&lt;=</span> <span class="mf">0.0</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">&quot;IEEE/CIGRE sample period must be finite and positive&quot;</span><span class="p">)</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="k">pass</span>
+    <span class="k">try</span><span class="p">:</span>
+        <span class="n">sample_index_float</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="n">next_sample_index</span><span class="p">)</span>
+    <span class="k">except</span> <span class="ne">OverflowError</span> <span class="k">as</span> <span class="n">ex</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="ne">OverflowError</span><span class="p">(</span><span class="s2">&quot;IEEE/CIGRE sample index exceeds binary64&quot;</span><span class="p">)</span> <span class="kn">from</span><span class="w"> </span><span class="nn">ex</span>
+    <span class="k">if</span> <span class="ow">not</span> <span class="n">math</span><span class="o">.</span><span class="n">isfinite</span><span class="p">(</span><span class="n">sample_index_float</span><span class="p">):</span>
+        <span class="k">raise</span> <span class="ne">OverflowError</span><span class="p">(</span><span class="s2">&quot;IEEE/CIGRE sample index exceeds binary64&quot;</span><span class="p">)</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="n">scheduled</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="n">sample_index_float</span> <span class="o">*</span> <span class="n">sample_time</span>
+    <span class="k">if</span> <span class="ow">not</span> <span class="n">math</span><span class="o">.</span><span class="n">isfinite</span><span class="p">(</span><span class="n">scheduled</span><span class="p">):</span>
+        <span class="k">raise</span> <span class="ne">OverflowError</span><span class="p">(</span><span class="s2">&quot;IEEE/CIGRE fixed sample schedule overflowed&quot;</span><span class="p">)</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="k">return</span> <span class="n">scheduled</span>
+
+
+<div class="viewcode-block" id="ManufacturerNativeRuntimeSession">
+<a class="viewcode-back" href="../../../../rst_source/api/auto/VeraGridEngine.IO.manufacturer_native.html#VeraGridEngine.IO.manufacturer_native.runtime_session.ManufacturerNativeRuntimeSession">[docs]</a>
+<span class="k">class</span><span class="w"> </span><span class="nc">ManufacturerNativeRuntimeSession</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Driver-owned event-group session for qualified manufacturer libraries.&quot;&quot;&quot;</span>
+
+    <span class="vm">__slots__</span> <span class="o">=</span> <span class="p">(</span>
+        <span class="s2">&quot;_providers&quot;</span><span class="p">,</span> <span class="s2">&quot;_platform&quot;</span><span class="p">,</span> <span class="s2">&quot;_limits&quot;</span><span class="p">,</span> <span class="s2">&quot;_logger&quot;</span><span class="p">,</span> <span class="s2">&quot;_problem&quot;</span><span class="p">,</span> <span class="s2">&quot;_groups&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;_bindings&quot;</span><span class="p">,</span> <span class="s2">&quot;_preflighted&quot;</span><span class="p">,</span> <span class="s2">&quot;_initialized&quot;</span><span class="p">,</span> <span class="s2">&quot;_closed&quot;</span><span class="p">,</span> <span class="s2">&quot;_model_mode&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;_worker_artifact&quot;</span><span class="p">,</span>
+    <span class="p">)</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span>
+                 <span class="n">providers</span><span class="p">:</span> <span class="n">Iterable</span><span class="p">[</span><span class="n">ManufacturerNativeModel</span><span class="p">],</span>
+                 <span class="n">platform</span><span class="p">:</span> <span class="n">IeeeCigreDllPlatform</span> <span class="o">|</span> <span class="kc">None</span><span class="p">,</span>
+                 <span class="n">limits</span><span class="p">:</span> <span class="n">NativeWorkerLimits</span><span class="p">,</span>
+                 <span class="n">logger</span><span class="p">:</span> <span class="n">Logger</span><span class="p">,</span>
+                 <span class="n">worker_artifact</span><span class="p">:</span> <span class="n">ManufacturerNativeWorkerArtifact</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;Create an empty session without loading vendor code.</span>
+
+<span class="sd">        :param providers: Circuit-owned canonical provider catalogue.</span>
+<span class="sd">        :param platform: Exact execution platform or host-preferred automatic selection.</span>
+<span class="sd">        :param limits: Finite worker and aggregate limits.</span>
+<span class="sd">        :param logger: Simulation diagnostics.</span>
+<span class="sd">        :param worker_artifact: Exact prepared worker selected for this session.</span>
+<span class="sd">        :return: None.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_providers</span><span class="p">:</span> <span class="n">Tuple</span><span class="p">[</span><span class="n">ManufacturerNativeModel</span><span class="p">,</span> <span class="o">...</span><span class="p">]</span> <span class="o">=</span> <span class="nb">tuple</span><span class="p">(</span><span class="n">providers</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_platform</span><span class="p">:</span> <span class="n">IeeeCigreDllPlatform</span> <span class="o">=</span> <span class="n">_host_platform</span><span class="p">()</span> <span class="k">if</span> <span class="n">platform</span> <span class="ow">is</span> <span class="kc">None</span> <span class="k">else</span> <span class="n">platform</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_limits</span><span class="p">:</span> <span class="n">NativeWorkerLimits</span> <span class="o">=</span> <span class="n">limits</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_logger</span><span class="p">:</span> <span class="n">Logger</span> <span class="o">=</span> <span class="n">logger</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_worker_artifact</span><span class="p">:</span> <span class="n">ManufacturerNativeWorkerArtifact</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="n">worker_artifact</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_problem</span><span class="p">:</span> <span class="n">ProceduralProblem</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_groups</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="n">_RuntimeWorkerGroup</span><span class="p">]</span> <span class="o">=</span> <span class="nb">list</span><span class="p">()</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_bindings</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="n">_RuntimeBinding</span><span class="p">]</span> <span class="o">=</span> <span class="nb">list</span><span class="p">()</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_preflighted</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">False</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_initialized</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">False</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_closed</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">False</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_model_mode</span><span class="p">:</span> <span class="n">IeeeCigreDllModelMode</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">_provider</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">idtag</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">ManufacturerNativeModel</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;Resolve one provider without a duplicate registry.</span>
+
+<span class="sd">        :param idtag: Stable provider identity from the Block.</span>
+<span class="sd">        :return: Matching circuit provider.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="n">provider</span><span class="p">:</span> <span class="n">ManufacturerNativeModel</span>
+        <span class="k">for</span> <span class="n">provider</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">_providers</span><span class="p">:</span>
+            <span class="k">if</span> <span class="n">provider</span><span class="o">.</span><span class="n">idtag</span> <span class="o">==</span> <span class="n">idtag</span><span class="p">:</span>
+                <span class="k">return</span> <span class="n">provider</span>
+            <span class="k">else</span><span class="p">:</span>
+                <span class="k">pass</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Manufacturer native provider is missing: </span><span class="si">{</span><span class="n">idtag</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">_existing_group</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span>
+                        <span class="n">binary_sha256</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span>
+                        <span class="n">platform</span><span class="p">:</span> <span class="n">IeeeCigreDllPlatform</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">_RuntimeWorkerGroup</span> <span class="o">|</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;Find one exact worker key in the bounded group list.</span>
+
+<span class="sd">        :param binary_sha256: Selected platform content identity.</span>
+<span class="sd">        :param platform: Exact platform executed by the worker.</span>
+<span class="sd">        :return: Existing group or ``None``.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="n">group</span><span class="p">:</span> <span class="n">_RuntimeWorkerGroup</span>
+        <span class="k">for</span> <span class="n">group</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">_groups</span><span class="p">:</span>
+            <span class="k">if</span> <span class="p">(</span><span class="n">group</span><span class="o">.</span><span class="n">binary_sha256</span> <span class="o">==</span> <span class="n">binary_sha256</span> <span class="ow">and</span> <span class="n">group</span><span class="o">.</span><span class="n">platform</span> <span class="o">==</span> <span class="n">platform</span>
+                    <span class="ow">and</span> <span class="n">group</span><span class="o">.</span><span class="n">interface</span> <span class="o">==</span> <span class="n">NativeModelInterface</span><span class="o">.</span><span class="n">IEEE_CIGRE_V1_1</span><span class="p">):</span>
+                <span class="k">return</span> <span class="n">group</span>
+            <span class="k">else</span><span class="p">:</span>
+                <span class="k">pass</span>
+        <span class="k">return</span> <span class="kc">None</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">_resolve_mapping</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span>
+                         <span class="n">problem</span><span class="p">:</span> <span class="n">ProceduralProblem</span><span class="p">,</span>
+                         <span class="n">logic</span><span class="p">:</span> <span class="n">ManufacturerNativeControllerLogic</span><span class="p">,</span>
+                         <span class="n">model_info</span><span class="p">:</span> <span class="n">ManufacturerNativeModelInfo</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Tuple</span><span class="p">[</span><span class="n">Tuple</span><span class="p">[</span><span class="n">Tuple</span><span class="p">[</span><span class="nb">int</span><span class="p">,</span> <span class="nb">int</span><span class="p">],</span> <span class="o">...</span><span class="p">],</span> <span class="n">Tuple</span><span class="p">[</span><span class="nb">int</span><span class="p">,</span> <span class="o">...</span><span class="p">]]:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;Resolve every persisted ordinal and Var UID to compiled vector indexes.</span>
+
+<span class="sd">        :param problem: Compiled numerical problem.</span>
+<span class="sd">        :param logic: Declarative Block binding.</span>
+<span class="sd">        :param model_info: Canonical provider metadata.</span>
+<span class="sd">        :return: ABI-ordered input sources and output parameter indexes.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="n">input_count</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="nb">sum</span><span class="p">(</span><span class="n">signal</span><span class="o">.</span><span class="n">width</span> <span class="k">for</span> <span class="n">signal</span> <span class="ow">in</span> <span class="n">model_info</span><span class="o">.</span><span class="n">input_ports</span><span class="p">)</span>
+        <span class="n">output_count</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="nb">sum</span><span class="p">(</span><span class="n">signal</span><span class="o">.</span><span class="n">width</span> <span class="k">for</span> <span class="n">signal</span> <span class="ow">in</span> <span class="n">model_info</span><span class="o">.</span><span class="n">output_ports</span><span class="p">)</span>
+        <span class="n">input_sources</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="n">Tuple</span><span class="p">[</span><span class="nb">int</span><span class="p">,</span> <span class="nb">int</span><span class="p">]</span> <span class="o">|</span> <span class="kc">None</span><span class="p">]</span> <span class="o">=</span> <span class="p">[</span><span class="kc">None</span><span class="p">]</span> <span class="o">*</span> <span class="n">input_count</span>
+        <span class="n">output_indices</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">int</span> <span class="o">|</span> <span class="kc">None</span><span class="p">]</span> <span class="o">=</span> <span class="p">[</span><span class="kc">None</span><span class="p">]</span> <span class="o">*</span> <span class="n">output_count</span>
+        <span class="n">input_offsets</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">int</span><span class="p">]</span> <span class="o">=</span> <span class="nb">list</span><span class="p">()</span>
+        <span class="n">output_offsets</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">int</span><span class="p">]</span> <span class="o">=</span> <span class="nb">list</span><span class="p">()</span>
+        <span class="n">offset</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">0</span>
+        <span class="n">signal</span> <span class="o">=</span> <span class="kc">None</span>
+        <span class="k">for</span> <span class="n">signal</span> <span class="ow">in</span> <span class="n">model_info</span><span class="o">.</span><span class="n">input_ports</span><span class="p">:</span>
+            <span class="n">input_offsets</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">offset</span><span class="p">)</span>
+            <span class="n">offset</span> <span class="o">+=</span> <span class="n">signal</span><span class="o">.</span><span class="n">width</span>
+        <span class="n">offset</span> <span class="o">=</span> <span class="mi">0</span>
+        <span class="k">for</span> <span class="n">signal</span> <span class="ow">in</span> <span class="n">model_info</span><span class="o">.</span><span class="n">output_ports</span><span class="p">:</span>
+            <span class="n">output_offsets</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">offset</span><span class="p">)</span>
+            <span class="n">offset</span> <span class="o">+=</span> <span class="n">signal</span><span class="o">.</span><span class="n">width</span>
+        <span class="n">binding</span> <span class="o">=</span> <span class="kc">None</span>
+        <span class="k">for</span> <span class="n">binding</span> <span class="ow">in</span> <span class="n">logic</span><span class="o">.</span><span class="n">signal_bindings</span><span class="p">:</span>
+            <span class="n">binding_variable</span><span class="p">:</span> <span class="n">Var</span> <span class="o">=</span> <span class="n">binding</span><span class="o">.</span><span class="n">get_variable</span><span class="p">()</span>
+            <span class="n">signals</span> <span class="o">=</span> <span class="n">model_info</span><span class="o">.</span><span class="n">input_ports</span> <span class="k">if</span> <span class="n">binding</span><span class="o">.</span><span class="n">is_input</span> <span class="k">else</span> <span class="n">model_info</span><span class="o">.</span><span class="n">output_ports</span>
+            <span class="k">if</span> <span class="n">binding</span><span class="o">.</span><span class="n">port_ordinal</span> <span class="o">&gt;=</span> <span class="nb">len</span><span class="p">(</span><span class="n">signals</span><span class="p">)</span> <span class="ow">or</span> <span class="n">binding</span><span class="o">.</span><span class="n">element_ordinal</span> <span class="o">&gt;=</span> <span class="n">signals</span><span class="p">[</span><span class="n">binding</span><span class="o">.</span><span class="n">port_ordinal</span><span class="p">]</span><span class="o">.</span><span class="n">width</span><span class="p">:</span>
+                <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">&quot;IEEE/CIGRE Block signal ordinal is stale&quot;</span><span class="p">)</span>
+            <span class="k">else</span><span class="p">:</span>
+                <span class="k">pass</span>
+            <span class="k">if</span> <span class="n">binding</span><span class="o">.</span><span class="n">is_input</span><span class="p">:</span>
+                <span class="n">flat_index</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="n">input_offsets</span><span class="p">[</span><span class="n">binding</span><span class="o">.</span><span class="n">port_ordinal</span><span class="p">]</span> <span class="o">+</span> <span class="n">binding</span><span class="o">.</span><span class="n">element_ordinal</span>
+                <span class="n">state_index</span><span class="p">:</span> <span class="nb">int</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="n">problem</span><span class="o">.</span><span class="n">uid2idx_vars</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">binding_variable</span><span class="o">.</span><span class="n">uid</span><span class="p">,</span> <span class="kc">None</span><span class="p">)</span>
+                <span class="n">event_index</span><span class="p">:</span> <span class="nb">int</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="n">problem</span><span class="o">.</span><span class="n">uid2idx_event_params</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">binding_variable</span><span class="o">.</span><span class="n">uid</span><span class="p">,</span> <span class="kc">None</span><span class="p">)</span>
+                <span class="n">const_index</span><span class="p">:</span> <span class="nb">int</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="n">problem</span><span class="o">.</span><span class="n">uid2idx_params</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">binding_variable</span><span class="o">.</span><span class="n">uid</span><span class="p">,</span> <span class="kc">None</span><span class="p">)</span>
+                <span class="k">if</span> <span class="n">state_index</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+                    <span class="n">input_sources</span><span class="p">[</span><span class="n">flat_index</span><span class="p">]</span> <span class="o">=</span> <span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="nb">int</span><span class="p">(</span><span class="n">state_index</span><span class="p">))</span>
+                <span class="k">elif</span> <span class="n">event_index</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+                    <span class="n">input_sources</span><span class="p">[</span><span class="n">flat_index</span><span class="p">]</span> <span class="o">=</span> <span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="nb">int</span><span class="p">(</span><span class="n">event_index</span><span class="p">))</span>
+                <span class="k">elif</span> <span class="n">const_index</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+                    <span class="n">input_sources</span><span class="p">[</span><span class="n">flat_index</span><span class="p">]</span> <span class="o">=</span> <span class="p">(</span><span class="mi">2</span><span class="p">,</span> <span class="nb">int</span><span class="p">(</span><span class="n">const_index</span><span class="p">))</span>
+                <span class="k">else</span><span class="p">:</span>
+                    <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">&quot;IEEE/CIGRE input binding cannot resolve its Var UID&quot;</span><span class="p">)</span>
+            <span class="k">else</span><span class="p">:</span>
+                <span class="n">flat_index</span> <span class="o">=</span> <span class="n">output_offsets</span><span class="p">[</span><span class="n">binding</span><span class="o">.</span><span class="n">port_ordinal</span><span class="p">]</span> <span class="o">+</span> <span class="n">binding</span><span class="o">.</span><span class="n">element_ordinal</span>
+                <span class="n">event_index</span> <span class="o">=</span> <span class="n">problem</span><span class="o">.</span><span class="n">uid2idx_event_params</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">binding_variable</span><span class="o">.</span><span class="n">uid</span><span class="p">,</span> <span class="kc">None</span><span class="p">)</span>
+                <span class="k">if</span> <span class="n">event_index</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+                    <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">&quot;IEEE/CIGRE output must map to a mutable runtime parameter&quot;</span><span class="p">)</span>
+                <span class="k">else</span><span class="p">:</span>
+                    <span class="n">output_indices</span><span class="p">[</span><span class="n">flat_index</span><span class="p">]</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="n">event_index</span><span class="p">)</span>
+        <span class="k">if</span> <span class="nb">any</span><span class="p">(</span><span class="n">source</span> <span class="ow">is</span> <span class="kc">None</span> <span class="k">for</span> <span class="n">source</span> <span class="ow">in</span> <span class="n">input_sources</span><span class="p">)</span> <span class="ow">or</span> <span class="nb">any</span><span class="p">(</span><span class="n">index</span> <span class="ow">is</span> <span class="kc">None</span> <span class="k">for</span> <span class="n">index</span> <span class="ow">in</span> <span class="n">output_indices</span><span class="p">):</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">&quot;IEEE/CIGRE Block must bind every declared signal element exactly once&quot;</span><span class="p">)</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="k">return</span> <span class="p">(</span>
+                <span class="nb">tuple</span><span class="p">(</span><span class="n">source</span> <span class="k">for</span> <span class="n">source</span> <span class="ow">in</span> <span class="n">input_sources</span> <span class="k">if</span> <span class="n">source</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">),</span>
+                <span class="nb">tuple</span><span class="p">(</span><span class="n">index</span> <span class="k">for</span> <span class="n">index</span> <span class="ow">in</span> <span class="n">output_indices</span> <span class="k">if</span> <span class="n">index</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">),</span>
+            <span class="p">)</span>
+
+<div class="viewcode-block" id="ManufacturerNativeRuntimeSession.preflight">
+<a class="viewcode-back" href="../../../../rst_source/api/auto/VeraGridEngine.IO.manufacturer_native.html#VeraGridEngine.IO.manufacturer_native.runtime_session.ManufacturerNativeRuntimeSession.preflight">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">preflight</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span>
+                  <span class="n">problem</span><span class="p">:</span> <span class="n">ProceduralProblem</span><span class="p">,</span>
+                  <span class="n">logic_entries</span><span class="p">:</span> <span class="n">Iterable</span><span class="p">[</span><span class="nb">object</span><span class="p">],</span>
+                  <span class="n">model_mode</span><span class="p">:</span> <span class="nb">int</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;Resolve all providers and start exact content-keyed workers.</span>
+
+<span class="sd">        :param problem: Numerical problem exposing procedural maps.</span>
+<span class="sd">        :param logic_entries: Runtime procedural entries.</span>
+<span class="sd">        :param model_mode: Exact EMT or RMS ABI mode value.</span>
+<span class="sd">        :return: None.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">_preflighted</span> <span class="ow">or</span> <span class="bp">self</span><span class="o">.</span><span class="n">_closed</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="ne">RuntimeError</span><span class="p">(</span><span class="s2">&quot;IEEE/CIGRE session preflight can run exactly once&quot;</span><span class="p">)</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="k">pass</span>
+
+        <span class="k">if</span> <span class="ow">not</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">model_mode</span><span class="p">,</span> <span class="nb">int</span><span class="p">)</span> <span class="ow">or</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">model_mode</span><span class="p">,</span> <span class="nb">bool</span><span class="p">):</span>
+            <span class="k">raise</span> <span class="ne">TypeError</span><span class="p">(</span><span class="s2">&quot;IEEE/CIGRE model mode must be an integer&quot;</span><span class="p">)</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="n">selected_mode</span><span class="p">:</span> <span class="n">IeeeCigreDllModelMode</span> <span class="o">=</span> <span class="n">IeeeCigreDllModelMode</span><span class="p">(</span><span class="n">model_mode</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">selected_mode</span> <span class="ow">not</span> <span class="ow">in</span> <span class="p">(</span><span class="n">IeeeCigreDllModelMode</span><span class="o">.</span><span class="n">EMT</span><span class="p">,</span> <span class="n">IeeeCigreDllModelMode</span><span class="o">.</span><span class="n">RMS</span><span class="p">):</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">&quot;IEEE/CIGRE session mode must be EMT or RMS&quot;</span><span class="p">)</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">_model_mode</span> <span class="o">=</span> <span class="n">selected_mode</span>
+        <span class="n">typed_problem</span><span class="p">:</span> <span class="n">ProceduralProblem</span> <span class="o">=</span> <span class="n">problem</span>
+        <span class="n">native_entries</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="n">ManufacturerNativeControllerLogic</span><span class="p">]</span> <span class="o">=</span> <span class="nb">list</span><span class="p">()</span>
+        <span class="n">entry</span><span class="p">:</span> <span class="nb">object</span>
+        <span class="k">for</span> <span class="n">entry</span> <span class="ow">in</span> <span class="n">logic_entries</span><span class="p">:</span>
+            <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">entry</span><span class="p">,</span> <span class="n">ManufacturerNativeControllerLogic</span><span class="p">):</span>
+                <span class="n">native_entries</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">entry</span><span class="p">)</span>
+            <span class="k">else</span><span class="p">:</span>
+                <span class="k">pass</span>
+        <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">native_entries</span><span class="p">)</span> <span class="o">&gt;</span> <span class="bp">self</span><span class="o">.</span><span class="n">_limits</span><span class="o">.</span><span class="n">maximum_instances_per_session</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">&quot;IEEE/CIGRE session instance count exceeds its limit&quot;</span><span class="p">)</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="k">pass</span>
+        <span class="n">session_bytes</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">0</span>
+        <span class="n">logic</span><span class="p">:</span> <span class="n">ManufacturerNativeControllerLogic</span>
+        <span class="k">for</span> <span class="n">logic</span> <span class="ow">in</span> <span class="n">native_entries</span><span class="p">:</span>
+            <span class="n">provider</span><span class="p">:</span> <span class="n">ManufacturerNativeModel</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_provider</span><span class="p">(</span><span class="n">logic</span><span class="o">.</span><span class="n">provider_idtag</span><span class="p">)</span>
+            <span class="k">if</span> <span class="n">provider</span><span class="o">.</span><span class="n">model_info_sha256</span> <span class="o">!=</span> <span class="n">logic</span><span class="o">.</span><span class="n">model_info_sha256</span><span class="p">:</span>
+                <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">&quot;IEEE/CIGRE Block ModelInfo digest is stale&quot;</span><span class="p">)</span>
+            <span class="k">else</span><span class="p">:</span>
+                <span class="n">model_info</span><span class="p">:</span> <span class="n">ManufacturerNativeModelInfo</span> <span class="o">=</span> <span class="n">decode_manufacturer_native_model_info</span><span class="p">(</span><span class="n">provider</span><span class="o">.</span><span class="n">model_info</span><span class="p">)</span>
+            <span class="k">if</span> <span class="n">model_info</span><span class="o">.</span><span class="n">model_mode</span> <span class="ow">not</span> <span class="ow">in</span> <span class="p">(</span><span class="n">selected_mode</span><span class="p">,</span> <span class="n">IeeeCigreDllModelMode</span><span class="o">.</span><span class="n">EMT_AND_RMS</span><span class="p">):</span>
+                <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">&quot;IEEE/CIGRE provider does not support this simulation domain&quot;</span><span class="p">)</span>
+            <span class="k">else</span><span class="p">:</span>
+                <span class="k">pass</span>
+            <span class="n">execution_platform</span><span class="p">:</span> <span class="n">IeeeCigreDllPlatform</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_platform</span>
+            <span class="n">variant</span><span class="p">:</span> <span class="n">ManufacturerNativeBinaryVariant</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="p">(</span>
+                <span class="n">provider</span><span class="o">.</span><span class="n">get_platform_variant</span><span class="p">(</span><span class="n">execution_platform</span><span class="p">)</span>
+            <span class="p">)</span>
+            <span class="n">source</span><span class="p">:</span> <span class="n">ManufacturerNativeBinarySource</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="p">(</span>
+                <span class="n">provider</span><span class="o">.</span><span class="n">get_binary_source</span><span class="p">(</span><span class="n">execution_platform</span><span class="p">)</span>
+            <span class="p">)</span>
+            <span class="k">if</span> <span class="p">(</span><span class="n">variant</span> <span class="ow">is</span> <span class="kc">None</span> <span class="ow">or</span> <span class="n">source</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">)</span> <span class="ow">and</span> <span class="p">(</span>
+                    <span class="n">execution_platform</span> <span class="o">==</span> <span class="n">IeeeCigreDllPlatform</span><span class="o">.</span><span class="n">WINDOWS_X64</span><span class="p">):</span>
+                <span class="c1"># A 64-bit Windows parent can run the reviewed PE32 worker when</span>
+                <span class="c1"># the provider does not offer a native x64 variant.</span>
+                <span class="n">execution_platform</span> <span class="o">=</span> <span class="n">IeeeCigreDllPlatform</span><span class="o">.</span><span class="n">WINDOWS_X86</span>
+                <span class="n">variant</span> <span class="o">=</span> <span class="n">provider</span><span class="o">.</span><span class="n">get_platform_variant</span><span class="p">(</span><span class="n">execution_platform</span><span class="p">)</span>
+                <span class="n">source</span> <span class="o">=</span> <span class="n">provider</span><span class="o">.</span><span class="n">get_binary_source</span><span class="p">(</span><span class="n">execution_platform</span><span class="p">)</span>
+            <span class="k">else</span><span class="p">:</span>
+                <span class="k">pass</span>
+            <span class="k">if</span> <span class="n">variant</span> <span class="ow">is</span> <span class="kc">None</span> <span class="ow">or</span> <span class="n">source</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+                <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">&quot;Manufacturer provider has no binary for the selected host&quot;</span><span class="p">)</span>
+            <span class="k">else</span><span class="p">:</span>
+                <span class="k">pass</span>
+            <span class="k">if</span> <span class="n">variant</span><span class="o">.</span><span class="n">verification_status</span> <span class="o">!=</span> <span class="n">IeeeCigreDllVerificationStatus</span><span class="o">.</span><span class="n">DECLARED_AND_QUALIFIED</span><span class="p">:</span>
+                <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">&quot;IEEE/CIGRE provider variant is not declared and qualified&quot;</span><span class="p">)</span>
+            <span class="k">else</span><span class="p">:</span>
+                <span class="k">pass</span>
+            <span class="n">group</span><span class="p">:</span> <span class="n">_RuntimeWorkerGroup</span> <span class="o">|</span> <span class="kc">None</span>
+            <span class="k">if</span> <span class="n">provider</span><span class="o">.</span><span class="n">native_interface</span> <span class="o">==</span> <span class="n">NativeModelInterface</span><span class="o">.</span><span class="n">IEEE_CIGRE_V1_1</span><span class="p">:</span>
+                <span class="n">group</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_existing_group</span><span class="p">(</span>
+                    <span class="n">variant</span><span class="o">.</span><span class="n">content_sha256</span><span class="p">,</span>
+                    <span class="n">execution_platform</span><span class="p">,</span>
+                <span class="p">)</span>
+            <span class="k">else</span><span class="p">:</span>
+                <span class="c1"># IEEE/CIGRE 1.0 and IEC ESE binaries may keep mutable globals.</span>
+                <span class="c1"># One worker per Block makes that state process-local and deterministic.</span>
+                <span class="n">group</span> <span class="o">=</span> <span class="kc">None</span>
+            <span class="k">if</span> <span class="n">group</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+                <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">_groups</span><span class="p">)</span> <span class="o">&gt;=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_limits</span><span class="o">.</span><span class="n">maximum_workers</span><span class="p">:</span>
+                    <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">&quot;IEEE/CIGRE session worker count exceeds its limit&quot;</span><span class="p">)</span>
+                <span class="k">else</span><span class="p">:</span>
+                    <span class="n">host</span><span class="p">:</span> <span class="n">ManufacturerNativeWorkerHost</span> <span class="o">=</span> <span class="n">prepare_manufacturer_native_worker_host</span><span class="p">(</span>
+                        <span class="n">source</span><span class="o">=</span><span class="n">source</span><span class="p">,</span>
+                        <span class="n">variant</span><span class="o">=</span><span class="n">variant</span><span class="p">,</span>
+                        <span class="n">canonical_model_info</span><span class="o">=</span><span class="n">provider</span><span class="o">.</span><span class="n">model_info</span><span class="p">,</span>
+                        <span class="n">limits</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">_limits</span><span class="p">,</span>
+                        <span class="n">logger</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">_logger</span><span class="p">,</span>
+                        <span class="n">worker_artifact</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">_worker_artifact</span><span class="p">,</span>
+                    <span class="p">)</span>
+                    <span class="n">group</span> <span class="o">=</span> <span class="n">_RuntimeWorkerGroup</span><span class="p">(</span>
+                        <span class="n">binary_sha256</span><span class="o">=</span><span class="n">variant</span><span class="o">.</span><span class="n">content_sha256</span><span class="p">,</span>
+                        <span class="n">platform</span><span class="o">=</span><span class="n">execution_platform</span><span class="p">,</span>
+                        <span class="n">interface</span><span class="o">=</span><span class="n">provider</span><span class="o">.</span><span class="n">native_interface</span><span class="p">,</span>
+                        <span class="n">host</span><span class="o">=</span><span class="n">host</span><span class="p">,</span>
+                    <span class="p">)</span>
+                    <span class="bp">self</span><span class="o">.</span><span class="n">_groups</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">group</span><span class="p">)</span>
+            <span class="k">else</span><span class="p">:</span>
+                <span class="k">pass</span>
+            <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">group</span><span class="o">.</span><span class="n">bindings</span><span class="p">)</span> <span class="o">&gt;=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_limits</span><span class="o">.</span><span class="n">maximum_instances_per_worker</span><span class="p">:</span>
+                <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">&quot;IEEE/CIGRE worker instance count exceeds its limit&quot;</span><span class="p">)</span>
+            <span class="k">else</span><span class="p">:</span>
+                <span class="k">pass</span>
+            <span class="n">instance_bytes</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="n">_estimate_instance_bytes</span><span class="p">(</span><span class="n">model_info</span><span class="p">)</span>
+            <span class="k">if</span> <span class="n">instance_bytes</span> <span class="o">&gt;</span> <span class="bp">self</span><span class="o">.</span><span class="n">_limits</span><span class="o">.</span><span class="n">maximum_instance_buffer_bytes</span><span class="p">:</span>
+                <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">&quot;IEEE/CIGRE instance buffers exceed their limit&quot;</span><span class="p">)</span>
+            <span class="k">else</span><span class="p">:</span>
+                <span class="n">group</span><span class="o">.</span><span class="n">buffer_bytes</span> <span class="o">+=</span> <span class="n">instance_bytes</span>
+                <span class="n">session_bytes</span> <span class="o">+=</span> <span class="n">instance_bytes</span>
+            <span class="k">if</span> <span class="n">group</span><span class="o">.</span><span class="n">buffer_bytes</span> <span class="o">&gt;</span> <span class="bp">self</span><span class="o">.</span><span class="n">_limits</span><span class="o">.</span><span class="n">maximum_worker_buffer_bytes</span><span class="p">:</span>
+                <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">&quot;IEEE/CIGRE worker buffers exceed their aggregate limit&quot;</span><span class="p">)</span>
+            <span class="k">elif</span> <span class="n">session_bytes</span> <span class="o">&gt;</span> <span class="bp">self</span><span class="o">.</span><span class="n">_limits</span><span class="o">.</span><span class="n">maximum_session_buffer_bytes</span><span class="p">:</span>
+                <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">&quot;IEEE/CIGRE session buffers exceed their aggregate limit&quot;</span><span class="p">)</span>
+            <span class="k">else</span><span class="p">:</span>
+                <span class="k">pass</span>
+            <span class="n">input_sources</span><span class="p">:</span> <span class="n">Tuple</span><span class="p">[</span><span class="n">Tuple</span><span class="p">[</span><span class="nb">int</span><span class="p">,</span> <span class="nb">int</span><span class="p">],</span> <span class="o">...</span><span class="p">]</span>
+            <span class="n">output_indices</span><span class="p">:</span> <span class="n">Tuple</span><span class="p">[</span><span class="nb">int</span><span class="p">,</span> <span class="o">...</span><span class="p">]</span>
+            <span class="n">input_sources</span><span class="p">,</span> <span class="n">output_indices</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_resolve_mapping</span><span class="p">(</span><span class="n">typed_problem</span><span class="p">,</span> <span class="n">logic</span><span class="p">,</span> <span class="n">model_info</span><span class="p">)</span>
+            <span class="n">overrides</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="n">Tuple</span><span class="p">[</span><span class="nb">int</span><span class="p">,</span> <span class="nb">int</span><span class="p">,</span> <span class="nb">bool</span><span class="p">,</span> <span class="nb">int</span> <span class="o">|</span> <span class="nb">float</span> <span class="o">|</span> <span class="nb">str</span><span class="p">]]</span> <span class="o">=</span> <span class="nb">list</span><span class="p">()</span>
+            <span class="n">override</span> <span class="o">=</span> <span class="kc">None</span>
+            <span class="k">for</span> <span class="n">override</span> <span class="ow">in</span> <span class="n">logic</span><span class="o">.</span><span class="n">parameter_overrides</span><span class="p">:</span>
+                <span class="n">overrides</span><span class="o">.</span><span class="n">append</span><span class="p">((</span><span class="n">override</span><span class="o">.</span><span class="n">parameter_ordinal</span><span class="p">,</span> <span class="n">override</span><span class="o">.</span><span class="n">data_type</span><span class="p">,</span> <span class="n">override</span><span class="o">.</span><span class="n">fixed_value</span><span class="p">,</span> <span class="n">override</span><span class="o">.</span><span class="n">value</span><span class="p">))</span>
+            <span class="n">instance_id</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="n">provider</span><span class="o">.</span><span class="n">idtag</span> <span class="o">+</span> <span class="s2">&quot;:&quot;</span> <span class="o">+</span> <span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">_bindings</span><span class="p">)</span><span class="si">:</span><span class="s2">08d</span><span class="si">}</span><span class="s2">&quot;</span>
+            <span class="n">runtime_binding</span><span class="p">:</span> <span class="n">_RuntimeBinding</span> <span class="o">=</span> <span class="n">_RuntimeBinding</span><span class="p">(</span>
+                <span class="n">instance_id</span><span class="o">=</span><span class="n">instance_id</span><span class="p">,</span>
+                <span class="n">logic</span><span class="o">=</span><span class="n">logic</span><span class="p">,</span>
+                <span class="n">model_info</span><span class="o">=</span><span class="n">model_info</span><span class="p">,</span>
+                <span class="n">group</span><span class="o">=</span><span class="n">group</span><span class="p">,</span>
+                <span class="n">model_mode</span><span class="o">=</span><span class="n">selected_mode</span><span class="p">,</span>
+                <span class="n">input_sources</span><span class="o">=</span><span class="n">input_sources</span><span class="p">,</span>
+                <span class="n">output_indices</span><span class="o">=</span><span class="n">output_indices</span><span class="p">,</span>
+                <span class="n">overrides</span><span class="o">=</span><span class="nb">tuple</span><span class="p">(</span><span class="n">overrides</span><span class="p">),</span>
+            <span class="p">)</span>
+            <span class="n">group</span><span class="o">.</span><span class="n">bindings</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">runtime_binding</span><span class="p">)</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">_bindings</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">runtime_binding</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_problem</span> <span class="o">=</span> <span class="n">typed_problem</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_preflighted</span> <span class="o">=</span> <span class="kc">True</span></div>
+
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">_inputs</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">binding</span><span class="p">:</span> <span class="n">_RuntimeBinding</span><span class="p">,</span> <span class="n">x</span><span class="p">:</span> <span class="n">Vec</span><span class="p">,</span> <span class="n">params</span><span class="p">:</span> <span class="n">Vec</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Tuple</span><span class="p">[</span><span class="nb">int</span> <span class="o">|</span> <span class="nb">float</span><span class="p">,</span> <span class="o">...</span><span class="p">]:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;Copy one complete finite accepted input sample.</span>
+
+<span class="sd">        :param binding: Resolved instance mapping.</span>
+<span class="sd">        :param x: State and algebraic vector.</span>
+<span class="sd">        :param params: Runtime parameter vector.</span>
+<span class="sd">        :return: ABI-ordered input values.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="n">problem</span><span class="p">:</span> <span class="n">ProceduralProblem</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_problem</span>
+        <span class="k">if</span> <span class="n">problem</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="ne">RuntimeError</span><span class="p">(</span><span class="s2">&quot;IEEE/CIGRE session has no bound problem&quot;</span><span class="p">)</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="n">constants</span> <span class="o">=</span> <span class="n">problem</span><span class="o">.</span><span class="n">get_parameters_values</span><span class="p">()</span>
+        <span class="n">values</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">int</span> <span class="o">|</span> <span class="nb">float</span><span class="p">]</span> <span class="o">=</span> <span class="nb">list</span><span class="p">()</span>
+        <span class="n">source_kind</span><span class="p">:</span> <span class="nb">int</span>
+        <span class="n">source_index</span><span class="p">:</span> <span class="nb">int</span>
+        <span class="k">for</span> <span class="n">source_kind</span><span class="p">,</span> <span class="n">source_index</span> <span class="ow">in</span> <span class="n">binding</span><span class="o">.</span><span class="n">input_sources</span><span class="p">:</span>
+            <span class="k">if</span> <span class="n">source_kind</span> <span class="o">==</span> <span class="mi">0</span><span class="p">:</span>
+                <span class="n">value</span><span class="p">:</span> <span class="nb">int</span> <span class="o">|</span> <span class="nb">float</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="n">x</span><span class="p">[</span><span class="n">source_index</span><span class="p">])</span>
+            <span class="k">elif</span> <span class="n">source_kind</span> <span class="o">==</span> <span class="mi">1</span><span class="p">:</span>
+                <span class="n">value</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="n">params</span><span class="p">[</span><span class="n">source_index</span><span class="p">])</span>
+            <span class="k">else</span><span class="p">:</span>
+                <span class="n">value</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="n">constants</span><span class="p">[</span><span class="n">source_index</span><span class="p">]</span><span class="o">.</span><span class="n">value</span><span class="p">)</span>
+            <span class="k">if</span> <span class="ow">not</span> <span class="n">math</span><span class="o">.</span><span class="n">isfinite</span><span class="p">(</span><span class="nb">float</span><span class="p">(</span><span class="n">value</span><span class="p">)):</span>
+                <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">&quot;IEEE/CIGRE controller input is not finite&quot;</span><span class="p">)</span>
+            <span class="k">else</span><span class="p">:</span>
+                <span class="n">values</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">value</span><span class="p">)</span>
+        <span class="k">return</span> <span class="nb">tuple</span><span class="p">(</span><span class="n">values</span><span class="p">)</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">_publish</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span>
+                 <span class="n">binding</span><span class="p">:</span> <span class="n">_RuntimeBinding</span><span class="p">,</span>
+                 <span class="n">outputs</span><span class="p">:</span> <span class="n">Tuple</span><span class="p">[</span><span class="nb">int</span> <span class="o">|</span> <span class="nb">float</span><span class="p">,</span> <span class="o">...</span><span class="p">],</span>
+                 <span class="n">params</span><span class="p">:</span> <span class="n">Vec</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;Publish one complete held output vector into mutable parameters.</span>
+
+<span class="sd">        :param binding: Resolved instance mapping.</span>
+<span class="sd">        :param outputs: ABI-ordered native outputs.</span>
+<span class="sd">        :param params: Mutable runtime parameter vector.</span>
+<span class="sd">        :return: None.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">outputs</span><span class="p">)</span> <span class="o">!=</span> <span class="nb">len</span><span class="p">(</span><span class="n">binding</span><span class="o">.</span><span class="n">output_indices</span><span class="p">):</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">&quot;IEEE/CIGRE output count differs from its Block binding&quot;</span><span class="p">)</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="n">output_index</span><span class="p">:</span> <span class="nb">int</span>
+            <span class="n">output_value</span><span class="p">:</span> <span class="nb">int</span> <span class="o">|</span> <span class="nb">float</span>
+            <span class="k">for</span> <span class="n">output_index</span><span class="p">,</span> <span class="n">output_value</span> <span class="ow">in</span> <span class="nb">zip</span><span class="p">(</span><span class="n">binding</span><span class="o">.</span><span class="n">output_indices</span><span class="p">,</span> <span class="n">outputs</span><span class="p">):</span>
+                <span class="n">params</span><span class="p">[</span><span class="n">output_index</span><span class="p">]</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="n">output_value</span><span class="p">)</span>
+
+<div class="viewcode-block" id="ManufacturerNativeRuntimeSession.initialize">
+<a class="viewcode-back" href="../../../../rst_source/api/auto/VeraGridEngine.IO.manufacturer_native.html#VeraGridEngine.IO.manufacturer_native.runtime_session.ManufacturerNativeRuntimeSession.initialize">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">initialize</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">t</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span> <span class="n">x</span><span class="p">:</span> <span class="n">Vec</span><span class="p">,</span> <span class="n">params</span><span class="p">:</span> <span class="n">Vec</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;Call startup once using the complete finite t0 input guess.</span>
+
+<span class="sd">        :param t: Required zero startup time.</span>
+<span class="sd">        :param x: Complete initialization state.</span>
+<span class="sd">        :param params: Mutable runtime parameters receiving held outputs.</span>
+<span class="sd">        :return: None.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="k">if</span> <span class="ow">not</span> <span class="bp">self</span><span class="o">.</span><span class="n">_preflighted</span> <span class="ow">or</span> <span class="bp">self</span><span class="o">.</span><span class="n">_initialized</span> <span class="ow">or</span> <span class="bp">self</span><span class="o">.</span><span class="n">_closed</span> <span class="ow">or</span> <span class="nb">abs</span><span class="p">(</span><span class="n">t</span><span class="p">)</span> <span class="o">&gt;</span> <span class="mf">1e-12</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="ne">RuntimeError</span><span class="p">(</span><span class="s2">&quot;IEEE/CIGRE session initialization order or time is invalid&quot;</span><span class="p">)</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="k">pass</span>
+        <span class="n">group</span><span class="p">:</span> <span class="n">_RuntimeWorkerGroup</span>
+        <span class="k">for</span> <span class="n">group</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">_groups</span><span class="p">:</span>
+            <span class="n">specifications</span> <span class="o">=</span> <span class="nb">list</span><span class="p">()</span>
+            <span class="n">binding</span><span class="p">:</span> <span class="n">_RuntimeBinding</span>
+            <span class="k">for</span> <span class="n">binding</span> <span class="ow">in</span> <span class="n">group</span><span class="o">.</span><span class="n">bindings</span><span class="p">:</span>
+                <span class="n">specifications</span><span class="o">.</span><span class="n">append</span><span class="p">((</span>
+                    <span class="n">binding</span><span class="o">.</span><span class="n">instance_id</span><span class="p">,</span>
+                    <span class="n">binding</span><span class="o">.</span><span class="n">model_mode</span><span class="p">,</span>
+                    <span class="bp">self</span><span class="o">.</span><span class="n">_inputs</span><span class="p">(</span><span class="n">binding</span><span class="p">,</span> <span class="n">x</span><span class="p">,</span> <span class="n">params</span><span class="p">),</span>
+                    <span class="n">binding</span><span class="o">.</span><span class="n">overrides</span><span class="p">,</span>
+                <span class="p">))</span>
+            <span class="n">results</span> <span class="o">=</span> <span class="n">group</span><span class="o">.</span><span class="n">host</span><span class="o">.</span><span class="n">initialize_instances</span><span class="p">(</span><span class="nb">tuple</span><span class="p">(</span><span class="n">specifications</span><span class="p">))</span>
+            <span class="n">result_index</span><span class="p">:</span> <span class="nb">int</span>
+            <span class="n">result_id</span><span class="p">:</span> <span class="nb">str</span>
+            <span class="n">outputs</span><span class="p">:</span> <span class="n">Tuple</span><span class="p">[</span><span class="nb">int</span> <span class="o">|</span> <span class="nb">float</span><span class="p">,</span> <span class="o">...</span><span class="p">]</span>
+            <span class="k">for</span> <span class="n">result_index</span><span class="p">,</span> <span class="p">(</span><span class="n">result_id</span><span class="p">,</span> <span class="n">outputs</span><span class="p">)</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">results</span><span class="p">):</span>
+                <span class="n">binding</span> <span class="o">=</span> <span class="n">group</span><span class="o">.</span><span class="n">bindings</span><span class="p">[</span><span class="n">result_index</span><span class="p">]</span>
+                <span class="k">if</span> <span class="n">result_id</span> <span class="o">!=</span> <span class="n">binding</span><span class="o">.</span><span class="n">instance_id</span><span class="p">:</span>
+                    <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">&quot;IEEE/CIGRE initialization response identity differs&quot;</span><span class="p">)</span>
+                <span class="k">else</span><span class="p">:</span>
+                    <span class="bp">self</span><span class="o">.</span><span class="n">_publish</span><span class="p">(</span><span class="n">binding</span><span class="p">,</span> <span class="n">outputs</span><span class="p">,</span> <span class="n">params</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_initialized</span> <span class="o">=</span> <span class="kc">True</span></div>
+
+
+<div class="viewcode-block" id="ManufacturerNativeRuntimeSession.get_next_sample_time">
+<a class="viewcode-back" href="../../../../rst_source/api/auto/VeraGridEngine.IO.manufacturer_native.html#VeraGridEngine.IO.manufacturer_native.runtime_session.ManufacturerNativeRuntimeSession.get_next_sample_time">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">get_next_sample_time</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">t_prev</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span> <span class="n">t_target</span><span class="p">:</span> <span class="nb">float</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">float</span> <span class="o">|</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;Return the earliest representable pending fixed sample boundary.</span>
+
+<span class="sd">        :param t_prev: Previous accepted time.</span>
+<span class="sd">        :param t_target: Proposed solver target.</span>
+<span class="sd">        :return: Earliest due boundary or ``None``.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="n">candidate</span><span class="p">:</span> <span class="nb">float</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span>
+        <span class="n">binding</span><span class="p">:</span> <span class="n">_RuntimeBinding</span>
+        <span class="k">for</span> <span class="n">binding</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">_bindings</span><span class="p">:</span>
+            <span class="c1"># Compute from the integer index so accepted boundaries never</span>
+            <span class="c1"># accumulate step-by-step rounding drift.</span>
+            <span class="n">sample_time</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="n">_scheduled_sample_time</span><span class="p">(</span>
+                <span class="n">binding</span><span class="o">.</span><span class="n">next_sample_index</span><span class="p">,</span> <span class="n">binding</span><span class="o">.</span><span class="n">sample_time</span><span class="p">,</span>
+            <span class="p">)</span>
+            <span class="k">if</span> <span class="n">sample_time</span> <span class="o">&lt;=</span> <span class="n">t_prev</span><span class="p">:</span>
+                <span class="k">raise</span> <span class="ne">RuntimeError</span><span class="p">(</span><span class="s2">&quot;IEEE/CIGRE fixed sample schedule did not advance&quot;</span><span class="p">)</span>
+            <span class="k">else</span><span class="p">:</span>
+                <span class="k">pass</span>
+            <span class="c1"># Selection is exact and directional. An absolute tolerance here</span>
+            <span class="c1"># would silently suppress fast converter periods and subnormals.</span>
+            <span class="k">if</span> <span class="n">sample_time</span> <span class="o">&lt;=</span> <span class="n">t_target</span><span class="p">:</span>
+                <span class="n">candidate</span> <span class="o">=</span> <span class="n">sample_time</span> <span class="k">if</span> <span class="n">candidate</span> <span class="ow">is</span> <span class="kc">None</span> <span class="k">else</span> <span class="nb">min</span><span class="p">(</span><span class="n">candidate</span><span class="p">,</span> <span class="n">sample_time</span><span class="p">)</span>
+            <span class="k">else</span><span class="p">:</span>
+                <span class="k">pass</span>
+        <span class="k">return</span> <span class="n">candidate</span></div>
+
+
+<div class="viewcode-block" id="ManufacturerNativeRuntimeSession.commit_boundary">
+<a class="viewcode-back" href="../../../../rst_source/api/auto/VeraGridEngine.IO.manufacturer_native.html#VeraGridEngine.IO.manufacturer_native.runtime_session.ManufacturerNativeRuntimeSession.commit_boundary">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">commit_boundary</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">t</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span> <span class="n">x</span><span class="p">:</span> <span class="n">Vec</span><span class="p">,</span> <span class="n">params</span><span class="p">:</span> <span class="n">Vec</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;Advance due instances exactly once after an accepted network boundary.</span>
+
+<span class="sd">        :param t: Accepted network time.</span>
+<span class="sd">        :param x: Accepted state vector.</span>
+<span class="sd">        :param params: Mutable runtime parameters receiving next-interval outputs.</span>
+<span class="sd">        :return: None.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="k">if</span> <span class="ow">not</span> <span class="bp">self</span><span class="o">.</span><span class="n">_initialized</span> <span class="ow">or</span> <span class="bp">self</span><span class="o">.</span><span class="n">_closed</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="ne">RuntimeError</span><span class="p">(</span><span class="s2">&quot;IEEE/CIGRE session is not active&quot;</span><span class="p">)</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="k">pass</span>
+        <span class="k">if</span> <span class="ow">not</span> <span class="n">math</span><span class="o">.</span><span class="n">isfinite</span><span class="p">(</span><span class="n">t</span><span class="p">):</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">&quot;Accepted IEEE/CIGRE boundary time must be finite&quot;</span><span class="p">)</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="k">pass</span>
+        <span class="n">group</span><span class="p">:</span> <span class="n">_RuntimeWorkerGroup</span>
+        <span class="k">for</span> <span class="n">group</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">_groups</span><span class="p">:</span>
+            <span class="n">due</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="n">_RuntimeBinding</span><span class="p">]</span> <span class="o">=</span> <span class="nb">list</span><span class="p">()</span>
+            <span class="n">binding</span><span class="p">:</span> <span class="n">_RuntimeBinding</span>
+            <span class="k">for</span> <span class="n">binding</span> <span class="ow">in</span> <span class="n">group</span><span class="o">.</span><span class="n">bindings</span><span class="p">:</span>
+                <span class="c1"># Reuse the same indexed schedule used to force the solver</span>
+                <span class="c1"># target, keeping selection and irreversible commit aligned.</span>
+                <span class="n">scheduled</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="n">_scheduled_sample_time</span><span class="p">(</span>
+                    <span class="n">binding</span><span class="o">.</span><span class="n">next_sample_index</span><span class="p">,</span> <span class="n">binding</span><span class="o">.</span><span class="n">sample_time</span><span class="p">,</span>
+                <span class="p">)</span>
+                <span class="k">if</span> <span class="n">t</span> <span class="o">&lt;</span> <span class="n">scheduled</span><span class="p">:</span>
+                    <span class="c1"># Earlier accepted work must never call manufacturer code.</span>
+                    <span class="k">pass</span>
+                <span class="k">else</span><span class="p">:</span>
+                    <span class="n">forward_difference</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="n">t</span> <span class="o">-</span> <span class="n">scheduled</span>
+                    <span class="n">forward_allowance</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">4.0</span> <span class="o">*</span> <span class="nb">max</span><span class="p">(</span><span class="n">math</span><span class="o">.</span><span class="n">ulp</span><span class="p">(</span><span class="n">t</span><span class="p">),</span> <span class="n">math</span><span class="o">.</span><span class="n">ulp</span><span class="p">(</span><span class="n">scheduled</span><span class="p">))</span>
+                    <span class="k">if</span> <span class="n">forward_difference</span> <span class="o">&lt;=</span> <span class="n">forward_allowance</span><span class="p">:</span>
+                        <span class="n">due</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">binding</span><span class="p">)</span>
+                    <span class="k">else</span><span class="p">:</span>
+                        <span class="k">raise</span> <span class="ne">RuntimeError</span><span class="p">(</span><span class="s2">&quot;Solver passed an IEEE/CIGRE forced sample boundary&quot;</span><span class="p">)</span>
+            <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">due</span><span class="p">)</span> <span class="o">&gt;</span> <span class="mi">0</span><span class="p">:</span>
+                <span class="n">samples</span> <span class="o">=</span> <span class="nb">list</span><span class="p">()</span>
+                <span class="k">for</span> <span class="n">binding</span> <span class="ow">in</span> <span class="n">due</span><span class="p">:</span>
+                    <span class="n">samples</span><span class="o">.</span><span class="n">append</span><span class="p">((</span><span class="n">binding</span><span class="o">.</span><span class="n">instance_id</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">_inputs</span><span class="p">(</span><span class="n">binding</span><span class="p">,</span> <span class="n">x</span><span class="p">,</span> <span class="n">params</span><span class="p">)))</span>
+                <span class="n">results</span> <span class="o">=</span> <span class="n">group</span><span class="o">.</span><span class="n">host</span><span class="o">.</span><span class="n">sample_batch</span><span class="p">(</span><span class="n">t</span><span class="p">,</span> <span class="nb">tuple</span><span class="p">(</span><span class="n">samples</span><span class="p">))</span>
+                <span class="n">result_index</span><span class="p">:</span> <span class="nb">int</span>
+                <span class="n">result_id</span><span class="p">:</span> <span class="nb">str</span>
+                <span class="n">outputs</span><span class="p">:</span> <span class="n">Tuple</span><span class="p">[</span><span class="nb">int</span> <span class="o">|</span> <span class="nb">float</span><span class="p">,</span> <span class="o">...</span><span class="p">]</span>
+                <span class="k">for</span> <span class="n">result_index</span><span class="p">,</span> <span class="p">(</span><span class="n">result_id</span><span class="p">,</span> <span class="n">outputs</span><span class="p">)</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">results</span><span class="p">):</span>
+                    <span class="n">binding</span> <span class="o">=</span> <span class="n">due</span><span class="p">[</span><span class="n">result_index</span><span class="p">]</span>
+                    <span class="k">if</span> <span class="n">result_id</span> <span class="o">!=</span> <span class="n">binding</span><span class="o">.</span><span class="n">instance_id</span><span class="p">:</span>
+                        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">&quot;IEEE/CIGRE sample response identity differs&quot;</span><span class="p">)</span>
+                    <span class="k">else</span><span class="p">:</span>
+                        <span class="bp">self</span><span class="o">.</span><span class="n">_publish</span><span class="p">(</span><span class="n">binding</span><span class="p">,</span> <span class="n">outputs</span><span class="p">,</span> <span class="n">params</span><span class="p">)</span>
+                        <span class="n">binding</span><span class="o">.</span><span class="n">next_sample_index</span> <span class="o">+=</span> <span class="mi">1</span>
+            <span class="k">else</span><span class="p">:</span>
+                <span class="k">pass</span></div>
+
+
+<div class="viewcode-block" id="ManufacturerNativeRuntimeSession.close">
+<a class="viewcode-back" href="../../../../rst_source/api/auto/VeraGridEngine.IO.manufacturer_native.html#VeraGridEngine.IO.manufacturer_native.runtime_session.ManufacturerNativeRuntimeSession.close">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">close</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;Close all workers even when one cooperative cleanup reports failure.</span>
+
+<span class="sd">        :return: None.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">_closed</span><span class="p">:</span>
+            <span class="k">pass</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="n">first_error</span><span class="p">:</span> <span class="ne">BaseException</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span>
+            <span class="n">group</span><span class="p">:</span> <span class="n">_RuntimeWorkerGroup</span>
+            <span class="k">for</span> <span class="n">group</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">_groups</span><span class="p">:</span>
+                <span class="k">try</span><span class="p">:</span>
+                    <span class="n">group</span><span class="o">.</span><span class="n">host</span><span class="o">.</span><span class="n">close</span><span class="p">()</span>
+                <span class="k">except</span> <span class="ne">BaseException</span> <span class="k">as</span> <span class="n">ex</span><span class="p">:</span>
+                    <span class="k">if</span> <span class="n">first_error</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+                        <span class="n">first_error</span> <span class="o">=</span> <span class="n">ex</span>
+                    <span class="k">else</span><span class="p">:</span>
+                        <span class="k">pass</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">_closed</span> <span class="o">=</span> <span class="kc">True</span>
+            <span class="k">if</span> <span class="n">first_error</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+                <span class="k">raise</span> <span class="ne">RuntimeError</span><span class="p">(</span><span class="s2">&quot;One IEEE/CIGRE worker could not close&quot;</span><span class="p">)</span> <span class="kn">from</span><span class="w"> </span><span class="nn">first_error</span>
+            <span class="k">else</span><span class="p">:</span>
+                <span class="k">pass</span></div>
+</div>
+
+</pre></div>
+
+           </div>
+          </div>
+          <footer>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2025, Santiago Peñate Vera et. al..</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

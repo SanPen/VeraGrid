@@ -22,11 +22,16 @@ def test_clustering():
     print('Reading...')
     grid = gce.FileOpen(fname).open()
 
-    (time_indices, sampled_probabilities, original_sample_idx) = kmeans_sampling(x_input=grid.get_Pbus_prof(),
-                                                                                 n_points=20)
+    if grid is not None:
+        (time_indices, sampled_probabilities, original_sample_idx) = kmeans_sampling(
+            x_input=grid.get_Pbus_prof(scn_idx=0),
+            n_points=20
+        )
 
-    for cluster_idx, time_index in enumerate(time_indices):
-        assert original_sample_idx[time_index] == cluster_idx
+        for cluster_idx, time_index in enumerate(time_indices):
+            assert original_sample_idx[time_index] == cluster_idx
+    else:
+        raise Exception("File not found")
 
 
 def test_clustering_ts():
@@ -39,30 +44,32 @@ def test_clustering_ts():
     fname = os.path.join('data', 'grids', 'IEEE39_1W.gridcal')
     print('Reading...')
     grid = gce.FileOpen(fname).open()
+    if grid is not None:
+        options = gce.PowerFlowOptions()
+        pf_ts_1 = gce.power_flow_ts(grid, scn_idx=0, options=options)
 
-    options = gce.PowerFlowOptions()
-    pf_ts_1 = gce.power_flow_ts(grid, options=options)
+        clustering_res = gce.clustering(circuit=grid, n_points=20, scn_idx=0)
+        pf_ts_2 = gce.power_flow_ts(grid,
+                                    scn_idx=0,
+                                    options=options,
+                                    clustering_results=clustering_res,
+                                    auto_expand=False)
 
-    clustering_res = gce.clustering(circuit=grid, n_points=20)
-    pf_ts_2 = gce.power_flow_ts(grid,
-                                options=options,
-                                clustering_results=clustering_res,
-                                auto_expand=False)
+        # test the simulated the steps that we wanted to simulate
+        for it, t in enumerate(clustering_res.time_indices):
+            v1 = pf_ts_1.voltage[t, :]
+            v2 = pf_ts_2.voltage[it, :]  # this has size n_clusters=20
+            assert np.isclose(v1, v2).all()
 
-    # test the we simulated the steps that we wanted to simulate
-    for it, t in enumerate(clustering_res.time_indices):
-        v1 = pf_ts_1.voltage[t, :]
-        v2 = pf_ts_2.voltage[it, :]  # this has size n_clusters=20
-        assert np.isclose(v1, v2).all()
-
-    # expand, and re try
-    # now for the expanded results, the clustered indices must match the original
-    pf_ts_2.expand_clustered_results()
-    for t in clustering_res.time_indices:
-        v1 = pf_ts_1.voltage[t, :]
-        v2 = pf_ts_2.voltage[t, :]  # this has size n_time
-        assert np.isclose(v1, v2).all()
-
+        # expand, and re try
+        # now for the expanded results, the clustered indices must match the original
+        pf_ts_2.expand_clustered_results()
+        for t in clustering_res.time_indices:
+            v1 = pf_ts_1.voltage[t, :]
+            v2 = pf_ts_2.voltage[t, :]  # this has size n_time
+            assert np.isclose(v1, v2).all()
+    else:
+        raise Exception("File not found")
 
 def test_clustering_report():
     """
@@ -75,15 +82,18 @@ def test_clustering_report():
     print('Reading...')
     grid = gce.FileOpen(fname).open()
 
-    options = gce.PowerFlowOptions(generate_report=True)
-    clustering_res = gce.clustering(circuit=grid, n_points=20)
-    pf_ts_2 = gce.power_flow_ts(grid,
-                                options=options,
-                                clustering_results=clustering_res,
-                                auto_expand=True)
+    if grid is not None:
+        options = gce.PowerFlowOptions(generate_report=True)
+        clustering_res = gce.clustering(circuit=grid, n_points=20, scn_idx=0)
+        pf_ts_2 = gce.power_flow_ts(grid,
+                                    scn_idx=0,
+                                    options=options,
+                                    clustering_results=clustering_res,
+                                    auto_expand=True)
 
-    table = pf_ts_2.mdl(result_type=gce.ResultTypes.SimulationError)
-
+        table = pf_ts_2.mdl(result_type=gce.ResultTypes.SimulationError)
+    else:
+        raise Exception("File not found")
 
 def test_clustering_hour_assignments_report() -> None:
     """Report the actual nonconsecutive membership without changing summary weights.

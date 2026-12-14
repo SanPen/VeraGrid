@@ -18,7 +18,9 @@ from urllib.parse import urlsplit
 from urllib.request import Request, urlopen
 
 from VeraGrid.Gui.Diagrams.MapWidget.Tiles.tile_worker import TileWorker
-from VeraGrid.Gui.Diagrams.MapWidget.Tiles.vector_tile_renderer import MapStyle, VectorTileRenderer
+from VeraGrid.Gui.Diagrams.MapWidget.Tiles.vector_tile_decoder import decode
+from VeraGridEngine.enumerations import Colormaps
+from VeraGrid.Gui.Diagrams.MapWidget.Tiles.vector_tile_renderer import MapStyle, MapLayer, VectorTileRenderer
 
 
 def download_map_data(url: str, limit: int) -> bytes:
@@ -70,7 +72,8 @@ class VectorTileWorker(TileWorker):
     __slots__ = ('_cache_dir', '_renderer', '_template', '_source_max_zoom', '_revision')
 
     def __init__(self, id_num: int, requests_cue: queue.Queue,
-                 cache_dir: str, style: MapStyle) -> None:
+                 cache_dir: str, style: MapStyle, layers: MapLayer = MapLayer(63),
+                 palette: Colormaps = Colormaps.VeraGrid) -> None:
         """
         Prepare a renderer without making network requests on the GUI thread.
 
@@ -83,7 +86,7 @@ class VectorTileWorker(TileWorker):
                          tile_path='', requests_cue=requests_cue,
                          content_type='application/x-protobuf', re_request_age=0.0)
         self._cache_dir: Path = Path(cache_dir)
-        self._renderer: VectorTileRenderer = VectorTileRenderer(style)
+        self._renderer: VectorTileRenderer = VectorTileRenderer(style, layers, palette)
         self._template: str | None = None
         self._source_max_zoom: int = 14
         self._revision: str = ''
@@ -175,7 +178,47 @@ class VectorTileWorker(TileWorker):
             raise ValueError('OpenFreeMap vector tile exceeds the decode size limit')
         else:
             pass
-        image: bytes = self._renderer.render(decoded_payload, level, source_level, x, y)
+        # Fetch only explicitly enabled overlays, sharing each source across its switches.
+        infrastructure: list[tuple[bytes, int]] = list()
+        overlay_level: int = min(level, 17)
+        overlay_factor: int = 2 ** (level - overlay_level)
+        overlay_x: int = x // overlay_factor
+        overlay_y: int = y // overlay_factor
+        for name, flags in (('power', MapLayer.PowerLines | MapLayer.PowerSites),
+                            ('petroleum', MapLayer.Petroleum),
+                            ('telecoms', MapLayer.Telecoms),
+                            ('water', MapLayer.WaterInfrastructure),
+                            ('other_pipeline', MapLayer.OtherPipelines)):
+            if self._renderer.layers & flags:
+                overlay_path: Path = self._cache_dir / 'openinframap' / name / str(overlay_level) / str(overlay_x) / f'{overlay_y}.pbf'
+                overlay_cached: bool = True
+                try:
+                    if time.time() - overlay_path.stat().st_mtime < 604800.0:
+                        overlay_payload: bytes = overlay_path.read_bytes()
+                    else:
+                        raise OSError('Stale infrastructure tile')
+                except OSError:
+                    overlay_payload = download_map_data(
+                        f'https://openinframap.org/map/{name}/{overlay_level}/{overlay_x}/{overlay_y}.pbf', 16777216)
+                    overlay_cached = False
+                raw_overlay: bytes = overlay_payload
+                if overlay_payload[:2] == b'\x1f\x8b':
+                    with gzip.GzipFile(fileobj=io.BytesIO(overlay_payload)) as compressed:
+                        overlay_payload = compressed.read(16777217)
+                else:
+                    pass
+                if len(overlay_payload) > 16777216:
+                    raise ValueError('OpenInfraMap tile exceeds the decode size limit')
+                else:
+                    if not overlay_cached:
+                        decode(overlay_payload)
+                        cache_map_data(overlay_path, raw_overlay)
+                    else:
+                        pass
+                    infrastructure.append((overlay_payload, overlay_level))
+            else:
+                pass
+        image: bytes = self._renderer.render(decoded_payload, level, source_level, x, y, infrastructure)
         if not cached:
             # Cache only data that was decoded and rendered successfully.
             cache_map_data(path, payload)

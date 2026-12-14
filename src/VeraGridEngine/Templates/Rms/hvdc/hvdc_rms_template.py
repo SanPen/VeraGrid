@@ -28,7 +28,7 @@ class HvdcRmsTemplate(RmsModelTemplate):
     def __init__(self, nc: NumericalCircuit, hvdc: HvdcLine, hvdc_idx: int, vf: VarFactory, name: str = "hvdc_rms_template"):
         """
         Create the RMS Template of an HVDC Line
-        
+
         :param nc: NumericalCircuit with compiled data
         :param hvdc: HVDC Line device
         :param hvdc_idx: Index of the HVDC in nc.hvdc_data
@@ -36,8 +36,8 @@ class HvdcRmsTemplate(RmsModelTemplate):
         :param name: Name of the RMS Model
         """
         super().__init__(name=name)
-        
-        self.tpe: DeviceType = DeviceType.HVDCLineDevice 
+
+        self.tpe: DeviceType = DeviceType.HVDCLineDevice
 
         if hvdc.rms_model.empty():
             # Create algebraic variables for power flow
@@ -45,14 +45,14 @@ class HvdcRmsTemplate(RmsModelTemplate):
             Pt = vf.add_var("Pt")
             Qf = vf.add_var("Qf")
             Qt = vf.add_var("Qt")
-            
+
             # Get voltage magnitude references from connected buses
             # These are symbolic variables linked to bus voltages via .E()
             Vmf = vf.add_var(f"Vmf")
             Vaf = vf.add_var(f"Vaf")
             Vmt = vf.add_var(f"Vmt")
             Vat = vf.add_var(f"Vat")
-            
+
             #Parameters
             Ti = vf.add_var('Ti')  # Time constant for control dynamics
             Tr = vf.add_var('Tr')  # Time constant for control dynamics
@@ -81,14 +81,14 @@ class HvdcRmsTemplate(RmsModelTemplate):
             ir_dc = vf.add_var(f"ir_dc")  # DC current variable
             k = vf.add_const(0.9995*3/pi)*sqrt(2)
             K_droop = vf.add_const(0.05)  # Droop gain for frequency control
-            
+
             x_r = vf.add_var(f"m_f")  # Tap for from side (rectifier control)
             x_i = vf.add_var(f"m_t")  # Tap for to side (inverter control)
             ii_dc = ir_dc
-            m_f = x_r  
-            m_t = x_i 
+            m_f = x_r
+            m_t = x_i
 
-            r = vf.add_const(nc.hvdc_data.r[hvdc_idx])  
+            r = vf.add_const(nc.hvdc_data.r[hvdc_idx])
             vr_dc = k*m_f*Vmf*cos(phi_f)
             vi_dc = k*m_t*Vmt*cos(phi_t)
             P_loss = r*(Pf/Vmf)**2
@@ -159,7 +159,7 @@ class HvdcRmsTemplate(RmsModelTemplate):
 def initialize_hvdc_rms(hvdc: HvdcLine, hvdc_idx: int, vf: VarFactory, nc: NumericalCircuit):
     """
     Initialize the RMS model for an HVDC Line
-    
+
     :param hvdc: HVDC Line device
     :param hvdc_idx: Index of the HVDC in nc.hvdc_data
     :param vf: VarFactory

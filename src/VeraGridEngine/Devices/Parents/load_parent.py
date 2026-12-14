@@ -215,13 +215,14 @@ class LoadParent(InjectionParent):
         else:
             raise Exception(str(type(val)) + 'not supported to be set into a pofile')
 
-    def get_P_at(self, t: int | None) -> float:
+    def get_P_at(self, t: int | None, scn_idx: int) -> float:
         """
         Get power at time t
         :param t:
+        :param scn_idx: Scenario index
         :return:
         """
-        return get_at(self.P, self.P_prof, t)
+        return get_at(self.P, self.P_prof, t, scn_idx)
 
     @property
     def Pa_prof(self) -> ProfileFloat:
@@ -240,12 +241,12 @@ class LoadParent(InjectionParent):
         else:
             raise Exception(str(type(val)) + 'not supported to be set into a pofile')
 
-    def get_Pa_at(self, t: int | None) -> float:
+    def get_Pa_at(self, t: int | None, scn_idx: int) -> float:
         """
         :param t:
         :return:
         """
-        return get_at(self.Pa, self.Pa_prof, t)
+        return get_at(self.Pa, self.Pa_prof, t, scn_idx)
 
     @property
     def Pb_prof(self) -> ProfileFloat:
@@ -264,12 +265,12 @@ class LoadParent(InjectionParent):
         else:
             raise Exception(str(type(val)) + 'not supported to be set into a pofile')
 
-    def get_Pb_at(self, t: int | None) -> float:
+    def get_Pb_at(self, t: int | None, scn_idx: int) -> float:
         """
         :param t:
         :return:
         """
-        return get_at(self.Pb, self.Pb_prof, t)
+        return get_at(self.Pb, self.Pb_prof, t, scn_idx)
 
     @property
     def Pc_prof(self) -> ProfileFloat:
@@ -288,12 +289,12 @@ class LoadParent(InjectionParent):
         else:
             raise Exception(str(type(val)) + 'not supported to be set into a pofile')
 
-    def get_Pc_at(self, t: int | None) -> float:
+    def get_Pc_at(self, t: int | None, scn_idx: int) -> float:
         """
         :param t:
         :return:
         """
-        return get_at(self.Pc, self.Pc_prof, t)
+        return get_at(self.Pc, self.Pc_prof, t, scn_idx)
 
     @property
     def Q_prof(self) -> ProfileFloat:
@@ -312,12 +313,12 @@ class LoadParent(InjectionParent):
         else:
             raise Exception(str(type(val)) + 'not supported to be set into a Q_prof')
 
-    def get_Q_at(self, t: int | None) -> float:
+    def get_Q_at(self, t: int | None, scn_idx: int) -> float:
         """
         :param t:
         :return:
         """
-        return get_at(self.Q, self.Q_prof, t)
+        return get_at(self.Q, self.Q_prof, t, scn_idx)
 
     @property
     def Qa_prof(self) -> ProfileFloat:
@@ -336,12 +337,12 @@ class LoadParent(InjectionParent):
         else:
             raise Exception(str(type(val)) + 'not supported to be set into a Q1_prof')
 
-    def get_Qa_at(self, t: int | None) -> float:
+    def get_Qa_at(self, t: int | None, scn_idx: int) -> float:
         """
         :param t:
         :return:
         """
-        return get_at(self.Qa, self.Qa_prof, t)
+        return get_at(self.Qa, self.Qa_prof, t, scn_idx)
 
     @property
     def Qb_prof(self) -> ProfileFloat:
@@ -360,12 +361,12 @@ class LoadParent(InjectionParent):
         else:
             raise Exception(str(type(val)) + 'not supported to be set into a Q2_prof')
 
-    def get_Qb_at(self, t: int | None) -> float:
+    def get_Qb_at(self, t: int | None, scn_idx: int) -> float:
         """
         :param t:
         :return:
         """
-        return get_at(self.Qb, self.Qb_prof, t)
+        return get_at(self.Qb, self.Qb_prof, t, scn_idx)
 
     @property
     def Qc_prof(self) -> ProfileFloat:
@@ -384,12 +385,12 @@ class LoadParent(InjectionParent):
         else:
             raise Exception(str(type(val)) + 'not supported to be set into a Q3_prof')
 
-    def get_Qc_at(self, t: int | None) -> float:
+    def get_Qc_at(self, t: int | None, scn_idx: int) -> float:
         """
         :param t:
         :return:
         """
-        return get_at(self.Qc, self.Qc_prof, t)
+        return get_at(self.Qc, self.Qc_prof, t, scn_idx)
 
     def get_S_with_sign(self) -> complex:
         """
@@ -398,49 +399,56 @@ class LoadParent(InjectionParent):
         """
         return complex(-self.P, -self.Q)
 
-    def get_Sprof_with_sign(self) -> CxVec:
+    def get_Sprof_with_sign(self, scn_idx: int) -> CxVec:
         """
 
-        :return:
+        :param scn_idx: Stochastic scenario column to retrieve.
+        :return: Signed profile vector for one scenario.
         """
-        return -self.P_prof.toarray() - 1j * self.Q_prof.toarray()
+        p_values: np.ndarray = self.P_prof.toarray()
+        q_values: np.ndarray = self.Q_prof.toarray()
 
-    def get_S_at(self, t: int | None) -> complex:
+        if self.P_prof.n_cols == 1:
+            return -p_values - 1j * q_values
+        else:
+            return -p_values[:, scn_idx] - 1j * q_values[:, scn_idx]
+
+    def get_S_at(self, t: int | None, scn_idx: int = 0) -> complex:
         """
         :param t:
         :return:
         """
-        return complex(self.get_P_at(t), self.get_Q_at(t))
+        return complex(self.get_P_at(t, scn_idx), self.get_Q_at(t, scn_idx))
 
-    def get_Sa_at(self, t: int | None) -> complex:
+    def get_Sa_at(self, t: int | None, scn_idx: int = 0) -> complex:
         """
         :param t:
         :return:
         """
-        return complex(self.get_Pa_at(t), self.get_Qa_at(t))
+        return complex(self.get_Pa_at(t, scn_idx), self.get_Qa_at(t, scn_idx))
 
-    def get_Sb_at(self, t: int | None) -> complex:
+    def get_Sb_at(self, t: int | None, scn_idx: int = 0) -> complex:
         """
         :param t:
         :return:
         """
-        return complex(self.get_Pb_at(t), self.get_Qb_at(t))
+        return complex(self.get_Pb_at(t, scn_idx), self.get_Qb_at(t, scn_idx))
 
-    def get_Sc_at(self, t: int | None) -> complex:
+    def get_Sc_at(self, t: int | None, scn_idx: int = 0) -> complex:
         """
         :param t:
         :return:
         """
-        return complex(self.get_Pc_at(t), self.get_Qc_at(t))
+        return complex(self.get_Pc_at(t, scn_idx), self.get_Qc_at(t, scn_idx))
 
-    def get_Pf_at(self, t: int | None) -> float:
+    def get_Pf_at(self, t: int | None, scn_idx: int) -> float:
         """
         Get power factor
         :param t:
         :return:
         """
-        p = self.get_P_at(t)
-        q = self.get_Q_at(t)
+        p = self.get_P_at(t, scn_idx)
+        q = self.get_Q_at(t, scn_idx)
         s = np.sqrt(p*p + q*q)
         return p / s if s > 0.0 else 0.0
 

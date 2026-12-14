@@ -90,19 +90,28 @@ class JMartiHistoryRuntime:
         'idx_q_t_im',
     )
 
-    def __init__(self, line: Any, line_block: Block, h: float) -> None:
+    def __init__(self, line: Line, line_block: Block, h: float,
+                 model: JMartiFitBundle | JMartiRuntimeData) -> None:
         """
         Build one JMARTI runtime companion.
 
-        :param line: Line-like branch device carrying one fit bundle or runtime data.
-        :param line_block: Symbolic JMARTI line block.
+        :param line: Physical line providing terminal and phase information.
+        :param line_block: Symbolic JMARTI block providing history variables.
         :param h: EMT time step in seconds.
+        :param model: Explicit EMT input: continuous fit or discrete coefficients.
         :return: None.
         """
         self.line = line
         self.block = line_block
         self.h = float(h)
-        self.runtime_data = _resolve_jmarti_runtime_data(line=line, line_block=line_block, time_step_s=self.h)
+        if isinstance(line, Line) and isinstance(line_block, Block):
+            # Keep timestep conversion local to this simulation runtime.
+            if isinstance(model, JMartiRuntimeData) and model.get_time_step_s() == self.h:
+                self.runtime_data: JMartiRuntimeData = model
+            else:
+                self.runtime_data: JMartiRuntimeData = build_jmarti_runtime_data(model, self.h)
+        else:
+            raise ValueError("JMARTI runtime expects a Line-compatible object")
 
         self.ph_labels: List[str] = list(["N", "A", "B", "C"])
         self.ph_mask: np.ndarray = np.asarray([
@@ -411,21 +420,22 @@ class JMartiHistoryRuntime:
         mode_index: int
         mode: JMartiModeRuntimeData
 
-        # Validate and resolve both frequency signs first. Failed preflight must
-        # leave a previously initialized runtime intact instead of clearing it.
+        # Validate both frequency signs before touching initialized state.
+        # The current-resolved singular boundary uses Ti^-1 = Tv.T for both
+        # signs, while voltage inputs use Tv^-1.
         for sign_index in range(2):
             currents_f: np.ndarray
             currents_t: np.ndarray
             if sign_index == 0:
                 voltages_f[sign_index] = inverse @ analytic_vf / 2.0
                 voltages_t[sign_index] = inverse @ analytic_vt / 2.0
-                currents_f = inverse @ analytic_if / 2.0
-                currents_t = inverse @ analytic_it / 2.0
+                currents_f = transform.T @ analytic_if / 2.0
+                currents_t = transform.T @ analytic_it / 2.0
             else:
                 voltages_f[sign_index] = inverse @ analytic_vf.conj() / 2.0
                 voltages_t[sign_index] = inverse @ analytic_vt.conj() / 2.0
-                currents_f = inverse @ analytic_if.conj() / 2.0
-                currents_t = inverse @ analytic_it.conj() / 2.0
+                currents_f = transform.T @ analytic_if.conj() / 2.0
+                currents_t = transform.T @ analytic_it.conj() / 2.0
             advance: complex = complex(advances[sign_index])
             for mode_index in range(self.m):
                 mode = self.runtime_data.get_mode_data()[mode_index]
@@ -672,8 +682,10 @@ class JMartiHistoryRuntime:
             )
             mode_index += 1
 
-        ih_f_next_phase: np.ndarray = self.runtime_data.get_modal_transform() @ ih_f_next_modal
-        ih_t_next_phase: np.ndarray = self.runtime_data.get_modal_transform() @ ih_t_next_modal
+        # Norton histories are currents (Ti); the q offsets below are voltages (Tv).
+        current_transform: np.ndarray = self.runtime_data.get_modal_transform_inv().T
+        ih_f_next_phase: np.ndarray = current_transform @ ih_f_next_modal
+        ih_t_next_phase: np.ndarray = current_transform @ ih_t_next_modal
         q_f_next_phase: np.ndarray = self.runtime_data.get_modal_transform() @ q_f_next_modal
         q_t_next_phase: np.ndarray = self.runtime_data.get_modal_transform() @ q_t_next_modal
         phase_index: int = 0
@@ -692,104 +704,6 @@ class JMartiHistoryRuntime:
             else:
                 pass
             phase_index += 1
-
-
-JMARTI_BLOCK_FIT_BUNDLE_ATTR: str = "_jmarti_fit_bundle"
-JMARTI_BLOCK_RUNTIME_DATA_ATTR: str = "_jmarti_runtime_data"
-
-
-def set_jmarti_block_fit_bundle(block: Block, fit_bundle: JMartiFitBundle | None) -> None:
-    """
-    Attach one optional JMARTI fit bundle to one EMT block.
-
-    :param block: Target EMT block.
-    :param fit_bundle: Optional offline fit bundle.
-    :return: None.
-    """
-    if fit_bundle is None:
-        block.jmarti_fit_bundle = None
-    else:
-        block.jmarti_fit_bundle = fit_bundle
-
-
-def get_jmarti_block_fit_bundle(block: Block | None) -> JMartiFitBundle | None:
-    """
-    Return the optional JMARTI fit bundle attached to one EMT block.
-
-    :param block: Candidate EMT block.
-    :return: Attached fit bundle or ``None``.
-    """
-    if isinstance(block, Block):
-        fit_bundle: object | None = block.jmarti_fit_bundle
-
-        if isinstance(fit_bundle, JMartiFitBundle):
-            return fit_bundle
-        else:
-            return None
-    else:
-        return None
-
-
-def set_jmarti_block_runtime_data(block: Block, runtime_data: JMartiRuntimeData | None) -> None:
-    """
-    Attach one optional discretized JMARTI runtime data object to one EMT block.
-
-    :param block: Target EMT block.
-    :param runtime_data: Optional runtime data.
-    :return: None.
-    """
-    if runtime_data is None:
-        block.jmarti_runtime_data = None
-    else:
-        block.jmarti_runtime_data = runtime_data
-
-
-def get_jmarti_block_runtime_data(block: Block | None) -> JMartiRuntimeData | None:
-    """
-    Return the optional JMARTI runtime data attached to one EMT block.
-
-    :param block: Candidate EMT block.
-    :return: Attached runtime data or ``None``.
-    """
-    if isinstance(block, Block):
-        runtime_data: object | None = block.jmarti_runtime_data
-
-        if isinstance(runtime_data, JMartiRuntimeData):
-            return runtime_data
-        else:
-            return None
-    else:
-        return None
-
-
-def _resolve_jmarti_runtime_data(line: Any, line_block: Block, time_step_s: float) -> JMartiRuntimeData:
-    """
-    Resolve one discrete JMARTI runtime dataset from the line object.
-
-    :param line: Line-like branch device.
-    :param line_block: EMT block carrying the JMARTI configuration and optional fit.
-    :param time_step_s: EMT time step in seconds.
-    :return: Runtime-ready JMARTI dataset.
-    :raises ValueError: If no JMARTI fit information is attached to the line.
-    """
-    if isinstance(line, Line) and isinstance(line_block, Block):
-        attached_runtime_data: JMartiRuntimeData | None = get_jmarti_block_runtime_data(line_block)
-
-        if attached_runtime_data is not None:
-            if attached_runtime_data.get_time_step_s() == time_step_s:
-                return attached_runtime_data
-            else:
-                return build_jmarti_runtime_data(attached_runtime_data, time_step_s)
-        else:
-            attached_fit_bundle: JMartiFitBundle | None = get_jmarti_block_fit_bundle(line_block)
-
-            if attached_fit_bundle is not None:
-                runtime_data: JMartiRuntimeData = build_jmarti_runtime_data(attached_fit_bundle, time_step_s)
-                return runtime_data
-            else:
-                raise ValueError(f"JMARTI line '{line.name}' requires one fit bundle or one runtime data object attached to its EMT block")
-    else:
-        raise ValueError("JMARTI runtime expects a Line-compatible object")
 
 
 def _extract_jmarti_history_vars(line_block: Block,
@@ -878,18 +792,28 @@ def _initialize_jmarti_runtime_storage(runtime: JMartiHistoryRuntime) -> None:
         mode_index += 1
 
     runtime.direct_yc_modal = modal_direct_terms
+    # The current congruence only uses Tv^-1; a causal line still needs both
+    # voltage maps to be square and finite for initialization and wave transport.
+    voltage_transform: np.ndarray = runtime.runtime_data.get_modal_transform()
+    voltage_inverse: np.ndarray = runtime.runtime_data.get_modal_transform_inv()
+    expected_shape: tuple[int, int] = (runtime.m, runtime.m)
+    admittance_error: str = "JMARTI computed phase admittance is not representable"
+    if (voltage_transform.shape == expected_shape and voltage_inverse.shape == expected_shape
+            and np.isfinite(voltage_transform).all() and np.isfinite(voltage_inverse).all()):
+        pass
+    else:
+        raise ValueError(admittance_error)
     # Finite coefficients alone do not guarantee representable matrix products.
     # Suppress only their expected arithmetic warnings, then reject immediately
     # before any final storage or private symbolic declarations are allocated.
     phase_admittance: np.ndarray
     with np.errstate(over="ignore", invalid="ignore"):
-        phase_admittance = (runtime.runtime_data.get_modal_transform()
-            @ np.diag(runtime.direct_yc_modal)
-            @ runtime.runtime_data.get_modal_transform_inv())
-    if phase_admittance.shape == (runtime.m, runtime.m) and np.isfinite(phase_admittance).all():
+        # Admittance maps voltage to current; wave propagation maps voltage to voltage.
+        phase_admittance = voltage_inverse.T @ np.diag(runtime.direct_yc_modal) @ voltage_inverse
+    if phase_admittance.shape == expected_shape and np.isfinite(phase_admittance).all():
         runtime.direct_yc_phase = np.real(phase_admittance)
     else:
-        raise ValueError("JMARTI computed phase admittance is not representable")
+        raise ValueError(admittance_error)
 
     # Instantaneous feedback is represented by private wave coordinates. B
     # uses exactly the interpolation weight used by the unchanged sampler.
@@ -906,12 +830,9 @@ def _initialize_jmarti_runtime_storage(runtime: JMartiHistoryRuntime) -> None:
     if has_coupling:
         runtime.phase_real_kernel = is_jmarti_phase_real_runtime_data(runtime.runtime_data)
         with np.errstate(over="ignore", invalid="ignore"):
-            runtime.phase_coupling = (runtime.runtime_data.get_modal_transform()
-                @ np.diag(runtime.instantaneous_h_modal)
-                @ runtime.runtime_data.get_modal_transform_inv())
-            runtime.phase_current_coupling = (runtime.runtime_data.get_modal_transform()
-                @ np.diag(runtime.direct_yc_modal * runtime.instantaneous_h_modal)
-                @ runtime.runtime_data.get_modal_transform_inv())
+            runtime.phase_coupling = voltage_transform @ np.diag(runtime.instantaneous_h_modal) @ voltage_inverse
+            runtime.phase_current_coupling = (voltage_inverse.T
+                @ np.diag(runtime.direct_yc_modal * runtime.instantaneous_h_modal) @ voltage_inverse)
         if (np.isfinite(runtime.phase_coupling).all()
                 and np.isfinite(runtime.phase_current_coupling).all()):
             pass

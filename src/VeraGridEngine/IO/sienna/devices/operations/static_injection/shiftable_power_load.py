@@ -5,7 +5,7 @@
 """Statically typed Sienna ShiftablePowerLoad schema object."""
 
 from __future__ import annotations
-from VeraGridEngine.IO.sienna.devices.schema_object import SiennaSchemaModel
+from VeraGridEngine.IO.sienna.devices.schema_object import SiennaObjectKind, SiennaSchemaModel
 
 from enum import Enum
 from typing import TYPE_CHECKING, Any
@@ -19,6 +19,20 @@ if TYPE_CHECKING:
     from VeraGridEngine.IO.sienna.devices.core.common.unit_system import SiennaUnitSystem
 
 from VeraGridEngine.IO.sienna.devices.common import get_required_value
+from VeraGridEngine.IO.sienna.devices.core.common.min_max import parse_sienna_min_max
+from VeraGridEngine.IO.sienna.devices.core.common.unit_system import parse_sienna_unit_system
+from VeraGridEngine.IO.sienna.devices.schema_object import SiennaObjectKind
+from VeraGridEngine.IO.sienna.devices.core.common.min_max import sienna_min_max_to_json
+from VeraGridEngine.IO.sienna.devices.core.common.unit_system import sienna_unit_system_to_json
+from VeraGridEngine.IO.sienna.devices.core.common.import_export_time_series_cost import parse_sienna_import_export_time_series_cost
+from VeraGridEngine.IO.sienna.devices.core.common.import_export_time_series_cost import sienna_import_export_time_series_cost_to_json
+from VeraGridEngine.IO.sienna.devices.core.common.load_cost import parse_sienna_load_cost
+from VeraGridEngine.IO.sienna.devices.core.common.load_cost import sienna_load_cost_to_json
+from VeraGridEngine.IO.sienna.devices.core.common.market_bid_cost import parse_sienna_market_bid_cost
+from VeraGridEngine.IO.sienna.devices.core.common.market_bid_cost import sienna_market_bid_cost_to_json
+from VeraGridEngine.IO.sienna.devices.core.common.market_bid_time_series_cost import parse_sienna_market_bid_time_series_cost
+from VeraGridEngine.IO.sienna.devices.core.common.market_bid_time_series_cost import sienna_market_bid_time_series_cost_to_json
+from VeraGridEngine.IO.sienna.devices.schema_object import try_parse_sienna_union, try_write_sienna_union
 
 class SiennaShiftablePowerLoad(SiennaSchemaModel):
     """Expose every declared ShiftablePowerLoad property through fixed slots."""
@@ -53,11 +67,7 @@ def parse_sienna_shiftable_power_load(data: dict[str, Any]) -> SiennaShiftablePo
     :return: Typed ShiftablePowerLoad object.
     """
     # concrete-nested-conversion: each declared reference is materialized explicitly.
-    from VeraGridEngine.IO.sienna.devices.core.common.min_max import parse_sienna_min_max
-    from VeraGridEngine.IO.sienna.devices.core.common.unit_system import parse_sienna_unit_system
-    from VeraGridEngine.IO.sienna.devices.schema_object import (SiennaObjectKind,
-                                                                parse_sienna_schema_union)
-    return SiennaShiftablePowerLoad(id=get_required_value(data, 'id', 'ShiftablePowerLoad'), name=get_required_value(data, 'name', 'ShiftablePowerLoad'), available=get_required_value(data, 'available', 'ShiftablePowerLoad'), bus=get_required_value(data, 'bus', 'ShiftablePowerLoad'), active_power=get_required_value(data, 'active_power', 'ShiftablePowerLoad'), active_power_limits=parse_sienna_min_max(get_required_value(data, 'active_power_limits', 'ShiftablePowerLoad')), reactive_power=get_required_value(data, 'reactive_power', 'ShiftablePowerLoad'), max_active_power=get_required_value(data, 'max_active_power', 'ShiftablePowerLoad'), max_reactive_power=get_required_value(data, 'max_reactive_power', 'ShiftablePowerLoad'), base_power=get_required_value(data, 'base_power', 'ShiftablePowerLoad'), power_units=parse_sienna_unit_system(get_required_value(data, 'power_units', 'ShiftablePowerLoad')), load_balance_time_horizon=get_required_value(data, 'load_balance_time_horizon', 'ShiftablePowerLoad'), operation_cost=parse_sienna_schema_union((SiennaObjectKind.LoadCost, SiennaObjectKind.MarketBidCost, SiennaObjectKind.MarketBidTimeSeriesCost, SiennaObjectKind.ImportExportTimeSeriesCost), get_required_value(data, 'operation_cost', 'ShiftablePowerLoad')), dynamic_injector=data.get('dynamic_injector', None))
+    return SiennaShiftablePowerLoad(id=get_required_value(data, 'id', 'ShiftablePowerLoad'), name=get_required_value(data, 'name', 'ShiftablePowerLoad'), available=get_required_value(data, 'available', 'ShiftablePowerLoad'), bus=get_required_value(data, 'bus', 'ShiftablePowerLoad'), active_power=get_required_value(data, 'active_power', 'ShiftablePowerLoad'), active_power_limits=parse_sienna_min_max(get_required_value(data, 'active_power_limits', 'ShiftablePowerLoad')), reactive_power=get_required_value(data, 'reactive_power', 'ShiftablePowerLoad'), max_active_power=get_required_value(data, 'max_active_power', 'ShiftablePowerLoad'), max_reactive_power=get_required_value(data, 'max_reactive_power', 'ShiftablePowerLoad'), base_power=get_required_value(data, 'base_power', 'ShiftablePowerLoad'), power_units=parse_sienna_unit_system(get_required_value(data, 'power_units', 'ShiftablePowerLoad')), load_balance_time_horizon=get_required_value(data, 'load_balance_time_horizon', 'ShiftablePowerLoad'), operation_cost=try_parse_sienna_union((parse_sienna_load_cost, parse_sienna_market_bid_cost, parse_sienna_market_bid_time_series_cost, parse_sienna_import_export_time_series_cost), get_required_value(data, 'operation_cost', 'ShiftablePowerLoad')), dynamic_injector=data.get('dynamic_injector', None))
 
 def sienna_shiftable_power_load_to_json(value: SiennaShiftablePowerLoad) -> dict[str, Any]:
     """Write every ShiftablePowerLoad slot to explicit schema property names.
@@ -65,7 +75,4 @@ def sienna_shiftable_power_load_to_json(value: SiennaShiftablePowerLoad) -> dict
     :param value: Typed ShiftablePowerLoad object.
     :return: JSON object with declared schema properties.
     """
-    from VeraGridEngine.IO.sienna.devices.core.common.min_max import sienna_min_max_to_json
-    from VeraGridEngine.IO.sienna.devices.core.common.unit_system import sienna_unit_system_to_json
-    from VeraGridEngine.IO.sienna.devices.writer_registry import write_sienna_schema_union
-    return {'id': value.id, 'name': value.name, 'available': value.available, 'bus': value.bus, 'active_power': value.active_power, 'active_power_limits': sienna_min_max_to_json(value.active_power_limits), 'reactive_power': value.reactive_power, 'max_active_power': value.max_active_power, 'max_reactive_power': value.max_reactive_power, 'base_power': value.base_power, 'power_units': sienna_unit_system_to_json(value.power_units), 'load_balance_time_horizon': value.load_balance_time_horizon, 'operation_cost': write_sienna_schema_union((SiennaObjectKind.LoadCost, SiennaObjectKind.MarketBidCost, SiennaObjectKind.MarketBidTimeSeriesCost, SiennaObjectKind.ImportExportTimeSeriesCost), value.operation_cost), 'dynamic_injector': value.dynamic_injector}
+    return {'id': value.id, 'name': value.name, 'available': value.available, 'bus': value.bus, 'active_power': value.active_power, 'active_power_limits': sienna_min_max_to_json(value.active_power_limits), 'reactive_power': value.reactive_power, 'max_active_power': value.max_active_power, 'max_reactive_power': value.max_reactive_power, 'base_power': value.base_power, 'power_units': sienna_unit_system_to_json(value.power_units), 'load_balance_time_horizon': value.load_balance_time_horizon, 'operation_cost': try_write_sienna_union((sienna_load_cost_to_json, sienna_market_bid_cost_to_json, sienna_market_bid_time_series_cost_to_json, sienna_import_export_time_series_cost_to_json), value.operation_cost), 'dynamic_injector': value.dynamic_injector}

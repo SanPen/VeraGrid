@@ -101,7 +101,7 @@ def test_unconnected_impedance_groundedstar_3ph():
     # Power Flow
     # -----------------------------------------------------------------------------------------------------------------
     res = vge.power_flow3ph(grid=grid, options=vge.PowerFlowOptions(solver_type=SolverType.NR,
-                                                                    retry_with_other_methods=False))
+                                                                    retry_with_other_methods=False), scn_idx=0)
 
     Ua_reference = np.array(
         [1.0, 1.00910, 0.0])
@@ -318,7 +318,7 @@ def test_unconnected_impedance_groundedstar_1ph():
     # Power Flow
     # -----------------------------------------------------------------------------------------------------------------
     res = vge.power_flow3ph(grid=grid, options=vge.PowerFlowOptions(solver_type=SolverType.NR,
-                                                                    retry_with_other_methods=False))
+                                                                    retry_with_other_methods=False), scn_idx=0)
 
     Ua_reference = np.array(
         [1.0, 1.0, 0.0])
@@ -428,7 +428,7 @@ def test_unconnected_current_groundedstar_3ph():
     # Power Flow
     # -----------------------------------------------------------------------------------------------------------------
     res = vge.power_flow3ph(grid=grid, options=vge.PowerFlowOptions(solver_type=SolverType.NR,
-                                                                    retry_with_other_methods=False))
+                                                                    retry_with_other_methods=False), scn_idx=0)
 
     Ua_reference = np.array(
         [1.0, 0.97159, 0.943320])
@@ -538,7 +538,7 @@ def test_unconnected_current_floatingstar_3ph():
     # Power Flow
     # -----------------------------------------------------------------------------------------------------------------
     res = vge.power_flow3ph(grid=grid, options=vge.PowerFlowOptions(solver_type=SolverType.NR,
-                                                                    retry_with_other_methods=False))
+                                                                    retry_with_other_methods=False), scn_idx=0)
 
     Ua_reference = np.array(
         [1.0, 1.0, 0.0])
@@ -648,7 +648,7 @@ def test_unconnected_current_delta_3ph():
     # Power Flow
     # -----------------------------------------------------------------------------------------------------------------
     res = vge.power_flow3ph(grid=grid, options=vge.PowerFlowOptions(solver_type=SolverType.NR,
-                                                                    retry_with_other_methods=False))
+                                                                    retry_with_other_methods=False), scn_idx=0)
 
     Ua_reference = np.array(
         [1.0, 1.0, 0.0])
@@ -754,7 +754,7 @@ def test_unconnected_current_delta_2ph():
     # Power Flow
     # -----------------------------------------------------------------------------------------------------------------
     res = vge.power_flow3ph(grid=grid, options=vge.PowerFlowOptions(solver_type=SolverType.NR,
-                                                                    retry_with_other_methods=False))
+                                                                    retry_with_other_methods=False), scn_idx=0)
 
     Ua_reference = np.array(
         [1.0, 1.0, 0.0])
@@ -860,7 +860,7 @@ def test_unconnected_current_groundedstar_1ph():
     # Power Flow
     # -----------------------------------------------------------------------------------------------------------------
     res = vge.power_flow3ph(grid=grid, options=vge.PowerFlowOptions(solver_type=SolverType.NR,
-                                                                    retry_with_other_methods=False))
+                                                                    retry_with_other_methods=False), scn_idx=0)
 
     Ua_reference = np.array(
         [1.0, 1.0, 1.0])
@@ -970,7 +970,7 @@ def test_unconnected_power_groundedstar_3ph():
     # Power Flow
     # -----------------------------------------------------------------------------------------------------------------
     res = vge.power_flow3ph(grid=grid, options=vge.PowerFlowOptions(solver_type=SolverType.NR,
-                                                                    retry_with_other_methods=False))
+                                                                    retry_with_other_methods=False), scn_idx=0)
 
     Ua_reference = np.array(
         [1.0, 0.98881, 0.97840])
@@ -1080,7 +1080,7 @@ def test_unconnected_power_floatingstar_3ph():
     # Power Flow
     # -----------------------------------------------------------------------------------------------------------------
     res = vge.power_flow3ph(grid=grid, options=vge.PowerFlowOptions(solver_type=SolverType.NR,
-                                                                    retry_with_other_methods=False))
+                                                                    retry_with_other_methods=False), scn_idx=0)
 
     Ua_reference = np.array(
         [1.0, 1.0, 0.0])
@@ -1190,7 +1190,7 @@ def test_unconnected_power_delta_3ph():
     # Power Flow
     # -----------------------------------------------------------------------------------------------------------------
     res = vge.power_flow3ph(grid=grid, options=vge.PowerFlowOptions(solver_type=SolverType.NR,
-                                                                    retry_with_other_methods=False))
+                                                                    retry_with_other_methods=False), scn_idx=0)
 
     Ua_reference = np.array(
         [1.0, 1.0, 0.0])
@@ -1296,7 +1296,7 @@ def test_unconnected_power_delta_2ph():
     # Power Flow
     # -----------------------------------------------------------------------------------------------------------------
     res = vge.power_flow3ph(grid=grid, options=vge.PowerFlowOptions(solver_type=SolverType.NR,
-                                                                    retry_with_other_methods=False))
+                                                                    retry_with_other_methods=False), scn_idx=0)
 
     Ua_reference = np.array(
         [1.0, 1.0, 0.0])
@@ -1402,7 +1402,7 @@ def test_unconnected_power_groundedstar_1ph():
     # Power Flow
     # -----------------------------------------------------------------------------------------------------------------
     res = vge.power_flow3ph(grid=grid, options=vge.PowerFlowOptions(solver_type=SolverType.NR,
-                                                                    retry_with_other_methods=False))
+                                                                    retry_with_other_methods=False), scn_idx=0)
 
     Ua_reference = np.array(
         [1.0, 1.0, 1.0])

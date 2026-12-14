@@ -47,7 +47,7 @@ class DiagramsTreeModel(QtCore.QAbstractItemModel):
             self._widgets = list(tree_or_widgets)
             self._tree = DiagramTree()
             for widget in self._widgets:
-                if hasattr(widget, 'diagram'):
+                if isinstance(widget, (SchematicWidget, GridMapWidget)):
                     self._tree.add_diagram(widget.diagram)
 
         # For backwards compatibility with code accessing model.items
@@ -82,9 +82,9 @@ class DiagramsTreeModel(QtCore.QAbstractItemModel):
         Find the GUI widget corresponding to a BaseDiagram instance.
         """
         for w in self._widgets:
-            if getattr(w, 'diagram', None) is diagram:
+            if w.diagram is diagram:
                 return w
-            if getattr(w, 'diagram', None) is not None and w.diagram.idtag == diagram.idtag:
+            if w.diagram is not None and w.diagram.idtag == diagram.idtag:
                 return w
         return None
 
@@ -182,7 +182,7 @@ class DiagramsTreeModel(QtCore.QAbstractItemModel):
         elif role == QtCore.Qt.ItemDataRole.DecorationRole:
             if isinstance(item, DiagramFolder):
                 return self.folder_icon
-            elif isinstance(item, SchematicDiagram) or getattr(item, 'diagram_type', None) == getattr(SchematicDiagram, 'diagram_type', None):
+            elif isinstance(item, SchematicDiagram):
                 return self.bus_branch_editor_icon
             elif isinstance(item, MapDiagram):
                 return self.map_editor_icon

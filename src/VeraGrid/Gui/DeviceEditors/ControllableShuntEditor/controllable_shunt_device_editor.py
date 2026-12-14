@@ -22,7 +22,7 @@ class ControllableShuntDeviceEditor(TemplateDeviceEditor):
     Specialized controllable-shunt editor that extends ``TemplateDeviceEditor``.
     """
 
-    def __init__(self, api_object: ControllableShunt, circuit: MultiCircuit | None = None) -> None:
+    def __init__(self, api_object: ControllableShunt, circuit: MultiCircuit) -> None:
         """
         Build the controllable shunt editor.
 
@@ -84,7 +84,7 @@ if __name__ == "__main__":
 
     # Build one minimal circuit context so delegates and profile logic can be inspected.
     circuit_demo: MultiCircuit = MultiCircuit(name="Controllable shunt editor demo", Sbase=100.0, fbase=50.0)
-    bus_demo: Bus = Bus(name="Bus demo", Vnom=66.0)
+    bus_demo: Bus = Bus(name="Bus demo", Vnom=66)
     circuit_demo.add_bus(obj=bus_demo)
 
     shunt_demo: ControllableShunt = ControllableShunt(name="Demo controllable shunt")

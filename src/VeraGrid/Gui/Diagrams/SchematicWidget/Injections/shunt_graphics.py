@@ -11,11 +11,12 @@ from VeraGridEngine.Devices.Injections.shunt import Shunt
 
 if TYPE_CHECKING:  # Only imports the below statements during type checking
     from VeraGrid.Gui.Diagrams.SchematicWidget.schematic_widget import SchematicWidget
+    from VeraGrid.Gui.OperatorsView.operator_schematic import OperatorSchematic
 
 
 class ShuntGraphicItem(InjectionTemplateGraphicItem):
 
-    def __init__(self, parent, api_obj: Shunt, editor: "SchematicWidget", draw_labels: bool = True):
+    def __init__(self, parent, api_obj: Shunt, editor: SchematicWidget | OperatorSchematic, draw_labels: bool = True):
         """
 
         :param parent:

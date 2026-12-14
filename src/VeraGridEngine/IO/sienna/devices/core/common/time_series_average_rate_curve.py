@@ -14,6 +14,8 @@ if TYPE_CHECKING:
     from VeraGridEngine.IO.sienna.devices.core.common.function_data import SiennaFunctionData
 
 from VeraGridEngine.IO.sienna.devices.common import get_required_value
+from VeraGridEngine.IO.sienna.devices.core.common.function_data import parse_sienna_function_data
+from VeraGridEngine.IO.sienna.devices.core.common.function_data import sienna_function_data_to_json
 
 class SiennaTimeSeriesAverageRateCurve(SiennaSchemaModel):
     """Expose every declared TimeSeriesAverageRateCurve property through fixed slots."""
@@ -38,7 +40,6 @@ def parse_sienna_time_series_average_rate_curve(data: dict[str, Any]) -> SiennaT
     :return: Typed TimeSeriesAverageRateCurve object.
     """
     # concrete-nested-conversion: each declared reference is materialized explicitly.
-    from VeraGridEngine.IO.sienna.devices.core.common.function_data import parse_sienna_function_data
     return SiennaTimeSeriesAverageRateCurve(curve_type=get_required_value(data, 'curve_type', 'TimeSeriesAverageRateCurve'), function_data=parse_sienna_function_data(get_required_value(data, 'function_data', 'TimeSeriesAverageRateCurve')), initial_input_association_id=data.get('initial_input_association_id', None), input_at_zero_association_id=data.get('input_at_zero_association_id', None))
 
 def sienna_time_series_average_rate_curve_to_json(value: SiennaTimeSeriesAverageRateCurve) -> dict[str, Any]:
@@ -47,5 +48,4 @@ def sienna_time_series_average_rate_curve_to_json(value: SiennaTimeSeriesAverage
     :param value: Typed TimeSeriesAverageRateCurve object.
     :return: JSON object with declared schema properties.
     """
-    from VeraGridEngine.IO.sienna.devices.core.common.function_data import sienna_function_data_to_json
     return {'curve_type': value.curve_type, 'function_data': sienna_function_data_to_json(value.function_data), 'initial_input_association_id': value.initial_input_association_id, 'input_at_zero_association_id': value.input_at_zero_association_id}

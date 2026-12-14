@@ -1,0 +1,76 @@
+{
+  "cases": [
+    {
+      "label": "explicit_rx",
+      "load_flow_code": 0,
+      "readback": {
+        "uk": 4.152841091156006,
+        "ukr": 0.41322314739227295,
+        "Pcu": 413.22314453125,
+        "Zd": 5.024938106536865,
+        "rrea": 0.5,
+        "xrea": 5.0,
+        "lrea": 15.915493965148926
+      },
+      "initialization_code": 0,
+      "export_code": 0,
+      "sha256": "f7e2a8a389b647ec2f8d69d8a46d0c1a7cdc639ef83c3aa224a640906b948713",
+      "simulation_code": 0,
+      "trace_sha256": "8a68f9314dc5df66e687a2113cfc28752301f792fb1e725c65f6bba22f2ff65e"
+    },
+    {
+      "label": "inductance_resistance",
+      "load_flow_code": 0,
+      "readback": {
+        "uk": 4.152841091156006,
+        "ukr": 0.41322314739227295,
+        "Pcu": 413.22314453125,
+        "Zd": 5.024938106536865,
+        "rrea": 0.5,
+        "xrea": 5.0,
+        "lrea": 15.915493965148926
+      },
+      "initialization_code": 0,
+      "export_code": 0,
+      "sha256": "f7e2a8a389b647ec2f8d69d8a46d0c1a7cdc639ef83c3aa224a640906b948713",
+      "simulation_code": 0,
+      "trace_sha256": "8a68f9314dc5df66e687a2113cfc28752301f792fb1e725c65f6bba22f2ff65e"
+    },
+    {
+      "label": "absolute_impedance",
+      "load_flow_code": 0,
+      "readback": {
+        "uk": 4.13223123550415,
+        "ukr": 0.5,
+        "Pcu": 500.0,
+        "Zd": 5.0,
+        "rrea": 0.6050000190734863,
+        "xrea": 4.96326208114624,
+        "lrea": 15.798553466796875
+      },
+      "initialization_code": 0,
+      "export_code": 0,
+      "sha256": "adab51d336c872232827a869d6193ca31008891cc2897961084f2f992ea370d2",
+      "simulation_code": 0,
+      "trace_sha256": "990d8faf7fb78ce8f6eeb26b8c9630be52622d27c254b81b581b3e14754a33fd"
+    },
+    {
+      "label": "uk_real_part",
+      "load_flow_code": 0,
+      "readback": {
+        "uk": 5.0,
+        "ukr": 1.0,
+        "Pcu": 1000.0,
+        "Zd": 6.050000190734863,
+        "rrea": 1.2100000381469727,
+        "xrea": 5.927764892578125,
+        "lrea": 18.868661880493164
+      },
+      "initialization_code": 0,
+      "export_code": 0,
+      "sha256": "68fc640e2670be7c9cec466d9d7dd00f2f860f55ec5bf4b1c07c6351df65e9a2",
+      "simulation_code": 0,
+      "trace_sha256": "4b8b36d9beb55492133c4da2ac6367960cce93c8a9fb8b2a85b346181f5d11ac"
+    }
+  ]
+}

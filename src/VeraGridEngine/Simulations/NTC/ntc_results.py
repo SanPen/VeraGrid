@@ -2,13 +2,20 @@
 # License, v. 2.0. If a copy of the MPL was not distributed with this
 # file, You can obtain one at https://mozilla.org/MPL/2.0/.
 # SPDX-License-Identifier: MPL-2.0
-from typing import Dict, List, Tuple, Union
+from __future__ import annotations
+
+from typing import Dict, List, Tuple, Union, TYPE_CHECKING
 import numpy as np
 import pandas as pd
+from VeraGridEngine.Compilers.opf_nc_applier import apply_ntc_arrays_to_nc
 from VeraGridEngine.Simulations.results_table import ResultsTable
 from VeraGridEngine.Simulations.results_template import ResultsTemplate, ResultsProperty
 from VeraGridEngine.basic_structures import IntVec, Vec, StrVec, CxVec, ObjVec, DateVec
-from VeraGridEngine.enumerations import StudyResultsType, ResultTypes, DeviceType, SolutionState
+from VeraGridEngine.enumerations import AvailableTransferMode, StudyResultsType, ResultTypes, DeviceType, SolutionState
+
+if TYPE_CHECKING:
+    from VeraGridEngine.DataStructures.numerical_circuit import NumericalCircuit
+    from VeraGridEngine.Devices.multi_circuit import MultiCircuit
 
 
 def monitored_flag_from_logic(value: object) -> bool:
@@ -428,6 +435,7 @@ class OptimalNetTransferCapacityResults(ResultsTemplate):
         "alpha_n1_worst",
         "worst_contingency_ties",
         "loading_threshold_to_report",
+        "transfer_method",
     )
 
     def __init__(self,
@@ -436,7 +444,8 @@ class OptimalNetTransferCapacityResults(ResultsTemplate):
                  hvdc_names: StrVec,
                  vsc_names: StrVec,
                  contingency_group_names: StrVec,
-                 transmission_reliability_margin: float = 0.0):
+                 transmission_reliability_margin: float = 0.0,
+                 transfer_method: AvailableTransferMode = AvailableTransferMode.InstalledPower):
         """
 
         :param bus_names:
@@ -538,6 +547,7 @@ class OptimalNetTransferCapacityResults(ResultsTemplate):
         self.inter_area_flows = 0
         # Store the study margin with the results so saved reports remain reproducible.
         self.transmission_reliability_margin: float = transmission_reliability_margin
+        self.transfer_method: AvailableTransferMode = transfer_method
         self.structural_inter_area_flows = 0
 
         n_g: int = len(contingency_group_names)
@@ -881,3 +891,17 @@ class OptimalNetTransferCapacityResults(ResultsTemplate):
 
         else:
             raise ValueError(f"Unknown NTC result type {result_type}")
+
+    def apply_to_nc(
+        self,
+        nc: NumericalCircuit,
+        t_idx: int | None = None,
+    ) -> None:
+        """
+        Apply these NTC results non-destructively onto a NumericalCircuit.
+
+        :param nc: Target NumericalCircuit instance.
+        :param t_idx: Time index, or None for snapshot.
+        :return: None.
+        """
+        apply_ntc_arrays_to_nc(ntc_results=self, nc=nc, t_idx=t_idx)

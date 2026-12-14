@@ -11,6 +11,7 @@ from typing import Sequence, Tuple
 import numpy as np
 import scipy.linalg as la
 
+from VeraGridEngine.basic_structures import Logger
 from VeraGridEngine.Simulations.EMT.JMARTI_Sim.jmarti_fit_options import JMartiFitOptions
 
 
@@ -203,6 +204,44 @@ def build_jmarti_loewner_matrices(left_frequencies_hz: np.ndarray,
     return loewner_matrix, shifted_loewner_matrix
 
 
+def _build_jmarti_real_loewner_matrices(left_frequencies_hz: np.ndarray,
+                                       right_frequencies_hz: np.ndarray,
+                                       left_response: np.ndarray,
+                                       right_response: np.ndarray) -> tuple[np.ndarray, np.ndarray]:
+    """Express conjugate-mirrored interpolation in real coordinates.
+
+    :param left_frequencies_hz: Independent positive left samples.
+    :param right_frequencies_hz: Independent positive right samples.
+    :param left_response: Positive-frequency left responses.
+    :param right_response: Positive-frequency right responses.
+    :return: Real Loewner pair, unitarily equivalent to the mirrored pencil.
+    """
+    direct: np.ndarray
+    direct_shifted: np.ndarray
+    crossed: np.ndarray
+    crossed_shifted: np.ndarray
+    direct, direct_shifted = build_jmarti_loewner_matrices(
+        left_frequencies_hz, right_frequencies_hz, left_response, right_response)
+    crossed, crossed_shifted = build_jmarti_loewner_matrices(
+        left_frequencies_hz, -right_frequencies_hz, left_response, right_response.conj())
+    rows: int = left_frequencies_hz.size
+    columns: int = right_frequencies_hz.size
+    real_loewner: np.ndarray = np.empty((2 * rows, 2 * columns), dtype=np.float64)
+    real_shifted: np.ndarray = np.empty_like(real_loewner)
+    first: np.ndarray
+    second: np.ndarray
+    result: np.ndarray
+    # Apply Q_left^H L Q_right analytically, where Q maps conjugate pairs
+    # to real/imaginary coordinates. No dense unitary matrices are needed.
+    for first, second, result in ((direct, crossed, real_loewner),
+                                   (direct_shifted, crossed_shifted, real_shifted)):
+        result[:rows, :columns] = (first + second).real
+        result[:rows, columns:] = -(first - second).imag
+        result[rows:, :columns] = (first + second).imag
+        result[rows:, columns:] = (first - second).real
+    return real_loewner, real_shifted
+
+
 def estimate_jmarti_loewner_order(singular_values: np.ndarray,
                                   relative_tolerance: float,
                                   maximum_order: int,
@@ -299,7 +338,9 @@ def build_jmarti_mode_loewner_seed(frequency_hz: Sequence[float],
                                    response_values: np.ndarray,
                                    target_name: str,
                                    mode_index: int,
-                                   options: JMartiFitOptions | None = None) -> JMartiModeLoewnerSeed:
+                                   options: JMartiFitOptions | None = None,
+                                   real_model: bool = False,
+                                   logger: Logger | None = None) -> JMartiModeLoewnerSeed:
     """
     Build one Loewner seed bundle for a scalar JMARTI modal target.
 
@@ -308,7 +349,11 @@ def build_jmarti_mode_loewner_seed(frequency_hz: Sequence[float],
     :param target_name: Modal target name, for example ``Yc`` or ``Hres``.
     :param mode_index: Modal channel index.
     :param options: Optional user-configurable JMARTI fitting options.
-    :return: Loewner seed bundle.
+    :param real_model: Mirror nonnegative data into a real pencil without increasing
+        the selected order. A DC sample remains in its original partition.
+    :param logger: Optional caller-owned log for rank-deficient real-pencil initialization.
+    :return: Loewner seed bundle; generic complex seeding remains the default.
+    :raises ValueError: If real seeding receives negative frequencies or invalid eigenpairs.
     """
     resolved_options: JMartiFitOptions = JMartiFitOptions() if options is None else options
     frequency_array: np.ndarray = np.asarray(frequency_hz, dtype=np.float64)
@@ -329,12 +374,20 @@ def build_jmarti_mode_loewner_seed(frequency_hz: Sequence[float],
         response_values=response_array,
         minimum_frequency_samples=resolved_options.get_minimum_frequency_samples(),
     )
-    loewner_matrix, shifted_loewner_matrix = build_jmarti_loewner_matrices(
-        left_frequencies_hz=left_frequencies_hz,
-        right_frequencies_hz=right_frequencies_hz,
-        left_response=left_response,
-        right_response=right_response,
-    )
+    if real_model:
+        if np.all(frequency_array >= 0.0):
+            pass
+        else:
+            raise ValueError("JMARTI real Loewner seed requires nonnegative frequency samples")
+        loewner_matrix, shifted_loewner_matrix = _build_jmarti_real_loewner_matrices(
+            left_frequencies_hz, right_frequencies_hz, left_response, right_response)
+    else:
+        loewner_matrix, shifted_loewner_matrix = build_jmarti_loewner_matrices(
+            left_frequencies_hz=left_frequencies_hz,
+            right_frequencies_hz=right_frequencies_hz,
+            left_response=left_response,
+            right_response=right_response,
+        )
 
     # Stage 1: use the Loewner singular spectrum to estimate a reduced order.
     singular_values = np.asarray(la.svd(loewner_matrix, compute_uv=False), dtype=np.float64)
@@ -346,11 +399,55 @@ def build_jmarti_mode_loewner_seed(frequency_hz: Sequence[float],
     )
 
     # Stage 2: extract a first set of poles for the later VF refinement.
-    initial_poles_s = extract_jmarti_loewner_initial_poles(
-        loewner_matrix=loewner_matrix,
-        shifted_loewner_matrix=shifted_loewner_matrix,
-        estimated_order=estimated_order,
-    )
+    if real_model:
+        numerical_rank: int = int(np.count_nonzero(
+            singular_values > resolved_options.get_loewner_relative_tolerance() * singular_values[0]))
+        use_fallback: bool
+        if numerical_rank >= estimated_order:
+            initial_poles_s = extract_jmarti_loewner_initial_poles(
+                loewner_matrix, shifted_loewner_matrix, estimated_order)
+            use_fallback = not bool(np.all(np.isfinite(initial_poles_s)))
+        else:
+            initial_poles_s = np.empty(estimated_order, dtype=np.complex128)
+            use_fallback = True
+        if use_fallback:
+            # A constant target or an over-specified order has no full-rank
+            # pencil. Use starting poles, not fabricated data or fewer states.
+            # DC is retained in the pencil/data, but cannot seed a logarithmic
+            # strictly stable pole grid. Use the actual positive band endpoints.
+            positive_frequency_hz: np.ndarray = frequency_array[frequency_array > 0.0]
+            initial_poles_s = np.asarray(-2.0 * np.pi * np.geomspace(
+                float(positive_frequency_hz[0]), float(positive_frequency_hz[-1]), estimated_order), dtype=np.complex128)
+            if logger is not None:
+                logger.add_warning("JMARTI real Loewner seed uses frequency-grid starting poles",
+                    device=target_name, device_class="JMARTI fitting", device_property="loewner_seed",
+                    value=f"mode={mode_index}; order={estimated_order}; numerical_rank={numerical_rank}")
+            else:
+                pass
+        else:
+            # LAPACK real generalized eigenproblems return adjacent conjugate
+            # eigenpairs. Remove division roundoff within that known pairing;
+            # never append poles or match unrelated roots with a tolerance.
+            pole_index: int = 0
+            pair_value: complex
+            while pole_index < initial_poles_s.size:
+                if initial_poles_s[pole_index].imag != 0.0:
+                    if (pole_index + 1 < initial_poles_s.size and
+                            initial_poles_s[pole_index].imag * initial_poles_s[pole_index + 1].imag < 0.0):
+                        pair_value = complex(0.5 * (initial_poles_s[pole_index] + initial_poles_s[pole_index + 1].conjugate()))
+                        initial_poles_s[pole_index] = pair_value
+                        initial_poles_s[pole_index + 1] = pair_value.conjugate()
+                        pole_index += 2
+                    else:
+                        raise ValueError("JMARTI real Loewner pencil did not return adjacent conjugate poles")
+                else:
+                    pole_index += 1
+    else:
+        initial_poles_s = extract_jmarti_loewner_initial_poles(
+            loewner_matrix=loewner_matrix,
+            shifted_loewner_matrix=shifted_loewner_matrix,
+            estimated_order=estimated_order,
+        )
 
     return JMartiModeLoewnerSeed(
         mode_index=mode_index,

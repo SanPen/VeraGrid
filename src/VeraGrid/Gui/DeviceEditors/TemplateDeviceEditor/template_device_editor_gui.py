@@ -131,6 +131,12 @@ class Ui_TemplateDeviceEditorDialog(object):
 
         self.profiles_tools_layout.addItem(self.profiles_spacer)
 
+        self.scenarioComboBox = QComboBox(self.profiles_tools_frame)
+        self.scenarioComboBox.setObjectName(u"scenarioComboBox")
+        self.scenarioComboBox.setMinimumSize(QSize(150, 0))
+
+        self.profiles_tools_layout.addWidget(self.scenarioComboBox)
+
 
         self.profiles_layout.addWidget(self.profiles_tools_frame)
 

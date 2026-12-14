@@ -4,7 +4,7 @@
 # SPDX-License-Identifier: MPL-2.0
 from __future__ import annotations
 
-from typing import Any, Dict, List
+from typing import Any, Dict, List, TYPE_CHECKING
 
 from PySide6 import QtWidgets
 from PySide6.QtCore import Qt
@@ -13,6 +13,9 @@ from PySide6.QtGui import QIcon, QStandardItem, QStandardItemModel
 from VeraGrid.Gui.FileDialogues.ServerFileDialog.server_file_dialogue import Ui_ServerFileDialog
 from VeraGrid.Gui.messages import yes_no_question
 from VeraGrid.Gui.toast_widget import ToastManager
+
+if TYPE_CHECKING:
+    from VeraGrid.Gui.Main.VeraGridMain import VeraGridMainGUI
 
 
 class ServerFileDialogue(QtWidgets.QDialog):
@@ -31,7 +34,7 @@ class ServerFileDialogue(QtWidgets.QDialog):
     _ROLE_FILE: int = int(Qt.ItemDataRole.UserRole) + 2
     _ROLE_MODEL: int = int(Qt.ItemDataRole.UserRole) + 3
 
-    def __init__(self, parent: QtWidgets.QWidget, app: Any) -> None:
+    def __init__(self, parent: QtWidgets.QWidget, app: VeraGridMainGUI) -> None:
         """
         Build the server file dialogue.
 
@@ -41,7 +44,7 @@ class ServerFileDialogue(QtWidgets.QDialog):
         """
         QtWidgets.QDialog.__init__(self, parent)
 
-        self._app: Any = app
+        self._app: VeraGridMainGUI = app
         self.ui = Ui_ServerFileDialog()
         self.ui.setupUi(self)
         self.toast_manager: ToastManager = ToastManager(parent=self, position_top=False)

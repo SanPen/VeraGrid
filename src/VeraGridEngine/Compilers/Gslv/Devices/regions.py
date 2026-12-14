@@ -16,11 +16,13 @@ def convert_region(country: Region) -> "pg.Region":
     :param country:
     :return:
     """
-    return pg.Region(idtag=country.idtag, code=str(country.code), name=country.name)
+    region = pg.Region(idtag=country.idtag, code=str(country.code), name=country.name)
+    region.color = str(country.color)
+    return region
 
 
 def add_regions(circuit: MultiCircuit,
-                gslv_grid: "pg.MultiCircuit") -> Dict[Country, "pg.Country"]:
+                gslv_grid: "pg.MultiCircuit") -> Dict[Region, "pg.Region"]:
     """
     Add GSLV countries
     :param circuit: VeraGrid circuit

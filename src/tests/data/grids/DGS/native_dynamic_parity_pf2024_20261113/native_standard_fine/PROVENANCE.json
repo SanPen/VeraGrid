@@ -1,0 +1,30 @@
+{
+  "purpose": "Native ElmSym saturation export, manifest and fault trace so src/tests never reads trunk/.",
+  "source": "trunk/power_factory_validation/dynamic_parity_20261113/native_standard_fine",
+  "source_commit": "65923ff1c3 (PabloDJ, 2026-11-13, Correct native DGS machine contracts and validate dynamic trajectories)",
+  "read_by": [
+    "FileFormats/PowerFactory/test_dgs_synchronous_saturation_trajectories.py"
+  ],
+  "native_bytes_unmodified": true,
+  "excluded": "Files not read by these tests stay in trunk/; no IP-restricted data.",
+  "files": [
+    {
+      "file": "manifest.json",
+      "source": "trunk/power_factory_validation/dynamic_parity_20261113/native_standard_fine/manifest.json",
+      "bytes": 34638,
+      "sha256": "1d6329c8de84676ec32f5b1960e0b28709a3a6508905d5438481f1cb56ee8e0a"
+    },
+    {
+      "file": "syn_standard_fine.dgs",
+      "source": "trunk/power_factory_validation/dynamic_parity_20261113/native_standard_fine/syn_standard_fine.dgs",
+      "bytes": 16806,
+      "sha256": "ef8055687b16c77587d15440d469fbf06c4bae9c496fd8bb6c7afc06ff0b091b"
+    },
+    {
+      "file": "syn_standard_fine_fault_powerfactory.csv",
+      "source": "trunk/power_factory_validation/dynamic_parity_20261113/native_standard_fine/syn_standard_fine_fault_powerfactory.csv",
+      "bytes": 489246,
+      "sha256": "c19746cb9304b13dcd5dc4f9f050790acd8ffa5f130d1a3fc4e0d8a397c111d6"
+    }
+  ]
+}

@@ -16,7 +16,7 @@ from VeraGridEngine.Simulations.PowerFlow.power_flow_results import NumericPower
 from VeraGridEngine.DataStructures.numerical_circuit import NumericalCircuit
 import VeraGridEngine.Simulations.PowerFlow.NumericalMethods.common_functions as cf
 from VeraGridEngine.basic_structures import CxVec, Vec, IntVec, BoolVec, CscMat, Logger
-from VeraGridEngine.enumerations import ConverterControlType
+from VeraGridEngine.enumerations import ConverterControlType, LccControlType
 
 linear_solver = get_linear_solver()
 sparse = get_sparse_type()
@@ -59,7 +59,7 @@ def linear_pf(nc: NumericalCircuit,
         # Compute the power injection at the flat voltage this model assumes. 
         # Evaluating the ZIP at the seeded voltages would mix unused input data with a
         # model that treats every magnitude as 1 p.u. everywhere else.
-        Sbus = cf.compute_zip_power(S0, I0, Y0, np.ones_like(Vm))
+        Sbus = cf.compute_zip_power(S0, I0, Y0, np.ones_like(Vm)) + nc.get_exponential_load_injections_pu(np.ones_like(Vm))
 
         # compose the reduced power injections (Pinj)
         # Since we have removed the slack nodes, we must account their influence as Injections Bref * Va_ref
@@ -115,13 +115,13 @@ def linear_pf(nc: NumericalCircuit,
                                    It=It,
                                    loading=loading,
                                    losses=losses,
-                                   Pfp_vsc=np.zeros(nc.nvsc, dtype=float),
-                                   Pfn_vsc=np.zeros(nc.nvsc, dtype=float),
-                                   St_vsc=np.zeros(nc.nvsc, dtype=complex),
-                                   If_vsc=np.zeros(nc.nvsc, dtype=float),
-                                   It_vsc=np.zeros(nc.nvsc, dtype=complex),
-                                   losses_vsc=np.zeros(nc.nvsc, dtype=float),
-                                   loading_vsc=np.zeros(nc.nvsc, dtype=float),
+                                   Pfp_vsc=np.zeros(nc.nconv, dtype=float),
+                                   Pfn_vsc=np.zeros(nc.nconv, dtype=float),
+                                   St_vsc=np.zeros(nc.nconv, dtype=complex),
+                                   If_vsc=np.zeros(nc.nconv, dtype=float),
+                                   It_vsc=np.zeros(nc.nconv, dtype=complex),
+                                   losses_vsc=np.zeros(nc.nconv, dtype=float),
+                                   loading_vsc=np.zeros(nc.nconv, dtype=float),
                                    Sf_hvdc=np.zeros(nc.nhvdc, dtype=complex),
                                    St_hvdc=np.zeros(nc.nhvdc, dtype=complex),
                                    losses_hvdc=np.zeros(nc.nhvdc, dtype=complex),
@@ -170,9 +170,9 @@ def build_vsc_linear_model(nc: NumericalCircuit) -> VscLinearModel:
     :param nc: NumericalCircuit
     :return: VscLinearModel
     """
-    model = VscLinearModel(n_vsc=nc.vsc_data.nelm)
+    model = VscLinearModel(n_vsc=nc.converter_data.nelm)
 
-    if nc.vsc_data.nelm == 0:
+    if nc.converter_data.nelm == 0:
         return model
     else:
         pass  # there are converters to classify
@@ -193,22 +193,47 @@ def build_vsc_linear_model(nc: NumericalCircuit) -> VscLinearModel:
     vm_dc_code = ConverterControlType.Vm_dc.idx()
     pdc_code = ConverterControlType.Pdc.idx()
     pac_code = ConverterControlType.Pac.idx()
+    lcc_vdc_code = LccControlType.DcVoltage.idx()
+    lcc_pdc_code = LccControlType.DcPower.idx()
+    lcc_idc_code = LccControlType.DcCurrent.idx()
+    lcc_droop_code = LccControlType.DcPowerAngleDroop.idx()
 
-    for m in range(nc.vsc_data.nelm):
+    for m in range(nc.converter_data.nelm):
 
-        model.dc_island[m] = int(dc_label[int(nc.vsc_data.F[m])])
-        c1 = nc.vsc_data.control1_int[m]
-        c2 = nc.vsc_data.control2_int[m]
+        model.dc_island[m] = int(dc_label[int(nc.converter_data.F[m])])
+        c1 = nc.converter_data.control1_int[m]
+        c2 = nc.converter_data.control2_int[m]
+        lcc_mode = int(nc.converter_data.lcc_mode[m])
 
-        if not nc.vsc_data.active[m]:
+        if not nc.converter_data.active[m]:
             pass  # an inactive converter moves no power
+
+        elif lcc_mode != 0:
+            # LCC station: DC voltage control acts as the DC subgrid slack;
+            # DC power / current orders enter as fixed scheduled injections;
+            # DC power angle droop follows P = P0 + k * (theta_ctrl - theta_ac).
+            lcc_ctrl = int(nc.converter_data.lcc_control[m])
+            if lcc_ctrl == lcc_vdc_code:
+                model.is_dc_slack[m] = True
+            elif lcc_ctrl == lcc_droop_code:
+                model.is_droop[m] = True
+                model.k_droop[m] = float(nc.converter_data.control1_val[m]) * 57.295779513 / nc.Sbase
+                model.p_set[m] = -float(nc.converter_data.lcc_setpoint[m]) / nc.Sbase
+                model.ctrl_bus[m] = int(nc.converter_data.control1_bus_idx[m])
+            elif lcc_ctrl == lcc_pdc_code:
+                model.p_set[m] = -float(nc.converter_data.lcc_setpoint[m]) / nc.Sbase
+            elif lcc_ctrl == lcc_idc_code:
+                v_dc_nom: float = float(nc.bus_data.Vnom[int(nc.converter_data.F[m])])
+                model.p_set[m] = -(float(nc.converter_data.lcc_setpoint[m]) * v_dc_nom) / nc.Sbase
+            else:
+                model.p_set[m] = 0.0
 
         elif c1 == droop_code or c2 == droop_code:
             # P-mode 3: the droop constant is given in MW/deg and is needed in p.u./rad.
             model.is_droop[m] = True
-            model.k_droop[m] = float(nc.vsc_data.control1_val[m]) * 57.295779513 / nc.Sbase
-            model.p_set[m] = -float(nc.vsc_data.control2_val[m]) / nc.Sbase
-            model.ctrl_bus[m] = int(nc.vsc_data.control1_bus_idx[m])
+            model.k_droop[m] = float(nc.converter_data.control1_val[m]) * 57.295779513 / nc.Sbase
+            model.p_set[m] = -float(nc.converter_data.control2_val[m]) / nc.Sbase
+            model.ctrl_bus[m] = int(nc.converter_data.control1_bus_idx[m])
 
         elif c1 == vm_dc_code or c2 == vm_dc_code:
             # it fixes the DC voltage, so it closes the DC balance
@@ -218,13 +243,13 @@ def build_vsc_linear_model(nc: NumericalCircuit) -> VscLinearModel:
             # Scheduled converter. The model works with the power that leaves the DC bus
             # towards the AC bus, which is the "from" side.
             if c1 == pdc_code:
-                model.p_set[m] = float(nc.vsc_data.control1_val[m]) / nc.Sbase
+                model.p_set[m] = float(nc.converter_data.control1_val[m]) / nc.Sbase
             elif c2 == pdc_code:
-                model.p_set[m] = float(nc.vsc_data.control2_val[m]) / nc.Sbase
+                model.p_set[m] = float(nc.converter_data.control2_val[m]) / nc.Sbase
             elif c1 == pac_code:
-                model.p_set[m] = -float(nc.vsc_data.control1_val[m]) / nc.Sbase
+                model.p_set[m] = -float(nc.converter_data.control1_val[m]) / nc.Sbase
             elif c2 == pac_code:
-                model.p_set[m] = -float(nc.vsc_data.control2_val[m]) / nc.Sbase
+                model.p_set[m] = -float(nc.converter_data.control2_val[m]) / nc.Sbase
             else:
                 model.p_set[m] = 0.0  # no power control at all, it moves nothing
 
@@ -247,14 +272,14 @@ def add_vsc_linear_terms(nc: NumericalCircuit,
     """
     p_vsc: Vec = np.zeros(nc.nbus, dtype=float)
 
-    for m in range(nc.vsc_data.nelm):
+    for m in range(nc.converter_data.nelm):
 
-        if not nc.vsc_data.active[m] or model.is_dc_slack[m]:
+        if not nc.converter_data.active[m] or model.is_dc_slack[m]:
             pass  # inactive, or the DC slack that is handled by the closure below
 
         else:
-            fr = int(nc.vsc_data.F[m])
-            to = int(nc.vsc_data.T[m])
+            fr = int(nc.converter_data.F[m])
+            to = int(nc.converter_data.T[m])
             free_droop = (model.is_droop[m] and np.isnan(pinned[m]) and model.ctrl_bus[m] >= 0)
 
             if free_droop:
@@ -274,15 +299,15 @@ def add_vsc_linear_terms(nc: NumericalCircuit,
 
     # The DC voltage controlling converter of each subgrid delivers to
     # its AC bus whatever the other converters of that same subgrid inject into the DC side
-    for m_slack in range(nc.vsc_data.nelm):
+    for m_slack in range(nc.converter_data.nelm):
 
-        if model.is_dc_slack[m_slack] and nc.vsc_data.active[m_slack]:
-            fr_slack = int(nc.vsc_data.F[m_slack])
-            to_slack = int(nc.vsc_data.T[m_slack])
+        if model.is_dc_slack[m_slack] and nc.converter_data.active[m_slack]:
+            fr_slack = int(nc.converter_data.F[m_slack])
+            to_slack = int(nc.converter_data.T[m_slack])
 
-            for m_other in range(nc.vsc_data.nelm):
+            for m_other in range(nc.converter_data.nelm):
 
-                same_island = (nc.vsc_data.active[m_other]
+                same_island = (nc.converter_data.active[m_other]
                                and m_other != m_slack
                                and not model.is_dc_slack[m_other]
                                and model.dc_island[m_other] == model.dc_island[m_slack])
@@ -297,7 +322,7 @@ def add_vsc_linear_terms(nc: NumericalCircuit,
 
                     if free_droop:
                         ctrl = int(model.ctrl_bus[m_other])
-                        to_other = int(nc.vsc_data.T[m_other])
+                        to_other = int(nc.converter_data.T[m_other])
                         k_droop = float(model.k_droop[m_other])
                         A[fr_slack, ctrl] -= k_droop
                         A[fr_slack, to_other] += k_droop
@@ -328,11 +353,11 @@ def compute_vsc_powers(nc: NumericalCircuit,
     :param pinned: per converter forced power in p.u., NaN where the converter is free
     :return: converter powers in p.u.
     """
-    powers: Vec = np.zeros(nc.vsc_data.nelm, dtype=float)
+    powers: Vec = np.zeros(nc.converter_data.nelm, dtype=float)
 
-    for m in range(nc.vsc_data.nelm):
+    for m in range(nc.converter_data.nelm):
 
-        if not nc.vsc_data.active[m] or model.is_dc_slack[m]:
+        if not nc.converter_data.active[m] or model.is_dc_slack[m]:
             pass  # the DC slack is resolved by the closure below
 
         elif not np.isnan(pinned[m]):
@@ -340,18 +365,18 @@ def compute_vsc_powers(nc: NumericalCircuit,
 
         elif model.is_droop[m] and model.ctrl_bus[m] >= 0:
             ctrl = int(model.ctrl_bus[m])
-            to = int(nc.vsc_data.T[m])
+            to = int(nc.converter_data.T[m])
             powers[m] = float(model.p_set[m]) + float(model.k_droop[m]) * (va[ctrl] - va[to])
 
         else:
             powers[m] = float(model.p_set[m])
 
     # the DC slack converter carries what the rest of its DC subgrid injects
-    for m_slack in range(nc.vsc_data.nelm):
-        if model.is_dc_slack[m_slack] and nc.vsc_data.active[m_slack]:
+    for m_slack in range(nc.converter_data.nelm):
+        if model.is_dc_slack[m_slack] and nc.converter_data.active[m_slack]:
             island_total = 0.0
-            for m_other in range(nc.vsc_data.nelm):
-                if (nc.vsc_data.active[m_other] and m_other != m_slack
+            for m_other in range(nc.converter_data.nelm):
+                if (nc.converter_data.active[m_other] and m_other != m_slack
                         and not model.is_dc_slack[m_other]
                         and model.dc_island[m_other] == model.dc_island[m_slack]):
                     island_total += powers[m_other]
@@ -422,13 +447,19 @@ def acdc_lin_pf(nc: NumericalCircuit,
     # per branch susceptance, kept to build the phase shift term of the flows later
     ys_arr: Vec = np.zeros(nc.nbr, dtype=float)
 
+    upfc_mask: BoolVec = nc.active_branch_data.is_upfc & (nc.passive_branch_data.active != 0)
+    upfc_indices: IntVec = np.where(upfc_mask)[0]
+
     for k in range(nc.nbr):
         f = nc.passive_branch_data.F[k]
         t = nc.passive_branch_data.T[k]
 
-        if nc.bus_data.is_dc[f] and nc.bus_data.is_dc[t]:
+        if upfc_mask[k]:
+            # Active UPFC enforces scheduled power instead of passive 1/X flow.
+            ys = 0.0
+        elif nc.bus_data.is_dc[f] and nc.bus_data.is_dc[t]:
             # this is a dc branch
-            ys: float = float(nc.passive_branch_data.active[k]) / (nc.passive_branch_data.R[k] + 1e-20)
+            ys = float(nc.passive_branch_data.active[k]) / (nc.passive_branch_data.R[k] + 1e-20)
 
         elif not nc.bus_data.is_dc[f] and not nc.bus_data.is_dc[t]:
             # AC branch, where the DC susceptance includes the tap module
@@ -451,8 +482,17 @@ def acdc_lin_pf(nc: NumericalCircuit,
     # Copy because of the droop saturation loop
     A_branches = A.copy()
     vsc_model: VscLinearModel = build_vsc_linear_model(nc=nc)
-    vsc_pinned: Vec = np.full(nc.vsc_data.nelm, np.nan, dtype=float)
+    vsc_pinned: Vec = np.full(nc.converter_data.nelm, np.nan, dtype=float)
     p_vsc: Vec = add_vsc_linear_terms(nc=nc, model=vsc_model, A=A, pinned=vsc_pinned)
+
+    # Any DC bus hosting an active DC-voltage-controlling converter acts as a DC slack
+    # in the linear system so its DC subgrid remains nonsingular.
+    dc_slack_from_conv: BoolVec = np.zeros(n, dtype=bool)
+    for m in range(nc.converter_data.nelm):
+        if nc.converter_data.active[m] and vsc_model.is_dc_slack[m]:
+            dc_slack_from_conv[int(nc.converter_data.F[m])] = True
+        else:
+            pass
 
     # detect how to slice
     no_slack = list()
@@ -460,7 +500,7 @@ def acdc_lin_pf(nc: NumericalCircuit,
     ac_sl = list()
     for i in range(n):
         if nc.bus_data.is_dc[i]:
-            if nc.bus_data.is_vm_controlled[i]:
+            if nc.bus_data.is_vm_controlled[i] or dc_slack_from_conv[i]:
                 dc_sl.append(i)
             else:
                 no_slack.append(i)
@@ -474,7 +514,7 @@ def acdc_lin_pf(nc: NumericalCircuit,
 
     # Compute the power injection at the flat voltage this model assumes, for the same
     # reason as in linear_pf
-    Sbus = cf.compute_zip_power(S0, I0, Y0, np.ones_like(Vm))
+    Sbus = cf.compute_zip_power(S0, I0, Y0, np.ones_like(Vm)) + nc.get_exponential_load_injections_pu(np.ones_like(Vm))
 
     # compose the reduced power injections (Pinj)
     # Since we have removed the slack nodes, we must account their influence as Injections Bref * Va_ref
@@ -487,6 +527,20 @@ def acdc_lin_pf(nc: NumericalCircuit,
 
     # the part of the injections that does not depend on the converters
     P_base = Sbus.real - Pref + Pps
+    if len(upfc_indices) > 0:
+        upfc_f: IntVec = nc.passive_branch_data.F[upfc_indices]
+        upfc_t: IntVec = nc.passive_branch_data.T[upfc_indices]
+        upfc_pset: Vec = nc.active_branch_data.Pset[upfc_indices]
+        upfc_vsh: Vec = nc.active_branch_data.vset[upfc_indices]
+        np.add.at(P_base, upfc_f, -upfc_pset)
+        np.add.at(P_base, upfc_t, upfc_pset)
+        valid_vsh: BoolVec = upfc_vsh > 0.0
+        if np.any(valid_vsh):
+            Vm[upfc_f[valid_vsh]] = upfc_vsh[valid_vsh]
+        else:
+            pass
+    else:
+        pass
 
     P = P_base + p_vsc
     Pred = P[no_slack]
@@ -515,13 +569,13 @@ def acdc_lin_pf(nc: NumericalCircuit,
                                            It=zm,
                                            loading=zm,
                                            losses=zm,
-                                           Pfp_vsc=np.zeros(nc.nvsc, dtype=float),
-                                           Pfn_vsc=np.zeros(nc.nvsc, dtype=float),
-                                           St_vsc=np.zeros(nc.nvsc, dtype=complex),
-                                           If_vsc=np.zeros(nc.nvsc, dtype=float),
-                                           It_vsc=np.zeros(nc.nvsc, dtype=complex),
-                                           losses_vsc=np.zeros(nc.nvsc, dtype=float),
-                                           loading_vsc=np.zeros(nc.nvsc, dtype=float),
+                                           Pfp_vsc=np.zeros(nc.nconv, dtype=float),
+                                           Pfn_vsc=np.zeros(nc.nconv, dtype=float),
+                                           St_vsc=np.zeros(nc.nconv, dtype=complex),
+                                           If_vsc=np.zeros(nc.nconv, dtype=float),
+                                           It_vsc=np.zeros(nc.nconv, dtype=complex),
+                                           losses_vsc=np.zeros(nc.nconv, dtype=float),
+                                           loading_vsc=np.zeros(nc.nconv, dtype=float),
                                            Sf_hvdc=np.zeros(nc.nhvdc, dtype=complex),
                                            St_hvdc=np.zeros(nc.nhvdc, dtype=complex),
                                            losses_hvdc=np.zeros(nc.nhvdc, dtype=complex),
@@ -542,7 +596,7 @@ def acdc_lin_pf(nc: NumericalCircuit,
 
     # Droop saturation: a P-mode 3 converter follows its droop law only up to its rating,
     # beyond that it holds the rating.
-    vsc_rates_pu: Vec = nc.vsc_data.rates / nc.Sbase
+    vsc_rates_pu: Vec = nc.converter_data.rates / nc.Sbase
     max_saturation_passes: int = int(np.sum(vsc_model.is_droop))
     saturation_pass: int = 0
     saturating: bool = max_saturation_passes > 0
@@ -551,7 +605,7 @@ def acdc_lin_pf(nc: NumericalCircuit,
 
         vsc_powers = compute_vsc_powers(nc=nc, model=vsc_model, va=Va, pinned=vsc_pinned)
         newly_pinned: int = 0
-        for m in range(nc.vsc_data.nelm):
+        for m in range(nc.converter_data.nelm):
             over_rate = (vsc_model.is_droop[m]
                          and np.isnan(vsc_pinned[m])
                          and abs(vsc_powers[m]) > vsc_rates_pu[m] + 1e-8)
@@ -580,22 +634,13 @@ def acdc_lin_pf(nc: NumericalCircuit,
 
     # Compute the flows from angles instead of complex voltages
     Pf = (Af @ Va - ys_arr * phase) * nc.Sbase
+    if len(upfc_indices) > 0:
+        Pf[upfc_indices] = nc.active_branch_data.Pset[upfc_indices] * nc.Sbase
+    else:
+        pass
 
     # check for convergence
     norm_f = 0.0
-
-    # Sf, St, If, It, Vbranch, loading, losses, Sbus = cf.power_flow_post_process_linear(
-    #     Sbus=S0,
-    #     V=V,
-    #     active=nc.passive_branch_data.active,
-    #     X=nc.passive_branch_data.X,
-    #     tap_module=nc.active_branch_data.tap_module,
-    #     tap_angle=nc.active_branch_data.tap_angle,
-    #     F=nc.passive_branch_data.F,
-    #     T=nc.passive_branch_data.T,
-    #     branch_rates=nc.passive_branch_data.rates,
-    #     Sbase=nc.Sbase
-    # )
 
     loading = Pf / (nc.passive_branch_data.rates + 1e-20)
 
@@ -610,11 +655,11 @@ def acdc_lin_pf(nc: NumericalCircuit,
                                    loading=loading,
                                    losses=zm,
                                    Pfp_vsc=vsc_powers * nc.Sbase,
-                                   Pfn_vsc=np.zeros(nc.nvsc, dtype=float),
-                                   St_vsc=np.zeros(nc.nvsc, dtype=complex),
-                                   If_vsc=np.zeros(nc.nvsc, dtype=float),
-                                   It_vsc=np.zeros(nc.nvsc, dtype=complex),
-                                   losses_vsc=np.zeros(nc.nvsc, dtype=float),
+                                   Pfn_vsc=np.zeros(nc.nconv, dtype=float),
+                                   St_vsc=np.zeros(nc.nconv, dtype=complex),
+                                   If_vsc=np.zeros(nc.nconv, dtype=float),
+                                   It_vsc=np.zeros(nc.nconv, dtype=complex),
+                                   losses_vsc=np.zeros(nc.nconv, dtype=float),
                                    loading_vsc=vsc_powers / (vsc_rates_pu + 1e-20),
                                    Sf_hvdc=np.zeros(nc.nhvdc, dtype=complex),
                                    St_hvdc=np.zeros(nc.nhvdc, dtype=complex),
@@ -713,13 +758,13 @@ def lacpf(nc: NumericalCircuit,
                                            It=np.zeros(nc.nbr, dtype=complex),
                                            loading=np.zeros(nc.nbr, dtype=complex),
                                            losses=np.zeros(nc.nbr, dtype=complex),
-                                           Pfp_vsc=np.zeros(nc.nvsc, dtype=float),
-                                           Pfn_vsc=np.zeros(nc.nvsc, dtype=float),
-                                           St_vsc=np.zeros(nc.nvsc, dtype=complex),
-                                           If_vsc=np.zeros(nc.nvsc, dtype=float),
-                                           It_vsc=np.zeros(nc.nvsc, dtype=complex),
-                                           losses_vsc=np.zeros(nc.nvsc, dtype=float),
-                                           loading_vsc=np.zeros(nc.nvsc, dtype=float),
+                                           Pfp_vsc=np.zeros(nc.nconv, dtype=float),
+                                           Pfn_vsc=np.zeros(nc.nconv, dtype=float),
+                                           St_vsc=np.zeros(nc.nconv, dtype=complex),
+                                           If_vsc=np.zeros(nc.nconv, dtype=float),
+                                           It_vsc=np.zeros(nc.nconv, dtype=complex),
+                                           losses_vsc=np.zeros(nc.nconv, dtype=float),
+                                           loading_vsc=np.zeros(nc.nconv, dtype=float),
                                            Sf_hvdc=np.zeros(nc.nhvdc, dtype=complex),
                                            St_hvdc=np.zeros(nc.nhvdc, dtype=complex),
                                            losses_hvdc=np.zeros(nc.nhvdc, dtype=complex),
@@ -780,13 +825,13 @@ def lacpf(nc: NumericalCircuit,
                                    It=It,
                                    loading=loading,
                                    losses=losses,
-                                   Pfp_vsc=np.zeros(nc.nvsc, dtype=float),
-                                   Pfn_vsc=np.zeros(nc.nvsc, dtype=float),
-                                   St_vsc=np.zeros(nc.nvsc, dtype=complex),
-                                   If_vsc=np.zeros(nc.nvsc, dtype=float),
-                                   It_vsc=np.zeros(nc.nvsc, dtype=complex),
-                                   losses_vsc=np.zeros(nc.nvsc, dtype=float),
-                                   loading_vsc=np.zeros(nc.nvsc, dtype=float),
+                                   Pfp_vsc=np.zeros(nc.nconv, dtype=float),
+                                   Pfn_vsc=np.zeros(nc.nconv, dtype=float),
+                                   St_vsc=np.zeros(nc.nconv, dtype=complex),
+                                   If_vsc=np.zeros(nc.nconv, dtype=float),
+                                   It_vsc=np.zeros(nc.nconv, dtype=complex),
+                                   losses_vsc=np.zeros(nc.nconv, dtype=float),
+                                   loading_vsc=np.zeros(nc.nconv, dtype=float),
                                    Sf_hvdc=np.zeros(nc.nhvdc, dtype=complex),
                                    St_hvdc=np.zeros(nc.nhvdc, dtype=complex),
                                    losses_hvdc=np.zeros(nc.nhvdc, dtype=complex),

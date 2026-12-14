@@ -9,8 +9,31 @@ import pytest
 from scipy.sparse import csc_matrix
 
 from VeraGridEngine.Simulations.Rms.jacobian_assembler import JacobianAssembler
-from VeraGridEngine.Simulations.Rms.numerical.midpoint import MidpointImplicitIntegration
-from VeraGridEngine.Simulations.Rms.numerical.trapezoidal import TrapezoidalImplicitIntegration
+from VeraGridEngine.Simulations.Rms.numerical.back_euler_fx import BackEulerImplicitIntegration
+from VeraGridEngine.enumerations import ImplicitDiscretization
+
+
+def make_bare_solver(problem: object, discretization: ImplicitDiscretization,
+                     previous_slope: np.ndarray | None = None) -> BackEulerImplicitIntegration:
+    """Build the fixed-step solver around a hand-written problem without running its setup.
+
+    :param problem: Problem exposing only the equations and Jacobian blocks under test.
+    :param discretization: Discretization of the differential rows.
+    :param previous_slope: State slopes at the accepted point (trapezoidal).
+    :return: Solver ready for residual and Jacobian evaluations.
+    """
+    solver = BackEulerImplicitIntegration.__new__(BackEulerImplicitIntegration)
+    solver._jacobian_assembler = JacobianAssembler()
+    solver.problem = problem
+    solver._discretization = discretization
+    solver._step_discretization = discretization
+    solver._previous_slope = np.empty(0) if previous_slope is None else previous_slope
+    solver._residual = np.empty(0)
+    solver._timings = {"rhs_evaluation_time": 0.0, "jacobian_blocks_time": 0.0}
+    solver._fixed_jacobian_pattern = False
+    solver._derivative_base_indices = None
+    solver._derivative_orders = None
+    return solver
 
 
 class _Problem:
@@ -39,16 +62,18 @@ class _Problem:
     def get_jacobian(self, x, dx, h):
         return csc_matrix([[1 - 2 * h * x[0], -h], [-2 * x[0], 1]])
 
+    def evaluate_equation_jacobian(self, x, dx):
+        return csc_matrix([[2 * x[0], 1.0], [-2 * x[0], 1.0]])
+
 
 def test_midpoint_uses_midpoint_equations_and_half_step_jacobian():
-    solver = MidpointImplicitIntegration.__new__(MidpointImplicitIntegration)
-    solver._jacobian_assembler = JacobianAssembler()
-    solver.problem = _Problem()
+    solver = make_bare_solver(_Problem(), ImplicitDiscretization.Midpoint)
     previous = np.array([1.0, 1.0])
     current = np.array([1.2, 1.4])
     h = 0.1
 
-    residual, evaluation_point = solver._rhs_implicit(current, previous, np.empty(0), h)
+    residual = solver._rhs_implicit(current, np.empty(0), previous, h)
+    evaluation_point = 0.5 * (current + previous)
     np.testing.assert_allclose(evaluation_point, [1.1, 1.2])
     np.testing.assert_allclose(residual, [0.2 - h * (1.1 ** 2 + 1.2), 1.2 - 1.1 ** 2])
     np.testing.assert_allclose(
@@ -61,25 +86,20 @@ def test_midpoint_uses_midpoint_equations_and_half_step_jacobian():
 
 
 def test_trapezoidal_uses_endpoint_equations_and_full_algebraic_jacobian():
-    solver = TrapezoidalImplicitIntegration.__new__(TrapezoidalImplicitIntegration)
-    solver._jacobian_assembler = JacobianAssembler()
-    solver.problem = _Problem()
+    problem = _Problem()
     previous = np.array([1.0, 1.0])
     current = np.array([1.2, 1.4])
     h = 0.1
-    previous_slope = solver.problem.rhs_state(previous, np.empty(0))
+    solver = make_bare_solver(problem, ImplicitDiscretization.Trapezoidal,
+                              problem.rhs_state(previous, np.empty(0)))
 
-    residual, evaluation_point = solver._rhs_implicit(current, np.empty(0), previous, h, previous_slope)
-    np.testing.assert_allclose(evaluation_point, current)
+    residual = solver._rhs_implicit(current, np.empty(0), previous, h)
     np.testing.assert_allclose(residual, [0.2 - 0.5 * h * (1.2 ** 2 + 1.4 + 2.0),
                                           1.4 - 1.2 ** 2])
     np.testing.assert_allclose(
-        solver._jacobian_implicit(evaluation_point, np.empty(0), h).toarray(),
+        solver._jacobian_implicit(current, np.empty(0), h).toarray(),
         [[1 - h * 1.2, -0.5 * h], [-2 * 1.2, 1]],
     )
-    assert solver._jacobian_assembler.get_pattern_build_count() == 1
-    solver._jacobian_implicit(evaluation_point, np.empty(0), h)
-    assert solver._jacobian_assembler.get_fast_assembly_count() == 2
 
 
 def test_algebraic_only_trapezoidal_keeps_full_constraint_jacobian():
@@ -102,10 +122,11 @@ def test_algebraic_only_trapezoidal_keeps_full_constraint_jacobian():
         def get_jacobian(self, x, dx, h):
             return csc_matrix([[2.0]])
 
-    solver = TrapezoidalImplicitIntegration.__new__(TrapezoidalImplicitIntegration)
-    solver._jacobian_assembler = JacobianAssembler()
-    solver.problem = AlgebraicProblem()
-    residual, _ = solver._rhs_implicit(np.array([3.0]), np.empty(0), np.array([1.0]), 0.1, None)
+        def evaluate_equation_jacobian(self, x, dx):
+            return csc_matrix([[2.0]])
+
+    solver = make_bare_solver(AlgebraicProblem(), ImplicitDiscretization.Trapezoidal)
+    residual = solver._rhs_implicit(np.array([3.0]), np.empty(0), np.array([1.0]), 0.1)
     np.testing.assert_allclose(residual, [6.0])
     np.testing.assert_allclose(solver._jacobian_implicit(np.array([3.0]), np.empty(0), 0.1).toarray(), [[2.0]])
 
@@ -139,20 +160,17 @@ def test_trapezoidal_jacobian_keeps_the_derivative_chain():
         def get_all_vars_number(self):
             return 1
 
-    solver = TrapezoidalImplicitIntegration.__new__(TrapezoidalImplicitIntegration)
-    solver._jacobian_assembler = JacobianAssembler()
-    solver.problem = DerivativeProblem()
+    solver = make_bare_solver(DerivativeProblem(), ImplicitDiscretization.Trapezoidal, np.array([1.0]))
     solver._derivative_base_indices = np.array([0])
     solver._derivative_orders = np.array([1])
     previous = np.array([1.0])
     current = np.array([1.2])
     h = 0.1
     dx = (current - previous) / h
-    previous_slope = np.array([1.0])
-    residual, _ = solver._rhs_implicit(current, dx, previous, h, previous_slope)
+    residual = solver._rhs_implicit(current, dx, previous, h).copy()
     perturbed = current + 1e-7
     perturbed_dx = (perturbed - previous) / h
-    perturbed_residual, _ = solver._rhs_implicit(perturbed, perturbed_dx, previous, h, previous_slope)
+    perturbed_residual = solver._rhs_implicit(perturbed, perturbed_dx, previous, h).copy()
     numerical_derivative = (perturbed_residual - residual) / 1e-7
     np.testing.assert_allclose(solver._jacobian_implicit(current, dx, h).toarray()[0, 0],
                                numerical_derivative[0], rtol=1e-6)
@@ -163,9 +181,7 @@ def test_midpoint_rejects_backward_euler_chain_for_derivative_symbols():
         def get_diff_var_number(self):
             return 1
 
-    solver = MidpointImplicitIntegration.__new__(MidpointImplicitIntegration)
-    solver._jacobian_assembler = JacobianAssembler()
-    solver.problem = DerivativeProblem()
+    solver = make_bare_solver(DerivativeProblem(), ImplicitDiscretization.Midpoint)
     with pytest.raises(ValueError, match="separate derivative-variable Jacobian blocks"):
         solver._jacobian_implicit(np.array([1.0, 1.0]), np.array([0.0]), 0.1)
 

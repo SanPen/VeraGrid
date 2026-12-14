@@ -207,7 +207,7 @@ def _build_rms_driver(sparse_solver: SparseSolver = SparseSolver.SuperLU,
     grid.add_rms_events_group(events_group)
     grid.add_rms_event(RmsEvent(device=load, parameter=pl0_var, time=0.1, value=-0.098, group=events_group))
 
-    pf_results = vg.power_flow(grid=grid, options=_build_snapshot_pf_options())
+    pf_results = vg.power_flow(grid=grid, scn_idx=0, options=_build_snapshot_pf_options())
 
     driver: RmsSimulationDriver = RmsSimulationDriver(
         grid=grid,

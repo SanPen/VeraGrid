@@ -193,7 +193,9 @@ def build_case(fault_r: float = 0.15, kqv: float = 2.0,
                                value=1.0 / fault_r, group=group,
                                force_step_alignment=True))
     options = RmsOptions(time_step=time_step, simulation_time=end_time,
-                         tolerance=1e-9, max_iter=40, verbose=0)
+                         tolerance=1e-9, max_iter=40, verbose=0,
+                         # The fault drives voltages toward zero; bound Newton so it stays off the zero-voltage root.
+                         limit_newton_correction=True)
     logger = vg.Logger()
     problem = RmsProblemDae(grid=grid, options=options, pf_results=pf, logger=logger)
     problem.set_events_group(group)
@@ -337,7 +339,8 @@ def run_case(fault_r=0.15, kqv=2.0, current_tau=0.02, time_step=0.001, end_time=
     problem.reset_boundary_update_state(0.0)
     solver = BackEulerImplicitIntegration(problem, t0=0.0, t_end=options.simulation_time,
                                          h=options.time_step, max_iter=options.max_iter,
-                                         tolerance=options.tolerance)
+                                         tolerance=options.tolerance,
+                                         limit_newton_correction=options.limit_newton_correction)
     start = perf_counter()
     times, trajectory, initialized, converged = solver.simulate()
     integration_seconds = perf_counter() - start

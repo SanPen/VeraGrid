@@ -6,16 +6,16 @@
   <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>🔎 Grid analysis &mdash; VeraGrid 7.0.0 documentation</title>
+  <title>🔎 Grid analysis &mdash; VeraGrid 7.0.3 documentation</title>
       <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=b86133f3" />
       <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=9edc463e" />
       <link rel="stylesheet" type="text/css" href="../_static/graphviz.css?v=4ae1632d" />
-      <link rel="stylesheet" type="text/css" href="../_static/style.css?v=ba3a54df" />
+      <link rel="stylesheet" type="text/css" href="../_static/style.css?v=551622eb" />
 
   
       <script src="../_static/jquery.js?v=5d32c60e"></script>
       <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
-      <script src="../_static/documentation_options.js?v=efe5be6f"></script>
+      <script src="../_static/documentation_options.js?v=d81d3405"></script>
       <script src="../_static/doctools.js?v=fd6eb6e6"></script>
       <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../_static/js/theme.js"></script>
@@ -35,6 +35,7 @@
           
           <a href="../index.html" class="icon icon-home">
             VeraGrid
+              <img src="../_static/veragrid-logo.svg" class="logo" alt="Logo"/>
           </a>
 <div role="search">
   <form id="rtd-search-form" class="wy-form" action="../search.html" method="get">
@@ -211,7 +212,7 @@ safe auto-fixes, and sigma stability information in one place.</p>
 <p>From the <strong>Scripting</strong> tab or a standalone <code class="docutils literal notranslate"><span class="pre">VeraGridEngine</span></code> script, you can inspect input summaries and run sigma stability checks programmatically:</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">VeraGridEngine</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">vg</span>
 
-<span class="n">grid</span> <span class="o">=</span> <span class="n">vg</span><span class="o">.</span><span class="n">open_file</span><span class="p">(</span><span class="s2">"path/to/grid.veragrid"</span><span class="p">)</span>
+<span class="n">grid</span> <span class="o">=</span> <span class="n">vg</span><span class="o">.</span><span class="n">open_file</span><span class="p">(</span><span class="s2">&quot;path/to/grid.veragrid&quot;</span><span class="p">)</span>
 
 <span class="c1"># 1. Inspect input data summary tables (e.g., LoadPower)</span>
 <span class="n">inputs_driver</span> <span class="o">=</span> <span class="n">vg</span><span class="o">.</span><span class="n">InputsAnalysisDriver</span><span class="p">(</span><span class="n">grid</span><span class="o">=</span><span class="n">grid</span><span class="p">)</span>
@@ -222,7 +223,7 @@ safe auto-fixes, and sigma stability information in one place.</p>
 <span class="n">sigma_driver</span> <span class="o">=</span> <span class="n">vg</span><span class="o">.</span><span class="n">SigmaAnalysisDriver</span><span class="p">(</span><span class="n">grid</span><span class="o">=</span><span class="n">grid</span><span class="p">,</span> <span class="n">options</span><span class="o">=</span><span class="n">vg</span><span class="o">.</span><span class="n">PowerFlowOptions</span><span class="p">())</span>
 <span class="n">sigma_driver</span><span class="o">.</span><span class="n">run</span><span class="p">()</span>
 <span class="n">sigma_res</span> <span class="o">=</span> <span class="n">sigma_driver</span><span class="o">.</span><span class="n">results</span>
-<span class="nb">print</span><span class="p">(</span><span class="s2">"Sigma converged:"</span><span class="p">,</span> <span class="n">sigma_res</span><span class="o">.</span><span class="n">converged</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Sigma converged:&quot;</span><span class="p">,</span> <span class="n">sigma_res</span><span class="o">.</span><span class="n">converged</span><span class="p">)</span>
 </pre></div>
 </div>
 </section>

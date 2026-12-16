@@ -6,16 +6,16 @@
   <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>🎲 Stochastic power flow &mdash; VeraGrid 7.0.0 documentation</title>
+  <title>🎲 Stochastic power flow &mdash; VeraGrid 7.0.3 documentation</title>
       <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=b86133f3" />
       <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=9edc463e" />
       <link rel="stylesheet" type="text/css" href="../_static/graphviz.css?v=4ae1632d" />
-      <link rel="stylesheet" type="text/css" href="../_static/style.css?v=ba3a54df" />
+      <link rel="stylesheet" type="text/css" href="../_static/style.css?v=551622eb" />
 
   
       <script src="../_static/jquery.js?v=5d32c60e"></script>
       <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
-      <script src="../_static/documentation_options.js?v=efe5be6f"></script>
+      <script src="../_static/documentation_options.js?v=d81d3405"></script>
       <script src="../_static/doctools.js?v=fd6eb6e6"></script>
       <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../_static/js/theme.js"></script>
@@ -35,6 +35,7 @@
           
           <a href="../index.html" class="icon icon-home">
             VeraGrid
+              <img src="../_static/veragrid-logo.svg" class="logo" alt="Logo"/>
           </a>
 <div role="search">
   <form id="rtd-search-form" class="wy-form" action="../search.html" method="get">
@@ -54,6 +55,8 @@
 <li class="toctree-l1"><a class="reference internal" href="device_relationships.html">🌟 Device Relationship Graph</a></li>
 <li class="toctree-l1"><a class="reference internal" href="model_debugging.html">🪲 Model debugging</a></li>
 <li class="toctree-l1"><a class="reference internal" href="file_operations.html">💾 File loading and saving</a></li>
+<li class="toctree-l1"><a class="reference internal" href="import.html">Importing data</a></li>
+<li class="toctree-l1"><a class="reference internal" href="export.html">Exporting data</a></li>
 <li class="toctree-l1"><a class="reference internal" href="topology.html">🌵 Topology</a></li>
 <li class="toctree-l1"><a class="reference internal" href="clustering.html">🎳 Clustering</a></li>
 <li class="toctree-l1"><a class="reference internal" href="grid_reduction.html">👾 Grid Reduction</a></li>
@@ -67,6 +70,7 @@
 <li class="toctree-l1"><a class="reference internal" href="protection_coordination.html">🛡️ Protection Coordination</a></li>
 <li class="toctree-l1"><a class="reference internal" href="protection_sequence.html">⚡ Protection Operation Sequences</a></li>
 <li class="toctree-l1 current"><a class="current reference internal" href="#">🎲 Stochastic power flow</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="#settings">Settings</a></li>
 <li class="toctree-l2"><a class="reference internal" href="#zero-to-hero-guide-stochastic-power-flow">0. Zero-to-Hero Guide: Stochastic Power Flow</a><ul>
 <li class="toctree-l3"><a class="reference internal" href="#academic-physical-foundations">0.1 Academic &amp; Physical Foundations</a><ul>
 <li class="toctree-l4"><a class="reference internal" href="#level-1-intuition-why-deterministic-snapshots-miss-tail-risk">Level 1 — Intuition &amp; Why Deterministic Snapshots Miss Tail Risk</a></li>
@@ -151,11 +155,17 @@
              
   <section class="tex2jax_ignore mathjax_ignore" id="stochastic-power-flow">
 <h1>🎲 Stochastic power flow<a class="headerlink" href="#stochastic-power-flow" title="Link to this heading"></a></h1>
+<section id="settings">
+<h2>Settings<a class="headerlink" href="#settings" title="Link to this heading"></a></h2>
+<p>Open <strong>Settings</strong> and select the corresponding page:</p>
+<p><strong>Stochastic PF</strong></p>
+<p><img alt="Stochastic PF settings" src="../_images/vg-setting-stochastic-pf.png" /></p>
 <p>The stochastic power flow in VeraGrid evaluates the network under many sampled operating points instead of solving only
 one deterministic case. Its purpose is to estimate how uncertainty in injections propagates to voltages, branch flows,
 loading, and losses.</p>
 <p>Rather than asking “what happens for one dispatch and one load level?”, this study asks “what is the distribution of
 results over many plausible operating points?”.</p>
+</section>
 <hr class="docutils" />
 <section id="zero-to-hero-guide-stochastic-power-flow">
 <h2>0. Zero-to-Hero Guide: Stochastic Power Flow<a class="headerlink" href="#zero-to-hero-guide-stochastic-power-flow" title="Link to this heading"></a></h2>
@@ -225,7 +235,7 @@ results over many plausible operating points?”.</p>
 <ol class="arabic simple">
 <li><p><strong>Load Your Grid</strong>: Open a <code class="docutils literal notranslate"><span class="pre">.veragrid</span></code> model that contains populated time-series profiles (<code class="docutils literal notranslate"><span class="pre">grid.time_profile</span></code>).</p></li>
 <li><p><strong>Verify Deterministic Base Case</strong>: Run a standard power flow first to confirm the base network converges cleanly.</p></li>
-<li><p><strong>Configure Stochastic Settings</strong>: Open the <strong>Stochastic Power Flow</strong> settings panel (<code class="docutils literal notranslate"><span class="pre">settings-ml.png</span></code>):</p>
+<li><p><strong>Configure Stochastic Settings</strong>: Open the <strong>Stochastic Power Flow</strong> settings panel (<strong>Settings → Stochastic PF</strong>):</p>
 <ul class="simple">
 <li><p>Choose the <strong>Sampling Mode</strong>: <strong>Monte Carlo</strong> (pure random sampling) or <strong>Latin Hypercube</strong> (stratified coverage for smaller sample budgets).</p></li>
 <li><p>Set <code class="docutils literal notranslate"><span class="pre">sampling_points</span></code> (maximum number of sampled operating points, e.g., <code class="docutils literal notranslate"><span class="pre">1000</span></code> for Latin Hypercube screening or <code class="docutils literal notranslate"><span class="pre">5000+</span></code> for tail-risk Monte Carlo).</p></li>
@@ -248,7 +258,7 @@ results over many plausible operating points?”.</p>
 <span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.enumerations</span><span class="w"> </span><span class="kn">import</span> <span class="n">ResultTypes</span>
 
 <span class="c1"># 1. Load a MultiCircuit with time-series profiles</span>
-<span class="n">grid</span> <span class="o">=</span> <span class="n">vg</span><span class="o">.</span><span class="n">open_file</span><span class="p">(</span><span class="s2">"my_grid.veragrid"</span><span class="p">)</span>
+<span class="n">grid</span> <span class="o">=</span> <span class="n">vg</span><span class="o">.</span><span class="n">open_file</span><span class="p">(</span><span class="s2">&quot;my_grid.veragrid&quot;</span><span class="p">)</span>
 
 <span class="c1"># 2. Configure and run Latin Hypercube stochastic power flow</span>
 <span class="n">drv</span> <span class="o">=</span> <span class="n">StochasticPowerFlowDriver</span><span class="p">(</span>
@@ -263,10 +273,10 @@ results over many plausible operating points?”.</p>
 
 <span class="c1"># 3. Screen overloaded branches probabilistically and inspect CDFs</span>
 <span class="n">results</span> <span class="o">=</span> <span class="n">drv</span><span class="o">.</span><span class="n">results</span>
-<span class="nb">print</span><span class="p">(</span><span class="s2">"Computed samples:"</span><span class="p">,</span> <span class="n">results</span><span class="o">.</span><span class="n">points_number</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Computed samples:&quot;</span><span class="p">,</span> <span class="n">results</span><span class="o">.</span><span class="n">points_number</span><span class="p">)</span>
 <span class="n">idx</span><span class="p">,</span> <span class="n">val</span><span class="p">,</span> <span class="n">prob</span><span class="p">,</span> <span class="n">loading</span> <span class="o">=</span> <span class="n">results</span><span class="o">.</span><span class="n">get_index_loading_cdf</span><span class="p">(</span><span class="n">max_val</span><span class="o">=</span><span class="mf">1.0</span><span class="p">)</span>
-<span class="nb">print</span><span class="p">(</span><span class="s2">"Candidate overloaded branch indices:"</span><span class="p">,</span> <span class="n">idx</span><span class="p">)</span>
-<span class="nb">print</span><span class="p">(</span><span class="s2">"Exceedance probabilities:"</span><span class="p">,</span> <span class="n">prob</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Candidate overloaded branch indices:&quot;</span><span class="p">,</span> <span class="n">idx</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Exceedance probabilities:&quot;</span><span class="p">,</span> <span class="n">prob</span><span class="p">)</span>
 
 <span class="n">cdf_table</span> <span class="o">=</span> <span class="n">results</span><span class="o">.</span><span class="n">mdl</span><span class="p">(</span><span class="n">ResultTypes</span><span class="o">.</span><span class="n">BranchLoadingCDF</span><span class="p">)</span>
 <span class="n">voltage_std_table</span> <span class="o">=</span> <span class="n">results</span><span class="o">.</span><span class="n">mdl</span><span class="p">(</span><span class="n">ResultTypes</span><span class="o">.</span><span class="n">BusVoltageStd</span><span class="p">)</span>
@@ -385,7 +395,6 @@ stratified sampling designed to cover the input space more evenly with fewer sam
 <li><p><code class="docutils literal notranslate"><span class="pre">StochasticPowerFlowType.MonteCarlo</span></code></p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">StochasticPowerFlowType.LatinHypercube</span></code></p></li>
 </ul>
-<p><img alt="" src="../_images/settings-ml.png" /></p>
 <p>In general:</p>
 <ul class="simple">
 <li><p>use <strong>Monte Carlo</strong> when you want a straightforward random simulation</p></li>
@@ -508,7 +517,7 @@ estimates voltages for a new injection vector using a regression model trained o
     <span class="n">StochasticPowerFlowType</span><span class="p">,</span>
 <span class="p">)</span>
 
-<span class="n">grid</span> <span class="o">=</span> <span class="n">vg</span><span class="o">.</span><span class="n">open_file</span><span class="p">(</span><span class="s2">"my_grid.veragrid"</span><span class="p">)</span>
+<span class="n">grid</span> <span class="o">=</span> <span class="n">vg</span><span class="o">.</span><span class="n">open_file</span><span class="p">(</span><span class="s2">&quot;my_grid.veragrid&quot;</span><span class="p">)</span>
 
 <span class="n">drv</span> <span class="o">=</span> <span class="n">StochasticPowerFlowDriver</span><span class="p">(</span>
     <span class="n">grid</span><span class="o">=</span><span class="n">grid</span><span class="p">,</span>
@@ -520,9 +529,9 @@ estimates voltages for a new injection vector using a regression model trained o
 
 <span class="n">results</span> <span class="o">=</span> <span class="n">drv</span><span class="o">.</span><span class="n">results</span>
 
-<span class="nb">print</span><span class="p">(</span><span class="s2">"Average bus voltage magnitudes:"</span><span class="p">,</span> <span class="n">results</span><span class="o">.</span><span class="n">voltage</span><span class="p">)</span>
-<span class="nb">print</span><span class="p">(</span><span class="s2">"Average branch loading:"</span><span class="p">,</span> <span class="n">results</span><span class="o">.</span><span class="n">loading</span><span class="p">)</span>
-<span class="nb">print</span><span class="p">(</span><span class="s2">"Average branch losses:"</span><span class="p">,</span> <span class="n">results</span><span class="o">.</span><span class="n">losses</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Average bus voltage magnitudes:&quot;</span><span class="p">,</span> <span class="n">results</span><span class="o">.</span><span class="n">voltage</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Average branch loading:&quot;</span><span class="p">,</span> <span class="n">results</span><span class="o">.</span><span class="n">loading</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Average branch losses:&quot;</span><span class="p">,</span> <span class="n">results</span><span class="o">.</span><span class="n">losses</span><span class="p">)</span>
 </pre></div>
 </div>
 <p>Using plain Monte Carlo sampling:</p>
@@ -533,7 +542,7 @@ estimates voltages for a new injection vector using a regression model trained o
     <span class="n">StochasticPowerFlowType</span><span class="p">,</span>
 <span class="p">)</span>
 
-<span class="n">grid</span> <span class="o">=</span> <span class="n">vg</span><span class="o">.</span><span class="n">open_file</span><span class="p">(</span><span class="s2">"my_grid.veragrid"</span><span class="p">)</span>
+<span class="n">grid</span> <span class="o">=</span> <span class="n">vg</span><span class="o">.</span><span class="n">open_file</span><span class="p">(</span><span class="s2">&quot;my_grid.veragrid&quot;</span><span class="p">)</span>
 
 <span class="n">drv</span> <span class="o">=</span> <span class="n">StochasticPowerFlowDriver</span><span class="p">(</span>
     <span class="n">grid</span><span class="o">=</span><span class="n">grid</span><span class="p">,</span>
@@ -544,8 +553,8 @@ estimates voltages for a new injection vector using a regression model trained o
 <span class="p">)</span>
 <span class="n">drv</span><span class="o">.</span><span class="n">run</span><span class="p">()</span>
 
-<span class="nb">print</span><span class="p">(</span><span class="s2">"Computed samples:"</span><span class="p">,</span> <span class="n">drv</span><span class="o">.</span><span class="n">results</span><span class="o">.</span><span class="n">points_number</span><span class="p">)</span>
-<span class="nb">print</span><span class="p">(</span><span class="s2">"Error series length:"</span><span class="p">,</span> <span class="nb">len</span><span class="p">(</span><span class="n">drv</span><span class="o">.</span><span class="n">results</span><span class="o">.</span><span class="n">error_series</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Computed samples:&quot;</span><span class="p">,</span> <span class="n">drv</span><span class="o">.</span><span class="n">results</span><span class="o">.</span><span class="n">points_number</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Error series length:&quot;</span><span class="p">,</span> <span class="nb">len</span><span class="p">(</span><span class="n">drv</span><span class="o">.</span><span class="n">results</span><span class="o">.</span><span class="n">error_series</span><span class="p">))</span>
 </pre></div>
 </div>
 <p>Getting a result table:</p>
@@ -558,8 +567,8 @@ estimates voltages for a new injection vector using a regression model trained o
 <p>Finding overloaded branches probabilistically:</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">idx</span><span class="p">,</span> <span class="n">val</span><span class="p">,</span> <span class="n">prob</span><span class="p">,</span> <span class="n">loading</span> <span class="o">=</span> <span class="n">results</span><span class="o">.</span><span class="n">get_index_loading_cdf</span><span class="p">(</span><span class="n">max_val</span><span class="o">=</span><span class="mf">1.0</span><span class="p">)</span>
 
-<span class="nb">print</span><span class="p">(</span><span class="s2">"Candidate branch indices:"</span><span class="p">,</span> <span class="n">idx</span><span class="p">)</span>
-<span class="nb">print</span><span class="p">(</span><span class="s2">"Overload probabilities:"</span><span class="p">,</span> <span class="n">prob</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Candidate branch indices:&quot;</span><span class="p">,</span> <span class="n">idx</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Overload probabilities:&quot;</span><span class="p">,</span> <span class="n">prob</span><span class="p">)</span>
 </pre></div>
 </div>
 <p>The main constructor arguments are:</p>

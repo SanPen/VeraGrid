@@ -6,16 +6,16 @@
   <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>VeraGridEngine.Simulations.ShortCircuitStudies.NumericalMethods package &mdash; VeraGrid 7.0.0 documentation</title>
+  <title>VeraGridEngine.Simulations.ShortCircuitStudies.NumericalMethods package &mdash; VeraGrid 7.0.3 documentation</title>
       <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=b86133f3" />
       <link rel="stylesheet" type="text/css" href="../../../_static/css/theme.css?v=9edc463e" />
       <link rel="stylesheet" type="text/css" href="../../../_static/graphviz.css?v=4ae1632d" />
-      <link rel="stylesheet" type="text/css" href="../../../_static/style.css?v=ba3a54df" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/style.css?v=551622eb" />
 
   
       <script src="../../../_static/jquery.js?v=5d32c60e"></script>
       <script src="../../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
-      <script src="../../../_static/documentation_options.js?v=efe5be6f"></script>
+      <script src="../../../_static/documentation_options.js?v=d81d3405"></script>
       <script src="../../../_static/doctools.js?v=fd6eb6e6"></script>
       <script src="../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../../_static/js/theme.js"></script>
@@ -35,6 +35,7 @@
           
           <a href="../../../index.html" class="icon icon-home">
             VeraGrid
+              <img src="../../../_static/veragrid-logo.svg" class="logo" alt="Logo"/>
           </a>
 <div role="search">
   <form id="rtd-search-form" class="wy-form" action="../../../search.html" method="get">
@@ -59,6 +60,7 @@
 <li class="toctree-l1"><a class="reference internal" href="../../../md_source/grid_reduction.html">👾 Grid Reduction</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../md_source/procedural_grid.html">🕸️ Procedural Grid Expansion</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../md_source/power_flow.html">🔥 Power flow</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/harmonics.html">🌊 Three-phase harmonics</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../md_source/linear_analysis.html">📏 Linear analysis</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../md_source/optimal_power_flow.html">🏁 Optimal power flow</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../md_source/sddp.html">💧🔋 Stochastic Dual Dynamic Programming (SDDP)</a></li>
@@ -101,7 +103,6 @@
 <li class="toctree-l3"><a class="reference internal" href="VeraGridEngine.html#module-VeraGridEngine.basic_structures">VeraGridEngine.basic_structures module</a></li>
 <li class="toctree-l3"><a class="reference internal" href="VeraGridEngine.html#module-VeraGridEngine.data_logger">VeraGridEngine.data_logger module</a></li>
 <li class="toctree-l3"><a class="reference internal" href="VeraGridEngine.html#module-VeraGridEngine.enumerations">VeraGridEngine.enumerations module</a></li>
-<li class="toctree-l3"><a class="reference internal" href="VeraGridEngine.html#veragridengine-setup-module">VeraGridEngine.setup module</a></li>
 <li class="toctree-l3"><a class="reference internal" href="VeraGridEngine.html#module-VeraGridEngine">Module contents</a></li>
 </ul>
 </li>
@@ -144,6 +145,24 @@
 </section>
 <section id="module-VeraGridEngine.Simulations.ShortCircuitStudies.NumericalMethods.short_circuit_3p">
 <span id="veragridengine-simulations-shortcircuitstudies-numericalmethods-short-circuit-3p-module"></span><h2>VeraGridEngine.Simulations.ShortCircuitStudies.NumericalMethods.short_circuit_3p module<a class="headerlink" href="#module-VeraGridEngine.Simulations.ShortCircuitStudies.NumericalMethods.short_circuit_3p" title="Link to this heading"></a></h2>
+<dl class="py function">
+<dt class="sig sig-object py" id="VeraGridEngine.Simulations.ShortCircuitStudies.NumericalMethods.short_circuit_3p.delta_load_linear_admittance">
+<span class="sig-prename descclassname"><span class="pre">VeraGridEngine.Simulations.ShortCircuitStudies.NumericalMethods.short_circuit_3p.</span></span><span class="sig-name descname"><span class="pre">delta_load_linear_admittance</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">nc</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="VeraGridEngine.DataStructures.html#VeraGridEngine.DataStructures.numerical_circuit.NumericalCircuit" title="VeraGridEngine.DataStructures.numerical_circuit.NumericalCircuit"><span class="pre">NumericalCircuit</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">voltage</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">NDArray</span><span class="p"><span class="pre">[</span></span><span class="pre">complex128</span><span class="p"><span class="pre">]</span></span></span></em>, <em class="sig-param"><span class="n"><span class="pre">lookup</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">NDArray</span><span class="p"><span class="pre">[</span></span><span class="pre">int64</span><span class="p"><span class="pre">]</span></span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">csc_matrix</span></span></span><a class="reference internal" href="../../../_modules/VeraGridEngine/Simulations/ShortCircuitStudies/NumericalMethods/short_circuit_3p.html#delta_load_linear_admittance"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#VeraGridEngine.Simulations.ShortCircuitStudies.NumericalMethods.short_circuit_3p.delta_load_linear_admittance" title="Link to this definition"></a></dt>
+<dd><p>Linearize delta load branches without creating artificial ground paths.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>nc</strong> – Compiled circuit.</p></li>
+<li><p><strong>voltage</strong> – Retained prefault phase voltages.</p></li>
+<li><p><strong>lookup</strong> – Full NABC to retained conductor lookup.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>Negative injection-admittance matrix on the system base.</p>
+</dd>
+</dl>
+</dd></dl>
+
 <dl class="py function">
 <dt class="sig sig-object py" id="VeraGridEngine.Simulations.ShortCircuitStudies.NumericalMethods.short_circuit_3p.maximum_initial_shortcircuit_current">
 <span class="sig-prename descclassname"><span class="pre">VeraGridEngine.Simulations.ShortCircuitStudies.NumericalMethods.short_circuit_3p.</span></span><span class="sig-name descname"><span class="pre">maximum_initial_shortcircuit_current</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">nc</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="VeraGridEngine.DataStructures.html#VeraGridEngine.DataStructures.numerical_circuit.NumericalCircuit" title="VeraGridEngine.DataStructures.numerical_circuit.NumericalCircuit"><span class="pre">NumericalCircuit</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">Zf</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">complex</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">faulted_bus</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../../_modules/VeraGridEngine/Simulations/ShortCircuitStudies/NumericalMethods/short_circuit_3p.html#maximum_initial_shortcircuit_current"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#VeraGridEngine.Simulations.ShortCircuitStudies.NumericalMethods.short_circuit_3p.maximum_initial_shortcircuit_current" title="Link to this definition"></a></dt>
@@ -279,6 +298,57 @@ generator is ideal (r1 and x1 approach 0)</p>
 </dd></dl>
 
 <dl class="py function">
+<dt class="sig sig-object py" id="VeraGridEngine.Simulations.ShortCircuitStudies.NumericalMethods.short_circuit_sequences.compute_negative_sequence_admittances">
+<span class="sig-prename descclassname"><span class="pre">VeraGridEngine.Simulations.ShortCircuitStudies.NumericalMethods.short_circuit_sequences.</span></span><span class="sig-name descname"><span class="pre">compute_negative_sequence_admittances</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">nc</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="VeraGridEngine.DataStructures.html#VeraGridEngine.DataStructures.numerical_circuit.NumericalCircuit" title="VeraGridEngine.DataStructures.numerical_circuit.NumericalCircuit"><span class="pre">NumericalCircuit</span></a></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="VeraGridEngine.Topology.html#VeraGridEngine.Topology.admittance_matrices.AdmittanceMatrices" title="VeraGridEngine.Topology.admittance_matrices.AdmittanceMatrices"><span class="pre">AdmittanceMatrices</span></a></span></span><a class="reference internal" href="../../../_modules/VeraGridEngine/Simulations/ShortCircuitStudies/NumericalMethods/short_circuit_sequences.html#compute_negative_sequence_admittances"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#VeraGridEngine.Simulations.ShortCircuitStudies.NumericalMethods.short_circuit_sequences.compute_negative_sequence_admittances" title="Link to this definition"></a></dt>
+<dd><p>Build the negative-sequence admittance matrices of one numerical circuit.</p>
+<p>Branches use their R2/X2/G2/B2; the bus shunts are the negative-sequence
+admittances of generators, batteries and synchronous compensators.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>nc</strong> – Numerical circuit (normally one island).</p>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>Negative-sequence admittance matrices.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="VeraGridEngine.Simulations.ShortCircuitStudies.NumericalMethods.short_circuit_sequences.compute_rms_negative_sequence_ybus">
+<span class="sig-prename descclassname"><span class="pre">VeraGridEngine.Simulations.ShortCircuitStudies.NumericalMethods.short_circuit_sequences.</span></span><span class="sig-name descname"><span class="pre">compute_rms_negative_sequence_ybus</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">nc</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="VeraGridEngine.DataStructures.html#VeraGridEngine.DataStructures.numerical_circuit.NumericalCircuit" title="VeraGridEngine.DataStructures.numerical_circuit.NumericalCircuit"><span class="pre">NumericalCircuit</span></a></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">csc_matrix</span></span></span><a class="reference internal" href="../../../_modules/VeraGridEngine/Simulations/ShortCircuitStudies/NumericalMethods/short_circuit_sequences.html#compute_rms_negative_sequence_ybus"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#VeraGridEngine.Simulations.ShortCircuitStudies.NumericalMethods.short_circuit_sequences.compute_rms_negative_sequence_ybus" title="Link to this definition"></a></dt>
+<dd><p>Negative-sequence admittance matrix seen by an RMS fault (PowerFactory convention).</p>
+<p>On top of compute_negative_sequence_admittances, shunt devices keep their
+admittance and loads become constant impedances at nominal voltage, which
+is how PowerFactory’s unbalanced RMS simulation represents them in the
+negative sequence.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>nc</strong> – Numerical circuit (normally one island).</p>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>Negative-sequence bus admittance matrix (p.u.).</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="VeraGridEngine.Simulations.ShortCircuitStudies.NumericalMethods.short_circuit_sequences.compute_zero_sequence_admittances">
+<span class="sig-prename descclassname"><span class="pre">VeraGridEngine.Simulations.ShortCircuitStudies.NumericalMethods.short_circuit_sequences.</span></span><span class="sig-name descname"><span class="pre">compute_zero_sequence_admittances</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">nc</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="VeraGridEngine.DataStructures.html#VeraGridEngine.DataStructures.numerical_circuit.NumericalCircuit" title="VeraGridEngine.DataStructures.numerical_circuit.NumericalCircuit"><span class="pre">NumericalCircuit</span></a></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="VeraGridEngine.Topology.html#VeraGridEngine.Topology.admittance_matrices.AdmittanceMatrices" title="VeraGridEngine.Topology.admittance_matrices.AdmittanceMatrices"><span class="pre">AdmittanceMatrices</span></a></span></span><a class="reference internal" href="../../../_modules/VeraGridEngine/Simulations/ShortCircuitStudies/NumericalMethods/short_circuit_sequences.html#compute_zero_sequence_admittances"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#VeraGridEngine.Simulations.ShortCircuitStudies.NumericalMethods.short_circuit_sequences.compute_zero_sequence_admittances" title="Link to this definition"></a></dt>
+<dd><p>Build the zero-sequence admittance matrices of one numerical circuit.</p>
+<p>Branches use their R0/X0/G0/B0 and winding connections; the bus shunts are
+the zero-sequence admittances of generators, batteries and synchronous
+compensators.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>nc</strong> – Numerical circuit (normally one island).</p>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>Zero-sequence admittance matrices.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
 <dt class="sig sig-object py" id="VeraGridEngine.Simulations.ShortCircuitStudies.NumericalMethods.short_circuit_sequences.compute_zero_sequence_series_admittances">
 <span class="sig-prename descclassname"><span class="pre">VeraGridEngine.Simulations.ShortCircuitStudies.NumericalMethods.short_circuit_sequences.</span></span><span class="sig-name descname"><span class="pre">compute_zero_sequence_series_admittances</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">ys</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">NDArray</span><span class="p"><span class="pre">[</span></span><span class="pre">complex128</span><span class="p"><span class="pre">]</span></span></span></em>, <em class="sig-param"><span class="n"><span class="pre">conn_f</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">NDArray</span><span class="p"><span class="pre">[</span></span><span class="pre">int64</span><span class="p"><span class="pre">]</span></span></span></em>, <em class="sig-param"><span class="n"><span class="pre">conn_t</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">NDArray</span><span class="p"><span class="pre">[</span></span><span class="pre">int64</span><span class="p"><span class="pre">]</span></span></span></em>, <em class="sig-param"><span class="n"><span class="pre">neutral_star</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">floating_star</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">grounded_star</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">delta</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">neutral_zigzag</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">floating_zigzag</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">grounded_zigzag</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">tuple</span><span class="p"><span class="pre">[</span></span><span class="pre">NDArray</span><span class="p"><span class="pre">[</span></span><span class="pre">complex128</span><span class="p"><span class="pre">]</span></span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">NDArray</span><span class="p"><span class="pre">[</span></span><span class="pre">complex128</span><span class="p"><span class="pre">]</span></span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">NDArray</span><span class="p"><span class="pre">[</span></span><span class="pre">complex128</span><span class="p"><span class="pre">]</span></span><span class="p"><span class="pre">]</span></span></span></span><a class="reference internal" href="../../../_modules/VeraGridEngine/Simulations/ShortCircuitStudies/NumericalMethods/short_circuit_sequences.html#compute_zero_sequence_series_admittances"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#VeraGridEngine.Simulations.ShortCircuitStudies.NumericalMethods.short_circuit_sequences.compute_zero_sequence_series_admittances" title="Link to this definition"></a></dt>
 <dd><p>Build the terminal and mutual zero-sequence series admittances.</p>
@@ -299,6 +369,67 @@ generator is ideal (r1 and x1 approach 0)</p>
 </dd>
 <dt class="field-even">Returns<span class="colon">:</span></dt>
 <dd class="field-even"><p>From self, to self, and mutual zero-sequence series admittances.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="VeraGridEngine.Simulations.ShortCircuitStudies.NumericalMethods.short_circuit_sequences.get_converter_ac_buses">
+<span class="sig-prename descclassname"><span class="pre">VeraGridEngine.Simulations.ShortCircuitStudies.NumericalMethods.short_circuit_sequences.</span></span><span class="sig-name descname"><span class="pre">get_converter_ac_buses</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">nc</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="VeraGridEngine.DataStructures.html#VeraGridEngine.DataStructures.numerical_circuit.NumericalCircuit" title="VeraGridEngine.DataStructures.numerical_circuit.NumericalCircuit"><span class="pre">NumericalCircuit</span></a></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">NDArray</span><span class="p"><span class="pre">[</span></span><span class="pre">bool</span><span class="p"><span class="pre">]</span></span></span></span><a class="reference internal" href="../../../_modules/VeraGridEngine/Simulations/ShortCircuitStudies/NumericalMethods/short_circuit_sequences.html#get_converter_ac_buses"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#VeraGridEngine.Simulations.ShortCircuitStudies.NumericalMethods.short_circuit_sequences.get_converter_ac_buses" title="Link to this definition"></a></dt>
+<dd><p>Mark the AC terminals of active converters.</p>
+<p>A voltage-source converter behaves as a balanced voltage source: its AC
+terminal has no negative-sequence voltage (PowerFactory shows exactly zero
+there during an unbalanced fault).</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>nc</strong> – Numerical circuit (normally one island).</p>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>Per-bus mask of converter AC terminals.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="VeraGridEngine.Simulations.ShortCircuitStudies.NumericalMethods.short_circuit_sequences.get_driving_point_impedance">
+<span class="sig-prename descclassname"><span class="pre">VeraGridEngine.Simulations.ShortCircuitStudies.NumericalMethods.short_circuit_sequences.</span></span><span class="sig-name descname"><span class="pre">get_driving_point_impedance</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">ybus</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">csc_matrix</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">bus_idx</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">zero_voltage</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">NDArray</span><span class="p"><span class="pre">[</span></span><span class="pre">bool</span><span class="p"><span class="pre">]</span></span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">complex</span></span></span><a class="reference internal" href="../../../_modules/VeraGridEngine/Simulations/ShortCircuitStudies/NumericalMethods/short_circuit_sequences.html#get_driving_point_impedance"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#VeraGridEngine.Simulations.ShortCircuitStudies.NumericalMethods.short_circuit_sequences.get_driving_point_impedance" title="Link to this definition"></a></dt>
+<dd><p>Diagonal entry of the impedance matrix (Thevenin impedance) at one bus.</p>
+<p>Buses held at zero voltage in this sequence (ideal sources) and buses
+without any admittance in it (for example DC buses, which no AC branch
+reaches) are removed from the system before solving.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>ybus</strong> – Sequence admittance matrix.</p></li>
+<li><p><strong>bus_idx</strong> – Bus whose driving-point impedance is wanted.</p></li>
+<li><p><strong>zero_voltage</strong> – Per-bus mask of buses whose voltage in this sequence is zero.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>Z[bus_idx, bus_idx] in p.u. (zero when the bus itself is held at zero).</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="VeraGridEngine.Simulations.ShortCircuitStudies.NumericalMethods.short_circuit_sequences.get_fault_equivalent_impedance">
+<span class="sig-prename descclassname"><span class="pre">VeraGridEngine.Simulations.ShortCircuitStudies.NumericalMethods.short_circuit_sequences.</span></span><span class="sig-name descname"><span class="pre">get_fault_equivalent_impedance</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">z0</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">complex</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">z2</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">complex</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">zf</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">complex</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">fault_type</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="VeraGridEngine.html#VeraGridEngine.enumerations.FaultType" title="VeraGridEngine.enumerations.FaultType"><span class="pre">FaultType</span></a></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">complex</span></span></span><a class="reference internal" href="../../../_modules/VeraGridEngine/Simulations/ShortCircuitStudies/NumericalMethods/short_circuit_sequences.html#get_fault_equivalent_impedance"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#VeraGridEngine.Simulations.ShortCircuitStudies.NumericalMethods.short_circuit_sequences.get_fault_equivalent_impedance" title="Link to this definition"></a></dt>
+<dd><p>Impedance that a fault presents to the positive-sequence network.</p>
+<p>With passive zero- and negative-sequence networks, the interconnection of
+the sequence networks at the fault bus reduces to this shunt impedance at
+that bus (phase b-c convention for LL and LLG, as in
+calc_short_circuit_seq_unbalanced).</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>z0</strong> – Zero-sequence driving-point impedance at the fault bus (p.u.).</p></li>
+<li><p><strong>z2</strong> – Negative-sequence driving-point impedance at the fault bus (p.u.).</p></li>
+<li><p><strong>zf</strong> – Fault impedance (p.u.).</p></li>
+<li><p><strong>fault_type</strong> – Fault type.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>Equivalent positive-sequence shunt impedance (p.u.).</p>
 </dd>
 </dl>
 </dd></dl>

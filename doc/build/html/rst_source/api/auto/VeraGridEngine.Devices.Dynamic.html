@@ -6,16 +6,16 @@
   <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>VeraGridEngine.Devices.Dynamic package &mdash; VeraGrid 7.0.0 documentation</title>
+  <title>VeraGridEngine.Devices.Dynamic package &mdash; VeraGrid 7.0.3 documentation</title>
       <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=b86133f3" />
       <link rel="stylesheet" type="text/css" href="../../../_static/css/theme.css?v=9edc463e" />
       <link rel="stylesheet" type="text/css" href="../../../_static/graphviz.css?v=4ae1632d" />
-      <link rel="stylesheet" type="text/css" href="../../../_static/style.css?v=ba3a54df" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/style.css?v=551622eb" />
 
   
       <script src="../../../_static/jquery.js?v=5d32c60e"></script>
       <script src="../../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
-      <script src="../../../_static/documentation_options.js?v=efe5be6f"></script>
+      <script src="../../../_static/documentation_options.js?v=d81d3405"></script>
       <script src="../../../_static/doctools.js?v=fd6eb6e6"></script>
       <script src="../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../../_static/js/theme.js"></script>
@@ -35,6 +35,7 @@
           
           <a href="../../../index.html" class="icon icon-home">
             VeraGrid
+              <img src="../../../_static/veragrid-logo.svg" class="logo" alt="Logo"/>
           </a>
 <div role="search">
   <form id="rtd-search-form" class="wy-form" action="../../../search.html" method="get">
@@ -89,10 +90,12 @@
 <li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.Compilers.html">VeraGridEngine.Compilers package</a></li>
 <li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.DataStructures.html">VeraGridEngine.DataStructures package</a></li>
 <li class="toctree-l4 current"><a class="reference internal" href="VeraGridEngine.Devices.html">VeraGridEngine.Devices package</a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.html">VeraGridEngine.IO package</a></li>
 <li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.Simulations.html">VeraGridEngine.Simulations package</a></li>
 <li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.Templates.html">VeraGridEngine.Templates package</a></li>
 <li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.Topology.html">VeraGridEngine.Topology package</a></li>
 <li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.Utils.html">VeraGridEngine.Utils package</a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.data.html">VeraGridEngine.data package</a></li>
 </ul>
 </li>
 <li class="toctree-l3"><a class="reference internal" href="VeraGridEngine.html#submodules">Submodules</a></li>
@@ -565,6 +568,48 @@ configuration that can later be copied into a concrete device.</p>
 <section id="module-VeraGridEngine.Devices.Dynamic.model_interconnections">
 <span id="veragridengine-devices-dynamic-model-interconnections-module"></span><h2>VeraGridEngine.Devices.Dynamic.model_interconnections module<a class="headerlink" href="#module-VeraGridEngine.Devices.Dynamic.model_interconnections" title="Link to this heading"></a></h2>
 <p>Create interconnection ports using the existing VarFactory connection graph.</p>
+<dl class="py class">
+<dt class="sig sig-object py" id="VeraGridEngine.Devices.Dynamic.model_interconnections.InterconnectionUsage">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">VeraGridEngine.Devices.Dynamic.model_interconnections.</span></span><span class="sig-name descname"><span class="pre">InterconnectionUsage</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">published_name</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">device_name</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">device_idtag</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../../_modules/VeraGridEngine/Devices/Dynamic/model_interconnections.html#InterconnectionUsage"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#VeraGridEngine.Devices.Dynamic.model_interconnections.InterconnectionUsage" title="Link to this definition"></a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">object</span></code></p>
+<p>One published interconnection variable and one device receiving it.</p>
+<p>A published variable that no other device receives is represented by one
+usage whose device fields are empty, so the user still sees it listed.</p>
+<dl class="py method">
+<dt class="sig sig-object py" id="VeraGridEngine.Devices.Dynamic.model_interconnections.InterconnectionUsage.get_device_name">
+<span class="sig-name descname"><span class="pre">get_device_name</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">str</span></span></span><a class="reference internal" href="../../../_modules/VeraGridEngine/Devices/Dynamic/model_interconnections.html#InterconnectionUsage.get_device_name"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#VeraGridEngine.Devices.Dynamic.model_interconnections.InterconnectionUsage.get_device_name" title="Link to this definition"></a></dt>
+<dd><p>Return the receiving device name.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Device name, or an empty string when the variable is unused.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="VeraGridEngine.Devices.Dynamic.model_interconnections.InterconnectionUsage.get_published_name">
+<span class="sig-name descname"><span class="pre">get_published_name</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">str</span></span></span><a class="reference internal" href="../../../_modules/VeraGridEngine/Devices/Dynamic/model_interconnections.html#InterconnectionUsage.get_published_name"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#VeraGridEngine.Devices.Dynamic.model_interconnections.InterconnectionUsage.get_published_name" title="Link to this definition"></a></dt>
+<dd><p>Return the name of the published output.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Published variable name.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="VeraGridEngine.Devices.Dynamic.model_interconnections.InterconnectionUsage.is_used">
+<span class="sig-name descname"><span class="pre">is_used</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">bool</span></span></span><a class="reference internal" href="../../../_modules/VeraGridEngine/Devices/Dynamic/model_interconnections.html#InterconnectionUsage.is_used"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#VeraGridEngine.Devices.Dynamic.model_interconnections.InterconnectionUsage.is_used" title="Link to this definition"></a></dt>
+<dd><p>Return whether some device receives this published variable.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Whether the usage names a receiving device.</p>
+</dd>
+</dl>
+</dd></dl>
+
+</dd></dl>
+
 <dl class="py function">
 <dt class="sig sig-object py" id="VeraGridEngine.Devices.Dynamic.model_interconnections.add_interconnection_block">
 <span class="sig-prename descclassname"><span class="pre">VeraGridEngine.Devices.Dynamic.model_interconnections.</span></span><span class="sig-name descname"><span class="pre">add_interconnection_block</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">root</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="VeraGridEngine.Utils.Symbolic.html#VeraGridEngine.Utils.Symbolic.block.Block" title="VeraGridEngine.Utils.Symbolic.block.Block"><span class="pre">Block</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">var_factory</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="#VeraGridEngine.Devices.Dynamic.var_factory.VarFactory" title="VeraGridEngine.Devices.Dynamic.var_factory.VarFactory"><span class="pre">VarFactory</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">device</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="VeraGridEngine.Devices.Parents.html#VeraGridEngine.Devices.Parents.dynamic_parent.DynamicDevice" title="VeraGridEngine.Devices.Parents.dynamic_parent.DynamicDevice"><span class="pre">DynamicDevice</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">variables</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">list</span><span class="p"><span class="pre">[</span></span><a class="reference internal" href="VeraGridEngine.Utils.Symbolic.html#VeraGridEngine.Utils.Symbolic.symbolic.Var" title="VeraGridEngine.Utils.Symbolic.symbolic.Var"><span class="pre">Var</span></a><span class="p"><span class="pre">]</span></span></span></em>, <em class="sig-param"><span class="n"><span class="pre">x</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">0.0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">y</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">0.0</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="VeraGridEngine.Utils.Symbolic.html#VeraGridEngine.Utils.Symbolic.block.Block" title="VeraGridEngine.Utils.Symbolic.block.Block"><span class="pre">Block</span></a></span></span><a class="reference internal" href="../../../_modules/VeraGridEngine/Devices/Dynamic/model_interconnections.html#add_interconnection_block"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#VeraGridEngine.Devices.Dynamic.model_interconnections.add_interconnection_block" title="Link to this definition"></a></dt>
@@ -595,7 +640,8 @@ introduce no equations or states and need no runtime resolution phase.</p>
 <p>Every input owns one algebraic output and one residual equation
 <code class="docutils literal notranslate"><span class="pre">0</span> <span class="pre">=</span> <span class="pre">input</span> <span class="pre">-</span> <span class="pre">output</span></code>. The outputs remain part of the symbolic block so
 another device can reference them, while the graphics layer hides their
-local ports.</p>
+local ports. Outputs are named by <a class="reference internal" href="#VeraGridEngine.Devices.Dynamic.model_interconnections.get_published_output_names" title="VeraGridEngine.Devices.Dynamic.model_interconnections.get_published_output_names"><code class="xref py py-func docutils literal notranslate"><span class="pre">get_published_output_names()</span></code></a>; the
+editor keeps those names in step when an input is wired or renamed.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
@@ -610,6 +656,26 @@ local ports.</p>
 </dd></dl>
 
 <dl class="py function">
+<dt class="sig sig-object py" id="VeraGridEngine.Devices.Dynamic.model_interconnections.get_device_model">
+<span class="sig-prename descclassname"><span class="pre">VeraGridEngine.Devices.Dynamic.model_interconnections.</span></span><span class="sig-name descname"><span class="pre">get_device_model</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">device</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="VeraGridEngine.Devices.Parents.html#VeraGridEngine.Devices.Parents.dynamic_parent.DynamicDevice" title="VeraGridEngine.Devices.Parents.dynamic_parent.DynamicDevice"><span class="pre">DynamicDevice</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">mode</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="VeraGridEngine.html#VeraGridEngine.enumerations.DynamicSimulationMode" title="VeraGridEngine.enumerations.DynamicSimulationMode"><span class="pre">DynamicSimulationMode</span></a></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="VeraGridEngine.Utils.Symbolic.html#VeraGridEngine.Utils.Symbolic.block.Block" title="VeraGridEngine.Utils.Symbolic.block.Block"><span class="pre">Block</span></a></span></span><a class="reference internal" href="../../../_modules/VeraGridEngine/Devices/Dynamic/model_interconnections.html#get_device_model"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#VeraGridEngine.Devices.Dynamic.model_interconnections.get_device_model" title="Link to this definition"></a></dt>
+<dd><p>Return the saved model of one device in the requested dynamic domain.</p>
+<p>Interconnections never cross domains: an RMS model only receives signals
+published by RMS models and an EMT model only those published by EMT
+models, because each simulation runs the models of one domain only.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>device</strong> – Device owning one model per domain.</p></li>
+<li><p><strong>mode</strong> – Dynamic domain whose model is returned.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>The device’s RMS or EMT model.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
 <dt class="sig sig-object py" id="VeraGridEngine.Devices.Dynamic.model_interconnections.get_interconnection_input_blocks">
 <span class="sig-prename descclassname"><span class="pre">VeraGridEngine.Devices.Dynamic.model_interconnections.</span></span><span class="sig-name descname"><span class="pre">get_interconnection_input_blocks</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">root</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="VeraGridEngine.Utils.Symbolic.html#VeraGridEngine.Utils.Symbolic.block.Block" title="VeraGridEngine.Utils.Symbolic.block.Block"><span class="pre">Block</span></a></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">list</span><span class="p"><span class="pre">[</span></span><a class="reference internal" href="VeraGridEngine.Utils.Symbolic.html#VeraGridEngine.Utils.Symbolic.block.Block" title="VeraGridEngine.Utils.Symbolic.block.Block"><span class="pre">Block</span></a><span class="p"><span class="pre">]</span></span></span></span><a class="reference internal" href="../../../_modules/VeraGridEngine/Devices/Dynamic/model_interconnections.html#get_interconnection_input_blocks"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#VeraGridEngine.Devices.Dynamic.model_interconnections.get_interconnection_input_blocks" title="Link to this definition"></a></dt>
 <dd><p>Collect publisher blocks identified by their persisted diagram type.</p>
@@ -618,7 +684,7 @@ owning diagram therefore remains the authoritative place where an ordinary
 symbolic child is identified as an interconnection input.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
-<dd class="field-odd"><p><strong>root</strong> – RMS model hierarchy to inspect.</p>
+<dd class="field-odd"><p><strong>root</strong> – RMS or EMT model hierarchy to inspect.</p>
 </dd>
 <dt class="field-even">Returns<span class="colon">:</span></dt>
 <dd class="field-even"><p>Unique interconnection input blocks in hierarchy and diagram order.</p>
@@ -627,15 +693,78 @@ symbolic child is identified as an interconnection input.</p>
 </dd></dl>
 
 <dl class="py function">
-<dt class="sig sig-object py" id="VeraGridEngine.Devices.Dynamic.model_interconnections.get_interconnection_variables">
-<span class="sig-prename descclassname"><span class="pre">VeraGridEngine.Devices.Dynamic.model_interconnections.</span></span><span class="sig-name descname"><span class="pre">get_interconnection_variables</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">device</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="VeraGridEngine.Devices.Parents.html#VeraGridEngine.Devices.Parents.dynamic_parent.DynamicDevice" title="VeraGridEngine.Devices.Parents.dynamic_parent.DynamicDevice"><span class="pre">DynamicDevice</span></a></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">list</span><span class="p"><span class="pre">[</span></span><a class="reference internal" href="VeraGridEngine.Utils.Symbolic.html#VeraGridEngine.Utils.Symbolic.symbolic.Var" title="VeraGridEngine.Utils.Symbolic.symbolic.Var"><span class="pre">Var</span></a><span class="p"><span class="pre">]</span></span></span></span><a class="reference internal" href="../../../_modules/VeraGridEngine/Devices/Dynamic/model_interconnections.html#get_interconnection_variables"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#VeraGridEngine.Devices.Dynamic.model_interconnections.get_interconnection_variables" title="Link to this definition"></a></dt>
-<dd><p>Collect outputs published by interconnection inputs of one RMS model.</p>
+<dt class="sig sig-object py" id="VeraGridEngine.Devices.Dynamic.model_interconnections.get_interconnection_receivers">
+<span class="sig-prename descclassname"><span class="pre">VeraGridEngine.Devices.Dynamic.model_interconnections.</span></span><span class="sig-name descname"><span class="pre">get_interconnection_receivers</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">root</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="VeraGridEngine.Utils.Symbolic.html#VeraGridEngine.Utils.Symbolic.block.Block" title="VeraGridEngine.Utils.Symbolic.block.Block"><span class="pre">Block</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">source_idtag</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">list</span><span class="p"><span class="pre">[</span></span><a class="reference internal" href="VeraGridEngine.Utils.Symbolic.html#VeraGridEngine.Utils.Symbolic.block.Block" title="VeraGridEngine.Utils.Symbolic.block.Block"><span class="pre">Block</span></a><span class="p"><span class="pre">]</span></span></span></span><a class="reference internal" href="../../../_modules/VeraGridEngine/Devices/Dynamic/model_interconnections.html#get_interconnection_receivers"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#VeraGridEngine.Devices.Dynamic.model_interconnections.get_interconnection_receivers" title="Link to this definition"></a></dt>
+<dd><p>Collect the interconnection output blocks of one model that read one source device.</p>
+<p>Interconnection outputs are ordinary children identified by their owner’s
+diagram node, which also stores the source device idtag.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
-<dd class="field-odd"><p><strong>device</strong> – Static device supplying its dynamic variables.</p>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>root</strong> – Receiving RMS or EMT model hierarchy to inspect.</p></li>
+<li><p><strong>source_idtag</strong> – Identifier tag of the publishing device.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>Interconnection output blocks reading <code class="docutils literal notranslate"><span class="pre">source_idtag</span></code>, in hierarchy order.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="VeraGridEngine.Devices.Dynamic.model_interconnections.get_interconnection_usages">
+<span class="sig-prename descclassname"><span class="pre">VeraGridEngine.Devices.Dynamic.model_interconnections.</span></span><span class="sig-name descname"><span class="pre">get_interconnection_usages</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">publisher</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="VeraGridEngine.Utils.Symbolic.html#VeraGridEngine.Utils.Symbolic.block.Block" title="VeraGridEngine.Utils.Symbolic.block.Block"><span class="pre">Block</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">publisher_device</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="VeraGridEngine.Devices.Parents.html#VeraGridEngine.Devices.Parents.dynamic_parent.DynamicDevice" title="VeraGridEngine.Devices.Parents.dynamic_parent.DynamicDevice"><span class="pre">DynamicDevice</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">devices</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">list</span><span class="p"><span class="pre">[</span></span><a class="reference internal" href="VeraGridEngine.Devices.Parents.html#VeraGridEngine.Devices.Parents.dynamic_parent.DynamicDevice" title="VeraGridEngine.Devices.Parents.dynamic_parent.DynamicDevice"><span class="pre">DynamicDevice</span></a><span class="p"><span class="pre">]</span></span></span></em>, <em class="sig-param"><span class="n"><span class="pre">var_factory</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="#VeraGridEngine.Devices.Dynamic.var_factory.VarFactory" title="VeraGridEngine.Devices.Dynamic.var_factory.VarFactory"><span class="pre">VarFactory</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">mode</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="VeraGridEngine.html#VeraGridEngine.enumerations.DynamicSimulationMode" title="VeraGridEngine.enumerations.DynamicSimulationMode"><span class="pre">DynamicSimulationMode</span></a></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">list</span><span class="p"><span class="pre">[</span></span><a class="reference internal" href="#VeraGridEngine.Devices.Dynamic.model_interconnections.InterconnectionUsage" title="VeraGridEngine.Devices.Dynamic.model_interconnections.InterconnectionUsage"><span class="pre">InterconnectionUsage</span></a><span class="p"><span class="pre">]</span></span></span></span><a class="reference internal" href="../../../_modules/VeraGridEngine/Devices/Dynamic/model_interconnections.html#get_interconnection_usages"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#VeraGridEngine.Devices.Dynamic.model_interconnections.get_interconnection_usages" title="Link to this definition"></a></dt>
+<dd><p>List which devices receive each output published by one interconnection input.</p>
+<p><a class="reference internal" href="#VeraGridEngine.Devices.Dynamic.model_interconnections.add_interconnection_block" title="VeraGridEngine.Devices.Dynamic.model_interconnections.add_interconnection_block"><code class="xref py py-func docutils literal notranslate"><span class="pre">add_interconnection_block()</span></code></a> records a network connection from each
+published variable to its received copy. That record is the identity used
+here, keyed by <code class="docutils literal notranslate"><span class="pre">non_mutable_uid</span></code>. The <code class="docutils literal notranslate"><span class="pre">uid</span></code> cannot be used: wiring the
+received copy to a network port of the receiving device (for example its
+<code class="docutils literal notranslate"><span class="pre">P</span></code> output) gives the copy the identity of that port.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>publisher</strong> – Interconnection input block whose outputs are inspected.</p></li>
+<li><p><strong>publisher_device</strong> – Device owning <code class="docutils literal notranslate"><span class="pre">publisher</span></code>; it is not scanned as a receiver.</p></li>
+<li><p><strong>devices</strong> – Candidate receiving devices, typically every dynamic device of the circuit.</p></li>
+<li><p><strong>var_factory</strong> – Persistent circuit factory holding the receivers’ connection records.</p></li>
+<li><p><strong>mode</strong> – Dynamic domain of the publisher; receivers are read from the same domain.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>One usage per (published variable, receiving device), plus one empty usage per unused variable.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="VeraGridEngine.Devices.Dynamic.model_interconnections.get_interconnection_variables">
+<span class="sig-prename descclassname"><span class="pre">VeraGridEngine.Devices.Dynamic.model_interconnections.</span></span><span class="sig-name descname"><span class="pre">get_interconnection_variables</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">device</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="VeraGridEngine.Devices.Parents.html#VeraGridEngine.Devices.Parents.dynamic_parent.DynamicDevice" title="VeraGridEngine.Devices.Parents.dynamic_parent.DynamicDevice"><span class="pre">DynamicDevice</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">mode</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="VeraGridEngine.html#VeraGridEngine.enumerations.DynamicSimulationMode" title="VeraGridEngine.enumerations.DynamicSimulationMode"><span class="pre">DynamicSimulationMode</span></a></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">list</span><span class="p"><span class="pre">[</span></span><a class="reference internal" href="VeraGridEngine.Utils.Symbolic.html#VeraGridEngine.Utils.Symbolic.symbolic.Var" title="VeraGridEngine.Utils.Symbolic.symbolic.Var"><span class="pre">Var</span></a><span class="p"><span class="pre">]</span></span></span></span><a class="reference internal" href="../../../_modules/VeraGridEngine/Devices/Dynamic/model_interconnections.html#get_interconnection_variables"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#VeraGridEngine.Devices.Dynamic.model_interconnections.get_interconnection_variables" title="Link to this definition"></a></dt>
+<dd><p>Collect outputs published by interconnection inputs of one device model.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>device</strong> – Static device supplying its dynamic variables.</p></li>
+<li><p><strong>mode</strong> – Dynamic domain whose model publishes the variables.</p></li>
+</ul>
 </dd>
 <dt class="field-even">Returns<span class="colon">:</span></dt>
 <dd class="field-even"><p>Unique published variables in block and port order.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="VeraGridEngine.Devices.Dynamic.model_interconnections.get_published_output_names">
+<span class="sig-prename descclassname"><span class="pre">VeraGridEngine.Devices.Dynamic.model_interconnections.</span></span><span class="sig-name descname"><span class="pre">get_published_output_names</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">input_variables</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">list</span><span class="p"><span class="pre">[</span></span><a class="reference internal" href="VeraGridEngine.Utils.Symbolic.html#VeraGridEngine.Utils.Symbolic.symbolic.Var" title="VeraGridEngine.Utils.Symbolic.symbolic.Var"><span class="pre">Var</span></a><span class="p"><span class="pre">]</span></span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">list</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">]</span></span></span></span><a class="reference internal" href="../../../_modules/VeraGridEngine/Devices/Dynamic/model_interconnections.html#get_published_output_names"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#VeraGridEngine.Devices.Dynamic.model_interconnections.get_published_output_names" title="Link to this definition"></a></dt>
+<dd><p>Name every published output after its paired input.</p>
+<p>The <code class="docutils literal notranslate"><span class="pre">_out</span></code> suffix keeps the signal recognizable wherever the output is
+shown or reused, while the two variables of one pair never share a name.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>input_variables</strong> – Inputs of one interconnection input block, in port order.</p>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>Output name for each input, in the same order.</p>
 </dd>
 </dl>
 </dd></dl>
@@ -1721,6 +1850,31 @@ problem-side mapping by UID instead of relying only on Python identity.</p>
 </dd></dl>
 
 <dl class="py function">
+<dt class="sig sig-object py" id="VeraGridEngine.Devices.Dynamic.static_parameter_mapping_unified.get_load_pf3_phase_components_pu_abc">
+<span class="sig-prename descclassname"><span class="pre">VeraGridEngine.Devices.Dynamic.static_parameter_mapping_unified.</span></span><span class="sig-name descname"><span class="pre">get_load_pf3_phase_components_pu_abc</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">load</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="VeraGridEngine.Devices.Injections.html#VeraGridEngine.Devices.Injections.load.Load" title="VeraGridEngine.Devices.Injections.load.Load"><span class="pre">Load</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">Sbase</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">t_idx</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">scn_idx</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">0</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">Tuple</span><span class="p"><span class="pre">[</span></span><span class="pre">ndarray</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">ndarray</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">ndarray</span><span class="p"><span class="pre">]</span></span></span></span><a class="reference internal" href="../../../_modules/VeraGridEngine/Devices/Dynamic/static_parameter_mapping_unified.html#get_load_pf3_phase_components_pu_abc"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#VeraGridEngine.Devices.Dynamic.static_parameter_mapping_unified.get_load_pf3_phase_components_pu_abc" title="Link to this definition"></a></dt>
+<dd><p>Return the per-phase ZIP components of a Load exactly as the three-phase PF consumes them.</p>
+<p>Each component is resolved with the connection predicate of the PF3 load
+compiler (see <code class="xref py py-func docutils literal notranslate"><span class="pre">_resolve_pf3_load_phase_triplet()</span></code>). The PF3 compiler
+does not apply <code class="docutils literal notranslate"><span class="pre">use_kw</span></code> to Load data, so neither does this function.
+The consumed power of a phase (or delta branch) at the branch voltage
+magnitude <code class="docutils literal notranslate"><span class="pre">m</span></code> is <code class="docutils literal notranslate"><span class="pre">S</span> <span class="pre">+</span> <span class="pre">m</span> <span class="pre">conj(I)</span> <span class="pre">+</span> <span class="pre">m^2</span> <span class="pre">conj(Y)</span></code> for a star and
+<code class="docutils literal notranslate"><span class="pre">S</span> <span class="pre">+</span> <span class="pre">m</span> <span class="pre">conj(I)/sqrt(3)</span> <span class="pre">+</span> <span class="pre">m^2</span> <span class="pre">conj(Y)/3</span></code> for a delta branch.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>load</strong> – Static Load.</p></li>
+<li><p><strong>Sbase</strong> – System power base in MVA.</p></li>
+<li><p><strong>t_idx</strong> – Profile row, or None for snapshot values.</p></li>
+<li><p><strong>scn_idx</strong> – Scenario column matching the power-flow result.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>Complex <code class="docutils literal notranslate"><span class="pre">(S,</span> <span class="pre">I,</span> <span class="pre">Y)</span></code> of phases (or branches) A, B and C in p.u. on <code class="docutils literal notranslate"><span class="pre">Sbase</span></code>.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
 <dt class="sig sig-object py" id="VeraGridEngine.Devices.Dynamic.static_parameter_mapping_unified.get_load_power_phase_values_pu_abc">
 <span class="sig-prename descclassname"><span class="pre">VeraGridEngine.Devices.Dynamic.static_parameter_mapping_unified.</span></span><span class="sig-name descname"><span class="pre">get_load_power_phase_values_pu_abc</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">load</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">dev.Load</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">dev.StaticGenerator</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">Sbase</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">t_idx</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">scn_idx</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">0</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">Tuple</span><span class="p"><span class="pre">[</span></span><span class="pre">np.ndarray</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">np.ndarray</span><span class="p"><span class="pre">]</span></span></span></span><a class="reference internal" href="../../../_modules/VeraGridEngine/Devices/Dynamic/static_parameter_mapping_unified.html#get_load_power_phase_values_pu_abc"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#VeraGridEngine.Devices.Dynamic.static_parameter_mapping_unified.get_load_power_phase_values_pu_abc" title="Link to this definition"></a></dt>
 <dd><p>Return explicit ABC active/reactive load powers in p.u. on <code class="docutils literal notranslate"><span class="pre">Sbase</span></code>.</p>
@@ -2228,7 +2382,7 @@ reverse view stays complete.</p>
 
 <dl class="py method">
 <dt class="sig sig-object py" id="VeraGridEngine.Devices.Dynamic.var_factory.VarFactory.connect_variables_by_uid">
-<span class="sig-name descname"><span class="pre">connect_variables_by_uid</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">var_to_subs_non_mutable_uid</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">incoming_var_uid</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">incoming_var_name</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">visited_non_mutable_uids</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">set</span><span class="p"><span class="pre">[</span></span><span class="pre">int</span><span class="p"><span class="pre">]</span></span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">None</span></span></span><a class="reference internal" href="../../../_modules/VeraGridEngine/Devices/Dynamic/var_factory.html#VarFactory.connect_variables_by_uid"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#VeraGridEngine.Devices.Dynamic.var_factory.VarFactory.connect_variables_by_uid" title="Link to this definition"></a></dt>
+<span class="sig-name descname"><span class="pre">connect_variables_by_uid</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">var_to_subs_non_mutable_uid</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">incoming_var_uid</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">incoming_var_name</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">visited_non_mutable_uids</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="VeraGridEngine.IO.dgs.devices.commands.html#VeraGridEngine.IO.dgs.devices.commands.comcntreport.ComCntreport.set" title="VeraGridEngine.IO.dgs.devices.commands.comcntreport.ComCntreport.set"><span class="pre">set</span></a><span class="p"><span class="pre">[</span></span><span class="pre">int</span><span class="p"><span class="pre">]</span></span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">None</span></span></span><a class="reference internal" href="../../../_modules/VeraGridEngine/Devices/Dynamic/var_factory.html#VarFactory.connect_variables_by_uid"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#VeraGridEngine.Devices.Dynamic.var_factory.VarFactory.connect_variables_by_uid" title="Link to this definition"></a></dt>
 <dd><p>Propagate one incoming variable identity through the saved connection graph.</p>
 <p>The connection registry can contain cycles when editor-side EMT models
 reconnect root mapping vars that already alias back into the same live

@@ -4,14 +4,6 @@ VeraGridEngine.Devices.Branches package
 Submodules
 ----------
 
-VeraGridEngine.Devices.Branches.branch module
----------------------------------------------
-
-.. automodule:: VeraGridEngine.Devices.Branches.branch
-   :members:
-   :show-inheritance:
-   :undoc-members:
-
 VeraGridEngine.Devices.Branches.dc\_cable\_type module
 ------------------------------------------------------
 

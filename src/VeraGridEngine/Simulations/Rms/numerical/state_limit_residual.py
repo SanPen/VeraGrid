@@ -18,10 +18,11 @@ from VeraGridEngine.Utils.Symbolic.symbolic import Expr, Var
 class StateLimitRow:
     """One state constraint and its compiled raw derivative and bounds."""
 
-    __slots__ = ('row', 'state', 'columns', 'derivative', 'lower', 'upper')
+    __slots__ = ('row', 'state', 'columns', 'derivative', 'lower', 'upper', 'partials')
 
     def __init__(self, row: int, state: int, columns: tuple[int, ...],
-                 derivative: Callable, lower: Callable, upper: Callable) -> None:
+                 derivative: Callable, lower: Callable, upper: Callable,
+                 partials: tuple[tuple[Callable, Callable, Callable], ...]) -> None:
         """Store the state row and candidate evaluators.
 
         :param row: Differential residual row.
@@ -30,6 +31,7 @@ class StateLimitRow:
         :param derivative: Raw derivative evaluator.
         :param lower: Lower-bound evaluator.
         :param upper: Upper-bound evaluator.
+        :param partials: Derivative, lower and upper partial evaluators for each column.
         :return: None.
         """
         self.row: int = row
@@ -38,6 +40,7 @@ class StateLimitRow:
         self.derivative: Callable = derivative
         self.lower: Callable = lower
         self.upper: Callable = upper
+        self.partials: tuple[tuple[Callable, Callable, Callable], ...] = partials
 
 
 class StateLimitResidual:
@@ -69,18 +72,25 @@ class StateLimitResidual:
                     raise ValueError('State limit row does not match the state-vector ordering')
                 else:
                     pass
-                columns: set[int] = {state_index}
+                columns: dict[int, Var] = {state_index: state}
                 expression: Expr
                 variable: Var
                 for expression in parts:
                     for variable in expression.get_vars():
                         if variable.uid in problem._uid2idx_vars:
-                            columns.add(problem._uid2idx_vars[variable.uid])
+                            columns[problem._uid2idx_vars[variable.uid]] = variable
                         else:
                             pass
-                self.rows.append(StateLimitRow(row, state_index, tuple(sorted(columns)),
+                ordered_columns: tuple[int, ...] = tuple(sorted(columns))
+                partials: list[tuple[Callable, Callable, Callable]] = list()
+                for column in ordered_columns:
+                    variable = columns[column]
+                    partials.append((compiler.compile(parts[0].diff(variable)),
+                                     compiler.compile(parts[1].diff(variable)),
+                                     compiler.compile(parts[2].diff(variable))))
+                self.rows.append(StateLimitRow(row, state_index, ordered_columns,
                                                compiler.compile(parts[0]), compiler.compile(parts[1]),
-                                               compiler.compile(parts[2])))
+                                               compiler.compile(parts[2]), tuple(partials)))
 
     def residual(self, limit: StateLimitRow, x: np.ndarray, previous: np.ndarray,
                  h: float, time: float) -> float:
@@ -165,9 +175,9 @@ class StateLimitResidual:
 
     def apply_jacobian(self, matrix: Csc, x: np.ndarray, previous: np.ndarray,
                        h: float, time: float, scale: float = 1.) -> Csc:
-        """Replace constrained rows with sparse numerical derivatives of the defect.
+        """Replace constrained rows with analytic sparse derivatives of the defect.
 
-        Only columns mentioned in a declaration are perturbed; other rows retain
+        Only columns mentioned in a declaration are evaluated; other rows retain
         the existing compiled Jacobian. Every declared column is kept in the
         sparse pattern even when its current derivative is zero.
 
@@ -185,18 +195,29 @@ class StateLimitResidual:
         rows: list[int] = []
         columns: list[int] = []
         values: list[float] = []
-        trial: np.ndarray = x.copy()
+        runtime: np.ndarray = self.problem.variable_parameters_values
         limit: StateLimitRow
         column: int
         for limit in self.rows:
-            base: float = self.residual(limit, x, previous, h, time)
-            for column in limit.columns:
-                delta: float = 1e-7 * (1. + abs(float(x[column])))
-                trial[column] += delta
+            derivative: float = limit.derivative(x, runtime, self.fixed_values, time, time)
+            lower: float = limit.lower(x, runtime, self.fixed_values, time, time)
+            upper: float = limit.upper(x, runtime, self.fixed_values, time, time)
+            if not (np.isfinite(derivative) and np.isfinite(lower) and np.isfinite(upper)):
+                raise ValueError('Nonfinite differential state limit')
+            elif lower > upper:
+                raise ValueError('Differential state lower limit exceeds upper limit')
+            else:
+                target: float = float(previous[limit.state]) + h * derivative
+            for column, partial in zip(limit.columns, limit.partials):
+                if target <= lower:
+                    slope: float = partial[1](x, runtime, self.fixed_values, time, time)
+                elif target >= upper:
+                    slope = partial[2](x, runtime, self.fixed_values, time, time)
+                else:
+                    slope = h * partial[0](x, runtime, self.fixed_values, time, time)
                 rows.append(limit.row)
                 columns.append(column)
-                values.append(scale * (self.residual(limit, trial, previous, h, time) - base) / delta)
-                trial[column] = x[column]
+                values.append(scale * ((1. if column == limit.state else 0.) - slope))
         return csc_from_coo(matrix.shape[0], matrix.shape[1],
                             np.concatenate((matrix.indices[keep], np.asarray(rows, dtype=np.int32))),
                             np.concatenate((old_columns[keep], np.asarray(columns, dtype=np.int32))),

@@ -164,6 +164,14 @@ VeraGridEngine.IO.raw.versioned.base.multi\_section\_line module
    :show-inheritance:
    :undoc-members:
 
+VeraGridEngine.IO.raw.versioned.base.multi\_terminal\_dc module
+---------------------------------------------------------------
+
+.. automodule:: VeraGridEngine.IO.raw.versioned.base.multi_terminal_dc
+   :members:
+   :show-inheritance:
+   :undoc-members:
+
 VeraGridEngine.IO.raw.versioned.base.node module
 ------------------------------------------------
 

@@ -6,16 +6,16 @@
   <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>VeraGridEngine.IO.opendss package &mdash; VeraGrid 7.0.0 documentation</title>
+  <title>VeraGridEngine.IO.opendss package &mdash; VeraGrid 7.0.3 documentation</title>
       <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=b86133f3" />
       <link rel="stylesheet" type="text/css" href="../../../_static/css/theme.css?v=9edc463e" />
       <link rel="stylesheet" type="text/css" href="../../../_static/graphviz.css?v=4ae1632d" />
-      <link rel="stylesheet" type="text/css" href="../../../_static/style.css?v=ba3a54df" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/style.css?v=551622eb" />
 
   
       <script src="../../../_static/jquery.js?v=5d32c60e"></script>
       <script src="../../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
-      <script src="../../../_static/documentation_options.js?v=efe5be6f"></script>
+      <script src="../../../_static/documentation_options.js?v=d81d3405"></script>
       <script src="../../../_static/doctools.js?v=fd6eb6e6"></script>
       <script src="../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../../_static/js/theme.js"></script>
@@ -35,6 +35,7 @@
           
           <a href="../../../index.html" class="icon icon-home">
             VeraGrid
+              <img src="../../../_static/veragrid-logo.svg" class="logo" alt="Logo"/>
           </a>
 <div role="search">
   <form id="rtd-search-form" class="wy-form" action="../../../search.html" method="get">
@@ -59,6 +60,7 @@
 <li class="toctree-l1"><a class="reference internal" href="../../../md_source/grid_reduction.html">👾 Grid Reduction</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../md_source/procedural_grid.html">🕸️ Procedural Grid Expansion</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../md_source/power_flow.html">🔥 Power flow</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/harmonics.html">🌊 Three-phase harmonics</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../md_source/linear_analysis.html">📏 Linear analysis</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../md_source/optimal_power_flow.html">🏁 Optimal power flow</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../md_source/sddp.html">💧🔋 Stochastic Dual Dynamic Programming (SDDP)</a></li>
@@ -101,7 +103,6 @@
 <li class="toctree-l3"><a class="reference internal" href="VeraGridEngine.html#module-VeraGridEngine.basic_structures">VeraGridEngine.basic_structures module</a></li>
 <li class="toctree-l3"><a class="reference internal" href="VeraGridEngine.html#module-VeraGridEngine.data_logger">VeraGridEngine.data_logger module</a></li>
 <li class="toctree-l3"><a class="reference internal" href="VeraGridEngine.html#module-VeraGridEngine.enumerations">VeraGridEngine.enumerations module</a></li>
-<li class="toctree-l3"><a class="reference internal" href="VeraGridEngine.html#veragridengine-setup-module">VeraGridEngine.setup module</a></li>
 <li class="toctree-l3"><a class="reference internal" href="VeraGridEngine.html#module-VeraGridEngine">Module contents</a></li>
 </ul>
 </li>
@@ -141,111 +142,272 @@
 <section id="submodules">
 <h2>Submodules<a class="headerlink" href="#submodules" title="Link to this heading"></a></h2>
 </section>
-<section id="module-VeraGridEngine.IO.opendss.opendss_to_veragrid">
-<span id="veragridengine-io-opendss-opendss-to-veragrid-module"></span><h2>VeraGridEngine.IO.opendss.opendss_to_veragrid module<a class="headerlink" href="#module-VeraGridEngine.IO.opendss.opendss_to_veragrid" title="Link to this heading"></a></h2>
-<p>Import an OpenDSS feeder using the optional OpenDSSDirect.py package.</p>
-<p>The importer creates a balanced positive-sequence VeraGrid model. OpenDSSDirect
-solves/compiles the source circuit; this module maps supported elements into a
-VeraGrid <code class="docutils literal notranslate"><span class="pre">MultiCircuit</span></code> and sends import diagnostics to a VeraGrid <code class="docutils literal notranslate"><span class="pre">Logger</span></code>.</p>
-<dl class="py function">
-<dt class="sig sig-object py" id="VeraGridEngine.IO.opendss.opendss_to_veragrid.from_opendss">
-<span class="sig-prename descclassname"><span class="pre">VeraGridEngine.IO.opendss.opendss_to_veragrid.</span></span><span class="sig-name descname"><span class="pre">from_opendss</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">path</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">solve</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">bool</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">True</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">name</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">logger</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="VeraGridEngine.html#VeraGridEngine.basic_structures.Logger" title="VeraGridEngine.basic_structures.Logger"><span class="pre">Logger</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="VeraGridEngine.Devices.html#VeraGridEngine.Devices.multi_circuit.MultiCircuit" title="VeraGridEngine.Devices.multi_circuit.MultiCircuit"><span class="pre">MultiCircuit</span></a></span></span><a class="headerlink" href="#VeraGridEngine.IO.opendss.opendss_to_veragrid.from_opendss" title="Link to this definition"></a></dt>
-<dd><p>Import a <code class="docutils literal notranslate"><span class="pre">.dss</span></code> master file into a balanced positive-sequence grid.</p>
-<p>OpenDSSDirect.py is optional. Install it with <code class="docutils literal notranslate"><span class="pre">pip</span> <span class="pre">install</span> <span class="pre">OpenDSSDirect.py</span></code>.
-Unsupported or approximated source features are logged as warnings.
-Unbalanced phase topology and OpenDSS control objects are not fully modeled;
-inspect the supplied logger for approximations and circuit elements without
-a native VeraGrid mapping.</p>
-<dl class="field-list simple">
-<dt class="field-odd">Parameters<span class="colon">:</span></dt>
-<dd class="field-odd"><ul class="simple">
-<li><p><strong>path</strong> – Path to the OpenDSS master file.</p></li>
-<li><p><strong>solve</strong> – Whether to solve the compiled OpenDSS circuit before import.</p></li>
-<li><p><strong>name</strong> – Optional VeraGrid circuit name override.</p></li>
-<li><p><strong>logger</strong> – Optional VeraGrid logger to receive import information and
-warnings. A new logger is used when omitted.</p></li>
-</ul>
-</dd>
-<dt class="field-even">Returns<span class="colon">:</span></dt>
-<dd class="field-even"><p>Imported VeraGrid circuit.</p>
-</dd>
-</dl>
+<section id="module-VeraGridEngine.IO.opendss.native_parser">
+<span id="veragridengine-io-opendss-native-parser-module"></span><h2>VeraGridEngine.IO.opendss.native_parser module<a class="headerlink" href="#module-VeraGridEngine.IO.opendss.native_parser" title="Link to this heading"></a></h2>
+<p>Read an OpenDSS master script into an inspectable intermediate model.</p>
+<p>This is a deliberately partial interpreter; diagnostics identify commands and
+syntax that it cannot apply. It does not execute OpenDSS or solve a circuit.</p>
+<dl class="py class">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.opendss.native_parser.DSSCircuit">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">VeraGridEngine.IO.opendss.native_parser.</span></span><span class="sig-name descname"><span class="pre">DSSCircuit</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">logger</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="VeraGridEngine.html#VeraGridEngine.basic_structures.Logger" title="VeraGridEngine.basic_structures.Logger"><span class="pre">Logger</span></a></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../../_modules/VeraGridEngine/IO/opendss/native_parser.html#DSSCircuit"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#VeraGridEngine.IO.opendss.native_parser.DSSCircuit" title="Link to this definition"></a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">object</span></code></p>
+<p>Objects and diagnostics produced by interpreting a master script.</p>
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.opendss.native_parser.DSSCircuit.active">
+<span class="sig-name descname"><span class="pre">active</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference internal" href="#VeraGridEngine.IO.opendss.native_parser.DSSObject" title="VeraGridEngine.IO.opendss.native_parser.DSSObject"><span class="pre">DSSObject</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><a class="headerlink" href="#VeraGridEngine.IO.opendss.native_parser.DSSCircuit.active" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.opendss.native_parser.DSSCircuit.directory">
+<span class="sig-name descname"><span class="pre">directory</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">Path</span></span><a class="headerlink" href="#VeraGridEngine.IO.opendss.native_parser.DSSCircuit.directory" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.opendss.native_parser.DSSCircuit.files">
+<span class="sig-name descname"><span class="pre">files</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">list</span><span class="p"><span class="pre">[</span></span><span class="pre">Path</span><span class="p"><span class="pre">]</span></span></span><a class="headerlink" href="#VeraGridEngine.IO.opendss.native_parser.DSSCircuit.files" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.opendss.native_parser.DSSCircuit.logger">
+<span class="sig-name descname"><span class="pre">logger</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference internal" href="VeraGridEngine.html#VeraGridEngine.basic_structures.Logger" title="VeraGridEngine.basic_structures.Logger"><span class="pre">Logger</span></a></span><a class="headerlink" href="#VeraGridEngine.IO.opendss.native_parser.DSSCircuit.logger" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.opendss.native_parser.DSSCircuit.objects">
+<span class="sig-name descname"><span class="pre">objects</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">dict</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><a class="reference internal" href="#VeraGridEngine.IO.opendss.native_parser.DSSObject" title="VeraGridEngine.IO.opendss.native_parser.DSSObject"><span class="pre">DSSObject</span></a><span class="p"><span class="pre">]</span></span></span><a class="headerlink" href="#VeraGridEngine.IO.opendss.native_parser.DSSCircuit.objects" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.opendss.native_parser.DSSCircuit.options">
+<span class="sig-name descname"><span class="pre">options</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">dict</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">str</span><span class="p"><span class="pre">]</span></span></span><a class="headerlink" href="#VeraGridEngine.IO.opendss.native_parser.DSSCircuit.options" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.opendss.native_parser.DSSObject">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">VeraGridEngine.IO.opendss.native_parser.</span></span><span class="sig-name descname"><span class="pre">DSSObject</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">class_name</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">name</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../../_modules/VeraGridEngine/IO/opendss/native_parser.html#DSSObject"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#VeraGridEngine.IO.opendss.native_parser.DSSObject" title="Link to this definition"></a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">object</span></code></p>
+<p>An OpenDSS object and the properties assigned to it, in script order.</p>
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.opendss.native_parser.DSSObject.class_name">
+<span class="sig-name descname"><span class="pre">class_name</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">str</span></span><a class="headerlink" href="#VeraGridEngine.IO.opendss.native_parser.DSSObject.class_name" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.opendss.native_parser.DSSObject.linecode_states">
+<span class="sig-name descname"><span class="pre">linecode_states</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">dict</span><span class="p"><span class="pre">[</span></span><span class="pre">int</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">list</span><span class="p"><span class="pre">[</span></span><span class="pre">tuple</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">str</span><span class="p"><span class="pre">]</span></span><span class="p"><span class="pre">]</span></span><span class="p"><span class="pre">]</span></span></span><a class="headerlink" href="#VeraGridEngine.IO.opendss.native_parser.DSSObject.linecode_states" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.opendss.native_parser.DSSObject.name">
+<span class="sig-name descname"><span class="pre">name</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">str</span></span><a class="headerlink" href="#VeraGridEngine.IO.opendss.native_parser.DSSObject.name" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.opendss.native_parser.DSSObject.properties">
+<span class="sig-name descname"><span class="pre">properties</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">list</span><span class="p"><span class="pre">[</span></span><span class="pre">tuple</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">str</span><span class="p"><span class="pre">]</span></span><span class="p"><span class="pre">]</span></span></span><a class="headerlink" href="#VeraGridEngine.IO.opendss.native_parser.DSSObject.properties" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.opendss.native_parser.DSSObject.property_directories">
+<span class="sig-name descname"><span class="pre">property_directories</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">dict</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">Path</span><span class="p"><span class="pre">]</span></span></span><a class="headerlink" href="#VeraGridEngine.IO.opendss.native_parser.DSSObject.property_directories" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
 </dd></dl>
 
 <dl class="py function">
-<dt class="sig sig-object py" id="VeraGridEngine.IO.opendss.opendss_to_veragrid.opendss_to_veragrid">
-<span class="sig-prename descclassname"><span class="pre">VeraGridEngine.IO.opendss.opendss_to_veragrid.</span></span><span class="sig-name descname"><span class="pre">opendss_to_veragrid</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">path</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">solve</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">bool</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">True</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">name</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">logger</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="VeraGridEngine.html#VeraGridEngine.basic_structures.Logger" title="VeraGridEngine.basic_structures.Logger"><span class="pre">Logger</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="VeraGridEngine.Devices.html#VeraGridEngine.Devices.multi_circuit.MultiCircuit" title="VeraGridEngine.Devices.multi_circuit.MultiCircuit"><span class="pre">MultiCircuit</span></a></span></span><a class="reference internal" href="../../../_modules/VeraGridEngine/IO/opendss/opendss_to_veragrid.html#opendss_to_veragrid"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#VeraGridEngine.IO.opendss.opendss_to_veragrid.opendss_to_veragrid" title="Link to this definition"></a></dt>
-<dd><p>Import a <code class="docutils literal notranslate"><span class="pre">.dss</span></code> master file into a balanced positive-sequence grid.</p>
-<p>OpenDSSDirect.py is optional. Install it with <code class="docutils literal notranslate"><span class="pre">pip</span> <span class="pre">install</span> <span class="pre">OpenDSSDirect.py</span></code>.
-Unsupported or approximated source features are logged as warnings.
-Unbalanced phase topology and OpenDSS control objects are not fully modeled;
-inspect the supplied logger for approximations and circuit elements without
-a native VeraGrid mapping.</p>
+<dt class="sig sig-object py" id="VeraGridEngine.IO.opendss.native_parser.parse_opendss">
+<span class="sig-prename descclassname"><span class="pre">VeraGridEngine.IO.opendss.native_parser.</span></span><span class="sig-name descname"><span class="pre">parse_opendss</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">path</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">logger</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="VeraGridEngine.html#VeraGridEngine.basic_structures.Logger" title="VeraGridEngine.basic_structures.Logger"><span class="pre">Logger</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="#VeraGridEngine.IO.opendss.native_parser.DSSCircuit" title="VeraGridEngine.IO.opendss.native_parser.DSSCircuit"><span class="pre">DSSCircuit</span></a></span></span><a class="reference internal" href="../../../_modules/VeraGridEngine/IO/opendss/native_parser.html#parse_opendss"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#VeraGridEngine.IO.opendss.native_parser.parse_opendss" title="Link to this definition"></a></dt>
+<dd><p>Interpret a master DSS file and return its intermediate object model.</p>
+<p>Relative Redirect paths are resolved from the file containing the command;
+Compile changes the interpreter’s current directory. Unimplemented commands
+are reported to the logger, so callers can assess model completeness.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
-<li><p><strong>path</strong> – Path to the OpenDSS master file.</p></li>
-<li><p><strong>solve</strong> – Whether to solve the compiled OpenDSS circuit before import.</p></li>
-<li><p><strong>name</strong> – Optional VeraGrid circuit name override.</p></li>
-<li><p><strong>logger</strong> – Optional VeraGrid logger to receive import information and
-warnings. A new logger is used when omitted.</p></li>
+<li><p><strong>path</strong> – Path to the master file.</p></li>
+<li><p><strong>logger</strong> – Optional destination for diagnostics.</p></li>
 </ul>
 </dd>
 <dt class="field-even">Returns<span class="colon">:</span></dt>
-<dd class="field-even"><p>Imported VeraGrid circuit.</p>
+<dd class="field-even"><p>Intermediate OpenDSS circuit.</p>
 </dd>
 </dl>
 </dd></dl>
 
 </section>
-<section id="module-VeraGridEngine.IO.opendss">
-<span id="module-contents"></span><h2>Module contents<a class="headerlink" href="#module-VeraGridEngine.IO.opendss" title="Link to this heading"></a></h2>
+<section id="module-VeraGridEngine.IO.opendss.native_to_veragrid">
+<span id="veragridengine-io-opendss-native-to-veragrid-module"></span><h2>VeraGridEngine.IO.opendss.native_to_veragrid module<a class="headerlink" href="#module-VeraGridEngine.IO.opendss.native_to_veragrid" title="Link to this heading"></a></h2>
+<p>Convert the supported native OpenDSS model subset to VeraGrid.</p>
 <dl class="py function">
-<dt class="sig sig-object py" id="VeraGridEngine.IO.opendss.from_opendss">
-<span class="sig-prename descclassname"><span class="pre">VeraGridEngine.IO.opendss.</span></span><span class="sig-name descname"><span class="pre">from_opendss</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">path</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">solve</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">bool</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">True</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">name</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">logger</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="VeraGridEngine.html#VeraGridEngine.basic_structures.Logger" title="VeraGridEngine.basic_structures.Logger"><span class="pre">Logger</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="VeraGridEngine.Devices.html#VeraGridEngine.Devices.multi_circuit.MultiCircuit" title="VeraGridEngine.Devices.multi_circuit.MultiCircuit"><span class="pre">MultiCircuit</span></a></span></span><a class="headerlink" href="#VeraGridEngine.IO.opendss.from_opendss" title="Link to this definition"></a></dt>
-<dd><p>Import a <code class="docutils literal notranslate"><span class="pre">.dss</span></code> master file into a balanced positive-sequence grid.</p>
-<p>OpenDSSDirect.py is optional. Install it with <code class="docutils literal notranslate"><span class="pre">pip</span> <span class="pre">install</span> <span class="pre">OpenDSSDirect.py</span></code>.
-Unsupported or approximated source features are logged as warnings.
-Unbalanced phase topology and OpenDSS control objects are not fully modeled;
-inspect the supplied logger for approximations and circuit elements without
-a native VeraGrid mapping.</p>
+<dt class="sig sig-object py" id="VeraGridEngine.IO.opendss.native_to_veragrid.native_opendss_to_veragrid">
+<span class="sig-prename descclassname"><span class="pre">VeraGridEngine.IO.opendss.native_to_veragrid.</span></span><span class="sig-name descname"><span class="pre">native_opendss_to_veragrid</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">path</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">logger</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="VeraGridEngine.html#VeraGridEngine.basic_structures.Logger" title="VeraGridEngine.basic_structures.Logger"><span class="pre">Logger</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="VeraGridEngine.Devices.html#VeraGridEngine.Devices.multi_circuit.MultiCircuit" title="VeraGridEngine.Devices.multi_circuit.MultiCircuit"><span class="pre">MultiCircuit</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span></span><a class="reference internal" href="../../../_modules/VeraGridEngine/IO/opendss/native_to_veragrid.html#native_opendss_to_veragrid"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#VeraGridEngine.IO.opendss.native_to_veragrid.native_opendss_to_veragrid" title="Link to this definition"></a></dt>
+<dd><p>Import supported objects from an OpenDSS master script.</p>
+<p>The conversion is a balanced approximation; consult diagnostics for
+unsupported properties, phase topology and control behavior.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
-<li><p><strong>path</strong> – Path to the OpenDSS master file.</p></li>
-<li><p><strong>solve</strong> – Whether to solve the compiled OpenDSS circuit before import.</p></li>
-<li><p><strong>name</strong> – Optional VeraGrid circuit name override.</p></li>
-<li><p><strong>logger</strong> – Optional VeraGrid logger to receive import information and
-warnings. A new logger is used when omitted.</p></li>
+<li><p><strong>path</strong> – OpenDSS master file.</p></li>
+<li><p><strong>logger</strong> – Optional destination for diagnostics.</p></li>
 </ul>
 </dd>
 <dt class="field-even">Returns<span class="colon">:</span></dt>
-<dd class="field-even"><p>Imported VeraGrid circuit.</p>
+<dd class="field-even"><p>VeraGrid circuit, or None if the entry file cannot form a circuit.</p>
+</dd>
+</dl>
+</dd></dl>
+
+</section>
+<section id="module-VeraGridEngine.IO.opendss.opendss_to_veragrid">
+<span id="veragridengine-io-opendss-opendss-to-veragrid-module"></span><h2>VeraGridEngine.IO.opendss.opendss_to_veragrid module<a class="headerlink" href="#module-VeraGridEngine.IO.opendss.opendss_to_veragrid" title="Link to this heading"></a></h2>
+<p>OpenDSS master-file import through the native parser.</p>
+</section>
+<section id="module-VeraGridEngine.IO.opendss">
+<span id="module-contents"></span><h2>Module contents<a class="headerlink" href="#module-VeraGridEngine.IO.opendss" title="Link to this heading"></a></h2>
+<dl class="py class">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.opendss.DSSCircuit">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">VeraGridEngine.IO.opendss.</span></span><span class="sig-name descname"><span class="pre">DSSCircuit</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">logger</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="VeraGridEngine.html#VeraGridEngine.basic_structures.Logger" title="VeraGridEngine.basic_structures.Logger"><span class="pre">Logger</span></a></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../../_modules/VeraGridEngine/IO/opendss/native_parser.html#DSSCircuit"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#VeraGridEngine.IO.opendss.DSSCircuit" title="Link to this definition"></a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">object</span></code></p>
+<p>Objects and diagnostics produced by interpreting a master script.</p>
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.opendss.DSSCircuit.active">
+<span class="sig-name descname"><span class="pre">active</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference internal" href="#VeraGridEngine.IO.opendss.native_parser.DSSObject" title="VeraGridEngine.IO.opendss.native_parser.DSSObject"><span class="pre">DSSObject</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><a class="headerlink" href="#VeraGridEngine.IO.opendss.DSSCircuit.active" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.opendss.DSSCircuit.directory">
+<span class="sig-name descname"><span class="pre">directory</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">Path</span></span><a class="headerlink" href="#VeraGridEngine.IO.opendss.DSSCircuit.directory" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.opendss.DSSCircuit.files">
+<span class="sig-name descname"><span class="pre">files</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">list</span><span class="p"><span class="pre">[</span></span><span class="pre">Path</span><span class="p"><span class="pre">]</span></span></span><a class="headerlink" href="#VeraGridEngine.IO.opendss.DSSCircuit.files" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.opendss.DSSCircuit.logger">
+<span class="sig-name descname"><span class="pre">logger</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference internal" href="VeraGridEngine.html#VeraGridEngine.basic_structures.Logger" title="VeraGridEngine.basic_structures.Logger"><span class="pre">Logger</span></a></span><a class="headerlink" href="#VeraGridEngine.IO.opendss.DSSCircuit.logger" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.opendss.DSSCircuit.objects">
+<span class="sig-name descname"><span class="pre">objects</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">dict</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><a class="reference internal" href="#VeraGridEngine.IO.opendss.native_parser.DSSObject" title="VeraGridEngine.IO.opendss.native_parser.DSSObject"><span class="pre">DSSObject</span></a><span class="p"><span class="pre">]</span></span></span><a class="headerlink" href="#VeraGridEngine.IO.opendss.DSSCircuit.objects" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.opendss.DSSCircuit.options">
+<span class="sig-name descname"><span class="pre">options</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">dict</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">str</span><span class="p"><span class="pre">]</span></span></span><a class="headerlink" href="#VeraGridEngine.IO.opendss.DSSCircuit.options" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.opendss.DSSObject">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">VeraGridEngine.IO.opendss.</span></span><span class="sig-name descname"><span class="pre">DSSObject</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">class_name</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">name</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../../_modules/VeraGridEngine/IO/opendss/native_parser.html#DSSObject"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#VeraGridEngine.IO.opendss.DSSObject" title="Link to this definition"></a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">object</span></code></p>
+<p>An OpenDSS object and the properties assigned to it, in script order.</p>
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.opendss.DSSObject.class_name">
+<span class="sig-name descname"><span class="pre">class_name</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">str</span></span><a class="headerlink" href="#VeraGridEngine.IO.opendss.DSSObject.class_name" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.opendss.DSSObject.linecode_states">
+<span class="sig-name descname"><span class="pre">linecode_states</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">dict</span><span class="p"><span class="pre">[</span></span><span class="pre">int</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">list</span><span class="p"><span class="pre">[</span></span><span class="pre">tuple</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">str</span><span class="p"><span class="pre">]</span></span><span class="p"><span class="pre">]</span></span><span class="p"><span class="pre">]</span></span></span><a class="headerlink" href="#VeraGridEngine.IO.opendss.DSSObject.linecode_states" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.opendss.DSSObject.name">
+<span class="sig-name descname"><span class="pre">name</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">str</span></span><a class="headerlink" href="#VeraGridEngine.IO.opendss.DSSObject.name" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.opendss.DSSObject.properties">
+<span class="sig-name descname"><span class="pre">properties</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">list</span><span class="p"><span class="pre">[</span></span><span class="pre">tuple</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">str</span><span class="p"><span class="pre">]</span></span><span class="p"><span class="pre">]</span></span></span><a class="headerlink" href="#VeraGridEngine.IO.opendss.DSSObject.properties" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.opendss.DSSObject.property_directories">
+<span class="sig-name descname"><span class="pre">property_directories</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">dict</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">Path</span><span class="p"><span class="pre">]</span></span></span><a class="headerlink" href="#VeraGridEngine.IO.opendss.DSSObject.property_directories" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.opendss.from_opendss">
+<span class="sig-prename descclassname"><span class="pre">VeraGridEngine.IO.opendss.</span></span><span class="sig-name descname"><span class="pre">from_opendss</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">path</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">logger</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="VeraGridEngine.html#VeraGridEngine.basic_structures.Logger" title="VeraGridEngine.basic_structures.Logger"><span class="pre">Logger</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="VeraGridEngine.Devices.html#VeraGridEngine.Devices.multi_circuit.MultiCircuit" title="VeraGridEngine.Devices.multi_circuit.MultiCircuit"><span class="pre">MultiCircuit</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span></span><a class="headerlink" href="#VeraGridEngine.IO.opendss.from_opendss" title="Link to this definition"></a></dt>
+<dd><p>Import supported objects from an OpenDSS master script.</p>
+<p>The conversion is a balanced approximation; consult diagnostics for
+unsupported properties, phase topology and control behavior.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>path</strong> – OpenDSS master file.</p></li>
+<li><p><strong>logger</strong> – Optional destination for diagnostics.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>VeraGrid circuit, or None if the entry file cannot form a circuit.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.opendss.native_opendss_to_veragrid">
+<span class="sig-prename descclassname"><span class="pre">VeraGridEngine.IO.opendss.</span></span><span class="sig-name descname"><span class="pre">native_opendss_to_veragrid</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">path</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">logger</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="VeraGridEngine.html#VeraGridEngine.basic_structures.Logger" title="VeraGridEngine.basic_structures.Logger"><span class="pre">Logger</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="VeraGridEngine.Devices.html#VeraGridEngine.Devices.multi_circuit.MultiCircuit" title="VeraGridEngine.Devices.multi_circuit.MultiCircuit"><span class="pre">MultiCircuit</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span></span><a class="reference internal" href="../../../_modules/VeraGridEngine/IO/opendss/native_to_veragrid.html#native_opendss_to_veragrid"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#VeraGridEngine.IO.opendss.native_opendss_to_veragrid" title="Link to this definition"></a></dt>
+<dd><p>Import supported objects from an OpenDSS master script.</p>
+<p>The conversion is a balanced approximation; consult diagnostics for
+unsupported properties, phase topology and control behavior.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>path</strong> – OpenDSS master file.</p></li>
+<li><p><strong>logger</strong> – Optional destination for diagnostics.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>VeraGrid circuit, or None if the entry file cannot form a circuit.</p>
 </dd>
 </dl>
 </dd></dl>
 
 <dl class="py function">
 <dt class="sig sig-object py" id="VeraGridEngine.IO.opendss.opendss_to_veragrid">
-<span class="sig-prename descclassname"><span class="pre">VeraGridEngine.IO.opendss.</span></span><span class="sig-name descname"><span class="pre">opendss_to_veragrid</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">path</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">solve</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">bool</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">True</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">name</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">logger</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="VeraGridEngine.html#VeraGridEngine.basic_structures.Logger" title="VeraGridEngine.basic_structures.Logger"><span class="pre">Logger</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="VeraGridEngine.Devices.html#VeraGridEngine.Devices.multi_circuit.MultiCircuit" title="VeraGridEngine.Devices.multi_circuit.MultiCircuit"><span class="pre">MultiCircuit</span></a></span></span><a class="reference internal" href="../../../_modules/VeraGridEngine/IO/opendss/opendss_to_veragrid.html#opendss_to_veragrid"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#VeraGridEngine.IO.opendss.opendss_to_veragrid" title="Link to this definition"></a></dt>
-<dd><p>Import a <code class="docutils literal notranslate"><span class="pre">.dss</span></code> master file into a balanced positive-sequence grid.</p>
-<p>OpenDSSDirect.py is optional. Install it with <code class="docutils literal notranslate"><span class="pre">pip</span> <span class="pre">install</span> <span class="pre">OpenDSSDirect.py</span></code>.
-Unsupported or approximated source features are logged as warnings.
-Unbalanced phase topology and OpenDSS control objects are not fully modeled;
-inspect the supplied logger for approximations and circuit elements without
-a native VeraGrid mapping.</p>
+<span class="sig-prename descclassname"><span class="pre">VeraGridEngine.IO.opendss.</span></span><span class="sig-name descname"><span class="pre">opendss_to_veragrid</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">path</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">logger</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="VeraGridEngine.html#VeraGridEngine.basic_structures.Logger" title="VeraGridEngine.basic_structures.Logger"><span class="pre">Logger</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="VeraGridEngine.Devices.html#VeraGridEngine.Devices.multi_circuit.MultiCircuit" title="VeraGridEngine.Devices.multi_circuit.MultiCircuit"><span class="pre">MultiCircuit</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span></span><a class="headerlink" href="#VeraGridEngine.IO.opendss.opendss_to_veragrid" title="Link to this definition"></a></dt>
+<dd><p>Import supported objects from an OpenDSS master script.</p>
+<p>The conversion is a balanced approximation; consult diagnostics for
+unsupported properties, phase topology and control behavior.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
-<li><p><strong>path</strong> – Path to the OpenDSS master file.</p></li>
-<li><p><strong>solve</strong> – Whether to solve the compiled OpenDSS circuit before import.</p></li>
-<li><p><strong>name</strong> – Optional VeraGrid circuit name override.</p></li>
-<li><p><strong>logger</strong> – Optional VeraGrid logger to receive import information and
-warnings. A new logger is used when omitted.</p></li>
+<li><p><strong>path</strong> – OpenDSS master file.</p></li>
+<li><p><strong>logger</strong> – Optional destination for diagnostics.</p></li>
 </ul>
 </dd>
 <dt class="field-even">Returns<span class="colon">:</span></dt>
-<dd class="field-even"><p>Imported VeraGrid circuit.</p>
+<dd class="field-even"><p>VeraGrid circuit, or None if the entry file cannot form a circuit.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.opendss.parse_opendss">
+<span class="sig-prename descclassname"><span class="pre">VeraGridEngine.IO.opendss.</span></span><span class="sig-name descname"><span class="pre">parse_opendss</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">path</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">logger</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="VeraGridEngine.html#VeraGridEngine.basic_structures.Logger" title="VeraGridEngine.basic_structures.Logger"><span class="pre">Logger</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="#VeraGridEngine.IO.opendss.native_parser.DSSCircuit" title="VeraGridEngine.IO.opendss.native_parser.DSSCircuit"><span class="pre">DSSCircuit</span></a></span></span><a class="reference internal" href="../../../_modules/VeraGridEngine/IO/opendss/native_parser.html#parse_opendss"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#VeraGridEngine.IO.opendss.parse_opendss" title="Link to this definition"></a></dt>
+<dd><p>Interpret a master DSS file and return its intermediate object model.</p>
+<p>Relative Redirect paths are resolved from the file containing the command;
+Compile changes the interpreter’s current directory. Unimplemented commands
+are reported to the logger, so callers can assess model completeness.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>path</strong> – Path to the master file.</p></li>
+<li><p><strong>logger</strong> – Optional destination for diagnostics.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>Intermediate OpenDSS circuit.</p>
 </dd>
 </dl>
 </dd></dl>

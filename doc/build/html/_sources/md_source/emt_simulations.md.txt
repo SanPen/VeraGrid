@@ -1,5 +1,14 @@
 # 🔬 EMT simulations
 
+## Settings
+
+Open **Settings** and select the corresponding page:
+
+**EMT Dynamics**
+
+![EMT Dynamics settings](figures/settings/vg-setting-emt-dynamics.png)
+
+
 Electromagnetic transient (EMT) simulation is VeraGrid's instantaneous phase-domain workflow. It resolves voltages and currents through time and is intended for phenomena that cannot be represented adequately by fundamental-frequency phasors.
 
 ---

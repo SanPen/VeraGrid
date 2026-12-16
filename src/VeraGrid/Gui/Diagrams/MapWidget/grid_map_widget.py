@@ -89,7 +89,8 @@ from VeraGrid.Gui.Diagrams.PowerInfrastructure.power_circuit_enrichment import (
     connect_circuit_islands,
     infer_power_transformers,
 )
-from VeraGrid.Gui.Diagrams.PowerInfrastructure.power_import_reconcile import PowerImportPlan, reconcile_power_import
+from VeraGrid.Gui.Diagrams.PowerInfrastructure.power_import_reconcile import (PowerImportPlan, reconcile_power_import,
+                                                                              validate_assembled_power_import)
 from VeraGridEngine.Devices.Branches.overhead_line_type import OverheadLineType
 from VeraGridEngine.Devices.Branches.sequence_line_type import SequenceLineType
 from VeraGridEngine.Devices.Branches.underground_line_type import UndergroundLineType
@@ -727,7 +728,7 @@ class GridMapWidget(BaseDiagramWidget):
         :return: None.
         """
         if self._power_import_worker is not None:
-            self.gui.show_warning_toast(self.tr("An OSM power import is already running."))
+            self.report_osm_power_import_error(self.tr("An OSM power import is already running."))
         elif self._power_import_dialog is not None and is_dialog_available(self._power_import_dialog):
             # Reuse the active non-modal window instead of opening a duplicate.
             self._power_import_dialog.show()
@@ -876,18 +877,22 @@ class GridMapWidget(BaseDiagramWidget):
             skip: int = dialog.ui.waypoint_skip_spinBox.value()
             snap_distance: int = dialog.ui.snap_distance_spinBox.value()
             aggressiveness: ConnectionAggressiveness = dialog.ui.aggressiveness_comboBox.currentData()
+            assemble: bool = dialog.ui.assemble_check.isChecked()
+            minimum_voltage: float = dialog.ui.minimum_voltage.value()
+            maximum_gap: float = dialog.ui.maximum_gap.value()
             self._cleanup_power_import_dialog()
             self._power_import_circuit = circuit
             self._power_import_diagram = diagram
             worker: PowerImportWorker = PowerImportWorker(area[0], area[1], area[2], area[3], zoom,
                                                           os.path.join(tiles_path(), 'openfreemap_vectors'), skip,
                                                           endpoint_snap_m=snap_distance,
-                                                          connection_aggressiveness=aggressiveness)
+                                                          connection_aggressiveness=aggressiveness,
+                                                          assemble=assemble, minimum_voltage=minimum_voltage,
+                                                          maximum_gap_km=maximum_gap, frequency=circuit.fBase)
             self._power_import_worker = worker
             worker.signals.succeeded.connect(self.finish_osm_power_import)
             worker.signals.failed.connect(self.fail_osm_power_import)
             self.gui.diagrams_tab.power_import_pool.start(worker)
-            self.gui.show_info_toast(self.tr("Importing OSM power infrastructure…"))
         else:
             self._cleanup_power_import_dialog()
 
@@ -916,6 +921,21 @@ class GridMapWidget(BaseDiagramWidget):
         east, south = self.map.tile_src.Tile2Geo(right, bottom)
         return west, max(-85.05112878, south), east, min(85.05112878, north)
 
+    def report_osm_power_import_error(self, message: str, logger: Logger | None = None) -> None:
+        """Display an import failure together with any conversion diagnostics.
+
+        :param message: Failure details.
+        :param logger: Existing import diagnostics, if conversion had started.
+        :return: None.
+        """
+        if logger is None:
+            logger = Logger()
+        else:
+            pass
+        logger.add_error(self.tr('OSM power import failed'), value=message)
+        self._power_import_log = logger
+        self.gui.show_logs(logger, name=self.tr('OSM power import log'))
+
     def fail_osm_power_import(self, message: str) -> None:
         """Report an unsuccessful background import.
 
@@ -924,7 +944,7 @@ class GridMapWidget(BaseDiagramWidget):
         """
         self._power_import_worker = None
         if self._power_import_circuit is not None:
-            self.gui.show_error_toast(self.tr("OSM power import failed: ") + message)
+            self.report_osm_power_import_error(message)
         else:
             pass
 
@@ -945,17 +965,25 @@ class GridMapWidget(BaseDiagramWidget):
         :param logger: Import warnings.
         :return: None.
         """
+        assembled: bool = self._power_import_worker is not None and self._power_import_worker.assemble
         self._power_import_worker = None
         if self.circuit is not self._power_import_circuit or self.diagram is not self._power_import_diagram:
-            self.gui.show_warning_toast(self.tr("The circuit changed while the OSM import was running."))
+            self.report_osm_power_import_error(self.tr("The circuit changed while the OSM import was running."), logger)
         elif len(imported.substations) == 0 and len(imported.get_lines()) == 0 and len(imported.get_hvdc()) == 0:
-            self.gui.show_warning_toast(self.tr("No power infrastructure was found in the visible area."))
+            self.report_osm_power_import_error(self.tr("No power infrastructure was found in the visible area."), logger)
         else:
             target: MultiCircuit = self.circuit
             try:
-                apply_power_line_catalogue(imported, target, logger)
-                infer_power_transformers(imported, logger)
+                if assembled:
+                    pass
+                else:
+                    apply_power_line_catalogue(imported, target, logger)
+                    infer_power_transformers(imported, logger)
                 plan: PowerImportPlan = reconcile_power_import(imported, target, logger)
+                if assembled:
+                    validate_assembled_power_import(imported, target, plan)
+                else:
+                    pass
                 existing, _ = target.get_all_elements_dict()
                 incoming, _ = imported.get_all_elements_dict()
                 collisions: set[str] = {key for key in existing.keys() & incoming.keys()
@@ -965,9 +993,36 @@ class GridMapWidget(BaseDiagramWidget):
                 else:
                     pass
             except Exception as error:
-                self.gui.show_error_toast(self.tr("OSM power import failed: ") + str(error))
+                self.report_osm_power_import_error(str(error), logger)
                 return
             self._power_import_log = logger
+            for wire in imported.wire_types:
+                if wire not in target.wire_types:
+                    target.add_wire(wire)
+                else:
+                    pass
+            for tower in imported.overhead_line_types:
+                if tower not in target.overhead_line_types:
+                    target.add_overhead_line(tower)
+                else:
+                    pass
+            for cable in imported.underground_cable_types:
+                if cable not in target.underground_cable_types:
+                    target.add_underground_line(cable)
+                else:
+                    pass
+            for line in imported.get_lines():
+                if (line.idtag not in plan.skipped and isinstance(line.template, SequenceLineType)
+                        and line.template in imported.sequence_line_types and line.template not in target.sequence_line_types):
+                    target.add_sequence_line(line.template)
+                else:
+                    pass
+            for transformer in imported.get_transformers2w():
+                if (transformer.idtag not in plan.skipped and transformer.template in imported.transformer_types
+                        and transformer.template not in target.transformer_types):
+                    target.add_transformer_type(transformer.template)
+                else:
+                    pass
             for device in imported.technologies:
                 if device.idtag not in plan.skipped:
                     target.add_technology(device)
@@ -1090,7 +1145,10 @@ class GridMapWidget(BaseDiagramWidget):
                     pass
             self.draw_diagram(source_diagram)
             self.update_device_sizes()
-            self.gui.show_warning_toast(self.tr("OSM power imported. Equipment is inactive; see the map's OSM import log for details."))
+            if logger.has_errors():
+                self.gui.show_logs(logger, name=self.tr('OSM power import log'))
+            else:
+                self.gui.show_info_toast(self.tr("OSM power infrastructure imported. See the import log for details."))
 
     def color_substations_by(self) -> None:
         """Choose substation colours for this map.

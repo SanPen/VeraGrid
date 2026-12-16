@@ -1,10 +1,27 @@
 # 🚢 Net transfer capacity optimization
 
+## Settings
+
+Open **Settings** and select the corresponding page:
+
+**NTC Optimization**
+
+![NTC Optimization settings](figures/settings/vg-setting-ntc-optimization.png)
+
+**Linear NTC**
+
+![Linear NTC settings](figures/settings/vg-setting-linear-ntc.png)
+
+**Area / Zone Transfer**
+
+![Area / Zone Transfer settings](figures/settings/vg-setting-area-zone-transfer.png)
+
+
 The net transfer capacity optimization is an optimization routine that
 tries to move as much power between two given areas as possible.
 This optimization is done using linear programming.
 
-![](figures/settings-ntc.png)
+
 
 ---
 

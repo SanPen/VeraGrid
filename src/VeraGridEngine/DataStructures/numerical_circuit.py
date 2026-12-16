@@ -1058,10 +1058,11 @@ class NumericalCircuit:
                                force_only_pq_pv_vd_types=False) -> si.SimulationIndices:
         """
         Get the simulation indices
+
         :param Sbus: Array of bus powers (optional)
         :param bus_types: different array of bus_types (optional)
         :param force_only_pq_pv_vd_types: if true, all bus types are forced into PQ PV or VD,
-                                          for certain types of simulations that cannot handle other bus types
+            for certain types of simulations that cannot handle other bus types
         :return: SimulationIndices
         """
         if Sbus is None:

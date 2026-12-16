@@ -1,0 +1,790 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../../../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VeraGridEngine.IO.dgs.writer package &mdash; VeraGrid 7.0.3 documentation</title>
+      <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/graphviz.css?v=4ae1632d" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/style.css?v=551622eb" />
+
+  
+      <script src="../../../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../../../_static/documentation_options.js?v=d81d3405"></script>
+      <script src="../../../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../../../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../../../genindex.html" />
+    <link rel="search" title="Search" href="../../../search.html" />
+    <link rel="next" title="VeraGridEngine.IO.epc package" href="VeraGridEngine.IO.epc.html" />
+    <link rel="prev" title="VeraGridEngine.IO.dgs.parser.graphical package" href="VeraGridEngine.IO.dgs.parser.graphical.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../../../index.html" class="icon icon-home">
+            VeraGrid
+              <img src="../../../_static/veragrid-logo.svg" class="logo" alt="Logo"/>
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../../../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/installation.html">💽 Installation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/user_interface.html">📊 User interface</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/veragrid_scripting_guide.html">📑 VeraGrid scripting guide</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/grid_analysis.html">🔎 Grid analysis</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/structure.html">🌁 Structure of VeraGrid</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/modelling.html">📐 Grid Modelling</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/device_relationships.html">🌟 Device Relationship Graph</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/model_debugging.html">🪲 Model debugging</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/file_operations.html">💾 File loading and saving</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/topology.html">🌵 Topology</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/clustering.html">🎳 Clustering</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/grid_reduction.html">👾 Grid Reduction</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/procedural_grid.html">🕸️ Procedural Grid Expansion</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/power_flow.html">🔥 Power flow</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/harmonics.html">🌊 Three-phase harmonics</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/linear_analysis.html">📏 Linear analysis</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/optimal_power_flow.html">🏁 Optimal power flow</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/sddp.html">💧🔋 Stochastic Dual Dynamic Programming (SDDP)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/short_circuit.html">⚡ Short-Circuit</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/protection_coordination.html">🛡️ Protection Coordination</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/protection_sequence.html">⚡ Protection Operation Sequences</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/stochastic_power_flow.html">🎲 Stochastic power flow</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/continuation_power_flow.html">➿ Continuation power flow</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/sigma_analysis.html">🌘 Sigma analysis</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/solar_wizard.html">☀️ Solar power wizard</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/contingency_analysis.html">💥 Contingency analysis</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/investment_optimization.html">🏦 Investment optimization</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/cascading.html">🎢 Cascading</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/net_transfer_capacity.html">🚢 Net transfer capacity optimization</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/nodal_hosting_capacity.html">🏭 Nodal hosting capacity</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/reliability.html">🚧 Reliability</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/state_estimation.html">🌀 State estimation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/dynamic_simulations.html">🧲 Dynamic simulations</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/fmu.html">🔌 Functional Mock-up Units (FMUs)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/development.html">💻 Development</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/plugins.html">🧩 Plugins</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/license.html">📜 License</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/data_models.html">Data Models</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="modules.html">VeraGridEngine</a><ul class="current">
+<li class="toctree-l2 current"><a class="reference internal" href="VeraGridEngine.html">VeraGridEngine package</a><ul class="current">
+<li class="toctree-l3 current"><a class="reference internal" href="VeraGridEngine.html#subpackages">Subpackages</a><ul class="current">
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.Compilers.html">VeraGridEngine.Compilers package</a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.DataStructures.html">VeraGridEngine.DataStructures package</a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.Devices.html">VeraGridEngine.Devices package</a></li>
+<li class="toctree-l4 current"><a class="reference internal" href="VeraGridEngine.IO.html">VeraGridEngine.IO package</a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.Simulations.html">VeraGridEngine.Simulations package</a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.Templates.html">VeraGridEngine.Templates package</a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.Topology.html">VeraGridEngine.Topology package</a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.Utils.html">VeraGridEngine.Utils package</a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.data.html">VeraGridEngine.data package</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="VeraGridEngine.html#submodules">Submodules</a></li>
+<li class="toctree-l3"><a class="reference internal" href="VeraGridEngine.html#module-VeraGridEngine.api">VeraGridEngine.api module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="VeraGridEngine.html#module-VeraGridEngine.basic_structures">VeraGridEngine.basic_structures module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="VeraGridEngine.html#module-VeraGridEngine.data_logger">VeraGridEngine.data_logger module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="VeraGridEngine.html#module-VeraGridEngine.enumerations">VeraGridEngine.enumerations module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="VeraGridEngine.html#module-VeraGridEngine">Module contents</a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../../index.html">VeraGrid</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../../../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="modules.html">VeraGridEngine</a></li>
+          <li class="breadcrumb-item"><a href="VeraGridEngine.html">VeraGridEngine package</a></li>
+          <li class="breadcrumb-item"><a href="VeraGridEngine.IO.html">VeraGridEngine.IO package</a></li>
+          <li class="breadcrumb-item"><a href="VeraGridEngine.IO.dgs.html">VeraGridEngine.IO.dgs package</a></li>
+      <li class="breadcrumb-item active">VeraGridEngine.IO.dgs.writer package</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="../../../_sources/rst_source/api/auto/VeraGridEngine.IO.dgs.writer.rst.txt" rel="nofollow"> View page source</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="veragridengine-io-dgs-writer-package">
+<h1>VeraGridEngine.IO.dgs.writer package<a class="headerlink" href="#veragridengine-io-dgs-writer-package" title="Link to this heading"></a></h1>
+<section id="submodules">
+<h2>Submodules<a class="headerlink" href="#submodules" title="Link to this heading"></a></h2>
+</section>
+<section id="module-VeraGridEngine.IO.dgs.writer.common">
+<span id="veragridengine-io-dgs-writer-common-module"></span><h2>VeraGridEngine.IO.dgs.writer.common module<a class="headerlink" href="#module-VeraGridEngine.IO.dgs.writer.common" title="Link to this heading"></a></h2>
+<dl class="py function">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.dgs.writer.common.add_element_cubicles_with_state">
+<span class="sig-prename descclassname"><span class="pre">VeraGridEngine.IO.dgs.writer.common.</span></span><span class="sig-name descname"><span class="pre">add_element_cubicles_with_state</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">dgs_grid</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="VeraGridEngine.IO.dgs.devices.html#VeraGridEngine.IO.dgs.devices.dgs_circuit.DgsCircuit" title="VeraGridEngine.IO.dgs.devices.dgs_circuit.DgsCircuit"><span class="pre">DgsCircuit</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">element_id</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">dgs_buses</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">List</span><span class="p"><span class="pre">[</span></span><a class="reference internal" href="VeraGridEngine.IO.dgs.devices.substations.html#VeraGridEngine.IO.dgs.devices.substations.elmterm.ElmTerm" title="VeraGridEngine.IO.dgs.devices.substations.elmterm.ElmTerm"><span class="pre">ElmTerm</span></a><span class="p"><span class="pre">]</span></span></span></em>, <em class="sig-param"><span class="n"><span class="pre">switch_state</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">switch_type_id</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">''</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">switch_iuse</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">switch_usage</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">'CBK'</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">None</span></span></span><a class="reference internal" href="../../../_modules/VeraGridEngine/IO/dgs/writer/common.html#add_element_cubicles_with_state"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#VeraGridEngine.IO.dgs.writer.common.add_element_cubicles_with_state" title="Link to this definition"></a></dt>
+<dd><p>Add cubicles and patch the generated StaSwitch state metadata.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>dgs_grid</strong> – Target DGS circuit</p></li>
+<li><p><strong>element_id</strong> – DGS element ID</p></li>
+<li><p><strong>dgs_buses</strong> – Connected buses</p></li>
+<li><p><strong>switch_state</strong> – Optional cubicle switch state</p></li>
+<li><p><strong>switch_type_id</strong> – Optional TypSwitch pointer</p></li>
+<li><p><strong>switch_iuse</strong> – StaSwitch use code</p></li>
+<li><p><strong>switch_usage</strong> – StaSwitch usage string</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>None</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.dgs.writer.common.convert_branch_impedance_to_elm_sind">
+<span class="sig-prename descclassname"><span class="pre">VeraGridEngine.IO.dgs.writer.common.</span></span><span class="sig-name descname"><span class="pre">convert_branch_impedance_to_elm_sind</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">branch</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="VeraGridEngine.Devices.Branches.html#VeraGridEngine.Devices.Branches.series_reactance.SeriesReactance" title="VeraGridEngine.Devices.Branches.series_reactance.SeriesReactance"><span class="pre">SeriesReactance</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">new_id</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">fold_id</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">sbase_mva</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">t</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">scn_idx</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="VeraGridEngine.IO.dgs.devices.branches.html#VeraGridEngine.IO.dgs.devices.branches.elmsind.ElmSind" title="VeraGridEngine.IO.dgs.devices.branches.elmsind.ElmSind"><span class="pre">ElmSind</span></a></span></span><a class="reference internal" href="../../../_modules/VeraGridEngine/IO/dgs/writer/common.html#convert_branch_impedance_to_elm_sind"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#VeraGridEngine.IO.dgs.writer.common.convert_branch_impedance_to_elm_sind" title="Link to this definition"></a></dt>
+<dd><p>Convert a VeraGrid series reactance into a DGS <code class="docutils literal notranslate"><span class="pre">ElmSind</span></code>.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>branch</strong> – VeraGrid series reactance</p></li>
+<li><p><strong>new_id</strong> – DGS element ID</p></li>
+<li><p><strong>fold_id</strong> – Parent folder ID</p></li>
+<li><p><strong>sbase_mva</strong> – Circuit base power in MVA</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>DGS series impedance element</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.dgs.writer.common.convert_switch_to_dgs_type">
+<span class="sig-prename descclassname"><span class="pre">VeraGridEngine.IO.dgs.writer.common.</span></span><span class="sig-name descname"><span class="pre">convert_switch_to_dgs_type</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">switch</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="VeraGridEngine.Devices.Branches.html#VeraGridEngine.Devices.Branches.switch.Switch" title="VeraGridEngine.Devices.Branches.switch.Switch"><span class="pre">Switch</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">new_id</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">fold_id</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">sbase_mva</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">t</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">scn_idx</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="VeraGridEngine.IO.dgs.devices.types.html#VeraGridEngine.IO.dgs.devices.types.typswitch.TypSwitch" title="VeraGridEngine.IO.dgs.devices.types.typswitch.TypSwitch"><span class="pre">TypSwitch</span></a></span></span><a class="reference internal" href="../../../_modules/VeraGridEngine/IO/dgs/writer/common.html#convert_switch_to_dgs_type"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#VeraGridEngine.IO.dgs.writer.common.convert_switch_to_dgs_type" title="Link to this definition"></a></dt>
+<dd><p>Convert a VeraGrid switch electrical data into a DGS <code class="docutils literal notranslate"><span class="pre">TypSwitch</span></code>.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>switch</strong> – VeraGrid switch</p></li>
+<li><p><strong>new_id</strong> – DGS type ID</p></li>
+<li><p><strong>fold_id</strong> – Parent folder ID</p></li>
+<li><p><strong>sbase_mva</strong> – Circuit base power in MVA</p></li>
+<li><p><strong>t</strong> – Optional time index</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>DGS switch type</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.dgs.writer.common.get_bus_voltage_for_branch">
+<span class="sig-prename descclassname"><span class="pre">VeraGridEngine.IO.dgs.writer.common.</span></span><span class="sig-name descname"><span class="pre">get_bus_voltage_for_branch</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">bus_from</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="VeraGridEngine.Devices.Substation.html#VeraGridEngine.Devices.Substation.bus.Bus" title="VeraGridEngine.Devices.Substation.bus.Bus"><span class="pre">Bus</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">bus_to</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="VeraGridEngine.Devices.Substation.html#VeraGridEngine.Devices.Substation.bus.Bus" title="VeraGridEngine.Devices.Substation.bus.Bus"><span class="pre">Bus</span></a></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">float</span></span></span><a class="reference internal" href="../../../_modules/VeraGridEngine/IO/dgs/writer/common.html#get_bus_voltage_for_branch"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#VeraGridEngine.IO.dgs.writer.common.get_bus_voltage_for_branch" title="Link to this definition"></a></dt>
+<dd><p>Return the representative nominal voltage for a two-terminal branch.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>bus_from</strong> – From bus</p></li>
+<li><p><strong>bus_to</strong> – To bus</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>Nominal voltage in kV</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.dgs.writer.common.get_bus_voltage_for_injection">
+<span class="sig-prename descclassname"><span class="pre">VeraGridEngine.IO.dgs.writer.common.</span></span><span class="sig-name descname"><span class="pre">get_bus_voltage_for_injection</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">bus</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="VeraGridEngine.Devices.Substation.html#VeraGridEngine.Devices.Substation.bus.Bus" title="VeraGridEngine.Devices.Substation.bus.Bus"><span class="pre">Bus</span></a></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">float</span></span></span><a class="reference internal" href="../../../_modules/VeraGridEngine/IO/dgs/writer/common.html#get_bus_voltage_for_injection"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#VeraGridEngine.IO.dgs.writer.common.get_bus_voltage_for_injection" title="Link to this definition"></a></dt>
+<dd><p>Return the nominal voltage of an injection bus.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>bus</strong> – Connection bus</p>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>Nominal voltage in kV</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.dgs.writer.common.get_line_export_length">
+<span class="sig-prename descclassname"><span class="pre">VeraGridEngine.IO.dgs.writer.common.</span></span><span class="sig-name descname"><span class="pre">get_line_export_length</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">line</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="VeraGridEngine.Devices.Branches.html#VeraGridEngine.Devices.Branches.line.Line" title="VeraGridEngine.Devices.Branches.line.Line"><span class="pre">Line</span></a></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">float</span></span></span><a class="reference internal" href="../../../_modules/VeraGridEngine/IO/dgs/writer/common.html#get_line_export_length"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#VeraGridEngine.IO.dgs.writer.common.get_line_export_length" title="Link to this definition"></a></dt>
+<dd><p>Return the DGS-exported line length.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>line</strong> – VeraGrid line</p>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>Export length in km</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.dgs.writer.common.get_table_tap_law">
+<span class="sig-prename descclassname"><span class="pre">VeraGridEngine.IO.dgs.writer.common.</span></span><span class="sig-name descname"><span class="pre">get_table_tap_law</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">tr</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="VeraGridEngine.Devices.Branches.html#VeraGridEngine.Devices.Branches.transformer.Transformer2W" title="VeraGridEngine.Devices.Branches.transformer.Transformer2W"><span class="pre">Transformer2W</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">logger</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="VeraGridEngine.html#VeraGridEngine.basic_structures.Logger" title="VeraGridEngine.basic_structures.Logger"><span class="pre">Logger</span></a></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">Tuple</span><span class="p"><span class="pre">[</span></span><span class="pre">float</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">int</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">bool</span><span class="p"><span class="pre">]</span></span></span></span><a class="reference internal" href="../../../_modules/VeraGridEngine/IO/dgs/writer/common.html#get_table_tap_law"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#VeraGridEngine.IO.dgs.writer.common.get_table_tap_law" title="Link to this definition"></a></dt>
+<dd><p>Recover the PowerFactory law behind an exact tap table: 1 + (position - neutral) * step,
+or its reciprocal when the tap sits on the to bus.</p>
+<p>A table with no such law keeps its current module, which is the operating point, on a line
+through the neutral. A neutral whose module is not 1 cannot carry it, so the position beside
+becomes the neutral, on the side that keeps the direction of the table when it is in range.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>tr</strong> – VeraGrid transformer whose tap changer has an exact table and more than one position</p></li>
+<li><p><strong>logger</strong> – Logger of the export</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>Signed step in per unit, neutral position, and whether the tap sits on the to bus</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.dgs.writer.common.get_tap_phase_step_angle">
+<span class="sig-prename descclassname"><span class="pre">VeraGridEngine.IO.dgs.writer.common.</span></span><span class="sig-name descname"><span class="pre">get_tap_phase_step_angle</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">tc_type</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="VeraGridEngine.html#VeraGridEngine.enumerations.TapChangerTypes" title="VeraGridEngine.enumerations.TapChangerTypes"><span class="pre">TapChangerTypes</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">asymmetry_angle_deg</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">float</span></span></span><a class="reference internal" href="../../../_modules/VeraGridEngine/IO/dgs/writer/common.html#get_tap_phase_step_angle"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#VeraGridEngine.IO.dgs.writer.common.get_tap_phase_step_angle" title="Link to this definition"></a></dt>
+<dd><p>Convert a VeraGrid tap changer mode into the PowerFactory <code class="docutils literal notranslate"><span class="pre">phitr</span></code> angle.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>tc_type</strong> – VeraGrid tap changer type</p></li>
+<li><p><strong>asymmetry_angle_deg</strong> – VeraGrid asymmetry angle in degrees</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>PowerFactory tap phase step angle in degrees</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.dgs.writer.common.get_tr3_winding_tap_fields_from_vgrid">
+<span class="sig-prename descclassname"><span class="pre">VeraGridEngine.IO.dgs.writer.common.</span></span><span class="sig-name descname"><span class="pre">get_tr3_winding_tap_fields_from_vgrid</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">winding</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="VeraGridEngine.Devices.Branches.html#VeraGridEngine.Devices.Branches.winding.Winding" title="VeraGridEngine.Devices.Branches.winding.Winding"><span class="pre">Winding</span></a></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">Tuple</span><span class="p"><span class="pre">[</span></span><span class="pre">int</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">int</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">int</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">int</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">float</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">float</span><span class="p"><span class="pre">]</span></span></span></span><a class="reference internal" href="../../../_modules/VeraGridEngine/IO/dgs/writer/common.html#get_tr3_winding_tap_fields_from_vgrid"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#VeraGridEngine.IO.dgs.writer.common.get_tr3_winding_tap_fields_from_vgrid" title="Link to this definition"></a></dt>
+<dd><p>Export a VeraGrid winding tap changer into PowerFactory 3W winding tap fields.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>winding</strong> – VeraGrid internal winding</p>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p><code class="docutils literal notranslate"><span class="pre">(current_position,</span> <span class="pre">minimum_position,</span> <span class="pre">maximum_position,</span> <span class="pre">neutral_position,</span> <span class="pre">step_percent,</span> <span class="pre">phase_angle)</span></code></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.dgs.writer.common.get_transformer3w_side_sort_key">
+<span class="sig-prename descclassname"><span class="pre">VeraGridEngine.IO.dgs.writer.common.</span></span><span class="sig-name descname"><span class="pre">get_transformer3w_side_sort_key</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">side_data</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Tuple</span><span class="p"><span class="pre">[</span></span><a class="reference internal" href="VeraGridEngine.Devices.Substation.html#VeraGridEngine.Devices.Substation.bus.Bus" title="VeraGridEngine.Devices.Substation.bus.Bus"><span class="pre">Bus</span></a><span class="p"><span class="pre">,</span></span><span class="w"> </span><a class="reference internal" href="VeraGridEngine.Devices.Branches.html#VeraGridEngine.Devices.Branches.winding.Winding" title="VeraGridEngine.Devices.Branches.winding.Winding"><span class="pre">Winding</span></a><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">float</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">float</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">float</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">float</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">float</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">float</span><span class="p"><span class="pre">]</span></span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">float</span></span></span><a class="reference internal" href="../../../_modules/VeraGridEngine/IO/dgs/writer/common.html#get_transformer3w_side_sort_key"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#VeraGridEngine.IO.dgs.writer.common.get_transformer3w_side_sort_key" title="Link to this definition"></a></dt>
+<dd><p>Return the nominal-voltage sort key for a 3W transformer side.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>side_data</strong> – 3W side tuple used by the exporter</p>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>Connected bus nominal voltage in kV</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.dgs.writer.common.get_transformer_export_nominal_power">
+<span class="sig-prename descclassname"><span class="pre">VeraGridEngine.IO.dgs.writer.common.</span></span><span class="sig-name descname"><span class="pre">get_transformer_export_nominal_power</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">transformer</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="VeraGridEngine.Devices.Branches.html#VeraGridEngine.Devices.Branches.transformer.Transformer2W" title="VeraGridEngine.Devices.Branches.transformer.Transformer2W"><span class="pre">Transformer2W</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">sbase_mva</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">t</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">scn_idx</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">float</span></span></span><a class="reference internal" href="../../../_modules/VeraGridEngine/IO/dgs/writer/common.html#get_transformer_export_nominal_power"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#VeraGridEngine.IO.dgs.writer.common.get_transformer_export_nominal_power" title="Link to this definition"></a></dt>
+<dd><p>Return the nominal transformer rating to use when exporting short-circuit data.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>transformer</strong> – VeraGrid transformer</p></li>
+<li><p><strong>sbase_mva</strong> – Circuit base power in MVA</p></li>
+<li><p><strong>t</strong> – Optional time index</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>Nominal transformer power in MVA</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.dgs.writer.common.set_tr2_tap_control_fields_from_vgrid">
+<span class="sig-prename descclassname"><span class="pre">VeraGridEngine.IO.dgs.writer.common.</span></span><span class="sig-name descname"><span class="pre">set_tr2_tap_control_fields_from_vgrid</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">tr</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="VeraGridEngine.Devices.Branches.html#VeraGridEngine.Devices.Branches.transformer.Transformer2W" title="VeraGridEngine.Devices.Branches.transformer.Transformer2W"><span class="pre">Transformer2W</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">element</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="VeraGridEngine.IO.dgs.devices.branches.html#VeraGridEngine.IO.dgs.devices.branches.elmtr2.ElmTr2" title="VeraGridEngine.IO.dgs.devices.branches.elmtr2.ElmTr2"><span class="pre">ElmTr2</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">t</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">scn_idx</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">None</span></span></span><a class="reference internal" href="../../../_modules/VeraGridEngine/IO/dgs/writer/common.html#set_tr2_tap_control_fields_from_vgrid"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#VeraGridEngine.IO.dgs.writer.common.set_tr2_tap_control_fields_from_vgrid" title="Link to this definition"></a></dt>
+<dd><p>Fill the DGS transformer control fields from the VeraGrid branch control state.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>tr</strong> – VeraGrid transformer</p></li>
+<li><p><strong>element</strong> – DGS transformer element</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>None</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.dgs.writer.common.set_tr2_type_connections_from_branch">
+<span class="sig-prename descclassname"><span class="pre">VeraGridEngine.IO.dgs.writer.common.</span></span><span class="sig-name descname"><span class="pre">set_tr2_type_connections_from_branch</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">tr</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="VeraGridEngine.Devices.Branches.html#VeraGridEngine.Devices.Branches.transformer.Transformer2W" title="VeraGridEngine.Devices.Branches.transformer.Transformer2W"><span class="pre">Transformer2W</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">tpe</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="VeraGridEngine.IO.dgs.devices.types.html#VeraGridEngine.IO.dgs.devices.types.typtr2.TypTr2" title="VeraGridEngine.IO.dgs.devices.types.typtr2.TypTr2"><span class="pre">TypTr2</span></a></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">None</span></span></span><a class="reference internal" href="../../../_modules/VeraGridEngine/IO/dgs/writer/common.html#set_tr2_type_connections_from_branch"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#VeraGridEngine.IO.dgs.writer.common.set_tr2_type_connections_from_branch" title="Link to this definition"></a></dt>
+<dd><p>Fill the DGS 2W transformer connection fields from the branch orientation.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>tr</strong> – VeraGrid transformer</p></li>
+<li><p><strong>tpe</strong> – DGS type to populate</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>None</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.dgs.writer.common.switch_graphic_type_to_pf_usage">
+<span class="sig-prename descclassname"><span class="pre">VeraGridEngine.IO.dgs.writer.common.</span></span><span class="sig-name descname"><span class="pre">switch_graphic_type_to_pf_usage</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">graphic_type</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="VeraGridEngine.html#VeraGridEngine.enumerations.SwitchGraphicType" title="VeraGridEngine.enumerations.SwitchGraphicType"><span class="pre">SwitchGraphicType</span></a></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">Tuple</span><span class="p"><span class="pre">[</span></span><span class="pre">int</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">str</span><span class="p"><span class="pre">]</span></span></span></span><a class="reference internal" href="../../../_modules/VeraGridEngine/IO/dgs/writer/common.html#switch_graphic_type_to_pf_usage"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#VeraGridEngine.IO.dgs.writer.common.switch_graphic_type_to_pf_usage" title="Link to this definition"></a></dt>
+<dd><p>Convert a VeraGrid switch graphic type into PowerFactory usage fields.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>graphic_type</strong> – VeraGrid graphic type</p>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>Tuple with iUse and aUsage</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.dgs.writer.common.winding_type_to_pf_code">
+<span class="sig-prename descclassname"><span class="pre">VeraGridEngine.IO.dgs.writer.common.</span></span><span class="sig-name descname"><span class="pre">winding_type_to_pf_code</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">winding_type</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="VeraGridEngine.html#VeraGridEngine.enumerations.WindingType" title="VeraGridEngine.enumerations.WindingType"><span class="pre">WindingType</span></a></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">str</span></span></span><a class="reference internal" href="../../../_modules/VeraGridEngine/IO/dgs/writer/common.html#winding_type_to_pf_code"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#VeraGridEngine.IO.dgs.writer.common.winding_type_to_pf_code" title="Link to this definition"></a></dt>
+<dd><p>Convert a VeraGrid winding connection to the PowerFactory/DGS code.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>winding_type</strong> – VeraGrid winding connection</p>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>PowerFactory connection code</p>
+</dd>
+</dl>
+</dd></dl>
+
+</section>
+<section id="module-VeraGridEngine.IO.dgs.writer.dynamics">
+<span id="veragridengine-io-dgs-writer-dynamics-module"></span><h2>VeraGridEngine.IO.dgs.writer.dynamics module<a class="headerlink" href="#module-VeraGridEngine.IO.dgs.writer.dynamics" title="Link to this heading"></a></h2>
+<dl class="py function">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.dgs.writer.dynamics.generate_diesel_dsl_composite">
+<span class="sig-prename descclassname"><span class="pre">VeraGridEngine.IO.dgs.writer.dynamics.</span></span><span class="sig-name descname"><span class="pre">generate_diesel_dsl_composite</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">dgs_grid</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="VeraGridEngine.IO.dgs.devices.html#VeraGridEngine.IO.dgs.devices.dgs_circuit.DgsCircuit" title="VeraGridEngine.IO.dgs.devices.dgs_circuit.DgsCircuit"><span class="pre">DgsCircuit</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">name</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">net_id</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="VeraGridEngine.IO.dgs.devices.controls.html#VeraGridEngine.IO.dgs.devices.controls.elmcomp.ElmComp" title="VeraGridEngine.IO.dgs.devices.controls.elmcomp.ElmComp"><span class="pre">ElmComp</span></a></span></span><a class="reference internal" href="../../../_modules/VeraGridEngine/IO/dgs/writer/dynamics.html#generate_diesel_dsl_composite"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#VeraGridEngine.IO.dgs.writer.dynamics.generate_diesel_dsl_composite" title="Link to this definition"></a></dt>
+<dd><p>Generate a diesel composite
+:param dgs_grid:
+:param name:
+:param net_id:
+:return:</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.dgs.writer.dynamics.generate_pv_dsl_composite">
+<span class="sig-prename descclassname"><span class="pre">VeraGridEngine.IO.dgs.writer.dynamics.</span></span><span class="sig-name descname"><span class="pre">generate_pv_dsl_composite</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">dgs_grid</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="VeraGridEngine.IO.dgs.devices.html#VeraGridEngine.IO.dgs.devices.dgs_circuit.DgsCircuit" title="VeraGridEngine.IO.dgs.devices.dgs_circuit.DgsCircuit"><span class="pre">DgsCircuit</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">name</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">net_id</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="VeraGridEngine.IO.dgs.devices.controls.html#VeraGridEngine.IO.dgs.devices.controls.elmcomp.ElmComp" title="VeraGridEngine.IO.dgs.devices.controls.elmcomp.ElmComp"><span class="pre">ElmComp</span></a></span></span><a class="reference internal" href="../../../_modules/VeraGridEngine/IO/dgs/writer/dynamics.html#generate_pv_dsl_composite"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#VeraGridEngine.IO.dgs.writer.dynamics.generate_pv_dsl_composite" title="Link to this definition"></a></dt>
+<dd><p>Generate a PV composite
+:param dgs_grid:
+:param name:
+:param net_id:
+:return:</p>
+</dd></dl>
+
+</section>
+<section id="module-VeraGridEngine.IO.dgs.writer.equipment">
+<span id="veragridengine-io-dgs-writer-equipment-module"></span><h2>VeraGridEngine.IO.dgs.writer.equipment module<a class="headerlink" href="#module-VeraGridEngine.IO.dgs.writer.equipment" title="Link to this heading"></a></h2>
+<dl class="py function">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.dgs.writer.equipment.build_resistive_dc_line_type">
+<span class="sig-prename descclassname"><span class="pre">VeraGridEngine.IO.dgs.writer.equipment.</span></span><span class="sig-name descname"><span class="pre">build_resistive_dc_line_type</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">line</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="VeraGridEngine.Devices.Branches.html#VeraGridEngine.Devices.Branches.dc_line.DcLine" title="VeraGridEngine.Devices.Branches.dc_line.DcLine"><span class="pre">DcLine</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">new_id</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">system_base_mva</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">frequency_hz</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="VeraGridEngine.IO.dgs.devices.types.html#VeraGridEngine.IO.dgs.devices.types.typlne.TypLne" title="VeraGridEngine.IO.dgs.devices.types.typlne.TypLne"><span class="pre">TypLne</span></a></span></span><a class="reference internal" href="../../../_modules/VeraGridEngine/IO/dgs/writer/equipment.html#build_resistive_dc_line_type"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#VeraGridEngine.IO.dgs.writer.equipment.build_resistive_dc_line_type" title="Link to this definition"></a></dt>
+<dd><p>Build a DGS type for a resistive DC line without inventing cable energy.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>line</strong> – DC line without a registered physical cable template.</p></li>
+<li><p><strong>new_id</strong> – Destination DGS identifier.</p></li>
+<li><p><strong>system_base_mva</strong> – VeraGrid system power base in MVA.</p></li>
+<li><p><strong>frequency_hz</strong> – DGS reference frequency in Hz.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>DC line type containing resistance and blank L/C source fields.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.dgs.writer.equipment.build_sequence_line_type_from_branch">
+<span class="sig-prename descclassname"><span class="pre">VeraGridEngine.IO.dgs.writer.equipment.</span></span><span class="sig-name descname"><span class="pre">build_sequence_line_type_from_branch</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">line</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="VeraGridEngine.Devices.Branches.html#VeraGridEngine.Devices.Branches.line.Line" title="VeraGridEngine.Devices.Branches.line.Line"><span class="pre">Line</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">new_id</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">sbase_mva</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">t</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">scn_idx</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="VeraGridEngine.IO.dgs.devices.types.html#VeraGridEngine.IO.dgs.devices.types.typlne.TypLne" title="VeraGridEngine.IO.dgs.devices.types.typlne.TypLne"><span class="pre">TypLne</span></a></span></span><a class="reference internal" href="../../../_modules/VeraGridEngine/IO/dgs/writer/equipment.html#build_sequence_line_type_from_branch"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#VeraGridEngine.IO.dgs.writer.equipment.build_sequence_line_type_from_branch" title="Link to this definition"></a></dt>
+<dd><p>Build a DGS line type from a VeraGrid line object.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>line</strong> – VeraGrid line</p></li>
+<li><p><strong>new_id</strong> – DGS type ID</p></li>
+<li><p><strong>sbase_mva</strong> – Circuit base power in MVA</p></li>
+<li><p><strong>t</strong> – Optional time index</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>DGS line type</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.dgs.writer.equipment.build_typtr3_and_elmtr3">
+<span class="sig-prename descclassname"><span class="pre">VeraGridEngine.IO.dgs.writer.equipment.</span></span><span class="sig-name descname"><span class="pre">build_typtr3_and_elmtr3</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">tr3</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="VeraGridEngine.Devices.Branches.html#VeraGridEngine.Devices.Branches.transformer3w.Transformer3W" title="VeraGridEngine.Devices.Branches.transformer3w.Transformer3W"><span class="pre">Transformer3W</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">type_id</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">element_id</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">fold_id</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">t</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">sbase_mva</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">100.0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">scn_idx</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">0</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">Tuple</span><span class="p"><span class="pre">[</span></span><a class="reference internal" href="VeraGridEngine.IO.dgs.devices.types.html#VeraGridEngine.IO.dgs.devices.types.typtr3.TypTr3" title="VeraGridEngine.IO.dgs.devices.types.typtr3.TypTr3"><span class="pre">TypTr3</span></a><span class="p"><span class="pre">,</span></span><span class="w"> </span><a class="reference internal" href="VeraGridEngine.IO.dgs.devices.branches.html#VeraGridEngine.IO.dgs.devices.branches.elmtr3.ElmTr3" title="VeraGridEngine.IO.dgs.devices.branches.elmtr3.ElmTr3"><span class="pre">ElmTr3</span></a><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">List</span><span class="p"><span class="pre">[</span></span><a class="reference internal" href="VeraGridEngine.Devices.Substation.html#VeraGridEngine.Devices.Substation.bus.Bus" title="VeraGridEngine.Devices.Substation.bus.Bus"><span class="pre">Bus</span></a><span class="p"><span class="pre">]</span></span><span class="p"><span class="pre">]</span></span></span></span><a class="reference internal" href="../../../_modules/VeraGridEngine/IO/dgs/writer/equipment.html#build_typtr3_and_elmtr3"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#VeraGridEngine.IO.dgs.writer.equipment.build_typtr3_and_elmtr3" title="Link to this definition"></a></dt>
+<dd><p>Convert a VeraGrid 3W transformer into DGS <code class="docutils literal notranslate"><span class="pre">TypTr3</span></code> and <code class="docutils literal notranslate"><span class="pre">ElmTr3</span></code> objects.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>tr3</strong> – VeraGrid 3W transformer</p></li>
+<li><p><strong>type_id</strong> – DGS type ID</p></li>
+<li><p><strong>element_id</strong> – DGS element ID</p></li>
+<li><p><strong>fold_id</strong> – Parent folder ID</p></li>
+<li><p><strong>t</strong> – Optional profile index.</p></li>
+<li><p><strong>sbase_mva</strong> – Network power base, MVA.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>Tuple with TypTr3, ElmTr3, and the ordered buses [HV, MV, LV]</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.dgs.writer.equipment.convert_battery">
+<span class="sig-prename descclassname"><span class="pre">VeraGridEngine.IO.dgs.writer.equipment.</span></span><span class="sig-name descname"><span class="pre">convert_battery</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">batt</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="VeraGridEngine.Devices.Injections.html#VeraGridEngine.Devices.Injections.battery.Battery" title="VeraGridEngine.Devices.Injections.battery.Battery"><span class="pre">Battery</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">new_id</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">t</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">scn_idx</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="VeraGridEngine.IO.dgs.devices.injections.html#VeraGridEngine.IO.dgs.devices.injections.elmgenstat.ElmGenstat" title="VeraGridEngine.IO.dgs.devices.injections.elmgenstat.ElmGenstat"><span class="pre">ElmGenstat</span></a></span></span><a class="reference internal" href="../../../_modules/VeraGridEngine/IO/dgs/writer/equipment.html#convert_battery"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#VeraGridEngine.IO.dgs.writer.equipment.convert_battery" title="Link to this definition"></a></dt>
+<dd><dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>batt</strong></p></li>
+<li><p><strong>new_id</strong></p></li>
+<li><p><strong>t</strong></p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.dgs.writer.equipment.convert_bus">
+<span class="sig-prename descclassname"><span class="pre">VeraGridEngine.IO.dgs.writer.equipment.</span></span><span class="sig-name descname"><span class="pre">convert_bus</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">bus</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="VeraGridEngine.Devices.Substation.html#VeraGridEngine.Devices.Substation.bus.Bus" title="VeraGridEngine.Devices.Substation.bus.Bus"><span class="pre">Bus</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">new_id</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">t</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">scn_idx</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="VeraGridEngine.IO.dgs.devices.substations.html#VeraGridEngine.IO.dgs.devices.substations.elmterm.ElmTerm" title="VeraGridEngine.IO.dgs.devices.substations.elmterm.ElmTerm"><span class="pre">ElmTerm</span></a></span></span><a class="reference internal" href="../../../_modules/VeraGridEngine/IO/dgs/writer/equipment.html#convert_bus"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#VeraGridEngine.IO.dgs.writer.equipment.convert_bus" title="Link to this definition"></a></dt>
+<dd><dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>bus</strong></p></li>
+<li><p><strong>new_id</strong></p></li>
+<li><p><strong>t</strong></p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.dgs.writer.equipment.convert_bus_graphic">
+<span class="sig-prename descclassname"><span class="pre">VeraGridEngine.IO.dgs.writer.equipment.</span></span><span class="sig-name descname"><span class="pre">convert_bus_graphic</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">elm_term</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">bus</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="VeraGridEngine.Devices.Substation.html#VeraGridEngine.Devices.Substation.bus.Bus" title="VeraGridEngine.Devices.Substation.bus.Bus"><span class="pre">Bus</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">new_id</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="VeraGridEngine.IO.dgs.devices.graphics.html#VeraGridEngine.IO.dgs.devices.graphics.intgrf.IntGrf" title="VeraGridEngine.IO.dgs.devices.graphics.intgrf.IntGrf"><span class="pre">IntGrf</span></a></span></span><a class="reference internal" href="../../../_modules/VeraGridEngine/IO/dgs/writer/equipment.html#convert_bus_graphic"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#VeraGridEngine.IO.dgs.writer.equipment.convert_bus_graphic" title="Link to this definition"></a></dt>
+<dd><dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>elm_term</strong></p></li>
+<li><p><strong>bus</strong></p></li>
+<li><p><strong>new_id</strong></p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.dgs.writer.equipment.convert_controllable_shunt_to_dgs">
+<span class="sig-prename descclassname"><span class="pre">VeraGridEngine.IO.dgs.writer.equipment.</span></span><span class="sig-name descname"><span class="pre">convert_controllable_shunt_to_dgs</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">shunt</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="VeraGridEngine.Devices.Injections.html#VeraGridEngine.Devices.Injections.controllable_shunt.ControllableShunt" title="VeraGridEngine.Devices.Injections.controllable_shunt.ControllableShunt"><span class="pre">ControllableShunt</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">new_id</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">fold_id</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">t</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">scn_idx</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">Tuple</span><span class="p"><span class="pre">[</span></span><a class="reference internal" href="VeraGridEngine.IO.dgs.devices.injections.html#VeraGridEngine.IO.dgs.devices.injections.elmshnt.ElmShnt" title="VeraGridEngine.IO.dgs.devices.injections.elmshnt.ElmShnt"><span class="pre">ElmShnt</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><a class="reference internal" href="VeraGridEngine.IO.dgs.devices.injections.html#VeraGridEngine.IO.dgs.devices.injections.elmsvs.ElmSvs" title="VeraGridEngine.IO.dgs.devices.injections.elmsvs.ElmSvs"><span class="pre">ElmSvs</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span><span class="p"><span class="pre">]</span></span></span></span><a class="reference internal" href="../../../_modules/VeraGridEngine/IO/dgs/writer/equipment.html#convert_controllable_shunt_to_dgs"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#VeraGridEngine.IO.dgs.writer.equipment.convert_controllable_shunt_to_dgs" title="Link to this definition"></a></dt>
+<dd><p>Convert a VeraGrid controllable shunt into a DGS <code class="docutils literal notranslate"><span class="pre">ElmShnt</span></code> or <code class="docutils literal notranslate"><span class="pre">ElmSvs</span></code>.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>shunt</strong> – VeraGrid controllable shunt</p></li>
+<li><p><strong>new_id</strong> – DGS element ID</p></li>
+<li><p><strong>fold_id</strong> – Parent folder ID</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>Tuple <code class="docutils literal notranslate"><span class="pre">(ElmShnt,</span> <span class="pre">ElmSvs)</span></code>, one side being <code class="docutils literal notranslate"><span class="pre">None</span></code></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.dgs.writer.equipment.convert_dc_cable_type">
+<span class="sig-prename descclassname"><span class="pre">VeraGridEngine.IO.dgs.writer.equipment.</span></span><span class="sig-name descname"><span class="pre">convert_dc_cable_type</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">cable_type</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="VeraGridEngine.Devices.Branches.html#VeraGridEngine.Devices.Branches.underground_line_type.UndergroundLineType" title="VeraGridEngine.Devices.Branches.underground_line_type.UndergroundLineType"><span class="pre">UndergroundLineType</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">new_id</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">frequency_hz</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">conductor</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">1</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="VeraGridEngine.IO.dgs.devices.types.html#VeraGridEngine.IO.dgs.devices.types.typlne.TypLne" title="VeraGridEngine.IO.dgs.devices.types.typlne.TypLne"><span class="pre">TypLne</span></a></span></span><a class="reference internal" href="../../../_modules/VeraGridEngine/IO/dgs/writer/equipment.html#convert_dc_cable_type"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#VeraGridEngine.IO.dgs.writer.equipment.convert_dc_cable_type" title="Link to this definition"></a></dt>
+<dd><p>Convert one Cable System DC equivalent to PowerFactory quantities.</p>
+<p>The DGS representation stores inductive and capacitive construction data
+as reactance and susceptance at its declared reference frequency. VeraGrid
+obtains H/km and F/km from the common Cable System DC parameter API.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>cable_type</strong> – Common Cable System.</p></li>
+<li><p><strong>conductor</strong> – One-based global conductor number.</p></li>
+<li><p><strong>new_id</strong> – Destination DGS identifier.</p></li>
+<li><p><strong>frequency_hz</strong> – Positive DGS reference frequency in Hz.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>PowerFactory DC line type.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.dgs.writer.equipment.convert_external_grid">
+<span class="sig-prename descclassname"><span class="pre">VeraGridEngine.IO.dgs.writer.equipment.</span></span><span class="sig-name descname"><span class="pre">convert_external_grid</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">external_grid</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="VeraGridEngine.Devices.Injections.html#VeraGridEngine.Devices.Injections.external_grid.ExternalGrid" title="VeraGridEngine.Devices.Injections.external_grid.ExternalGrid"><span class="pre">ExternalGrid</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">new_id</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">fold_id</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">t</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">scn_idx</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="VeraGridEngine.IO.dgs.devices.injections.html#VeraGridEngine.IO.dgs.devices.injections.elmxnet.ElmXnet" title="VeraGridEngine.IO.dgs.devices.injections.elmxnet.ElmXnet"><span class="pre">ElmXnet</span></a></span></span><a class="reference internal" href="../../../_modules/VeraGridEngine/IO/dgs/writer/equipment.html#convert_external_grid"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#VeraGridEngine.IO.dgs.writer.equipment.convert_external_grid" title="Link to this definition"></a></dt>
+<dd><p>Convert a VeraGrid external grid into a DGS <code class="docutils literal notranslate"><span class="pre">ElmXnet</span></code>.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>external_grid</strong> – VeraGrid external grid</p></li>
+<li><p><strong>new_id</strong> – DGS element ID</p></li>
+<li><p><strong>fold_id</strong> – Parent folder ID</p></li>
+<li><p><strong>t</strong> – Optional time index</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>DGS external grid element</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.dgs.writer.equipment.convert_gen_to_static_gen">
+<span class="sig-prename descclassname"><span class="pre">VeraGridEngine.IO.dgs.writer.equipment.</span></span><span class="sig-name descname"><span class="pre">convert_gen_to_static_gen</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">gen</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="VeraGridEngine.Devices.Injections.html#VeraGridEngine.Devices.Injections.generator.Generator" title="VeraGridEngine.Devices.Injections.generator.Generator"><span class="pre">Generator</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">new_id</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">t</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">scn_idx</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="VeraGridEngine.IO.dgs.devices.injections.html#VeraGridEngine.IO.dgs.devices.injections.elmgenstat.ElmGenstat" title="VeraGridEngine.IO.dgs.devices.injections.elmgenstat.ElmGenstat"><span class="pre">ElmGenstat</span></a></span></span><a class="reference internal" href="../../../_modules/VeraGridEngine/IO/dgs/writer/equipment.html#convert_gen_to_static_gen"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#VeraGridEngine.IO.dgs.writer.equipment.convert_gen_to_static_gen" title="Link to this definition"></a></dt>
+<dd><dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>gen</strong></p></li>
+<li><p><strong>new_id</strong></p></li>
+<li><p><strong>t</strong></p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.dgs.writer.equipment.convert_generator">
+<span class="sig-prename descclassname"><span class="pre">VeraGridEngine.IO.dgs.writer.equipment.</span></span><span class="sig-name descname"><span class="pre">convert_generator</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">gen</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="VeraGridEngine.Devices.Injections.html#VeraGridEngine.Devices.Injections.generator.Generator" title="VeraGridEngine.Devices.Injections.generator.Generator"><span class="pre">Generator</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">tpe_new_id</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">new_id</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">Sbase</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">t</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">scn_idx</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">0</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">Tuple</span><span class="p"><span class="pre">[</span></span><a class="reference internal" href="VeraGridEngine.IO.dgs.devices.types.html#VeraGridEngine.IO.dgs.devices.types.typsym.TypSym" title="VeraGridEngine.IO.dgs.devices.types.typsym.TypSym"><span class="pre">TypSym</span></a><span class="p"><span class="pre">,</span></span><span class="w"> </span><a class="reference internal" href="VeraGridEngine.IO.dgs.devices.injections.html#VeraGridEngine.IO.dgs.devices.injections.elmsym.ElmSym" title="VeraGridEngine.IO.dgs.devices.injections.elmsym.ElmSym"><span class="pre">ElmSym</span></a><span class="p"><span class="pre">]</span></span></span></span><a class="reference internal" href="../../../_modules/VeraGridEngine/IO/dgs/writer/equipment.html#convert_generator"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#VeraGridEngine.IO.dgs.writer.equipment.convert_generator" title="Link to this definition"></a></dt>
+<dd><dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>gen</strong></p></li>
+<li><p><strong>tpe_new_id</strong></p></li>
+<li><p><strong>new_id</strong></p></li>
+<li><p><strong>Sbase</strong></p></li>
+<li><p><strong>t</strong></p></li>
+<li><p><strong>scn_idx</strong></p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.dgs.writer.equipment.convert_load">
+<span class="sig-prename descclassname"><span class="pre">VeraGridEngine.IO.dgs.writer.equipment.</span></span><span class="sig-name descname"><span class="pre">convert_load</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">load</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="VeraGridEngine.Devices.Injections.html#VeraGridEngine.Devices.Injections.load.Load" title="VeraGridEngine.Devices.Injections.load.Load"><span class="pre">Load</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">new_id</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">t</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">scn_idx</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="VeraGridEngine.IO.dgs.devices.injections.html#VeraGridEngine.IO.dgs.devices.injections.elmlod.ElmLod" title="VeraGridEngine.IO.dgs.devices.injections.elmlod.ElmLod"><span class="pre">ElmLod</span></a></span></span><a class="reference internal" href="../../../_modules/VeraGridEngine/IO/dgs/writer/equipment.html#convert_load"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#VeraGridEngine.IO.dgs.writer.equipment.convert_load" title="Link to this definition"></a></dt>
+<dd><dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>load</strong></p></li>
+<li><p><strong>new_id</strong></p></li>
+<li><p><strong>t</strong></p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.dgs.writer.equipment.convert_sequence_line">
+<span class="sig-prename descclassname"><span class="pre">VeraGridEngine.IO.dgs.writer.equipment.</span></span><span class="sig-name descname"><span class="pre">convert_sequence_line</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">seq</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="VeraGridEngine.Devices.Branches.html#VeraGridEngine.Devices.Branches.sequence_line_type.SequenceLineType" title="VeraGridEngine.Devices.Branches.sequence_line_type.SequenceLineType"><span class="pre">SequenceLineType</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">new_id</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="VeraGridEngine.IO.dgs.devices.types.html#VeraGridEngine.IO.dgs.devices.types.typlne.TypLne" title="VeraGridEngine.IO.dgs.devices.types.typlne.TypLne"><span class="pre">TypLne</span></a></span></span><a class="reference internal" href="../../../_modules/VeraGridEngine/IO/dgs/writer/equipment.html#convert_sequence_line"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#VeraGridEngine.IO.dgs.writer.equipment.convert_sequence_line" title="Link to this definition"></a></dt>
+<dd><dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>seq</strong></p></li>
+<li><p><strong>new_id</strong></p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.dgs.writer.equipment.convert_shunt">
+<span class="sig-prename descclassname"><span class="pre">VeraGridEngine.IO.dgs.writer.equipment.</span></span><span class="sig-name descname"><span class="pre">convert_shunt</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">shunt</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="VeraGridEngine.Devices.Injections.html#VeraGridEngine.Devices.Injections.shunt.Shunt" title="VeraGridEngine.Devices.Injections.shunt.Shunt"><span class="pre">Shunt</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">new_id</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">ushnm_kv</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">t</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">scn_idx</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="VeraGridEngine.IO.dgs.devices.injections.html#VeraGridEngine.IO.dgs.devices.injections.elmshnt.ElmShnt" title="VeraGridEngine.IO.dgs.devices.injections.elmshnt.ElmShnt"><span class="pre">ElmShnt</span></a></span></span><a class="reference internal" href="../../../_modules/VeraGridEngine/IO/dgs/writer/equipment.html#convert_shunt"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#VeraGridEngine.IO.dgs.writer.equipment.convert_shunt" title="Link to this definition"></a></dt>
+<dd><p>Export VeraGrid fixed Shunt to PowerFactory ElmShnt.</p>
+<dl class="simple">
+<dt>VeraGrid:</dt><dd><ul class="simple">
+<li><p>G in MW &#64; v=1 p.u.</p></li>
+<li><p>B in MVAr &#64; v=1 p.u. (positive capacitive, negative inductive)</p></li>
+</ul>
+</dd>
+<dt>DGS (ElmShnt) fields used by our importer:</dt><dd><ul class="simple">
+<li><p>shtype: 1 reactor, 2 capacitor</p></li>
+<li><p>qtotn: total rated MVAr magnitude (usually stored as magnitude in PF)</p></li>
+<li><p>qcapn/ncapa (capacitor steps) and qrean (reactor) as fallback</p></li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.dgs.writer.equipment.convert_statcom_to_dgs">
+<span class="sig-prename descclassname"><span class="pre">VeraGridEngine.IO.dgs.writer.equipment.</span></span><span class="sig-name descname"><span class="pre">convert_statcom_to_dgs</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">statcom</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">STATCOM</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">new_id</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">fold_id</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">t</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">scn_idx</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="VeraGridEngine.IO.dgs.devices.injections.html#VeraGridEngine.IO.dgs.devices.injections.elmgenstat.ElmGenstat" title="VeraGridEngine.IO.dgs.devices.injections.elmgenstat.ElmGenstat"><span class="pre">ElmGenstat</span></a></span></span><a class="reference internal" href="../../../_modules/VeraGridEngine/IO/dgs/writer/equipment.html#convert_statcom_to_dgs"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#VeraGridEngine.IO.dgs.writer.equipment.convert_statcom_to_dgs" title="Link to this definition"></a></dt>
+<dd><p>Convert a VeraGrid <code class="docutils literal notranslate"><span class="pre">STATCOM</span></code> into a DGS <code class="docutils literal notranslate"><span class="pre">ElmGenstat</span></code>.</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.dgs.writer.equipment.convert_static_gen">
+<span class="sig-prename descclassname"><span class="pre">VeraGridEngine.IO.dgs.writer.equipment.</span></span><span class="sig-name descname"><span class="pre">convert_static_gen</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">stagen</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="VeraGridEngine.Devices.Injections.html#VeraGridEngine.Devices.Injections.static_generator.StaticGenerator" title="VeraGridEngine.Devices.Injections.static_generator.StaticGenerator"><span class="pre">StaticGenerator</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">new_id</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">t</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">scn_idx</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="VeraGridEngine.IO.dgs.devices.injections.html#VeraGridEngine.IO.dgs.devices.injections.elmgenstat.ElmGenstat" title="VeraGridEngine.IO.dgs.devices.injections.elmgenstat.ElmGenstat"><span class="pre">ElmGenstat</span></a></span></span><a class="reference internal" href="../../../_modules/VeraGridEngine/IO/dgs/writer/equipment.html#convert_static_gen"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#VeraGridEngine.IO.dgs.writer.equipment.convert_static_gen" title="Link to this definition"></a></dt>
+<dd><dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>stagen</strong></p></li>
+<li><p><strong>new_id</strong></p></li>
+<li><p><strong>t</strong></p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.dgs.writer.equipment.convert_svc_to_dgs">
+<span class="sig-prename descclassname"><span class="pre">VeraGridEngine.IO.dgs.writer.equipment.</span></span><span class="sig-name descname"><span class="pre">convert_svc_to_dgs</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">svc</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">SVC</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">new_id</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">fold_id</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">t</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">scn_idx</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="VeraGridEngine.IO.dgs.devices.injections.html#VeraGridEngine.IO.dgs.devices.injections.elmsvs.ElmSvs" title="VeraGridEngine.IO.dgs.devices.injections.elmsvs.ElmSvs"><span class="pre">ElmSvs</span></a></span></span><a class="reference internal" href="../../../_modules/VeraGridEngine/IO/dgs/writer/equipment.html#convert_svc_to_dgs"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#VeraGridEngine.IO.dgs.writer.equipment.convert_svc_to_dgs" title="Link to this definition"></a></dt>
+<dd><p>Convert a VeraGrid <code class="docutils literal notranslate"><span class="pre">SVC</span></code> into a DGS <code class="docutils literal notranslate"><span class="pre">ElmSvs</span></code>.</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.dgs.writer.equipment.convert_synchronous_compensator">
+<span class="sig-prename descclassname"><span class="pre">VeraGridEngine.IO.dgs.writer.equipment.</span></span><span class="sig-name descname"><span class="pre">convert_synchronous_compensator</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">sc</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">SynchronousCompensator</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">tpe_new_id</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">new_id</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">t</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">scn_idx</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">0</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">Tuple</span><span class="p"><span class="pre">[</span></span><a class="reference internal" href="VeraGridEngine.IO.dgs.devices.types.html#VeraGridEngine.IO.dgs.devices.types.typsym.TypSym" title="VeraGridEngine.IO.dgs.devices.types.typsym.TypSym"><span class="pre">TypSym</span></a><span class="p"><span class="pre">,</span></span><span class="w"> </span><a class="reference internal" href="VeraGridEngine.IO.dgs.devices.injections.html#VeraGridEngine.IO.dgs.devices.injections.elmsym.ElmSym" title="VeraGridEngine.IO.dgs.devices.injections.elmsym.ElmSym"><span class="pre">ElmSym</span></a><span class="p"><span class="pre">]</span></span></span></span><a class="reference internal" href="../../../_modules/VeraGridEngine/IO/dgs/writer/equipment.html#convert_synchronous_compensator"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#VeraGridEngine.IO.dgs.writer.equipment.convert_synchronous_compensator" title="Link to this definition"></a></dt>
+<dd><p>Convert a VeraGrid <code class="docutils literal notranslate"><span class="pre">SynchronousCompensator</span></code> into a DGS <code class="docutils literal notranslate"><span class="pre">TypSym</span></code> and <code class="docutils literal notranslate"><span class="pre">ElmSym</span></code>.</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.dgs.writer.equipment.convert_transformer_type">
+<span class="sig-prename descclassname"><span class="pre">VeraGridEngine.IO.dgs.writer.equipment.</span></span><span class="sig-name descname"><span class="pre">convert_transformer_type</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">tr</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="VeraGridEngine.Devices.Branches.html#VeraGridEngine.Devices.Branches.transformer_type.TransformerType" title="VeraGridEngine.Devices.Branches.transformer_type.TransformerType"><span class="pre">TransformerType</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">new_id</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="VeraGridEngine.IO.dgs.devices.types.html#VeraGridEngine.IO.dgs.devices.types.typtr2.TypTr2" title="VeraGridEngine.IO.dgs.devices.types.typtr2.TypTr2"><span class="pre">TypTr2</span></a></span></span><a class="reference internal" href="../../../_modules/VeraGridEngine/IO/dgs/writer/equipment.html#convert_transformer_type"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#VeraGridEngine.IO.dgs.writer.equipment.convert_transformer_type" title="Link to this definition"></a></dt>
+<dd><dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>tr</strong></p></li>
+<li><p><strong>new_id</strong></p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.dgs.writer.equipment.set_tr2_tap_fields_from_vgrid">
+<span class="sig-prename descclassname"><span class="pre">VeraGridEngine.IO.dgs.writer.equipment.</span></span><span class="sig-name descname"><span class="pre">set_tr2_tap_fields_from_vgrid</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">tr</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="VeraGridEngine.Devices.Branches.html#VeraGridEngine.Devices.Branches.transformer.Transformer2W" title="VeraGridEngine.Devices.Branches.transformer.Transformer2W"><span class="pre">Transformer2W</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">tpe</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="VeraGridEngine.IO.dgs.devices.types.html#VeraGridEngine.IO.dgs.devices.types.typtr2.TypTr2" title="VeraGridEngine.IO.dgs.devices.types.typtr2.TypTr2"><span class="pre">TypTr2</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">e</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="VeraGridEngine.IO.dgs.devices.branches.html#VeraGridEngine.IO.dgs.devices.branches.elmtr2.ElmTr2" title="VeraGridEngine.IO.dgs.devices.branches.elmtr2.ElmTr2"><span class="pre">ElmTr2</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">t</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">scn_idx</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">logger</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="VeraGridEngine.html#VeraGridEngine.basic_structures.Logger" title="VeraGridEngine.basic_structures.Logger"><span class="pre">Logger</span></a></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">None</span></span></span><a class="reference internal" href="../../../_modules/VeraGridEngine/IO/dgs/writer/equipment.html#set_tr2_tap_fields_from_vgrid"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#VeraGridEngine.IO.dgs.writer.equipment.set_tr2_tap_fields_from_vgrid" title="Link to this definition"></a></dt>
+<dd><p>Set tap fields in TypTr2 and ElmTr2.</p>
+<p>This makes the exported DGS coherent with the importer (dgs_to_veragrid),
+which reconstructs tap_module from:</p>
+<blockquote>
+<div><ul class="simple">
+<li><p>TypTr2.dutap, TypTr2.nntap0, TypTr2.ntpmn, TypTr2.ntpmx, TypTr2.tap_side, TypTr2.itapch</p></li>
+<li><p>ElmTr2.nntap</p></li>
+</ul>
+</div></blockquote>
+<p>Notes:
+- VeraGrid Transformer2W exposes tap_module, tap_module_min, tap_module_max.
+- We must NOT choose step = max_dev. That makes most taps round to 0.
+- If tap_min/max look like garbage defaults, we ignore them.</p>
+</dd></dl>
+
+</section>
+<section id="module-VeraGridEngine.IO.dgs.writer">
+<span id="module-contents"></span><h2>Module contents<a class="headerlink" href="#module-VeraGridEngine.IO.dgs.writer" title="Link to this heading"></a></h2>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="VeraGridEngine.IO.dgs.parser.graphical.html" class="btn btn-neutral float-left" title="VeraGridEngine.IO.dgs.parser.graphical package" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="VeraGridEngine.IO.epc.html" class="btn btn-neutral float-right" title="VeraGridEngine.IO.epc package" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2025, Santiago Peñate Vera et. al..</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

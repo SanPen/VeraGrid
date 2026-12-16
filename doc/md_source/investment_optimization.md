@@ -1,5 +1,14 @@
 # 🏦 Investment optimization
 
+## Settings
+
+Open **Settings** and select the corresponding page:
+
+**Investments**
+
+![Investments settings](figures/settings/vg-setting-investments.png)
+
+
 
 Planning power grids involves determining an appropriate set of assets that makes sense from both
 technical and economical optics. This challenge can be understood as an optimization problem, where one tries to
@@ -21,7 +30,7 @@ the curse of dimensionality. The methodology we have adopted here consists of:
 - Building a machine-learning model that captures the behavior of the grid under diverse scenarios.
 - Optimizing such a model in a matter of a few seconds.
 
-![](figures/settings-ml.png)
+
 
 ---
 

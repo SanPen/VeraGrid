@@ -2,12 +2,21 @@ from trunk.ai.ai_iterable_example import grid_
 
 # 💥 Contingency analysis
 
+## Settings
+
+Open **Settings** and select the corresponding page:
+
+**Contingencies**
+
+![Contingencies settings](figures/settings/vg-setting-contingencies.png)
+
+
 
 VeraGrid has contingency simulations, and it features a quite flexible way of defining contingencies.
 First you define a contingency group, and then define individual events that are assigned to that contingency group.
 The simulation then tries all the contingency groups and apply the events registered in each group.
 
-![](figures/settings-con.png)
+
 
 - Contingency method or engine:
   - "Power flow": Base flows are obtained with a power flow according to `pf_options`. 

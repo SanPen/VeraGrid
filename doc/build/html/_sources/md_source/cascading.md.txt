@@ -1,5 +1,14 @@
 # 🎢 Cascading
 
+## Settings
+
+Open **Settings** and select the corresponding page:
+
+**Cascading**
+
+![Cascading settings](figures/settings/vg-setting-cascading.png)
+
+
 The cascading study in VeraGrid simulates progressive branch outages after an initial disturbance. Its purpose is to
 study how an overloaded network can deteriorate step by step, potentially splitting into islands and causing a broader
 blackout than the original triggering event.

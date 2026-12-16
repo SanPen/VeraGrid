@@ -95,10 +95,6 @@ package_data: Dict[str, List[str]] = {
     'VeraGrid.Gui.translations': ['*.qm'],
     'VeraGrid.Gui.Widgets': ['*.qml', 'shaders/*.qsb'],
     'VeraGrid.data': [
-        'cables.csv',
-        'transformers.csv',
-        'wires.csv',
-        'sequence_lines.csv',
         'VeraGrid.svg',
         'VeraGrid.ico',
     ],

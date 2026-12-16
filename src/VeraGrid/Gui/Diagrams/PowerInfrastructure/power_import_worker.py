@@ -9,6 +9,7 @@ from PySide6.QtCore import QObject, QRunnable, Signal
 from VeraGrid.Gui.Diagrams.PowerInfrastructure.power_infrastructure import extract_power_area
 from VeraGrid.Gui.Diagrams.PowerInfrastructure.power_to_circuit import power_features_to_circuit, ConnectionAggressiveness
 from VeraGrid.Gui.Diagrams.PowerInfrastructure.power_area import filter_power_area
+from VeraGrid.Gui.Diagrams.PowerInfrastructure.power_grid_assembly import assemble_osm_transmission
 from VeraGridEngine.Devices.multi_circuit import MultiCircuit
 from VeraGridEngine.basic_structures import Logger
 
@@ -25,7 +26,9 @@ class PowerImportWorker(QRunnable):
 
     def __init__(self, west: float, south: float, east: float, north: float,
                  zoom: int, cache_dir: str, skip_percent: float, endpoint_snap_m: float = 50.0,
-                 connection_aggressiveness: ConnectionAggressiveness = ConnectionAggressiveness.Conservative) -> None:
+                 connection_aggressiveness: ConnectionAggressiveness = ConnectionAggressiveness.Conservative,
+                 assemble: bool = False, minimum_voltage: float = 60.0, maximum_gap_km: float = 5.0,
+                 frequency: float = 50.0) -> None:
         """Keep the immutable import settings for the worker.
 
         :param west: Western longitude.
@@ -49,6 +52,10 @@ class PowerImportWorker(QRunnable):
         self.skip_percent: float = skip_percent
         self.endpoint_snap_m: float = endpoint_snap_m
         self.connection_aggressiveness: ConnectionAggressiveness = connection_aggressiveness
+        self.assemble: bool = assemble
+        self.minimum_voltage: float = minimum_voltage
+        self.maximum_gap_km: float = maximum_gap_km
+        self.frequency: float = frequency
         self.signals: PowerImportSignals = PowerImportSignals()
 
     def run(self) -> None:
@@ -61,9 +68,13 @@ class PowerImportWorker(QRunnable):
             features = filter_power_area(features, self.west, self.south, self.east, self.north)
             circuit: MultiCircuit
             logger: Logger
-            circuit, logger = power_features_to_circuit(features, waypoint_skip_percent=self.skip_percent,
-                                                        endpoint_snap_m=self.endpoint_snap_m,
-                                                        connection_aggressiveness=self.connection_aggressiveness)
+            if self.assemble:
+                circuit, logger = assemble_osm_transmission(features, self.minimum_voltage, self.maximum_gap_km,
+                                                            self.frequency, self.endpoint_snap_m, self.skip_percent)
+            else:
+                circuit, logger = power_features_to_circuit(features, waypoint_skip_percent=self.skip_percent,
+                                                            endpoint_snap_m=self.endpoint_snap_m,
+                                                            connection_aggressiveness=self.connection_aggressiveness)
             self.signals.succeeded.emit(circuit, logger)
         except Exception as error:
             self.signals.failed.emit(str(error))

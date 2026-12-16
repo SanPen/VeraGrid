@@ -28,6 +28,8 @@ from VeraGridEngine.IO.manufacturer_native.runtime_session import ManufacturerNa
 from VeraGridEngine.IO.native_runtime import NativeWorkerLimits
 from VeraGridEngine.Utils.Symbolic.symbolic import Var
 
+from VeraGridEngine.Compilers.Gslv.activation import GSLV_AVAILABLE, GSLV_UNAVAILABLE_REASON
+from VeraGridEngine.Compilers.Gslv.Simulations.emt import gslv_emt
 from VeraGridEngine.enumerations import DynamicSimulationMode, EngineType, PlotSimulationType, SimulationTypes
 
 
@@ -213,6 +215,31 @@ class EmtSimulationDriver(SimulationDriverTemplate):
         :return:
         """
         self.progress_signal.emit(0)
+
+        if self.engine == EngineType.GSLV and not GSLV_AVAILABLE:
+            self.engine = EngineType.VeraGrid
+            self.logger.add_warning(f'GSLV unavailable: {GSLV_UNAVAILABLE_REASON}; falling back to VeraGrid')
+        else:
+            pass
+
+        if self.engine == EngineType.GSLV:
+            self.tic()
+            self.results = gslv_emt(
+                circuit=self.grid,
+                options=self.options,
+                pf_results_3ph=self.pf_results_3Ph,
+                pf_results=self.pf_results,
+                t_idx=self.t_idx,
+                scn_idx=self.scn_idx,
+                logger=self.logger,
+                jmarti_models=self.jmarti_models,
+                ulm_models=self.ulm_models,
+            )
+            self.toc()
+            self.progress_signal.emit(100)
+            return
+        else:
+            pass
 
         # set emt events groups
         emt_events_groups = (self.grid.emt_events_groups

@@ -1,0 +1,666 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../../../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VeraGridEngine.Templates.Functions.mathematical_functions package &mdash; VeraGrid 7.0.3 documentation</title>
+      <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/graphviz.css?v=4ae1632d" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/style.css?v=551622eb" />
+
+  
+      <script src="../../../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../../../_static/documentation_options.js?v=d81d3405"></script>
+      <script src="../../../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../../../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../../../genindex.html" />
+    <link rel="search" title="Search" href="../../../search.html" />
+    <link rel="next" title="VeraGridEngine.Templates.Functions.mathematical_functions.absolute_value package" href="VeraGridEngine.Templates.Functions.mathematical_functions.absolute_value.html" />
+    <link rel="prev" title="VeraGridEngine.Templates.Functions.lookup_tables.two_d_lookup_table package" href="VeraGridEngine.Templates.Functions.lookup_tables.two_d_lookup_table.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../../../index.html" class="icon icon-home">
+            VeraGrid
+              <img src="../../../_static/veragrid-logo.svg" class="logo" alt="Logo"/>
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../../../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/installation.html">💽 Installation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/user_interface.html">📊 User interface</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/veragrid_scripting_guide.html">📑 VeraGrid scripting guide</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/grid_analysis.html">🔎 Grid analysis</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/structure.html">🌁 Structure of VeraGrid</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/modelling.html">📐 Grid Modelling</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/device_relationships.html">🌟 Device Relationship Graph</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/model_debugging.html">🪲 Model debugging</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/file_operations.html">💾 File loading and saving</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/topology.html">🌵 Topology</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/clustering.html">🎳 Clustering</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/grid_reduction.html">👾 Grid Reduction</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/procedural_grid.html">🕸️ Procedural Grid Expansion</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/power_flow.html">🔥 Power flow</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/harmonics.html">🌊 Three-phase harmonics</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/linear_analysis.html">📏 Linear analysis</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/optimal_power_flow.html">🏁 Optimal power flow</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/sddp.html">💧🔋 Stochastic Dual Dynamic Programming (SDDP)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/short_circuit.html">⚡ Short-Circuit</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/protection_coordination.html">🛡️ Protection Coordination</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/protection_sequence.html">⚡ Protection Operation Sequences</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/stochastic_power_flow.html">🎲 Stochastic power flow</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/continuation_power_flow.html">➿ Continuation power flow</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/sigma_analysis.html">🌘 Sigma analysis</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/solar_wizard.html">☀️ Solar power wizard</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/contingency_analysis.html">💥 Contingency analysis</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/investment_optimization.html">🏦 Investment optimization</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/cascading.html">🎢 Cascading</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/net_transfer_capacity.html">🚢 Net transfer capacity optimization</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/nodal_hosting_capacity.html">🏭 Nodal hosting capacity</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/reliability.html">🚧 Reliability</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/state_estimation.html">🌀 State estimation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/dynamic_simulations.html">🧲 Dynamic simulations</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/fmu.html">🔌 Functional Mock-up Units (FMUs)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/development.html">💻 Development</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/plugins.html">🧩 Plugins</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/license.html">📜 License</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/data_models.html">Data Models</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="modules.html">VeraGridEngine</a><ul class="current">
+<li class="toctree-l2 current"><a class="reference internal" href="VeraGridEngine.html">VeraGridEngine package</a><ul class="current">
+<li class="toctree-l3 current"><a class="reference internal" href="VeraGridEngine.html#subpackages">Subpackages</a><ul class="current">
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.Compilers.html">VeraGridEngine.Compilers package</a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.DataStructures.html">VeraGridEngine.DataStructures package</a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.Devices.html">VeraGridEngine.Devices package</a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.html">VeraGridEngine.IO package</a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.Simulations.html">VeraGridEngine.Simulations package</a></li>
+<li class="toctree-l4 current"><a class="reference internal" href="VeraGridEngine.Templates.html">VeraGridEngine.Templates package</a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.Topology.html">VeraGridEngine.Topology package</a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.Utils.html">VeraGridEngine.Utils package</a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.data.html">VeraGridEngine.data package</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="VeraGridEngine.html#submodules">Submodules</a></li>
+<li class="toctree-l3"><a class="reference internal" href="VeraGridEngine.html#module-VeraGridEngine.api">VeraGridEngine.api module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="VeraGridEngine.html#module-VeraGridEngine.basic_structures">VeraGridEngine.basic_structures module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="VeraGridEngine.html#module-VeraGridEngine.data_logger">VeraGridEngine.data_logger module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="VeraGridEngine.html#module-VeraGridEngine.enumerations">VeraGridEngine.enumerations module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="VeraGridEngine.html#module-VeraGridEngine">Module contents</a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../../index.html">VeraGrid</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../../../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="modules.html">VeraGridEngine</a></li>
+          <li class="breadcrumb-item"><a href="VeraGridEngine.html">VeraGridEngine package</a></li>
+          <li class="breadcrumb-item"><a href="VeraGridEngine.Templates.html">VeraGridEngine.Templates package</a></li>
+          <li class="breadcrumb-item"><a href="VeraGridEngine.Templates.Functions.html">VeraGridEngine.Templates.Functions package</a></li>
+      <li class="breadcrumb-item active">VeraGridEngine.Templates.Functions.mathematical_functions package</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="../../../_sources/rst_source/api/auto/VeraGridEngine.Templates.Functions.mathematical_functions.rst.txt" rel="nofollow"> View page source</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="veragridengine-templates-functions-mathematical-functions-package">
+<h1>VeraGridEngine.Templates.Functions.mathematical_functions package<a class="headerlink" href="#veragridengine-templates-functions-mathematical-functions-package" title="Link to this heading"></a></h1>
+<section id="subpackages">
+<h2>Subpackages<a class="headerlink" href="#subpackages" title="Link to this heading"></a></h2>
+<div class="toctree-wrapper compound">
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="VeraGridEngine.Templates.Functions.mathematical_functions.absolute_value.html">VeraGridEngine.Templates.Functions.mathematical_functions.absolute_value package</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="VeraGridEngine.Templates.Functions.mathematical_functions.absolute_value.html#submodules">Submodules</a></li>
+<li class="toctree-l2"><a class="reference internal" href="VeraGridEngine.Templates.Functions.mathematical_functions.absolute_value.html#module-VeraGridEngine.Templates.Functions.mathematical_functions.absolute_value.typ_354__abs">VeraGridEngine.Templates.Functions.mathematical_functions.absolute_value.typ_354__abs module</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="VeraGridEngine.Templates.Functions.mathematical_functions.absolute_value.html#VeraGridEngine.Templates.Functions.mathematical_functions.absolute_value.typ_354__abs.build_typ_354__abs_default_template_name"><code class="docutils literal notranslate"><span class="pre">build_typ_354__abs_default_template_name()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="VeraGridEngine.Templates.Functions.mathematical_functions.absolute_value.html#VeraGridEngine.Templates.Functions.mathematical_functions.absolute_value.typ_354__abs.build_typ_354__abs_template"><code class="docutils literal notranslate"><span class="pre">build_typ_354__abs_template()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="VeraGridEngine.Templates.Functions.mathematical_functions.absolute_value.html#module-VeraGridEngine.Templates.Functions.mathematical_functions.absolute_value">Module contents</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="VeraGridEngine.Templates.Functions.mathematical_functions.affine.html">VeraGridEngine.Templates.Functions.mathematical_functions.affine package</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="VeraGridEngine.Templates.Functions.mathematical_functions.affine.html#submodules">Submodules</a></li>
+<li class="toctree-l2"><a class="reference internal" href="VeraGridEngine.Templates.Functions.mathematical_functions.affine.html#module-VeraGridEngine.Templates.Functions.mathematical_functions.affine.typ_4__mx_n">VeraGridEngine.Templates.Functions.mathematical_functions.affine.typ_4__mx_n module</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="VeraGridEngine.Templates.Functions.mathematical_functions.affine.html#VeraGridEngine.Templates.Functions.mathematical_functions.affine.typ_4__mx_n.build_typ_4__mx_n_default_template_name"><code class="docutils literal notranslate"><span class="pre">build_typ_4__mx_n_default_template_name()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="VeraGridEngine.Templates.Functions.mathematical_functions.affine.html#VeraGridEngine.Templates.Functions.mathematical_functions.affine.typ_4__mx_n.build_typ_4__mx_n_template"><code class="docutils literal notranslate"><span class="pre">build_typ_4__mx_n_template()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="VeraGridEngine.Templates.Functions.mathematical_functions.affine.html#module-VeraGridEngine.Templates.Functions.mathematical_functions.affine">Module contents</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="VeraGridEngine.Templates.Functions.mathematical_functions.constants.html">VeraGridEngine.Templates.Functions.mathematical_functions.constants package</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="VeraGridEngine.Templates.Functions.mathematical_functions.constants.html#submodules">Submodules</a></li>
+<li class="toctree-l2"><a class="reference internal" href="VeraGridEngine.Templates.Functions.mathematical_functions.constants.html#module-VeraGridEngine.Templates.Functions.mathematical_functions.constants.typ_411__2pi">VeraGridEngine.Templates.Functions.mathematical_functions.constants.typ_411__2pi module</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="VeraGridEngine.Templates.Functions.mathematical_functions.constants.html#VeraGridEngine.Templates.Functions.mathematical_functions.constants.typ_411__2pi.build_typ_411__2pi_default_template_name"><code class="docutils literal notranslate"><span class="pre">build_typ_411__2pi_default_template_name()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="VeraGridEngine.Templates.Functions.mathematical_functions.constants.html#VeraGridEngine.Templates.Functions.mathematical_functions.constants.typ_411__2pi.build_typ_411__2pi_template"><code class="docutils literal notranslate"><span class="pre">build_typ_411__2pi_template()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="VeraGridEngine.Templates.Functions.mathematical_functions.constants.html#module-VeraGridEngine.Templates.Functions.mathematical_functions.constants.typ_412__c">VeraGridEngine.Templates.Functions.mathematical_functions.constants.typ_412__c module</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="VeraGridEngine.Templates.Functions.mathematical_functions.constants.html#VeraGridEngine.Templates.Functions.mathematical_functions.constants.typ_412__c.build_typ_412__c_default_template_name"><code class="docutils literal notranslate"><span class="pre">build_typ_412__c_default_template_name()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="VeraGridEngine.Templates.Functions.mathematical_functions.constants.html#VeraGridEngine.Templates.Functions.mathematical_functions.constants.typ_412__c.build_typ_412__c_template"><code class="docutils literal notranslate"><span class="pre">build_typ_412__c_template()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="VeraGridEngine.Templates.Functions.mathematical_functions.constants.html#module-VeraGridEngine.Templates.Functions.mathematical_functions.constants.typ_417__2pi">VeraGridEngine.Templates.Functions.mathematical_functions.constants.typ_417__2pi module</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="VeraGridEngine.Templates.Functions.mathematical_functions.constants.html#VeraGridEngine.Templates.Functions.mathematical_functions.constants.typ_417__2pi.build_typ_417__2pi_default_template_name"><code class="docutils literal notranslate"><span class="pre">build_typ_417__2pi_default_template_name()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="VeraGridEngine.Templates.Functions.mathematical_functions.constants.html#VeraGridEngine.Templates.Functions.mathematical_functions.constants.typ_417__2pi.build_typ_417__2pi_template"><code class="docutils literal notranslate"><span class="pre">build_typ_417__2pi_template()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="VeraGridEngine.Templates.Functions.mathematical_functions.constants.html#module-VeraGridEngine.Templates.Functions.mathematical_functions.constants.typ_418__c">VeraGridEngine.Templates.Functions.mathematical_functions.constants.typ_418__c module</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="VeraGridEngine.Templates.Functions.mathematical_functions.constants.html#VeraGridEngine.Templates.Functions.mathematical_functions.constants.typ_418__c.build_typ_418__c_default_template_name"><code class="docutils literal notranslate"><span class="pre">build_typ_418__c_default_template_name()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="VeraGridEngine.Templates.Functions.mathematical_functions.constants.html#VeraGridEngine.Templates.Functions.mathematical_functions.constants.typ_418__c.build_typ_418__c_template"><code class="docutils literal notranslate"><span class="pre">build_typ_418__c_template()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="VeraGridEngine.Templates.Functions.mathematical_functions.constants.html#module-VeraGridEngine.Templates.Functions.mathematical_functions.constants.typ_423__2pi">VeraGridEngine.Templates.Functions.mathematical_functions.constants.typ_423__2pi module</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="VeraGridEngine.Templates.Functions.mathematical_functions.constants.html#VeraGridEngine.Templates.Functions.mathematical_functions.constants.typ_423__2pi.build_typ_423__2pi_default_template_name"><code class="docutils literal notranslate"><span class="pre">build_typ_423__2pi_default_template_name()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="VeraGridEngine.Templates.Functions.mathematical_functions.constants.html#VeraGridEngine.Templates.Functions.mathematical_functions.constants.typ_423__2pi.build_typ_423__2pi_template"><code class="docutils literal notranslate"><span class="pre">build_typ_423__2pi_template()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="VeraGridEngine.Templates.Functions.mathematical_functions.constants.html#module-VeraGridEngine.Templates.Functions.mathematical_functions.constants.typ_424__c">VeraGridEngine.Templates.Functions.mathematical_functions.constants.typ_424__c module</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="VeraGridEngine.Templates.Functions.mathematical_functions.constants.html#VeraGridEngine.Templates.Functions.mathematical_functions.constants.typ_424__c.build_typ_424__c_default_template_name"><code class="docutils literal notranslate"><span class="pre">build_typ_424__c_default_template_name()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="VeraGridEngine.Templates.Functions.mathematical_functions.constants.html#VeraGridEngine.Templates.Functions.mathematical_functions.constants.typ_424__c.build_typ_424__c_template"><code class="docutils literal notranslate"><span class="pre">build_typ_424__c_template()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="VeraGridEngine.Templates.Functions.mathematical_functions.constants.html#module-VeraGridEngine.Templates.Functions.mathematical_functions.constants.typ_429__2pi">VeraGridEngine.Templates.Functions.mathematical_functions.constants.typ_429__2pi module</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="VeraGridEngine.Templates.Functions.mathematical_functions.constants.html#VeraGridEngine.Templates.Functions.mathematical_functions.constants.typ_429__2pi.build_typ_429__2pi_default_template_name"><code class="docutils literal notranslate"><span class="pre">build_typ_429__2pi_default_template_name()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="VeraGridEngine.Templates.Functions.mathematical_functions.constants.html#VeraGridEngine.Templates.Functions.mathematical_functions.constants.typ_429__2pi.build_typ_429__2pi_template"><code class="docutils literal notranslate"><span class="pre">build_typ_429__2pi_template()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="VeraGridEngine.Templates.Functions.mathematical_functions.constants.html#module-VeraGridEngine.Templates.Functions.mathematical_functions.constants.typ_430__c">VeraGridEngine.Templates.Functions.mathematical_functions.constants.typ_430__c module</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="VeraGridEngine.Templates.Functions.mathematical_functions.constants.html#VeraGridEngine.Templates.Functions.mathematical_functions.constants.typ_430__c.build_typ_430__c_default_template_name"><code class="docutils literal notranslate"><span class="pre">build_typ_430__c_default_template_name()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="VeraGridEngine.Templates.Functions.mathematical_functions.constants.html#VeraGridEngine.Templates.Functions.mathematical_functions.constants.typ_430__c.build_typ_430__c_template"><code class="docutils literal notranslate"><span class="pre">build_typ_430__c_template()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="VeraGridEngine.Templates.Functions.mathematical_functions.constants.html#module-VeraGridEngine.Templates.Functions.mathematical_functions.constants.typ_49__c">VeraGridEngine.Templates.Functions.mathematical_functions.constants.typ_49__c module</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="VeraGridEngine.Templates.Functions.mathematical_functions.constants.html#VeraGridEngine.Templates.Functions.mathematical_functions.constants.typ_49__c.build_typ_49__c_default_template_name"><code class="docutils literal notranslate"><span class="pre">build_typ_49__c_default_template_name()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="VeraGridEngine.Templates.Functions.mathematical_functions.constants.html#VeraGridEngine.Templates.Functions.mathematical_functions.constants.typ_49__c.build_typ_49__c_template"><code class="docutils literal notranslate"><span class="pre">build_typ_49__c_template()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="VeraGridEngine.Templates.Functions.mathematical_functions.constants.html#module-VeraGridEngine.Templates.Functions.mathematical_functions.constants.typ_50__0">VeraGridEngine.Templates.Functions.mathematical_functions.constants.typ_50__0 module</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="VeraGridEngine.Templates.Functions.mathematical_functions.constants.html#VeraGridEngine.Templates.Functions.mathematical_functions.constants.typ_50__0.build_typ_50__0_default_template_name"><code class="docutils literal notranslate"><span class="pre">build_typ_50__0_default_template_name()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="VeraGridEngine.Templates.Functions.mathematical_functions.constants.html#VeraGridEngine.Templates.Functions.mathematical_functions.constants.typ_50__0.build_typ_50__0_template"><code class="docutils literal notranslate"><span class="pre">build_typ_50__0_template()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="VeraGridEngine.Templates.Functions.mathematical_functions.constants.html#module-VeraGridEngine.Templates.Functions.mathematical_functions.constants.typ_51__1">VeraGridEngine.Templates.Functions.mathematical_functions.constants.typ_51__1 module</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="VeraGridEngine.Templates.Functions.mathematical_functions.constants.html#VeraGridEngine.Templates.Functions.mathematical_functions.constants.typ_51__1.build_typ_51__1_default_template_name"><code class="docutils literal notranslate"><span class="pre">build_typ_51__1_default_template_name()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="VeraGridEngine.Templates.Functions.mathematical_functions.constants.html#VeraGridEngine.Templates.Functions.mathematical_functions.constants.typ_51__1.build_typ_51__1_template"><code class="docutils literal notranslate"><span class="pre">build_typ_51__1_template()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="VeraGridEngine.Templates.Functions.mathematical_functions.constants.html#module-VeraGridEngine.Templates.Functions.mathematical_functions.constants.typ_52__1_sqrt2">VeraGridEngine.Templates.Functions.mathematical_functions.constants.typ_52__1_sqrt2 module</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="VeraGridEngine.Templates.Functions.mathematical_functions.constants.html#VeraGridEngine.Templates.Functions.mathematical_functions.constants.typ_52__1_sqrt2.build_typ_52__1_sqrt2_default_template_name"><code class="docutils literal notranslate"><span class="pre">build_typ_52__1_sqrt2_default_template_name()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="VeraGridEngine.Templates.Functions.mathematical_functions.constants.html#VeraGridEngine.Templates.Functions.mathematical_functions.constants.typ_52__1_sqrt2.build_typ_52__1_sqrt2_template"><code class="docutils literal notranslate"><span class="pre">build_typ_52__1_sqrt2_template()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="VeraGridEngine.Templates.Functions.mathematical_functions.constants.html#module-VeraGridEngine.Templates.Functions.mathematical_functions.constants.typ_53__2pi">VeraGridEngine.Templates.Functions.mathematical_functions.constants.typ_53__2pi module</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="VeraGridEngine.Templates.Functions.mathematical_functions.constants.html#VeraGridEngine.Templates.Functions.mathematical_functions.constants.typ_53__2pi.build_typ_53__2pi_default_template_name"><code class="docutils literal notranslate"><span class="pre">build_typ_53__2pi_default_template_name()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="VeraGridEngine.Templates.Functions.mathematical_functions.constants.html#VeraGridEngine.Templates.Functions.mathematical_functions.constants.typ_53__2pi.build_typ_53__2pi_template"><code class="docutils literal notranslate"><span class="pre">build_typ_53__2pi_template()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="VeraGridEngine.Templates.Functions.mathematical_functions.constants.html#module-VeraGridEngine.Templates.Functions.mathematical_functions.constants.typ_55__c">VeraGridEngine.Templates.Functions.mathematical_functions.constants.typ_55__c module</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="VeraGridEngine.Templates.Functions.mathematical_functions.constants.html#VeraGridEngine.Templates.Functions.mathematical_functions.constants.typ_55__c.build_typ_55__c_default_template_name"><code class="docutils literal notranslate"><span class="pre">build_typ_55__c_default_template_name()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="VeraGridEngine.Templates.Functions.mathematical_functions.constants.html#VeraGridEngine.Templates.Functions.mathematical_functions.constants.typ_55__c.build_typ_55__c_template"><code class="docutils literal notranslate"><span class="pre">build_typ_55__c_template()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="VeraGridEngine.Templates.Functions.mathematical_functions.constants.html#module-VeraGridEngine.Templates.Functions.mathematical_functions.constants.typ_56__c1_c2">VeraGridEngine.Templates.Functions.mathematical_functions.constants.typ_56__c1_c2 module</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="VeraGridEngine.Templates.Functions.mathematical_functions.constants.html#VeraGridEngine.Templates.Functions.mathematical_functions.constants.typ_56__c1_c2.build_typ_56__c1_c2_default_template_name"><code class="docutils literal notranslate"><span class="pre">build_typ_56__c1_c2_default_template_name()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="VeraGridEngine.Templates.Functions.mathematical_functions.constants.html#VeraGridEngine.Templates.Functions.mathematical_functions.constants.typ_56__c1_c2.build_typ_56__c1_c2_template"><code class="docutils literal notranslate"><span class="pre">build_typ_56__c1_c2_template()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="VeraGridEngine.Templates.Functions.mathematical_functions.constants.html#module-VeraGridEngine.Templates.Functions.mathematical_functions.constants.typ_57__e">VeraGridEngine.Templates.Functions.mathematical_functions.constants.typ_57__e module</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="VeraGridEngine.Templates.Functions.mathematical_functions.constants.html#VeraGridEngine.Templates.Functions.mathematical_functions.constants.typ_57__e.build_typ_57__e_default_template_name"><code class="docutils literal notranslate"><span class="pre">build_typ_57__e_default_template_name()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="VeraGridEngine.Templates.Functions.mathematical_functions.constants.html#VeraGridEngine.Templates.Functions.mathematical_functions.constants.typ_57__e.build_typ_57__e_template"><code class="docutils literal notranslate"><span class="pre">build_typ_57__e_template()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="VeraGridEngine.Templates.Functions.mathematical_functions.constants.html#module-VeraGridEngine.Templates.Functions.mathematical_functions.constants.typ_58__pi">VeraGridEngine.Templates.Functions.mathematical_functions.constants.typ_58__pi module</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="VeraGridEngine.Templates.Functions.mathematical_functions.constants.html#VeraGridEngine.Templates.Functions.mathematical_functions.constants.typ_58__pi.build_typ_58__pi_default_template_name"><code class="docutils literal notranslate"><span class="pre">build_typ_58__pi_default_template_name()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="VeraGridEngine.Templates.Functions.mathematical_functions.constants.html#VeraGridEngine.Templates.Functions.mathematical_functions.constants.typ_58__pi.build_typ_58__pi_template"><code class="docutils literal notranslate"><span class="pre">build_typ_58__pi_template()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="VeraGridEngine.Templates.Functions.mathematical_functions.constants.html#module-VeraGridEngine.Templates.Functions.mathematical_functions.constants.typ_59__pi_2">VeraGridEngine.Templates.Functions.mathematical_functions.constants.typ_59__pi_2 module</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="VeraGridEngine.Templates.Functions.mathematical_functions.constants.html#VeraGridEngine.Templates.Functions.mathematical_functions.constants.typ_59__pi_2.build_typ_59__pi_2_default_template_name"><code class="docutils literal notranslate"><span class="pre">build_typ_59__pi_2_default_template_name()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="VeraGridEngine.Templates.Functions.mathematical_functions.constants.html#VeraGridEngine.Templates.Functions.mathematical_functions.constants.typ_59__pi_2.build_typ_59__pi_2_template"><code class="docutils literal notranslate"><span class="pre">build_typ_59__pi_2_template()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="VeraGridEngine.Templates.Functions.mathematical_functions.constants.html#module-VeraGridEngine.Templates.Functions.mathematical_functions.constants.typ_60__sqrt_2_3">VeraGridEngine.Templates.Functions.mathematical_functions.constants.typ_60__sqrt_2_3 module</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="VeraGridEngine.Templates.Functions.mathematical_functions.constants.html#VeraGridEngine.Templates.Functions.mathematical_functions.constants.typ_60__sqrt_2_3.build_typ_60__sqrt_2_3_default_template_name"><code class="docutils literal notranslate"><span class="pre">build_typ_60__sqrt_2_3_default_template_name()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="VeraGridEngine.Templates.Functions.mathematical_functions.constants.html#VeraGridEngine.Templates.Functions.mathematical_functions.constants.typ_60__sqrt_2_3.build_typ_60__sqrt_2_3_template"><code class="docutils literal notranslate"><span class="pre">build_typ_60__sqrt_2_3_template()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="VeraGridEngine.Templates.Functions.mathematical_functions.constants.html#module-VeraGridEngine.Templates.Functions.mathematical_functions.constants.typ_61__sqrt_3_2">VeraGridEngine.Templates.Functions.mathematical_functions.constants.typ_61__sqrt_3_2 module</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="VeraGridEngine.Templates.Functions.mathematical_functions.constants.html#VeraGridEngine.Templates.Functions.mathematical_functions.constants.typ_61__sqrt_3_2.build_typ_61__sqrt_3_2_default_template_name"><code class="docutils literal notranslate"><span class="pre">build_typ_61__sqrt_3_2_default_template_name()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="VeraGridEngine.Templates.Functions.mathematical_functions.constants.html#VeraGridEngine.Templates.Functions.mathematical_functions.constants.typ_61__sqrt_3_2.build_typ_61__sqrt_3_2_template"><code class="docutils literal notranslate"><span class="pre">build_typ_61__sqrt_3_2_template()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="VeraGridEngine.Templates.Functions.mathematical_functions.constants.html#module-VeraGridEngine.Templates.Functions.mathematical_functions.constants.typ_62__sqrt_c1_c2">VeraGridEngine.Templates.Functions.mathematical_functions.constants.typ_62__sqrt_c1_c2 module</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="VeraGridEngine.Templates.Functions.mathematical_functions.constants.html#VeraGridEngine.Templates.Functions.mathematical_functions.constants.typ_62__sqrt_c1_c2.build_typ_62__sqrt_c1_c2_default_template_name"><code class="docutils literal notranslate"><span class="pre">build_typ_62__sqrt_c1_c2_default_template_name()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="VeraGridEngine.Templates.Functions.mathematical_functions.constants.html#VeraGridEngine.Templates.Functions.mathematical_functions.constants.typ_62__sqrt_c1_c2.build_typ_62__sqrt_c1_c2_template"><code class="docutils literal notranslate"><span class="pre">build_typ_62__sqrt_c1_c2_template()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="VeraGridEngine.Templates.Functions.mathematical_functions.constants.html#module-VeraGridEngine.Templates.Functions.mathematical_functions.constants.typ_63__sqrt2">VeraGridEngine.Templates.Functions.mathematical_functions.constants.typ_63__sqrt2 module</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="VeraGridEngine.Templates.Functions.mathematical_functions.constants.html#VeraGridEngine.Templates.Functions.mathematical_functions.constants.typ_63__sqrt2.build_typ_63__sqrt2_default_template_name"><code class="docutils literal notranslate"><span class="pre">build_typ_63__sqrt2_default_template_name()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="VeraGridEngine.Templates.Functions.mathematical_functions.constants.html#VeraGridEngine.Templates.Functions.mathematical_functions.constants.typ_63__sqrt2.build_typ_63__sqrt2_template"><code class="docutils literal notranslate"><span class="pre">build_typ_63__sqrt2_template()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="VeraGridEngine.Templates.Functions.mathematical_functions.constants.html#module-VeraGridEngine.Templates.Functions.mathematical_functions.constants.typ_64__sqrt3">VeraGridEngine.Templates.Functions.mathematical_functions.constants.typ_64__sqrt3 module</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="VeraGridEngine.Templates.Functions.mathematical_functions.constants.html#VeraGridEngine.Templates.Functions.mathematical_functions.constants.typ_64__sqrt3.build_typ_64__sqrt3_default_template_name"><code class="docutils literal notranslate"><span class="pre">build_typ_64__sqrt3_default_template_name()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="VeraGridEngine.Templates.Functions.mathematical_functions.constants.html#VeraGridEngine.Templates.Functions.mathematical_functions.constants.typ_64__sqrt3.build_typ_64__sqrt3_template"><code class="docutils literal notranslate"><span class="pre">build_typ_64__sqrt3_template()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="VeraGridEngine.Templates.Functions.mathematical_functions.constants.html#module-VeraGridEngine.Templates.Functions.mathematical_functions.constants">Module contents</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="VeraGridEngine.Templates.Functions.mathematical_functions.exponential_and_logarithms.html">VeraGridEngine.Templates.Functions.mathematical_functions.exponential_and_logarithms package</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="VeraGridEngine.Templates.Functions.mathematical_functions.exponential_and_logarithms.html#submodules">Submodules</a></li>
+<li class="toctree-l2"><a class="reference internal" href="VeraGridEngine.Templates.Functions.mathematical_functions.exponential_and_logarithms.html#module-VeraGridEngine.Templates.Functions.mathematical_functions.exponential_and_logarithms.typ_356__exp">VeraGridEngine.Templates.Functions.mathematical_functions.exponential_and_logarithms.typ_356__exp module</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="VeraGridEngine.Templates.Functions.mathematical_functions.exponential_and_logarithms.html#VeraGridEngine.Templates.Functions.mathematical_functions.exponential_and_logarithms.typ_356__exp.build_typ_356__exp_default_template_name"><code class="docutils literal notranslate"><span class="pre">build_typ_356__exp_default_template_name()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="VeraGridEngine.Templates.Functions.mathematical_functions.exponential_and_logarithms.html#VeraGridEngine.Templates.Functions.mathematical_functions.exponential_and_logarithms.typ_356__exp.build_typ_356__exp_template"><code class="docutils literal notranslate"><span class="pre">build_typ_356__exp_template()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="VeraGridEngine.Templates.Functions.mathematical_functions.exponential_and_logarithms.html#module-VeraGridEngine.Templates.Functions.mathematical_functions.exponential_and_logarithms.typ_359__ln">VeraGridEngine.Templates.Functions.mathematical_functions.exponential_and_logarithms.typ_359__ln module</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="VeraGridEngine.Templates.Functions.mathematical_functions.exponential_and_logarithms.html#VeraGridEngine.Templates.Functions.mathematical_functions.exponential_and_logarithms.typ_359__ln.build_typ_359__ln_default_template_name"><code class="docutils literal notranslate"><span class="pre">build_typ_359__ln_default_template_name()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="VeraGridEngine.Templates.Functions.mathematical_functions.exponential_and_logarithms.html#VeraGridEngine.Templates.Functions.mathematical_functions.exponential_and_logarithms.typ_359__ln.build_typ_359__ln_template"><code class="docutils literal notranslate"><span class="pre">build_typ_359__ln_template()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="VeraGridEngine.Templates.Functions.mathematical_functions.exponential_and_logarithms.html#module-VeraGridEngine.Templates.Functions.mathematical_functions.exponential_and_logarithms.typ_360__log">VeraGridEngine.Templates.Functions.mathematical_functions.exponential_and_logarithms.typ_360__log module</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="VeraGridEngine.Templates.Functions.mathematical_functions.exponential_and_logarithms.html#VeraGridEngine.Templates.Functions.mathematical_functions.exponential_and_logarithms.typ_360__log.build_typ_360__log_default_template_name"><code class="docutils literal notranslate"><span class="pre">build_typ_360__log_default_template_name()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="VeraGridEngine.Templates.Functions.mathematical_functions.exponential_and_logarithms.html#VeraGridEngine.Templates.Functions.mathematical_functions.exponential_and_logarithms.typ_360__log.build_typ_360__log_template"><code class="docutils literal notranslate"><span class="pre">build_typ_360__log_template()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="VeraGridEngine.Templates.Functions.mathematical_functions.exponential_and_logarithms.html#module-VeraGridEngine.Templates.Functions.mathematical_functions.exponential_and_logarithms">Module contents</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="VeraGridEngine.Templates.Functions.mathematical_functions.gain.html">VeraGridEngine.Templates.Functions.mathematical_functions.gain package</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="VeraGridEngine.Templates.Functions.mathematical_functions.gain.html#submodules">Submodules</a></li>
+<li class="toctree-l2"><a class="reference internal" href="VeraGridEngine.Templates.Functions.mathematical_functions.gain.html#module-VeraGridEngine.Templates.Functions.mathematical_functions.gain.typ_168__multiply_1">VeraGridEngine.Templates.Functions.mathematical_functions.gain.typ_168__multiply_1 module</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="VeraGridEngine.Templates.Functions.mathematical_functions.gain.html#VeraGridEngine.Templates.Functions.mathematical_functions.gain.typ_168__multiply_1.build_typ_168__multiply_1_default_template_name"><code class="docutils literal notranslate"><span class="pre">build_typ_168__multiply_1_default_template_name()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="VeraGridEngine.Templates.Functions.mathematical_functions.gain.html#VeraGridEngine.Templates.Functions.mathematical_functions.gain.typ_168__multiply_1.build_typ_168__multiply_1_template"><code class="docutils literal notranslate"><span class="pre">build_typ_168__multiply_1_template()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="VeraGridEngine.Templates.Functions.mathematical_functions.gain.html#module-VeraGridEngine.Templates.Functions.mathematical_functions.gain.typ_169__multiply_k">VeraGridEngine.Templates.Functions.mathematical_functions.gain.typ_169__multiply_k module</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="VeraGridEngine.Templates.Functions.mathematical_functions.gain.html#VeraGridEngine.Templates.Functions.mathematical_functions.gain.typ_169__multiply_k.build_typ_169__multiply_k_default_template_name"><code class="docutils literal notranslate"><span class="pre">build_typ_169__multiply_k_default_template_name()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="VeraGridEngine.Templates.Functions.mathematical_functions.gain.html#VeraGridEngine.Templates.Functions.mathematical_functions.gain.typ_169__multiply_k.build_typ_169__multiply_k_template"><code class="docutils literal notranslate"><span class="pre">build_typ_169__multiply_k_template()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="VeraGridEngine.Templates.Functions.mathematical_functions.gain.html#module-VeraGridEngine.Templates.Functions.mathematical_functions.gain.typ_170__multiply_1_k">VeraGridEngine.Templates.Functions.mathematical_functions.gain.typ_170__multiply_1_k module</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="VeraGridEngine.Templates.Functions.mathematical_functions.gain.html#VeraGridEngine.Templates.Functions.mathematical_functions.gain.typ_170__multiply_1_k.build_typ_170__multiply_1_k_default_template_name"><code class="docutils literal notranslate"><span class="pre">build_typ_170__multiply_1_k_default_template_name()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="VeraGridEngine.Templates.Functions.mathematical_functions.gain.html#VeraGridEngine.Templates.Functions.mathematical_functions.gain.typ_170__multiply_1_k.build_typ_170__multiply_1_k_template"><code class="docutils literal notranslate"><span class="pre">build_typ_170__multiply_1_k_template()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="VeraGridEngine.Templates.Functions.mathematical_functions.gain.html#module-VeraGridEngine.Templates.Functions.mathematical_functions.gain.typ_171__multiply_1_k1_k2">VeraGridEngine.Templates.Functions.mathematical_functions.gain.typ_171__multiply_1_k1_k2 module</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="VeraGridEngine.Templates.Functions.mathematical_functions.gain.html#VeraGridEngine.Templates.Functions.mathematical_functions.gain.typ_171__multiply_1_k1_k2.build_typ_171__multiply_1_k1_k2_default_template_name"><code class="docutils literal notranslate"><span class="pre">build_typ_171__multiply_1_k1_k2_default_template_name()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="VeraGridEngine.Templates.Functions.mathematical_functions.gain.html#VeraGridEngine.Templates.Functions.mathematical_functions.gain.typ_171__multiply_1_k1_k2.build_typ_171__multiply_1_k1_k2_template"><code class="docutils literal notranslate"><span class="pre">build_typ_171__multiply_1_k1_k2_template()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="VeraGridEngine.Templates.Functions.mathematical_functions.gain.html#module-VeraGridEngine.Templates.Functions.mathematical_functions.gain.typ_172__multiply_1">VeraGridEngine.Templates.Functions.mathematical_functions.gain.typ_172__multiply_1 module</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="VeraGridEngine.Templates.Functions.mathematical_functions.gain.html#VeraGridEngine.Templates.Functions.mathematical_functions.gain.typ_172__multiply_1.build_typ_172__multiply_1_default_template_name"><code class="docutils literal notranslate"><span class="pre">build_typ_172__multiply_1_default_template_name()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="VeraGridEngine.Templates.Functions.mathematical_functions.gain.html#VeraGridEngine.Templates.Functions.mathematical_functions.gain.typ_172__multiply_1.build_typ_172__multiply_1_template"><code class="docutils literal notranslate"><span class="pre">build_typ_172__multiply_1_template()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="VeraGridEngine.Templates.Functions.mathematical_functions.gain.html#module-VeraGridEngine.Templates.Functions.mathematical_functions.gain.typ_174__multiply_1_k">VeraGridEngine.Templates.Functions.mathematical_functions.gain.typ_174__multiply_1_k module</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="VeraGridEngine.Templates.Functions.mathematical_functions.gain.html#VeraGridEngine.Templates.Functions.mathematical_functions.gain.typ_174__multiply_1_k.build_typ_174__multiply_1_k_default_template_name"><code class="docutils literal notranslate"><span class="pre">build_typ_174__multiply_1_k_default_template_name()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="VeraGridEngine.Templates.Functions.mathematical_functions.gain.html#VeraGridEngine.Templates.Functions.mathematical_functions.gain.typ_174__multiply_1_k.build_typ_174__multiply_1_k_template"><code class="docutils literal notranslate"><span class="pre">build_typ_174__multiply_1_k_template()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="VeraGridEngine.Templates.Functions.mathematical_functions.gain.html#module-VeraGridEngine.Templates.Functions.mathematical_functions.gain.typ_176__multiply_1_sqrt2">VeraGridEngine.Templates.Functions.mathematical_functions.gain.typ_176__multiply_1_sqrt2 module</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="VeraGridEngine.Templates.Functions.mathematical_functions.gain.html#VeraGridEngine.Templates.Functions.mathematical_functions.gain.typ_176__multiply_1_sqrt2.build_typ_176__multiply_1_sqrt2_default_template_name"><code class="docutils literal notranslate"><span class="pre">build_typ_176__multiply_1_sqrt2_default_template_name()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="VeraGridEngine.Templates.Functions.mathematical_functions.gain.html#VeraGridEngine.Templates.Functions.mathematical_functions.gain.typ_176__multiply_1_sqrt2.build_typ_176__multiply_1_sqrt2_template"><code class="docutils literal notranslate"><span class="pre">build_typ_176__multiply_1_sqrt2_template()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="VeraGridEngine.Templates.Functions.mathematical_functions.gain.html#module-VeraGridEngine.Templates.Functions.mathematical_functions.gain.typ_177__multiply_1_sqrt3">VeraGridEngine.Templates.Functions.mathematical_functions.gain.typ_177__multiply_1_sqrt3 module</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="VeraGridEngine.Templates.Functions.mathematical_functions.gain.html#VeraGridEngine.Templates.Functions.mathematical_functions.gain.typ_177__multiply_1_sqrt3.build_typ_177__multiply_1_sqrt3_default_template_name"><code class="docutils literal notranslate"><span class="pre">build_typ_177__multiply_1_sqrt3_default_template_name()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="VeraGridEngine.Templates.Functions.mathematical_functions.gain.html#VeraGridEngine.Templates.Functions.mathematical_functions.gain.typ_177__multiply_1_sqrt3.build_typ_177__multiply_1_sqrt3_template"><code class="docutils literal notranslate"><span class="pre">build_typ_177__multiply_1_sqrt3_template()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="VeraGridEngine.Templates.Functions.mathematical_functions.gain.html#module-VeraGridEngine.Templates.Functions.mathematical_functions.gain.typ_179__multiply_k">VeraGridEngine.Templates.Functions.mathematical_functions.gain.typ_179__multiply_k module</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="VeraGridEngine.Templates.Functions.mathematical_functions.gain.html#VeraGridEngine.Templates.Functions.mathematical_functions.gain.typ_179__multiply_k.build_typ_179__multiply_k_default_template_name"><code class="docutils literal notranslate"><span class="pre">build_typ_179__multiply_k_default_template_name()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="VeraGridEngine.Templates.Functions.mathematical_functions.gain.html#VeraGridEngine.Templates.Functions.mathematical_functions.gain.typ_179__multiply_k.build_typ_179__multiply_k_template"><code class="docutils literal notranslate"><span class="pre">build_typ_179__multiply_k_template()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="VeraGridEngine.Templates.Functions.mathematical_functions.gain.html#module-VeraGridEngine.Templates.Functions.mathematical_functions.gain.typ_180__multiply_k1_k2_k3">VeraGridEngine.Templates.Functions.mathematical_functions.gain.typ_180__multiply_k1_k2_k3 module</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="VeraGridEngine.Templates.Functions.mathematical_functions.gain.html#VeraGridEngine.Templates.Functions.mathematical_functions.gain.typ_180__multiply_k1_k2_k3.build_typ_180__multiply_k1_k2_k3_default_template_name"><code class="docutils literal notranslate"><span class="pre">build_typ_180__multiply_k1_k2_k3_default_template_name()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="VeraGridEngine.Templates.Functions.mathematical_functions.gain.html#VeraGridEngine.Templates.Functions.mathematical_functions.gain.typ_180__multiply_k1_k2_k3.build_typ_180__multiply_k1_k2_k3_template"><code class="docutils literal notranslate"><span class="pre">build_typ_180__multiply_k1_k2_k3_template()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="VeraGridEngine.Templates.Functions.mathematical_functions.gain.html#module-VeraGridEngine.Templates.Functions.mathematical_functions.gain.typ_181__multiply_k1_k2_k3">VeraGridEngine.Templates.Functions.mathematical_functions.gain.typ_181__multiply_k1_k2_k3 module</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="VeraGridEngine.Templates.Functions.mathematical_functions.gain.html#VeraGridEngine.Templates.Functions.mathematical_functions.gain.typ_181__multiply_k1_k2_k3.build_typ_181__multiply_k1_k2_k3_default_template_name"><code class="docutils literal notranslate"><span class="pre">build_typ_181__multiply_k1_k2_k3_default_template_name()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="VeraGridEngine.Templates.Functions.mathematical_functions.gain.html#VeraGridEngine.Templates.Functions.mathematical_functions.gain.typ_181__multiply_k1_k2_k3.build_typ_181__multiply_k1_k2_k3_template"><code class="docutils literal notranslate"><span class="pre">build_typ_181__multiply_k1_k2_k3_template()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="VeraGridEngine.Templates.Functions.mathematical_functions.gain.html#module-VeraGridEngine.Templates.Functions.mathematical_functions.gain.typ_182__multiply_k1_k2">VeraGridEngine.Templates.Functions.mathematical_functions.gain.typ_182__multiply_k1_k2 module</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="VeraGridEngine.Templates.Functions.mathematical_functions.gain.html#VeraGridEngine.Templates.Functions.mathematical_functions.gain.typ_182__multiply_k1_k2.build_typ_182__multiply_k1_k2_default_template_name"><code class="docutils literal notranslate"><span class="pre">build_typ_182__multiply_k1_k2_default_template_name()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="VeraGridEngine.Templates.Functions.mathematical_functions.gain.html#VeraGridEngine.Templates.Functions.mathematical_functions.gain.typ_182__multiply_k1_k2.build_typ_182__multiply_k1_k2_template"><code class="docutils literal notranslate"><span class="pre">build_typ_182__multiply_k1_k2_template()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="VeraGridEngine.Templates.Functions.mathematical_functions.gain.html#module-VeraGridEngine.Templates.Functions.mathematical_functions.gain.typ_183__multiply_k1_k2">VeraGridEngine.Templates.Functions.mathematical_functions.gain.typ_183__multiply_k1_k2 module</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="VeraGridEngine.Templates.Functions.mathematical_functions.gain.html#VeraGridEngine.Templates.Functions.mathematical_functions.gain.typ_183__multiply_k1_k2.build_typ_183__multiply_k1_k2_default_template_name"><code class="docutils literal notranslate"><span class="pre">build_typ_183__multiply_k1_k2_default_template_name()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="VeraGridEngine.Templates.Functions.mathematical_functions.gain.html#VeraGridEngine.Templates.Functions.mathematical_functions.gain.typ_183__multiply_k1_k2.build_typ_183__multiply_k1_k2_template"><code class="docutils literal notranslate"><span class="pre">build_typ_183__multiply_k1_k2_template()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="VeraGridEngine.Templates.Functions.mathematical_functions.gain.html#module-VeraGridEngine.Templates.Functions.mathematical_functions.gain.typ_184__multiply_pi">VeraGridEngine.Templates.Functions.mathematical_functions.gain.typ_184__multiply_pi module</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="VeraGridEngine.Templates.Functions.mathematical_functions.gain.html#VeraGridEngine.Templates.Functions.mathematical_functions.gain.typ_184__multiply_pi.build_typ_184__multiply_pi_default_template_name"><code class="docutils literal notranslate"><span class="pre">build_typ_184__multiply_pi_default_template_name()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="VeraGridEngine.Templates.Functions.mathematical_functions.gain.html#VeraGridEngine.Templates.Functions.mathematical_functions.gain.typ_184__multiply_pi.build_typ_184__multiply_pi_template"><code class="docutils literal notranslate"><span class="pre">build_typ_184__multiply_pi_template()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="VeraGridEngine.Templates.Functions.mathematical_functions.gain.html#module-VeraGridEngine.Templates.Functions.mathematical_functions.gain.typ_185__multiply_sqrt_2_3">VeraGridEngine.Templates.Functions.mathematical_functions.gain.typ_185__multiply_sqrt_2_3 module</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="VeraGridEngine.Templates.Functions.mathematical_functions.gain.html#VeraGridEngine.Templates.Functions.mathematical_functions.gain.typ_185__multiply_sqrt_2_3.build_typ_185__multiply_sqrt_2_3_default_template_name"><code class="docutils literal notranslate"><span class="pre">build_typ_185__multiply_sqrt_2_3_default_template_name()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="VeraGridEngine.Templates.Functions.mathematical_functions.gain.html#VeraGridEngine.Templates.Functions.mathematical_functions.gain.typ_185__multiply_sqrt_2_3.build_typ_185__multiply_sqrt_2_3_template"><code class="docutils literal notranslate"><span class="pre">build_typ_185__multiply_sqrt_2_3_template()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="VeraGridEngine.Templates.Functions.mathematical_functions.gain.html#module-VeraGridEngine.Templates.Functions.mathematical_functions.gain.typ_186__multiply_sqrt_3_2">VeraGridEngine.Templates.Functions.mathematical_functions.gain.typ_186__multiply_sqrt_3_2 module</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="VeraGridEngine.Templates.Functions.mathematical_functions.gain.html#VeraGridEngine.Templates.Functions.mathematical_functions.gain.typ_186__multiply_sqrt_3_2.build_typ_186__multiply_sqrt_3_2_default_template_name"><code class="docutils literal notranslate"><span class="pre">build_typ_186__multiply_sqrt_3_2_default_template_name()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="VeraGridEngine.Templates.Functions.mathematical_functions.gain.html#VeraGridEngine.Templates.Functions.mathematical_functions.gain.typ_186__multiply_sqrt_3_2.build_typ_186__multiply_sqrt_3_2_template"><code class="docutils literal notranslate"><span class="pre">build_typ_186__multiply_sqrt_3_2_template()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="VeraGridEngine.Templates.Functions.mathematical_functions.gain.html#module-VeraGridEngine.Templates.Functions.mathematical_functions.gain.typ_187__multiply_sqrt_k1_k2">VeraGridEngine.Templates.Functions.mathematical_functions.gain.typ_187__multiply_sqrt_k1_k2 module</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="VeraGridEngine.Templates.Functions.mathematical_functions.gain.html#VeraGridEngine.Templates.Functions.mathematical_functions.gain.typ_187__multiply_sqrt_k1_k2.build_typ_187__multiply_sqrt_k1_k2_default_template_name"><code class="docutils literal notranslate"><span class="pre">build_typ_187__multiply_sqrt_k1_k2_default_template_name()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="VeraGridEngine.Templates.Functions.mathematical_functions.gain.html#VeraGridEngine.Templates.Functions.mathematical_functions.gain.typ_187__multiply_sqrt_k1_k2.build_typ_187__multiply_sqrt_k1_k2_template"><code class="docutils literal notranslate"><span class="pre">build_typ_187__multiply_sqrt_k1_k2_template()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="VeraGridEngine.Templates.Functions.mathematical_functions.gain.html#module-VeraGridEngine.Templates.Functions.mathematical_functions.gain.typ_188__multiply_sqrt2">VeraGridEngine.Templates.Functions.mathematical_functions.gain.typ_188__multiply_sqrt2 module</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="VeraGridEngine.Templates.Functions.mathematical_functions.gain.html#VeraGridEngine.Templates.Functions.mathematical_functions.gain.typ_188__multiply_sqrt2.build_typ_188__multiply_sqrt2_default_template_name"><code class="docutils literal notranslate"><span class="pre">build_typ_188__multiply_sqrt2_default_template_name()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="VeraGridEngine.Templates.Functions.mathematical_functions.gain.html#VeraGridEngine.Templates.Functions.mathematical_functions.gain.typ_188__multiply_sqrt2.build_typ_188__multiply_sqrt2_template"><code class="docutils literal notranslate"><span class="pre">build_typ_188__multiply_sqrt2_template()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="VeraGridEngine.Templates.Functions.mathematical_functions.gain.html#module-VeraGridEngine.Templates.Functions.mathematical_functions.gain.typ_189__multiply_sqrt3">VeraGridEngine.Templates.Functions.mathematical_functions.gain.typ_189__multiply_sqrt3 module</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="VeraGridEngine.Templates.Functions.mathematical_functions.gain.html#VeraGridEngine.Templates.Functions.mathematical_functions.gain.typ_189__multiply_sqrt3.build_typ_189__multiply_sqrt3_default_template_name"><code class="docutils literal notranslate"><span class="pre">build_typ_189__multiply_sqrt3_default_template_name()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="VeraGridEngine.Templates.Functions.mathematical_functions.gain.html#VeraGridEngine.Templates.Functions.mathematical_functions.gain.typ_189__multiply_sqrt3.build_typ_189__multiply_sqrt3_template"><code class="docutils literal notranslate"><span class="pre">build_typ_189__multiply_sqrt3_template()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="VeraGridEngine.Templates.Functions.mathematical_functions.gain.html#module-VeraGridEngine.Templates.Functions.mathematical_functions.gain">Module contents</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="VeraGridEngine.Templates.Functions.mathematical_functions.minimum_maximum.html">VeraGridEngine.Templates.Functions.mathematical_functions.minimum_maximum package</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="VeraGridEngine.Templates.Functions.mathematical_functions.minimum_maximum.html#submodules">Submodules</a></li>
+<li class="toctree-l2"><a class="reference internal" href="VeraGridEngine.Templates.Functions.mathematical_functions.minimum_maximum.html#module-VeraGridEngine.Templates.Functions.mathematical_functions.minimum_maximum.typ_361__max2">VeraGridEngine.Templates.Functions.mathematical_functions.minimum_maximum.typ_361__max2 module</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="VeraGridEngine.Templates.Functions.mathematical_functions.minimum_maximum.html#VeraGridEngine.Templates.Functions.mathematical_functions.minimum_maximum.typ_361__max2.build_typ_361__max2_default_template_name"><code class="docutils literal notranslate"><span class="pre">build_typ_361__max2_default_template_name()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="VeraGridEngine.Templates.Functions.mathematical_functions.minimum_maximum.html#VeraGridEngine.Templates.Functions.mathematical_functions.minimum_maximum.typ_361__max2.build_typ_361__max2_template"><code class="docutils literal notranslate"><span class="pre">build_typ_361__max2_template()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="VeraGridEngine.Templates.Functions.mathematical_functions.minimum_maximum.html#module-VeraGridEngine.Templates.Functions.mathematical_functions.minimum_maximum.typ_362__max3">VeraGridEngine.Templates.Functions.mathematical_functions.minimum_maximum.typ_362__max3 module</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="VeraGridEngine.Templates.Functions.mathematical_functions.minimum_maximum.html#VeraGridEngine.Templates.Functions.mathematical_functions.minimum_maximum.typ_362__max3.build_typ_362__max3_default_template_name"><code class="docutils literal notranslate"><span class="pre">build_typ_362__max3_default_template_name()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="VeraGridEngine.Templates.Functions.mathematical_functions.minimum_maximum.html#VeraGridEngine.Templates.Functions.mathematical_functions.minimum_maximum.typ_362__max3.build_typ_362__max3_template"><code class="docutils literal notranslate"><span class="pre">build_typ_362__max3_template()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="VeraGridEngine.Templates.Functions.mathematical_functions.minimum_maximum.html#module-VeraGridEngine.Templates.Functions.mathematical_functions.minimum_maximum.typ_363__max4">VeraGridEngine.Templates.Functions.mathematical_functions.minimum_maximum.typ_363__max4 module</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="VeraGridEngine.Templates.Functions.mathematical_functions.minimum_maximum.html#VeraGridEngine.Templates.Functions.mathematical_functions.minimum_maximum.typ_363__max4.build_typ_363__max4_default_template_name"><code class="docutils literal notranslate"><span class="pre">build_typ_363__max4_default_template_name()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="VeraGridEngine.Templates.Functions.mathematical_functions.minimum_maximum.html#VeraGridEngine.Templates.Functions.mathematical_functions.minimum_maximum.typ_363__max4.build_typ_363__max4_template"><code class="docutils literal notranslate"><span class="pre">build_typ_363__max4_template()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="VeraGridEngine.Templates.Functions.mathematical_functions.minimum_maximum.html#module-VeraGridEngine.Templates.Functions.mathematical_functions.minimum_maximum.typ_364__min2">VeraGridEngine.Templates.Functions.mathematical_functions.minimum_maximum.typ_364__min2 module</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="VeraGridEngine.Templates.Functions.mathematical_functions.minimum_maximum.html#VeraGridEngine.Templates.Functions.mathematical_functions.minimum_maximum.typ_364__min2.build_typ_364__min2_default_template_name"><code class="docutils literal notranslate"><span class="pre">build_typ_364__min2_default_template_name()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="VeraGridEngine.Templates.Functions.mathematical_functions.minimum_maximum.html#VeraGridEngine.Templates.Functions.mathematical_functions.minimum_maximum.typ_364__min2.build_typ_364__min2_template"><code class="docutils literal notranslate"><span class="pre">build_typ_364__min2_template()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="VeraGridEngine.Templates.Functions.mathematical_functions.minimum_maximum.html#module-VeraGridEngine.Templates.Functions.mathematical_functions.minimum_maximum.typ_365__min3">VeraGridEngine.Templates.Functions.mathematical_functions.minimum_maximum.typ_365__min3 module</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="VeraGridEngine.Templates.Functions.mathematical_functions.minimum_maximum.html#VeraGridEngine.Templates.Functions.mathematical_functions.minimum_maximum.typ_365__min3.build_typ_365__min3_default_template_name"><code class="docutils literal notranslate"><span class="pre">build_typ_365__min3_default_template_name()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="VeraGridEngine.Templates.Functions.mathematical_functions.minimum_maximum.html#VeraGridEngine.Templates.Functions.mathematical_functions.minimum_maximum.typ_365__min3.build_typ_365__min3_template"><code class="docutils literal notranslate"><span class="pre">build_typ_365__min3_template()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="VeraGridEngine.Templates.Functions.mathematical_functions.minimum_maximum.html#module-VeraGridEngine.Templates.Functions.mathematical_functions.minimum_maximum.typ_366__min4">VeraGridEngine.Templates.Functions.mathematical_functions.minimum_maximum.typ_366__min4 module</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="VeraGridEngine.Templates.Functions.mathematical_functions.minimum_maximum.html#VeraGridEngine.Templates.Functions.mathematical_functions.minimum_maximum.typ_366__min4.build_typ_366__min4_default_template_name"><code class="docutils literal notranslate"><span class="pre">build_typ_366__min4_default_template_name()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="VeraGridEngine.Templates.Functions.mathematical_functions.minimum_maximum.html#VeraGridEngine.Templates.Functions.mathematical_functions.minimum_maximum.typ_366__min4.build_typ_366__min4_template"><code class="docutils literal notranslate"><span class="pre">build_typ_366__min4_template()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="VeraGridEngine.Templates.Functions.mathematical_functions.minimum_maximum.html#module-VeraGridEngine.Templates.Functions.mathematical_functions.minimum_maximum">Module contents</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="VeraGridEngine.Templates.Functions.mathematical_functions.polynomials.html">VeraGridEngine.Templates.Functions.mathematical_functions.polynomials package</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="VeraGridEngine.Templates.Functions.mathematical_functions.polynomials.html#submodules">Submodules</a></li>
+<li class="toctree-l2"><a class="reference internal" href="VeraGridEngine.Templates.Functions.mathematical_functions.polynomials.html#module-VeraGridEngine.Templates.Functions.mathematical_functions.polynomials.typ_2__a_x_c1_x_c2">VeraGridEngine.Templates.Functions.mathematical_functions.polynomials.typ_2__a_x_c1_x_c2 module</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="VeraGridEngine.Templates.Functions.mathematical_functions.polynomials.html#VeraGridEngine.Templates.Functions.mathematical_functions.polynomials.typ_2__a_x_c1_x_c2.build_typ_2__a_x_c1_x_c2_default_template_name"><code class="docutils literal notranslate"><span class="pre">build_typ_2__a_x_c1_x_c2_default_template_name()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="VeraGridEngine.Templates.Functions.mathematical_functions.polynomials.html#VeraGridEngine.Templates.Functions.mathematical_functions.polynomials.typ_2__a_x_c1_x_c2.build_typ_2__a_x_c1_x_c2_template"><code class="docutils literal notranslate"><span class="pre">build_typ_2__a_x_c1_x_c2_template()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="VeraGridEngine.Templates.Functions.mathematical_functions.polynomials.html#module-VeraGridEngine.Templates.Functions.mathematical_functions.polynomials.typ_3__ax_2_bx_c">VeraGridEngine.Templates.Functions.mathematical_functions.polynomials.typ_3__ax_2_bx_c module</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="VeraGridEngine.Templates.Functions.mathematical_functions.polynomials.html#VeraGridEngine.Templates.Functions.mathematical_functions.polynomials.typ_3__ax_2_bx_c.build_typ_3__ax_2_bx_c_default_template_name"><code class="docutils literal notranslate"><span class="pre">build_typ_3__ax_2_bx_c_default_template_name()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="VeraGridEngine.Templates.Functions.mathematical_functions.polynomials.html#VeraGridEngine.Templates.Functions.mathematical_functions.polynomials.typ_3__ax_2_bx_c.build_typ_3__ax_2_bx_c_template"><code class="docutils literal notranslate"><span class="pre">build_typ_3__ax_2_bx_c_template()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="VeraGridEngine.Templates.Functions.mathematical_functions.polynomials.html#module-VeraGridEngine.Templates.Functions.mathematical_functions.polynomials">Module contents</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="VeraGridEngine.Templates.Functions.mathematical_functions.power.html">VeraGridEngine.Templates.Functions.mathematical_functions.power package</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="VeraGridEngine.Templates.Functions.mathematical_functions.power.html#submodules">Submodules</a></li>
+<li class="toctree-l2"><a class="reference internal" href="VeraGridEngine.Templates.Functions.mathematical_functions.power.html#module-VeraGridEngine.Templates.Functions.mathematical_functions.power.typ_368__reciprocal_fb">VeraGridEngine.Templates.Functions.mathematical_functions.power.typ_368__reciprocal_fb module</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="VeraGridEngine.Templates.Functions.mathematical_functions.power.html#VeraGridEngine.Templates.Functions.mathematical_functions.power.typ_368__reciprocal_fb.build_typ_368__reciprocal_fb_default_template_name"><code class="docutils literal notranslate"><span class="pre">build_typ_368__reciprocal_fb_default_template_name()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="VeraGridEngine.Templates.Functions.mathematical_functions.power.html#VeraGridEngine.Templates.Functions.mathematical_functions.power.typ_368__reciprocal_fb.build_typ_368__reciprocal_fb_template"><code class="docutils literal notranslate"><span class="pre">build_typ_368__reciprocal_fb_template()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="VeraGridEngine.Templates.Functions.mathematical_functions.power.html#module-VeraGridEngine.Templates.Functions.mathematical_functions.power.typ_369__reciprocal">VeraGridEngine.Templates.Functions.mathematical_functions.power.typ_369__reciprocal module</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="VeraGridEngine.Templates.Functions.mathematical_functions.power.html#VeraGridEngine.Templates.Functions.mathematical_functions.power.typ_369__reciprocal.build_typ_369__reciprocal_default_template_name"><code class="docutils literal notranslate"><span class="pre">build_typ_369__reciprocal_default_template_name()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="VeraGridEngine.Templates.Functions.mathematical_functions.power.html#VeraGridEngine.Templates.Functions.mathematical_functions.power.typ_369__reciprocal.build_typ_369__reciprocal_template"><code class="docutils literal notranslate"><span class="pre">build_typ_369__reciprocal_template()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="VeraGridEngine.Templates.Functions.mathematical_functions.power.html#module-VeraGridEngine.Templates.Functions.mathematical_functions.power.typ_373__x_2">VeraGridEngine.Templates.Functions.mathematical_functions.power.typ_373__x_2 module</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="VeraGridEngine.Templates.Functions.mathematical_functions.power.html#VeraGridEngine.Templates.Functions.mathematical_functions.power.typ_373__x_2.build_typ_373__x_2_default_template_name"><code class="docutils literal notranslate"><span class="pre">build_typ_373__x_2_default_template_name()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="VeraGridEngine.Templates.Functions.mathematical_functions.power.html#VeraGridEngine.Templates.Functions.mathematical_functions.power.typ_373__x_2.build_typ_373__x_2_template"><code class="docutils literal notranslate"><span class="pre">build_typ_373__x_2_template()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="VeraGridEngine.Templates.Functions.mathematical_functions.power.html#module-VeraGridEngine.Templates.Functions.mathematical_functions.power.typ_374__x_p">VeraGridEngine.Templates.Functions.mathematical_functions.power.typ_374__x_p module</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="VeraGridEngine.Templates.Functions.mathematical_functions.power.html#VeraGridEngine.Templates.Functions.mathematical_functions.power.typ_374__x_p.build_typ_374__x_p_default_template_name"><code class="docutils literal notranslate"><span class="pre">build_typ_374__x_p_default_template_name()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="VeraGridEngine.Templates.Functions.mathematical_functions.power.html#VeraGridEngine.Templates.Functions.mathematical_functions.power.typ_374__x_p.build_typ_374__x_p_template"><code class="docutils literal notranslate"><span class="pre">build_typ_374__x_p_template()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="VeraGridEngine.Templates.Functions.mathematical_functions.power.html#module-VeraGridEngine.Templates.Functions.mathematical_functions.power">Module contents</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="VeraGridEngine.Templates.Functions.mathematical_functions.rounding_and_modulo.html">VeraGridEngine.Templates.Functions.mathematical_functions.rounding_and_modulo package</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="VeraGridEngine.Templates.Functions.mathematical_functions.rounding_and_modulo.html#submodules">Submodules</a></li>
+<li class="toctree-l2"><a class="reference internal" href="VeraGridEngine.Templates.Functions.mathematical_functions.rounding_and_modulo.html#module-VeraGridEngine.Templates.Functions.mathematical_functions.rounding_and_modulo.typ_355__ceil">VeraGridEngine.Templates.Functions.mathematical_functions.rounding_and_modulo.typ_355__ceil module</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="VeraGridEngine.Templates.Functions.mathematical_functions.rounding_and_modulo.html#VeraGridEngine.Templates.Functions.mathematical_functions.rounding_and_modulo.typ_355__ceil.build_typ_355__ceil_default_template_name"><code class="docutils literal notranslate"><span class="pre">build_typ_355__ceil_default_template_name()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="VeraGridEngine.Templates.Functions.mathematical_functions.rounding_and_modulo.html#VeraGridEngine.Templates.Functions.mathematical_functions.rounding_and_modulo.typ_355__ceil.build_typ_355__ceil_template"><code class="docutils literal notranslate"><span class="pre">build_typ_355__ceil_template()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="VeraGridEngine.Templates.Functions.mathematical_functions.rounding_and_modulo.html#module-VeraGridEngine.Templates.Functions.mathematical_functions.rounding_and_modulo.typ_357__floor">VeraGridEngine.Templates.Functions.mathematical_functions.rounding_and_modulo.typ_357__floor module</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="VeraGridEngine.Templates.Functions.mathematical_functions.rounding_and_modulo.html#VeraGridEngine.Templates.Functions.mathematical_functions.rounding_and_modulo.typ_357__floor.build_typ_357__floor_default_template_name"><code class="docutils literal notranslate"><span class="pre">build_typ_357__floor_default_template_name()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="VeraGridEngine.Templates.Functions.mathematical_functions.rounding_and_modulo.html#VeraGridEngine.Templates.Functions.mathematical_functions.rounding_and_modulo.typ_357__floor.build_typ_357__floor_template"><code class="docutils literal notranslate"><span class="pre">build_typ_357__floor_template()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="VeraGridEngine.Templates.Functions.mathematical_functions.rounding_and_modulo.html#module-VeraGridEngine.Templates.Functions.mathematical_functions.rounding_and_modulo.typ_358__frac">VeraGridEngine.Templates.Functions.mathematical_functions.rounding_and_modulo.typ_358__frac module</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="VeraGridEngine.Templates.Functions.mathematical_functions.rounding_and_modulo.html#VeraGridEngine.Templates.Functions.mathematical_functions.rounding_and_modulo.typ_358__frac.build_typ_358__frac_default_template_name"><code class="docutils literal notranslate"><span class="pre">build_typ_358__frac_default_template_name()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="VeraGridEngine.Templates.Functions.mathematical_functions.rounding_and_modulo.html#VeraGridEngine.Templates.Functions.mathematical_functions.rounding_and_modulo.typ_358__frac.build_typ_358__frac_template"><code class="docutils literal notranslate"><span class="pre">build_typ_358__frac_template()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="VeraGridEngine.Templates.Functions.mathematical_functions.rounding_and_modulo.html#module-VeraGridEngine.Templates.Functions.mathematical_functions.rounding_and_modulo.typ_367__modulo">VeraGridEngine.Templates.Functions.mathematical_functions.rounding_and_modulo.typ_367__modulo module</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="VeraGridEngine.Templates.Functions.mathematical_functions.rounding_and_modulo.html#VeraGridEngine.Templates.Functions.mathematical_functions.rounding_and_modulo.typ_367__modulo.build_typ_367__modulo_default_template_name"><code class="docutils literal notranslate"><span class="pre">build_typ_367__modulo_default_template_name()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="VeraGridEngine.Templates.Functions.mathematical_functions.rounding_and_modulo.html#VeraGridEngine.Templates.Functions.mathematical_functions.rounding_and_modulo.typ_367__modulo.build_typ_367__modulo_template"><code class="docutils literal notranslate"><span class="pre">build_typ_367__modulo_template()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="VeraGridEngine.Templates.Functions.mathematical_functions.rounding_and_modulo.html#module-VeraGridEngine.Templates.Functions.mathematical_functions.rounding_and_modulo.typ_370__round">VeraGridEngine.Templates.Functions.mathematical_functions.rounding_and_modulo.typ_370__round module</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="VeraGridEngine.Templates.Functions.mathematical_functions.rounding_and_modulo.html#VeraGridEngine.Templates.Functions.mathematical_functions.rounding_and_modulo.typ_370__round.build_typ_370__round_default_template_name"><code class="docutils literal notranslate"><span class="pre">build_typ_370__round_default_template_name()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="VeraGridEngine.Templates.Functions.mathematical_functions.rounding_and_modulo.html#VeraGridEngine.Templates.Functions.mathematical_functions.rounding_and_modulo.typ_370__round.build_typ_370__round_template"><code class="docutils literal notranslate"><span class="pre">build_typ_370__round_template()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="VeraGridEngine.Templates.Functions.mathematical_functions.rounding_and_modulo.html#module-VeraGridEngine.Templates.Functions.mathematical_functions.rounding_and_modulo">Module contents</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="VeraGridEngine.Templates.Functions.mathematical_functions.sign.html">VeraGridEngine.Templates.Functions.mathematical_functions.sign package</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="VeraGridEngine.Templates.Functions.mathematical_functions.sign.html#submodules">Submodules</a></li>
+<li class="toctree-l2"><a class="reference internal" href="VeraGridEngine.Templates.Functions.mathematical_functions.sign.html#module-VeraGridEngine.Templates.Functions.mathematical_functions.sign.typ_371__sign">VeraGridEngine.Templates.Functions.mathematical_functions.sign.typ_371__sign module</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="VeraGridEngine.Templates.Functions.mathematical_functions.sign.html#VeraGridEngine.Templates.Functions.mathematical_functions.sign.typ_371__sign.build_typ_371__sign_default_template_name"><code class="docutils literal notranslate"><span class="pre">build_typ_371__sign_default_template_name()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="VeraGridEngine.Templates.Functions.mathematical_functions.sign.html#VeraGridEngine.Templates.Functions.mathematical_functions.sign.typ_371__sign.build_typ_371__sign_template"><code class="docutils literal notranslate"><span class="pre">build_typ_371__sign_template()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="VeraGridEngine.Templates.Functions.mathematical_functions.sign.html#module-VeraGridEngine.Templates.Functions.mathematical_functions.sign">Module contents</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="VeraGridEngine.Templates.Functions.mathematical_functions.square_root.html">VeraGridEngine.Templates.Functions.mathematical_functions.square_root package</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="VeraGridEngine.Templates.Functions.mathematical_functions.square_root.html#submodules">Submodules</a></li>
+<li class="toctree-l2"><a class="reference internal" href="VeraGridEngine.Templates.Functions.mathematical_functions.square_root.html#module-VeraGridEngine.Templates.Functions.mathematical_functions.square_root.typ_372__sqrt">VeraGridEngine.Templates.Functions.mathematical_functions.square_root.typ_372__sqrt module</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="VeraGridEngine.Templates.Functions.mathematical_functions.square_root.html#VeraGridEngine.Templates.Functions.mathematical_functions.square_root.typ_372__sqrt.build_typ_372__sqrt_default_template_name"><code class="docutils literal notranslate"><span class="pre">build_typ_372__sqrt_default_template_name()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="VeraGridEngine.Templates.Functions.mathematical_functions.square_root.html#VeraGridEngine.Templates.Functions.mathematical_functions.square_root.typ_372__sqrt.build_typ_372__sqrt_template"><code class="docutils literal notranslate"><span class="pre">build_typ_372__sqrt_template()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="VeraGridEngine.Templates.Functions.mathematical_functions.square_root.html#module-VeraGridEngine.Templates.Functions.mathematical_functions.square_root">Module contents</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="VeraGridEngine.Templates.Functions.mathematical_functions.trigonometric_functions.html">VeraGridEngine.Templates.Functions.mathematical_functions.trigonometric_functions package</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="VeraGridEngine.Templates.Functions.mathematical_functions.trigonometric_functions.html#submodules">Submodules</a></li>
+<li class="toctree-l2"><a class="reference internal" href="VeraGridEngine.Templates.Functions.mathematical_functions.trigonometric_functions.html#module-VeraGridEngine.Templates.Functions.mathematical_functions.trigonometric_functions.typ_383__acos">VeraGridEngine.Templates.Functions.mathematical_functions.trigonometric_functions.typ_383__acos module</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="VeraGridEngine.Templates.Functions.mathematical_functions.trigonometric_functions.html#VeraGridEngine.Templates.Functions.mathematical_functions.trigonometric_functions.typ_383__acos.build_typ_383__acos_default_template_name"><code class="docutils literal notranslate"><span class="pre">build_typ_383__acos_default_template_name()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="VeraGridEngine.Templates.Functions.mathematical_functions.trigonometric_functions.html#VeraGridEngine.Templates.Functions.mathematical_functions.trigonometric_functions.typ_383__acos.build_typ_383__acos_template"><code class="docutils literal notranslate"><span class="pre">build_typ_383__acos_template()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="VeraGridEngine.Templates.Functions.mathematical_functions.trigonometric_functions.html#module-VeraGridEngine.Templates.Functions.mathematical_functions.trigonometric_functions.typ_384__asin">VeraGridEngine.Templates.Functions.mathematical_functions.trigonometric_functions.typ_384__asin module</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="VeraGridEngine.Templates.Functions.mathematical_functions.trigonometric_functions.html#VeraGridEngine.Templates.Functions.mathematical_functions.trigonometric_functions.typ_384__asin.build_typ_384__asin_default_template_name"><code class="docutils literal notranslate"><span class="pre">build_typ_384__asin_default_template_name()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="VeraGridEngine.Templates.Functions.mathematical_functions.trigonometric_functions.html#VeraGridEngine.Templates.Functions.mathematical_functions.trigonometric_functions.typ_384__asin.build_typ_384__asin_template"><code class="docutils literal notranslate"><span class="pre">build_typ_384__asin_template()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="VeraGridEngine.Templates.Functions.mathematical_functions.trigonometric_functions.html#module-VeraGridEngine.Templates.Functions.mathematical_functions.trigonometric_functions.typ_385__atan">VeraGridEngine.Templates.Functions.mathematical_functions.trigonometric_functions.typ_385__atan module</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="VeraGridEngine.Templates.Functions.mathematical_functions.trigonometric_functions.html#VeraGridEngine.Templates.Functions.mathematical_functions.trigonometric_functions.typ_385__atan.build_typ_385__atan_default_template_name"><code class="docutils literal notranslate"><span class="pre">build_typ_385__atan_default_template_name()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="VeraGridEngine.Templates.Functions.mathematical_functions.trigonometric_functions.html#VeraGridEngine.Templates.Functions.mathematical_functions.trigonometric_functions.typ_385__atan.build_typ_385__atan_template"><code class="docutils literal notranslate"><span class="pre">build_typ_385__atan_template()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="VeraGridEngine.Templates.Functions.mathematical_functions.trigonometric_functions.html#module-VeraGridEngine.Templates.Functions.mathematical_functions.trigonometric_functions.typ_386__atan2">VeraGridEngine.Templates.Functions.mathematical_functions.trigonometric_functions.typ_386__atan2 module</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="VeraGridEngine.Templates.Functions.mathematical_functions.trigonometric_functions.html#VeraGridEngine.Templates.Functions.mathematical_functions.trigonometric_functions.typ_386__atan2.build_typ_386__atan2_default_template_name"><code class="docutils literal notranslate"><span class="pre">build_typ_386__atan2_default_template_name()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="VeraGridEngine.Templates.Functions.mathematical_functions.trigonometric_functions.html#VeraGridEngine.Templates.Functions.mathematical_functions.trigonometric_functions.typ_386__atan2.build_typ_386__atan2_template"><code class="docutils literal notranslate"><span class="pre">build_typ_386__atan2_template()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="VeraGridEngine.Templates.Functions.mathematical_functions.trigonometric_functions.html#module-VeraGridEngine.Templates.Functions.mathematical_functions.trigonometric_functions.typ_387__atan2d">VeraGridEngine.Templates.Functions.mathematical_functions.trigonometric_functions.typ_387__atan2d module</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="VeraGridEngine.Templates.Functions.mathematical_functions.trigonometric_functions.html#VeraGridEngine.Templates.Functions.mathematical_functions.trigonometric_functions.typ_387__atan2d.build_typ_387__atan2d_default_template_name"><code class="docutils literal notranslate"><span class="pre">build_typ_387__atan2d_default_template_name()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="VeraGridEngine.Templates.Functions.mathematical_functions.trigonometric_functions.html#VeraGridEngine.Templates.Functions.mathematical_functions.trigonometric_functions.typ_387__atan2d.build_typ_387__atan2d_template"><code class="docutils literal notranslate"><span class="pre">build_typ_387__atan2d_template()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="VeraGridEngine.Templates.Functions.mathematical_functions.trigonometric_functions.html#module-VeraGridEngine.Templates.Functions.mathematical_functions.trigonometric_functions.typ_388__atand">VeraGridEngine.Templates.Functions.mathematical_functions.trigonometric_functions.typ_388__atand module</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="VeraGridEngine.Templates.Functions.mathematical_functions.trigonometric_functions.html#VeraGridEngine.Templates.Functions.mathematical_functions.trigonometric_functions.typ_388__atand.build_typ_388__atand_default_template_name"><code class="docutils literal notranslate"><span class="pre">build_typ_388__atand_default_template_name()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="VeraGridEngine.Templates.Functions.mathematical_functions.trigonometric_functions.html#VeraGridEngine.Templates.Functions.mathematical_functions.trigonometric_functions.typ_388__atand.build_typ_388__atand_template"><code class="docutils literal notranslate"><span class="pre">build_typ_388__atand_template()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="VeraGridEngine.Templates.Functions.mathematical_functions.trigonometric_functions.html#module-VeraGridEngine.Templates.Functions.mathematical_functions.trigonometric_functions.typ_389__cos">VeraGridEngine.Templates.Functions.mathematical_functions.trigonometric_functions.typ_389__cos module</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="VeraGridEngine.Templates.Functions.mathematical_functions.trigonometric_functions.html#VeraGridEngine.Templates.Functions.mathematical_functions.trigonometric_functions.typ_389__cos.build_typ_389__cos_default_template_name"><code class="docutils literal notranslate"><span class="pre">build_typ_389__cos_default_template_name()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="VeraGridEngine.Templates.Functions.mathematical_functions.trigonometric_functions.html#VeraGridEngine.Templates.Functions.mathematical_functions.trigonometric_functions.typ_389__cos.build_typ_389__cos_template"><code class="docutils literal notranslate"><span class="pre">build_typ_389__cos_template()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="VeraGridEngine.Templates.Functions.mathematical_functions.trigonometric_functions.html#module-VeraGridEngine.Templates.Functions.mathematical_functions.trigonometric_functions.typ_390__cosd">VeraGridEngine.Templates.Functions.mathematical_functions.trigonometric_functions.typ_390__cosd module</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="VeraGridEngine.Templates.Functions.mathematical_functions.trigonometric_functions.html#VeraGridEngine.Templates.Functions.mathematical_functions.trigonometric_functions.typ_390__cosd.build_typ_390__cosd_default_template_name"><code class="docutils literal notranslate"><span class="pre">build_typ_390__cosd_default_template_name()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="VeraGridEngine.Templates.Functions.mathematical_functions.trigonometric_functions.html#VeraGridEngine.Templates.Functions.mathematical_functions.trigonometric_functions.typ_390__cosd.build_typ_390__cosd_template"><code class="docutils literal notranslate"><span class="pre">build_typ_390__cosd_template()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="VeraGridEngine.Templates.Functions.mathematical_functions.trigonometric_functions.html#module-VeraGridEngine.Templates.Functions.mathematical_functions.trigonometric_functions.typ_391__cosh">VeraGridEngine.Templates.Functions.mathematical_functions.trigonometric_functions.typ_391__cosh module</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="VeraGridEngine.Templates.Functions.mathematical_functions.trigonometric_functions.html#VeraGridEngine.Templates.Functions.mathematical_functions.trigonometric_functions.typ_391__cosh.build_typ_391__cosh_default_template_name"><code class="docutils literal notranslate"><span class="pre">build_typ_391__cosh_default_template_name()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="VeraGridEngine.Templates.Functions.mathematical_functions.trigonometric_functions.html#VeraGridEngine.Templates.Functions.mathematical_functions.trigonometric_functions.typ_391__cosh.build_typ_391__cosh_template"><code class="docutils literal notranslate"><span class="pre">build_typ_391__cosh_template()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="VeraGridEngine.Templates.Functions.mathematical_functions.trigonometric_functions.html#module-VeraGridEngine.Templates.Functions.mathematical_functions.trigonometric_functions.typ_392__coshd">VeraGridEngine.Templates.Functions.mathematical_functions.trigonometric_functions.typ_392__coshd module</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="VeraGridEngine.Templates.Functions.mathematical_functions.trigonometric_functions.html#VeraGridEngine.Templates.Functions.mathematical_functions.trigonometric_functions.typ_392__coshd.build_typ_392__coshd_default_template_name"><code class="docutils literal notranslate"><span class="pre">build_typ_392__coshd_default_template_name()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="VeraGridEngine.Templates.Functions.mathematical_functions.trigonometric_functions.html#VeraGridEngine.Templates.Functions.mathematical_functions.trigonometric_functions.typ_392__coshd.build_typ_392__coshd_template"><code class="docutils literal notranslate"><span class="pre">build_typ_392__coshd_template()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="VeraGridEngine.Templates.Functions.mathematical_functions.trigonometric_functions.html#module-VeraGridEngine.Templates.Functions.mathematical_functions.trigonometric_functions.typ_393__sin">VeraGridEngine.Templates.Functions.mathematical_functions.trigonometric_functions.typ_393__sin module</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="VeraGridEngine.Templates.Functions.mathematical_functions.trigonometric_functions.html#VeraGridEngine.Templates.Functions.mathematical_functions.trigonometric_functions.typ_393__sin.build_typ_393__sin_default_template_name"><code class="docutils literal notranslate"><span class="pre">build_typ_393__sin_default_template_name()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="VeraGridEngine.Templates.Functions.mathematical_functions.trigonometric_functions.html#VeraGridEngine.Templates.Functions.mathematical_functions.trigonometric_functions.typ_393__sin.build_typ_393__sin_template"><code class="docutils literal notranslate"><span class="pre">build_typ_393__sin_template()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="VeraGridEngine.Templates.Functions.mathematical_functions.trigonometric_functions.html#module-VeraGridEngine.Templates.Functions.mathematical_functions.trigonometric_functions.typ_394__sind">VeraGridEngine.Templates.Functions.mathematical_functions.trigonometric_functions.typ_394__sind module</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="VeraGridEngine.Templates.Functions.mathematical_functions.trigonometric_functions.html#VeraGridEngine.Templates.Functions.mathematical_functions.trigonometric_functions.typ_394__sind.build_typ_394__sind_default_template_name"><code class="docutils literal notranslate"><span class="pre">build_typ_394__sind_default_template_name()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="VeraGridEngine.Templates.Functions.mathematical_functions.trigonometric_functions.html#VeraGridEngine.Templates.Functions.mathematical_functions.trigonometric_functions.typ_394__sind.build_typ_394__sind_template"><code class="docutils literal notranslate"><span class="pre">build_typ_394__sind_template()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="VeraGridEngine.Templates.Functions.mathematical_functions.trigonometric_functions.html#module-VeraGridEngine.Templates.Functions.mathematical_functions.trigonometric_functions.typ_395__sinh">VeraGridEngine.Templates.Functions.mathematical_functions.trigonometric_functions.typ_395__sinh module</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="VeraGridEngine.Templates.Functions.mathematical_functions.trigonometric_functions.html#VeraGridEngine.Templates.Functions.mathematical_functions.trigonometric_functions.typ_395__sinh.build_typ_395__sinh_default_template_name"><code class="docutils literal notranslate"><span class="pre">build_typ_395__sinh_default_template_name()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="VeraGridEngine.Templates.Functions.mathematical_functions.trigonometric_functions.html#VeraGridEngine.Templates.Functions.mathematical_functions.trigonometric_functions.typ_395__sinh.build_typ_395__sinh_template"><code class="docutils literal notranslate"><span class="pre">build_typ_395__sinh_template()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="VeraGridEngine.Templates.Functions.mathematical_functions.trigonometric_functions.html#module-VeraGridEngine.Templates.Functions.mathematical_functions.trigonometric_functions.typ_396__sinhd">VeraGridEngine.Templates.Functions.mathematical_functions.trigonometric_functions.typ_396__sinhd module</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="VeraGridEngine.Templates.Functions.mathematical_functions.trigonometric_functions.html#VeraGridEngine.Templates.Functions.mathematical_functions.trigonometric_functions.typ_396__sinhd.build_typ_396__sinhd_default_template_name"><code class="docutils literal notranslate"><span class="pre">build_typ_396__sinhd_default_template_name()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="VeraGridEngine.Templates.Functions.mathematical_functions.trigonometric_functions.html#VeraGridEngine.Templates.Functions.mathematical_functions.trigonometric_functions.typ_396__sinhd.build_typ_396__sinhd_template"><code class="docutils literal notranslate"><span class="pre">build_typ_396__sinhd_template()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="VeraGridEngine.Templates.Functions.mathematical_functions.trigonometric_functions.html#module-VeraGridEngine.Templates.Functions.mathematical_functions.trigonometric_functions.typ_397__tan">VeraGridEngine.Templates.Functions.mathematical_functions.trigonometric_functions.typ_397__tan module</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="VeraGridEngine.Templates.Functions.mathematical_functions.trigonometric_functions.html#VeraGridEngine.Templates.Functions.mathematical_functions.trigonometric_functions.typ_397__tan.build_typ_397__tan_default_template_name"><code class="docutils literal notranslate"><span class="pre">build_typ_397__tan_default_template_name()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="VeraGridEngine.Templates.Functions.mathematical_functions.trigonometric_functions.html#VeraGridEngine.Templates.Functions.mathematical_functions.trigonometric_functions.typ_397__tan.build_typ_397__tan_template"><code class="docutils literal notranslate"><span class="pre">build_typ_397__tan_template()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="VeraGridEngine.Templates.Functions.mathematical_functions.trigonometric_functions.html#module-VeraGridEngine.Templates.Functions.mathematical_functions.trigonometric_functions.typ_398__tand">VeraGridEngine.Templates.Functions.mathematical_functions.trigonometric_functions.typ_398__tand module</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="VeraGridEngine.Templates.Functions.mathematical_functions.trigonometric_functions.html#VeraGridEngine.Templates.Functions.mathematical_functions.trigonometric_functions.typ_398__tand.build_typ_398__tand_default_template_name"><code class="docutils literal notranslate"><span class="pre">build_typ_398__tand_default_template_name()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="VeraGridEngine.Templates.Functions.mathematical_functions.trigonometric_functions.html#VeraGridEngine.Templates.Functions.mathematical_functions.trigonometric_functions.typ_398__tand.build_typ_398__tand_template"><code class="docutils literal notranslate"><span class="pre">build_typ_398__tand_template()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="VeraGridEngine.Templates.Functions.mathematical_functions.trigonometric_functions.html#module-VeraGridEngine.Templates.Functions.mathematical_functions.trigonometric_functions.typ_399__tanh">VeraGridEngine.Templates.Functions.mathematical_functions.trigonometric_functions.typ_399__tanh module</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="VeraGridEngine.Templates.Functions.mathematical_functions.trigonometric_functions.html#VeraGridEngine.Templates.Functions.mathematical_functions.trigonometric_functions.typ_399__tanh.build_typ_399__tanh_default_template_name"><code class="docutils literal notranslate"><span class="pre">build_typ_399__tanh_default_template_name()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="VeraGridEngine.Templates.Functions.mathematical_functions.trigonometric_functions.html#VeraGridEngine.Templates.Functions.mathematical_functions.trigonometric_functions.typ_399__tanh.build_typ_399__tanh_template"><code class="docutils literal notranslate"><span class="pre">build_typ_399__tanh_template()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="VeraGridEngine.Templates.Functions.mathematical_functions.trigonometric_functions.html#module-VeraGridEngine.Templates.Functions.mathematical_functions.trigonometric_functions.typ_400__tanhd">VeraGridEngine.Templates.Functions.mathematical_functions.trigonometric_functions.typ_400__tanhd module</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="VeraGridEngine.Templates.Functions.mathematical_functions.trigonometric_functions.html#VeraGridEngine.Templates.Functions.mathematical_functions.trigonometric_functions.typ_400__tanhd.build_typ_400__tanhd_default_template_name"><code class="docutils literal notranslate"><span class="pre">build_typ_400__tanhd_default_template_name()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="VeraGridEngine.Templates.Functions.mathematical_functions.trigonometric_functions.html#VeraGridEngine.Templates.Functions.mathematical_functions.trigonometric_functions.typ_400__tanhd.build_typ_400__tanhd_template"><code class="docutils literal notranslate"><span class="pre">build_typ_400__tanhd_template()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="VeraGridEngine.Templates.Functions.mathematical_functions.trigonometric_functions.html#module-VeraGridEngine.Templates.Functions.mathematical_functions.trigonometric_functions">Module contents</a></li>
+</ul>
+</li>
+</ul>
+</div>
+</section>
+<section id="module-VeraGridEngine.Templates.Functions.mathematical_functions">
+<span id="module-contents"></span><h2>Module contents<a class="headerlink" href="#module-VeraGridEngine.Templates.Functions.mathematical_functions" title="Link to this heading"></a></h2>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="VeraGridEngine.Templates.Functions.lookup_tables.two_d_lookup_table.html" class="btn btn-neutral float-left" title="VeraGridEngine.Templates.Functions.lookup_tables.two_d_lookup_table package" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="VeraGridEngine.Templates.Functions.mathematical_functions.absolute_value.html" class="btn btn-neutral float-right" title="VeraGridEngine.Templates.Functions.mathematical_functions.absolute_value package" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2025, Santiago Peñate Vera et. al..</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

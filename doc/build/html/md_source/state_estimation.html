@@ -6,16 +6,16 @@
   <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>🌀 State estimation &mdash; VeraGrid 7.0.0 documentation</title>
+  <title>🌀 State estimation &mdash; VeraGrid 7.0.3 documentation</title>
       <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=b86133f3" />
       <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=9edc463e" />
       <link rel="stylesheet" type="text/css" href="../_static/graphviz.css?v=4ae1632d" />
-      <link rel="stylesheet" type="text/css" href="../_static/style.css?v=ba3a54df" />
+      <link rel="stylesheet" type="text/css" href="../_static/style.css?v=551622eb" />
 
   
       <script src="../_static/jquery.js?v=5d32c60e"></script>
       <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
-      <script src="../_static/documentation_options.js?v=efe5be6f"></script>
+      <script src="../_static/documentation_options.js?v=d81d3405"></script>
       <script src="../_static/doctools.js?v=fd6eb6e6"></script>
       <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../_static/js/theme.js"></script>
@@ -35,6 +35,7 @@
           
           <a href="../index.html" class="icon icon-home">
             VeraGrid
+              <img src="../_static/veragrid-logo.svg" class="logo" alt="Logo"/>
           </a>
 <div role="search">
   <form id="rtd-search-form" class="wy-form" action="../search.html" method="get">
@@ -54,6 +55,8 @@
 <li class="toctree-l1"><a class="reference internal" href="device_relationships.html">🌟 Device Relationship Graph</a></li>
 <li class="toctree-l1"><a class="reference internal" href="model_debugging.html">🪲 Model debugging</a></li>
 <li class="toctree-l1"><a class="reference internal" href="file_operations.html">💾 File loading and saving</a></li>
+<li class="toctree-l1"><a class="reference internal" href="import.html">Importing data</a></li>
+<li class="toctree-l1"><a class="reference internal" href="export.html">Exporting data</a></li>
 <li class="toctree-l1"><a class="reference internal" href="topology.html">🌵 Topology</a></li>
 <li class="toctree-l1"><a class="reference internal" href="clustering.html">🎳 Clustering</a></li>
 <li class="toctree-l1"><a class="reference internal" href="grid_reduction.html">👾 Grid Reduction</a></li>
@@ -77,6 +80,7 @@
 <li class="toctree-l1"><a class="reference internal" href="nodal_hosting_capacity.html">🏭 Nodal hosting capacity</a></li>
 <li class="toctree-l1"><a class="reference internal" href="reliability.html">🚧 Reliability</a></li>
 <li class="toctree-l1 current"><a class="current reference internal" href="#">🌀 State estimation</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="#settings">Settings</a></li>
 <li class="toctree-l2"><a class="reference internal" href="#zero-to-hero-guide-state-estimation">0. Zero-to-Hero Guide: State Estimation</a><ul>
 <li class="toctree-l3"><a class="reference internal" href="#academic-physical-foundations">0.1 Academic &amp; Physical Foundations</a><ul>
 <li class="toctree-l4"><a class="reference internal" href="#level-1-intuition-why-telemetry-requires-statistical-estimation">Level 1 — Intuition &amp; Why Telemetry Requires Statistical Estimation</a></li>
@@ -146,6 +150,11 @@
              
   <section class="tex2jax_ignore mathjax_ignore" id="state-estimation">
 <h1>🌀 State estimation<a class="headerlink" href="#state-estimation" title="Link to this heading"></a></h1>
+<section id="settings">
+<h2>Settings<a class="headerlink" href="#settings" title="Link to this heading"></a></h2>
+<p>Open <strong>Settings</strong> and select the corresponding page:</p>
+<p><strong>State Estimation</strong></p>
+<p><img alt="State Estimation settings" src="../_images/vg-setting-state-estimation.png" /></p>
 <p>State estimation in VeraGrid reconstructs the electrical state of the network from measurements instead of assuming
 that all bus injections and branch conditions are perfectly known.</p>
 <p>Its objective is to infer the most likely bus voltages, angles, flows, and injections that best fit the available
@@ -153,6 +162,7 @@ measurements.</p>
 <p>This is the standard study to use when the network model is known but the real-time operating point is only partially
 observed through telemetry.</p>
 <p><img alt="se_settings.png" src="../_images/se_settings.png" /></p>
+</section>
 <hr class="docutils" />
 <section id="zero-to-hero-guide-state-estimation">
 <h2>0. Zero-to-Hero Guide: State Estimation<a class="headerlink" href="#zero-to-hero-guide-state-estimation" title="Link to this heading"></a></h2>
@@ -238,16 +248,16 @@ observed through telemetry.</p>
 <span class="n">drv</span><span class="o">.</span><span class="n">run</span><span class="p">()</span>
 
 <span class="c1"># Inspect state tables and per-island observability / bad-data reports</span>
-<span class="nb">print</span><span class="p">(</span><span class="s2">"Converged:"</span><span class="p">,</span> <span class="n">drv</span><span class="o">.</span><span class="n">results</span><span class="o">.</span><span class="n">converged</span><span class="p">,</span> <span class="s2">"Error:"</span><span class="p">,</span> <span class="n">drv</span><span class="o">.</span><span class="n">results</span><span class="o">.</span><span class="n">error</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Converged:&quot;</span><span class="p">,</span> <span class="n">drv</span><span class="o">.</span><span class="n">results</span><span class="o">.</span><span class="n">converged</span><span class="p">,</span> <span class="s2">&quot;Error:&quot;</span><span class="p">,</span> <span class="n">drv</span><span class="o">.</span><span class="n">results</span><span class="o">.</span><span class="n">error</span><span class="p">)</span>
 <span class="nb">print</span><span class="p">(</span><span class="n">drv</span><span class="o">.</span><span class="n">results</span><span class="o">.</span><span class="n">get_bus_df</span><span class="p">())</span>
 <span class="nb">print</span><span class="p">(</span><span class="n">drv</span><span class="o">.</span><span class="n">results</span><span class="o">.</span><span class="n">get_branch_df</span><span class="p">())</span>
 <span class="nb">print</span><span class="p">(</span><span class="n">drv</span><span class="o">.</span><span class="n">results</span><span class="o">.</span><span class="n">get_report_dataframe</span><span class="p">(</span><span class="n">island_idx</span><span class="o">=</span><span class="mi">0</span><span class="p">))</span>
 
 <span class="n">report</span> <span class="o">=</span> <span class="n">drv</span><span class="o">.</span><span class="n">results</span><span class="o">.</span><span class="n">convergence_reports</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span>
-<span class="nb">print</span><span class="p">(</span><span class="s2">"Bad data detected:"</span><span class="p">,</span> <span class="n">report</span><span class="o">.</span><span class="n">get_bad_data_detected</span><span class="p">())</span>
-<span class="nb">print</span><span class="p">(</span><span class="s2">"Unobservable buses:"</span><span class="p">,</span> <span class="n">report</span><span class="o">.</span><span class="n">get_unobservable_buses</span><span class="p">())</span>
-<span class="nb">print</span><span class="p">(</span><span class="s2">"Pseudo measurements:"</span><span class="p">,</span> <span class="n">report</span><span class="o">.</span><span class="n">get_pseudo_measurements</span><span class="p">())</span>
-<span class="nb">print</span><span class="p">(</span><span class="s2">"Measurement profile:"</span><span class="p">,</span> <span class="n">report</span><span class="o">.</span><span class="n">get_measurement_profile</span><span class="p">())</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Bad data detected:&quot;</span><span class="p">,</span> <span class="n">report</span><span class="o">.</span><span class="n">get_bad_data_detected</span><span class="p">())</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Unobservable buses:&quot;</span><span class="p">,</span> <span class="n">report</span><span class="o">.</span><span class="n">get_unobservable_buses</span><span class="p">())</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Pseudo measurements:&quot;</span><span class="p">,</span> <span class="n">report</span><span class="o">.</span><span class="n">get_pseudo_measurements</span><span class="p">())</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Measurement profile:&quot;</span><span class="p">,</span> <span class="n">report</span><span class="o">.</span><span class="n">get_measurement_profile</span><span class="p">())</span>
 
 <span class="c1"># Access GUI-compatible result tables</span>
 <span class="n">bus_vm_table</span> <span class="o">=</span> <span class="n">drv</span><span class="o">.</span><span class="n">results</span><span class="o">.</span><span class="n">mdl</span><span class="p">(</span><span class="n">ResultTypes</span><span class="o">.</span><span class="n">BusVoltageModule</span><span class="p">)</span>
@@ -661,13 +671,13 @@ bad-data information as well.</p></li>
 
 <span class="n">m_circuit</span> <span class="o">=</span> <span class="n">gce</span><span class="o">.</span><span class="n">MultiCircuit</span><span class="p">()</span>
 
-<span class="n">b1</span> <span class="o">=</span> <span class="n">gce</span><span class="o">.</span><span class="n">Bus</span><span class="p">(</span><span class="s1">'B1'</span><span class="p">,</span> <span class="n">is_slack</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
-<span class="n">b2</span> <span class="o">=</span> <span class="n">gce</span><span class="o">.</span><span class="n">Bus</span><span class="p">(</span><span class="s1">'B2'</span><span class="p">)</span>
-<span class="n">b3</span> <span class="o">=</span> <span class="n">gce</span><span class="o">.</span><span class="n">Bus</span><span class="p">(</span><span class="s1">'B3'</span><span class="p">)</span>
+<span class="n">b1</span> <span class="o">=</span> <span class="n">gce</span><span class="o">.</span><span class="n">Bus</span><span class="p">(</span><span class="s1">&#39;B1&#39;</span><span class="p">,</span> <span class="n">is_slack</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<span class="n">b2</span> <span class="o">=</span> <span class="n">gce</span><span class="o">.</span><span class="n">Bus</span><span class="p">(</span><span class="s1">&#39;B2&#39;</span><span class="p">)</span>
+<span class="n">b3</span> <span class="o">=</span> <span class="n">gce</span><span class="o">.</span><span class="n">Bus</span><span class="p">(</span><span class="s1">&#39;B3&#39;</span><span class="p">)</span>
 
-<span class="n">br1</span> <span class="o">=</span> <span class="n">gce</span><span class="o">.</span><span class="n">Line</span><span class="p">(</span><span class="n">b1</span><span class="p">,</span> <span class="n">b2</span><span class="p">,</span> <span class="n">name</span><span class="o">=</span><span class="s1">'Br1'</span><span class="p">,</span> <span class="n">r</span><span class="o">=</span><span class="mf">0.01</span><span class="p">,</span> <span class="n">x</span><span class="o">=</span><span class="mf">0.03</span><span class="p">,</span> <span class="n">rate</span><span class="o">=</span><span class="mf">100.0</span><span class="p">)</span>
-<span class="n">br2</span> <span class="o">=</span> <span class="n">gce</span><span class="o">.</span><span class="n">Line</span><span class="p">(</span><span class="n">b1</span><span class="p">,</span> <span class="n">b3</span><span class="p">,</span> <span class="n">name</span><span class="o">=</span><span class="s1">'Br2'</span><span class="p">,</span> <span class="n">r</span><span class="o">=</span><span class="mf">0.02</span><span class="p">,</span> <span class="n">x</span><span class="o">=</span><span class="mf">0.05</span><span class="p">,</span> <span class="n">rate</span><span class="o">=</span><span class="mf">100.0</span><span class="p">)</span>
-<span class="n">br3</span> <span class="o">=</span> <span class="n">gce</span><span class="o">.</span><span class="n">Line</span><span class="p">(</span><span class="n">b2</span><span class="p">,</span> <span class="n">b3</span><span class="p">,</span> <span class="n">name</span><span class="o">=</span><span class="s1">'Br3'</span><span class="p">,</span> <span class="n">r</span><span class="o">=</span><span class="mf">0.03</span><span class="p">,</span> <span class="n">x</span><span class="o">=</span><span class="mf">0.08</span><span class="p">,</span> <span class="n">rate</span><span class="o">=</span><span class="mf">100.0</span><span class="p">)</span>
+<span class="n">br1</span> <span class="o">=</span> <span class="n">gce</span><span class="o">.</span><span class="n">Line</span><span class="p">(</span><span class="n">b1</span><span class="p">,</span> <span class="n">b2</span><span class="p">,</span> <span class="n">name</span><span class="o">=</span><span class="s1">&#39;Br1&#39;</span><span class="p">,</span> <span class="n">r</span><span class="o">=</span><span class="mf">0.01</span><span class="p">,</span> <span class="n">x</span><span class="o">=</span><span class="mf">0.03</span><span class="p">,</span> <span class="n">rate</span><span class="o">=</span><span class="mf">100.0</span><span class="p">)</span>
+<span class="n">br2</span> <span class="o">=</span> <span class="n">gce</span><span class="o">.</span><span class="n">Line</span><span class="p">(</span><span class="n">b1</span><span class="p">,</span> <span class="n">b3</span><span class="p">,</span> <span class="n">name</span><span class="o">=</span><span class="s1">&#39;Br2&#39;</span><span class="p">,</span> <span class="n">r</span><span class="o">=</span><span class="mf">0.02</span><span class="p">,</span> <span class="n">x</span><span class="o">=</span><span class="mf">0.05</span><span class="p">,</span> <span class="n">rate</span><span class="o">=</span><span class="mf">100.0</span><span class="p">)</span>
+<span class="n">br3</span> <span class="o">=</span> <span class="n">gce</span><span class="o">.</span><span class="n">Line</span><span class="p">(</span><span class="n">b2</span><span class="p">,</span> <span class="n">b3</span><span class="p">,</span> <span class="n">name</span><span class="o">=</span><span class="s1">&#39;Br3&#39;</span><span class="p">,</span> <span class="n">r</span><span class="o">=</span><span class="mf">0.03</span><span class="p">,</span> <span class="n">x</span><span class="o">=</span><span class="mf">0.08</span><span class="p">,</span> <span class="n">rate</span><span class="o">=</span><span class="mf">100.0</span><span class="p">)</span>
 
 <span class="c1"># add measurements</span>
 <span class="n">m_circuit</span><span class="o">.</span><span class="n">add_pf_measurement</span><span class="p">(</span><span class="n">gce</span><span class="o">.</span><span class="n">PfMeasurement</span><span class="p">(</span><span class="mf">0.888</span><span class="p">,</span> <span class="mf">0.008</span><span class="p">,</span> <span class="n">br1</span><span class="p">))</span>
@@ -725,18 +735,18 @@ Br3  38.591163 22.775597  -37.956374 -21.082828  38.591163 0.634789 1.692770
 <span class="n">drv</span> <span class="o">=</span> <span class="n">gce</span><span class="o">.</span><span class="n">StateEstimationDriver</span><span class="p">(</span><span class="n">circuit</span><span class="o">=</span><span class="n">m_circuit</span><span class="p">,</span> <span class="n">options</span><span class="o">=</span><span class="n">options</span><span class="p">)</span>
 <span class="n">drv</span><span class="o">.</span><span class="n">run</span><span class="p">()</span>
 
-<span class="nb">print</span><span class="p">(</span><span class="s2">"Converged:"</span><span class="p">,</span> <span class="n">drv</span><span class="o">.</span><span class="n">results</span><span class="o">.</span><span class="n">converged</span><span class="p">)</span>
-<span class="nb">print</span><span class="p">(</span><span class="s2">"Error:"</span><span class="p">,</span> <span class="n">drv</span><span class="o">.</span><span class="n">results</span><span class="o">.</span><span class="n">error</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Converged:&quot;</span><span class="p">,</span> <span class="n">drv</span><span class="o">.</span><span class="n">results</span><span class="o">.</span><span class="n">converged</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Error:&quot;</span><span class="p">,</span> <span class="n">drv</span><span class="o">.</span><span class="n">results</span><span class="o">.</span><span class="n">error</span><span class="p">)</span>
 <span class="nb">print</span><span class="p">(</span><span class="n">drv</span><span class="o">.</span><span class="n">results</span><span class="o">.</span><span class="n">get_report_dataframe</span><span class="p">())</span>
 </pre></div>
 </div>
 <p>Inspecting the convergence and observability report:</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">report</span> <span class="o">=</span> <span class="n">drv</span><span class="o">.</span><span class="n">results</span><span class="o">.</span><span class="n">convergence_reports</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span>
 
-<span class="nb">print</span><span class="p">(</span><span class="s2">"Bad data detected:"</span><span class="p">,</span> <span class="n">report</span><span class="o">.</span><span class="n">get_bad_data_detected</span><span class="p">())</span>
-<span class="nb">print</span><span class="p">(</span><span class="s2">"Unobservable buses:"</span><span class="p">,</span> <span class="n">report</span><span class="o">.</span><span class="n">get_unobservable_buses</span><span class="p">())</span>
-<span class="nb">print</span><span class="p">(</span><span class="s2">"Pseudo measurements:"</span><span class="p">,</span> <span class="n">report</span><span class="o">.</span><span class="n">get_pseudo_measurements</span><span class="p">())</span>
-<span class="nb">print</span><span class="p">(</span><span class="s2">"Measurement profile:"</span><span class="p">,</span> <span class="n">report</span><span class="o">.</span><span class="n">get_measurement_profile</span><span class="p">())</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Bad data detected:&quot;</span><span class="p">,</span> <span class="n">report</span><span class="o">.</span><span class="n">get_bad_data_detected</span><span class="p">())</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Unobservable buses:&quot;</span><span class="p">,</span> <span class="n">report</span><span class="o">.</span><span class="n">get_unobservable_buses</span><span class="p">())</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Pseudo measurements:&quot;</span><span class="p">,</span> <span class="n">report</span><span class="o">.</span><span class="n">get_pseudo_measurements</span><span class="p">())</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Measurement profile:&quot;</span><span class="p">,</span> <span class="n">report</span><span class="o">.</span><span class="n">get_measurement_profile</span><span class="p">())</span>
 </pre></div>
 </div>
 <p>Accessing result tables:</p>

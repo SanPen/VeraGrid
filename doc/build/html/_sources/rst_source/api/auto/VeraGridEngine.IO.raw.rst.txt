@@ -68,6 +68,14 @@ VeraGridEngine.IO.raw.mon\_parser module
    :show-inheritance:
    :undoc-members:
 
+VeraGridEngine.IO.raw.multi\_terminal\_dc\_to\_veragrid module
+--------------------------------------------------------------
+
+.. automodule:: VeraGridEngine.IO.raw.multi_terminal_dc_to_veragrid
+   :members:
+   :show-inheritance:
+   :undoc-members:
+
 VeraGridEngine.IO.raw.psse\_auxiliary module
 --------------------------------------------
 

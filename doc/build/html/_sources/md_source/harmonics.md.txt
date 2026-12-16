@@ -1,5 +1,16 @@
 # 🌊 Three-phase harmonics
 
+## Settings
+
+Open **Settings** and select the corresponding page:
+
+**Harmonics**
+
+![Harmonics settings](figures/settings/vg-setting-harmonics.png)
+
+
+For a reproducible OpenDSS comparison, see the [harmonic benchmark example](#5-opendss-benchmark-three-phase-load-and-line).
+
 The **Harmonics 3ph** study calculates steady-state voltages and branch currents at selected frequencies using the network's three-phase representation. It first runs a three-phase power flow to establish the fundamental operating point, initializes harmonic current sources from the connected devices' spectra, and solves a separate linear network for each requested order. A previous power-flow result is not required.
 
 This is a frequency-domain harmonic study, not a time-domain waveform simulation. It is useful for investigating the effect of specified harmonic current injections, unbalanced phases, neutral currents, and frequency-dependent network impedances. The results depend on the spectrum, grounding, connections, and impedance data supplied to the model; a converged calculation alone does not validate those inputs.
@@ -103,7 +114,7 @@ The frequency models are approximations built from the available fundamental-fre
 
 | Element | Current approximation |
 | --- | --- |
-| Lines and coupled tower sections | Series resistance stays constant and inductive reactance scales with $h$; shunt susceptance scales with $h$. Mutual terms are rebuilt together before inversion. Skin effect and frequency-dependent earth return are not modeled. |
+| Lines and coupled tower sections | Series resistance stays constant and inductive reactance scales with $h$; shunt susceptance scales with $h$. Mutual terms are rebuilt together before inversion. Lines with earth-return parameters also apply the OpenDSS frequency correction; coupled tower sections use their existing approximation. Skin effect is not modeled. |
 | Transformers and windings | Stamps are rebuilt at the requested order using the winding connections and the implemented frequency scaling. The model is not a measured broadband transformer equivalent. |
 | Series reactors and non-reduced switches | Inductive reactance scales with $h$; a capacitive series reactance scales as $1/h$. Mixed inductive/capacitive sequence data requiring a more specific model are rejected. |
 | Shunts and compiled load admittances | Conductance stays constant. Capacitive susceptance scales with $h$; inductive susceptance scales as $1/h$. Unsupported mixed-sign phase data are rejected. |
@@ -136,7 +147,7 @@ For a voltage-controlled non-slack generator with a spectrum, its individual sol
 - The current source initialization supports grounded-star, explicit-neutral-star and delta load connections; unsupported connections are reported.
 - Controlled static-generator models are not yet supported by the harmonic study. The study currently rejects circuits containing DC lines, HVDC, VSC or UPFC branches without harmonic frequency models.
 - Every solved island needs an appropriate source boundary. Missing connected phases, invalid source voltages, singular networks and unsupported neutral arrangements can stop the study.
-- Impedance frequency dependence is approximate. The study does not model frequency-coupled converters, broadband cable/transformer measurements, or skin-effect/earth-return variation.
+- Impedance frequency dependence is approximate. The study does not model frequency-coupled converters, broadband cable/transformer measurements or skin effect. Earth-return correction requires the line parameters and does not apply to coupled tower sections.
 - Spectrum orders and magnitudes must be finite; orders must be greater than one and unique, and magnitudes must be non-negative. Assigning a spectrum is necessary to create its source, but is not a substitute for the fundamental device and network data.
 
 ### Troubleshooting
@@ -186,3 +197,25 @@ voltage_thd_a = results.mdl(ResultTypes.HarmonicVoltageTHDA)
 ```
 
 Omit `selected_orders` to use the union of device-spectrum orders. The raw complex arrays are `results.voltage`, `results.current_from` and `results.current_to`, shaped `(number of orders, 4 × number of assets)` with interleaved N, A, B, C conductors. The `fundamental` and `fundamental_current_from/to` arrays retain the references used for THD. `driver.fundamental_results` holds the internally calculated three-phase power-flow result.
+
+## 5. OpenDSS benchmark: three-phase load and line
+
+OpenDSS input: {download}`harmonic_load/master.dss <../../benchmarks/opendss_comparison/data/feature_benchmarks/harmonic_load/master.dss>`. The repository contains the {download}`case runner <../../benchmarks/opendss_comparison/data/feature_benchmarks/harmonic_load/run.py>`, {download}`shared comparison code <../../benchmarks/opendss_comparison/feature_benchmarks.py>` and {download}`comparison table <../../benchmarks/opendss_comparison/data/feature_benchmarks/harmonic_load/harmonics.csv>`. Run the case from the repository root with:
+
+```bash
+.venv/bin/python benchmarks/opendss_comparison/data/feature_benchmarks/harmonic_load/run.py
+```
+
+The runner expects the neighboring `OpenDSS-C/OpenDSSC` build; it needs the repository layout and installed VeraGrid dependencies. To use another executable, run the full suite with `.venv/bin/python benchmarks/opendss_comparison/benchmark.py --opendss /path/to/OpenDSSC`. `compared` means values were produced, not that an accuracy threshold passed.
+
+The `harmonic_load` case uses a 20 kV, 50 Hz source, a 0.04 + j0.2 Ω three-phase line and a 3 MW + 0.3 MVAr wye load. Its spectrum contains orders 3, 5 and 7. Both solvers first calculate the fundamental operating point. OpenDSS is configured with `neglectloady=yes`; the comparison covers load-bus phase voltages and line terminal currents, including magnitudes and angles. The table below shows phase A magnitudes from the checked-in run; the full CSV contains all phases and angles.
+
+| Order | OpenDSS voltage (V) | VeraGrid voltage (V) | OpenDSS current (A) | VeraGrid current (A) |
+| --- | ---: | ---: | ---: | ---: |
+| 3 | 1.77596 | 1.77596 | 3.48295 | 3.48295 |
+| 5 | 17.4288 | 17.4288 | 17.4148 | 17.4148 |
+| 7 | 10.9758 | 10.9758 | 7.83664 | 7.83664 |
+
+![OpenDSS and VeraGrid harmonic voltage magnitudes by phase](figures/opendss_benchmarks/harmonics.png)
+
+The third harmonic is zero sequence in this balanced example and is sensitive to earth return. The importer retains the OpenDSS `Rg`, `Xg` and `rho` values, including line-code values and defaults. VeraGrid applies their frequency correction before inverting the phase impedance matrix. A separate check with `Rg=Xg=0` disables the correction in OpenDSS. The model still does not represent every broadband frequency effect; see the limitations above.

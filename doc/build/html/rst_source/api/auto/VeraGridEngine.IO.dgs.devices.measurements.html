@@ -1,0 +1,1188 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../../../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VeraGridEngine.IO.dgs.devices.measurements package &mdash; VeraGrid 7.0.3 documentation</title>
+      <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/graphviz.css?v=4ae1632d" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/style.css?v=551622eb" />
+
+  
+      <script src="../../../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../../../_static/documentation_options.js?v=d81d3405"></script>
+      <script src="../../../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../../../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../../../genindex.html" />
+    <link rel="search" title="Search" href="../../../search.html" />
+    <link rel="next" title="VeraGridEngine.IO.dgs.devices.other package" href="VeraGridEngine.IO.dgs.devices.other.html" />
+    <link rel="prev" title="VeraGridEngine.IO.dgs.devices.internal package" href="VeraGridEngine.IO.dgs.devices.internal.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../../../index.html" class="icon icon-home">
+            VeraGrid
+              <img src="../../../_static/veragrid-logo.svg" class="logo" alt="Logo"/>
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../../../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/installation.html">💽 Installation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/user_interface.html">📊 User interface</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/veragrid_scripting_guide.html">📑 VeraGrid scripting guide</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/grid_analysis.html">🔎 Grid analysis</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/structure.html">🌁 Structure of VeraGrid</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/modelling.html">📐 Grid Modelling</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/device_relationships.html">🌟 Device Relationship Graph</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/model_debugging.html">🪲 Model debugging</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/file_operations.html">💾 File loading and saving</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/topology.html">🌵 Topology</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/clustering.html">🎳 Clustering</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/grid_reduction.html">👾 Grid Reduction</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/procedural_grid.html">🕸️ Procedural Grid Expansion</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/power_flow.html">🔥 Power flow</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/harmonics.html">🌊 Three-phase harmonics</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/linear_analysis.html">📏 Linear analysis</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/optimal_power_flow.html">🏁 Optimal power flow</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/sddp.html">💧🔋 Stochastic Dual Dynamic Programming (SDDP)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/short_circuit.html">⚡ Short-Circuit</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/protection_coordination.html">🛡️ Protection Coordination</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/protection_sequence.html">⚡ Protection Operation Sequences</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/stochastic_power_flow.html">🎲 Stochastic power flow</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/continuation_power_flow.html">➿ Continuation power flow</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/sigma_analysis.html">🌘 Sigma analysis</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/solar_wizard.html">☀️ Solar power wizard</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/contingency_analysis.html">💥 Contingency analysis</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/investment_optimization.html">🏦 Investment optimization</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/cascading.html">🎢 Cascading</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/net_transfer_capacity.html">🚢 Net transfer capacity optimization</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/nodal_hosting_capacity.html">🏭 Nodal hosting capacity</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/reliability.html">🚧 Reliability</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/state_estimation.html">🌀 State estimation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/dynamic_simulations.html">🧲 Dynamic simulations</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/fmu.html">🔌 Functional Mock-up Units (FMUs)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/development.html">💻 Development</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/plugins.html">🧩 Plugins</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/license.html">📜 License</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/data_models.html">Data Models</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="modules.html">VeraGridEngine</a><ul class="current">
+<li class="toctree-l2 current"><a class="reference internal" href="VeraGridEngine.html">VeraGridEngine package</a><ul class="current">
+<li class="toctree-l3 current"><a class="reference internal" href="VeraGridEngine.html#subpackages">Subpackages</a><ul class="current">
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.Compilers.html">VeraGridEngine.Compilers package</a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.DataStructures.html">VeraGridEngine.DataStructures package</a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.Devices.html">VeraGridEngine.Devices package</a></li>
+<li class="toctree-l4 current"><a class="reference internal" href="VeraGridEngine.IO.html">VeraGridEngine.IO package</a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.Simulations.html">VeraGridEngine.Simulations package</a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.Templates.html">VeraGridEngine.Templates package</a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.Topology.html">VeraGridEngine.Topology package</a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.Utils.html">VeraGridEngine.Utils package</a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.data.html">VeraGridEngine.data package</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="VeraGridEngine.html#submodules">Submodules</a></li>
+<li class="toctree-l3"><a class="reference internal" href="VeraGridEngine.html#module-VeraGridEngine.api">VeraGridEngine.api module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="VeraGridEngine.html#module-VeraGridEngine.basic_structures">VeraGridEngine.basic_structures module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="VeraGridEngine.html#module-VeraGridEngine.data_logger">VeraGridEngine.data_logger module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="VeraGridEngine.html#module-VeraGridEngine.enumerations">VeraGridEngine.enumerations module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="VeraGridEngine.html#module-VeraGridEngine">Module contents</a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../../index.html">VeraGrid</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../../../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="modules.html">VeraGridEngine</a></li>
+          <li class="breadcrumb-item"><a href="VeraGridEngine.html">VeraGridEngine package</a></li>
+          <li class="breadcrumb-item"><a href="VeraGridEngine.IO.html">VeraGridEngine.IO package</a></li>
+          <li class="breadcrumb-item"><a href="VeraGridEngine.IO.dgs.html">VeraGridEngine.IO.dgs package</a></li>
+          <li class="breadcrumb-item"><a href="VeraGridEngine.IO.dgs.devices.html">VeraGridEngine.IO.dgs.devices package</a></li>
+      <li class="breadcrumb-item active">VeraGridEngine.IO.dgs.devices.measurements package</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="../../../_sources/rst_source/api/auto/VeraGridEngine.IO.dgs.devices.measurements.rst.txt" rel="nofollow"> View page source</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="veragridengine-io-dgs-devices-measurements-package">
+<h1>VeraGridEngine.IO.dgs.devices.measurements package<a class="headerlink" href="#veragridengine-io-dgs-devices-measurements-package" title="Link to this heading"></a></h1>
+<section id="submodules">
+<h2>Submodules<a class="headerlink" href="#submodules" title="Link to this heading"></a></h2>
+</section>
+<section id="module-VeraGridEngine.IO.dgs.devices.measurements.stact">
+<span id="veragridengine-io-dgs-devices-measurements-stact-module"></span><h2>VeraGridEngine.IO.dgs.devices.measurements.stact module<a class="headerlink" href="#module-VeraGridEngine.IO.dgs.devices.measurements.stact" title="Link to this heading"></a></h2>
+<dl class="py class">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.dgs.devices.measurements.stact.StaCt">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">VeraGridEngine.IO.dgs.devices.measurements.stact.</span></span><span class="sig-name descname"><span class="pre">StaCt</span></span><a class="reference internal" href="../../../_modules/VeraGridEngine/IO/dgs/devices/measurements/stact.html#StaCt"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#VeraGridEngine.IO.dgs.devices.measurements.stact.StaCt" title="Link to this definition"></a></dt>
+<dd><p>Bases: <a class="reference internal" href="VeraGridEngine.IO.dgs.devices.base.html#VeraGridEngine.IO.dgs.devices.base.dgselement.DGSElement" title="VeraGridEngine.IO.dgs.devices.base.dgselement.DGSElement"><code class="xref py py-class docutils literal notranslate"><span class="pre">DGSElement</span></code></a></p>
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.dgs.devices.measurements.stact.StaCt.ID">
+<span class="sig-name descname"><span class="pre">ID</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">str</span></span><a class="headerlink" href="#VeraGridEngine.IO.dgs.devices.measurements.stact.StaCt.ID" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.dgs.devices.measurements.stact.StaCt.OP">
+<span class="sig-name descname"><span class="pre">OP</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">str</span></span><a class="headerlink" href="#VeraGridEngine.IO.dgs.devices.measurements.stact.StaCt.OP" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.dgs.devices.measurements.stact.StaCt.Rs">
+<span class="sig-name descname"><span class="pre">Rs</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">float</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><a class="headerlink" href="#VeraGridEngine.IO.dgs.devices.measurements.stact.StaCt.Rs" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.dgs.devices.measurements.stact.StaCt.Vs">
+<span class="sig-name descname"><span class="pre">Vs</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">float</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><a class="headerlink" href="#VeraGridEngine.IO.dgs.devices.measurements.stact.StaCt.Vs" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.dgs.devices.measurements.stact.StaCt.Zburd">
+<span class="sig-name descname"><span class="pre">Zburd</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">float</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><a class="headerlink" href="#VeraGridEngine.IO.dgs.devices.measurements.stact.StaCt.Zburd" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.dgs.devices.measurements.stact.StaCt.appr_modby">
+<span class="sig-name descname"><span class="pre">appr_modby</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><a class="headerlink" href="#VeraGridEngine.IO.dgs.devices.measurements.stact.StaCt.appr_modby" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.dgs.devices.measurements.stact.StaCt.appr_modif">
+<span class="sig-name descname"><span class="pre">appr_modif</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">int</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><a class="headerlink" href="#VeraGridEngine.IO.dgs.devices.measurements.stact.StaCt.appr_modif" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.dgs.devices.measurements.stact.StaCt.appr_status">
+<span class="sig-name descname"><span class="pre">appr_status</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">int</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><a class="headerlink" href="#VeraGridEngine.IO.dgs.devices.measurements.stact.StaCt.appr_status" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.dgs.devices.measurements.stact.StaCt.bmsat">
+<span class="sig-name descname"><span class="pre">bmsat</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">float</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><a class="headerlink" href="#VeraGridEngine.IO.dgs.devices.measurements.stact.StaCt.bmsat" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.dgs.devices.measurements.stact.StaCt.chr_name">
+<span class="sig-name descname"><span class="pre">chr_name</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">str</span></span><a class="headerlink" href="#VeraGridEngine.IO.dgs.devices.measurements.stact.StaCt.chr_name" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.dgs.devices.measurements.stact.StaCt.commissionDate">
+<span class="sig-name descname"><span class="pre">commissionDate</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><a class="headerlink" href="#VeraGridEngine.IO.dgs.devices.measurements.stact.StaCt.commissionDate" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.dgs.devices.measurements.stact.StaCt.constr">
+<span class="sig-name descname"><span class="pre">constr</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">int</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><a class="headerlink" href="#VeraGridEngine.IO.dgs.devices.measurements.stact.StaCt.constr" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.dgs.devices.measurements.stact.StaCt.cosburd">
+<span class="sig-name descname"><span class="pre">cosburd</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">float</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><a class="headerlink" href="#VeraGridEngine.IO.dgs.devices.measurements.stact.StaCt.cosburd" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.dgs.devices.measurements.stact.StaCt.curmg">
+<span class="sig-name descname"><span class="pre">curmg</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">float</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><a class="headerlink" href="#VeraGridEngine.IO.dgs.devices.measurements.stact.StaCt.curmg" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.dgs.devices.measurements.stact.StaCt.dat_src">
+<span class="sig-name descname"><span class="pre">dat_src</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><a class="headerlink" href="#VeraGridEngine.IO.dgs.devices.measurements.stact.StaCt.dat_src" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.dgs.devices.measurements.stact.StaCt.element_type">
+<span class="sig-name descname"><span class="pre">element_type</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">str</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">'StaCt'</span></span><a class="headerlink" href="#VeraGridEngine.IO.dgs.devices.measurements.stact.StaCt.element_type" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.dgs.devices.measurements.stact.StaCt.fold_id">
+<span class="sig-name descname"><span class="pre">fold_id</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">str</span></span><a class="headerlink" href="#VeraGridEngine.IO.dgs.devices.measurements.stact.StaCt.fold_id" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.dgs.devices.measurements.stact.StaCt.for_name">
+<span class="sig-name descname"><span class="pre">for_name</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><a class="headerlink" href="#VeraGridEngine.IO.dgs.devices.measurements.stact.StaCt.for_name" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.dgs.devices.measurements.stact.StaCt.gnrl_modby">
+<span class="sig-name descname"><span class="pre">gnrl_modby</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><a class="headerlink" href="#VeraGridEngine.IO.dgs.devices.measurements.stact.StaCt.gnrl_modby" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.dgs.devices.measurements.stact.StaCt.gnrl_modif">
+<span class="sig-name descname"><span class="pre">gnrl_modif</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">int</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><a class="headerlink" href="#VeraGridEngine.IO.dgs.devices.measurements.stact.StaCt.gnrl_modif" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.dgs.devices.measurements.stact.StaCt.iSchemeStatus">
+<span class="sig-name descname"><span class="pre">iSchemeStatus</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">int</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><a class="headerlink" href="#VeraGridEngine.IO.dgs.devices.measurements.stact.StaCt.iSchemeStatus" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.dgs.devices.measurements.stact.StaCt.iconsat">
+<span class="sig-name descname"><span class="pre">iconsat</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">int</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><a class="headerlink" href="#VeraGridEngine.IO.dgs.devices.measurements.stact.StaCt.iconsat" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.dgs.devices.measurements.stact.StaCt.indexed_aggregate_names">
+<span class="sig-name descname"><span class="pre">indexed_aggregate_names</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference internal" href="VeraGridEngine.IO.dgs.devices.commands.html#VeraGridEngine.IO.dgs.devices.commands.comcntreport.ComCntreport.set" title="VeraGridEngine.IO.dgs.devices.commands.comcntreport.ComCntreport.set"><span class="pre">set</span></a><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">]</span></span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">{}</span></span><a class="headerlink" href="#VeraGridEngine.IO.dgs.devices.measurements.stact.StaCt.indexed_aggregate_names" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.dgs.devices.measurements.stact.StaCt.iorient">
+<span class="sig-name descname"><span class="pre">iorient</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">int</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><a class="headerlink" href="#VeraGridEngine.IO.dgs.devices.measurements.stact.StaCt.iorient" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.dgs.devices.measurements.stact.StaCt.iphase">
+<span class="sig-name descname"><span class="pre">iphase</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">int</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><a class="headerlink" href="#VeraGridEngine.IO.dgs.devices.measurements.stact.StaCt.iphase" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.dgs.devices.measurements.stact.StaCt.it2p1">
+<span class="sig-name descname"><span class="pre">it2p1</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">int</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><a class="headerlink" href="#VeraGridEngine.IO.dgs.devices.measurements.stact.StaCt.it2p1" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.dgs.devices.measurements.stact.StaCt.it2p2">
+<span class="sig-name descname"><span class="pre">it2p2</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">int</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><a class="headerlink" href="#VeraGridEngine.IO.dgs.devices.measurements.stact.StaCt.it2p2" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.dgs.devices.measurements.stact.StaCt.itrmt">
+<span class="sig-name descname"><span class="pre">itrmt</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">int</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><a class="headerlink" href="#VeraGridEngine.IO.dgs.devices.measurements.stact.StaCt.itrmt" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.dgs.devices.measurements.stact.StaCt.ksat">
+<span class="sig-name descname"><span class="pre">ksat</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">float</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><a class="headerlink" href="#VeraGridEngine.IO.dgs.devices.measurements.stact.StaCt.ksat" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.dgs.devices.measurements.stact.StaCt.loc_name">
+<span class="sig-name descname"><span class="pre">loc_name</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">str</span></span><a class="headerlink" href="#VeraGridEngine.IO.dgs.devices.measurements.stact.StaCt.loc_name" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.dgs.devices.measurements.stact.StaCt.outserv">
+<span class="sig-name descname"><span class="pre">outserv</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">int</span></span><a class="headerlink" href="#VeraGridEngine.IO.dgs.devices.measurements.stact.StaCt.outserv" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.dgs.devices.measurements.stact.StaCt.properties">
+<span class="sig-name descname"><span class="pre">properties</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">Dict</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><a class="reference internal" href="VeraGridEngine.IO.dgs.devices.base.html#VeraGridEngine.IO.dgs.devices.base.dgsproperty.DgsProperty" title="VeraGridEngine.IO.dgs.devices.base.dgsproperty.DgsProperty"><span class="pre">DgsProperty</span></a><span class="p"><span class="pre">]</span></span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">{'ID':</span> <span class="pre">&lt;VeraGridEngine.IO.dgs.devices.base.dgsproperty.DgsProperty</span> <span class="pre">object&gt;,</span> <span class="pre">'OP':</span> <span class="pre">&lt;VeraGridEngine.IO.dgs.devices.base.dgsproperty.DgsProperty</span> <span class="pre">object&gt;,</span> <span class="pre">'Rs':</span> <span class="pre">&lt;VeraGridEngine.IO.dgs.devices.base.dgsexactoptionalproperty.DgsExactOptionalProperty</span> <span class="pre">object&gt;,</span> <span class="pre">'Vs':</span> <span class="pre">&lt;VeraGridEngine.IO.dgs.devices.base.dgsexactoptionalproperty.DgsExactOptionalProperty</span> <span class="pre">object&gt;,</span> <span class="pre">'Zburd':</span> <span class="pre">&lt;VeraGridEngine.IO.dgs.devices.base.dgsexactoptionalproperty.DgsExactOptionalProperty</span> <span class="pre">object&gt;,</span> <span class="pre">'appr_modby':</span> <span class="pre">&lt;VeraGridEngine.IO.dgs.devices.base.dgsexactoptionalproperty.DgsExactOptionalProperty</span> <span class="pre">object&gt;,</span> <span class="pre">'appr_modif':</span> <span class="pre">&lt;VeraGridEngine.IO.dgs.devices.base.dgsexactoptionalproperty.DgsExactOptionalProperty</span> <span class="pre">object&gt;,</span> <span class="pre">'appr_status':</span> <span class="pre">&lt;VeraGridEngine.IO.dgs.devices.base.dgsexactoptionalproperty.DgsExactOptionalProperty</span> <span class="pre">object&gt;,</span> <span class="pre">'bmsat':</span> <span class="pre">&lt;VeraGridEngine.IO.dgs.devices.base.dgsexactoptionalproperty.DgsExactOptionalProperty</span> <span class="pre">object&gt;,</span> <span class="pre">'chr_name':</span> <span class="pre">&lt;VeraGridEngine.IO.dgs.devices.base.dgsproperty.DgsProperty</span> <span class="pre">object&gt;,</span> <span class="pre">'commissionDate':</span> <span class="pre">&lt;VeraGridEngine.IO.dgs.devices.base.dgsexactoptionalproperty.DgsExactOptionalProperty</span> <span class="pre">object&gt;,</span> <span class="pre">'constr':</span> <span class="pre">&lt;VeraGridEngine.IO.dgs.devices.base.dgsexactoptionalproperty.DgsExactOptionalProperty</span> <span class="pre">object&gt;,</span> <span class="pre">'cosburd':</span> <span class="pre">&lt;VeraGridEngine.IO.dgs.devices.base.dgsexactoptionalproperty.DgsExactOptionalProperty</span> <span class="pre">object&gt;,</span> <span class="pre">'curmg':</span> <span class="pre">&lt;VeraGridEngine.IO.dgs.devices.base.dgsexactoptionalproperty.DgsExactOptionalProperty</span> <span class="pre">object&gt;,</span> <span class="pre">'dat_src':</span> <span class="pre">&lt;VeraGridEngine.IO.dgs.devices.base.dgsexactoptionalproperty.DgsExactOptionalProperty</span> <span class="pre">object&gt;,</span> <span class="pre">'fold_id':</span> <span class="pre">&lt;VeraGridEngine.IO.dgs.devices.base.dgsproperty.DgsProperty</span> <span class="pre">object&gt;,</span> <span class="pre">'for_name':</span> <span class="pre">&lt;VeraGridEngine.IO.dgs.devices.base.dgsexactoptionalproperty.DgsExactOptionalProperty</span> <span class="pre">object&gt;,</span> <span class="pre">'gnrl_modby':</span> <span class="pre">&lt;VeraGridEngine.IO.dgs.devices.base.dgsexactoptionalproperty.DgsExactOptionalProperty</span> <span class="pre">object&gt;,</span> <span class="pre">'gnrl_modif':</span> <span class="pre">&lt;VeraGridEngine.IO.dgs.devices.base.dgsexactoptionalproperty.DgsExactOptionalProperty</span> <span class="pre">object&gt;,</span> <span class="pre">'iSchemeStatus':</span> <span class="pre">&lt;VeraGridEngine.IO.dgs.devices.base.dgsexactoptionalproperty.DgsExactOptionalProperty</span> <span class="pre">object&gt;,</span> <span class="pre">'iconsat':</span> <span class="pre">&lt;VeraGridEngine.IO.dgs.devices.base.dgsexactoptionalproperty.DgsExactOptionalProperty</span> <span class="pre">object&gt;,</span> <span class="pre">'iorient':</span> <span class="pre">&lt;VeraGridEngine.IO.dgs.devices.base.dgsexactoptionalproperty.DgsExactOptionalProperty</span> <span class="pre">object&gt;,</span> <span class="pre">'iphase':</span> <span class="pre">&lt;VeraGridEngine.IO.dgs.devices.base.dgsexactoptionalproperty.DgsExactOptionalProperty</span> <span class="pre">object&gt;,</span> <span class="pre">'it2p1':</span> <span class="pre">&lt;VeraGridEngine.IO.dgs.devices.base.dgsexactoptionalproperty.DgsExactOptionalProperty</span> <span class="pre">object&gt;,</span> <span class="pre">'it2p2':</span> <span class="pre">&lt;VeraGridEngine.IO.dgs.devices.base.dgsexactoptionalproperty.DgsExactOptionalProperty</span> <span class="pre">object&gt;,</span> <span class="pre">'itrmt':</span> <span class="pre">&lt;VeraGridEngine.IO.dgs.devices.base.dgsexactoptionalproperty.DgsExactOptionalProperty</span> <span class="pre">object&gt;,</span> <span class="pre">'ksat':</span> <span class="pre">&lt;VeraGridEngine.IO.dgs.devices.base.dgsexactoptionalproperty.DgsExactOptionalProperty</span> <span class="pre">object&gt;,</span> <span class="pre">'loc_name':</span> <span class="pre">&lt;VeraGridEngine.IO.dgs.devices.base.dgsproperty.DgsProperty</span> <span class="pre">object&gt;,</span> <span class="pre">'outserv':</span> <span class="pre">&lt;VeraGridEngine.IO.dgs.devices.base.dgsproperty.DgsProperty</span> <span class="pre">object&gt;,</span> <span class="pre">'ptapset':</span> <span class="pre">&lt;VeraGridEngine.IO.dgs.devices.base.dgsproperty.DgsProperty</span> <span class="pre">object&gt;,</span> <span class="pre">'sernum':</span> <span class="pre">&lt;VeraGridEngine.IO.dgs.devices.base.dgsexactoptionalproperty.DgsExactOptionalProperty</span> <span class="pre">object&gt;,</span> <span class="pre">'stapcon':</span> <span class="pre">&lt;VeraGridEngine.IO.dgs.devices.base.dgsexactoptionalproperty.DgsExactOptionalProperty</span> <span class="pre">object&gt;,</span> <span class="pre">'stapset':</span> <span class="pre">&lt;VeraGridEngine.IO.dgs.devices.base.dgsproperty.DgsProperty</span> <span class="pre">object&gt;,</span> <span class="pre">'typ_id':</span> <span class="pre">&lt;VeraGridEngine.IO.dgs.devices.base.dgsproperty.DgsProperty</span> <span class="pre">object&gt;}</span></span><a class="headerlink" href="#VeraGridEngine.IO.dgs.devices.measurements.stact.StaCt.properties" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.dgs.devices.measurements.stact.StaCt.properties_list">
+<span class="sig-name descname"><span class="pre">properties_list</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">List</span><span class="p"><span class="pre">[</span></span><a class="reference internal" href="VeraGridEngine.IO.dgs.devices.base.html#VeraGridEngine.IO.dgs.devices.base.dgsproperty.DgsProperty" title="VeraGridEngine.IO.dgs.devices.base.dgsproperty.DgsProperty"><span class="pre">DgsProperty</span></a><span class="p"><span class="pre">]</span></span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">[&lt;VeraGridEngine.IO.dgs.devices.base.dgsproperty.DgsProperty</span> <span class="pre">object&gt;,</span> <span class="pre">&lt;VeraGridEngine.IO.dgs.devices.base.dgsproperty.DgsProperty</span> <span class="pre">object&gt;,</span> <span class="pre">&lt;VeraGridEngine.IO.dgs.devices.base.dgsproperty.DgsProperty</span> <span class="pre">object&gt;,</span> <span class="pre">&lt;VeraGridEngine.IO.dgs.devices.base.dgsproperty.DgsProperty</span> <span class="pre">object&gt;,</span> <span class="pre">&lt;VeraGridEngine.IO.dgs.devices.base.dgsproperty.DgsProperty</span> <span class="pre">object&gt;,</span> <span class="pre">&lt;VeraGridEngine.IO.dgs.devices.base.dgsproperty.DgsProperty</span> <span class="pre">object&gt;,</span> <span class="pre">&lt;VeraGridEngine.IO.dgs.devices.base.dgsproperty.DgsProperty</span> <span class="pre">object&gt;,</span> <span class="pre">&lt;VeraGridEngine.IO.dgs.devices.base.dgsproperty.DgsProperty</span> <span class="pre">object&gt;,</span> <span class="pre">&lt;VeraGridEngine.IO.dgs.devices.base.dgsproperty.DgsProperty</span> <span class="pre">object&gt;,</span> <span class="pre">&lt;VeraGridEngine.IO.dgs.devices.base.dgsexactoptionalproperty.DgsExactOptionalProperty</span> <span class="pre">object&gt;,</span> <span class="pre">&lt;VeraGridEngine.IO.dgs.devices.base.dgsexactoptionalproperty.DgsExactOptionalProperty</span> <span class="pre">object&gt;,</span> <span class="pre">&lt;VeraGridEngine.IO.dgs.devices.base.dgsexactoptionalproperty.DgsExactOptionalProperty</span> <span class="pre">object&gt;,</span> <span class="pre">&lt;VeraGridEngine.IO.dgs.devices.base.dgsexactoptionalproperty.DgsExactOptionalProperty</span> <span class="pre">object&gt;,</span> <span class="pre">&lt;VeraGridEngine.IO.dgs.devices.base.dgsexactoptionalproperty.DgsExactOptionalProperty</span> <span class="pre">object&gt;,</span> <span class="pre">&lt;VeraGridEngine.IO.dgs.devices.base.dgsexactoptionalproperty.DgsExactOptionalProperty</span> <span class="pre">object&gt;,</span> <span class="pre">&lt;VeraGridEngine.IO.dgs.devices.base.dgsexactoptionalproperty.DgsExactOptionalProperty</span> <span class="pre">object&gt;,</span> <span class="pre">&lt;VeraGridEngine.IO.dgs.devices.base.dgsexactoptionalproperty.DgsExactOptionalProperty</span> <span class="pre">object&gt;,</span> <span class="pre">&lt;VeraGridEngine.IO.dgs.devices.base.dgsexactoptionalproperty.DgsExactOptionalProperty</span> <span class="pre">object&gt;,</span> <span class="pre">&lt;VeraGridEngine.IO.dgs.devices.base.dgsexactoptionalproperty.DgsExactOptionalProperty</span> <span class="pre">object&gt;,</span> <span class="pre">&lt;VeraGridEngine.IO.dgs.devices.base.dgsexactoptionalproperty.DgsExactOptionalProperty</span> <span class="pre">object&gt;,</span> <span class="pre">&lt;VeraGridEngine.IO.dgs.devices.base.dgsexactoptionalproperty.DgsExactOptionalProperty</span> <span class="pre">object&gt;,</span> <span class="pre">&lt;VeraGridEngine.IO.dgs.devices.base.dgsexactoptionalproperty.DgsExactOptionalProperty</span> <span class="pre">object&gt;,</span> <span class="pre">&lt;VeraGridEngine.IO.dgs.devices.base.dgsexactoptionalproperty.DgsExactOptionalProperty</span> <span class="pre">object&gt;,</span> <span class="pre">&lt;VeraGridEngine.IO.dgs.devices.base.dgsexactoptionalproperty.DgsExactOptionalProperty</span> <span class="pre">object&gt;,</span> <span class="pre">&lt;VeraGridEngine.IO.dgs.devices.base.dgsexactoptionalproperty.DgsExactOptionalProperty</span> <span class="pre">object&gt;,</span> <span class="pre">&lt;VeraGridEngine.IO.dgs.devices.base.dgsexactoptionalproperty.DgsExactOptionalProperty</span> <span class="pre">object&gt;,</span> <span class="pre">&lt;VeraGridEngine.IO.dgs.devices.base.dgsexactoptionalproperty.DgsExactOptionalProperty</span> <span class="pre">object&gt;,</span> <span class="pre">&lt;VeraGridEngine.IO.dgs.devices.base.dgsexactoptionalproperty.DgsExactOptionalProperty</span> <span class="pre">object&gt;,</span> <span class="pre">&lt;VeraGridEngine.IO.dgs.devices.base.dgsexactoptionalproperty.DgsExactOptionalProperty</span> <span class="pre">object&gt;,</span> <span class="pre">&lt;VeraGridEngine.IO.dgs.devices.base.dgsexactoptionalproperty.DgsExactOptionalProperty</span> <span class="pre">object&gt;,</span> <span class="pre">&lt;VeraGridEngine.IO.dgs.devices.base.dgsexactoptionalproperty.DgsExactOptionalProperty</span> <span class="pre">object&gt;,</span> <span class="pre">&lt;VeraGridEngine.IO.dgs.devices.base.dgsexactoptionalproperty.DgsExactOptionalProperty</span> <span class="pre">object&gt;,</span> <span class="pre">&lt;VeraGridEngine.IO.dgs.devices.base.dgsexactoptionalproperty.DgsExactOptionalProperty</span> <span class="pre">object&gt;,</span> <span class="pre">&lt;VeraGridEngine.IO.dgs.devices.base.dgsexactoptionalproperty.DgsExactOptionalProperty</span> <span class="pre">object&gt;]</span></span><a class="headerlink" href="#VeraGridEngine.IO.dgs.devices.measurements.stact.StaCt.properties_list" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.dgs.devices.measurements.stact.StaCt.ptapset">
+<span class="sig-name descname"><span class="pre">ptapset</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">float</span></span><a class="headerlink" href="#VeraGridEngine.IO.dgs.devices.measurements.stact.StaCt.ptapset" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.dgs.devices.measurements.stact.StaCt.sernum">
+<span class="sig-name descname"><span class="pre">sernum</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><a class="headerlink" href="#VeraGridEngine.IO.dgs.devices.measurements.stact.StaCt.sernum" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.dgs.devices.measurements.stact.StaCt.stapcon">
+<span class="sig-name descname"><span class="pre">stapcon</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><a class="headerlink" href="#VeraGridEngine.IO.dgs.devices.measurements.stact.StaCt.stapcon" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.dgs.devices.measurements.stact.StaCt.stapset">
+<span class="sig-name descname"><span class="pre">stapset</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">float</span></span><a class="headerlink" href="#VeraGridEngine.IO.dgs.devices.measurements.stact.StaCt.stapset" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.dgs.devices.measurements.stact.StaCt.typ_id">
+<span class="sig-name descname"><span class="pre">typ_id</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">str</span></span><a class="headerlink" href="#VeraGridEngine.IO.dgs.devices.measurements.stact.StaCt.typ_id" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+</dd></dl>
+
+</section>
+<section id="module-VeraGridEngine.IO.dgs.devices.measurements.staimea">
+<span id="veragridengine-io-dgs-devices-measurements-staimea-module"></span><h2>VeraGridEngine.IO.dgs.devices.measurements.staimea module<a class="headerlink" href="#module-VeraGridEngine.IO.dgs.devices.measurements.staimea" title="Link to this heading"></a></h2>
+<dl class="py class">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.dgs.devices.measurements.staimea.StaImea">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">VeraGridEngine.IO.dgs.devices.measurements.staimea.</span></span><span class="sig-name descname"><span class="pre">StaImea</span></span><a class="reference internal" href="../../../_modules/VeraGridEngine/IO/dgs/devices/measurements/staimea.html#StaImea"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#VeraGridEngine.IO.dgs.devices.measurements.staimea.StaImea" title="Link to this definition"></a></dt>
+<dd><p>Bases: <a class="reference internal" href="VeraGridEngine.IO.dgs.devices.base.html#VeraGridEngine.IO.dgs.devices.base.dgselement.DGSElement" title="VeraGridEngine.IO.dgs.devices.base.dgselement.DGSElement"><code class="xref py py-class docutils literal notranslate"><span class="pre">DGSElement</span></code></a></p>
+<p>Represent one native current-measurement object.</p>
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.dgs.devices.measurements.staimea.StaImea.Gfll">
+<span class="sig-name descname"><span class="pre">Gfll</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">float</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><a class="headerlink" href="#VeraGridEngine.IO.dgs.devices.measurements.staimea.StaImea.Gfll" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.dgs.devices.measurements.staimea.StaImea.ID">
+<span class="sig-name descname"><span class="pre">ID</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">str</span></span><a class="headerlink" href="#VeraGridEngine.IO.dgs.devices.measurements.staimea.StaImea.ID" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.dgs.devices.measurements.staimea.StaImea.Inom">
+<span class="sig-name descname"><span class="pre">Inom</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">float</span></span><a class="headerlink" href="#VeraGridEngine.IO.dgs.devices.measurements.staimea.StaImea.Inom" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.dgs.devices.measurements.staimea.StaImea.Ksogi">
+<span class="sig-name descname"><span class="pre">Ksogi</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">float</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><a class="headerlink" href="#VeraGridEngine.IO.dgs.devices.measurements.staimea.StaImea.Ksogi" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.dgs.devices.measurements.staimea.StaImea.OP">
+<span class="sig-name descname"><span class="pre">OP</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">str</span></span><a class="headerlink" href="#VeraGridEngine.IO.dgs.devices.measurements.staimea.StaImea.OP" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.dgs.devices.measurements.staimea.StaImea.chr_name">
+<span class="sig-name descname"><span class="pre">chr_name</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">str</span></span><a class="headerlink" href="#VeraGridEngine.IO.dgs.devices.measurements.staimea.StaImea.chr_name" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.dgs.devices.measurements.staimea.StaImea.clockPeriod">
+<span class="sig-name descname"><span class="pre">clockPeriod</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">float</span></span><a class="headerlink" href="#VeraGridEngine.IO.dgs.devices.measurements.staimea.StaImea.clockPeriod" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.dgs.devices.measurements.staimea.StaImea.dat_src">
+<span class="sig-name descname"><span class="pre">dat_src</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><a class="headerlink" href="#VeraGridEngine.IO.dgs.devices.measurements.staimea.StaImea.dat_src" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.dgs.devices.measurements.staimea.StaImea.element_type">
+<span class="sig-name descname"><span class="pre">element_type</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">str</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">'StaImea'</span></span><a class="headerlink" href="#VeraGridEngine.IO.dgs.devices.measurements.staimea.StaImea.element_type" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.dgs.devices.measurements.staimea.StaImea.fold_id">
+<span class="sig-name descname"><span class="pre">fold_id</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">str</span></span><a class="headerlink" href="#VeraGridEngine.IO.dgs.devices.measurements.staimea.StaImea.fold_id" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.dgs.devices.measurements.staimea.StaImea.for_name">
+<span class="sig-name descname"><span class="pre">for_name</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><a class="headerlink" href="#VeraGridEngine.IO.dgs.devices.measurements.staimea.StaImea.for_name" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.dgs.devices.measurements.staimea.StaImea.gnrl_modby">
+<span class="sig-name descname"><span class="pre">gnrl_modby</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><a class="headerlink" href="#VeraGridEngine.IO.dgs.devices.measurements.staimea.StaImea.gnrl_modby" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.dgs.devices.measurements.staimea.StaImea.gnrl_modif">
+<span class="sig-name descname"><span class="pre">gnrl_modif</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">int</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><a class="headerlink" href="#VeraGridEngine.IO.dgs.devices.measurements.staimea.StaImea.gnrl_modif" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.dgs.devices.measurements.staimea.StaImea.iAstabint">
+<span class="sig-name descname"><span class="pre">iAstabint</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">int</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><a class="headerlink" href="#VeraGridEngine.IO.dgs.devices.measurements.staimea.StaImea.iAstabint" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.dgs.devices.measurements.staimea.StaImea.iFreq">
+<span class="sig-name descname"><span class="pre">iFreq</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">int</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><a class="headerlink" href="#VeraGridEngine.IO.dgs.devices.measurements.staimea.StaImea.iFreq" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.dgs.devices.measurements.staimea.StaImea.iOutput">
+<span class="sig-name descname"><span class="pre">iOutput</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">int</span></span><a class="headerlink" href="#VeraGridEngine.IO.dgs.devices.measurements.staimea.StaImea.iOutput" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.dgs.devices.measurements.staimea.StaImea.iSchemeStatus">
+<span class="sig-name descname"><span class="pre">iSchemeStatus</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">int</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><a class="headerlink" href="#VeraGridEngine.IO.dgs.devices.measurements.staimea.StaImea.iSchemeStatus" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.dgs.devices.measurements.staimea.StaImea.iValues">
+<span class="sig-name descname"><span class="pre">iValues</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">int</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><a class="headerlink" href="#VeraGridEngine.IO.dgs.devices.measurements.staimea.StaImea.iValues" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.dgs.devices.measurements.staimea.StaImea.i_interOutput">
+<span class="sig-name descname"><span class="pre">i_interOutput</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">int</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><a class="headerlink" href="#VeraGridEngine.IO.dgs.devices.measurements.staimea.StaImea.i_interOutput" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.dgs.devices.measurements.staimea.StaImea.i_mode">
+<span class="sig-name descname"><span class="pre">i_mode</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">int</span></span><a class="headerlink" href="#VeraGridEngine.IO.dgs.devices.measurements.staimea.StaImea.i_mode" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.dgs.devices.measurements.staimea.StaImea.indexed_aggregate_names">
+<span class="sig-name descname"><span class="pre">indexed_aggregate_names</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference internal" href="VeraGridEngine.IO.dgs.devices.commands.html#VeraGridEngine.IO.dgs.devices.commands.comcntreport.ComCntreport.set" title="VeraGridEngine.IO.dgs.devices.commands.comcntreport.ComCntreport.set"><span class="pre">set</span></a><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">]</span></span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">{}</span></span><a class="headerlink" href="#VeraGridEngine.IO.dgs.devices.measurements.staimea.StaImea.indexed_aggregate_names" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.dgs.devices.measurements.staimea.StaImea.it2p">
+<span class="sig-name descname"><span class="pre">it2p</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">int</span></span><a class="headerlink" href="#VeraGridEngine.IO.dgs.devices.measurements.staimea.StaImea.it2p" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.dgs.devices.measurements.staimea.StaImea.loc_name">
+<span class="sig-name descname"><span class="pre">loc_name</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">str</span></span><a class="headerlink" href="#VeraGridEngine.IO.dgs.devices.measurements.staimea.StaImea.loc_name" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.dgs.devices.measurements.staimea.StaImea.nominalFreq">
+<span class="sig-name descname"><span class="pre">nominalFreq</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">float</span></span><a class="headerlink" href="#VeraGridEngine.IO.dgs.devices.measurements.staimea.StaImea.nominalFreq" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.dgs.devices.measurements.staimea.StaImea.nphase">
+<span class="sig-name descname"><span class="pre">nphase</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">int</span></span><a class="headerlink" href="#VeraGridEngine.IO.dgs.devices.measurements.staimea.StaImea.nphase" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.dgs.devices.measurements.staimea.StaImea.outserv">
+<span class="sig-name descname"><span class="pre">outserv</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">int</span></span><a class="headerlink" href="#VeraGridEngine.IO.dgs.devices.measurements.staimea.StaImea.outserv" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.dgs.devices.measurements.staimea.StaImea.pcubic">
+<span class="sig-name descname"><span class="pre">pcubic</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">str</span></span><a class="headerlink" href="#VeraGridEngine.IO.dgs.devices.measurements.staimea.StaImea.pcubic" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.dgs.devices.measurements.staimea.StaImea.properties">
+<span class="sig-name descname"><span class="pre">properties</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">Dict</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><a class="reference internal" href="VeraGridEngine.IO.dgs.devices.base.html#VeraGridEngine.IO.dgs.devices.base.dgsproperty.DgsProperty" title="VeraGridEngine.IO.dgs.devices.base.dgsproperty.DgsProperty"><span class="pre">DgsProperty</span></a><span class="p"><span class="pre">]</span></span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">{'FID':</span> <span class="pre">&lt;VeraGridEngine.IO.dgs.devices.base.dgsproperty.DgsProperty</span> <span class="pre">object&gt;,</span> <span class="pre">'Gfll':</span> <span class="pre">&lt;VeraGridEngine.IO.dgs.devices.base.dgsexactoptionalproperty.DgsExactOptionalProperty</span> <span class="pre">object&gt;,</span> <span class="pre">'Inom':</span> <span class="pre">&lt;VeraGridEngine.IO.dgs.devices.base.dgsproperty.DgsProperty</span> <span class="pre">object&gt;,</span> <span class="pre">'Ksogi':</span> <span class="pre">&lt;VeraGridEngine.IO.dgs.devices.base.dgsexactoptionalproperty.DgsExactOptionalProperty</span> <span class="pre">object&gt;,</span> <span class="pre">'OP':</span> <span class="pre">&lt;VeraGridEngine.IO.dgs.devices.base.dgsproperty.DgsProperty</span> <span class="pre">object&gt;,</span> <span class="pre">'chr_name':</span> <span class="pre">&lt;VeraGridEngine.IO.dgs.devices.base.dgsproperty.DgsProperty</span> <span class="pre">object&gt;,</span> <span class="pre">'clockPeriod':</span> <span class="pre">&lt;VeraGridEngine.IO.dgs.devices.base.dgsproperty.DgsProperty</span> <span class="pre">object&gt;,</span> <span class="pre">'dat_src':</span> <span class="pre">&lt;VeraGridEngine.IO.dgs.devices.base.dgsexactoptionalproperty.DgsExactOptionalProperty</span> <span class="pre">object&gt;,</span> <span class="pre">'fold_id':</span> <span class="pre">&lt;VeraGridEngine.IO.dgs.devices.base.dgsproperty.DgsProperty</span> <span class="pre">object&gt;,</span> <span class="pre">'for_name':</span> <span class="pre">&lt;VeraGridEngine.IO.dgs.devices.base.dgsexactoptionalproperty.DgsExactOptionalProperty</span> <span class="pre">object&gt;,</span> <span class="pre">'gnrl_modby':</span> <span class="pre">&lt;VeraGridEngine.IO.dgs.devices.base.dgsexactoptionalproperty.DgsExactOptionalProperty</span> <span class="pre">object&gt;,</span> <span class="pre">'gnrl_modif':</span> <span class="pre">&lt;VeraGridEngine.IO.dgs.devices.base.dgsexactoptionalproperty.DgsExactOptionalProperty</span> <span class="pre">object&gt;,</span> <span class="pre">'iAstabint':</span> <span class="pre">&lt;VeraGridEngine.IO.dgs.devices.base.dgsexactoptionalproperty.DgsExactOptionalProperty</span> <span class="pre">object&gt;,</span> <span class="pre">'iFreq':</span> <span class="pre">&lt;VeraGridEngine.IO.dgs.devices.base.dgsexactoptionalproperty.DgsExactOptionalProperty</span> <span class="pre">object&gt;,</span> <span class="pre">'iOutput':</span> <span class="pre">&lt;VeraGridEngine.IO.dgs.devices.base.dgsproperty.DgsProperty</span> <span class="pre">object&gt;,</span> <span class="pre">'iSchemeStatus':</span> <span class="pre">&lt;VeraGridEngine.IO.dgs.devices.base.dgsexactoptionalproperty.DgsExactOptionalProperty</span> <span class="pre">object&gt;,</span> <span class="pre">'iValues':</span> <span class="pre">&lt;VeraGridEngine.IO.dgs.devices.base.dgsexactoptionalproperty.DgsExactOptionalProperty</span> <span class="pre">object&gt;,</span> <span class="pre">'i_interOutput':</span> <span class="pre">&lt;VeraGridEngine.IO.dgs.devices.base.dgsexactoptionalproperty.DgsExactOptionalProperty</span> <span class="pre">object&gt;,</span> <span class="pre">'i_mode':</span> <span class="pre">&lt;VeraGridEngine.IO.dgs.devices.base.dgsproperty.DgsProperty</span> <span class="pre">object&gt;,</span> <span class="pre">'it2p':</span> <span class="pre">&lt;VeraGridEngine.IO.dgs.devices.base.dgsproperty.DgsProperty</span> <span class="pre">object&gt;,</span> <span class="pre">'loc_name':</span> <span class="pre">&lt;VeraGridEngine.IO.dgs.devices.base.dgsproperty.DgsProperty</span> <span class="pre">object&gt;,</span> <span class="pre">'nominalFreq':</span> <span class="pre">&lt;VeraGridEngine.IO.dgs.devices.base.dgsproperty.DgsProperty</span> <span class="pre">object&gt;,</span> <span class="pre">'nphase':</span> <span class="pre">&lt;VeraGridEngine.IO.dgs.devices.base.dgsproperty.DgsProperty</span> <span class="pre">object&gt;,</span> <span class="pre">'outserv':</span> <span class="pre">&lt;VeraGridEngine.IO.dgs.devices.base.dgsproperty.DgsProperty</span> <span class="pre">object&gt;,</span> <span class="pre">'pcubic':</span> <span class="pre">&lt;VeraGridEngine.IO.dgs.devices.base.dgsproperty.DgsProperty</span> <span class="pre">object&gt;,</span> <span class="pre">'rateLim':</span> <span class="pre">&lt;VeraGridEngine.IO.dgs.devices.base.dgsproperty.DgsProperty</span> <span class="pre">object&gt;,</span> <span class="pre">'root_id':</span> <span class="pre">&lt;VeraGridEngine.IO.dgs.devices.base.dgsproperty.DgsProperty</span> <span class="pre">object&gt;,</span> <span class="pre">'samplesForUpdate':</span> <span class="pre">&lt;VeraGridEngine.IO.dgs.devices.base.dgsexactoptionalproperty.DgsExactOptionalProperty</span> <span class="pre">object&gt;,</span> <span class="pre">'samplesPerPeriod':</span> <span class="pre">&lt;VeraGridEngine.IO.dgs.devices.base.dgsproperty.DgsProperty</span> <span class="pre">object&gt;,</span> <span class="pre">'samplesPerWindow':</span> <span class="pre">&lt;VeraGridEngine.IO.dgs.devices.base.dgsproperty.DgsProperty</span> <span class="pre">object&gt;,</span> <span class="pre">'samplingFreq':</span> <span class="pre">&lt;VeraGridEngine.IO.dgs.devices.base.dgsproperty.DgsProperty</span> <span class="pre">object&gt;,</span> <span class="pre">'windowLength':</span> <span class="pre">&lt;VeraGridEngine.IO.dgs.devices.base.dgsproperty.DgsProperty</span> <span class="pre">object&gt;}</span></span><a class="headerlink" href="#VeraGridEngine.IO.dgs.devices.measurements.staimea.StaImea.properties" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.dgs.devices.measurements.staimea.StaImea.properties_list">
+<span class="sig-name descname"><span class="pre">properties_list</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">List</span><span class="p"><span class="pre">[</span></span><a class="reference internal" href="VeraGridEngine.IO.dgs.devices.base.html#VeraGridEngine.IO.dgs.devices.base.dgsproperty.DgsProperty" title="VeraGridEngine.IO.dgs.devices.base.dgsproperty.DgsProperty"><span class="pre">DgsProperty</span></a><span class="p"><span class="pre">]</span></span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">[&lt;VeraGridEngine.IO.dgs.devices.base.dgsproperty.DgsProperty</span> <span class="pre">object&gt;,</span> <span class="pre">&lt;VeraGridEngine.IO.dgs.devices.base.dgsproperty.DgsProperty</span> <span class="pre">object&gt;,</span> <span class="pre">&lt;VeraGridEngine.IO.dgs.devices.base.dgsproperty.DgsProperty</span> <span class="pre">object&gt;,</span> <span class="pre">&lt;VeraGridEngine.IO.dgs.devices.base.dgsproperty.DgsProperty</span> <span class="pre">object&gt;,</span> <span class="pre">&lt;VeraGridEngine.IO.dgs.devices.base.dgsproperty.DgsProperty</span> <span class="pre">object&gt;,</span> <span class="pre">&lt;VeraGridEngine.IO.dgs.devices.base.dgsproperty.DgsProperty</span> <span class="pre">object&gt;,</span> <span class="pre">&lt;VeraGridEngine.IO.dgs.devices.base.dgsproperty.DgsProperty</span> <span class="pre">object&gt;,</span> <span class="pre">&lt;VeraGridEngine.IO.dgs.devices.base.dgsproperty.DgsProperty</span> <span class="pre">object&gt;,</span> <span class="pre">&lt;VeraGridEngine.IO.dgs.devices.base.dgsproperty.DgsProperty</span> <span class="pre">object&gt;,</span> <span class="pre">&lt;VeraGridEngine.IO.dgs.devices.base.dgsproperty.DgsProperty</span> <span class="pre">object&gt;,</span> <span class="pre">&lt;VeraGridEngine.IO.dgs.devices.base.dgsproperty.DgsProperty</span> <span class="pre">object&gt;,</span> <span class="pre">&lt;VeraGridEngine.IO.dgs.devices.base.dgsproperty.DgsProperty</span> <span class="pre">object&gt;,</span> <span class="pre">&lt;VeraGridEngine.IO.dgs.devices.base.dgsproperty.DgsProperty</span> <span class="pre">object&gt;,</span> <span class="pre">&lt;VeraGridEngine.IO.dgs.devices.base.dgsproperty.DgsProperty</span> <span class="pre">object&gt;,</span> <span class="pre">&lt;VeraGridEngine.IO.dgs.devices.base.dgsproperty.DgsProperty</span> <span class="pre">object&gt;,</span> <span class="pre">&lt;VeraGridEngine.IO.dgs.devices.base.dgsproperty.DgsProperty</span> <span class="pre">object&gt;,</span> <span class="pre">&lt;VeraGridEngine.IO.dgs.devices.base.dgsproperty.DgsProperty</span> <span class="pre">object&gt;,</span> <span class="pre">&lt;VeraGridEngine.IO.dgs.devices.base.dgsproperty.DgsProperty</span> <span class="pre">object&gt;,</span> <span class="pre">&lt;VeraGridEngine.IO.dgs.devices.base.dgsproperty.DgsProperty</span> <span class="pre">object&gt;,</span> <span class="pre">&lt;VeraGridEngine.IO.dgs.devices.base.dgsproperty.DgsProperty</span> <span class="pre">object&gt;,</span> <span class="pre">&lt;VeraGridEngine.IO.dgs.devices.base.dgsexactoptionalproperty.DgsExactOptionalProperty</span> <span class="pre">object&gt;,</span> <span class="pre">&lt;VeraGridEngine.IO.dgs.devices.base.dgsexactoptionalproperty.DgsExactOptionalProperty</span> <span class="pre">object&gt;,</span> <span class="pre">&lt;VeraGridEngine.IO.dgs.devices.base.dgsexactoptionalproperty.DgsExactOptionalProperty</span> <span class="pre">object&gt;,</span> <span class="pre">&lt;VeraGridEngine.IO.dgs.devices.base.dgsexactoptionalproperty.DgsExactOptionalProperty</span> <span class="pre">object&gt;,</span> <span class="pre">&lt;VeraGridEngine.IO.dgs.devices.base.dgsexactoptionalproperty.DgsExactOptionalProperty</span> <span class="pre">object&gt;,</span> <span class="pre">&lt;VeraGridEngine.IO.dgs.devices.base.dgsexactoptionalproperty.DgsExactOptionalProperty</span> <span class="pre">object&gt;,</span> <span class="pre">&lt;VeraGridEngine.IO.dgs.devices.base.dgsexactoptionalproperty.DgsExactOptionalProperty</span> <span class="pre">object&gt;,</span> <span class="pre">&lt;VeraGridEngine.IO.dgs.devices.base.dgsexactoptionalproperty.DgsExactOptionalProperty</span> <span class="pre">object&gt;,</span> <span class="pre">&lt;VeraGridEngine.IO.dgs.devices.base.dgsexactoptionalproperty.DgsExactOptionalProperty</span> <span class="pre">object&gt;,</span> <span class="pre">&lt;VeraGridEngine.IO.dgs.devices.base.dgsexactoptionalproperty.DgsExactOptionalProperty</span> <span class="pre">object&gt;,</span> <span class="pre">&lt;VeraGridEngine.IO.dgs.devices.base.dgsexactoptionalproperty.DgsExactOptionalProperty</span> <span class="pre">object&gt;,</span> <span class="pre">&lt;VeraGridEngine.IO.dgs.devices.base.dgsexactoptionalproperty.DgsExactOptionalProperty</span> <span class="pre">object&gt;]</span></span><a class="headerlink" href="#VeraGridEngine.IO.dgs.devices.measurements.staimea.StaImea.properties_list" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.dgs.devices.measurements.staimea.StaImea.rateLim">
+<span class="sig-name descname"><span class="pre">rateLim</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">float</span></span><a class="headerlink" href="#VeraGridEngine.IO.dgs.devices.measurements.staimea.StaImea.rateLim" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.dgs.devices.measurements.staimea.StaImea.root_id">
+<span class="sig-name descname"><span class="pre">root_id</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><a class="headerlink" href="#VeraGridEngine.IO.dgs.devices.measurements.staimea.StaImea.root_id" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.dgs.devices.measurements.staimea.StaImea.samplesForUpdate">
+<span class="sig-name descname"><span class="pre">samplesForUpdate</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">int</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><a class="headerlink" href="#VeraGridEngine.IO.dgs.devices.measurements.staimea.StaImea.samplesForUpdate" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.dgs.devices.measurements.staimea.StaImea.samplesPerPeriod">
+<span class="sig-name descname"><span class="pre">samplesPerPeriod</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">int</span></span><a class="headerlink" href="#VeraGridEngine.IO.dgs.devices.measurements.staimea.StaImea.samplesPerPeriod" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.dgs.devices.measurements.staimea.StaImea.samplesPerWindow">
+<span class="sig-name descname"><span class="pre">samplesPerWindow</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">int</span></span><a class="headerlink" href="#VeraGridEngine.IO.dgs.devices.measurements.staimea.StaImea.samplesPerWindow" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.dgs.devices.measurements.staimea.StaImea.samplingFreq">
+<span class="sig-name descname"><span class="pre">samplingFreq</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">float</span></span><a class="headerlink" href="#VeraGridEngine.IO.dgs.devices.measurements.staimea.StaImea.samplingFreq" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.dgs.devices.measurements.staimea.StaImea.windowLength">
+<span class="sig-name descname"><span class="pre">windowLength</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">float</span></span><a class="headerlink" href="#VeraGridEngine.IO.dgs.devices.measurements.staimea.StaImea.windowLength" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+</dd></dl>
+
+</section>
+<section id="module-VeraGridEngine.IO.dgs.devices.measurements.stapqmea">
+<span id="veragridengine-io-dgs-devices-measurements-stapqmea-module"></span><h2>VeraGridEngine.IO.dgs.devices.measurements.stapqmea module<a class="headerlink" href="#module-VeraGridEngine.IO.dgs.devices.measurements.stapqmea" title="Link to this heading"></a></h2>
+<dl class="py class">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.dgs.devices.measurements.stapqmea.StaPqmea">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">VeraGridEngine.IO.dgs.devices.measurements.stapqmea.</span></span><span class="sig-name descname"><span class="pre">StaPqmea</span></span><a class="reference internal" href="../../../_modules/VeraGridEngine/IO/dgs/devices/measurements/stapqmea.html#StaPqmea"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#VeraGridEngine.IO.dgs.devices.measurements.stapqmea.StaPqmea" title="Link to this definition"></a></dt>
+<dd><p>Bases: <a class="reference internal" href="VeraGridEngine.IO.dgs.devices.base.html#VeraGridEngine.IO.dgs.devices.base.dgselement.DGSElement" title="VeraGridEngine.IO.dgs.devices.base.dgselement.DGSElement"><code class="xref py py-class docutils literal notranslate"><span class="pre">DGSElement</span></code></a></p>
+<p>Represent one native active/reactive-power measurement object.</p>
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.dgs.devices.measurements.stapqmea.StaPqmea.Gfll">
+<span class="sig-name descname"><span class="pre">Gfll</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">float</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><a class="headerlink" href="#VeraGridEngine.IO.dgs.devices.measurements.stapqmea.StaPqmea.Gfll" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.dgs.devices.measurements.stapqmea.StaPqmea.ID">
+<span class="sig-name descname"><span class="pre">ID</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">str</span></span><a class="headerlink" href="#VeraGridEngine.IO.dgs.devices.measurements.stapqmea.StaPqmea.ID" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.dgs.devices.measurements.stapqmea.StaPqmea.Ksogi">
+<span class="sig-name descname"><span class="pre">Ksogi</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">float</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><a class="headerlink" href="#VeraGridEngine.IO.dgs.devices.measurements.stapqmea.StaPqmea.Ksogi" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.dgs.devices.measurements.stapqmea.StaPqmea.OP">
+<span class="sig-name descname"><span class="pre">OP</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">str</span></span><a class="headerlink" href="#VeraGridEngine.IO.dgs.devices.measurements.stapqmea.StaPqmea.OP" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.dgs.devices.measurements.stapqmea.StaPqmea.Snom">
+<span class="sig-name descname"><span class="pre">Snom</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">float</span></span><a class="headerlink" href="#VeraGridEngine.IO.dgs.devices.measurements.stapqmea.StaPqmea.Snom" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.dgs.devices.measurements.stapqmea.StaPqmea.chr_name">
+<span class="sig-name descname"><span class="pre">chr_name</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">str</span></span><a class="headerlink" href="#VeraGridEngine.IO.dgs.devices.measurements.stapqmea.StaPqmea.chr_name" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.dgs.devices.measurements.stapqmea.StaPqmea.clockPeriod">
+<span class="sig-name descname"><span class="pre">clockPeriod</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">float</span></span><a class="headerlink" href="#VeraGridEngine.IO.dgs.devices.measurements.stapqmea.StaPqmea.clockPeriod" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.dgs.devices.measurements.stapqmea.StaPqmea.dat_src">
+<span class="sig-name descname"><span class="pre">dat_src</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><a class="headerlink" href="#VeraGridEngine.IO.dgs.devices.measurements.stapqmea.StaPqmea.dat_src" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.dgs.devices.measurements.stapqmea.StaPqmea.element_type">
+<span class="sig-name descname"><span class="pre">element_type</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">str</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">'StaPqmea'</span></span><a class="headerlink" href="#VeraGridEngine.IO.dgs.devices.measurements.stapqmea.StaPqmea.element_type" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.dgs.devices.measurements.stapqmea.StaPqmea.fold_id">
+<span class="sig-name descname"><span class="pre">fold_id</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">str</span></span><a class="headerlink" href="#VeraGridEngine.IO.dgs.devices.measurements.stapqmea.StaPqmea.fold_id" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.dgs.devices.measurements.stapqmea.StaPqmea.for_name">
+<span class="sig-name descname"><span class="pre">for_name</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><a class="headerlink" href="#VeraGridEngine.IO.dgs.devices.measurements.stapqmea.StaPqmea.for_name" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.dgs.devices.measurements.stapqmea.StaPqmea.gnrl_modby">
+<span class="sig-name descname"><span class="pre">gnrl_modby</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><a class="headerlink" href="#VeraGridEngine.IO.dgs.devices.measurements.stapqmea.StaPqmea.gnrl_modby" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.dgs.devices.measurements.stapqmea.StaPqmea.gnrl_modif">
+<span class="sig-name descname"><span class="pre">gnrl_modif</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">int</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><a class="headerlink" href="#VeraGridEngine.IO.dgs.devices.measurements.stapqmea.StaPqmea.gnrl_modif" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.dgs.devices.measurements.stapqmea.StaPqmea.iAstabint">
+<span class="sig-name descname"><span class="pre">iAstabint</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">int</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><a class="headerlink" href="#VeraGridEngine.IO.dgs.devices.measurements.stapqmea.StaPqmea.iAstabint" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.dgs.devices.measurements.stapqmea.StaPqmea.iFreq">
+<span class="sig-name descname"><span class="pre">iFreq</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">int</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><a class="headerlink" href="#VeraGridEngine.IO.dgs.devices.measurements.stapqmea.StaPqmea.iFreq" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.dgs.devices.measurements.stapqmea.StaPqmea.iSchemeStatus">
+<span class="sig-name descname"><span class="pre">iSchemeStatus</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">int</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><a class="headerlink" href="#VeraGridEngine.IO.dgs.devices.measurements.stapqmea.StaPqmea.iSchemeStatus" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.dgs.devices.measurements.stapqmea.StaPqmea.iValues">
+<span class="sig-name descname"><span class="pre">iValues</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">int</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><a class="headerlink" href="#VeraGridEngine.IO.dgs.devices.measurements.stapqmea.StaPqmea.iValues" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.dgs.devices.measurements.stapqmea.StaPqmea.i_interOutput">
+<span class="sig-name descname"><span class="pre">i_interOutput</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">int</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><a class="headerlink" href="#VeraGridEngine.IO.dgs.devices.measurements.stapqmea.StaPqmea.i_interOutput" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.dgs.devices.measurements.stapqmea.StaPqmea.i_mode">
+<span class="sig-name descname"><span class="pre">i_mode</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">int</span></span><a class="headerlink" href="#VeraGridEngine.IO.dgs.devices.measurements.stapqmea.StaPqmea.i_mode" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.dgs.devices.measurements.stapqmea.StaPqmea.i_orient">
+<span class="sig-name descname"><span class="pre">i_orient</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">int</span></span><a class="headerlink" href="#VeraGridEngine.IO.dgs.devices.measurements.stapqmea.StaPqmea.i_orient" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.dgs.devices.measurements.stapqmea.StaPqmea.indexed_aggregate_names">
+<span class="sig-name descname"><span class="pre">indexed_aggregate_names</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference internal" href="VeraGridEngine.IO.dgs.devices.commands.html#VeraGridEngine.IO.dgs.devices.commands.comcntreport.ComCntreport.set" title="VeraGridEngine.IO.dgs.devices.commands.comcntreport.ComCntreport.set"><span class="pre">set</span></a><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">]</span></span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">{}</span></span><a class="headerlink" href="#VeraGridEngine.IO.dgs.devices.measurements.stapqmea.StaPqmea.indexed_aggregate_names" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.dgs.devices.measurements.stapqmea.StaPqmea.it2p">
+<span class="sig-name descname"><span class="pre">it2p</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">int</span></span><a class="headerlink" href="#VeraGridEngine.IO.dgs.devices.measurements.stapqmea.StaPqmea.it2p" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.dgs.devices.measurements.stapqmea.StaPqmea.loc_name">
+<span class="sig-name descname"><span class="pre">loc_name</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">str</span></span><a class="headerlink" href="#VeraGridEngine.IO.dgs.devices.measurements.stapqmea.StaPqmea.loc_name" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.dgs.devices.measurements.stapqmea.StaPqmea.nominalFreq">
+<span class="sig-name descname"><span class="pre">nominalFreq</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">float</span></span><a class="headerlink" href="#VeraGridEngine.IO.dgs.devices.measurements.stapqmea.StaPqmea.nominalFreq" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.dgs.devices.measurements.stapqmea.StaPqmea.nphase">
+<span class="sig-name descname"><span class="pre">nphase</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">int</span></span><a class="headerlink" href="#VeraGridEngine.IO.dgs.devices.measurements.stapqmea.StaPqmea.nphase" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.dgs.devices.measurements.stapqmea.StaPqmea.outserv">
+<span class="sig-name descname"><span class="pre">outserv</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">int</span></span><a class="headerlink" href="#VeraGridEngine.IO.dgs.devices.measurements.stapqmea.StaPqmea.outserv" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.dgs.devices.measurements.stapqmea.StaPqmea.pcubic">
+<span class="sig-name descname"><span class="pre">pcubic</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">str</span></span><a class="headerlink" href="#VeraGridEngine.IO.dgs.devices.measurements.stapqmea.StaPqmea.pcubic" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.dgs.devices.measurements.stapqmea.StaPqmea.properties">
+<span class="sig-name descname"><span class="pre">properties</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">Dict</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><a class="reference internal" href="VeraGridEngine.IO.dgs.devices.base.html#VeraGridEngine.IO.dgs.devices.base.dgsproperty.DgsProperty" title="VeraGridEngine.IO.dgs.devices.base.dgsproperty.DgsProperty"><span class="pre">DgsProperty</span></a><span class="p"><span class="pre">]</span></span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">{'FID':</span> <span class="pre">&lt;VeraGridEngine.IO.dgs.devices.base.dgsproperty.DgsProperty</span> <span class="pre">object&gt;,</span> <span class="pre">'Gfll':</span> <span class="pre">&lt;VeraGridEngine.IO.dgs.devices.base.dgsexactoptionalproperty.DgsExactOptionalProperty</span> <span class="pre">object&gt;,</span> <span class="pre">'Ksogi':</span> <span class="pre">&lt;VeraGridEngine.IO.dgs.devices.base.dgsexactoptionalproperty.DgsExactOptionalProperty</span> <span class="pre">object&gt;,</span> <span class="pre">'OP':</span> <span class="pre">&lt;VeraGridEngine.IO.dgs.devices.base.dgsproperty.DgsProperty</span> <span class="pre">object&gt;,</span> <span class="pre">'Snom':</span> <span class="pre">&lt;VeraGridEngine.IO.dgs.devices.base.dgsproperty.DgsProperty</span> <span class="pre">object&gt;,</span> <span class="pre">'chr_name':</span> <span class="pre">&lt;VeraGridEngine.IO.dgs.devices.base.dgsproperty.DgsProperty</span> <span class="pre">object&gt;,</span> <span class="pre">'clockPeriod':</span> <span class="pre">&lt;VeraGridEngine.IO.dgs.devices.base.dgsproperty.DgsProperty</span> <span class="pre">object&gt;,</span> <span class="pre">'dat_src':</span> <span class="pre">&lt;VeraGridEngine.IO.dgs.devices.base.dgsexactoptionalproperty.DgsExactOptionalProperty</span> <span class="pre">object&gt;,</span> <span class="pre">'fold_id':</span> <span class="pre">&lt;VeraGridEngine.IO.dgs.devices.base.dgsproperty.DgsProperty</span> <span class="pre">object&gt;,</span> <span class="pre">'for_name':</span> <span class="pre">&lt;VeraGridEngine.IO.dgs.devices.base.dgsexactoptionalproperty.DgsExactOptionalProperty</span> <span class="pre">object&gt;,</span> <span class="pre">'gnrl_modby':</span> <span class="pre">&lt;VeraGridEngine.IO.dgs.devices.base.dgsexactoptionalproperty.DgsExactOptionalProperty</span> <span class="pre">object&gt;,</span> <span class="pre">'gnrl_modif':</span> <span class="pre">&lt;VeraGridEngine.IO.dgs.devices.base.dgsexactoptionalproperty.DgsExactOptionalProperty</span> <span class="pre">object&gt;,</span> <span class="pre">'iAstabint':</span> <span class="pre">&lt;VeraGridEngine.IO.dgs.devices.base.dgsexactoptionalproperty.DgsExactOptionalProperty</span> <span class="pre">object&gt;,</span> <span class="pre">'iFreq':</span> <span class="pre">&lt;VeraGridEngine.IO.dgs.devices.base.dgsexactoptionalproperty.DgsExactOptionalProperty</span> <span class="pre">object&gt;,</span> <span class="pre">'iSchemeStatus':</span> <span class="pre">&lt;VeraGridEngine.IO.dgs.devices.base.dgsexactoptionalproperty.DgsExactOptionalProperty</span> <span class="pre">object&gt;,</span> <span class="pre">'iValues':</span> <span class="pre">&lt;VeraGridEngine.IO.dgs.devices.base.dgsexactoptionalproperty.DgsExactOptionalProperty</span> <span class="pre">object&gt;,</span> <span class="pre">'i_interOutput':</span> <span class="pre">&lt;VeraGridEngine.IO.dgs.devices.base.dgsexactoptionalproperty.DgsExactOptionalProperty</span> <span class="pre">object&gt;,</span> <span class="pre">'i_mode':</span> <span class="pre">&lt;VeraGridEngine.IO.dgs.devices.base.dgsproperty.DgsProperty</span> <span class="pre">object&gt;,</span> <span class="pre">'i_orient':</span> <span class="pre">&lt;VeraGridEngine.IO.dgs.devices.base.dgsproperty.DgsProperty</span> <span class="pre">object&gt;,</span> <span class="pre">'it2p':</span> <span class="pre">&lt;VeraGridEngine.IO.dgs.devices.base.dgsproperty.DgsProperty</span> <span class="pre">object&gt;,</span> <span class="pre">'loc_name':</span> <span class="pre">&lt;VeraGridEngine.IO.dgs.devices.base.dgsproperty.DgsProperty</span> <span class="pre">object&gt;,</span> <span class="pre">'nominalFreq':</span> <span class="pre">&lt;VeraGridEngine.IO.dgs.devices.base.dgsproperty.DgsProperty</span> <span class="pre">object&gt;,</span> <span class="pre">'nphase':</span> <span class="pre">&lt;VeraGridEngine.IO.dgs.devices.base.dgsproperty.DgsProperty</span> <span class="pre">object&gt;,</span> <span class="pre">'outserv':</span> <span class="pre">&lt;VeraGridEngine.IO.dgs.devices.base.dgsproperty.DgsProperty</span> <span class="pre">object&gt;,</span> <span class="pre">'pcubic':</span> <span class="pre">&lt;VeraGridEngine.IO.dgs.devices.base.dgsproperty.DgsProperty</span> <span class="pre">object&gt;,</span> <span class="pre">'rateLim':</span> <span class="pre">&lt;VeraGridEngine.IO.dgs.devices.base.dgsproperty.DgsProperty</span> <span class="pre">object&gt;,</span> <span class="pre">'root_id':</span> <span class="pre">&lt;VeraGridEngine.IO.dgs.devices.base.dgsproperty.DgsProperty</span> <span class="pre">object&gt;,</span> <span class="pre">'samplesForUpdate':</span> <span class="pre">&lt;VeraGridEngine.IO.dgs.devices.base.dgsexactoptionalproperty.DgsExactOptionalProperty</span> <span class="pre">object&gt;,</span> <span class="pre">'samplesPerPeriod':</span> <span class="pre">&lt;VeraGridEngine.IO.dgs.devices.base.dgsproperty.DgsProperty</span> <span class="pre">object&gt;,</span> <span class="pre">'samplesPerWindow':</span> <span class="pre">&lt;VeraGridEngine.IO.dgs.devices.base.dgsproperty.DgsProperty</span> <span class="pre">object&gt;,</span> <span class="pre">'samplingFreq':</span> <span class="pre">&lt;VeraGridEngine.IO.dgs.devices.base.dgsproperty.DgsProperty</span> <span class="pre">object&gt;,</span> <span class="pre">'windowLength':</span> <span class="pre">&lt;VeraGridEngine.IO.dgs.devices.base.dgsproperty.DgsProperty</span> <span class="pre">object&gt;}</span></span><a class="headerlink" href="#VeraGridEngine.IO.dgs.devices.measurements.stapqmea.StaPqmea.properties" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.dgs.devices.measurements.stapqmea.StaPqmea.properties_list">
+<span class="sig-name descname"><span class="pre">properties_list</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">List</span><span class="p"><span class="pre">[</span></span><a class="reference internal" href="VeraGridEngine.IO.dgs.devices.base.html#VeraGridEngine.IO.dgs.devices.base.dgsproperty.DgsProperty" title="VeraGridEngine.IO.dgs.devices.base.dgsproperty.DgsProperty"><span class="pre">DgsProperty</span></a><span class="p"><span class="pre">]</span></span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">[&lt;VeraGridEngine.IO.dgs.devices.base.dgsproperty.DgsProperty</span> <span class="pre">object&gt;,</span> <span class="pre">&lt;VeraGridEngine.IO.dgs.devices.base.dgsproperty.DgsProperty</span> <span class="pre">object&gt;,</span> <span class="pre">&lt;VeraGridEngine.IO.dgs.devices.base.dgsproperty.DgsProperty</span> <span class="pre">object&gt;,</span> <span class="pre">&lt;VeraGridEngine.IO.dgs.devices.base.dgsproperty.DgsProperty</span> <span class="pre">object&gt;,</span> <span class="pre">&lt;VeraGridEngine.IO.dgs.devices.base.dgsproperty.DgsProperty</span> <span class="pre">object&gt;,</span> <span class="pre">&lt;VeraGridEngine.IO.dgs.devices.base.dgsproperty.DgsProperty</span> <span class="pre">object&gt;,</span> <span class="pre">&lt;VeraGridEngine.IO.dgs.devices.base.dgsproperty.DgsProperty</span> <span class="pre">object&gt;,</span> <span class="pre">&lt;VeraGridEngine.IO.dgs.devices.base.dgsproperty.DgsProperty</span> <span class="pre">object&gt;,</span> <span class="pre">&lt;VeraGridEngine.IO.dgs.devices.base.dgsproperty.DgsProperty</span> <span class="pre">object&gt;,</span> <span class="pre">&lt;VeraGridEngine.IO.dgs.devices.base.dgsproperty.DgsProperty</span> <span class="pre">object&gt;,</span> <span class="pre">&lt;VeraGridEngine.IO.dgs.devices.base.dgsproperty.DgsProperty</span> <span class="pre">object&gt;,</span> <span class="pre">&lt;VeraGridEngine.IO.dgs.devices.base.dgsproperty.DgsProperty</span> <span class="pre">object&gt;,</span> <span class="pre">&lt;VeraGridEngine.IO.dgs.devices.base.dgsproperty.DgsProperty</span> <span class="pre">object&gt;,</span> <span class="pre">&lt;VeraGridEngine.IO.dgs.devices.base.dgsproperty.DgsProperty</span> <span class="pre">object&gt;,</span> <span class="pre">&lt;VeraGridEngine.IO.dgs.devices.base.dgsproperty.DgsProperty</span> <span class="pre">object&gt;,</span> <span class="pre">&lt;VeraGridEngine.IO.dgs.devices.base.dgsproperty.DgsProperty</span> <span class="pre">object&gt;,</span> <span class="pre">&lt;VeraGridEngine.IO.dgs.devices.base.dgsproperty.DgsProperty</span> <span class="pre">object&gt;,</span> <span class="pre">&lt;VeraGridEngine.IO.dgs.devices.base.dgsproperty.DgsProperty</span> <span class="pre">object&gt;,</span> <span class="pre">&lt;VeraGridEngine.IO.dgs.devices.base.dgsproperty.DgsProperty</span> <span class="pre">object&gt;,</span> <span class="pre">&lt;VeraGridEngine.IO.dgs.devices.base.dgsproperty.DgsProperty</span> <span class="pre">object&gt;,</span> <span class="pre">&lt;VeraGridEngine.IO.dgs.devices.base.dgsexactoptionalproperty.DgsExactOptionalProperty</span> <span class="pre">object&gt;,</span> <span class="pre">&lt;VeraGridEngine.IO.dgs.devices.base.dgsexactoptionalproperty.DgsExactOptionalProperty</span> <span class="pre">object&gt;,</span> <span class="pre">&lt;VeraGridEngine.IO.dgs.devices.base.dgsexactoptionalproperty.DgsExactOptionalProperty</span> <span class="pre">object&gt;,</span> <span class="pre">&lt;VeraGridEngine.IO.dgs.devices.base.dgsexactoptionalproperty.DgsExactOptionalProperty</span> <span class="pre">object&gt;,</span> <span class="pre">&lt;VeraGridEngine.IO.dgs.devices.base.dgsexactoptionalproperty.DgsExactOptionalProperty</span> <span class="pre">object&gt;,</span> <span class="pre">&lt;VeraGridEngine.IO.dgs.devices.base.dgsexactoptionalproperty.DgsExactOptionalProperty</span> <span class="pre">object&gt;,</span> <span class="pre">&lt;VeraGridEngine.IO.dgs.devices.base.dgsexactoptionalproperty.DgsExactOptionalProperty</span> <span class="pre">object&gt;,</span> <span class="pre">&lt;VeraGridEngine.IO.dgs.devices.base.dgsexactoptionalproperty.DgsExactOptionalProperty</span> <span class="pre">object&gt;,</span> <span class="pre">&lt;VeraGridEngine.IO.dgs.devices.base.dgsexactoptionalproperty.DgsExactOptionalProperty</span> <span class="pre">object&gt;,</span> <span class="pre">&lt;VeraGridEngine.IO.dgs.devices.base.dgsexactoptionalproperty.DgsExactOptionalProperty</span> <span class="pre">object&gt;,</span> <span class="pre">&lt;VeraGridEngine.IO.dgs.devices.base.dgsexactoptionalproperty.DgsExactOptionalProperty</span> <span class="pre">object&gt;,</span> <span class="pre">&lt;VeraGridEngine.IO.dgs.devices.base.dgsexactoptionalproperty.DgsExactOptionalProperty</span> <span class="pre">object&gt;]</span></span><a class="headerlink" href="#VeraGridEngine.IO.dgs.devices.measurements.stapqmea.StaPqmea.properties_list" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.dgs.devices.measurements.stapqmea.StaPqmea.rateLim">
+<span class="sig-name descname"><span class="pre">rateLim</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">float</span></span><a class="headerlink" href="#VeraGridEngine.IO.dgs.devices.measurements.stapqmea.StaPqmea.rateLim" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.dgs.devices.measurements.stapqmea.StaPqmea.root_id">
+<span class="sig-name descname"><span class="pre">root_id</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><a class="headerlink" href="#VeraGridEngine.IO.dgs.devices.measurements.stapqmea.StaPqmea.root_id" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.dgs.devices.measurements.stapqmea.StaPqmea.samplesForUpdate">
+<span class="sig-name descname"><span class="pre">samplesForUpdate</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">int</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><a class="headerlink" href="#VeraGridEngine.IO.dgs.devices.measurements.stapqmea.StaPqmea.samplesForUpdate" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.dgs.devices.measurements.stapqmea.StaPqmea.samplesPerPeriod">
+<span class="sig-name descname"><span class="pre">samplesPerPeriod</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">int</span></span><a class="headerlink" href="#VeraGridEngine.IO.dgs.devices.measurements.stapqmea.StaPqmea.samplesPerPeriod" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.dgs.devices.measurements.stapqmea.StaPqmea.samplesPerWindow">
+<span class="sig-name descname"><span class="pre">samplesPerWindow</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">int</span></span><a class="headerlink" href="#VeraGridEngine.IO.dgs.devices.measurements.stapqmea.StaPqmea.samplesPerWindow" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.dgs.devices.measurements.stapqmea.StaPqmea.samplingFreq">
+<span class="sig-name descname"><span class="pre">samplingFreq</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">float</span></span><a class="headerlink" href="#VeraGridEngine.IO.dgs.devices.measurements.stapqmea.StaPqmea.samplingFreq" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.dgs.devices.measurements.stapqmea.StaPqmea.windowLength">
+<span class="sig-name descname"><span class="pre">windowLength</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">float</span></span><a class="headerlink" href="#VeraGridEngine.IO.dgs.devices.measurements.stapqmea.StaPqmea.windowLength" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+</dd></dl>
+
+</section>
+<section id="module-VeraGridEngine.IO.dgs.devices.measurements.stavmea">
+<span id="veragridengine-io-dgs-devices-measurements-stavmea-module"></span><h2>VeraGridEngine.IO.dgs.devices.measurements.stavmea module<a class="headerlink" href="#module-VeraGridEngine.IO.dgs.devices.measurements.stavmea" title="Link to this heading"></a></h2>
+<dl class="py class">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.dgs.devices.measurements.stavmea.StaVmea">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">VeraGridEngine.IO.dgs.devices.measurements.stavmea.</span></span><span class="sig-name descname"><span class="pre">StaVmea</span></span><a class="reference internal" href="../../../_modules/VeraGridEngine/IO/dgs/devices/measurements/stavmea.html#StaVmea"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#VeraGridEngine.IO.dgs.devices.measurements.stavmea.StaVmea" title="Link to this definition"></a></dt>
+<dd><p>Bases: <a class="reference internal" href="VeraGridEngine.IO.dgs.devices.base.html#VeraGridEngine.IO.dgs.devices.base.dgselement.DGSElement" title="VeraGridEngine.IO.dgs.devices.base.dgselement.DGSElement"><code class="xref py py-class docutils literal notranslate"><span class="pre">DGSElement</span></code></a></p>
+<p>Represent one native voltage-measurement object.</p>
+<p>The row remains a signal source owned by its DGS composite. It is not
+materialized as a second network device.</p>
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.dgs.devices.measurements.stavmea.StaVmea.Gfll">
+<span class="sig-name descname"><span class="pre">Gfll</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">float</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><a class="headerlink" href="#VeraGridEngine.IO.dgs.devices.measurements.stavmea.StaVmea.Gfll" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.dgs.devices.measurements.stavmea.StaVmea.ID">
+<span class="sig-name descname"><span class="pre">ID</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">str</span></span><a class="headerlink" href="#VeraGridEngine.IO.dgs.devices.measurements.stavmea.StaVmea.ID" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.dgs.devices.measurements.stavmea.StaVmea.Ksogi">
+<span class="sig-name descname"><span class="pre">Ksogi</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">float</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><a class="headerlink" href="#VeraGridEngine.IO.dgs.devices.measurements.stavmea.StaVmea.Ksogi" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.dgs.devices.measurements.stavmea.StaVmea.OP">
+<span class="sig-name descname"><span class="pre">OP</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">str</span></span><a class="headerlink" href="#VeraGridEngine.IO.dgs.devices.measurements.stavmea.StaVmea.OP" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.dgs.devices.measurements.stavmea.StaVmea.Unom">
+<span class="sig-name descname"><span class="pre">Unom</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">float</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><a class="headerlink" href="#VeraGridEngine.IO.dgs.devices.measurements.stavmea.StaVmea.Unom" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.dgs.devices.measurements.stavmea.StaVmea.chr_name">
+<span class="sig-name descname"><span class="pre">chr_name</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">str</span></span><a class="headerlink" href="#VeraGridEngine.IO.dgs.devices.measurements.stavmea.StaVmea.chr_name" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.dgs.devices.measurements.stavmea.StaVmea.clockPeriod">
+<span class="sig-name descname"><span class="pre">clockPeriod</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">float</span></span><a class="headerlink" href="#VeraGridEngine.IO.dgs.devices.measurements.stavmea.StaVmea.clockPeriod" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.dgs.devices.measurements.stavmea.StaVmea.dat_src">
+<span class="sig-name descname"><span class="pre">dat_src</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><a class="headerlink" href="#VeraGridEngine.IO.dgs.devices.measurements.stavmea.StaVmea.dat_src" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.dgs.devices.measurements.stavmea.StaVmea.element_type">
+<span class="sig-name descname"><span class="pre">element_type</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">str</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">'StaVmea'</span></span><a class="headerlink" href="#VeraGridEngine.IO.dgs.devices.measurements.stavmea.StaVmea.element_type" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.dgs.devices.measurements.stavmea.StaVmea.fold_id">
+<span class="sig-name descname"><span class="pre">fold_id</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">str</span></span><a class="headerlink" href="#VeraGridEngine.IO.dgs.devices.measurements.stavmea.StaVmea.fold_id" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.dgs.devices.measurements.stavmea.StaVmea.for_name">
+<span class="sig-name descname"><span class="pre">for_name</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><a class="headerlink" href="#VeraGridEngine.IO.dgs.devices.measurements.stavmea.StaVmea.for_name" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.dgs.devices.measurements.stavmea.StaVmea.freqOutput">
+<span class="sig-name descname"><span class="pre">freqOutput</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">int</span></span><a class="headerlink" href="#VeraGridEngine.IO.dgs.devices.measurements.stavmea.StaVmea.freqOutput" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.dgs.devices.measurements.stavmea.StaVmea.gnrl_modby">
+<span class="sig-name descname"><span class="pre">gnrl_modby</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><a class="headerlink" href="#VeraGridEngine.IO.dgs.devices.measurements.stavmea.StaVmea.gnrl_modby" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.dgs.devices.measurements.stavmea.StaVmea.gnrl_modif">
+<span class="sig-name descname"><span class="pre">gnrl_modif</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">int</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><a class="headerlink" href="#VeraGridEngine.IO.dgs.devices.measurements.stavmea.StaVmea.gnrl_modif" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.dgs.devices.measurements.stavmea.StaVmea.iAstabint">
+<span class="sig-name descname"><span class="pre">iAstabint</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">int</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><a class="headerlink" href="#VeraGridEngine.IO.dgs.devices.measurements.stavmea.StaVmea.iAstabint" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.dgs.devices.measurements.stavmea.StaVmea.iDeltaU">
+<span class="sig-name descname"><span class="pre">iDeltaU</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">int</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><a class="headerlink" href="#VeraGridEngine.IO.dgs.devices.measurements.stavmea.StaVmea.iDeltaU" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.dgs.devices.measurements.stavmea.StaVmea.iFreq">
+<span class="sig-name descname"><span class="pre">iFreq</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">int</span></span><a class="headerlink" href="#VeraGridEngine.IO.dgs.devices.measurements.stavmea.StaVmea.iFreq" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.dgs.devices.measurements.stavmea.StaVmea.iOutput">
+<span class="sig-name descname"><span class="pre">iOutput</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">int</span></span><a class="headerlink" href="#VeraGridEngine.IO.dgs.devices.measurements.stavmea.StaVmea.iOutput" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.dgs.devices.measurements.stavmea.StaVmea.iSchemeStatus">
+<span class="sig-name descname"><span class="pre">iSchemeStatus</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">int</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><a class="headerlink" href="#VeraGridEngine.IO.dgs.devices.measurements.stavmea.StaVmea.iSchemeStatus" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.dgs.devices.measurements.stavmea.StaVmea.iUdcOutput">
+<span class="sig-name descname"><span class="pre">iUdcOutput</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">int</span></span><a class="headerlink" href="#VeraGridEngine.IO.dgs.devices.measurements.stavmea.StaVmea.iUdcOutput" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.dgs.devices.measurements.stavmea.StaVmea.iValues">
+<span class="sig-name descname"><span class="pre">iValues</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">int</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><a class="headerlink" href="#VeraGridEngine.IO.dgs.devices.measurements.stavmea.StaVmea.iValues" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.dgs.devices.measurements.stavmea.StaVmea.i_interOutput">
+<span class="sig-name descname"><span class="pre">i_interOutput</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">int</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><a class="headerlink" href="#VeraGridEngine.IO.dgs.devices.measurements.stavmea.StaVmea.i_interOutput" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.dgs.devices.measurements.stavmea.StaVmea.i_mode">
+<span class="sig-name descname"><span class="pre">i_mode</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">int</span></span><a class="headerlink" href="#VeraGridEngine.IO.dgs.devices.measurements.stavmea.StaVmea.i_mode" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.dgs.devices.measurements.stavmea.StaVmea.indexed_aggregate_names">
+<span class="sig-name descname"><span class="pre">indexed_aggregate_names</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference internal" href="VeraGridEngine.IO.dgs.devices.commands.html#VeraGridEngine.IO.dgs.devices.commands.comcntreport.ComCntreport.set" title="VeraGridEngine.IO.dgs.devices.commands.comcntreport.ComCntreport.set"><span class="pre">set</span></a><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">]</span></span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">{}</span></span><a class="headerlink" href="#VeraGridEngine.IO.dgs.devices.measurements.stavmea.StaVmea.indexed_aggregate_names" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.dgs.devices.measurements.stavmea.StaVmea.it2p">
+<span class="sig-name descname"><span class="pre">it2p</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">int</span></span><a class="headerlink" href="#VeraGridEngine.IO.dgs.devices.measurements.stavmea.StaVmea.it2p" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.dgs.devices.measurements.stavmea.StaVmea.it2p2">
+<span class="sig-name descname"><span class="pre">it2p2</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">int</span></span><a class="headerlink" href="#VeraGridEngine.IO.dgs.devices.measurements.stavmea.StaVmea.it2p2" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.dgs.devices.measurements.stavmea.StaVmea.loc_name">
+<span class="sig-name descname"><span class="pre">loc_name</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">str</span></span><a class="headerlink" href="#VeraGridEngine.IO.dgs.devices.measurements.stavmea.StaVmea.loc_name" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.dgs.devices.measurements.stavmea.StaVmea.meatech">
+<span class="sig-name descname"><span class="pre">meatech</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">int</span></span><a class="headerlink" href="#VeraGridEngine.IO.dgs.devices.measurements.stavmea.StaVmea.meatech" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.dgs.devices.measurements.stavmea.StaVmea.nominalFreq">
+<span class="sig-name descname"><span class="pre">nominalFreq</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">float</span></span><a class="headerlink" href="#VeraGridEngine.IO.dgs.devices.measurements.stavmea.StaVmea.nominalFreq" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.dgs.devices.measurements.stavmea.StaVmea.nphase">
+<span class="sig-name descname"><span class="pre">nphase</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">int</span></span><a class="headerlink" href="#VeraGridEngine.IO.dgs.devices.measurements.stavmea.StaVmea.nphase" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.dgs.devices.measurements.stavmea.StaVmea.outserv">
+<span class="sig-name descname"><span class="pre">outserv</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">int</span></span><a class="headerlink" href="#VeraGridEngine.IO.dgs.devices.measurements.stavmea.StaVmea.outserv" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.dgs.devices.measurements.stavmea.StaVmea.pbusbar">
+<span class="sig-name descname"><span class="pre">pbusbar</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">str</span></span><a class="headerlink" href="#VeraGridEngine.IO.dgs.devices.measurements.stavmea.StaVmea.pbusbar" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.dgs.devices.measurements.stavmea.StaVmea.pbusbar2">
+<span class="sig-name descname"><span class="pre">pbusbar2</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">str</span></span><a class="headerlink" href="#VeraGridEngine.IO.dgs.devices.measurements.stavmea.StaVmea.pbusbar2" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.dgs.devices.measurements.stavmea.StaVmea.properties">
+<span class="sig-name descname"><span class="pre">properties</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">Dict</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><a class="reference internal" href="VeraGridEngine.IO.dgs.devices.base.html#VeraGridEngine.IO.dgs.devices.base.dgsproperty.DgsProperty" title="VeraGridEngine.IO.dgs.devices.base.dgsproperty.DgsProperty"><span class="pre">DgsProperty</span></a><span class="p"><span class="pre">]</span></span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">{'FID':</span> <span class="pre">&lt;VeraGridEngine.IO.dgs.devices.base.dgsproperty.DgsProperty</span> <span class="pre">object&gt;,</span> <span class="pre">'Gfll':</span> <span class="pre">&lt;VeraGridEngine.IO.dgs.devices.base.dgsexactoptionalproperty.DgsExactOptionalProperty</span> <span class="pre">object&gt;,</span> <span class="pre">'Ksogi':</span> <span class="pre">&lt;VeraGridEngine.IO.dgs.devices.base.dgsexactoptionalproperty.DgsExactOptionalProperty</span> <span class="pre">object&gt;,</span> <span class="pre">'OP':</span> <span class="pre">&lt;VeraGridEngine.IO.dgs.devices.base.dgsproperty.DgsProperty</span> <span class="pre">object&gt;,</span> <span class="pre">'Unom':</span> <span class="pre">&lt;VeraGridEngine.IO.dgs.devices.base.dgsexactoptionalproperty.DgsExactOptionalProperty</span> <span class="pre">object&gt;,</span> <span class="pre">'chr_name':</span> <span class="pre">&lt;VeraGridEngine.IO.dgs.devices.base.dgsproperty.DgsProperty</span> <span class="pre">object&gt;,</span> <span class="pre">'clockPeriod':</span> <span class="pre">&lt;VeraGridEngine.IO.dgs.devices.base.dgsproperty.DgsProperty</span> <span class="pre">object&gt;,</span> <span class="pre">'dat_src':</span> <span class="pre">&lt;VeraGridEngine.IO.dgs.devices.base.dgsexactoptionalproperty.DgsExactOptionalProperty</span> <span class="pre">object&gt;,</span> <span class="pre">'fold_id':</span> <span class="pre">&lt;VeraGridEngine.IO.dgs.devices.base.dgsproperty.DgsProperty</span> <span class="pre">object&gt;,</span> <span class="pre">'for_name':</span> <span class="pre">&lt;VeraGridEngine.IO.dgs.devices.base.dgsexactoptionalproperty.DgsExactOptionalProperty</span> <span class="pre">object&gt;,</span> <span class="pre">'freqOutput':</span> <span class="pre">&lt;VeraGridEngine.IO.dgs.devices.base.dgsproperty.DgsProperty</span> <span class="pre">object&gt;,</span> <span class="pre">'gnrl_modby':</span> <span class="pre">&lt;VeraGridEngine.IO.dgs.devices.base.dgsexactoptionalproperty.DgsExactOptionalProperty</span> <span class="pre">object&gt;,</span> <span class="pre">'gnrl_modif':</span> <span class="pre">&lt;VeraGridEngine.IO.dgs.devices.base.dgsexactoptionalproperty.DgsExactOptionalProperty</span> <span class="pre">object&gt;,</span> <span class="pre">'iAstabint':</span> <span class="pre">&lt;VeraGridEngine.IO.dgs.devices.base.dgsexactoptionalproperty.DgsExactOptionalProperty</span> <span class="pre">object&gt;,</span> <span class="pre">'iDeltaU':</span> <span class="pre">&lt;VeraGridEngine.IO.dgs.devices.base.dgsexactoptionalproperty.DgsExactOptionalProperty</span> <span class="pre">object&gt;,</span> <span class="pre">'iFreq':</span> <span class="pre">&lt;VeraGridEngine.IO.dgs.devices.base.dgsproperty.DgsProperty</span> <span class="pre">object&gt;,</span> <span class="pre">'iOutput':</span> <span class="pre">&lt;VeraGridEngine.IO.dgs.devices.base.dgsproperty.DgsProperty</span> <span class="pre">object&gt;,</span> <span class="pre">'iSchemeStatus':</span> <span class="pre">&lt;VeraGridEngine.IO.dgs.devices.base.dgsexactoptionalproperty.DgsExactOptionalProperty</span> <span class="pre">object&gt;,</span> <span class="pre">'iUdcOutput':</span> <span class="pre">&lt;VeraGridEngine.IO.dgs.devices.base.dgsproperty.DgsProperty</span> <span class="pre">object&gt;,</span> <span class="pre">'iValues':</span> <span class="pre">&lt;VeraGridEngine.IO.dgs.devices.base.dgsexactoptionalproperty.DgsExactOptionalProperty</span> <span class="pre">object&gt;,</span> <span class="pre">'i_interOutput':</span> <span class="pre">&lt;VeraGridEngine.IO.dgs.devices.base.dgsexactoptionalproperty.DgsExactOptionalProperty</span> <span class="pre">object&gt;,</span> <span class="pre">'i_mode':</span> <span class="pre">&lt;VeraGridEngine.IO.dgs.devices.base.dgsproperty.DgsProperty</span> <span class="pre">object&gt;,</span> <span class="pre">'it2p':</span> <span class="pre">&lt;VeraGridEngine.IO.dgs.devices.base.dgsproperty.DgsProperty</span> <span class="pre">object&gt;,</span> <span class="pre">'it2p2':</span> <span class="pre">&lt;VeraGridEngine.IO.dgs.devices.base.dgsproperty.DgsProperty</span> <span class="pre">object&gt;,</span> <span class="pre">'loc_name':</span> <span class="pre">&lt;VeraGridEngine.IO.dgs.devices.base.dgsproperty.DgsProperty</span> <span class="pre">object&gt;,</span> <span class="pre">'meatech':</span> <span class="pre">&lt;VeraGridEngine.IO.dgs.devices.base.dgsproperty.DgsProperty</span> <span class="pre">object&gt;,</span> <span class="pre">'nominalFreq':</span> <span class="pre">&lt;VeraGridEngine.IO.dgs.devices.base.dgsproperty.DgsProperty</span> <span class="pre">object&gt;,</span> <span class="pre">'nphase':</span> <span class="pre">&lt;VeraGridEngine.IO.dgs.devices.base.dgsproperty.DgsProperty</span> <span class="pre">object&gt;,</span> <span class="pre">'outserv':</span> <span class="pre">&lt;VeraGridEngine.IO.dgs.devices.base.dgsproperty.DgsProperty</span> <span class="pre">object&gt;,</span> <span class="pre">'pbusbar':</span> <span class="pre">&lt;VeraGridEngine.IO.dgs.devices.base.dgsproperty.DgsProperty</span> <span class="pre">object&gt;,</span> <span class="pre">'pbusbar2':</span> <span class="pre">&lt;VeraGridEngine.IO.dgs.devices.base.dgsproperty.DgsProperty</span> <span class="pre">object&gt;,</span> <span class="pre">'rateLim':</span> <span class="pre">&lt;VeraGridEngine.IO.dgs.devices.base.dgsproperty.DgsProperty</span> <span class="pre">object&gt;,</span> <span class="pre">'root_id':</span> <span class="pre">&lt;VeraGridEngine.IO.dgs.devices.base.dgsproperty.DgsProperty</span> <span class="pre">object&gt;,</span> <span class="pre">'samplesForUpdate':</span> <span class="pre">&lt;VeraGridEngine.IO.dgs.devices.base.dgsexactoptionalproperty.DgsExactOptionalProperty</span> <span class="pre">object&gt;,</span> <span class="pre">'samplesPerPeriod':</span> <span class="pre">&lt;VeraGridEngine.IO.dgs.devices.base.dgsproperty.DgsProperty</span> <span class="pre">object&gt;,</span> <span class="pre">'samplesPerWindow':</span> <span class="pre">&lt;VeraGridEngine.IO.dgs.devices.base.dgsproperty.DgsProperty</span> <span class="pre">object&gt;,</span> <span class="pre">'samplingFreq':</span> <span class="pre">&lt;VeraGridEngine.IO.dgs.devices.base.dgsproperty.DgsProperty</span> <span class="pre">object&gt;,</span> <span class="pre">'windowLength':</span> <span class="pre">&lt;VeraGridEngine.IO.dgs.devices.base.dgsproperty.DgsProperty</span> <span class="pre">object&gt;}</span></span><a class="headerlink" href="#VeraGridEngine.IO.dgs.devices.measurements.stavmea.StaVmea.properties" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.dgs.devices.measurements.stavmea.StaVmea.properties_list">
+<span class="sig-name descname"><span class="pre">properties_list</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">List</span><span class="p"><span class="pre">[</span></span><a class="reference internal" href="VeraGridEngine.IO.dgs.devices.base.html#VeraGridEngine.IO.dgs.devices.base.dgsproperty.DgsProperty" title="VeraGridEngine.IO.dgs.devices.base.dgsproperty.DgsProperty"><span class="pre">DgsProperty</span></a><span class="p"><span class="pre">]</span></span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">[&lt;VeraGridEngine.IO.dgs.devices.base.dgsproperty.DgsProperty</span> <span class="pre">object&gt;,</span> <span class="pre">&lt;VeraGridEngine.IO.dgs.devices.base.dgsproperty.DgsProperty</span> <span class="pre">object&gt;,</span> <span class="pre">&lt;VeraGridEngine.IO.dgs.devices.base.dgsproperty.DgsProperty</span> <span class="pre">object&gt;,</span> <span class="pre">&lt;VeraGridEngine.IO.dgs.devices.base.dgsproperty.DgsProperty</span> <span class="pre">object&gt;,</span> <span class="pre">&lt;VeraGridEngine.IO.dgs.devices.base.dgsproperty.DgsProperty</span> <span class="pre">object&gt;,</span> <span class="pre">&lt;VeraGridEngine.IO.dgs.devices.base.dgsproperty.DgsProperty</span> <span class="pre">object&gt;,</span> <span class="pre">&lt;VeraGridEngine.IO.dgs.devices.base.dgsproperty.DgsProperty</span> <span class="pre">object&gt;,</span> <span class="pre">&lt;VeraGridEngine.IO.dgs.devices.base.dgsproperty.DgsProperty</span> <span class="pre">object&gt;,</span> <span class="pre">&lt;VeraGridEngine.IO.dgs.devices.base.dgsproperty.DgsProperty</span> <span class="pre">object&gt;,</span> <span class="pre">&lt;VeraGridEngine.IO.dgs.devices.base.dgsproperty.DgsProperty</span> <span class="pre">object&gt;,</span> <span class="pre">&lt;VeraGridEngine.IO.dgs.devices.base.dgsproperty.DgsProperty</span> <span class="pre">object&gt;,</span> <span class="pre">&lt;VeraGridEngine.IO.dgs.devices.base.dgsproperty.DgsProperty</span> <span class="pre">object&gt;,</span> <span class="pre">&lt;VeraGridEngine.IO.dgs.devices.base.dgsproperty.DgsProperty</span> <span class="pre">object&gt;,</span> <span class="pre">&lt;VeraGridEngine.IO.dgs.devices.base.dgsproperty.DgsProperty</span> <span class="pre">object&gt;,</span> <span class="pre">&lt;VeraGridEngine.IO.dgs.devices.base.dgsproperty.DgsProperty</span> <span class="pre">object&gt;,</span> <span class="pre">&lt;VeraGridEngine.IO.dgs.devices.base.dgsproperty.DgsProperty</span> <span class="pre">object&gt;,</span> <span class="pre">&lt;VeraGridEngine.IO.dgs.devices.base.dgsproperty.DgsProperty</span> <span class="pre">object&gt;,</span> <span class="pre">&lt;VeraGridEngine.IO.dgs.devices.base.dgsproperty.DgsProperty</span> <span class="pre">object&gt;,</span> <span class="pre">&lt;VeraGridEngine.IO.dgs.devices.base.dgsproperty.DgsProperty</span> <span class="pre">object&gt;,</span> <span class="pre">&lt;VeraGridEngine.IO.dgs.devices.base.dgsproperty.DgsProperty</span> <span class="pre">object&gt;,</span> <span class="pre">&lt;VeraGridEngine.IO.dgs.devices.base.dgsproperty.DgsProperty</span> <span class="pre">object&gt;,</span> <span class="pre">&lt;VeraGridEngine.IO.dgs.devices.base.dgsproperty.DgsProperty</span> <span class="pre">object&gt;,</span> <span class="pre">&lt;VeraGridEngine.IO.dgs.devices.base.dgsproperty.DgsProperty</span> <span class="pre">object&gt;,</span> <span class="pre">&lt;VeraGridEngine.IO.dgs.devices.base.dgsproperty.DgsProperty</span> <span class="pre">object&gt;,</span> <span class="pre">&lt;VeraGridEngine.IO.dgs.devices.base.dgsproperty.DgsProperty</span> <span class="pre">object&gt;,</span> <span class="pre">&lt;VeraGridEngine.IO.dgs.devices.base.dgsexactoptionalproperty.DgsExactOptionalProperty</span> <span class="pre">object&gt;,</span> <span class="pre">&lt;VeraGridEngine.IO.dgs.devices.base.dgsexactoptionalproperty.DgsExactOptionalProperty</span> <span class="pre">object&gt;,</span> <span class="pre">&lt;VeraGridEngine.IO.dgs.devices.base.dgsexactoptionalproperty.DgsExactOptionalProperty</span> <span class="pre">object&gt;,</span> <span class="pre">&lt;VeraGridEngine.IO.dgs.devices.base.dgsexactoptionalproperty.DgsExactOptionalProperty</span> <span class="pre">object&gt;,</span> <span class="pre">&lt;VeraGridEngine.IO.dgs.devices.base.dgsexactoptionalproperty.DgsExactOptionalProperty</span> <span class="pre">object&gt;,</span> <span class="pre">&lt;VeraGridEngine.IO.dgs.devices.base.dgsexactoptionalproperty.DgsExactOptionalProperty</span> <span class="pre">object&gt;,</span> <span class="pre">&lt;VeraGridEngine.IO.dgs.devices.base.dgsexactoptionalproperty.DgsExactOptionalProperty</span> <span class="pre">object&gt;,</span> <span class="pre">&lt;VeraGridEngine.IO.dgs.devices.base.dgsexactoptionalproperty.DgsExactOptionalProperty</span> <span class="pre">object&gt;,</span> <span class="pre">&lt;VeraGridEngine.IO.dgs.devices.base.dgsexactoptionalproperty.DgsExactOptionalProperty</span> <span class="pre">object&gt;,</span> <span class="pre">&lt;VeraGridEngine.IO.dgs.devices.base.dgsexactoptionalproperty.DgsExactOptionalProperty</span> <span class="pre">object&gt;,</span> <span class="pre">&lt;VeraGridEngine.IO.dgs.devices.base.dgsexactoptionalproperty.DgsExactOptionalProperty</span> <span class="pre">object&gt;,</span> <span class="pre">&lt;VeraGridEngine.IO.dgs.devices.base.dgsexactoptionalproperty.DgsExactOptionalProperty</span> <span class="pre">object&gt;,</span> <span class="pre">&lt;VeraGridEngine.IO.dgs.devices.base.dgsexactoptionalproperty.DgsExactOptionalProperty</span> <span class="pre">object&gt;]</span></span><a class="headerlink" href="#VeraGridEngine.IO.dgs.devices.measurements.stavmea.StaVmea.properties_list" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.dgs.devices.measurements.stavmea.StaVmea.rateLim">
+<span class="sig-name descname"><span class="pre">rateLim</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">float</span></span><a class="headerlink" href="#VeraGridEngine.IO.dgs.devices.measurements.stavmea.StaVmea.rateLim" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.dgs.devices.measurements.stavmea.StaVmea.root_id">
+<span class="sig-name descname"><span class="pre">root_id</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><a class="headerlink" href="#VeraGridEngine.IO.dgs.devices.measurements.stavmea.StaVmea.root_id" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.dgs.devices.measurements.stavmea.StaVmea.samplesForUpdate">
+<span class="sig-name descname"><span class="pre">samplesForUpdate</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">int</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><a class="headerlink" href="#VeraGridEngine.IO.dgs.devices.measurements.stavmea.StaVmea.samplesForUpdate" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.dgs.devices.measurements.stavmea.StaVmea.samplesPerPeriod">
+<span class="sig-name descname"><span class="pre">samplesPerPeriod</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">int</span></span><a class="headerlink" href="#VeraGridEngine.IO.dgs.devices.measurements.stavmea.StaVmea.samplesPerPeriod" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.dgs.devices.measurements.stavmea.StaVmea.samplesPerWindow">
+<span class="sig-name descname"><span class="pre">samplesPerWindow</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">int</span></span><a class="headerlink" href="#VeraGridEngine.IO.dgs.devices.measurements.stavmea.StaVmea.samplesPerWindow" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.dgs.devices.measurements.stavmea.StaVmea.samplingFreq">
+<span class="sig-name descname"><span class="pre">samplingFreq</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">float</span></span><a class="headerlink" href="#VeraGridEngine.IO.dgs.devices.measurements.stavmea.StaVmea.samplingFreq" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.dgs.devices.measurements.stavmea.StaVmea.windowLength">
+<span class="sig-name descname"><span class="pre">windowLength</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">float</span></span><a class="headerlink" href="#VeraGridEngine.IO.dgs.devices.measurements.stavmea.StaVmea.windowLength" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+</dd></dl>
+
+</section>
+<section id="module-VeraGridEngine.IO.dgs.devices.measurements.stavt">
+<span id="veragridengine-io-dgs-devices-measurements-stavt-module"></span><h2>VeraGridEngine.IO.dgs.devices.measurements.stavt module<a class="headerlink" href="#module-VeraGridEngine.IO.dgs.devices.measurements.stavt" title="Link to this heading"></a></h2>
+<dl class="py class">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.dgs.devices.measurements.stavt.StaVt">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">VeraGridEngine.IO.dgs.devices.measurements.stavt.</span></span><span class="sig-name descname"><span class="pre">StaVt</span></span><a class="reference internal" href="../../../_modules/VeraGridEngine/IO/dgs/devices/measurements/stavt.html#StaVt"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#VeraGridEngine.IO.dgs.devices.measurements.stavt.StaVt" title="Link to this definition"></a></dt>
+<dd><p>Bases: <a class="reference internal" href="VeraGridEngine.IO.dgs.devices.base.html#VeraGridEngine.IO.dgs.devices.base.dgselement.DGSElement" title="VeraGridEngine.IO.dgs.devices.base.dgselement.DGSElement"><code class="xref py py-class docutils literal notranslate"><span class="pre">DGSElement</span></code></a></p>
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.dgs.devices.measurements.stavt.StaVt.Ccomp">
+<span class="sig-name descname"><span class="pre">Ccomp</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">float</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><a class="headerlink" href="#VeraGridEngine.IO.dgs.devices.measurements.stavt.StaVt.Ccomp" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.dgs.devices.measurements.stavt.StaVt.Ct">
+<span class="sig-name descname"><span class="pre">Ct</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">float</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><a class="headerlink" href="#VeraGridEngine.IO.dgs.devices.measurements.stavt.StaVt.Ct" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.dgs.devices.measurements.stavt.StaVt.ID">
+<span class="sig-name descname"><span class="pre">ID</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">str</span></span><a class="headerlink" href="#VeraGridEngine.IO.dgs.devices.measurements.stavt.StaVt.ID" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.dgs.devices.measurements.stavt.StaVt.Lb">
+<span class="sig-name descname"><span class="pre">Lb</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">float</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><a class="headerlink" href="#VeraGridEngine.IO.dgs.devices.measurements.stavt.StaVt.Lb" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.dgs.devices.measurements.stavt.StaVt.OP">
+<span class="sig-name descname"><span class="pre">OP</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">str</span></span><a class="headerlink" href="#VeraGridEngine.IO.dgs.devices.measurements.stavt.StaVt.OP" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.dgs.devices.measurements.stavt.StaVt.Rb">
+<span class="sig-name descname"><span class="pre">Rb</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">float</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><a class="headerlink" href="#VeraGridEngine.IO.dgs.devices.measurements.stavt.StaVt.Rb" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.dgs.devices.measurements.stavt.StaVt.appr_modby">
+<span class="sig-name descname"><span class="pre">appr_modby</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><a class="headerlink" href="#VeraGridEngine.IO.dgs.devices.measurements.stavt.StaVt.appr_modby" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.dgs.devices.measurements.stavt.StaVt.appr_modif">
+<span class="sig-name descname"><span class="pre">appr_modif</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">int</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><a class="headerlink" href="#VeraGridEngine.IO.dgs.devices.measurements.stavt.StaVt.appr_modif" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.dgs.devices.measurements.stavt.StaVt.appr_status">
+<span class="sig-name descname"><span class="pre">appr_status</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">int</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><a class="headerlink" href="#VeraGridEngine.IO.dgs.devices.measurements.stavt.StaVt.appr_status" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.dgs.devices.measurements.stavt.StaVt.chr_name">
+<span class="sig-name descname"><span class="pre">chr_name</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">str</span></span><a class="headerlink" href="#VeraGridEngine.IO.dgs.devices.measurements.stavt.StaVt.chr_name" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.dgs.devices.measurements.stavt.StaVt.commissionDate">
+<span class="sig-name descname"><span class="pre">commissionDate</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><a class="headerlink" href="#VeraGridEngine.IO.dgs.devices.measurements.stavt.StaVt.commissionDate" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.dgs.devices.measurements.stavt.StaVt.constr">
+<span class="sig-name descname"><span class="pre">constr</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">int</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><a class="headerlink" href="#VeraGridEngine.IO.dgs.devices.measurements.stavt.StaVt.constr" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.dgs.devices.measurements.stavt.StaVt.dat_src">
+<span class="sig-name descname"><span class="pre">dat_src</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><a class="headerlink" href="#VeraGridEngine.IO.dgs.devices.measurements.stavt.StaVt.dat_src" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.dgs.devices.measurements.stavt.StaVt.detailed">
+<span class="sig-name descname"><span class="pre">detailed</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">int</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><a class="headerlink" href="#VeraGridEngine.IO.dgs.devices.measurements.stavt.StaVt.detailed" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.dgs.devices.measurements.stavt.StaVt.doc_id">
+<span class="sig-name descname"><span class="pre">doc_id</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><a class="headerlink" href="#VeraGridEngine.IO.dgs.devices.measurements.stavt.StaVt.doc_id" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.dgs.devices.measurements.stavt.StaVt.element_type">
+<span class="sig-name descname"><span class="pre">element_type</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">str</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">'StaVt'</span></span><a class="headerlink" href="#VeraGridEngine.IO.dgs.devices.measurements.stavt.StaVt.element_type" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.dgs.devices.measurements.stavt.StaVt.fold_id">
+<span class="sig-name descname"><span class="pre">fold_id</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">str</span></span><a class="headerlink" href="#VeraGridEngine.IO.dgs.devices.measurements.stavt.StaVt.fold_id" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.dgs.devices.measurements.stavt.StaVt.for_name">
+<span class="sig-name descname"><span class="pre">for_name</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><a class="headerlink" href="#VeraGridEngine.IO.dgs.devices.measurements.stavt.StaVt.for_name" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.dgs.devices.measurements.stavt.StaVt.gnrl_modby">
+<span class="sig-name descname"><span class="pre">gnrl_modby</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><a class="headerlink" href="#VeraGridEngine.IO.dgs.devices.measurements.stavt.StaVt.gnrl_modby" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.dgs.devices.measurements.stavt.StaVt.gnrl_modif">
+<span class="sig-name descname"><span class="pre">gnrl_modif</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">int</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><a class="headerlink" href="#VeraGridEngine.IO.dgs.devices.measurements.stavt.StaVt.gnrl_modif" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.dgs.devices.measurements.stavt.StaVt.iSchemeStatus">
+<span class="sig-name descname"><span class="pre">iSchemeStatus</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">int</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><a class="headerlink" href="#VeraGridEngine.IO.dgs.devices.measurements.stavt.StaVt.iSchemeStatus" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.dgs.devices.measurements.stavt.StaVt.indexed_aggregate_names">
+<span class="sig-name descname"><span class="pre">indexed_aggregate_names</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference internal" href="VeraGridEngine.IO.dgs.devices.commands.html#VeraGridEngine.IO.dgs.devices.commands.comcntreport.ComCntreport.set" title="VeraGridEngine.IO.dgs.devices.commands.comcntreport.ComCntreport.set"><span class="pre">set</span></a><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">]</span></span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">{}</span></span><a class="headerlink" href="#VeraGridEngine.IO.dgs.devices.measurements.stavt.StaVt.indexed_aggregate_names" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.dgs.devices.measurements.stavt.StaVt.iphase">
+<span class="sig-name descname"><span class="pre">iphase</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">int</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><a class="headerlink" href="#VeraGridEngine.IO.dgs.devices.measurements.stavt.StaVt.iphase" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.dgs.devices.measurements.stavt.StaVt.it2p1">
+<span class="sig-name descname"><span class="pre">it2p1</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">int</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><a class="headerlink" href="#VeraGridEngine.IO.dgs.devices.measurements.stavt.StaVt.it2p1" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.dgs.devices.measurements.stavt.StaVt.it2p2">
+<span class="sig-name descname"><span class="pre">it2p2</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">int</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><a class="headerlink" href="#VeraGridEngine.IO.dgs.devices.measurements.stavt.StaVt.it2p2" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.dgs.devices.measurements.stavt.StaVt.loc_name">
+<span class="sig-name descname"><span class="pre">loc_name</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">str</span></span><a class="headerlink" href="#VeraGridEngine.IO.dgs.devices.measurements.stavt.StaVt.loc_name" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.dgs.devices.measurements.stavt.StaVt.outserv">
+<span class="sig-name descname"><span class="pre">outserv</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">int</span></span><a class="headerlink" href="#VeraGridEngine.IO.dgs.devices.measurements.stavt.StaVt.outserv" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.dgs.devices.measurements.stavt.StaVt.pOperator">
+<span class="sig-name descname"><span class="pre">pOperator</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><a class="headerlink" href="#VeraGridEngine.IO.dgs.devices.measurements.stavt.StaVt.pOperator" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.dgs.devices.measurements.stavt.StaVt.pOwner">
+<span class="sig-name descname"><span class="pre">pOwner</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><a class="headerlink" href="#VeraGridEngine.IO.dgs.devices.measurements.stavt.StaVt.pOwner" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.dgs.devices.measurements.stavt.StaVt.pbusbar">
+<span class="sig-name descname"><span class="pre">pbusbar</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><a class="headerlink" href="#VeraGridEngine.IO.dgs.devices.measurements.stavt.StaVt.pbusbar" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.dgs.devices.measurements.stavt.StaVt.properties">
+<span class="sig-name descname"><span class="pre">properties</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">Dict</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><a class="reference internal" href="VeraGridEngine.IO.dgs.devices.base.html#VeraGridEngine.IO.dgs.devices.base.dgsproperty.DgsProperty" title="VeraGridEngine.IO.dgs.devices.base.dgsproperty.DgsProperty"><span class="pre">DgsProperty</span></a><span class="p"><span class="pre">]</span></span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">{'Ccomp':</span> <span class="pre">&lt;VeraGridEngine.IO.dgs.devices.base.dgsexactoptionalproperty.DgsExactOptionalProperty</span> <span class="pre">object&gt;,</span> <span class="pre">'Ct':</span> <span class="pre">&lt;VeraGridEngine.IO.dgs.devices.base.dgsexactoptionalproperty.DgsExactOptionalProperty</span> <span class="pre">object&gt;,</span> <span class="pre">'ID':</span> <span class="pre">&lt;VeraGridEngine.IO.dgs.devices.base.dgsproperty.DgsProperty</span> <span class="pre">object&gt;,</span> <span class="pre">'Lb':</span> <span class="pre">&lt;VeraGridEngine.IO.dgs.devices.base.dgsexactoptionalproperty.DgsExactOptionalProperty</span> <span class="pre">object&gt;,</span> <span class="pre">'OP':</span> <span class="pre">&lt;VeraGridEngine.IO.dgs.devices.base.dgsproperty.DgsProperty</span> <span class="pre">object&gt;,</span> <span class="pre">'Rb':</span> <span class="pre">&lt;VeraGridEngine.IO.dgs.devices.base.dgsexactoptionalproperty.DgsExactOptionalProperty</span> <span class="pre">object&gt;,</span> <span class="pre">'appr_modby':</span> <span class="pre">&lt;VeraGridEngine.IO.dgs.devices.base.dgsexactoptionalproperty.DgsExactOptionalProperty</span> <span class="pre">object&gt;,</span> <span class="pre">'appr_modif':</span> <span class="pre">&lt;VeraGridEngine.IO.dgs.devices.base.dgsexactoptionalproperty.DgsExactOptionalProperty</span> <span class="pre">object&gt;,</span> <span class="pre">'appr_status':</span> <span class="pre">&lt;VeraGridEngine.IO.dgs.devices.base.dgsexactoptionalproperty.DgsExactOptionalProperty</span> <span class="pre">object&gt;,</span> <span class="pre">'chr_name':</span> <span class="pre">&lt;VeraGridEngine.IO.dgs.devices.base.dgsproperty.DgsProperty</span> <span class="pre">object&gt;,</span> <span class="pre">'commissionDate':</span> <span class="pre">&lt;VeraGridEngine.IO.dgs.devices.base.dgsexactoptionalproperty.DgsExactOptionalProperty</span> <span class="pre">object&gt;,</span> <span class="pre">'constr':</span> <span class="pre">&lt;VeraGridEngine.IO.dgs.devices.base.dgsexactoptionalproperty.DgsExactOptionalProperty</span> <span class="pre">object&gt;,</span> <span class="pre">'dat_src':</span> <span class="pre">&lt;VeraGridEngine.IO.dgs.devices.base.dgsexactoptionalproperty.DgsExactOptionalProperty</span> <span class="pre">object&gt;,</span> <span class="pre">'detailed':</span> <span class="pre">&lt;VeraGridEngine.IO.dgs.devices.base.dgsexactoptionalproperty.DgsExactOptionalProperty</span> <span class="pre">object&gt;,</span> <span class="pre">'doc_id':</span> <span class="pre">&lt;VeraGridEngine.IO.dgs.devices.base.dgsproperty.DgsProperty</span> <span class="pre">object&gt;,</span> <span class="pre">'fold_id':</span> <span class="pre">&lt;VeraGridEngine.IO.dgs.devices.base.dgsproperty.DgsProperty</span> <span class="pre">object&gt;,</span> <span class="pre">'for_name':</span> <span class="pre">&lt;VeraGridEngine.IO.dgs.devices.base.dgsexactoptionalproperty.DgsExactOptionalProperty</span> <span class="pre">object&gt;,</span> <span class="pre">'gnrl_modby':</span> <span class="pre">&lt;VeraGridEngine.IO.dgs.devices.base.dgsexactoptionalproperty.DgsExactOptionalProperty</span> <span class="pre">object&gt;,</span> <span class="pre">'gnrl_modif':</span> <span class="pre">&lt;VeraGridEngine.IO.dgs.devices.base.dgsexactoptionalproperty.DgsExactOptionalProperty</span> <span class="pre">object&gt;,</span> <span class="pre">'iSchemeStatus':</span> <span class="pre">&lt;VeraGridEngine.IO.dgs.devices.base.dgsexactoptionalproperty.DgsExactOptionalProperty</span> <span class="pre">object&gt;,</span> <span class="pre">'iphase':</span> <span class="pre">&lt;VeraGridEngine.IO.dgs.devices.base.dgsexactoptionalproperty.DgsExactOptionalProperty</span> <span class="pre">object&gt;,</span> <span class="pre">'it2p1':</span> <span class="pre">&lt;VeraGridEngine.IO.dgs.devices.base.dgsexactoptionalproperty.DgsExactOptionalProperty</span> <span class="pre">object&gt;,</span> <span class="pre">'it2p2':</span> <span class="pre">&lt;VeraGridEngine.IO.dgs.devices.base.dgsexactoptionalproperty.DgsExactOptionalProperty</span> <span class="pre">object&gt;,</span> <span class="pre">'loc_name':</span> <span class="pre">&lt;VeraGridEngine.IO.dgs.devices.base.dgsproperty.DgsProperty</span> <span class="pre">object&gt;,</span> <span class="pre">'outserv':</span> <span class="pre">&lt;VeraGridEngine.IO.dgs.devices.base.dgsproperty.DgsProperty</span> <span class="pre">object&gt;,</span> <span class="pre">'pOperator':</span> <span class="pre">&lt;VeraGridEngine.IO.dgs.devices.base.dgsproperty.DgsProperty</span> <span class="pre">object&gt;,</span> <span class="pre">'pOwner':</span> <span class="pre">&lt;VeraGridEngine.IO.dgs.devices.base.dgsproperty.DgsProperty</span> <span class="pre">object&gt;,</span> <span class="pre">'pbusbar':</span> <span class="pre">&lt;VeraGridEngine.IO.dgs.devices.base.dgsproperty.DgsProperty</span> <span class="pre">object&gt;,</span> <span class="pre">'ptapset':</span> <span class="pre">&lt;VeraGridEngine.IO.dgs.devices.base.dgsproperty.DgsProperty</span> <span class="pre">object&gt;,</span> <span class="pre">'root_id':</span> <span class="pre">&lt;VeraGridEngine.IO.dgs.devices.base.dgsproperty.DgsProperty</span> <span class="pre">object&gt;,</span> <span class="pre">'sernum':</span> <span class="pre">&lt;VeraGridEngine.IO.dgs.devices.base.dgsexactoptionalproperty.DgsExactOptionalProperty</span> <span class="pre">object&gt;,</span> <span class="pre">'stapcon':</span> <span class="pre">&lt;VeraGridEngine.IO.dgs.devices.base.dgsexactoptionalproperty.DgsExactOptionalProperty</span> <span class="pre">object&gt;,</span> <span class="pre">'stapset':</span> <span class="pre">&lt;VeraGridEngine.IO.dgs.devices.base.dgsproperty.DgsProperty</span> <span class="pre">object&gt;,</span> <span class="pre">'staptyp':</span> <span class="pre">&lt;VeraGridEngine.IO.dgs.devices.base.dgsproperty.DgsProperty</span> <span class="pre">object&gt;,</span> <span class="pre">'typ_id':</span> <span class="pre">&lt;VeraGridEngine.IO.dgs.devices.base.dgsproperty.DgsProperty</span> <span class="pre">object&gt;}</span></span><a class="headerlink" href="#VeraGridEngine.IO.dgs.devices.measurements.stavt.StaVt.properties" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.dgs.devices.measurements.stavt.StaVt.properties_list">
+<span class="sig-name descname"><span class="pre">properties_list</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">List</span><span class="p"><span class="pre">[</span></span><a class="reference internal" href="VeraGridEngine.IO.dgs.devices.base.html#VeraGridEngine.IO.dgs.devices.base.dgsproperty.DgsProperty" title="VeraGridEngine.IO.dgs.devices.base.dgsproperty.DgsProperty"><span class="pre">DgsProperty</span></a><span class="p"><span class="pre">]</span></span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">[&lt;VeraGridEngine.IO.dgs.devices.base.dgsproperty.DgsProperty</span> <span class="pre">object&gt;,</span> <span class="pre">&lt;VeraGridEngine.IO.dgs.devices.base.dgsproperty.DgsProperty</span> <span class="pre">object&gt;,</span> <span class="pre">&lt;VeraGridEngine.IO.dgs.devices.base.dgsproperty.DgsProperty</span> <span class="pre">object&gt;,</span> <span class="pre">&lt;VeraGridEngine.IO.dgs.devices.base.dgsproperty.DgsProperty</span> <span class="pre">object&gt;,</span> <span class="pre">&lt;VeraGridEngine.IO.dgs.devices.base.dgsproperty.DgsProperty</span> <span class="pre">object&gt;,</span> <span class="pre">&lt;VeraGridEngine.IO.dgs.devices.base.dgsproperty.DgsProperty</span> <span class="pre">object&gt;,</span> <span class="pre">&lt;VeraGridEngine.IO.dgs.devices.base.dgsproperty.DgsProperty</span> <span class="pre">object&gt;,</span> <span class="pre">&lt;VeraGridEngine.IO.dgs.devices.base.dgsproperty.DgsProperty</span> <span class="pre">object&gt;,</span> <span class="pre">&lt;VeraGridEngine.IO.dgs.devices.base.dgsproperty.DgsProperty</span> <span class="pre">object&gt;,</span> <span class="pre">&lt;VeraGridEngine.IO.dgs.devices.base.dgsexactoptionalproperty.DgsExactOptionalProperty</span> <span class="pre">object&gt;,</span> <span class="pre">&lt;VeraGridEngine.IO.dgs.devices.base.dgsexactoptionalproperty.DgsExactOptionalProperty</span> <span class="pre">object&gt;,</span> <span class="pre">&lt;VeraGridEngine.IO.dgs.devices.base.dgsexactoptionalproperty.DgsExactOptionalProperty</span> <span class="pre">object&gt;,</span> <span class="pre">&lt;VeraGridEngine.IO.dgs.devices.base.dgsexactoptionalproperty.DgsExactOptionalProperty</span> <span class="pre">object&gt;,</span> <span class="pre">&lt;VeraGridEngine.IO.dgs.devices.base.dgsexactoptionalproperty.DgsExactOptionalProperty</span> <span class="pre">object&gt;,</span> <span class="pre">&lt;VeraGridEngine.IO.dgs.devices.base.dgsexactoptionalproperty.DgsExactOptionalProperty</span> <span class="pre">object&gt;,</span> <span class="pre">&lt;VeraGridEngine.IO.dgs.devices.base.dgsexactoptionalproperty.DgsExactOptionalProperty</span> <span class="pre">object&gt;,</span> <span class="pre">&lt;VeraGridEngine.IO.dgs.devices.base.dgsexactoptionalproperty.DgsExactOptionalProperty</span> <span class="pre">object&gt;,</span> <span class="pre">&lt;VeraGridEngine.IO.dgs.devices.base.dgsexactoptionalproperty.DgsExactOptionalProperty</span> <span class="pre">object&gt;,</span> <span class="pre">&lt;VeraGridEngine.IO.dgs.devices.base.dgsexactoptionalproperty.DgsExactOptionalProperty</span> <span class="pre">object&gt;,</span> <span class="pre">&lt;VeraGridEngine.IO.dgs.devices.base.dgsexactoptionalproperty.DgsExactOptionalProperty</span> <span class="pre">object&gt;,</span> <span class="pre">&lt;VeraGridEngine.IO.dgs.devices.base.dgsexactoptionalproperty.DgsExactOptionalProperty</span> <span class="pre">object&gt;,</span> <span class="pre">&lt;VeraGridEngine.IO.dgs.devices.base.dgsexactoptionalproperty.DgsExactOptionalProperty</span> <span class="pre">object&gt;,</span> <span class="pre">&lt;VeraGridEngine.IO.dgs.devices.base.dgsexactoptionalproperty.DgsExactOptionalProperty</span> <span class="pre">object&gt;,</span> <span class="pre">&lt;VeraGridEngine.IO.dgs.devices.base.dgsexactoptionalproperty.DgsExactOptionalProperty</span> <span class="pre">object&gt;,</span> <span class="pre">&lt;VeraGridEngine.IO.dgs.devices.base.dgsexactoptionalproperty.DgsExactOptionalProperty</span> <span class="pre">object&gt;,</span> <span class="pre">&lt;VeraGridEngine.IO.dgs.devices.base.dgsexactoptionalproperty.DgsExactOptionalProperty</span> <span class="pre">object&gt;,</span> <span class="pre">&lt;VeraGridEngine.IO.dgs.devices.base.dgsexactoptionalproperty.DgsExactOptionalProperty</span> <span class="pre">object&gt;,</span> <span class="pre">&lt;VeraGridEngine.IO.dgs.devices.base.dgsexactoptionalproperty.DgsExactOptionalProperty</span> <span class="pre">object&gt;,</span> <span class="pre">&lt;VeraGridEngine.IO.dgs.devices.base.dgsexactoptionalproperty.DgsExactOptionalProperty</span> <span class="pre">object&gt;,</span> <span class="pre">&lt;VeraGridEngine.IO.dgs.devices.base.dgsproperty.DgsProperty</span> <span class="pre">object&gt;,</span> <span class="pre">&lt;VeraGridEngine.IO.dgs.devices.base.dgsproperty.DgsProperty</span> <span class="pre">object&gt;,</span> <span class="pre">&lt;VeraGridEngine.IO.dgs.devices.base.dgsproperty.DgsProperty</span> <span class="pre">object&gt;,</span> <span class="pre">&lt;VeraGridEngine.IO.dgs.devices.base.dgsproperty.DgsProperty</span> <span class="pre">object&gt;,</span> <span class="pre">&lt;VeraGridEngine.IO.dgs.devices.base.dgsproperty.DgsProperty</span> <span class="pre">object&gt;,</span> <span class="pre">&lt;VeraGridEngine.IO.dgs.devices.base.dgsproperty.DgsProperty</span> <span class="pre">object&gt;]</span></span><a class="headerlink" href="#VeraGridEngine.IO.dgs.devices.measurements.stavt.StaVt.properties_list" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.dgs.devices.measurements.stavt.StaVt.ptapset">
+<span class="sig-name descname"><span class="pre">ptapset</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">float</span></span><a class="headerlink" href="#VeraGridEngine.IO.dgs.devices.measurements.stavt.StaVt.ptapset" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.dgs.devices.measurements.stavt.StaVt.root_id">
+<span class="sig-name descname"><span class="pre">root_id</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><a class="headerlink" href="#VeraGridEngine.IO.dgs.devices.measurements.stavt.StaVt.root_id" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.dgs.devices.measurements.stavt.StaVt.sernum">
+<span class="sig-name descname"><span class="pre">sernum</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><a class="headerlink" href="#VeraGridEngine.IO.dgs.devices.measurements.stavt.StaVt.sernum" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.dgs.devices.measurements.stavt.StaVt.stapcon">
+<span class="sig-name descname"><span class="pre">stapcon</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><a class="headerlink" href="#VeraGridEngine.IO.dgs.devices.measurements.stavt.StaVt.stapcon" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.dgs.devices.measurements.stavt.StaVt.stapset">
+<span class="sig-name descname"><span class="pre">stapset</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">float</span></span><a class="headerlink" href="#VeraGridEngine.IO.dgs.devices.measurements.stavt.StaVt.stapset" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.dgs.devices.measurements.stavt.StaVt.staptyp">
+<span class="sig-name descname"><span class="pre">staptyp</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><a class="headerlink" href="#VeraGridEngine.IO.dgs.devices.measurements.stavt.StaVt.staptyp" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.dgs.devices.measurements.stavt.StaVt.typ_id">
+<span class="sig-name descname"><span class="pre">typ_id</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">str</span></span><a class="headerlink" href="#VeraGridEngine.IO.dgs.devices.measurements.stavt.StaVt.typ_id" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+</dd></dl>
+
+</section>
+<section id="module-VeraGridEngine.IO.dgs.devices.measurements">
+<span id="module-contents"></span><h2>Module contents<a class="headerlink" href="#module-VeraGridEngine.IO.dgs.devices.measurements" title="Link to this heading"></a></h2>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="VeraGridEngine.IO.dgs.devices.internal.html" class="btn btn-neutral float-left" title="VeraGridEngine.IO.dgs.devices.internal package" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="VeraGridEngine.IO.dgs.devices.other.html" class="btn btn-neutral float-right" title="VeraGridEngine.IO.dgs.devices.other package" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2025, Santiago Peñate Vera et. al..</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

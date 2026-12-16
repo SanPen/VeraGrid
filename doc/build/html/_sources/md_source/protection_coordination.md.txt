@@ -1,5 +1,7 @@
 # 🛡️ Protection Coordination
 
+For an OpenDSS primary and backup comparison, see the [coordination benchmark](#opendss-benchmark-primary-and-backup-relays).
+
 Protection coordination studies how protective devices respond to faults and whether the device closest to a fault clears it before its backup operates. VeraGrid provides two complementary studies:
 
 - **Protection coordination** compares all active database primary/backup pairs across all declared short-circuit events using their calculated fault currents and voltages.
@@ -535,3 +537,25 @@ print(relay_result.phase_current_a, relay_result.ground_current_a, relay_result.
 - **Switch modelling:** Sequence devices require active controlled switches; fuses require distinct, initially closed, non-reduced, finite-impedance switches and phase-domain faults for per-pole operation.
 - **Measurements:** Currents are measured at the selected terminal on its primary base; avoid monitoring reduced branches whose current may be indeterminate.
 - **Models & engineering review:** Steady-state sequence models do not simulate waveform transients, CT saturation, communications, or manufacturer-specific logic. Verify all inputs, curves, and results against equipment datasheets before field decisions.
+
+## OpenDSS benchmark: primary and backup relays
+
+OpenDSS input: {download}`protection_sequence/master.dss <../../benchmarks/opendss_comparison/data/feature_benchmarks/protection_sequence/master.dss>`. The repository contains the {download}`case runner <../../benchmarks/opendss_comparison/data/feature_benchmarks/protection_sequence/run.py>`, {download}`shared comparison code <../../benchmarks/opendss_comparison/feature_benchmarks.py>` and {download}`comparison table <../../benchmarks/opendss_comparison/data/feature_benchmarks/protection_sequence/coordination.csv>`. Run the case from the repository root with:
+
+```bash
+.venv/bin/python benchmarks/opendss_comparison/data/feature_benchmarks/protection_sequence/run.py
+```
+
+The runner expects the neighboring `OpenDSS-C/OpenDSSC` build; it needs the repository layout and installed VeraGrid dependencies. To use another executable, run the full suite with `.venv/bin/python benchmarks/opendss_comparison/benchmark.py --opendss /path/to/OpenDSSC`. `compared` means values were produced, not that an accuracy threshold passed.
+
+The `protection_sequence` case has a source, two feeder sections, and primary and backup relays. A three-phase fault of 0.01 Ω is applied at the load bus. VeraGrid uses a three-phase prefault power flow and phase-domain short circuit. To obtain independent reference times, OpenDSS runs the same fault twice, disabling the other relay in each run. Both solvers use 0.2 s primary and 0.6 s backup settings.
+
+| Quantity | OpenDSS (s) | VeraGrid (s) |
+| --- | ---: | ---: |
+| Primary opening | 0.21 | 0.20 |
+| Backup opening | 0.61 | 0.60 |
+| Coordination margin | 0.40 | 0.40 |
+
+OpenDSS runs in duty mode with 0.01 s steps; VeraGrid records continuous event times. The 0.01 s opening-time difference is retained in the output. The combined run also checks that the primary opens before the backup operates. Raw event logs are saved beside the comparison table.
+
+![Primary and backup relay clearing times](figures/opendss_benchmarks/coordination.png)

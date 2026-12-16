@@ -124,14 +124,6 @@ VeraGridEngine.DataStructures.shunt\_data module
    :show-inheritance:
    :undoc-members:
 
-VeraGridEngine.DataStructures.vsc\_data module
-----------------------------------------------
-
-.. automodule:: VeraGridEngine.DataStructures.vsc_data
-   :members:
-   :show-inheritance:
-   :undoc-members:
-
 Module contents
 ---------------
 

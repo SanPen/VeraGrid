@@ -415,9 +415,9 @@ Changes made directly to the underlying circuit are immediately applied to the i
 
 The Settings tab contains the general grid configuration and the options associated with each simulation type.
 
-### Base settings
+### General settings
 
-![](figures/Setting_GUI.png)
+![General settings](figures/settings/vg-setting-general.png)
 
 The base settings are:
 - Grid name: Name used to identify the grid model.
@@ -425,6 +425,19 @@ The base settings are:
 - Base frequency: Nominal frequency of the grid in hertz (Hz).
 - Time index of snapshot: Time-series index used to populate the snapshot values of the grid. Changing this index updates the snapshot to the values stored at the selected time step.
 - Language: Language used by the graphical user interface. VeraGrid can automatically detect the system language, and the language can also be selected manually from the available translations.
+
+### AI connection
+
+Connect a coding agent to the open VeraGrid window through a local bridge. The agent can inspect and modify the circuit, run studies, and work with results using Python.
+
+![AI connection page in the VeraGrid settings](figures/settings/vg-setting-ai-connection.png)
+
+1. Open **Settings → AI connection**. Select the play button (**Enable AI agent connection**).
+2. Read the access prompt and confirm to enable the connection.
+3. Select the copy button (**Copy connection instructions**) and paste the instructions into your coding agent. The agent can use the indicated local command; no MCP server configuration is required.
+4. To end access, select the stop button (**Disconnect AI agent**) or close VeraGrid.
+
+Each VeraGrid window has its own session. The agent runs Python with your user permissions and can change the open project and files, so only share the instructions with an agent you trust. Long-running agent code can make the interface unresponsive until it finishes.
 
 ### Saving results with the model
 

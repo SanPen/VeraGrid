@@ -1,0 +1,211 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../../../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Use a phase-domain ULM line in an EMT study &mdash; VeraGrid 7.0.3 documentation</title>
+      <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/graphviz.css?v=4ae1632d" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/style.css?v=551622eb" />
+
+  
+      <script src="../../../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../../../_static/documentation_options.js?v=d81d3405"></script>
+      <script src="../../../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../../../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../../../genindex.html" />
+    <link rel="search" title="Search" href="../../../search.html" />
+    <link rel="next" title="VSC Grid-Forming (GFM)" href="vsc_grid_forming_gfm.html" />
+    <link rel="prev" title="Transformer" href="transformer.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../../../index.html" class="icon icon-home">
+            VeraGrid
+              <img src="../../../_static/veragrid-logo.svg" class="logo" alt="Logo"/>
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../../../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../../installation.html">💽 Installation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../user_interface.html">📊 User interface</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../veragrid_scripting_guide.html">📑 VeraGrid scripting guide</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../grid_analysis.html">🔎 Grid analysis</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../structure.html">🌁 Structure of VeraGrid</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../modelling.html">📐 Grid Modelling</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../device_relationships.html">🌟 Device Relationship Graph</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../model_debugging.html">🪲 Model debugging</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../file_operations.html">💾 File loading and saving</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../topology.html">🌵 Topology</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../clustering.html">🎳 Clustering</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../grid_reduction.html">👾 Grid Reduction</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../procedural_grid.html">🕸️ Procedural Grid Expansion</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../power_flow.html">🔥 Power flow</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../harmonics.html">🌊 Three-phase harmonics</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../linear_analysis.html">📏 Linear analysis</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../optimal_power_flow.html">🏁 Optimal power flow</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../sddp.html">💧🔋 Stochastic Dual Dynamic Programming (SDDP)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../short_circuit.html">⚡ Short-Circuit</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../protection_coordination.html">🛡️ Protection Coordination</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../protection_sequence.html">⚡ Protection Operation Sequences</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../stochastic_power_flow.html">🎲 Stochastic power flow</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../continuation_power_flow.html">➿ Continuation power flow</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../sigma_analysis.html">🌘 Sigma analysis</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../solar_wizard.html">☀️ Solar power wizard</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../contingency_analysis.html">💥 Contingency analysis</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../investment_optimization.html">🏦 Investment optimization</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../cascading.html">🎢 Cascading</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../net_transfer_capacity.html">🚢 Net transfer capacity optimization</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../nodal_hosting_capacity.html">🏭 Nodal hosting capacity</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../reliability.html">🚧 Reliability</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../state_estimation.html">🌀 State estimation</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="../../dynamic_simulations.html">🧲 Dynamic simulations</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="../../dynamic_simulations.html#zero-to-hero-guide-dynamic-simulations">0. Zero-to-Hero Guide: Dynamic Simulations</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../dynamic_simulations.html#dynamic-simulation-theory">1. Dynamic simulation theory</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../dynamic_simulations.html#benchmarking-against-other-software">2. Benchmarking against other software</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../dynamic_simulations.html#dynamic-editor-and-model-construction">3. Dynamic editor and model construction</a></li>
+<li class="toctree-l2 current"><a class="reference internal" href="../../dynamic_simulations.html#dynamic-model-library">4. Dynamic model library</a><ul class="current">
+<li class="toctree-l3 current"><a class="reference internal" href="../../dynamic_model_library_index.html">📚 Dynamic model library</a><ul class="current">
+<li class="toctree-l4"><a class="reference internal" href="../../dynamic_model_library_index.html#authoring-models">Authoring models</a></li>
+<li class="toctree-l4 current"><a class="reference internal" href="../../dynamic_model_library_index.html#device-templates">Device templates</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../dynamic_model_library_index.html#reusable-blocks-and-logic">Reusable blocks and logic</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../dynamic_simulations.html#recommended-reading-paths">Recommended reading paths</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../dynamic_simulations.html#end-to-end-workflow">End-to-end workflow</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../fmu.html">🔌 Functional Mock-up Units (FMUs)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../development.html">💻 Development</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../plugins.html">🧩 Plugins</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../license.html">📜 License</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../data_models.html">Data Models</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../rst_source/api/auto/modules.html">VeraGridEngine</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../../index.html">VeraGrid</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../../../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="../../dynamic_simulations.html">🧲 Dynamic simulations</a></li>
+          <li class="breadcrumb-item"><a href="../../dynamic_model_library_index.html">📚 Dynamic model library</a></li>
+          <li class="breadcrumb-item"><a href="index.html">EMT device templates</a></li>
+      <li class="breadcrumb-item active">Use a phase-domain ULM line in an EMT study</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="../../../_sources/md_source/dyn_templates/EMT/ulm_line.md.txt" rel="nofollow"> View page source</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section class="tex2jax_ignore mathjax_ignore" id="use-a-phase-domain-ulm-line-in-an-emt-study">
+<h1>Use a phase-domain ULM line in an EMT study<a class="headerlink" href="#use-a-phase-domain-ulm-line-in-an-emt-study" title="Link to this heading"></a></h1>
+<p>ULM is a separate frequency-dependent line type alongside <a class="reference internal" href="jmarti_line.html"><span class="std std-doc">J. Martí</span></a>. It uses matrix-valued propagation and characteristic admittance directly in phase coordinates. The circuit stores the physical line and a symbolic terminal template; the EMT study supplies the numerical fit, and the EMT problem owns the mutable history.</p>
+<section id="set-up-the-study">
+<h2>Set up the study<a class="headerlink" href="#set-up-the-study" title="Link to this heading"></a></h2>
+<ol class="arabic simple">
+<li><p>Prepare and independently validate the continuous coefficients. <code class="docutils literal notranslate"><span class="pre">UlmModelData</span></code> takes phase labels, undelayed characteristic-admittance groups, a real characteristic feedthrough in siemens, and strictly proper propagation groups. Each <code class="docutils literal notranslate"><span class="pre">UlmPoleResidueGroup</span></code> contains poles in inverse seconds, one square phase matrix per pole, and a group delay in seconds. Real poles require real residues; complex pole/residue pairs must be conjugates.</p></li>
+<li><p>Attach the block from <code class="docutils literal notranslate"><span class="pre">get_ulm_line_emt_template(grid.var_factory,</span> <span class="pre">...)</span></code> to the physical line using <code class="docutils literal notranslate"><span class="pre">set_emt_model</span></code>. Select the same phases as the fit; the phase labels define the ordering of its matrices.</p></li>
+<li><p>Pass <code class="docutils literal notranslate"><span class="pre">ulm_models={line.idtag:</span> <span class="pre">fit}</span></code> to <code class="docutils literal notranslate"><span class="pre">EmtSimulationDriver</span></code> or <code class="docutils literal notranslate"><span class="pre">build_emt_problem</span></code>. Include one fit per line using the ULM template. The problem rejects missing and unused entries; it does not write the fit back to the circuit.</p></li>
+</ol>
+<p>The template builder lives in <code class="docutils literal notranslate"><span class="pre">VeraGridEngine.Templates.Emt.line.ulm_line_emt_template</span></code>; the coefficient types live in <code class="docutils literal notranslate"><span class="pre">VeraGridEngine.Simulations.EMT.ULM_Sim.ulm_model_data</span></code>. This workflow requires externally prepared coefficients; it does not invoke a fitter or offer automatic model selection in the editor.</p>
+</section>
+<section id="initialization-and-boundaries">
+<h2>Initialization and boundaries<a class="headerlink" href="#initialization-and-boundaries" title="Link to this heading"></a></h2>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Topic</p></th>
+<th class="head"><p>Current behavior</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Problem and solver</p></td>
+<td><p>Use either native EMT problem type and any of the four native EMT solvers.</p></td>
+</tr>
+<tr class="row-odd"><td><p>Initialization</p></td>
+<td><p>Select <code class="docutils literal notranslate"><span class="pre">EmtInitializationMethod.Explicit</span></code> without Fourier collocation. The companion seeds its discrete fundamental history from available terminal voltage phasors; without a power-flow source it uses zero history. This does not certify a whole-network periodic operating point.</p></td>
+</tr>
+<tr class="row-even"><td><p>Time grid</p></td>
+<td><p>Use a fixed effective step. Forced events must fall on that grid; a subdivision off the grid is not supported.</p></td>
+</tr>
+<tr class="row-odd"><td><p>Runtime ownership</p></td>
+<td><p>Use the problem’s boundary updater. Trial evaluation does not advance history; only an accepted step contributes a new sample. The internal <code class="docutils literal notranslate"><span class="pre">Ih_*</span></code> values are not event controls.</p></td>
+</tr>
+<tr class="row-even"><td><p>Units</p></td>
+<td><p>Both terminal currents point into the line. The problem converts the SI companion to per unit separately at each terminal.</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="validation">
+<h2>Validation<a class="headerlink" href="#validation" title="Link to this heading"></a></h2>
+<p>The recurrence integrates the delayed, piecewise-linear history on both sides of the fractional-delay knot. The Norton realization averages the forward transfer and its transpose to preserve reciprocity. Realness and stable poles are input checks, <strong>not</strong> a certificate of terminal passivity. Check model accuracy against an independent physical reference and validate stability and passivity separately for the fit and simulation step you use.</p>
+<p>The EMT integration tests compare initial and subsequent terminal waveforms against an independent discrete network calculation and exercise restart, aligned events, and a rejected Newton step. They do not establish Fourier initialization or general accuracy for other geometries and coefficient sets.</p>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="transformer.html" class="btn btn-neutral float-left" title="Transformer" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="vsc_grid_forming_gfm.html" class="btn btn-neutral float-right" title="VSC Grid-Forming (GFM)" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2025, Santiago Peñate Vera et. al..</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

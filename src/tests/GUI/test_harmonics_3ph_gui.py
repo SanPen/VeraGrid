@@ -10,7 +10,7 @@ from VeraGrid.Gui.DeviceEditors.HarmonicSpectrumEditor.harmonic_spectrum_editor 
 from VeraGridEngine.api import open_file, save_file
 from VeraGridEngine.Devices import Bus, Generator, HarmonicSpectrum, Line, Load, MultiCircuit
 from VeraGridEngine.enumerations import DeviceType, PrpCat, ResultTypes, SimulationTypes
-from VeraGridEngine.Templates.harmonic_spectra import get_harmonic_spectrum_templates
+from VeraGridEngine.Templates.Infrastructure.harmonic_spectra import get_harmonic_spectrum_templates
 from VeraGridEngine.Simulations.Harmonics3phase.harmonic_results import Harmonics3phaseResults
 from VeraGridEngine.Simulations.results_table import ResultsTable
 from tests.GUI.test_opf_to_power_flow_copy_gui import wait_for_simulation

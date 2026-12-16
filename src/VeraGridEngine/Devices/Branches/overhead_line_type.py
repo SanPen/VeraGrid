@@ -645,14 +645,14 @@ class WireInTower:
 
     def set_phase(self, phase: int):
         """
-        Pase setter
+        Phase setter. The phase numbers map to circuits as follows::
 
-         A    B    C   circuit_idx
-        --------------------------
-         1    2    3       1
-         4    5    6       2
-         7    8    9       3
-         ...
+             A    B    C   circuit_idx
+            --------------------------
+             1    2    3       1
+             4    5    6       2
+             7    8    9       3
+             ...
 
         :param phase:
         :return: None

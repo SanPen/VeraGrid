@@ -1,5 +1,14 @@
 # ⏱️ RMS simulations
 
+## Settings
+
+Open **Settings** and select the corresponding page:
+
+**RMS Dynamics**
+
+![RMS Dynamics settings](figures/settings/vg-setting-rms-dynamics.png)
+
+
 Root-mean-square (RMS) simulation is VeraGrid's phasor-domain workflow for electromechanical and controller time scales. It captures the system response without resolving the instantaneous waveform of every electrical cycle.
 
 ---

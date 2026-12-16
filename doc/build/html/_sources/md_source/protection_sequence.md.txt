@@ -1,5 +1,7 @@
 # ⚡ Protection Operation Sequences
 
+For an OpenDSS recloser comparison, see the [sequence benchmark](#opendss-benchmark-fast-trip-reclose-and-lockout).
+
 A protection operation sequence follows protective devices through a **single fault scenario**: a relay detects a fault, trips, its breaker opens, and other devices respond to the changed network. A recloser can close its switch again; a fuse can melt and clear individual poles. VeraGrid runs **every active sequence case in the database** in one study, with a separate independent network state and result for each case.
 
 Use this study when a static time-current comparison is insufficient—for example, when a fast recloser temporarily clears a fault before a downstream fuse melts, then recloses onto a fault that has either disappeared or remains. For static primary/backup grading margins across all pairs and faults, see [Protection coordination](protection_coordination.md).
@@ -355,3 +357,26 @@ grid.add_element(ProtectionSequenceCase(name="Grouped permanent fault", fault=fa
 - **Fuse/phase mismatch:** Per-pole fuse operation requires phase-domain faults (`method = phases`) and distinct, non-reduced, finite-impedance switches. Use a `ProtectionDeviceGroup` to exclude unrelated fuses from sequence-domain cases.
 - **Mixed fault methods:** Sequence-domain and phase-domain cases can coexist in one batch; each switching recalculation solves the selected case's method.
 - **Approximations:** Does not simulate waveform transients, CT saturation, communications, breaker failure, detailed arcs, or vendor-specific logic. Verify all results and settings against equipment specifications.
+
+## OpenDSS benchmark: fast trip, reclose and lockout
+
+OpenDSS input: {download}`recloser_sequence/master.dss <../../benchmarks/opendss_comparison/data/feature_benchmarks/recloser_sequence/master.dss>`. The repository contains the {download}`case runner <../../benchmarks/opendss_comparison/data/feature_benchmarks/recloser_sequence/run.py>`, {download}`shared comparison code <../../benchmarks/opendss_comparison/feature_benchmarks.py>` and {download}`comparison table <../../benchmarks/opendss_comparison/data/feature_benchmarks/recloser_sequence/sequence.csv>`. Run the case from the repository root with:
+
+```bash
+.venv/bin/python benchmarks/opendss_comparison/data/feature_benchmarks/recloser_sequence/run.py
+```
+
+The runner expects the neighboring `OpenDSS-C/OpenDSSC` build; it needs the repository layout and installed VeraGrid dependencies. To use another executable, run the full suite with `.venv/bin/python benchmarks/opendss_comparison/benchmark.py --opendss /path/to/OpenDSSC`. `compared` means values were produced, not that an accuracy threshold passed.
+
+The `recloser_sequence` case applies a permanent three-phase 0.01 Ω fault to a feeder with one recloser. It has one fast shot, one delayed shot and a 0.2 s reclose interval. The OpenDSS event log and VeraGrid sequence are compared by operation and timestamp:
+
+| Operation | OpenDSS (s) | VeraGrid (s) |
+| --- | ---: | ---: |
+| Open, fast shot | 0.21 | 0.20 |
+| Reclose | 0.41 | 0.40 |
+| Open, delayed shot | 0.81 | 0.80 |
+| Lockout | 0.81 | 0.80 |
+
+![Recloser opening and closing sequence](figures/opendss_benchmarks/recloser.png)
+
+The sequence calculation applies each event to a numerical circuit and recalculates the operating point and fault. It does not change the source grid. The OpenDSS run again uses 0.01 s duty steps. These cases do not cover every curve, phase-selective fuse operation, source, transformer or control mode; inspect the import log and case reports before extending a comparison.

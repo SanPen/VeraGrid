@@ -124,6 +124,7 @@ pygments_style = None
 #
 # html_theme = 'nature'
 html_theme = 'sphinx_rtd_theme'
+html_logo = '_static/veragrid-logo.svg'
 # html_theme = 'sphinxawesome_theme'
 
 html_theme_options = {

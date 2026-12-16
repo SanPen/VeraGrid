@@ -6,16 +6,16 @@
   <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>RLC Combo &mdash; VeraGrid 7.0.0 documentation</title>
+  <title>RLC Combo &mdash; VeraGrid 7.0.3 documentation</title>
       <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=b86133f3" />
       <link rel="stylesheet" type="text/css" href="../../../_static/css/theme.css?v=9edc463e" />
       <link rel="stylesheet" type="text/css" href="../../../_static/graphviz.css?v=4ae1632d" />
-      <link rel="stylesheet" type="text/css" href="../../../_static/style.css?v=ba3a54df" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/style.css?v=551622eb" />
 
   
       <script src="../../../_static/jquery.js?v=5d32c60e"></script>
       <script src="../../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
-      <script src="../../../_static/documentation_options.js?v=efe5be6f"></script>
+      <script src="../../../_static/documentation_options.js?v=d81d3405"></script>
       <script src="../../../_static/doctools.js?v=fd6eb6e6"></script>
       <script src="../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../../_static/js/theme.js"></script>
@@ -35,6 +35,7 @@
           
           <a href="../../../index.html" class="icon icon-home">
             VeraGrid
+              <img src="../../../_static/veragrid-logo.svg" class="logo" alt="Logo"/>
           </a>
 <div role="search">
   <form id="rtd-search-form" class="wy-form" action="../../../search.html" method="get">
@@ -183,32 +184,55 @@ Load property <code class="docutils literal notranslate"><span class="pre">emt_e
 </tbody>
 </table>
 <p>With a constant-impedance option, every EMT run rebuilds the Load model from
-its connection (all star types and Delta), active phases and per-phase P/Q,
-sized at the solved power-flow voltage. The element kind is chosen per phase:
-Q &gt; 0 uses R-L, Q &lt; 0 uses R-C and Q = 0 uses R, so one Load can mix them.
-The EMT log reports the choice for each Load and phase.</p>
+its connection (all star types and Delta), active phases and per-phase ZIP
+data, sized at the solved power-flow voltage. With a three-phase power flow,
+each phase (or delta branch) uses the power that power flow consumes there:</p>
+<div class="math">
+<p><img src="../../../_images/math/b75a17c79a2ded2c5d4c1aa664885af372077ee0.svg" alt="S_{eff} = S + |V|\,\overline{I} + |V|^2\,\overline{Y}"/></p>
+</div><p>at the branch voltage |V| (a delta branch uses |V| conj(I)/sqrt(3) and
+|V|^2 conj(Y)/3, as the three-phase delta stamp). The phase data are read
+exactly as the three-phase power flow reads them: a GroundedStar uses its
+explicit phases when any is nonzero and otherwise splits the total; a
+FloatingStar uses its explicit phases only when all three are nonzero (else
+that component draws nothing); NeutralStar and Delta use their explicit phase
+(branch) values only, ignoring totals; <code class="docutils literal notranslate"><span class="pre">use_kw</span></code> is not applied, as in the
+three-phase power flow. With a balanced power flow, the balanced operating
+power of the Load (totals, kW-scaled with <code class="docutils literal notranslate"><span class="pre">use_kw</span></code>) is split equally. The
+element kind is chosen per phase: consumed Q &gt; 0 uses R-L, Q &lt; 0 uses R-C and
+Q = 0 uses R, so one Load can mix them. The EMT log reports the choice and
+the S, I|V| and Z|V|^2 parts for each Load and phase.</p>
 <p>As in PowerFactory and ParaEMT, the equivalent is a constant impedance fixed
 at EMT initialization from the power-flow operating point. Changing P or Q
 during the run, for example through a sign change of Q, does not switch the
 elements; rebuild the EMT problem instead.</p>
-<p>Only the selection is saved with the grid. The derived model is never saved,
-nor are its R, L and C values, and it does not replace the Load’s assigned
-template or user EMT model. Returning to <code class="docutils literal notranslate"><span class="pre">Template</span></code> uses that model again
-unchanged.</p>
+<p>Only the selection is saved with the grid. Each EMT problem owns its
+Load equivalent; neither the derived model nor its R, L and C values are
+saved. The derived model does not replace the Load’s assigned template or
+user EMT model. Returning to <code class="docutils literal notranslate"><span class="pre">Template</span></code> uses that model again unchanged.</p>
 <p>For an unbalanced Load, run a three-phase power flow: a balanced power flow
 cannot supply the unbalanced operating point, so the EMT start would not be
 periodic and the log warns about it. With a three-phase power flow, a floating
 star uses the solved load neutral (<code class="docutils literal notranslate"><span class="pre">load_Vn</span></code>): each branch is sized at its
 phase-to-neutral voltage, the neutral and branch states start from that
 operating point, and the source is initialized with the power seen at the bus
-terminal. Without a matching three-phase result the neutral starts at the mean
-of the phase voltages, which is exact only for equal phase admittances. EMT rejects
+terminal. The three-phase power flow solves the S, I and Y parts of a floating
+star as separate stars, each with its own zero-current neutral (the Y part is
+Kron-reduced to sum(Y V)/sum(Y), which is the reported <code class="docutils literal notranslate"><span class="pre">load_Vn</span></code> whenever Y is
+present). The single EMT star therefore carries the sum of their exact terminal
+currents, and the logged S, I|V| and Z|V|^2 parts are those currents’ powers at
+the common branch voltage (equal to the formula above when the neutrals
+coincide); the Y part removed from the source seed uses the Y neutral.
+Without a matching three-phase result the neutral starts at the mean
+of the phase voltages, which is exact only for equal phase admittances. The
+three-phase power flow does not read the Load phase flags (only the bus
+phases), whereas EMT connects only the active Load phases, so a Load with a
+disabled phase that still carries data does not match the power flow. EMT rejects
 a delta Load with fewer than two active phases and identifies the Load in the
 topology error; opening it instead could invalidate the power-flow operating
 point. NeutralStar is built through the same wrapper but is not yet verified,
 because it needs a four-wire network.</p>
-<p>With the per-phase voltage V and power S = P + jQ on the system base
-(delta branches A-B, B-C, C-A use phases A, B, C):</p>
+<p>With the per-phase branch voltage V and power S = P + jQ (the S_eff above)
+on the system base (delta branches A-B, B-C, C-A use phases A, B, C):</p>
 <div class="math">
 <p><img src="../../../_images/math/165f27bc0ee79cad5c82e598151f6b462029922c.svg" alt="Z_{series} = \frac{V^2}{3\,\overline{S}}, \qquad
 R_{par} = \frac{V^2}{3P}, \qquad
@@ -217,13 +241,12 @@ C_{par} = \frac{-3\,Q}{\omega V^2}"/></p>
 </div><p>The series branch inductance is Im Z / omega when Im Z &gt; 0. When Im Z &lt; 0, the
 capacitance is -1/(omega Im Z). Inductor currents and capacitor voltages start
 from the periodic power-flow phasor, so the run starts in steady state. The
-delta branch voltage assumes 120-degree phase spacing.</p>
+delta branch voltage |Vf - Vt| is taken from the three-phase power-flow
+phasors; with a balanced power flow it is sqrt(3) times the phase voltage.</p>
 <p>Known limits:</p>
 <ul class="simple">
 <li><p>NeutralStar is not verified on a four-wire network.</p></li>
-<li><p>Delta sizing is exact only for 120-degree phase spacing.</p></li>
-<li><p>The derived model is held by the Load while a problem is built; build one
-EMT problem at a time for the same circuit.</p></li>
+<li><p>With a balanced power flow, sizing is exact only for a balanced Load.</p></li>
 </ul>
 </section>
 <section id="shunt-governed-constant-impedance-equivalent">
@@ -276,9 +299,11 @@ other frequencies. A floating star starts at its admittance-weighted neutral,
 which is the shunt neutral published by the three-phase power flow
 (<code class="docutils literal notranslate"><span class="pre">shunt_Vn</span></code>). A delta shunt with fewer than two active phases is rejected with
 a topology error. The EMT log reports the choice for each shunt and phase.</p>
-<p>Only the selection is saved. Because the three-phase power flow computes bus
-power through the admittance matrix, which already contains the shunt, the
-sources are not asked to supply it a second time.</p>
+<p>Only the selection is saved. Each EMT problem owns its shunt equivalent
+without replacing the assigned template or user EMT model. Because the
+three-phase power flow computes bus power through the admittance matrix,
+which already contains the shunt, the sources are not asked to supply it a
+second time.</p>
 <p>Known limits:</p>
 <ul class="simple">
 <li><p>Use a three-phase power flow. A balanced power flow reports the generator
@@ -286,8 +311,7 @@ power of a slack bus without the power of a shunt at that bus, so the EMT
 start is not periodic there.</p></li>
 <li><p>The three-phase power flow does not apply <code class="docutils literal notranslate"><span class="pre">use_kw</span></code> to a fixed Shunt; the EMT
 equivalent converts it, so that case does not start periodically.</p></li>
-<li><p>NeutralStar is not verified on a four-wire network, and the derived model is
-held by the shunt while a problem is built, as for the Load.</p></li>
+<li><p>NeutralStar is not verified on a four-wire network.</p></li>
 </ul>
 </section>
 <section id="shunt-filter-layouts-elmshnt-like">
@@ -362,6 +386,94 @@ start, source seed and floating neutral use the derived admittance, so the
 start matches the three-phase power flow. An open layout keeps the template
 model and logs a warning. The limits above apply. Only the fixed <code class="docutils literal notranslate"><span class="pre">Shunt</span></code>
 has layouts; <code class="docutils literal notranslate"><span class="pre">ControllableShunt</span></code> steps are not covered.</p>
+</section>
+<section id="series-element-layouts-elmsind-elmscap-like">
+<h2>Series element layouts (ElmSind/ElmScap-like)<a class="headerlink" href="#series-element-layouts-elmsind-elmscap-like" title="Link to this heading"></a></h2>
+<p>A <code class="docutils literal notranslate"><span class="pre">SeriesReactance</span></code> is the static owner of a two-terminal series passive
+element, like PowerFactory ElmSind (series reactor) and ElmScap (series
+capacitor). <code class="docutils literal notranslate"><span class="pre">layout</span></code> selects the network:</p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Layout</p></th>
+<th class="head"><p>Series network</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>None (default)</p></td>
+<td><p>the entered R/X, unchanged behavior</p></td>
+</tr>
+<tr class="row-odd"><td><p>R-L</p></td>
+<td><p>R in series with L (reactor)</p></td>
+</tr>
+<tr class="row-even"><td><p>C</p></td>
+<td><p>C (series capacitor)</p></td>
+</tr>
+<tr class="row-odd"><td><p>R-L-C</p></td>
+<td><p>R, L and C in series</p></td>
+</tr>
+</tbody>
+</table>
+<p><code class="docutils literal notranslate"><span class="pre">layout_input</span></code> selects the sizing data:</p>
+<ul class="simple">
+<li><p>Physical: <code class="docutils literal notranslate"><span class="pre">layout_R_ohm</span></code> (ohm), <code class="docutils literal notranslate"><span class="pre">layout_L_mH</span></code> (mH) and <code class="docutils literal notranslate"><span class="pre">layout_C_uF</span></code> (uF);
+<code class="docutils literal notranslate"><span class="pre">X_L</span> <span class="pre">=</span> <span class="pre">w</span> <span class="pre">L</span></code> and <code class="docutils literal notranslate"><span class="pre">X_C</span> <span class="pre">=</span> <span class="pre">1/(w</span> <span class="pre">C)</span></code> at <code class="docutils literal notranslate"><span class="pre">w</span> <span class="pre">=</span> <span class="pre">2</span> <span class="pre">pi</span> <span class="pre">fBase</span></code>.</p></li>
+<li><p>Rated: the reactor <code class="docutils literal notranslate"><span class="pre">rated_Sn</span></code> (MVA), <code class="docutils literal notranslate"><span class="pre">rated_uk</span></code> (%) and <code class="docutils literal notranslate"><span class="pre">rated_Pcu</span></code> (kW),
+and the capacitor <code class="docutils literal notranslate"><span class="pre">rated_Q</span></code> (Mvar), both at <code class="docutils literal notranslate"><span class="pre">rated_Ur</span></code> (kV):</p></li>
+</ul>
+<div class="math">
+<p><img src="../../../_images/math/e0f0ebea46565b953d7fb13ff6043f40f1a25c1a.svg" alt="Z_k = \frac{u_k}{100}\frac{U_r^2}{S_n}, \qquad R = \frac{P_{cu}}{1000}\frac{U_r^2}{S_n^2}, \qquad
+X_L = \sqrt{Z_k^2 - R^2}, \qquad X_C = \frac{U_r^2}{Q}"/></p>
+</div><p>A non-positive L, C, Sn, uk or Q means that element is absent (bypassed); a
+negative R is taken as zero. A rated reactor whose Pcu gives R &gt; Zk keeps only
+R (X_L = 0) and logs a warning. <code class="docutils literal notranslate"><span class="pre">apply_layout</span></code>, called by
+<code class="docutils literal notranslate"><span class="pre">MultiCircuit.apply_all_branch_types</span></code>, when the reactance is added to a grid
+and by the GUI after a layout edit, materializes the totals
+<code class="docutils literal notranslate"><span class="pre">layout_R</span> <span class="pre">=</span> <span class="pre">R/Zbase</span></code>, <code class="docutils literal notranslate"><span class="pre">layout_X</span> <span class="pre">=</span> <span class="pre">(X_L</span> <span class="pre">-</span> <span class="pre">X_C)/Zbase</span></code> and
+<code class="docutils literal notranslate"><span class="pre">layout_XC</span> <span class="pre">=</span> <span class="pre">X_C/Zbase</span></code> on <code class="docutils literal notranslate"><span class="pre">Zbase</span> <span class="pre">=</span> <span class="pre">Vnom_from^2/Sbase</span></code> at the grid fBase, like
+the line types of <code class="docutils literal notranslate"><span class="pre">Line.apply_template</span></code>. Missing Vnom or Sbase, or a layout
+without any element, logs a warning and leaves the layout not materialized.</p>
+<p>The materialized totals are None until a successful apply, and every
+assignment to a layout input (<code class="docutils literal notranslate"><span class="pre">layout</span></code>, <code class="docutils literal notranslate"><span class="pre">layout_input</span></code>, the physical and the
+rated fields) sets them back to None. While a layout is applied, R/X return
+the read-only totals; while it is not (never applied, edited since, or
+invalid), R/X return the stored values, so a pending layout never gives a
+zero-impedance branch. Sequence rule: with an applied layout, R0/X0 and R2/X2
+return the layout R/X unless Z0 or Z2 was entered explicitly (|Z| &gt; 1e-10);
+otherwise they return the stored values. The power flows, three-phase power
+flow, short circuit and RMS read them through the normal getters. The stored
+R/X are kept and saved next to the layout fields, so they come back when the
+layout returns to None, also after reopening and in copies; <code class="docutils literal notranslate"><span class="pre">change_base</span></code>
+scales the stored and the materialized values.</p>
+<p>Series resonance: when <code class="docutils literal notranslate"><span class="pre">X_L</span> <span class="pre">=</span> <span class="pre">X_C</span></code> at fBase the PF sees <code class="docutils literal notranslate"><span class="pre">X</span> <span class="pre">=</span> <span class="pre">0</span></code> and only R,
+while EMT keeps the exact R-L-C network, whose impedance is resistive only at
+fBase and reactive at every other frequency.</p>
+<p>In EMT, a constant-impedance <code class="docutils literal notranslate"><span class="pre">emt_equivalent</span></code> (series or parallel, which
+give the same series network) builds the exact per-phase series network
+between both terminals from the same materialized totals the power flow
+used: <code class="docutils literal notranslate"><span class="pre">R</span> <span class="pre">=</span> <span class="pre">layout_R</span></code>, <code class="docutils literal notranslate"><span class="pre">X_C</span> <span class="pre">=</span> <span class="pre">layout_XC</span></code> and <code class="docutils literal notranslate"><span class="pre">X_L</span> <span class="pre">=</span> <span class="pre">layout_X</span> <span class="pre">+</span> <span class="pre">layout_XC</span></code> in pu
+of <code class="docutils literal notranslate"><span class="pre">Zbase</span> <span class="pre">=</span> <span class="pre">Vnom^2/Sbase</span></code>, with <code class="docutils literal notranslate"><span class="pre">L</span> <span class="pre">=</span> <span class="pre">X_L/w</span></code> and <code class="docutils literal notranslate"><span class="pre">C</span> <span class="pre">=</span> <span class="pre">1/(w</span> <span class="pre">X_C)</span></code> at the
+current fBase. A grid whose fBase changed after the last apply therefore
+starts on its PF phasor. Without a layout it derives R-L for X &gt; 0 and R-C
+for X &lt; 0 from R/X. The branch uses the series law above with <code class="docutils literal notranslate"><span class="pre">v</span> <span class="pre">=</span> <span class="pre">vf</span> <span class="pre">-</span> <span class="pre">vt</span></code>,
+<code class="docutils literal notranslate"><span class="pre">if</span> <span class="pre">=</span> <span class="pre">i</span></code> and <code class="docutils literal notranslate"><span class="pre">it</span> <span class="pre">=</span> <span class="pre">-i</span></code>, and starts on the PF or PF3 phasor: the initialized
+<code class="docutils literal notranslate"><span class="pre">if</span></code> and <code class="docutils literal notranslate"><span class="pre">it</span></code> equal the analytic branch current <code class="docutils literal notranslate"><span class="pre">(Vf</span> <span class="pre">-</span> <span class="pre">Vt)/(R</span> <span class="pre">+</span> <span class="pre">jX)</span></code> and its
+negative. Each EMT problem owns its derived series block without replacing
+or saving the <code class="docutils literal notranslate"><span class="pre">SeriesReactance</span></code> device’s assigned model. To inspect the
+block used by a problem, call <code class="docutils literal notranslate"><span class="pre">problem.get_device_emt_model(reactance)</span></code>.
+With <code class="docutils literal notranslate"><span class="pre">Template</span></code>, the accessor returns the assigned model. Terminals with
+different Vnom, a layout that is not materialized, or a reactance without
+any element also use the assigned model and log a warning.</p>
+<p>Unbalanced sequence data: PF3 stamps the phase admittance of the reactance
+from Z0, Z1 and Z2 through Fortescue, with Z0 or Z2 at or below 1e-10
+inheriting Z1. The per-phase series network is diagonal, so it reproduces
+PF3 only when the effective Z0 and Z2 equal Z1 (<code class="docutils literal notranslate"><span class="pre">is_sequence_balanced</span></code>).
+Otherwise, with or without a layout, EMT keeps the template model and logs
+“Series reactance Z0 or Z2 differs from Z1; the per-phase EMT series network
+cannot represent it and EMT keeps its template model” with Z0, Z1 and Z2, so
+Z0 is never dropped silently. A coupled ABC network (self and mutual
+impedances <code class="docutils literal notranslate"><span class="pre">Zs</span> <span class="pre">=</span> <span class="pre">(Z0</span> <span class="pre">+</span> <span class="pre">2</span> <span class="pre">Z1)/3</span></code>, <code class="docutils literal notranslate"><span class="pre">Zm</span> <span class="pre">=</span> <span class="pre">(Z0</span> <span class="pre">-</span> <span class="pre">Z1)/3</span></code>) is not built: with a
+series capacitor the zero-sequence X0 cannot be split into L and C from the
+static data.</p>
 </section>
 <section id="interface-table">
 <h2>Interface table<a class="headerlink" href="#interface-table" title="Link to this heading"></a></h2>

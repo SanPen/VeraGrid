@@ -65,6 +65,7 @@ class CatalogueGUI(QtWidgets.QDialog):
                                           iron_losses=item['No load losses (kW)'],
                                           no_load_current=item['No load current (%)'],
                                           short_circuit_voltage=item['V short circuit (%)'],
+                                          frequency=item.get('Frequency (Hz)', 50.0),
                                           gr_hv1=0.5,
                                           gx_hv1=0.5,
                                           name=item['Name'])

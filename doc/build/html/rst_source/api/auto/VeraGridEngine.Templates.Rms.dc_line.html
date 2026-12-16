@@ -1,0 +1,453 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../../../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VeraGridEngine.Templates.Rms.dc_line package &mdash; VeraGrid 7.0.3 documentation</title>
+      <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/graphviz.css?v=4ae1632d" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/style.css?v=551622eb" />
+
+  
+      <script src="../../../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../../../_static/documentation_options.js?v=d81d3405"></script>
+      <script src="../../../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../../../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../../../genindex.html" />
+    <link rel="search" title="Search" href="../../../search.html" />
+    <link rel="next" title="VeraGridEngine.Templates.Rms.excitation_limiters package" href="VeraGridEngine.Templates.Rms.excitation_limiters.html" />
+    <link rel="prev" title="VeraGridEngine.Templates.Rms.converters package" href="VeraGridEngine.Templates.Rms.converters.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../../../index.html" class="icon icon-home">
+            VeraGrid
+              <img src="../../../_static/veragrid-logo.svg" class="logo" alt="Logo"/>
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../../../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/installation.html">💽 Installation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/user_interface.html">📊 User interface</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/veragrid_scripting_guide.html">📑 VeraGrid scripting guide</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/grid_analysis.html">🔎 Grid analysis</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/structure.html">🌁 Structure of VeraGrid</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/modelling.html">📐 Grid Modelling</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/device_relationships.html">🌟 Device Relationship Graph</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/model_debugging.html">🪲 Model debugging</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/file_operations.html">💾 File loading and saving</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/topology.html">🌵 Topology</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/clustering.html">🎳 Clustering</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/grid_reduction.html">👾 Grid Reduction</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/procedural_grid.html">🕸️ Procedural Grid Expansion</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/power_flow.html">🔥 Power flow</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/harmonics.html">🌊 Three-phase harmonics</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/linear_analysis.html">📏 Linear analysis</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/optimal_power_flow.html">🏁 Optimal power flow</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/sddp.html">💧🔋 Stochastic Dual Dynamic Programming (SDDP)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/short_circuit.html">⚡ Short-Circuit</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/protection_coordination.html">🛡️ Protection Coordination</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/protection_sequence.html">⚡ Protection Operation Sequences</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/stochastic_power_flow.html">🎲 Stochastic power flow</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/continuation_power_flow.html">➿ Continuation power flow</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/sigma_analysis.html">🌘 Sigma analysis</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/solar_wizard.html">☀️ Solar power wizard</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/contingency_analysis.html">💥 Contingency analysis</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/investment_optimization.html">🏦 Investment optimization</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/cascading.html">🎢 Cascading</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/net_transfer_capacity.html">🚢 Net transfer capacity optimization</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/nodal_hosting_capacity.html">🏭 Nodal hosting capacity</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/reliability.html">🚧 Reliability</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/state_estimation.html">🌀 State estimation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/dynamic_simulations.html">🧲 Dynamic simulations</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/fmu.html">🔌 Functional Mock-up Units (FMUs)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/development.html">💻 Development</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/plugins.html">🧩 Plugins</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/license.html">📜 License</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/data_models.html">Data Models</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="modules.html">VeraGridEngine</a><ul class="current">
+<li class="toctree-l2 current"><a class="reference internal" href="VeraGridEngine.html">VeraGridEngine package</a><ul class="current">
+<li class="toctree-l3 current"><a class="reference internal" href="VeraGridEngine.html#subpackages">Subpackages</a><ul class="current">
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.Compilers.html">VeraGridEngine.Compilers package</a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.DataStructures.html">VeraGridEngine.DataStructures package</a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.Devices.html">VeraGridEngine.Devices package</a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.html">VeraGridEngine.IO package</a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.Simulations.html">VeraGridEngine.Simulations package</a></li>
+<li class="toctree-l4 current"><a class="reference internal" href="VeraGridEngine.Templates.html">VeraGridEngine.Templates package</a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.Topology.html">VeraGridEngine.Topology package</a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.Utils.html">VeraGridEngine.Utils package</a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.data.html">VeraGridEngine.data package</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="VeraGridEngine.html#submodules">Submodules</a></li>
+<li class="toctree-l3"><a class="reference internal" href="VeraGridEngine.html#module-VeraGridEngine.api">VeraGridEngine.api module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="VeraGridEngine.html#module-VeraGridEngine.basic_structures">VeraGridEngine.basic_structures module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="VeraGridEngine.html#module-VeraGridEngine.data_logger">VeraGridEngine.data_logger module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="VeraGridEngine.html#module-VeraGridEngine.enumerations">VeraGridEngine.enumerations module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="VeraGridEngine.html#module-VeraGridEngine">Module contents</a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../../index.html">VeraGrid</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../../../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="modules.html">VeraGridEngine</a></li>
+          <li class="breadcrumb-item"><a href="VeraGridEngine.html">VeraGridEngine package</a></li>
+          <li class="breadcrumb-item"><a href="VeraGridEngine.Templates.html">VeraGridEngine.Templates package</a></li>
+          <li class="breadcrumb-item"><a href="VeraGridEngine.Templates.Rms.html">VeraGridEngine.Templates.Rms package</a></li>
+      <li class="breadcrumb-item active">VeraGridEngine.Templates.Rms.dc_line package</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="../../../_sources/rst_source/api/auto/VeraGridEngine.Templates.Rms.dc_line.rst.txt" rel="nofollow"> View page source</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="veragridengine-templates-rms-dc-line-package">
+<h1>VeraGridEngine.Templates.Rms.dc_line package<a class="headerlink" href="#veragridengine-templates-rms-dc-line-package" title="Link to this heading"></a></h1>
+<section id="submodules">
+<h2>Submodules<a class="headerlink" href="#submodules" title="Link to this heading"></a></h2>
+</section>
+<section id="module-VeraGridEngine.Templates.Rms.dc_line.dc_line_rms_template_v2">
+<span id="veragridengine-templates-rms-dc-line-dc-line-rms-template-v2-module"></span><h2>VeraGridEngine.Templates.Rms.dc_line.dc_line_rms_template_v2 module<a class="headerlink" href="#module-VeraGridEngine.Templates.Rms.dc_line.dc_line_rms_template_v2" title="Link to this heading"></a></h2>
+<p>RMS DC-line model with an explicit current state.</p>
+<dl class="py class">
+<dt class="sig sig-object py" id="VeraGridEngine.Templates.Rms.dc_line.dc_line_rms_template_v2.DcLineRmsTemplateV2">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">VeraGridEngine.Templates.Rms.dc_line.dc_line_rms_template_v2.</span></span><span class="sig-name descname"><span class="pre">DcLineRmsTemplateV2</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">vf</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="VeraGridEngine.Devices.Dynamic.html#VeraGridEngine.Devices.Dynamic.var_factory.VarFactory" title="VeraGridEngine.Devices.Dynamic.var_factory.VarFactory"><span class="pre">VarFactory</span></a></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../../_modules/VeraGridEngine/Templates/Rms/dc_line/dc_line_rms_template_v2.html#DcLineRmsTemplateV2"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#VeraGridEngine.Templates.Rms.dc_line.dc_line_rms_template_v2.DcLineRmsTemplateV2" title="Link to this definition"></a></dt>
+<dd><p>Bases: <a class="reference internal" href="VeraGridEngine.Templates.html#VeraGridEngine.Templates.template_types.TemplateDefinition" title="VeraGridEngine.Templates.template_types.TemplateDefinition"><code class="xref py py-class docutils literal notranslate"><span class="pre">TemplateDefinition</span></code></a></p>
+<p>Editable definition of the explicit-state R-L DC-line model.</p>
+<dl class="py method">
+<dt class="sig sig-object py" id="VeraGridEngine.Templates.Rms.dc_line.dc_line_rms_template_v2.DcLineRmsTemplateV2.eval">
+<span class="sig-name descname"><span class="pre">eval</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="VeraGridEngine.Devices.Dynamic.html#VeraGridEngine.Devices.Dynamic.rms_template.RmsModelTemplate" title="VeraGridEngine.Devices.Dynamic.rms_template.RmsModelTemplate"><span class="pre">RmsModelTemplate</span></a></span></span><a class="reference internal" href="../../../_modules/VeraGridEngine/Templates/Rms/dc_line/dc_line_rms_template_v2.html#DcLineRmsTemplateV2.eval"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#VeraGridEngine.Templates.Rms.dc_line.dc_line_rms_template_v2.DcLineRmsTemplateV2.eval" title="Link to this definition"></a></dt>
+<dd><p>Build the DC-line model from the current editor property values.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Configured explicit-state RMS DC-line template.</p>
+</dd>
+</dl>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="VeraGridEngine.Templates.Rms.dc_line.dc_line_rms_template_v2.build_dc_line_rms_v2">
+<span class="sig-prename descclassname"><span class="pre">VeraGridEngine.Templates.Rms.dc_line.dc_line_rms_template_v2.</span></span><span class="sig-name descname"><span class="pre">build_dc_line_rms_v2</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">vfactory</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="VeraGridEngine.Devices.Dynamic.html#VeraGridEngine.Devices.Dynamic.var_factory.VarFactory" title="VeraGridEngine.Devices.Dynamic.var_factory.VarFactory"><span class="pre">VarFactory</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">name</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">'DC</span> <span class="pre">line'</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="VeraGridEngine.Devices.Dynamic.html#VeraGridEngine.Devices.Dynamic.rms_template.RmsModelTemplate" title="VeraGridEngine.Devices.Dynamic.rms_template.RmsModelTemplate"><span class="pre">RmsModelTemplate</span></a></span></span><a class="reference internal" href="../../../_modules/VeraGridEngine/Templates/Rms/dc_line/dc_line_rms_template_v2.html#build_dc_line_rms_v2"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#VeraGridEngine.Templates.Rms.dc_line.dc_line_rms_template_v2.build_dc_line_rms_v2" title="Link to this definition"></a></dt>
+<dd><p>Build a series R-L DC line with current as an ordinary RMS state.</p>
+<p>The state equation is
+<code class="docutils literal notranslate"><span class="pre">dI_dc/dt</span> <span class="pre">=</span> <span class="pre">(Vdc_f</span> <span class="pre">-</span> <span class="pre">Vdc_t</span> <span class="pre">-</span> <span class="pre">R_dc</span> <span class="pre">I_dc)</span> <span class="pre">/</span> <span class="pre">L_dc</span></code>. Terminal
+powers follow the branch sign convention <code class="docutils literal notranslate"><span class="pre">Pf</span> <span class="pre">=</span> <span class="pre">Vdc_f</span> <span class="pre">I_dc</span></code> and
+<code class="docutils literal notranslate"><span class="pre">Pt</span> <span class="pre">=</span> <span class="pre">-Vdc_t</span> <span class="pre">I_dc</span></code>.</p>
+<p>The root block owns the device interface. A child block owns the equations,
+parameter declarations and static-parameter mapping so every mapping target
+belongs to the same block that declares it. This keeps the model visible and
+editable in the Dynamic Editor without requiring equation decomposition on
+open.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>vfactory</strong> – Variable factory used to construct the symbolic model.</p></li>
+<li><p><strong>name</strong> – Root block and template display name.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>Reusable RMS template for a static DC-line device.</p>
+</dd>
+</dl>
+</dd></dl>
+
+</section>
+<section id="module-VeraGridEngine.Templates.Rms.dc_line.dc_valve_rms_template">
+<span id="veragridengine-templates-rms-dc-line-dc-valve-rms-template-module"></span><h2>VeraGridEngine.Templates.Rms.dc_line.dc_valve_rms_template module<a class="headerlink" href="#module-VeraGridEngine.Templates.Rms.dc_line.dc_valve_rms_template" title="Link to this heading"></a></h2>
+<dl class="py function">
+<dt class="sig sig-object py" id="VeraGridEngine.Templates.Rms.dc_line.dc_valve_rms_template.build_dc_valve_rms_template">
+<span class="sig-prename descclassname"><span class="pre">VeraGridEngine.Templates.Rms.dc_line.dc_valve_rms_template.</span></span><span class="sig-name descname"><span class="pre">build_dc_valve_rms_template</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">vfactory</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="VeraGridEngine.Devices.Dynamic.html#VeraGridEngine.Devices.Dynamic.var_factory.VarFactory" title="VeraGridEngine.Devices.Dynamic.var_factory.VarFactory"><span class="pre">VarFactory</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">resistance_pu</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">0.001</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">off_conductance_pu</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">1e-06</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="VeraGridEngine.Devices.Dynamic.html#VeraGridEngine.Devices.Dynamic.rms_template.RmsModelTemplate" title="VeraGridEngine.Devices.Dynamic.rms_template.RmsModelTemplate"><span class="pre">RmsModelTemplate</span></a></span></span><a class="reference internal" href="../../../_modules/VeraGridEngine/Templates/Rms/dc_line/dc_valve_rms_template.html#build_dc_valve_rms_template"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#VeraGridEngine.Templates.Rms.dc_line.dc_valve_rms_template.build_dc_valve_rms_template" title="Link to this definition"></a></dt>
+<dd><p>Build a gate-controlled, initially blocked two-terminal DC valve.</p>
+<p>A blocked valve is not an ideal open circuit: it conducts through its off
+conductance. Without it, a DC island behind blocked valves has no
+electrical connection and its voltage is undetermined.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>vfactory</strong> – Symbolic variable factory shared by the circuit.</p></li>
+<li><p><strong>resistance_pu</strong> – On resistance on the common terminal voltage base.
+The default is the value a catalogue valve starts with.</p></li>
+<li><p><strong>off_conductance_pu</strong> – Off conductance of the blocked valve on the same base.
+The default is the value a catalogue valve starts with.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>RMS switch template with terminal powers and a scalar gate input.</p>
+</dd>
+</dl>
+</dd></dl>
+
+</section>
+<section id="module-VeraGridEngine.Templates.Rms.dc_line.dc_voltage_source">
+<span id="veragridengine-templates-rms-dc-line-dc-voltage-source-module"></span><h2>VeraGridEngine.Templates.Rms.dc_line.dc_voltage_source module<a class="headerlink" href="#module-VeraGridEngine.Templates.Rms.dc_line.dc_voltage_source" title="Link to this heading"></a></h2>
+<dl class="py function">
+<dt class="sig sig-object py" id="VeraGridEngine.Templates.Rms.dc_line.dc_voltage_source.DCCurrentSource">
+<span class="sig-prename descclassname"><span class="pre">VeraGridEngine.Templates.Rms.dc_line.dc_voltage_source.</span></span><span class="sig-name descname"><span class="pre">DCCurrentSource</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">vfactory</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="VeraGridEngine.Devices.Dynamic.html#VeraGridEngine.Devices.Dynamic.var_factory.VarFactory" title="VeraGridEngine.Devices.Dynamic.var_factory.VarFactory"><span class="pre">VarFactory</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">Vdc</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="VeraGridEngine.Utils.Symbolic.html#VeraGridEngine.Utils.Symbolic.symbolic.Var" title="VeraGridEngine.Utils.Symbolic.symbolic.Var"><span class="pre">Var</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">name</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">'DC</span> <span class="pre">current</span> <span class="pre">source</span> <span class="pre">RMS</span> <span class="pre">template'</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="VeraGridEngine.Devices.Dynamic.html#VeraGridEngine.Devices.Dynamic.rms_template.RmsModelTemplate" title="VeraGridEngine.Devices.Dynamic.rms_template.RmsModelTemplate"><span class="pre">RmsModelTemplate</span></a></span></span><a class="reference internal" href="../../../_modules/VeraGridEngine/Templates/Rms/dc_line/dc_voltage_source.html#DCCurrentSource"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#VeraGridEngine.Templates.Rms.dc_line.dc_voltage_source.DCCurrentSource" title="Link to this definition"></a></dt>
+<dd><p>Builds an RMS model template for a DC current source with capacitive filtering.</p>
+<p>Models a DC current source (e.g., fuel cell, grid-connected inverter) connected through
+a DC-link capacitor and series resistance. The model captures the DC-side dynamics
+and power injection into the AC grid.</p>
+<p>The circuit consists of:
+- DC voltage source (Vpv) with internal resistance (Rpv)
+- DC-link capacitor (C) for energy storage and ripple filtering
+- DC current (Idc) and power (Pdc) output to the converter</p>
+<dl class="simple">
+<dt>The differential-algebraic equations governing the system:</dt><dd><ul class="simple">
+<li><p>Algebraic: Pdc = Idc * Vdc (power balance)</p></li>
+<li><p>Algebraic: Vpv = Vpv0 (source voltage)</p></li>
+<li><p>Differential: C*dVdc/dt + Idc = (Vpv - Vdc)/Rpv (capacitor dynamics)</p></li>
+</ul>
+</dd>
+</dl>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>vfactory</strong> – Factory that owns the symbolic variables in the model.</p></li>
+<li><p><strong>Vdc</strong> – DC-link voltage state variable in per unit.</p></li>
+<li><p><strong>name</strong> – Name assigned to the generated RMS model template.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>Configured DC current-source RMS model template.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="VeraGridEngine.Templates.Rms.dc_line.dc_voltage_source.DCPVSourceAveraged">
+<span class="sig-prename descclassname"><span class="pre">VeraGridEngine.Templates.Rms.dc_line.dc_voltage_source.</span></span><span class="sig-name descname"><span class="pre">DCPVSourceAveraged</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">vfactory</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="VeraGridEngine.Devices.Dynamic.html#VeraGridEngine.Devices.Dynamic.var_factory.VarFactory" title="VeraGridEngine.Devices.Dynamic.var_factory.VarFactory"><span class="pre">VarFactory</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">Vdc</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="VeraGridEngine.Utils.Symbolic.html#VeraGridEngine.Utils.Symbolic.symbolic.Var" title="VeraGridEngine.Utils.Symbolic.symbolic.Var"><span class="pre">Var</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">name</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">'Averaged</span> <span class="pre">PV</span> <span class="pre">DC</span> <span class="pre">source</span> <span class="pre">RMS</span> <span class="pre">template'</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="VeraGridEngine.Devices.Dynamic.html#VeraGridEngine.Devices.Dynamic.rms_template.RmsModelTemplate" title="VeraGridEngine.Devices.Dynamic.rms_template.RmsModelTemplate"><span class="pre">RmsModelTemplate</span></a></span></span><a class="reference internal" href="../../../_modules/VeraGridEngine/Templates/Rms/dc_line/dc_voltage_source.html#DCPVSourceAveraged"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#VeraGridEngine.Templates.Rms.dc_line.dc_voltage_source.DCPVSourceAveraged" title="Link to this definition"></a></dt>
+<dd><p>Averaged PV source with MPPT-like voltage reference and DC-link capacitor.</p>
+<p>Model structure:
+- Irradiance/temperature dependent available PV current (Ipv_av)
+- MPPT voltage reference set to estimated Vmp
+- Averaged boost relation to inject DC current into the link
+- DC-link capacitor dynamics: Cdc * dVdc/dt + Idc - Idc_src = 0</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>vfactory</strong> – Factory that owns the symbolic variables in the model.</p></li>
+<li><p><strong>Vdc</strong> – DC-link voltage state variable in per unit.</p></li>
+<li><p><strong>name</strong> – Name assigned to the generated RMS model template.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>Configured averaged photovoltaic DC-source RMS model template.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="VeraGridEngine.Templates.Rms.dc_line.dc_voltage_source.DCPowerLimitedSource">
+<span class="sig-prename descclassname"><span class="pre">VeraGridEngine.Templates.Rms.dc_line.dc_voltage_source.</span></span><span class="sig-name descname"><span class="pre">DCPowerLimitedSource</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">vfactory</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="VeraGridEngine.Devices.Dynamic.html#VeraGridEngine.Devices.Dynamic.var_factory.VarFactory" title="VeraGridEngine.Devices.Dynamic.var_factory.VarFactory"><span class="pre">VarFactory</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">Vdc</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="VeraGridEngine.Utils.Symbolic.html#VeraGridEngine.Utils.Symbolic.symbolic.Var" title="VeraGridEngine.Utils.Symbolic.symbolic.Var"><span class="pre">Var</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">name</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">'DC</span> <span class="pre">power-limited</span> <span class="pre">source</span> <span class="pre">RMS</span> <span class="pre">template'</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="VeraGridEngine.Devices.Dynamic.html#VeraGridEngine.Devices.Dynamic.rms_template.RmsModelTemplate" title="VeraGridEngine.Devices.Dynamic.rms_template.RmsModelTemplate"><span class="pre">RmsModelTemplate</span></a></span></span><a class="reference internal" href="../../../_modules/VeraGridEngine/Templates/Rms/dc_line/dc_voltage_source.html#DCPowerLimitedSource"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#VeraGridEngine.Templates.Rms.dc_line.dc_voltage_source.DCPowerLimitedSource" title="Link to this definition"></a></dt>
+<dd><p>RMS DC source driven by a power reference with saturation.</p>
+<p>This model injects a commanded DC power into the DC-link while limiting
+the requested power with hard saturation:</p>
+<blockquote>
+<div><p>P_cmd = hard_sat(Pdc_ref0, -Pmax, Pmax)
+Idc_src = P_cmd / (Vdc + eps_v)</p>
+</div></blockquote>
+<p>DC-link dynamics are then:</p>
+<blockquote>
+<div><p>C * dVdc/dt + Idc - Idc_src = 0</p>
+</div></blockquote>
+<p>where Pdc = Idc * Vdc is the converter-side DC power variable.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>vfactory</strong> – Factory that owns the symbolic variables in the model.</p></li>
+<li><p><strong>Vdc</strong> – DC-link voltage state variable in per unit.</p></li>
+<li><p><strong>name</strong> – Name assigned to the generated RMS model template.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>Configured power-limited DC-source RMS model template.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="VeraGridEngine.Templates.Rms.dc_line.dc_voltage_source.DCSimpleSourceAveraged">
+<span class="sig-prename descclassname"><span class="pre">VeraGridEngine.Templates.Rms.dc_line.dc_voltage_source.</span></span><span class="sig-name descname"><span class="pre">DCSimpleSourceAveraged</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">vfactory</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="VeraGridEngine.Devices.Dynamic.html#VeraGridEngine.Devices.Dynamic.var_factory.VarFactory" title="VeraGridEngine.Devices.Dynamic.var_factory.VarFactory"><span class="pre">VarFactory</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">Vdc</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="VeraGridEngine.Utils.Symbolic.html#VeraGridEngine.Utils.Symbolic.symbolic.Var" title="VeraGridEngine.Utils.Symbolic.symbolic.Var"><span class="pre">Var</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">name</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">'Simple</span> <span class="pre">averaged</span> <span class="pre">DC</span> <span class="pre">source</span> <span class="pre">RMS</span> <span class="pre">template'</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="VeraGridEngine.Devices.Dynamic.html#VeraGridEngine.Devices.Dynamic.rms_template.RmsModelTemplate" title="VeraGridEngine.Devices.Dynamic.rms_template.RmsModelTemplate"><span class="pre">RmsModelTemplate</span></a></span></span><a class="reference internal" href="../../../_modules/VeraGridEngine/Templates/Rms/dc_line/dc_voltage_source.html#DCSimpleSourceAveraged"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#VeraGridEngine.Templates.Rms.dc_line.dc_voltage_source.DCSimpleSourceAveraged" title="Link to this definition"></a></dt>
+<dd><p>Simplified averaged DC source with a DC-link capacitor.</p>
+<p>Model structure:
+- A controlled or fixed DC current source injects current into the DC link.
+- The converter extracts active power from the DC link.
+- A parallel DC resistance models losses/damping.
+- The DC-link capacitor defines the Vdc dynamic state.</p>
+<p>The core equation is:</p>
+<blockquote>
+<div><p>Cdc * dVdc/dt = Idc_src - Idc_conv - Vdc / Rdc</p>
+</div></blockquote>
+<p>with:</p>
+<blockquote>
+<div><p>Pdc = Vdc * Idc_conv</p>
+</div></blockquote>
+<p>Sign convention:
+- Idc_src &gt; 0 injects current into the DC link.
+- Idc_conv &gt; 0 means the converter extracts power from the DC link.
+- Pdc &gt; 0 means active power is delivered from DC side to AC side.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>vfactory</strong> – Factory that owns the symbolic variables in the model.</p></li>
+<li><p><strong>Vdc</strong> – DC-link voltage state variable in per unit.</p></li>
+<li><p><strong>name</strong> – Name assigned to the generated RMS model template.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>Configured simplified averaged DC-source RMS model template.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="VeraGridEngine.Templates.Rms.dc_line.dc_voltage_source.DCVoltageSource">
+<span class="sig-prename descclassname"><span class="pre">VeraGridEngine.Templates.Rms.dc_line.dc_voltage_source.</span></span><span class="sig-name descname"><span class="pre">DCVoltageSource</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">vfactory</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="VeraGridEngine.Devices.Dynamic.html#VeraGridEngine.Devices.Dynamic.var_factory.VarFactory" title="VeraGridEngine.Devices.Dynamic.var_factory.VarFactory"><span class="pre">VarFactory</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">Vdc</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="VeraGridEngine.Utils.Symbolic.html#VeraGridEngine.Utils.Symbolic.symbolic.Var" title="VeraGridEngine.Utils.Symbolic.symbolic.Var"><span class="pre">Var</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">name</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">'DC</span> <span class="pre">voltage</span> <span class="pre">source</span> <span class="pre">RMS</span> <span class="pre">template'</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="VeraGridEngine.Devices.Dynamic.html#VeraGridEngine.Devices.Dynamic.rms_template.RmsModelTemplate" title="VeraGridEngine.Devices.Dynamic.rms_template.RmsModelTemplate"><span class="pre">RmsModelTemplate</span></a></span></span><a class="reference internal" href="../../../_modules/VeraGridEngine/Templates/Rms/dc_line/dc_voltage_source.html#DCVoltageSource"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#VeraGridEngine.Templates.Rms.dc_line.dc_voltage_source.DCVoltageSource" title="Link to this definition"></a></dt>
+<dd><p>Builds an RMS model template for a DC voltage source with capacitive filtering.</p>
+<p>Models a DC voltage source (e.g., photovoltaic array, battery) connected through
+a DC-link capacitor and series resistance. The model captures the DC-side dynamics
+and power injection into the AC grid.</p>
+<p>The circuit consists of:
+- DC voltage source (Vpv) with internal resistance (Rpv)
+- DC-link capacitor (C) for energy storage and ripple filtering
+- DC current (Idc) and power (Pdc) output to the converter</p>
+<dl class="simple">
+<dt>The differential-algebraic equations governing the system:</dt><dd><ul class="simple">
+<li><p>Algebraic: Pdc = Idc * Vdc (power balance)</p></li>
+<li><p>Algebraic: Vpv = Vpv0 (source voltage)</p></li>
+<li><p>Differential: C*dVdc/dt + Idc = (Vpv - Vdc)/Rpv (capacitor dynamics)</p></li>
+</ul>
+</dd>
+</dl>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>vfactory</strong> – Factory that owns the symbolic variables in the model.</p></li>
+<li><p><strong>Vdc</strong> – DC-link voltage state variable in per unit.</p></li>
+<li><p><strong>name</strong> – Name assigned to the generated RMS model template.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>Configured DC voltage-source RMS model template.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="VeraGridEngine.Templates.Rms.dc_line.dc_voltage_source.build_dc_constant_current_rms_template">
+<span class="sig-prename descclassname"><span class="pre">VeraGridEngine.Templates.Rms.dc_line.dc_voltage_source.</span></span><span class="sig-name descname"><span class="pre">build_dc_constant_current_rms_template</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">vfactory</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="VeraGridEngine.Devices.Dynamic.html#VeraGridEngine.Devices.Dynamic.var_factory.VarFactory" title="VeraGridEngine.Devices.Dynamic.var_factory.VarFactory"><span class="pre">VarFactory</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">commanded_current_base_pu</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="VeraGridEngine.Devices.Dynamic.html#VeraGridEngine.Devices.Dynamic.rms_template.RmsModelTemplate" title="VeraGridEngine.Devices.Dynamic.rms_template.RmsModelTemplate"><span class="pre">RmsModelTemplate</span></a></span></span><a class="reference internal" href="../../../_modules/VeraGridEngine/Templates/Rms/dc_line/dc_voltage_source.html#build_dc_constant_current_rms_template"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#VeraGridEngine.Templates.Rms.dc_line.dc_voltage_source.build_dc_constant_current_rms_template" title="Link to this definition"></a></dt>
+<dd><p>Build the algebraic RMS model for one terminal of an ideal DC current source.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>vfactory</strong> – Variable factory for the model and terminal variables.</p></li>
+<li><p><strong>commanded_current_base_pu</strong> – Signed terminal current base for a connected i0dc port.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>Current injection template exposing DC voltage and active power.</p>
+</dd>
+</dl>
+</dd></dl>
+
+</section>
+<section id="module-VeraGridEngine.Templates.Rms.dc_line.rte_average_vsc_hvdc_rms_template">
+<span id="veragridengine-templates-rms-dc-line-rte-average-vsc-hvdc-rms-template-module"></span><h2>VeraGridEngine.Templates.Rms.dc_line.rte_average_vsc_hvdc_rms_template module<a class="headerlink" href="#module-VeraGridEngine.Templates.Rms.dc_line.rte_average_vsc_hvdc_rms_template" title="Link to this heading"></a></h2>
+<p>Colib RTE average phasor VSC-HVDC terminal template.</p>
+<dl class="py function">
+<dt class="sig sig-object py" id="VeraGridEngine.Templates.Rms.dc_line.rte_average_vsc_hvdc_rms_template.get_rte_average_vsc_hvdc_rms_template">
+<span class="sig-prename descclassname"><span class="pre">VeraGridEngine.Templates.Rms.dc_line.rte_average_vsc_hvdc_rms_template.</span></span><span class="sig-name descname"><span class="pre">get_rte_average_vsc_hvdc_rms_template</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">vf</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="VeraGridEngine.Devices.Dynamic.html#VeraGridEngine.Devices.Dynamic.var_factory.VarFactory" title="VeraGridEngine.Devices.Dynamic.var_factory.VarFactory"><span class="pre">VarFactory</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">name</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">'RTE</span> <span class="pre">average</span> <span class="pre">VSC-HVDC'</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="VeraGridEngine.Devices.Dynamic.html#VeraGridEngine.Devices.Dynamic.rms_template.RmsModelTemplate" title="VeraGridEngine.Devices.Dynamic.rms_template.RmsModelTemplate"><span class="pre">RmsModelTemplate</span></a></span></span><a class="reference internal" href="../../../_modules/VeraGridEngine/Templates/Rms/dc_line/rte_average_vsc_hvdc_rms_template.html#get_rte_average_vsc_hvdc_rms_template"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#VeraGridEngine.Templates.Rms.dc_line.rte_average_vsc_hvdc_rms_template.get_rte_average_vsc_hvdc_rms_template" title="Link to this definition"></a></dt>
+<dd><p>Build one RTE-style average phasor VSC-HVDC terminal.</p>
+<p>The native terminal provides the Colib DC-voltage, active/reactive-current,
+and U/Q-control boundary. Two instances, one Vdc/Q and one Pdc/Q, compose a
+point-to-point RTE link through VeraGrid’s DC network components.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>vf</strong> – Variable factory used to allocate symbolic variables.</p></li>
+<li><p><strong>name</strong> – Unique converter-station name.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>Explicit-state RMS VSC-HVDC terminal template.</p>
+</dd>
+</dl>
+</dd></dl>
+
+</section>
+<section id="module-VeraGridEngine.Templates.Rms.dc_line">
+<span id="module-contents"></span><h2>Module contents<a class="headerlink" href="#module-VeraGridEngine.Templates.Rms.dc_line" title="Link to this heading"></a></h2>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="VeraGridEngine.Templates.Rms.converters.html" class="btn btn-neutral float-left" title="VeraGridEngine.Templates.Rms.converters package" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="VeraGridEngine.Templates.Rms.excitation_limiters.html" class="btn btn-neutral float-right" title="VeraGridEngine.Templates.Rms.excitation_limiters package" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2025, Santiago Peñate Vera et. al..</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

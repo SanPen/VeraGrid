@@ -1,0 +1,616 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../../../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VeraGridEngine.Templates.Rms.voltage_compensators package &mdash; VeraGrid 7.0.3 documentation</title>
+      <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/graphviz.css?v=4ae1632d" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/style.css?v=551622eb" />
+
+  
+      <script src="../../../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../../../_static/documentation_options.js?v=d81d3405"></script>
+      <script src="../../../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../../../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../../../genindex.html" />
+    <link rel="search" title="Search" href="../../../search.html" />
+    <link rel="next" title="VeraGridEngine.Templates.Rms.wind_generation package" href="VeraGridEngine.Templates.Rms.wind_generation.html" />
+    <link rel="prev" title="VeraGridEngine.Templates.Rms.transformers package" href="VeraGridEngine.Templates.Rms.transformers.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../../../index.html" class="icon icon-home">
+            VeraGrid
+              <img src="../../../_static/veragrid-logo.svg" class="logo" alt="Logo"/>
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../../../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/installation.html">💽 Installation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/user_interface.html">📊 User interface</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/veragrid_scripting_guide.html">📑 VeraGrid scripting guide</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/grid_analysis.html">🔎 Grid analysis</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/structure.html">🌁 Structure of VeraGrid</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/modelling.html">📐 Grid Modelling</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/device_relationships.html">🌟 Device Relationship Graph</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/model_debugging.html">🪲 Model debugging</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/file_operations.html">💾 File loading and saving</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/import.html">Importing data</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/export.html">Exporting data</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/topology.html">🌵 Topology</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/clustering.html">🎳 Clustering</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/grid_reduction.html">👾 Grid Reduction</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/procedural_grid.html">🕸️ Procedural Grid Expansion</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/power_flow.html">🔥 Power flow</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/harmonics.html">🌊 Three-phase harmonics</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/linear_analysis.html">📏 Linear analysis</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/optimal_power_flow.html">🏁 Optimal power flow</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/sddp.html">💧🔋 Stochastic Dual Dynamic Programming (SDDP)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/short_circuit.html">⚡ Short-Circuit</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/protection_coordination.html">🛡️ Protection Coordination</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/protection_sequence.html">⚡ Protection Operation Sequences</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/stochastic_power_flow.html">🎲 Stochastic power flow</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/continuation_power_flow.html">➿ Continuation power flow</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/sigma_analysis.html">🌘 Sigma analysis</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/solar_wizard.html">☀️ Solar power wizard</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/contingency_analysis.html">💥 Contingency analysis</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/investment_optimization.html">🏦 Investment optimization</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/cascading.html">🎢 Cascading</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/net_transfer_capacity.html">🚢 Net transfer capacity optimization</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/nodal_hosting_capacity.html">🏭 Nodal hosting capacity</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/reliability.html">🚧 Reliability</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/state_estimation.html">🌀 State estimation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/dynamic_simulations.html">🧲 Dynamic simulations</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/fmu.html">🔌 Functional Mock-up Units (FMUs)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/development.html">💻 Development</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/plugins.html">🧩 Plugins</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/license.html">📜 License</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/data_models.html">Data Models</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="modules.html">VeraGridEngine</a><ul class="current">
+<li class="toctree-l2 current"><a class="reference internal" href="VeraGridEngine.html">VeraGridEngine package</a><ul class="current">
+<li class="toctree-l3 current"><a class="reference internal" href="VeraGridEngine.html#subpackages">Subpackages</a><ul class="current">
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.Compilers.html">VeraGridEngine.Compilers package</a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.DataStructures.html">VeraGridEngine.DataStructures package</a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.Devices.html">VeraGridEngine.Devices package</a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.html">VeraGridEngine.IO package</a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.Simulations.html">VeraGridEngine.Simulations package</a></li>
+<li class="toctree-l4 current"><a class="reference internal" href="VeraGridEngine.Templates.html">VeraGridEngine.Templates package</a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.Topology.html">VeraGridEngine.Topology package</a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.Utils.html">VeraGridEngine.Utils package</a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.data.html">VeraGridEngine.data package</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="VeraGridEngine.html#submodules">Submodules</a></li>
+<li class="toctree-l3"><a class="reference internal" href="VeraGridEngine.html#module-VeraGridEngine.api">VeraGridEngine.api module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="VeraGridEngine.html#module-VeraGridEngine.basic_structures">VeraGridEngine.basic_structures module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="VeraGridEngine.html#module-VeraGridEngine.data_logger">VeraGridEngine.data_logger module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="VeraGridEngine.html#module-VeraGridEngine.enumerations">VeraGridEngine.enumerations module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="VeraGridEngine.html#module-VeraGridEngine">Module contents</a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../../index.html">VeraGrid</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../../../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="modules.html">VeraGridEngine</a></li>
+          <li class="breadcrumb-item"><a href="VeraGridEngine.html">VeraGridEngine package</a></li>
+          <li class="breadcrumb-item"><a href="VeraGridEngine.Templates.html">VeraGridEngine.Templates package</a></li>
+          <li class="breadcrumb-item"><a href="VeraGridEngine.Templates.Rms.html">VeraGridEngine.Templates.Rms package</a></li>
+      <li class="breadcrumb-item active">VeraGridEngine.Templates.Rms.voltage_compensators package</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="../../../_sources/rst_source/api/auto/VeraGridEngine.Templates.Rms.voltage_compensators.rst.txt" rel="nofollow"> View page source</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="veragridengine-templates-rms-voltage-compensators-package">
+<h1>VeraGridEngine.Templates.Rms.voltage_compensators package<a class="headerlink" href="#veragridengine-templates-rms-voltage-compensators-package" title="Link to this heading"></a></h1>
+<section id="submodules">
+<h2>Submodules<a class="headerlink" href="#submodules" title="Link to this heading"></a></h2>
+</section>
+<section id="module-VeraGridEngine.Templates.Rms.voltage_compensators.ccomp4a">
+<span id="veragridengine-templates-rms-voltage-compensators-ccomp4a-module"></span><h2>VeraGridEngine.Templates.Rms.voltage_compensators.ccomp4a module<a class="headerlink" href="#module-VeraGridEngine.Templates.Rms.voltage_compensators.ccomp4a" title="Link to this heading"></a></h2>
+<p>Four-unit reactive-current sharing correction for a local voltage regulator.</p>
+<dl class="py function">
+<dt class="sig sig-object py" id="VeraGridEngine.Templates.Rms.voltage_compensators.ccomp4a.build_ccomp4a_template">
+<span class="sig-prename descclassname"><span class="pre">VeraGridEngine.Templates.Rms.voltage_compensators.ccomp4a.</span></span><span class="sig-name descname"><span class="pre">build_ccomp4a_template</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">vf</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="VeraGridEngine.Devices.Dynamic.html#VeraGridEngine.Devices.Dynamic.var_factory.VarFactory" title="VeraGridEngine.Devices.Dynamic.var_factory.VarFactory"><span class="pre">VarFactory</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">name</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">gains</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">tuple</span><span class="p"><span class="pre">[</span></span><span class="pre">float</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">float</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">float</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">float</span><span class="p"><span class="pre">]</span></span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">(1.0,</span> <span class="pre">-1.0,</span> <span class="pre">0.0,</span> <span class="pre">0.0)</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">overall_gain</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">1.0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">lower_limit</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">-0.1</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">upper_limit</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">0.1</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="VeraGridEngine.Devices.Dynamic.html#VeraGridEngine.Devices.Dynamic.rms_template.RmsModelTemplate" title="VeraGridEngine.Devices.Dynamic.rms_template.RmsModelTemplate"><span class="pre">RmsModelTemplate</span></a></span></span><a class="reference internal" href="../../../_modules/VeraGridEngine/Templates/Rms/voltage_compensators/ccomp4a.html#build_ccomp4a_template"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#VeraGridEngine.Templates.Rms.voltage_compensators.ccomp4a.build_ccomp4a_template" title="Link to this definition"></a></dt>
+<dd><p>Build a bounded cross-current correction from up to four generating units.</p>
+<p>The signed reactive-current measurements are individually weighted and
+summed. Overall gain Kc converts that imbalance into a voltage correction,
+bounded between Vmin and Vmax. The bounded correction is added to the local
+terminal-voltage magnitude; the limits apply to the correction, not the
+final measured voltage. Opposite-signed weights can balance reactive sharing,
+while a single negative weight provides line-drop compensation.</p>
+<p>Inputs are local <code class="docutils literal notranslate"><span class="pre">VtPu</span></code> followed by <code class="docutils literal notranslate"><span class="pre">Iq1Pu</span></code> through <code class="docutils literal notranslate"><span class="pre">Iq4Pu</span></code>. Each Iq is
+the signed imaginary/reactive component in the applicable terminal-current
+reference frame, not the rotor q-axis current merely because its name is
+similar. Currents from differently rated machines must first be expressed
+on the common base used by the gain coefficients. Unused units supply zero.
+The stateless graph exposes measured voltage <code class="docutils literal notranslate"><span class="pre">VcPu</span></code> and the bounded
+<code class="docutils literal notranslate"><span class="pre">CorrectionPu</span></code>; equilibrium uses the same live current-weighting equations.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>vf</strong> – Symbol factory owning this instance.</p></li>
+<li><p><strong>name</strong> – Optional label, defaulting to CCOMP4A.</p></li>
+<li><p><strong>gains</strong> – Four signed current weights K1 through K4 on a common base.</p></li>
+<li><p><strong>overall_gain</strong> – Overall imbalance-to-voltage gain Kc.</p></li>
+<li><p><strong>lower_limit</strong> – Lower bound on the voltage correction.</p></li>
+<li><p><strong>upper_limit</strong> – Upper bound on the voltage correction.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>Native four-unit sharing compensator without dynamic states.</p>
+</dd>
+<dt class="field-odd">Raises<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>ValueError</strong> – Nonfinite settings, wrong weight count or reversed limits.</p>
+</dd>
+</dl>
+</dd></dl>
+
+</section>
+<section id="module-VeraGridEngine.Templates.Rms.voltage_compensators.comp">
+<span id="veragridengine-templates-rms-voltage-compensators-comp-module"></span><h2>VeraGridEngine.Templates.Rms.voltage_compensators.comp module<a class="headerlink" href="#module-VeraGridEngine.Templates.Rms.voltage_compensators.comp" title="Link to this heading"></a></h2>
+<p>Reactive line-drop compensation for a voltage regulator’s measurement.</p>
+<dl class="py function">
+<dt class="sig sig-object py" id="VeraGridEngine.Templates.Rms.voltage_compensators.comp.build_comp_template">
+<span class="sig-prename descclassname"><span class="pre">VeraGridEngine.Templates.Rms.voltage_compensators.comp.</span></span><span class="sig-name descname"><span class="pre">build_comp_template</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">vf</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="VeraGridEngine.Devices.Dynamic.html#VeraGridEngine.Devices.Dynamic.var_factory.VarFactory" title="VeraGridEngine.Devices.Dynamic.var_factory.VarFactory"><span class="pre">VarFactory</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">name</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">reactance</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">0.0</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="VeraGridEngine.Devices.Dynamic.html#VeraGridEngine.Devices.Dynamic.rms_template.RmsModelTemplate" title="VeraGridEngine.Devices.Dynamic.rms_template.RmsModelTemplate"><span class="pre">RmsModelTemplate</span></a></span></span><a class="reference internal" href="../../../_modules/VeraGridEngine/Templates/Rms/voltage_compensators/comp.html#build_comp_template"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#VeraGridEngine.Templates.Rms.voltage_compensators.comp.build_comp_template" title="Link to this definition"></a></dt>
+<dd><p>Measure voltage behind a signed series reactance without adding states.</p>
+<p>The compensated phasor is <code class="docutils literal notranslate"><span class="pre">Vc</span> <span class="pre">=</span> <span class="pre">Vt</span> <span class="pre">-</span> <span class="pre">j*Xe*It</span></code> for current directed out of
+the generator. In rectangular coordinates its components are
+<code class="docutils literal notranslate"><span class="pre">Vc.real</span> <span class="pre">=</span> <span class="pre">Vt.real</span> <span class="pre">+</span> <span class="pre">Xe*It.imag</span></code> and
+<code class="docutils literal notranslate"><span class="pre">Vc.imag</span> <span class="pre">=</span> <span class="pre">Vt.imag</span> <span class="pre">-</span> <span class="pre">Xe*It.real</span></code>. The output is the magnitude of that
+phasor, not a linearized voltage correction. The minus sign is part of this
+component’s convention; it must not be replaced by a positive line-drop
+convention merely because the reactance parameter has the same units.</p>
+<p>Inputs are <code class="docutils literal notranslate"><span class="pre">VrPu</span></code>, <code class="docutils literal notranslate"><span class="pre">ViPu</span></code>, <code class="docutils literal notranslate"><span class="pre">IrPu</span></code> and <code class="docutils literal notranslate"><span class="pre">IiPu</span></code> in that order. Current
+and Xe must use the same current/impedance base, and voltage uses the exciter
+measurement base. Signed Xe permits sensing on either side of the terminal.
+Three algebraic equations expose both compensated components and <code class="docutils literal notranslate"><span class="pre">VcPu</span></code>;
+initialization evaluates those same equations at the supplied phasors.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>vf</strong> – Symbol factory owning the measurement graph.</p></li>
+<li><p><strong>name</strong> – Optional label, defaulting to COMP.</p></li>
+<li><p><strong>reactance</strong> – Signed per-unit compensation reactance on the input-current base.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>Stateless native rectangular-phasor compensator.</p>
+</dd>
+<dt class="field-odd">Raises<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>ValueError</strong> – Nonfinite reactance.</p>
+</dd>
+</dl>
+</dd></dl>
+
+</section>
+<section id="module-VeraGridEngine.Templates.Rms.voltage_compensators.compcc">
+<span id="veragridengine-templates-rms-voltage-compensators-compcc-module"></span><h2>VeraGridEngine.Templates.Rms.voltage_compensators.compcc module<a class="headerlink" href="#module-VeraGridEngine.Templates.Rms.voltage_compensators.compcc" title="Link to this heading"></a></h2>
+<p>Two-machine cross-compound voltage sensing with shared current compensation.</p>
+<dl class="py function">
+<dt class="sig sig-object py" id="VeraGridEngine.Templates.Rms.voltage_compensators.compcc.build_compcc_template">
+<span class="sig-prename descclassname"><span class="pre">VeraGridEngine.Templates.Rms.voltage_compensators.compcc.</span></span><span class="sig-name descname"><span class="pre">build_compcc_template</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">vf</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="VeraGridEngine.Devices.Dynamic.html#VeraGridEngine.Devices.Dynamic.var_factory.VarFactory" title="VeraGridEngine.Devices.Dynamic.var_factory.VarFactory"><span class="pre">VarFactory</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">name</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">shared_resistance</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">0.0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">shared_reactance</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">0.0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">individual_resistance</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">0.0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">individual_reactance</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">0.0</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="VeraGridEngine.Devices.Dynamic.html#VeraGridEngine.Devices.Dynamic.rms_template.RmsModelTemplate" title="VeraGridEngine.Devices.Dynamic.rms_template.RmsModelTemplate"><span class="pre">RmsModelTemplate</span></a></span></span><a class="reference internal" href="../../../_modules/VeraGridEngine/Templates/Rms/voltage_compensators/compcc.html#build_compcc_template"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#VeraGridEngine.Templates.Rms.voltage_compensators.compcc.build_compcc_template" title="Link to this definition"></a></dt>
+<dd><p>Build two compensated voltage measurements for a cross-compound unit.</p>
+<p>Both machines share terminal voltage Vt. The common voltage correction is
+<code class="docutils literal notranslate"><span class="pre">(I1+I2)*(R1+j*X1)/2</span></code> and is subtracted from Vt. An individual correction
+<code class="docutils literal notranslate"><span class="pre">Ik*(R2+j*X2)</span></code> is then added for each machine. The two outputs are the
+magnitudes of these resulting phasors; the individual terms must not be
+formed from half of the summed current because that would remove the
+cross-current sharing behavior.</p>
+<p>Open inputs are terminal <code class="docutils literal notranslate"><span class="pre">VrPu</span></code>, <code class="docutils literal notranslate"><span class="pre">ViPu</span></code>, followed by rectangular outgoing
+currents <code class="docutils literal notranslate"><span class="pre">I1rPu</span></code>, <code class="docutils literal notranslate"><span class="pre">I1iPu</span></code>, <code class="docutils literal notranslate"><span class="pre">I2rPu</span></code>, <code class="docutils literal notranslate"><span class="pre">I2iPu</span></code>. Both currents and the
+four impedances must use a common system base before connection. Outputs
+<code class="docutils literal notranslate"><span class="pre">Vc1Pu</span></code> and <code class="docutils literal notranslate"><span class="pre">Vc2Pu</span></code> feed the respective exciters. Six algebraic equations
+calculate phasor components and magnitudes; no controller state or artificial
+delay is introduced. Swapping machine currents swaps only the two outputs.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>vf</strong> – Symbol factory owning both measurement paths.</p></li>
+<li><p><strong>name</strong> – Optional label, defaulting to COMPCC.</p></li>
+<li><p><strong>shared_resistance</strong> – Common correction resistance R1 in per unit.</p></li>
+<li><p><strong>shared_reactance</strong> – Common correction reactance X1 in per unit.</p></li>
+<li><p><strong>individual_resistance</strong> – Individual correction resistance R2 in per unit.</p></li>
+<li><p><strong>individual_reactance</strong> – Individual correction reactance X2 in per unit.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>Stateless native two-machine compensator with two voltage outputs.</p>
+</dd>
+<dt class="field-odd">Raises<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>ValueError</strong> – Nonfinite impedance parameter.</p>
+</dd>
+</dl>
+</dd></dl>
+
+</section>
+<section id="module-VeraGridEngine.Templates.Rms.voltage_compensators.p_f_v_ar_type1_ieee_p_f_controller">
+<span id="veragridengine-templates-rms-voltage-compensators-p-f-v-ar-type1-ieee-p-f-controller-module"></span><h2>VeraGridEngine.Templates.Rms.voltage_compensators.p_f_v_ar_type1_ieee_p_f_controller module<a class="headerlink" href="#module-VeraGridEngine.Templates.Rms.voltage_compensators.p_f_v_ar_type1_ieee_p_f_controller" title="Link to this heading"></a></h2>
+<p>Equation-backed IEEE 421.5 Type I power-factor controller.</p>
+<dl class="py function">
+<dt class="sig sig-object py" id="VeraGridEngine.Templates.Rms.voltage_compensators.p_f_v_ar_type1_ieee_p_f_controller.build_p_f_v_ar_type1_i_e_e_e_p_f_controller_template">
+<span class="sig-prename descclassname"><span class="pre">VeraGridEngine.Templates.Rms.voltage_compensators.p_f_v_ar_type1_ieee_p_f_controller.</span></span><span class="sig-name descname"><span class="pre">build_p_f_v_ar_type1_i_e_e_e_p_f_controller_template</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">vfactory</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="VeraGridEngine.Devices.Dynamic.html#VeraGridEngine.Devices.Dynamic.var_factory.VarFactory" title="VeraGridEngine.Devices.Dynamic.var_factory.VarFactory"><span class="pre">VarFactory</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">name</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">ovex</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">bool</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">tpfc</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">5.0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">vitmin</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">0.1</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">vpf</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">1.0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">vpfcbw</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">0.02</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">vpfref</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">0.95</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">vvtmax</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">1.05</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">vvtmin</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">0.95</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="VeraGridEngine.Devices.Dynamic.html#VeraGridEngine.Devices.Dynamic.rms_template.RmsModelTemplate" title="VeraGridEngine.Devices.Dynamic.rms_template.RmsModelTemplate"><span class="pre">RmsModelTemplate</span></a></span></span><a class="reference internal" href="../../../_modules/VeraGridEngine/Templates/Rms/voltage_compensators/p_f_v_ar_type1_ieee_p_f_controller.html#build_p_f_v_ar_type1_i_e_e_e_p_f_controller_template"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#VeraGridEngine.Templates.Rms.voltage_compensators.p_f_v_ar_type1_ieee_p_f_controller.build_p_f_v_ar_type1_i_e_e_e_p_f_controller_template" title="Link to this definition"></a></dt>
+<dd><p>Build the IEEE 421.5-2005 §11.2 PF reference-adjuster controller.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>vfactory</strong> – Factory allocating equation and procedural output symbols.</p></li>
+<li><p><strong>name</strong> – Optional runtime model name.</p></li>
+<li><p><strong>ovex</strong> – Overexcitation selector used by PF normalization.</p></li>
+<li><p><strong>tpfc</strong> – Delay before a raise/lower contact picks up, in seconds.</p></li>
+<li><p><strong>vitmin</strong> – Minimum current magnitude enabling the controller.</p></li>
+<li><p><strong>vpf</strong> – Initial measured power-factor estimate.</p></li>
+<li><p><strong>vpfcbw</strong> – Power-factor error deadband half-width.</p></li>
+<li><p><strong>vpfref</strong> – Normalized power-factor reference.</p></li>
+<li><p><strong>vvtmax</strong> – Maximum terminal voltage enabling control.</p></li>
+<li><p><strong>vvtmin</strong> – Minimum terminal voltage enabling control.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>Controller with measured PF/current/voltage inputs and VCR/VCL outputs.</p>
+</dd>
+<dt class="field-odd">Raises<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>ValueError</strong> – Nonfinite values, invalid limits, or invalid timer/deadband.</p>
+</dd>
+</dl>
+</dd></dl>
+
+</section>
+<section id="module-VeraGridEngine.Templates.Rms.voltage_compensators.p_f_v_ar_type1_ieee_v_ar_controller">
+<span id="veragridengine-templates-rms-voltage-compensators-p-f-v-ar-type1-ieee-v-ar-controller-module"></span><h2>VeraGridEngine.Templates.Rms.voltage_compensators.p_f_v_ar_type1_ieee_v_ar_controller module<a class="headerlink" href="#module-VeraGridEngine.Templates.Rms.voltage_compensators.p_f_v_ar_type1_ieee_v_ar_controller" title="Link to this heading"></a></h2>
+<p>Equation-backed IEEE 421.5 Type I reactive-power controller.</p>
+<dl class="py function">
+<dt class="sig sig-object py" id="VeraGridEngine.Templates.Rms.voltage_compensators.p_f_v_ar_type1_ieee_v_ar_controller.build_p_f_v_ar_type1_i_e_e_e_v_ar_controller_template">
+<span class="sig-prename descclassname"><span class="pre">VeraGridEngine.Templates.Rms.voltage_compensators.p_f_v_ar_type1_ieee_v_ar_controller.</span></span><span class="sig-name descname"><span class="pre">build_p_f_v_ar_type1_i_e_e_e_v_ar_controller_template</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">vfactory</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="VeraGridEngine.Devices.Dynamic.html#VeraGridEngine.Devices.Dynamic.var_factory.VarFactory" title="VeraGridEngine.Devices.Dynamic.var_factory.VarFactory"><span class="pre">VarFactory</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">name</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">tvarc</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">5.0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">vvar</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">0.0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">vvarcbw</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">0.02</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">vvarref</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">0.0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">vvtmax</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">1.05</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">vvtmin</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">0.95</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="VeraGridEngine.Devices.Dynamic.html#VeraGridEngine.Devices.Dynamic.rms_template.RmsModelTemplate" title="VeraGridEngine.Devices.Dynamic.rms_template.RmsModelTemplate"><span class="pre">RmsModelTemplate</span></a></span></span><a class="reference internal" href="../../../_modules/VeraGridEngine/Templates/Rms/voltage_compensators/p_f_v_ar_type1_ieee_v_ar_controller.html#build_p_f_v_ar_type1_i_e_e_e_v_ar_controller_template"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#VeraGridEngine.Templates.Rms.voltage_compensators.p_f_v_ar_type1_ieee_v_ar_controller.build_p_f_v_ar_type1_i_e_e_e_v_ar_controller_template" title="Link to this definition"></a></dt>
+<dd><p>Build the IEEE 421.5-2005 §11.3 VAr reference-adjuster controller.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>vfactory</strong> – Factory allocating equation and procedural output symbols.</p></li>
+<li><p><strong>name</strong> – Optional runtime model name.</p></li>
+<li><p><strong>tvarc</strong> – Delay before a raise/lower contact picks up, in seconds.</p></li>
+<li><p><strong>vvar</strong> – Initial measured reactive-power value.</p></li>
+<li><p><strong>vvarcbw</strong> – Reactive-power error deadband half-width.</p></li>
+<li><p><strong>vvarref</strong> – Reactive-power reference.</p></li>
+<li><p><strong>vvtmax</strong> – Maximum terminal voltage enabling control.</p></li>
+<li><p><strong>vvtmin</strong> – Minimum terminal voltage enabling control.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>Controller with measured Q/voltage inputs and VCR/VCL outputs.</p>
+</dd>
+<dt class="field-odd">Raises<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>ValueError</strong> – Nonfinite values, invalid limits, or invalid timer/deadband.</p>
+</dd>
+</dl>
+</dd></dl>
+
+</section>
+<section id="module-VeraGridEngine.Templates.Rms.voltage_compensators.p_f_v_ar_type2_common1">
+<span id="veragridengine-templates-rms-voltage-compensators-p-f-v-ar-type2-common1-module"></span><h2>VeraGridEngine.Templates.Rms.voltage_compensators.p_f_v_ar_type2_common1 module<a class="headerlink" href="#module-VeraGridEngine.Templates.Rms.voltage_compensators.p_f_v_ar_type2_common1" title="Link to this heading"></a></h2>
+<p>CGMES PFVAr Type 2 common PI controller equations.</p>
+<dl class="py function">
+<dt class="sig sig-object py" id="VeraGridEngine.Templates.Rms.voltage_compensators.p_f_v_ar_type2_common1.build_p_f_v_ar_type2_common1_template">
+<span class="sig-prename descclassname"><span class="pre">VeraGridEngine.Templates.Rms.voltage_compensators.p_f_v_ar_type2_common1.</span></span><span class="sig-name descname"><span class="pre">build_p_f_v_ar_type2_common1_template</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">vfactory</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="VeraGridEngine.Devices.Dynamic.html#VeraGridEngine.Devices.Dynamic.var_factory.VarFactory" title="VeraGridEngine.Devices.Dynamic.var_factory.VarFactory"><span class="pre">VarFactory</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">name</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="VeraGridEngine.Devices.Dynamic.html#VeraGridEngine.Devices.Dynamic.rms_template.RmsModelTemplate" title="VeraGridEngine.Devices.Dynamic.rms_template.RmsModelTemplate"><span class="pre">RmsModelTemplate</span></a></span></span><a class="reference internal" href="../../../_modules/VeraGridEngine/Templates/Rms/voltage_compensators/p_f_v_ar_type2_common1.html#build_p_f_v_ar_type2_common1_template"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#VeraGridEngine.Templates.Rms.voltage_compensators.p_f_v_ar_type2_common1.build_p_f_v_ar_type2_common1_template" title="Link to this definition"></a></dt>
+<dd><p>Build the EA1390 selectable reactive-power/power-factor PI controller.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>vfactory</strong> – Factory that owns the equation variables.</p></li>
+<li><p><strong>name</strong> – Optional runtime template name.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>Controller with reactive-power and power-factor inputs and a bounded output.</p>
+</dd>
+</dl>
+</dd></dl>
+
+</section>
+<section id="module-VeraGridEngine.Templates.Rms.voltage_compensators.p_f_v_ar_type2_ieee_p_f_controller">
+<span id="veragridengine-templates-rms-voltage-compensators-p-f-v-ar-type2-ieee-p-f-controller-module"></span><h2>VeraGridEngine.Templates.Rms.voltage_compensators.p_f_v_ar_type2_ieee_p_f_controller module<a class="headerlink" href="#module-VeraGridEngine.Templates.Rms.voltage_compensators.p_f_v_ar_type2_ieee_p_f_controller" title="Link to this heading"></a></h2>
+<p>CGMES IEEE PF controller Type II equations.</p>
+<dl class="py function">
+<dt class="sig sig-object py" id="VeraGridEngine.Templates.Rms.voltage_compensators.p_f_v_ar_type2_ieee_p_f_controller.build_p_f_v_ar_type2_i_e_e_e_p_f_controller_template">
+<span class="sig-prename descclassname"><span class="pre">VeraGridEngine.Templates.Rms.voltage_compensators.p_f_v_ar_type2_ieee_p_f_controller.</span></span><span class="sig-name descname"><span class="pre">build_p_f_v_ar_type2_i_e_e_e_p_f_controller_template</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">vfactory</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="VeraGridEngine.Devices.Dynamic.html#VeraGridEngine.Devices.Dynamic.var_factory.VarFactory" title="VeraGridEngine.Devices.Dynamic.var_factory.VarFactory"><span class="pre">VarFactory</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">name</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">pfref</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">1.0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">vref</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">1.0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">vclmt</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">0.1</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">kp</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">0.02</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">ki</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">2.0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">vs</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">1.0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">exlon</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">bool</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">True</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="VeraGridEngine.Devices.Dynamic.html#VeraGridEngine.Devices.Dynamic.rms_template.RmsModelTemplate" title="VeraGridEngine.Devices.Dynamic.rms_template.RmsModelTemplate"><span class="pre">RmsModelTemplate</span></a></span></span><a class="reference internal" href="../../../_modules/VeraGridEngine/Templates/Rms/voltage_compensators/p_f_v_ar_type2_ieee_p_f_controller.html#build_p_f_v_ar_type2_i_e_e_e_p_f_controller_template"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#VeraGridEngine.Templates.Rms.voltage_compensators.p_f_v_ar_type2_ieee_p_f_controller.build_p_f_v_ar_type2_i_e_e_e_p_f_controller_template" title="Link to this definition"></a></dt>
+<dd><p>Build the IEEE 421.5 Type II power-factor PI loop.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>vfactory</strong> – Factory used to allocate the controller symbols.</p></li>
+<li><p><strong>name</strong> – Optional runtime model name.</p></li>
+<li><p><strong>pfref</strong> – Canonical signed power-factor-angle setpoint.</p></li>
+<li><p><strong>vref</strong> – Canonical voltage-reference operating point.</p></li>
+<li><p><strong>vclmt</strong> – Symmetric voltage-reference correction limit.</p></li>
+<li><p><strong>kp</strong> – Proportional gain.</p></li>
+<li><p><strong>ki</strong> – Integral gain.</p></li>
+<li><p><strong>vs</strong> – Canonical generator sensing-voltage parameter retained as metadata.</p></li>
+<li><p><strong>exlon</strong> – Whether excitation limiters permit integral action.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>Load-flow reference plus bounded PF correction with limiter-gated integration.</p>
+</dd>
+</dl>
+</dd></dl>
+
+</section>
+<section id="module-VeraGridEngine.Templates.Rms.voltage_compensators.p_f_v_ar_type2_ieee_v_ar_controller">
+<span id="veragridengine-templates-rms-voltage-compensators-p-f-v-ar-type2-ieee-v-ar-controller-module"></span><h2>VeraGridEngine.Templates.Rms.voltage_compensators.p_f_v_ar_type2_ieee_v_ar_controller module<a class="headerlink" href="#module-VeraGridEngine.Templates.Rms.voltage_compensators.p_f_v_ar_type2_ieee_v_ar_controller" title="Link to this heading"></a></h2>
+<p>CGMES IEEE reactive-power controller Type II equations.</p>
+<dl class="py function">
+<dt class="sig sig-object py" id="VeraGridEngine.Templates.Rms.voltage_compensators.p_f_v_ar_type2_ieee_v_ar_controller.build_p_f_v_ar_type2_i_e_e_e_v_ar_controller_template">
+<span class="sig-prename descclassname"><span class="pre">VeraGridEngine.Templates.Rms.voltage_compensators.p_f_v_ar_type2_ieee_v_ar_controller.</span></span><span class="sig-name descname"><span class="pre">build_p_f_v_ar_type2_i_e_e_e_v_ar_controller_template</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">vfactory</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="VeraGridEngine.Devices.Dynamic.html#VeraGridEngine.Devices.Dynamic.var_factory.VarFactory" title="VeraGridEngine.Devices.Dynamic.var_factory.VarFactory"><span class="pre">VarFactory</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">name</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">qref</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">0.0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">vref</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">1.0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">vclmt</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">0.1</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">kp</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">0.02</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">ki</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">2.0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">vs</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">1.0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">exlon</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">bool</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">True</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="VeraGridEngine.Devices.Dynamic.html#VeraGridEngine.Devices.Dynamic.rms_template.RmsModelTemplate" title="VeraGridEngine.Devices.Dynamic.rms_template.RmsModelTemplate"><span class="pre">RmsModelTemplate</span></a></span></span><a class="reference internal" href="../../../_modules/VeraGridEngine/Templates/Rms/voltage_compensators/p_f_v_ar_type2_ieee_v_ar_controller.html#build_p_f_v_ar_type2_i_e_e_e_v_ar_controller_template"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#VeraGridEngine.Templates.Rms.voltage_compensators.p_f_v_ar_type2_ieee_v_ar_controller.build_p_f_v_ar_type2_i_e_e_e_v_ar_controller_template" title="Link to this definition"></a></dt>
+<dd><p>Build the IEEE 421.5 Type II reactive-power PI loop.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>vfactory</strong> – Factory used to allocate the controller symbols.</p></li>
+<li><p><strong>name</strong> – Optional runtime model name.</p></li>
+<li><p><strong>qref</strong> – Canonical reactive-power setpoint.</p></li>
+<li><p><strong>vref</strong> – Canonical voltage-reference operating point.</p></li>
+<li><p><strong>vclmt</strong> – Symmetric voltage-reference correction limit.</p></li>
+<li><p><strong>kp</strong> – Proportional gain.</p></li>
+<li><p><strong>ki</strong> – Integral gain.</p></li>
+<li><p><strong>vs</strong> – Canonical generator sensing-voltage parameter retained as metadata.</p></li>
+<li><p><strong>exlon</strong> – Whether excitation limiters permit integral action.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>Load-flow reference plus bounded Q correction with limiter-gated integration.</p>
+</dd>
+</dl>
+</dd></dl>
+
+</section>
+<section id="module-VeraGridEngine.Templates.Rms.voltage_compensators.remcmp">
+<span id="veragridengine-templates-rms-voltage-compensators-remcmp-module"></span><h2>VeraGridEngine.Templates.Rms.voltage_compensators.remcmp module<a class="headerlink" href="#module-VeraGridEngine.Templates.Rms.voltage_compensators.remcmp" title="Link to this heading"></a></h2>
+<p>Remote voltage sensing port for a regulator’s measurement connection.</p>
+<dl class="py function">
+<dt class="sig sig-object py" id="VeraGridEngine.Templates.Rms.voltage_compensators.remcmp.build_remcmp_template">
+<span class="sig-prename descclassname"><span class="pre">VeraGridEngine.Templates.Rms.voltage_compensators.remcmp.</span></span><span class="sig-name descname"><span class="pre">build_remcmp_template</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">vf</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="VeraGridEngine.Devices.Dynamic.html#VeraGridEngine.Devices.Dynamic.var_factory.VarFactory" title="VeraGridEngine.Devices.Dynamic.var_factory.VarFactory"><span class="pre">VarFactory</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">name</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="VeraGridEngine.Devices.Dynamic.html#VeraGridEngine.Devices.Dynamic.rms_template.RmsModelTemplate" title="VeraGridEngine.Devices.Dynamic.rms_template.RmsModelTemplate"><span class="pre">RmsModelTemplate</span></a></span></span><a class="reference internal" href="../../../_modules/VeraGridEngine/Templates/Rms/voltage_compensators/remcmp.html#build_remcmp_template"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#VeraGridEngine.Templates.Rms.voltage_compensators.remcmp.build_remcmp_template" title="Link to this definition"></a></dt>
+<dd><p>Expose a remote bus voltage as an explicit regulator measurement signal.</p>
+<p>This component represents remote sensing rather than an impedance drop or a
+dynamic transducer. Open input <code class="docutils literal notranslate"><span class="pre">RemoteVmPu</span></code> receives the selected bus’s
+live voltage magnitude; output <code class="docutils literal notranslate"><span class="pre">VcPu</span></code> supplies that value unchanged to a
+regulator. There is one algebraic identity and no state, gain, hidden delay
+or assumption about which network bus is remote. The host owns bus selection
+and ensures compatible voltage bases before connecting the port.</p>
+<p>The input seed defaults to one per unit for stand-alone inspection. In a
+network assembly it is replaced by the connected remote operating voltage;
+the output initializes from the same signal, avoiding a nominal-voltage
+guess that disagrees with the actual power-flow solution.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>vf</strong> – Symbol factory owning the input and measured-voltage output.</p></li>
+<li><p><strong>name</strong> – Optional label, defaulting to REMCMP.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>Stateless native remote-voltage sensing component.</p>
+</dd>
+</dl>
+</dd></dl>
+
+</section>
+<section id="module-VeraGridEngine.Templates.Rms.voltage_compensators.static_compensator_rms_template">
+<span id="veragridengine-templates-rms-voltage-compensators-static-compensator-rms-template-module"></span><h2>VeraGridEngine.Templates.Rms.voltage_compensators.static_compensator_rms_template module<a class="headerlink" href="#module-VeraGridEngine.Templates.Rms.voltage_compensators.static_compensator_rms_template" title="Link to this heading"></a></h2>
+<p>Colib static compensator RMS template.</p>
+<dl class="py function">
+<dt class="sig sig-object py" id="VeraGridEngine.Templates.Rms.voltage_compensators.static_compensator_rms_template.get_static_compensator_rms_template">
+<span class="sig-prename descclassname"><span class="pre">VeraGridEngine.Templates.Rms.voltage_compensators.static_compensator_rms_template.</span></span><span class="sig-name descname"><span class="pre">get_static_compensator_rms_template</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">vf</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="VeraGridEngine.Devices.Dynamic.html#VeraGridEngine.Devices.Dynamic.var_factory.VarFactory" title="VeraGridEngine.Devices.Dynamic.var_factory.VarFactory"><span class="pre">VarFactory</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">name</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">'Static</span> <span class="pre">compensator'</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="VeraGridEngine.Devices.Dynamic.html#VeraGridEngine.Devices.Dynamic.rms_template.RmsModelTemplate" title="VeraGridEngine.Devices.Dynamic.rms_template.RmsModelTemplate"><span class="pre">RmsModelTemplate</span></a></span></span><a class="reference internal" href="../../../_modules/VeraGridEngine/Templates/Rms/voltage_compensators/static_compensator_rms_template.html#get_static_compensator_rms_template"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#VeraGridEngine.Templates.Rms.voltage_compensators.static_compensator_rms_template.get_static_compensator_rms_template" title="Link to this definition"></a></dt>
+<dd><p>Build the fixed-reactance Colib static compensator.</p>
+<p>The Colib equation <code class="docutils literal notranslate"><span class="pre">Qc</span> <span class="pre">=</span> <span class="pre">Vr**2</span> <span class="pre">/</span> <span class="pre">Xc</span></code> is the constant-susceptance shunt
+realization with <code class="docutils literal notranslate"><span class="pre">b</span> <span class="pre">=</span> <span class="pre">1</span> <span class="pre">/</span> <span class="pre">Xc</span></code>. Positive or negative <code class="docutils literal notranslate"><span class="pre">b</span></code> therefore
+selects capacitive injection or inductive absorption.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>vf</strong> – Variable factory used to allocate symbolic variables.</p></li>
+<li><p><strong>name</strong> – Unique template instance name.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>RMS constant-reactance compensator template.</p>
+</dd>
+</dl>
+</dd></dl>
+
+</section>
+<section id="module-VeraGridEngine.Templates.Rms.voltage_compensators.v_adj_ieee">
+<span id="veragridengine-templates-rms-voltage-compensators-v-adj-ieee-module"></span><h2>VeraGridEngine.Templates.Rms.voltage_compensators.v_adj_ieee module<a class="headerlink" href="#module-VeraGridEngine.Templates.Rms.voltage_compensators.v_adj_ieee" title="Link to this heading"></a></h2>
+<p>Equation-backed IEEE 421.5 Type I voltage-reference adjuster.</p>
+<dl class="py function">
+<dt class="sig sig-object py" id="VeraGridEngine.Templates.Rms.voltage_compensators.v_adj_ieee.build_v_adj_i_e_e_e_template">
+<span class="sig-prename descclassname"><span class="pre">VeraGridEngine.Templates.Rms.voltage_compensators.v_adj_ieee.</span></span><span class="sig-name descname"><span class="pre">build_v_adj_i_e_e_e_template</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">vfactory</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="VeraGridEngine.Devices.Dynamic.html#VeraGridEngine.Devices.Dynamic.var_factory.VarFactory" title="VeraGridEngine.Devices.Dynamic.var_factory.VarFactory"><span class="pre">VarFactory</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">name</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">vadjf</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">0.0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">adjslew</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">300.0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">vadjmax</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">1.1</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">vadjmin</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">0.9</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">taon</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">0.1</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">taoff</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">0.5</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="VeraGridEngine.Devices.Dynamic.html#VeraGridEngine.Devices.Dynamic.rms_template.RmsModelTemplate" title="VeraGridEngine.Devices.Dynamic.rms_template.RmsModelTemplate"><span class="pre">RmsModelTemplate</span></a></span></span><a class="reference internal" href="../../../_modules/VeraGridEngine/Templates/Rms/voltage_compensators/v_adj_ieee.html#build_v_adj_i_e_e_e_template"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#VeraGridEngine.Templates.Rms.voltage_compensators.v_adj_ieee.build_v_adj_i_e_e_e_template" title="Link to this definition"></a></dt>
+<dd><p>Build the IEEE 421.5-2005 Figure 11-1 reference adjuster.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>vfactory</strong> – Factory allocating equation and event variables.</p></li>
+<li><p><strong>name</strong> – Optional runtime model name.</p></li>
+<li><p><strong>vadjf</strong> – Bypass flag for the contact pulse generator.</p></li>
+<li><p><strong>adjslew</strong> – Time to move across the full reference range in seconds.</p></li>
+<li><p><strong>vadjmax</strong> – Maximum voltage reference.</p></li>
+<li><p><strong>vadjmin</strong> – Minimum voltage reference.</p></li>
+<li><p><strong>taon</strong> – Contact closed time in seconds.</p></li>
+<li><p><strong>taoff</strong> – Contact open time in seconds.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>Bounded voltage-reference state driven by VCR and VCL.</p>
+</dd>
+<dt class="field-odd">Raises<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>ValueError</strong> – Invalid limits or non-realizable pulse/slew times.</p>
+</dd>
+</dl>
+</dd></dl>
+
+</section>
+<section id="module-VeraGridEngine.Templates.Rms.voltage_compensators.v_comp_ieee_type1">
+<span id="veragridengine-templates-rms-voltage-compensators-v-comp-ieee-type1-module"></span><h2>VeraGridEngine.Templates.Rms.voltage_compensators.v_comp_ieee_type1 module<a class="headerlink" href="#module-VeraGridEngine.Templates.Rms.voltage_compensators.v_comp_ieee_type1" title="Link to this heading"></a></h2>
+<p>Equation-backed CGMES IEEE terminal-voltage transducer and load compensator.</p>
+<dl class="py class">
+<dt class="sig sig-object py" id="VeraGridEngine.Templates.Rms.voltage_compensators.v_comp_ieee_type1.VCompIEEEType1Parameters">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">VeraGridEngine.Templates.Rms.voltage_compensators.v_comp_ieee_type1.</span></span><span class="sig-name descname"><span class="pre">VCompIEEEType1Parameters</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">rc</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">0.0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">xc</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">0.0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">tr</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">0.0</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../../_modules/VeraGridEngine/Templates/Rms/voltage_compensators/v_comp_ieee_type1.html#VCompIEEEType1Parameters"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#VeraGridEngine.Templates.Rms.voltage_compensators.v_comp_ieee_type1.VCompIEEEType1Parameters" title="Link to this definition"></a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">object</span></code></p>
+<p>Canonical IEEE terminal-voltage transducer settings.</p>
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.Templates.Rms.voltage_compensators.v_comp_ieee_type1.VCompIEEEType1Parameters.rc">
+<span class="sig-name descname"><span class="pre">rc</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">float</span></span><a class="headerlink" href="#VeraGridEngine.Templates.Rms.voltage_compensators.v_comp_ieee_type1.VCompIEEEType1Parameters.rc" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.Templates.Rms.voltage_compensators.v_comp_ieee_type1.VCompIEEEType1Parameters.tr">
+<span class="sig-name descname"><span class="pre">tr</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">float</span></span><a class="headerlink" href="#VeraGridEngine.Templates.Rms.voltage_compensators.v_comp_ieee_type1.VCompIEEEType1Parameters.tr" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.Templates.Rms.voltage_compensators.v_comp_ieee_type1.VCompIEEEType1Parameters.xc">
+<span class="sig-name descname"><span class="pre">xc</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">float</span></span><a class="headerlink" href="#VeraGridEngine.Templates.Rms.voltage_compensators.v_comp_ieee_type1.VCompIEEEType1Parameters.xc" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="VeraGridEngine.Templates.Rms.voltage_compensators.v_comp_ieee_type1.build_v_comp_i_e_e_e_type1_template">
+<span class="sig-prename descclassname"><span class="pre">VeraGridEngine.Templates.Rms.voltage_compensators.v_comp_ieee_type1.</span></span><span class="sig-name descname"><span class="pre">build_v_comp_i_e_e_e_type1_template</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">vfactory</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="VeraGridEngine.Devices.Dynamic.html#VeraGridEngine.Devices.Dynamic.var_factory.VarFactory" title="VeraGridEngine.Devices.Dynamic.var_factory.VarFactory"><span class="pre">VarFactory</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">name</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">parameters</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="#VeraGridEngine.Templates.Rms.voltage_compensators.v_comp_ieee_type1.VCompIEEEType1Parameters" title="VeraGridEngine.Templates.Rms.voltage_compensators.v_comp_ieee_type1.VCompIEEEType1Parameters"><span class="pre">VCompIEEEType1Parameters</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="VeraGridEngine.Devices.Dynamic.html#VeraGridEngine.Devices.Dynamic.rms_template.RmsModelTemplate" title="VeraGridEngine.Devices.Dynamic.rms_template.RmsModelTemplate"><span class="pre">RmsModelTemplate</span></a></span></span><a class="reference internal" href="../../../_modules/VeraGridEngine/Templates/Rms/voltage_compensators/v_comp_ieee_type1.html#build_v_comp_i_e_e_e_type1_template"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#VeraGridEngine.Templates.Rms.voltage_compensators.v_comp_ieee_type1.build_v_comp_i_e_e_e_type1_template" title="Link to this definition"></a></dt>
+<dd><p>Build compensated voltage magnitude followed by the IEEE transducer.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>vfactory</strong> – Factory used to allocate equation and parameter symbols.</p></li>
+<li><p><strong>name</strong> – Optional runtime model name.</p></li>
+<li><p><strong>parameters</strong> – Parsed canonical CGMES settings.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>Template exposing terminal-voltage and current phasor inputs.</p>
+</dd>
+<dt class="field-odd">Raises<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>ValueError</strong> – Nonfinite settings or negative transducer time.</p>
+</dd>
+</dl>
+</dd></dl>
+
+</section>
+<section id="module-VeraGridEngine.Templates.Rms.voltage_compensators.v_comp_ieee_type2">
+<span id="veragridengine-templates-rms-voltage-compensators-v-comp-ieee-type2-module"></span><h2>VeraGridEngine.Templates.Rms.voltage_compensators.v_comp_ieee_type2 module<a class="headerlink" href="#module-VeraGridEngine.Templates.Rms.voltage_compensators.v_comp_ieee_type2" title="Link to this heading"></a></h2>
+<p>Equation-backed CGMES IEEE Type 2 cross-current voltage compensation.</p>
+<dl class="py class">
+<dt class="sig sig-object py" id="VeraGridEngine.Templates.Rms.voltage_compensators.v_comp_ieee_type2.VCompIEEEType2Parameters">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">VeraGridEngine.Templates.Rms.voltage_compensators.v_comp_ieee_type2.</span></span><span class="sig-name descname"><span class="pre">VCompIEEEType2Parameters</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">tr</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">0.0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">compensations</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">tuple</span><span class="p"><span class="pre">[</span></span><span class="pre">tuple</span><span class="p"><span class="pre">[</span></span><span class="pre">float</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">float</span><span class="p"><span class="pre">]</span></span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="p"><span class="pre">...</span></span><span class="p"><span class="pre">]</span></span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">()</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../../_modules/VeraGridEngine/Templates/Rms/voltage_compensators/v_comp_ieee_type2.html#VCompIEEEType2Parameters"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#VeraGridEngine.Templates.Rms.voltage_compensators.v_comp_ieee_type2.VCompIEEEType2Parameters" title="Link to this definition"></a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">object</span></code></p>
+<p>IEEE Type 2 transducer and cross-current compensation fields.</p>
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.Templates.Rms.voltage_compensators.v_comp_ieee_type2.VCompIEEEType2Parameters.compensations">
+<span class="sig-name descname"><span class="pre">compensations</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">tuple</span><span class="p"><span class="pre">[</span></span><span class="pre">tuple</span><span class="p"><span class="pre">[</span></span><span class="pre">float</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">float</span><span class="p"><span class="pre">]</span></span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="p"><span class="pre">...</span></span><span class="p"><span class="pre">]</span></span></span><a class="headerlink" href="#VeraGridEngine.Templates.Rms.voltage_compensators.v_comp_ieee_type2.VCompIEEEType2Parameters.compensations" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.Templates.Rms.voltage_compensators.v_comp_ieee_type2.VCompIEEEType2Parameters.tr">
+<span class="sig-name descname"><span class="pre">tr</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">float</span></span><a class="headerlink" href="#VeraGridEngine.Templates.Rms.voltage_compensators.v_comp_ieee_type2.VCompIEEEType2Parameters.tr" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="VeraGridEngine.Templates.Rms.voltage_compensators.v_comp_ieee_type2.build_v_comp_i_e_e_e_type2_template">
+<span class="sig-prename descclassname"><span class="pre">VeraGridEngine.Templates.Rms.voltage_compensators.v_comp_ieee_type2.</span></span><span class="sig-name descname"><span class="pre">build_v_comp_i_e_e_e_type2_template</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">vfactory</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="VeraGridEngine.Devices.Dynamic.html#VeraGridEngine.Devices.Dynamic.var_factory.VarFactory" title="VeraGridEngine.Devices.Dynamic.var_factory.VarFactory"><span class="pre">VarFactory</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">name</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">parameters</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="#VeraGridEngine.Templates.Rms.voltage_compensators.v_comp_ieee_type2.VCompIEEEType2Parameters" title="VeraGridEngine.Templates.Rms.voltage_compensators.v_comp_ieee_type2.VCompIEEEType2Parameters"><span class="pre">VCompIEEEType2Parameters</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="VeraGridEngine.Devices.Dynamic.html#VeraGridEngine.Devices.Dynamic.rms_template.RmsModelTemplate" title="VeraGridEngine.Devices.Dynamic.rms_template.RmsModelTemplate"><span class="pre">RmsModelTemplate</span></a></span></span><a class="reference internal" href="../../../_modules/VeraGridEngine/Templates/Rms/voltage_compensators/v_comp_ieee_type2.html#build_v_comp_i_e_e_e_type2_template"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#VeraGridEngine.Templates.Rms.voltage_compensators.v_comp_ieee_type2.build_v_comp_i_e_e_e_type2_template" title="Link to this definition"></a></dt>
+<dd><p>Build IEEE 421.5-2005 Eq. (1) cross-current compensation and transducer.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>vfactory</strong> – Factory allocating equation and parameter symbols.</p></li>
+<li><p><strong>name</strong> – Optional runtime instance name.</p></li>
+<li><p><strong>parameters</strong> – Vcomp and associated GenICompensationForGenJ settings.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>Phasor-input compensated-voltage transducer with <code class="docutils literal notranslate"><span class="pre">UsPu</span></code> output.</p>
+</dd>
+<dt class="field-odd">Raises<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>ValueError</strong> – A parameter is nonfinite or the time constant is negative.</p>
+</dd>
+</dl>
+</dd></dl>
+
+</section>
+<section id="module-VeraGridEngine.Templates.Rms.voltage_compensators">
+<span id="module-contents"></span><h2>Module contents<a class="headerlink" href="#module-VeraGridEngine.Templates.Rms.voltage_compensators" title="Link to this heading"></a></h2>
+<p>Native local, shared-current and remote voltage measurement components.</p>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="VeraGridEngine.Templates.Rms.transformers.html" class="btn btn-neutral float-left" title="VeraGridEngine.Templates.Rms.transformers package" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="VeraGridEngine.Templates.Rms.wind_generation.html" class="btn btn-neutral float-right" title="VeraGridEngine.Templates.Rms.wind_generation package" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2025, Santiago Peñate Vera et. al..</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

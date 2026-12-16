@@ -3155,6 +3155,7 @@
 |Pfe                     |float               |kW          |False    |         |Iron losses                                                                             |False      |       |
 |I0                      |float               |%           |False    |         |No-load current                                                                         |False      |       |
 |Vsc                     |float               |%           |False    |         |Short-circuit voltage                                                                   |False      |       |
+|frequency               |float               |Hz          |False    |         |Rated frequency                                                                         |False      |       |
 |capex                   |float               |currency    |False    |         |Capital expenditure                                                                     |False      |       |
 |opex                    |float               |currency/MWh|False    |         |Operational expenditure                                                                 |False      |       |
 |tc_type                 |enum TapChangerTypes|            |False    |         |Regulation type                                                                         |False      |       |

@@ -1,0 +1,1061 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../../../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VeraGridEngine.Templates.Rms.buses package &mdash; VeraGrid 7.0.3 documentation</title>
+      <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/graphviz.css?v=4ae1632d" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/style.css?v=551622eb" />
+
+  
+      <script src="../../../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../../../_static/documentation_options.js?v=d81d3405"></script>
+      <script src="../../../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../../../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../../../genindex.html" />
+    <link rel="search" title="Search" href="../../../search.html" />
+    <link rel="next" title="VeraGridEngine.Templates.Rms.common package" href="VeraGridEngine.Templates.Rms.common.html" />
+    <link rel="prev" title="VeraGridEngine.Templates.Rms.battery_energy_storage package" href="VeraGridEngine.Templates.Rms.battery_energy_storage.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../../../index.html" class="icon icon-home">
+            VeraGrid
+              <img src="../../../_static/veragrid-logo.svg" class="logo" alt="Logo"/>
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../../../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/installation.html">💽 Installation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/user_interface.html">📊 User interface</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/veragrid_scripting_guide.html">📑 VeraGrid scripting guide</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/grid_analysis.html">🔎 Grid analysis</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/structure.html">🌁 Structure of VeraGrid</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/modelling.html">📐 Grid Modelling</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/device_relationships.html">🌟 Device Relationship Graph</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/model_debugging.html">🪲 Model debugging</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/file_operations.html">💾 File loading and saving</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/topology.html">🌵 Topology</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/clustering.html">🎳 Clustering</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/grid_reduction.html">👾 Grid Reduction</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/procedural_grid.html">🕸️ Procedural Grid Expansion</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/power_flow.html">🔥 Power flow</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/harmonics.html">🌊 Three-phase harmonics</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/linear_analysis.html">📏 Linear analysis</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/optimal_power_flow.html">🏁 Optimal power flow</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/sddp.html">💧🔋 Stochastic Dual Dynamic Programming (SDDP)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/short_circuit.html">⚡ Short-Circuit</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/protection_coordination.html">🛡️ Protection Coordination</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/protection_sequence.html">⚡ Protection Operation Sequences</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/stochastic_power_flow.html">🎲 Stochastic power flow</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/continuation_power_flow.html">➿ Continuation power flow</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/sigma_analysis.html">🌘 Sigma analysis</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/solar_wizard.html">☀️ Solar power wizard</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/contingency_analysis.html">💥 Contingency analysis</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/investment_optimization.html">🏦 Investment optimization</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/cascading.html">🎢 Cascading</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/net_transfer_capacity.html">🚢 Net transfer capacity optimization</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/nodal_hosting_capacity.html">🏭 Nodal hosting capacity</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/reliability.html">🚧 Reliability</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/state_estimation.html">🌀 State estimation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/dynamic_simulations.html">🧲 Dynamic simulations</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/fmu.html">🔌 Functional Mock-up Units (FMUs)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/development.html">💻 Development</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/plugins.html">🧩 Plugins</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/license.html">📜 License</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/data_models.html">Data Models</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="modules.html">VeraGridEngine</a><ul class="current">
+<li class="toctree-l2 current"><a class="reference internal" href="VeraGridEngine.html">VeraGridEngine package</a><ul class="current">
+<li class="toctree-l3 current"><a class="reference internal" href="VeraGridEngine.html#subpackages">Subpackages</a><ul class="current">
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.Compilers.html">VeraGridEngine.Compilers package</a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.DataStructures.html">VeraGridEngine.DataStructures package</a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.Devices.html">VeraGridEngine.Devices package</a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.html">VeraGridEngine.IO package</a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.Simulations.html">VeraGridEngine.Simulations package</a></li>
+<li class="toctree-l4 current"><a class="reference internal" href="VeraGridEngine.Templates.html">VeraGridEngine.Templates package</a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.Topology.html">VeraGridEngine.Topology package</a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.Utils.html">VeraGridEngine.Utils package</a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.data.html">VeraGridEngine.data package</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="VeraGridEngine.html#submodules">Submodules</a></li>
+<li class="toctree-l3"><a class="reference internal" href="VeraGridEngine.html#module-VeraGridEngine.api">VeraGridEngine.api module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="VeraGridEngine.html#module-VeraGridEngine.basic_structures">VeraGridEngine.basic_structures module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="VeraGridEngine.html#module-VeraGridEngine.data_logger">VeraGridEngine.data_logger module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="VeraGridEngine.html#module-VeraGridEngine.enumerations">VeraGridEngine.enumerations module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="VeraGridEngine.html#module-VeraGridEngine">Module contents</a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../../index.html">VeraGrid</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../../../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="modules.html">VeraGridEngine</a></li>
+          <li class="breadcrumb-item"><a href="VeraGridEngine.html">VeraGridEngine package</a></li>
+          <li class="breadcrumb-item"><a href="VeraGridEngine.Templates.html">VeraGridEngine.Templates package</a></li>
+          <li class="breadcrumb-item"><a href="VeraGridEngine.Templates.Rms.html">VeraGridEngine.Templates.Rms package</a></li>
+      <li class="breadcrumb-item active">VeraGridEngine.Templates.Rms.buses package</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="../../../_sources/rst_source/api/auto/VeraGridEngine.Templates.Rms.buses.rst.txt" rel="nofollow"> View page source</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="veragridengine-templates-rms-buses-package">
+<h1>VeraGridEngine.Templates.Rms.buses package<a class="headerlink" href="#veragridengine-templates-rms-buses-package" title="Link to this heading"></a></h1>
+<section id="submodules">
+<h2>Submodules<a class="headerlink" href="#submodules" title="Link to this heading"></a></h2>
+</section>
+<section id="module-VeraGridEngine.Templates.Rms.buses.bus_complex_rms_template">
+<span id="veragridengine-templates-rms-buses-bus-complex-rms-template-module"></span><h2>VeraGridEngine.Templates.Rms.buses.bus_complex_rms_template module<a class="headerlink" href="#module-VeraGridEngine.Templates.Rms.buses.bus_complex_rms_template" title="Link to this heading"></a></h2>
+<dl class="py class">
+<dt class="sig sig-object py" id="VeraGridEngine.Templates.Rms.buses.bus_complex_rms_template.BusComplexRmsTemplate">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">VeraGridEngine.Templates.Rms.buses.bus_complex_rms_template.</span></span><span class="sig-name descname"><span class="pre">BusComplexRmsTemplate</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">vf</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="VeraGridEngine.Devices.Dynamic.html#VeraGridEngine.Devices.Dynamic.var_factory.VarFactory" title="VeraGridEngine.Devices.Dynamic.var_factory.VarFactory"><span class="pre">VarFactory</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">is_dc</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">bool</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">name</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">'rms_bus_complex_template'</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../../_modules/VeraGridEngine/Templates/Rms/buses/bus_complex_rms_template.html#BusComplexRmsTemplate"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#VeraGridEngine.Templates.Rms.buses.bus_complex_rms_template.BusComplexRmsTemplate" title="Link to this definition"></a></dt>
+<dd><p>Bases: <a class="reference internal" href="VeraGridEngine.Devices.Dynamic.html#VeraGridEngine.Devices.Dynamic.rms_template.RmsModelTemplate" title="VeraGridEngine.Devices.Dynamic.rms_template.RmsModelTemplate"><code class="xref py py-class docutils literal notranslate"><span class="pre">RmsModelTemplate</span></code></a></p>
+<p>Complex phasor-based RMS template for buses using a single complex voltage variable.</p>
+<p>This template represents bus voltage as a single complex variable V = Vr + j*Vi
+instead of separate real and imaginary components. The complex representation
+enables truly multilinear current equations in the network.</p>
+<p>For compilation purposes, the complex variable is split into real and imaginary
+parts, but symbolically it remains a single complex entity.</p>
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.Templates.Rms.buses.bus_complex_rms_template.BusComplexRmsTemplate.CLASS_NON_EDITABLE_PROPERTIES">
+<span class="sig-name descname"><span class="pre">CLASS_NON_EDITABLE_PROPERTIES</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">('idtag',</span> <span class="pre">'selected_to_merge',</span> <span class="pre">'diff_changes',</span> <span class="pre">'device_idtag',</span> <span class="pre">'tpe',</span> <span class="pre">'device_name',</span> <span class="pre">'block',</span> <span class="pre">'is_user_defined')</span></span><a class="headerlink" href="#VeraGridEngine.Templates.Rms.buses.bus_complex_rms_template.BusComplexRmsTemplate.CLASS_NON_EDITABLE_PROPERTIES" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.Templates.Rms.buses.bus_complex_rms_template.BusComplexRmsTemplate.CLASS_PROPERTIES_WITH_PROFILE">
+<span class="sig-name descname"><span class="pre">CLASS_PROPERTIES_WITH_PROFILE</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">{}</span></span><a class="headerlink" href="#VeraGridEngine.Templates.Rms.buses.bus_complex_rms_template.BusComplexRmsTemplate.CLASS_PROPERTIES_WITH_PROFILE" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.Templates.Rms.buses.bus_complex_rms_template.BusComplexRmsTemplate.CLASS_PROPERTY_DECLARATIONS">
+<span class="sig-name descname"><span class="pre">CLASS_PROPERTY_DECLARATIONS</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">(prop:idtag,</span> <span class="pre">prop:name,</span> <span class="pre">prop:code,</span> <span class="pre">prop:rdfid,</span> <span class="pre">prop:action,</span> <span class="pre">prop:selected_to_merge,</span> <span class="pre">prop:comment,</span> <span class="pre">prop:diff_changes,</span> <span class="pre">prop:device_idtag,</span> <span class="pre">prop:tpe,</span> <span class="pre">prop:device_name,</span> <span class="pre">prop:device,</span> <span class="pre">prop:block,</span> <span class="pre">prop:is_user_defined)</span></span><a class="headerlink" href="#VeraGridEngine.Templates.Rms.buses.bus_complex_rms_template.BusComplexRmsTemplate.CLASS_PROPERTY_DECLARATIONS" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.Templates.Rms.buses.bus_complex_rms_template.BusComplexRmsTemplate.CLASS_PROPERTY_LIST">
+<span class="sig-name descname"><span class="pre">CLASS_PROPERTY_LIST</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">(prop:idtag,</span> <span class="pre">prop:name,</span> <span class="pre">prop:code,</span> <span class="pre">prop:rdfid,</span> <span class="pre">prop:action,</span> <span class="pre">prop:selected_to_merge,</span> <span class="pre">prop:comment,</span> <span class="pre">prop:diff_changes,</span> <span class="pre">prop:device_idtag,</span> <span class="pre">prop:tpe,</span> <span class="pre">prop:device_name,</span> <span class="pre">prop:device,</span> <span class="pre">prop:block,</span> <span class="pre">prop:is_user_defined)</span></span><a class="headerlink" href="#VeraGridEngine.Templates.Rms.buses.bus_complex_rms_template.BusComplexRmsTemplate.CLASS_PROPERTY_LIST" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.Templates.Rms.buses.bus_complex_rms_template.BusComplexRmsTemplate.CLASS_REGISTERED_PROPERTIES">
+<span class="sig-name descname"><span class="pre">CLASS_REGISTERED_PROPERTIES</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">{'action':</span> <span class="pre">prop:action,</span> <span class="pre">'block':</span> <span class="pre">prop:block,</span> <span class="pre">'code':</span> <span class="pre">prop:code,</span> <span class="pre">'comment':</span> <span class="pre">prop:comment,</span> <span class="pre">'device':</span> <span class="pre">prop:device,</span> <span class="pre">'device_idtag':</span> <span class="pre">prop:device_idtag,</span> <span class="pre">'device_name':</span> <span class="pre">prop:device_name,</span> <span class="pre">'diff_changes':</span> <span class="pre">prop:diff_changes,</span> <span class="pre">'idtag':</span> <span class="pre">prop:idtag,</span> <span class="pre">'is_user_defined':</span> <span class="pre">prop:is_user_defined,</span> <span class="pre">'name':</span> <span class="pre">prop:name,</span> <span class="pre">'rdfid':</span> <span class="pre">prop:rdfid,</span> <span class="pre">'selected_to_merge':</span> <span class="pre">prop:selected_to_merge,</span> <span class="pre">'tpe':</span> <span class="pre">prop:tpe}</span></span><a class="headerlink" href="#VeraGridEngine.Templates.Rms.buses.bus_complex_rms_template.BusComplexRmsTemplate.CLASS_REGISTERED_PROPERTIES" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.Templates.Rms.buses.bus_complex_rms_template.BusComplexRmsTemplate.I_complex">
+<span class="sig-name descname"><span class="pre">I_complex</span></span><a class="headerlink" href="#VeraGridEngine.Templates.Rms.buses.bus_complex_rms_template.BusComplexRmsTemplate.I_complex" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.Templates.Rms.buses.bus_complex_rms_template.BusComplexRmsTemplate.Ii">
+<span class="sig-name descname"><span class="pre">Ii</span></span><a class="headerlink" href="#VeraGridEngine.Templates.Rms.buses.bus_complex_rms_template.BusComplexRmsTemplate.Ii" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.Templates.Rms.buses.bus_complex_rms_template.BusComplexRmsTemplate.Ir">
+<span class="sig-name descname"><span class="pre">Ir</span></span><a class="headerlink" href="#VeraGridEngine.Templates.Rms.buses.bus_complex_rms_template.BusComplexRmsTemplate.Ir" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.Templates.Rms.buses.bus_complex_rms_template.BusComplexRmsTemplate.P">
+<span class="sig-name descname"><span class="pre">P</span></span><a class="headerlink" href="#VeraGridEngine.Templates.Rms.buses.bus_complex_rms_template.BusComplexRmsTemplate.P" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.Templates.Rms.buses.bus_complex_rms_template.BusComplexRmsTemplate.Q">
+<span class="sig-name descname"><span class="pre">Q</span></span><a class="headerlink" href="#VeraGridEngine.Templates.Rms.buses.bus_complex_rms_template.BusComplexRmsTemplate.Q" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.Templates.Rms.buses.bus_complex_rms_template.BusComplexRmsTemplate.V_complex">
+<span class="sig-name descname"><span class="pre">V_complex</span></span><a class="headerlink" href="#VeraGridEngine.Templates.Rms.buses.bus_complex_rms_template.BusComplexRmsTemplate.V_complex" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.Templates.Rms.buses.bus_complex_rms_template.BusComplexRmsTemplate.Vi">
+<span class="sig-name descname"><span class="pre">Vi</span></span><a class="headerlink" href="#VeraGridEngine.Templates.Rms.buses.bus_complex_rms_template.BusComplexRmsTemplate.Vi" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.Templates.Rms.buses.bus_complex_rms_template.BusComplexRmsTemplate.Vr">
+<span class="sig-name descname"><span class="pre">Vr</span></span><a class="headerlink" href="#VeraGridEngine.Templates.Rms.buses.bus_complex_rms_template.BusComplexRmsTemplate.Vr" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.Templates.Rms.buses.bus_complex_rms_template.BusComplexRmsTemplate.tpe">
+<span class="sig-name descname"><span class="pre">tpe</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference internal" href="VeraGridEngine.html#VeraGridEngine.enumerations.DeviceType" title="VeraGridEngine.enumerations.DeviceType"><span class="pre">DeviceType</span></a></span><a class="headerlink" href="#VeraGridEngine.Templates.Rms.buses.bus_complex_rms_template.BusComplexRmsTemplate.tpe" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="VeraGridEngine.Templates.Rms.buses.bus_complex_rms_template.complex_to_polar">
+<span class="sig-prename descclassname"><span class="pre">VeraGridEngine.Templates.Rms.buses.bus_complex_rms_template.</span></span><span class="sig-name descname"><span class="pre">complex_to_polar</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">V</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">complex</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">Tuple</span><span class="p"><span class="pre">[</span></span><span class="pre">float</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">float</span><span class="p"><span class="pre">]</span></span></span></span><a class="reference internal" href="../../../_modules/VeraGridEngine/Templates/Rms/buses/bus_complex_rms_template.html#complex_to_polar"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#VeraGridEngine.Templates.Rms.buses.bus_complex_rms_template.complex_to_polar" title="Link to this definition"></a></dt>
+<dd><p>Convert complex phasor to polar coordinates (magnitude, angle).</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>V</strong> – Complex voltage in p.u.</p>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>Tuple of (Vm, Va) where Va is in radians</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="VeraGridEngine.Templates.Rms.buses.bus_complex_rms_template.complex_to_real_imag">
+<span class="sig-prename descclassname"><span class="pre">VeraGridEngine.Templates.Rms.buses.bus_complex_rms_template.</span></span><span class="sig-name descname"><span class="pre">complex_to_real_imag</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">V</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">complex</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">Tuple</span><span class="p"><span class="pre">[</span></span><span class="pre">float</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">float</span><span class="p"><span class="pre">]</span></span></span></span><a class="reference internal" href="../../../_modules/VeraGridEngine/Templates/Rms/buses/bus_complex_rms_template.html#complex_to_real_imag"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#VeraGridEngine.Templates.Rms.buses.bus_complex_rms_template.complex_to_real_imag" title="Link to this definition"></a></dt>
+<dd><p>Convert complex phasor to real and imaginary components.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>V</strong> – Complex voltage V = Vr + j*Vi</p>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>Tuple of (Vr, Vi)</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="VeraGridEngine.Templates.Rms.buses.bus_complex_rms_template.get_bus_complex_rms_algebraic_vars">
+<span class="sig-prename descclassname"><span class="pre">VeraGridEngine.Templates.Rms.buses.bus_complex_rms_template.</span></span><span class="sig-name descname"><span class="pre">get_bus_complex_rms_algebraic_vars</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">bus_rms_model</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="VeraGridEngine.Utils.Symbolic.html#VeraGridEngine.Utils.Symbolic.block.Block" title="VeraGridEngine.Utils.Symbolic.block.Block"><span class="pre">Block</span></a></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">Tuple</span><span class="p"><span class="pre">[</span></span><a class="reference internal" href="VeraGridEngine.Utils.Symbolic.html#VeraGridEngine.Utils.Symbolic.symbolic.Var" title="VeraGridEngine.Utils.Symbolic.symbolic.Var"><span class="pre">Var</span></a><span class="p"><span class="pre">,</span></span><span class="w"> </span><a class="reference internal" href="VeraGridEngine.Utils.Symbolic.html#VeraGridEngine.Utils.Symbolic.symbolic.Var" title="VeraGridEngine.Utils.Symbolic.symbolic.Var"><span class="pre">Var</span></a><span class="p"><span class="pre">]</span></span></span></span><a class="reference internal" href="../../../_modules/VeraGridEngine/Templates/Rms/buses/bus_complex_rms_template.html#get_bus_complex_rms_algebraic_vars"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#VeraGridEngine.Templates.Rms.buses.bus_complex_rms_template.get_bus_complex_rms_algebraic_vars" title="Link to this definition"></a></dt>
+<dd><p>Get the algebraic variables (Vr, Vi) from the complex bus model.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>bus_rms_model</strong> – The block containing the bus model</p>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>Tuple of (Vr, Vi) RMS variables</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="VeraGridEngine.Templates.Rms.buses.bus_complex_rms_template.get_bus_complex_voltage">
+<span class="sig-prename descclassname"><span class="pre">VeraGridEngine.Templates.Rms.buses.bus_complex_rms_template.</span></span><span class="sig-name descname"><span class="pre">get_bus_complex_voltage</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">bus_rms_model</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="VeraGridEngine.Utils.Symbolic.html#VeraGridEngine.Utils.Symbolic.block.Block" title="VeraGridEngine.Utils.Symbolic.block.Block"><span class="pre">Block</span></a></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="VeraGridEngine.Utils.Symbolic.html#VeraGridEngine.Utils.Symbolic.symbolic.Var" title="VeraGridEngine.Utils.Symbolic.symbolic.Var"><span class="pre">Var</span></a></span></span><a class="reference internal" href="../../../_modules/VeraGridEngine/Templates/Rms/buses/bus_complex_rms_template.html#get_bus_complex_voltage"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#VeraGridEngine.Templates.Rms.buses.bus_complex_rms_template.get_bus_complex_voltage" title="Link to this definition"></a></dt>
+<dd><p>Get the complex voltage variable from the bus model.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>bus_rms_model</strong> – The block containing the bus model</p>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>Complex voltage variable</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="VeraGridEngine.Templates.Rms.buses.bus_complex_rms_template.initialize_bus_complex_rms">
+<span class="sig-prename descclassname"><span class="pre">VeraGridEngine.Templates.Rms.buses.bus_complex_rms_template.</span></span><span class="sig-name descname"><span class="pre">initialize_bus_complex_rms</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">bus</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="VeraGridEngine.Devices.Substation.html#VeraGridEngine.Devices.Substation.bus.Bus" title="VeraGridEngine.Devices.Substation.bus.Bus"><span class="pre">Bus</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">vf</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="VeraGridEngine.Devices.Dynamic.html#VeraGridEngine.Devices.Dynamic.var_factory.VarFactory" title="VeraGridEngine.Devices.Dynamic.var_factory.VarFactory"><span class="pre">VarFactory</span></a></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../../_modules/VeraGridEngine/Templates/Rms/buses/bus_complex_rms_template.html#initialize_bus_complex_rms"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#VeraGridEngine.Templates.Rms.buses.bus_complex_rms_template.initialize_bus_complex_rms" title="Link to this definition"></a></dt>
+<dd><p>Initialize the complex phasor-based RMS model for a bus.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>bus</strong> – Bus device</p></li>
+<li><p><strong>vf</strong> – VarFactory for creating variables</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>None</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="VeraGridEngine.Templates.Rms.buses.bus_complex_rms_template.polar_to_complex">
+<span class="sig-prename descclassname"><span class="pre">VeraGridEngine.Templates.Rms.buses.bus_complex_rms_template.</span></span><span class="sig-name descname"><span class="pre">polar_to_complex</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">Vm</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">Va</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">complex</span></span></span><a class="reference internal" href="../../../_modules/VeraGridEngine/Templates/Rms/buses/bus_complex_rms_template.html#polar_to_complex"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#VeraGridEngine.Templates.Rms.buses.bus_complex_rms_template.polar_to_complex" title="Link to this definition"></a></dt>
+<dd><p>Convert polar coordinates (magnitude, angle) to complex phasor.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>Vm</strong> – Voltage magnitude in p.u.</p></li>
+<li><p><strong>Va</strong> – Voltage angle in radians</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>Complex voltage V = Vm * exp(j*Va)</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="VeraGridEngine.Templates.Rms.buses.bus_complex_rms_template.real_imag_to_complex">
+<span class="sig-prename descclassname"><span class="pre">VeraGridEngine.Templates.Rms.buses.bus_complex_rms_template.</span></span><span class="sig-name descname"><span class="pre">real_imag_to_complex</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">Vr</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">Vi</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">complex</span></span></span><a class="reference internal" href="../../../_modules/VeraGridEngine/Templates/Rms/buses/bus_complex_rms_template.html#real_imag_to_complex"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#VeraGridEngine.Templates.Rms.buses.bus_complex_rms_template.real_imag_to_complex" title="Link to this definition"></a></dt>
+<dd><p>Convert real and imaginary components to complex phasor.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>Vr</strong> – Real part of voltage</p></li>
+<li><p><strong>Vi</strong> – Imaginary part of voltage</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>Complex voltage V = Vr + j*Vi</p>
+</dd>
+</dl>
+</dd></dl>
+
+</section>
+<section id="module-VeraGridEngine.Templates.Rms.buses.bus_phasor_rms_template">
+<span id="veragridengine-templates-rms-buses-bus-phasor-rms-template-module"></span><h2>VeraGridEngine.Templates.Rms.buses.bus_phasor_rms_template module<a class="headerlink" href="#module-VeraGridEngine.Templates.Rms.buses.bus_phasor_rms_template" title="Link to this heading"></a></h2>
+<dl class="py class">
+<dt class="sig sig-object py" id="VeraGridEngine.Templates.Rms.buses.bus_phasor_rms_template.BusPhasorRmsTemplate">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">VeraGridEngine.Templates.Rms.buses.bus_phasor_rms_template.</span></span><span class="sig-name descname"><span class="pre">BusPhasorRmsTemplate</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">vf</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="VeraGridEngine.Devices.Dynamic.html#VeraGridEngine.Devices.Dynamic.var_factory.VarFactory" title="VeraGridEngine.Devices.Dynamic.var_factory.VarFactory"><span class="pre">VarFactory</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">is_dc</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">bool</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">name</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">'rms_bus_phasor_template'</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../../_modules/VeraGridEngine/Templates/Rms/buses/bus_phasor_rms_template.html#BusPhasorRmsTemplate"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#VeraGridEngine.Templates.Rms.buses.bus_phasor_rms_template.BusPhasorRmsTemplate" title="Link to this definition"></a></dt>
+<dd><p>Bases: <a class="reference internal" href="VeraGridEngine.Devices.Dynamic.html#VeraGridEngine.Devices.Dynamic.rms_template.RmsModelTemplate" title="VeraGridEngine.Devices.Dynamic.rms_template.RmsModelTemplate"><code class="xref py py-class docutils literal notranslate"><span class="pre">RmsModelTemplate</span></code></a></p>
+<p>Phasor-based RMS template for buses using real and imaginary voltage components.</p>
+<p>This template represents bus voltage as V = Vr + j*Vi instead of polar coordinates (Vm, Va).
+This representation makes line equations linear in the voltage variables.</p>
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.Templates.Rms.buses.bus_phasor_rms_template.BusPhasorRmsTemplate.CLASS_NON_EDITABLE_PROPERTIES">
+<span class="sig-name descname"><span class="pre">CLASS_NON_EDITABLE_PROPERTIES</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">('idtag',</span> <span class="pre">'selected_to_merge',</span> <span class="pre">'diff_changes',</span> <span class="pre">'device_idtag',</span> <span class="pre">'tpe',</span> <span class="pre">'device_name',</span> <span class="pre">'block',</span> <span class="pre">'is_user_defined')</span></span><a class="headerlink" href="#VeraGridEngine.Templates.Rms.buses.bus_phasor_rms_template.BusPhasorRmsTemplate.CLASS_NON_EDITABLE_PROPERTIES" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.Templates.Rms.buses.bus_phasor_rms_template.BusPhasorRmsTemplate.CLASS_PROPERTIES_WITH_PROFILE">
+<span class="sig-name descname"><span class="pre">CLASS_PROPERTIES_WITH_PROFILE</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">{}</span></span><a class="headerlink" href="#VeraGridEngine.Templates.Rms.buses.bus_phasor_rms_template.BusPhasorRmsTemplate.CLASS_PROPERTIES_WITH_PROFILE" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.Templates.Rms.buses.bus_phasor_rms_template.BusPhasorRmsTemplate.CLASS_PROPERTY_DECLARATIONS">
+<span class="sig-name descname"><span class="pre">CLASS_PROPERTY_DECLARATIONS</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">(prop:idtag,</span> <span class="pre">prop:name,</span> <span class="pre">prop:code,</span> <span class="pre">prop:rdfid,</span> <span class="pre">prop:action,</span> <span class="pre">prop:selected_to_merge,</span> <span class="pre">prop:comment,</span> <span class="pre">prop:diff_changes,</span> <span class="pre">prop:device_idtag,</span> <span class="pre">prop:tpe,</span> <span class="pre">prop:device_name,</span> <span class="pre">prop:device,</span> <span class="pre">prop:block,</span> <span class="pre">prop:is_user_defined)</span></span><a class="headerlink" href="#VeraGridEngine.Templates.Rms.buses.bus_phasor_rms_template.BusPhasorRmsTemplate.CLASS_PROPERTY_DECLARATIONS" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.Templates.Rms.buses.bus_phasor_rms_template.BusPhasorRmsTemplate.CLASS_PROPERTY_LIST">
+<span class="sig-name descname"><span class="pre">CLASS_PROPERTY_LIST</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">(prop:idtag,</span> <span class="pre">prop:name,</span> <span class="pre">prop:code,</span> <span class="pre">prop:rdfid,</span> <span class="pre">prop:action,</span> <span class="pre">prop:selected_to_merge,</span> <span class="pre">prop:comment,</span> <span class="pre">prop:diff_changes,</span> <span class="pre">prop:device_idtag,</span> <span class="pre">prop:tpe,</span> <span class="pre">prop:device_name,</span> <span class="pre">prop:device,</span> <span class="pre">prop:block,</span> <span class="pre">prop:is_user_defined)</span></span><a class="headerlink" href="#VeraGridEngine.Templates.Rms.buses.bus_phasor_rms_template.BusPhasorRmsTemplate.CLASS_PROPERTY_LIST" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.Templates.Rms.buses.bus_phasor_rms_template.BusPhasorRmsTemplate.CLASS_REGISTERED_PROPERTIES">
+<span class="sig-name descname"><span class="pre">CLASS_REGISTERED_PROPERTIES</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">{'action':</span> <span class="pre">prop:action,</span> <span class="pre">'block':</span> <span class="pre">prop:block,</span> <span class="pre">'code':</span> <span class="pre">prop:code,</span> <span class="pre">'comment':</span> <span class="pre">prop:comment,</span> <span class="pre">'device':</span> <span class="pre">prop:device,</span> <span class="pre">'device_idtag':</span> <span class="pre">prop:device_idtag,</span> <span class="pre">'device_name':</span> <span class="pre">prop:device_name,</span> <span class="pre">'diff_changes':</span> <span class="pre">prop:diff_changes,</span> <span class="pre">'idtag':</span> <span class="pre">prop:idtag,</span> <span class="pre">'is_user_defined':</span> <span class="pre">prop:is_user_defined,</span> <span class="pre">'name':</span> <span class="pre">prop:name,</span> <span class="pre">'rdfid':</span> <span class="pre">prop:rdfid,</span> <span class="pre">'selected_to_merge':</span> <span class="pre">prop:selected_to_merge,</span> <span class="pre">'tpe':</span> <span class="pre">prop:tpe}</span></span><a class="headerlink" href="#VeraGridEngine.Templates.Rms.buses.bus_phasor_rms_template.BusPhasorRmsTemplate.CLASS_REGISTERED_PROPERTIES" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.Templates.Rms.buses.bus_phasor_rms_template.BusPhasorRmsTemplate.Vi">
+<span class="sig-name descname"><span class="pre">Vi</span></span><a class="headerlink" href="#VeraGridEngine.Templates.Rms.buses.bus_phasor_rms_template.BusPhasorRmsTemplate.Vi" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.Templates.Rms.buses.bus_phasor_rms_template.BusPhasorRmsTemplate.Vr">
+<span class="sig-name descname"><span class="pre">Vr</span></span><a class="headerlink" href="#VeraGridEngine.Templates.Rms.buses.bus_phasor_rms_template.BusPhasorRmsTemplate.Vr" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.Templates.Rms.buses.bus_phasor_rms_template.BusPhasorRmsTemplate.tpe">
+<span class="sig-name descname"><span class="pre">tpe</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference internal" href="VeraGridEngine.html#VeraGridEngine.enumerations.DeviceType" title="VeraGridEngine.enumerations.DeviceType"><span class="pre">DeviceType</span></a></span><a class="headerlink" href="#VeraGridEngine.Templates.Rms.buses.bus_phasor_rms_template.BusPhasorRmsTemplate.tpe" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="VeraGridEngine.Templates.Rms.buses.bus_phasor_rms_template.check_empty_bus">
+<span class="sig-prename descclassname"><span class="pre">VeraGridEngine.Templates.Rms.buses.bus_phasor_rms_template.</span></span><span class="sig-name descname"><span class="pre">check_empty_bus</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">bus_rms_model</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="VeraGridEngine.Utils.Symbolic.html#VeraGridEngine.Utils.Symbolic.block.Block" title="VeraGridEngine.Utils.Symbolic.block.Block"><span class="pre">Block</span></a></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../../_modules/VeraGridEngine/Templates/Rms/buses/bus_phasor_rms_template.html#check_empty_bus"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#VeraGridEngine.Templates.Rms.buses.bus_phasor_rms_template.check_empty_bus" title="Link to this definition"></a></dt>
+<dd><p>Check if the bus model has no algebraic variables.</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="VeraGridEngine.Templates.Rms.buses.bus_phasor_rms_template.get_bus_phasor_rms_algebraic_vars">
+<span class="sig-prename descclassname"><span class="pre">VeraGridEngine.Templates.Rms.buses.bus_phasor_rms_template.</span></span><span class="sig-name descname"><span class="pre">get_bus_phasor_rms_algebraic_vars</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">bus_rms_model</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="VeraGridEngine.Utils.Symbolic.html#VeraGridEngine.Utils.Symbolic.block.Block" title="VeraGridEngine.Utils.Symbolic.block.Block"><span class="pre">Block</span></a></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">Tuple</span><span class="p"><span class="pre">[</span></span><a class="reference internal" href="VeraGridEngine.Utils.Symbolic.html#VeraGridEngine.Utils.Symbolic.symbolic.Var" title="VeraGridEngine.Utils.Symbolic.symbolic.Var"><span class="pre">Var</span></a><span class="p"><span class="pre">,</span></span><span class="w"> </span><a class="reference internal" href="VeraGridEngine.Utils.Symbolic.html#VeraGridEngine.Utils.Symbolic.symbolic.Var" title="VeraGridEngine.Utils.Symbolic.symbolic.Var"><span class="pre">Var</span></a><span class="p"><span class="pre">]</span></span></span></span><a class="reference internal" href="../../../_modules/VeraGridEngine/Templates/Rms/buses/bus_phasor_rms_template.html#get_bus_phasor_rms_algebraic_vars"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#VeraGridEngine.Templates.Rms.buses.bus_phasor_rms_template.get_bus_phasor_rms_algebraic_vars" title="Link to this definition"></a></dt>
+<dd><p>Get the algebraic variables (Vr, Vi) from the phasor bus model.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>bus_rms_model</strong> – The block containing the bus model</p>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>Tuple of (Vr, Vi) RMS variables</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="VeraGridEngine.Templates.Rms.buses.bus_phasor_rms_template.initialize_bus_phasor_rms">
+<span class="sig-prename descclassname"><span class="pre">VeraGridEngine.Templates.Rms.buses.bus_phasor_rms_template.</span></span><span class="sig-name descname"><span class="pre">initialize_bus_phasor_rms</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">bus</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="VeraGridEngine.Devices.Substation.html#VeraGridEngine.Devices.Substation.bus.Bus" title="VeraGridEngine.Devices.Substation.bus.Bus"><span class="pre">Bus</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">vf</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="VeraGridEngine.Devices.Dynamic.html#VeraGridEngine.Devices.Dynamic.var_factory.VarFactory" title="VeraGridEngine.Devices.Dynamic.var_factory.VarFactory"><span class="pre">VarFactory</span></a></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../../_modules/VeraGridEngine/Templates/Rms/buses/bus_phasor_rms_template.html#initialize_bus_phasor_rms"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#VeraGridEngine.Templates.Rms.buses.bus_phasor_rms_template.initialize_bus_phasor_rms" title="Link to this definition"></a></dt>
+<dd><p>Initialize the phasor-based RMS model for a bus.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>bus</strong> – Bus device</p></li>
+<li><p><strong>vf</strong> – VarFactory for creating variables</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>None</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="VeraGridEngine.Templates.Rms.buses.bus_phasor_rms_template.phasor_to_polar">
+<span class="sig-prename descclassname"><span class="pre">VeraGridEngine.Templates.Rms.buses.bus_phasor_rms_template.</span></span><span class="sig-name descname"><span class="pre">phasor_to_polar</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">Vr</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">Vi</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">Tuple</span><span class="p"><span class="pre">[</span></span><span class="pre">float</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">float</span><span class="p"><span class="pre">]</span></span></span></span><a class="reference internal" href="../../../_modules/VeraGridEngine/Templates/Rms/buses/bus_phasor_rms_template.html#phasor_to_polar"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#VeraGridEngine.Templates.Rms.buses.bus_phasor_rms_template.phasor_to_polar" title="Link to this definition"></a></dt>
+<dd><p>Convert phasor (real, imaginary) to polar coordinates (magnitude, angle).</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>Vr</strong> – Real part of voltage in p.u.</p></li>
+<li><p><strong>Vi</strong> – Imaginary part of voltage in p.u.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>Tuple of (Vm, Va)</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="VeraGridEngine.Templates.Rms.buses.bus_phasor_rms_template.polar_to_phasor">
+<span class="sig-prename descclassname"><span class="pre">VeraGridEngine.Templates.Rms.buses.bus_phasor_rms_template.</span></span><span class="sig-name descname"><span class="pre">polar_to_phasor</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">Vm</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">Va</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">Tuple</span><span class="p"><span class="pre">[</span></span><span class="pre">float</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">float</span><span class="p"><span class="pre">]</span></span></span></span><a class="reference internal" href="../../../_modules/VeraGridEngine/Templates/Rms/buses/bus_phasor_rms_template.html#polar_to_phasor"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#VeraGridEngine.Templates.Rms.buses.bus_phasor_rms_template.polar_to_phasor" title="Link to this definition"></a></dt>
+<dd><p>Convert polar coordinates (magnitude, angle) to phasor (real, imaginary).</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>Vm</strong> – Voltage magnitude in p.u.</p></li>
+<li><p><strong>Va</strong> – Voltage angle in radians</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>Tuple of (Vr, Vi)</p>
+</dd>
+</dl>
+</dd></dl>
+
+</section>
+<section id="module-VeraGridEngine.Templates.Rms.buses.bus_rms_template">
+<span id="veragridengine-templates-rms-buses-bus-rms-template-module"></span><h2>VeraGridEngine.Templates.Rms.buses.bus_rms_template module<a class="headerlink" href="#module-VeraGridEngine.Templates.Rms.buses.bus_rms_template" title="Link to this heading"></a></h2>
+<dl class="py class">
+<dt class="sig sig-object py" id="VeraGridEngine.Templates.Rms.buses.bus_rms_template.BusRmsTemplate">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">VeraGridEngine.Templates.Rms.buses.bus_rms_template.</span></span><span class="sig-name descname"><span class="pre">BusRmsTemplate</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">vf</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="VeraGridEngine.Devices.Dynamic.html#VeraGridEngine.Devices.Dynamic.var_factory.VarFactory" title="VeraGridEngine.Devices.Dynamic.var_factory.VarFactory"><span class="pre">VarFactory</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">is_dc</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">bool</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">name</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">'rms_bus_template'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">dc_shunt_capacitance_pu_seconds</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">0.0</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../../_modules/VeraGridEngine/Templates/bus_templates.html#BusRmsTemplate"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#VeraGridEngine.Templates.Rms.buses.bus_rms_template.BusRmsTemplate" title="Link to this definition"></a></dt>
+<dd><p>Bases: <a class="reference internal" href="VeraGridEngine.Devices.Dynamic.html#VeraGridEngine.Devices.Dynamic.rms_template.RmsModelTemplate" title="VeraGridEngine.Devices.Dynamic.rms_template.RmsModelTemplate"><code class="xref py py-class docutils literal notranslate"><span class="pre">RmsModelTemplate</span></code></a></p>
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.Templates.Rms.buses.bus_rms_template.BusRmsTemplate.CLASS_NON_EDITABLE_PROPERTIES">
+<span class="sig-name descname"><span class="pre">CLASS_NON_EDITABLE_PROPERTIES</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">('idtag',</span> <span class="pre">'selected_to_merge',</span> <span class="pre">'diff_changes',</span> <span class="pre">'device_idtag',</span> <span class="pre">'tpe',</span> <span class="pre">'device_name',</span> <span class="pre">'block',</span> <span class="pre">'is_user_defined')</span></span><a class="headerlink" href="#VeraGridEngine.Templates.Rms.buses.bus_rms_template.BusRmsTemplate.CLASS_NON_EDITABLE_PROPERTIES" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.Templates.Rms.buses.bus_rms_template.BusRmsTemplate.CLASS_PROPERTIES_WITH_PROFILE">
+<span class="sig-name descname"><span class="pre">CLASS_PROPERTIES_WITH_PROFILE</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">{}</span></span><a class="headerlink" href="#VeraGridEngine.Templates.Rms.buses.bus_rms_template.BusRmsTemplate.CLASS_PROPERTIES_WITH_PROFILE" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.Templates.Rms.buses.bus_rms_template.BusRmsTemplate.CLASS_PROPERTY_DECLARATIONS">
+<span class="sig-name descname"><span class="pre">CLASS_PROPERTY_DECLARATIONS</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">(prop:idtag,</span> <span class="pre">prop:name,</span> <span class="pre">prop:code,</span> <span class="pre">prop:rdfid,</span> <span class="pre">prop:action,</span> <span class="pre">prop:selected_to_merge,</span> <span class="pre">prop:comment,</span> <span class="pre">prop:diff_changes,</span> <span class="pre">prop:device_idtag,</span> <span class="pre">prop:tpe,</span> <span class="pre">prop:device_name,</span> <span class="pre">prop:device,</span> <span class="pre">prop:block,</span> <span class="pre">prop:is_user_defined)</span></span><a class="headerlink" href="#VeraGridEngine.Templates.Rms.buses.bus_rms_template.BusRmsTemplate.CLASS_PROPERTY_DECLARATIONS" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.Templates.Rms.buses.bus_rms_template.BusRmsTemplate.CLASS_PROPERTY_LIST">
+<span class="sig-name descname"><span class="pre">CLASS_PROPERTY_LIST</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">(prop:idtag,</span> <span class="pre">prop:name,</span> <span class="pre">prop:code,</span> <span class="pre">prop:rdfid,</span> <span class="pre">prop:action,</span> <span class="pre">prop:selected_to_merge,</span> <span class="pre">prop:comment,</span> <span class="pre">prop:diff_changes,</span> <span class="pre">prop:device_idtag,</span> <span class="pre">prop:tpe,</span> <span class="pre">prop:device_name,</span> <span class="pre">prop:device,</span> <span class="pre">prop:block,</span> <span class="pre">prop:is_user_defined)</span></span><a class="headerlink" href="#VeraGridEngine.Templates.Rms.buses.bus_rms_template.BusRmsTemplate.CLASS_PROPERTY_LIST" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.Templates.Rms.buses.bus_rms_template.BusRmsTemplate.CLASS_REGISTERED_PROPERTIES">
+<span class="sig-name descname"><span class="pre">CLASS_REGISTERED_PROPERTIES</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">{'action':</span> <span class="pre">prop:action,</span> <span class="pre">'block':</span> <span class="pre">prop:block,</span> <span class="pre">'code':</span> <span class="pre">prop:code,</span> <span class="pre">'comment':</span> <span class="pre">prop:comment,</span> <span class="pre">'device':</span> <span class="pre">prop:device,</span> <span class="pre">'device_idtag':</span> <span class="pre">prop:device_idtag,</span> <span class="pre">'device_name':</span> <span class="pre">prop:device_name,</span> <span class="pre">'diff_changes':</span> <span class="pre">prop:diff_changes,</span> <span class="pre">'idtag':</span> <span class="pre">prop:idtag,</span> <span class="pre">'is_user_defined':</span> <span class="pre">prop:is_user_defined,</span> <span class="pre">'name':</span> <span class="pre">prop:name,</span> <span class="pre">'rdfid':</span> <span class="pre">prop:rdfid,</span> <span class="pre">'selected_to_merge':</span> <span class="pre">prop:selected_to_merge,</span> <span class="pre">'tpe':</span> <span class="pre">prop:tpe}</span></span><a class="headerlink" href="#VeraGridEngine.Templates.Rms.buses.bus_rms_template.BusRmsTemplate.CLASS_REGISTERED_PROPERTIES" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.Templates.Rms.buses.bus_rms_template.BusRmsTemplate.Va">
+<span class="sig-name descname"><span class="pre">Va</span></span><a class="headerlink" href="#VeraGridEngine.Templates.Rms.buses.bus_rms_template.BusRmsTemplate.Va" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.Templates.Rms.buses.bus_rms_template.BusRmsTemplate.Vdc">
+<span class="sig-name descname"><span class="pre">Vdc</span></span><a class="headerlink" href="#VeraGridEngine.Templates.Rms.buses.bus_rms_template.BusRmsTemplate.Vdc" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.Templates.Rms.buses.bus_rms_template.BusRmsTemplate.Vm">
+<span class="sig-name descname"><span class="pre">Vm</span></span><a class="headerlink" href="#VeraGridEngine.Templates.Rms.buses.bus_rms_template.BusRmsTemplate.Vm" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.Templates.Rms.buses.bus_rms_template.BusRmsTemplate.tpe">
+<span class="sig-name descname"><span class="pre">tpe</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference internal" href="VeraGridEngine.html#VeraGridEngine.enumerations.DeviceType" title="VeraGridEngine.enumerations.DeviceType"><span class="pre">DeviceType</span></a></span><a class="headerlink" href="#VeraGridEngine.Templates.Rms.buses.bus_rms_template.BusRmsTemplate.tpe" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="VeraGridEngine.Templates.Rms.buses.bus_rms_template.RmsBusVoltageBoundary">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">VeraGridEngine.Templates.Rms.buses.bus_rms_template.</span></span><span class="sig-name descname"><span class="pre">RmsBusVoltageBoundary</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">variable</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="VeraGridEngine.Utils.Symbolic.html#VeraGridEngine.Utils.Symbolic.symbolic.Var" title="VeraGridEngine.Utils.Symbolic.symbolic.Var"><span class="pre">Var</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">initial_value</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../../_modules/VeraGridEngine/Templates/bus_templates.html#RmsBusVoltageBoundary"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#VeraGridEngine.Templates.Rms.buses.bus_rms_template.RmsBusVoltageBoundary" title="Link to this definition"></a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">object</span></code></p>
+<p>Keep one fixed-voltage residual and its numeric target together.</p>
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.Templates.Rms.buses.bus_rms_template.RmsBusVoltageBoundary.equation">
+<span class="sig-name descname"><span class="pre">equation</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference internal" href="VeraGridEngine.Utils.Symbolic.html#VeraGridEngine.Utils.Symbolic.symbolic.Expr" title="VeraGridEngine.Utils.Symbolic.symbolic.Expr"><span class="pre">Expr</span></a></span><a class="headerlink" href="#VeraGridEngine.Templates.Rms.buses.bus_rms_template.RmsBusVoltageBoundary.equation" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.Templates.Rms.buses.bus_rms_template.RmsBusVoltageBoundary.initial_value">
+<span class="sig-name descname"><span class="pre">initial_value</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">float</span></span><a class="headerlink" href="#VeraGridEngine.Templates.Rms.buses.bus_rms_template.RmsBusVoltageBoundary.initial_value" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.Templates.Rms.buses.bus_rms_template.RmsBusVoltageBoundary.variable">
+<span class="sig-name descname"><span class="pre">variable</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference internal" href="VeraGridEngine.Utils.Symbolic.html#VeraGridEngine.Utils.Symbolic.symbolic.Var" title="VeraGridEngine.Utils.Symbolic.symbolic.Var"><span class="pre">Var</span></a></span><a class="headerlink" href="#VeraGridEngine.Templates.Rms.buses.bus_rms_template.RmsBusVoltageBoundary.variable" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="VeraGridEngine.Templates.Rms.buses.bus_rms_template.build_dc_bus_nodal_power_equation">
+<span class="sig-prename descclassname"><span class="pre">VeraGridEngine.Templates.Rms.buses.bus_rms_template.</span></span><span class="sig-name descname"><span class="pre">build_dc_bus_nodal_power_equation</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">bus_rms_model</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="VeraGridEngine.Utils.Symbolic.html#VeraGridEngine.Utils.Symbolic.block.Block" title="VeraGridEngine.Utils.Symbolic.block.Block"><span class="pre">Block</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">nodal_power_balance</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="VeraGridEngine.Utils.Symbolic.html#VeraGridEngine.Utils.Symbolic.symbolic.Expr" title="VeraGridEngine.Utils.Symbolic.symbolic.Expr"><span class="pre">Expr</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference internal" href="VeraGridEngine.Utils.Symbolic.html#VeraGridEngine.Utils.Symbolic.symbolic.Const" title="VeraGridEngine.Utils.Symbolic.symbolic.Const"><span class="pre">Const</span></a></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="VeraGridEngine.Utils.Symbolic.html#VeraGridEngine.Utils.Symbolic.symbolic.Expr" title="VeraGridEngine.Utils.Symbolic.symbolic.Expr"><span class="pre">Expr</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference internal" href="VeraGridEngine.Utils.Symbolic.html#VeraGridEngine.Utils.Symbolic.symbolic.Const" title="VeraGridEngine.Utils.Symbolic.symbolic.Const"><span class="pre">Const</span></a></span></span><a class="reference internal" href="../../../_modules/VeraGridEngine/Templates/bus_templates.html#build_dc_bus_nodal_power_equation"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#VeraGridEngine.Templates.Rms.buses.bus_rms_template.build_dc_bus_nodal_power_equation" title="Link to this definition"></a></dt>
+<dd><p>Build the algebraic DC nodal equation for one RMS bus topology.</p>
+<p>Algebraic buses retain the historical zero-power balance. Capacitive buses
+instead bind that balance to their local power variable, whose state
+equation advances <code class="docutils literal notranslate"><span class="pre">Vdc</span></code> from the same canonical nodal sum.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>bus_rms_model</strong> – DC-bus RMS block.</p></li>
+<li><p><strong>nodal_power_balance</strong> – Final network active-power sum at the bus.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>Algebraic nodal equation compatible with the bus topology.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="VeraGridEngine.Templates.Rms.buses.bus_rms_template.build_isolated_bus_boundary_equations">
+<span class="sig-prename descclassname"><span class="pre">VeraGridEngine.Templates.Rms.buses.bus_rms_template.</span></span><span class="sig-name descname"><span class="pre">build_isolated_bus_boundary_equations</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">bus</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="VeraGridEngine.Devices.Substation.html#VeraGridEngine.Devices.Substation.bus.Bus" title="VeraGridEngine.Devices.Substation.bus.Bus"><span class="pre">Bus</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">init_guess</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Dict</span><span class="p"><span class="pre">[</span></span><span class="pre">int</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">float</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">int</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">complex</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span><span class="p"><span class="pre">]</span></span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">List</span><span class="p"><span class="pre">[</span></span><a class="reference internal" href="VeraGridEngine.Utils.Symbolic.html#VeraGridEngine.Utils.Symbolic.symbolic.Expr" title="VeraGridEngine.Utils.Symbolic.symbolic.Expr"><span class="pre">Expr</span></a><span class="p"><span class="pre">]</span></span></span></span><a class="reference internal" href="../../../_modules/VeraGridEngine/Templates/bus_templates.html#build_isolated_bus_boundary_equations"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#VeraGridEngine.Templates.Rms.buses.bus_rms_template.build_isolated_bus_boundary_equations" title="Link to this definition"></a></dt>
+<dd><p>Expose shared boundary residuals to the scalar RMS assemblers.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>bus</strong> – Isolated bus owning the voltage coordinates.</p></li>
+<li><p><strong>init_guess</strong> – Global operating-point values keyed by symbolic UID.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>Boundary equations in DC or AC magnitude/angle order.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="VeraGridEngine.Templates.Rms.buses.bus_rms_template.build_isolated_bus_voltage_boundaries">
+<span class="sig-prename descclassname"><span class="pre">VeraGridEngine.Templates.Rms.buses.bus_rms_template.</span></span><span class="sig-name descname"><span class="pre">build_isolated_bus_voltage_boundaries</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">bus</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="VeraGridEngine.Devices.Substation.html#VeraGridEngine.Devices.Substation.bus.Bus" title="VeraGridEngine.Devices.Substation.bus.Bus"><span class="pre">Bus</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">init_guess</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Dict</span><span class="p"><span class="pre">[</span></span><span class="pre">int</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">float</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">int</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">complex</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span><span class="p"><span class="pre">]</span></span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">List</span><span class="p"><span class="pre">[</span></span><a class="reference internal" href="#VeraGridEngine.Templates.Rms.buses.bus_rms_template.RmsBusVoltageBoundary" title="VeraGridEngine.Templates.Rms.buses.bus_rms_template.RmsBusVoltageBoundary"><span class="pre">RmsBusVoltageBoundary</span></a><span class="p"><span class="pre">]</span></span></span></span><a class="reference internal" href="../../../_modules/VeraGridEngine/Templates/bus_templates.html#build_isolated_bus_voltage_boundaries"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#VeraGridEngine.Templates.Rms.buses.bus_rms_template.build_isolated_bus_voltage_boundaries" title="Link to this definition"></a></dt>
+<dd><p>Resolve isolated algebraic voltage targets using the scalar RMS rules.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>bus</strong> – Detached bus whose voltage variables need boundary equations.</p></li>
+<li><p><strong>init_guess</strong> – Global operating-point values keyed by symbolic UID.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>One DC boundary or two AC boundaries, or none for an invalid model.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="VeraGridEngine.Templates.Rms.buses.bus_rms_template.dc_bus_rms_model_has_capacitive_state">
+<span class="sig-prename descclassname"><span class="pre">VeraGridEngine.Templates.Rms.buses.bus_rms_template.</span></span><span class="sig-name descname"><span class="pre">dc_bus_rms_model_has_capacitive_state</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">bus_rms_model</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="VeraGridEngine.Utils.Symbolic.html#VeraGridEngine.Utils.Symbolic.block.Block" title="VeraGridEngine.Utils.Symbolic.block.Block"><span class="pre">Block</span></a></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">bool</span></span></span><a class="reference internal" href="../../../_modules/VeraGridEngine/Templates/bus_templates.html#dc_bus_rms_model_has_capacitive_state"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#VeraGridEngine.Templates.Rms.buses.bus_rms_template.dc_bus_rms_model_has_capacitive_state" title="Link to this definition"></a></dt>
+<dd><p>Return whether one DC-bus RMS block owns a complete voltage state.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>bus_rms_model</strong> – DC-bus RMS block to inspect.</p>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>Whether <code class="docutils literal notranslate"><span class="pre">Vdc</span></code> has a complete capacitive-state topology.</p>
+</dd>
+<dt class="field-odd">Raises<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>ValueError</strong> – If a mapped derivative has an incomplete topology.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="VeraGridEngine.Templates.Rms.buses.bus_rms_template.get_bus_rms_algebraic_vars">
+<span class="sig-prename descclassname"><span class="pre">VeraGridEngine.Templates.Rms.buses.bus_rms_template.</span></span><span class="sig-name descname"><span class="pre">get_bus_rms_algebraic_vars</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">bus_rms_model</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="VeraGridEngine.Utils.Symbolic.html#VeraGridEngine.Utils.Symbolic.block.Block" title="VeraGridEngine.Utils.Symbolic.block.Block"><span class="pre">Block</span></a></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">Tuple</span><span class="p"><span class="pre">[</span></span><a class="reference internal" href="VeraGridEngine.Utils.Symbolic.html#VeraGridEngine.Utils.Symbolic.symbolic.Var" title="VeraGridEngine.Utils.Symbolic.symbolic.Var"><span class="pre">Var</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><a class="reference internal" href="VeraGridEngine.Utils.Symbolic.html#VeraGridEngine.Utils.Symbolic.symbolic.Var" title="VeraGridEngine.Utils.Symbolic.symbolic.Var"><span class="pre">Var</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><a class="reference internal" href="VeraGridEngine.Utils.Symbolic.html#VeraGridEngine.Utils.Symbolic.symbolic.Var" title="VeraGridEngine.Utils.Symbolic.symbolic.Var"><span class="pre">Var</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span><span class="p"><span class="pre">]</span></span></span></span><a class="reference internal" href="../../../_modules/VeraGridEngine/Templates/bus_templates.html#get_bus_rms_algebraic_vars"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#VeraGridEngine.Templates.Rms.buses.bus_rms_template.get_bus_rms_algebraic_vars" title="Link to this definition"></a></dt>
+<dd><p>Return the RMS bus algebraic voltage variables.</p>
+<dl class="simple">
+<dt>For AC buses:</dt><dd><p>returns (None, Vm, Va)</p>
+</dd>
+<dt>For DC buses:</dt><dd><p>returns (Vdc, None, None)</p>
+</dd>
+</dl>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>bus_rms_model</strong> – RMS bus block</p>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>Tuple with two positions to preserve the project API</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="VeraGridEngine.Templates.Rms.buses.bus_rms_template.initialize_bus_rms">
+<span class="sig-prename descclassname"><span class="pre">VeraGridEngine.Templates.Rms.buses.bus_rms_template.</span></span><span class="sig-name descname"><span class="pre">initialize_bus_rms</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">bus</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="VeraGridEngine.Devices.Substation.html#VeraGridEngine.Devices.Substation.bus.Bus" title="VeraGridEngine.Devices.Substation.bus.Bus"><span class="pre">Bus</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">vf</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="VeraGridEngine.Devices.Dynamic.html#VeraGridEngine.Devices.Dynamic.var_factory.VarFactory" title="VeraGridEngine.Devices.Dynamic.var_factory.VarFactory"><span class="pre">VarFactory</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">dc_shunt_capacitance_pu_seconds</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">0.0</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">None</span></span></span><a class="reference internal" href="../../../_modules/VeraGridEngine/Templates/bus_templates.html#initialize_bus_rms"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#VeraGridEngine.Templates.Rms.buses.bus_rms_template.initialize_bus_rms" title="Link to this definition"></a></dt>
+<dd><p>Initialize the canonical RMS voltage block owned by one bus.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>bus</strong> – Bus that receives the RMS block.</p></li>
+<li><p><strong>vf</strong> – Variable factory that owns the block variables.</p></li>
+<li><p><strong>dc_shunt_capacitance_pu_seconds</strong> – DC nodal capacitance in p.u. seconds.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>None.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="VeraGridEngine.Templates.Rms.buses.bus_rms_template.promote_dc_bus_voltage_to_capacitive_state">
+<span class="sig-prename descclassname"><span class="pre">VeraGridEngine.Templates.Rms.buses.bus_rms_template.</span></span><span class="sig-name descname"><span class="pre">promote_dc_bus_voltage_to_capacitive_state</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">bus_rms_model</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="VeraGridEngine.Utils.Symbolic.html#VeraGridEngine.Utils.Symbolic.block.Block" title="VeraGridEngine.Utils.Symbolic.block.Block"><span class="pre">Block</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">vf</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="VeraGridEngine.Devices.Dynamic.html#VeraGridEngine.Devices.Dynamic.var_factory.VarFactory" title="VeraGridEngine.Devices.Dynamic.var_factory.VarFactory"><span class="pre">VarFactory</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">dc_shunt_capacitance_pu_seconds</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">None</span></span></span><a class="reference internal" href="../../../_modules/VeraGridEngine/Templates/bus_templates.html#promote_dc_bus_voltage_to_capacitive_state"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#VeraGridEngine.Templates.Rms.buses.bus_rms_template.promote_dc_bus_voltage_to_capacitive_state" title="Link to this definition"></a></dt>
+<dd><p>Promote one algebraic DC-bus voltage to its capacitive energy state.</p>
+<p>The bus-local active-power variable bridges the network nodal balance to
+the state equation without persisting a second representation of the
+network. RMS problem builders bind that variable to their final nodal sum.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>bus_rms_model</strong> – Replaceable algebraic DC-bus block.</p></li>
+<li><p><strong>vf</strong> – Variable factory that owns the bus variables.</p></li>
+<li><p><strong>dc_shunt_capacitance_pu_seconds</strong> – Positive nodal capacitance in p.u. seconds.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>None.</p>
+</dd>
+</dl>
+</dd></dl>
+
+</section>
+<section id="module-VeraGridEngine.Templates.Rms.buses.rms_bus_fault_template">
+<span id="veragridengine-templates-rms-buses-rms-bus-fault-template-module"></span><h2>VeraGridEngine.Templates.Rms.buses.rms_bus_fault_template module<a class="headerlink" href="#module-VeraGridEngine.Templates.Rms.buses.rms_bus_fault_template" title="Link to this heading"></a></h2>
+<dl class="py function">
+<dt class="sig sig-object py" id="VeraGridEngine.Templates.Rms.buses.rms_bus_fault_template.get_rms_bus_fault_template">
+<span class="sig-prename descclassname"><span class="pre">VeraGridEngine.Templates.Rms.buses.rms_bus_fault_template.</span></span><span class="sig-name descname"><span class="pre">get_rms_bus_fault_template</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">var_factory</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="VeraGridEngine.Devices.Dynamic.html#VeraGridEngine.Devices.Dynamic.var_factory.VarFactory" title="VeraGridEngine.Devices.Dynamic.var_factory.VarFactory"><span class="pre">VarFactory</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">name</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">'RMS</span> <span class="pre">bus</span> <span class="pre">fault'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">bolted_voltage_floor_pu</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">1e-06</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="VeraGridEngine.Devices.Dynamic.html#VeraGridEngine.Devices.Dynamic.rms_template.RmsModelTemplate" title="VeraGridEngine.Devices.Dynamic.rms_template.RmsModelTemplate"><span class="pre">RmsModelTemplate</span></a></span></span><a class="reference internal" href="../../../_modules/VeraGridEngine/Templates/Rms/buses/rms_bus_fault_template.html#get_rms_bus_fault_template"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#VeraGridEngine.Templates.Rms.buses.rms_bus_fault_template.get_rms_bus_fault_template" title="Link to this definition"></a></dt>
+<dd><p>Build a fixed-size balanced bus-fault shunt model.</p>
+<p>The conductance and susceptance are runtime parameters. Their zero defaults
+make the device electrically absent at initialization, while paired RMS
+events apply and clear the physical fault without changing the DAE layout.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>var_factory</strong> – Circuit-owned symbolic variable factory.</p></li>
+<li><p><strong>name</strong> – Human-readable model name.</p></li>
+<li><p><strong>bolted_voltage_floor_pu</strong> – Positive voltage floor used while an ideal
+bolted-fault constraint is active.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>RMS template containing the fault shunt block.</p>
+</dd>
+</dl>
+</dd></dl>
+
+</section>
+<section id="module-VeraGridEngine.Templates.Rms.buses.rms_meter_templates">
+<span id="veragridengine-templates-rms-buses-rms-meter-templates-module"></span><h2>VeraGridEngine.Templates.Rms.buses.rms_meter_templates module<a class="headerlink" href="#module-VeraGridEngine.Templates.Rms.buses.rms_meter_templates" title="Link to this heading"></a></h2>
+<dl class="py function">
+<dt class="sig sig-object py" id="VeraGridEngine.Templates.Rms.buses.rms_meter_templates.build_rms_current_meter_outputs_from_pq">
+<span class="sig-prename descclassname"><span class="pre">VeraGridEngine.Templates.Rms.buses.rms_meter_templates.</span></span><span class="sig-name descname"><span class="pre">build_rms_current_meter_outputs_from_pq</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">vm</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="VeraGridEngine.Utils.Symbolic.html#VeraGridEngine.Utils.Symbolic.symbolic.Expr" title="VeraGridEngine.Utils.Symbolic.symbolic.Expr"><span class="pre">Expr</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">va</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="VeraGridEngine.Utils.Symbolic.html#VeraGridEngine.Utils.Symbolic.symbolic.Expr" title="VeraGridEngine.Utils.Symbolic.symbolic.Expr"><span class="pre">Expr</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">p</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="VeraGridEngine.Utils.Symbolic.html#VeraGridEngine.Utils.Symbolic.symbolic.Expr" title="VeraGridEngine.Utils.Symbolic.symbolic.Expr"><span class="pre">Expr</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">q</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="VeraGridEngine.Utils.Symbolic.html#VeraGridEngine.Utils.Symbolic.symbolic.Expr" title="VeraGridEngine.Utils.Symbolic.symbolic.Expr"><span class="pre">Expr</span></a></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">Dict</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><a class="reference internal" href="VeraGridEngine.Utils.Symbolic.html#VeraGridEngine.Utils.Symbolic.symbolic.Expr" title="VeraGridEngine.Utils.Symbolic.symbolic.Expr"><span class="pre">Expr</span></a><span class="p"><span class="pre">]</span></span></span></span><a class="reference internal" href="../../../_modules/VeraGridEngine/Templates/Rms/buses/rms_meter_templates.html#build_rms_current_meter_outputs_from_pq"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#VeraGridEngine.Templates.Rms.buses.rms_meter_templates.build_rms_current_meter_outputs_from_pq" title="Link to this definition"></a></dt>
+<dd><p>Build the VeraGrid RMS current outputs from <code class="docutils literal notranslate"><span class="pre">P/Q</span></code> and <code class="docutils literal notranslate"><span class="pre">V</span></code>.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>vm</strong> – Voltage magnitude.</p></li>
+<li><p><strong>va</strong> – Voltage angle in radians.</p></li>
+<li><p><strong>p</strong> – Active power.</p></li>
+<li><p><strong>q</strong> – Reactive power.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>Signal-name to expression mapping.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="VeraGridEngine.Templates.Rms.buses.rms_meter_templates.build_rms_phase_locked_loop_block">
+<span class="sig-prename descclassname"><span class="pre">VeraGridEngine.Templates.Rms.buses.rms_meter_templates.</span></span><span class="sig-name descname"><span class="pre">build_rms_phase_locked_loop_block</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">vf</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="VeraGridEngine.Devices.Dynamic.html#VeraGridEngine.Devices.Dynamic.var_factory.VarFactory" title="VeraGridEngine.Devices.Dynamic.var_factory.VarFactory"><span class="pre">VarFactory</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">va</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="VeraGridEngine.Utils.Symbolic.html#VeraGridEngine.Utils.Symbolic.symbolic.Expr" title="VeraGridEngine.Utils.Symbolic.symbolic.Expr"><span class="pre">Expr</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">proportional_gain</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">integral_gain</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">nominal_frequency_hz</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">name</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">tuple</span><span class="p"><span class="pre">[</span></span><a class="reference internal" href="VeraGridEngine.Utils.Symbolic.html#VeraGridEngine.Utils.Symbolic.block.Block" title="VeraGridEngine.Utils.Symbolic.block.Block"><span class="pre">Block</span></a><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">Dict</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><a class="reference internal" href="VeraGridEngine.Utils.Symbolic.html#VeraGridEngine.Utils.Symbolic.symbolic.Var" title="VeraGridEngine.Utils.Symbolic.symbolic.Var"><span class="pre">Var</span></a><span class="p"><span class="pre">]</span></span><span class="p"><span class="pre">]</span></span></span></span><a class="reference internal" href="../../../_modules/VeraGridEngine/Templates/Rms/buses/rms_meter_templates.html#build_rms_phase_locked_loop_block"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#VeraGridEngine.Templates.Rms.buses.rms_meter_templates.build_rms_phase_locked_loop_block" title="Link to this definition"></a></dt>
+<dd><p>Build one stateful VeraGrid synchronous-reference RMS phase measurement.</p>
+<p>The native equipment is a second-order synchronous-reference PLL. Its
+exported <code class="docutils literal notranslate"><span class="pre">Kp</span></code> and <code class="docutils literal notranslate"><span class="pre">Ki</span></code> gains act on the phase-detector error in radians;
+the resulting angular-speed deviation is therefore expressed in rad/s.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>vf</strong> – Circuit variable factory that owns the generated symbols.</p></li>
+<li><p><strong>va</strong> – Measured positive-sequence voltage angle in radians.</p></li>
+<li><p><strong>proportional_gain</strong> – Native <code class="docutils literal notranslate"><span class="pre">ElmPhi.Kp</span></code> proportional gain.</p></li>
+<li><p><strong>integral_gain</strong> – Native <code class="docutils literal notranslate"><span class="pre">ElmPhi.Ki</span></code> integral gain.</p></li>
+<li><p><strong>nominal_frequency_hz</strong> – RMS synchronous-reference frequency in Hz.</p></li>
+<li><p><strong>name</strong> – Human-readable stable block name.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>Pair <code class="docutils literal notranslate"><span class="pre">(PLL</span> <span class="pre">block,</span> <span class="pre">output</span> <span class="pre">variable</span> <span class="pre">by</span> <span class="pre">native</span> <span class="pre">signal</span> <span class="pre">name)</span></code>.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="VeraGridEngine.Templates.Rms.buses.rms_meter_templates.build_rms_physical_signal_meter_block">
+<span class="sig-prename descclassname"><span class="pre">VeraGridEngine.Templates.Rms.buses.rms_meter_templates.</span></span><span class="sig-name descname"><span class="pre">build_rms_physical_signal_meter_block</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">vf</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="VeraGridEngine.Devices.Dynamic.html#VeraGridEngine.Devices.Dynamic.var_factory.VarFactory" title="VeraGridEngine.Devices.Dynamic.var_factory.VarFactory"><span class="pre">VarFactory</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">signal_expressions</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Dict</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><a class="reference internal" href="VeraGridEngine.Utils.Symbolic.html#VeraGridEngine.Utils.Symbolic.symbolic.Expr" title="VeraGridEngine.Utils.Symbolic.symbolic.Expr"><span class="pre">Expr</span></a><span class="p"><span class="pre">]</span></span></span></em>, <em class="sig-param"><span class="n"><span class="pre">output_signal_names</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">tuple</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="p"><span class="pre">...</span></span><span class="p"><span class="pre">]</span></span></span></em>, <em class="sig-param"><span class="n"><span class="pre">name</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">symbol_suffix</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">tuple</span><span class="p"><span class="pre">[</span></span><a class="reference internal" href="VeraGridEngine.Utils.Symbolic.html#VeraGridEngine.Utils.Symbolic.block.Block" title="VeraGridEngine.Utils.Symbolic.block.Block"><span class="pre">Block</span></a><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">Dict</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><a class="reference internal" href="VeraGridEngine.Utils.Symbolic.html#VeraGridEngine.Utils.Symbolic.symbolic.Var" title="VeraGridEngine.Utils.Symbolic.symbolic.Var"><span class="pre">Var</span></a><span class="p"><span class="pre">]</span></span><span class="p"><span class="pre">]</span></span></span></span><a class="reference internal" href="../../../_modules/VeraGridEngine/Templates/Rms/buses/rms_meter_templates.html#build_rms_physical_signal_meter_block"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#VeraGridEngine.Templates.Rms.buses.rms_meter_templates.build_rms_physical_signal_meter_block" title="Link to this definition"></a></dt>
+<dd><p>Build one canonical physical RMS meter with algebraic and initialization equations.</p>
+<p>This constructor is source-format independent. Importers normalize their
+aliases before calling it, while native editors and scripts can call the
+same function directly.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>vf</strong> – Circuit variable factory that owns the generated symbols.</p></li>
+<li><p><strong>signal_expressions</strong> – Lookup aliases paired with physical expressions.</p></li>
+<li><p><strong>output_signal_names</strong> – VeraGrid-facing output names in lookup order.</p></li>
+<li><p><strong>name</strong> – VeraGrid-facing meter block name.</p></li>
+<li><p><strong>symbol_suffix</strong> – Optional parser-safe variable suffix for native use.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>Pair <code class="docutils literal notranslate"><span class="pre">(meter</span> <span class="pre">block,</span> <span class="pre">output</span> <span class="pre">variable</span> <span class="pre">by</span> <span class="pre">lookup</span> <span class="pre">alias)</span></code>.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="VeraGridEngine.Templates.Rms.buses.rms_meter_templates.build_rms_pll_meter_outputs">
+<span class="sig-prename descclassname"><span class="pre">VeraGridEngine.Templates.Rms.buses.rms_meter_templates.</span></span><span class="sig-name descname"><span class="pre">build_rms_pll_meter_outputs</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">va</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="VeraGridEngine.Utils.Symbolic.html#VeraGridEngine.Utils.Symbolic.symbolic.Expr" title="VeraGridEngine.Utils.Symbolic.symbolic.Expr"><span class="pre">Expr</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">measured_frequency_hz</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="VeraGridEngine.Utils.Symbolic.html#VeraGridEngine.Utils.Symbolic.symbolic.Expr" title="VeraGridEngine.Utils.Symbolic.symbolic.Expr"><span class="pre">Expr</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">nominal_frequency_hz</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="VeraGridEngine.Utils.Symbolic.html#VeraGridEngine.Utils.Symbolic.symbolic.Expr" title="VeraGridEngine.Utils.Symbolic.symbolic.Expr"><span class="pre">Expr</span></a></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">Dict</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><a class="reference internal" href="VeraGridEngine.Utils.Symbolic.html#VeraGridEngine.Utils.Symbolic.symbolic.Expr" title="VeraGridEngine.Utils.Symbolic.symbolic.Expr"><span class="pre">Expr</span></a><span class="p"><span class="pre">]</span></span></span></span><a class="reference internal" href="../../../_modules/VeraGridEngine/Templates/Rms/buses/rms_meter_templates.html#build_rms_pll_meter_outputs"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#VeraGridEngine.Templates.Rms.buses.rms_meter_templates.build_rms_pll_meter_outputs" title="Link to this definition"></a></dt>
+<dd><p>Build the VeraGrid RMS output set of one PLL/phase meter.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>va</strong> – Local phase angle in radians.</p></li>
+<li><p><strong>measured_frequency_hz</strong> – Measured frequency in Hz.</p></li>
+<li><p><strong>nominal_frequency_hz</strong> – Nominal frequency in Hz.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>Signal-name to expression mapping.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="VeraGridEngine.Templates.Rms.buses.rms_meter_templates.build_rms_power_meter_outputs_from_pq">
+<span class="sig-prename descclassname"><span class="pre">VeraGridEngine.Templates.Rms.buses.rms_meter_templates.</span></span><span class="sig-name descname"><span class="pre">build_rms_power_meter_outputs_from_pq</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">p</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="VeraGridEngine.Utils.Symbolic.html#VeraGridEngine.Utils.Symbolic.symbolic.Expr" title="VeraGridEngine.Utils.Symbolic.symbolic.Expr"><span class="pre">Expr</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">q</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="VeraGridEngine.Utils.Symbolic.html#VeraGridEngine.Utils.Symbolic.symbolic.Expr" title="VeraGridEngine.Utils.Symbolic.symbolic.Expr"><span class="pre">Expr</span></a></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">Dict</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><a class="reference internal" href="VeraGridEngine.Utils.Symbolic.html#VeraGridEngine.Utils.Symbolic.symbolic.Expr" title="VeraGridEngine.Utils.Symbolic.symbolic.Expr"><span class="pre">Expr</span></a><span class="p"><span class="pre">]</span></span></span></span><a class="reference internal" href="../../../_modules/VeraGridEngine/Templates/Rms/buses/rms_meter_templates.html#build_rms_power_meter_outputs_from_pq"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#VeraGridEngine.Templates.Rms.buses.rms_meter_templates.build_rms_power_meter_outputs_from_pq" title="Link to this definition"></a></dt>
+<dd><p>Build the VeraGrid RMS active/reactive power outputs.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>p</strong> – Active power.</p></li>
+<li><p><strong>q</strong> – Reactive power.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>Signal-name to expression mapping.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="VeraGridEngine.Templates.Rms.buses.rms_meter_templates.build_rms_station_meter_bundle">
+<span class="sig-prename descclassname"><span class="pre">VeraGridEngine.Templates.Rms.buses.rms_meter_templates.</span></span><span class="sig-name descname"><span class="pre">build_rms_station_meter_bundle</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">vf</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="VeraGridEngine.Devices.Dynamic.html#VeraGridEngine.Devices.Dynamic.var_factory.VarFactory" title="VeraGridEngine.Devices.Dynamic.var_factory.VarFactory"><span class="pre">VarFactory</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">label</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">dc_plus_v</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="VeraGridEngine.Utils.Symbolic.html#VeraGridEngine.Utils.Symbolic.symbolic.Expr" title="VeraGridEngine.Utils.Symbolic.symbolic.Expr"><span class="pre">Expr</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">dc_minus_v</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="VeraGridEngine.Utils.Symbolic.html#VeraGridEngine.Utils.Symbolic.symbolic.Expr" title="VeraGridEngine.Utils.Symbolic.symbolic.Expr"><span class="pre">Expr</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">dc_current</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="VeraGridEngine.Utils.Symbolic.html#VeraGridEngine.Utils.Symbolic.symbolic.Expr" title="VeraGridEngine.Utils.Symbolic.symbolic.Expr"><span class="pre">Expr</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">nominal_frequency_hz</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="VeraGridEngine.Utils.Symbolic.html#VeraGridEngine.Utils.Symbolic.symbolic.Expr" title="VeraGridEngine.Utils.Symbolic.symbolic.Expr"><span class="pre">Expr</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">local_vm</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="VeraGridEngine.Utils.Symbolic.html#VeraGridEngine.Utils.Symbolic.symbolic.Expr" title="VeraGridEngine.Utils.Symbolic.symbolic.Expr"><span class="pre">Expr</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">local_va</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="VeraGridEngine.Utils.Symbolic.html#VeraGridEngine.Utils.Symbolic.symbolic.Expr" title="VeraGridEngine.Utils.Symbolic.symbolic.Expr"><span class="pre">Expr</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">local_p</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="VeraGridEngine.Utils.Symbolic.html#VeraGridEngine.Utils.Symbolic.symbolic.Expr" title="VeraGridEngine.Utils.Symbolic.symbolic.Expr"><span class="pre">Expr</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">local_q</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="VeraGridEngine.Utils.Symbolic.html#VeraGridEngine.Utils.Symbolic.symbolic.Expr" title="VeraGridEngine.Utils.Symbolic.symbolic.Expr"><span class="pre">Expr</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">poc1_vm</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="VeraGridEngine.Utils.Symbolic.html#VeraGridEngine.Utils.Symbolic.symbolic.Expr" title="VeraGridEngine.Utils.Symbolic.symbolic.Expr"><span class="pre">Expr</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">poc1_va</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="VeraGridEngine.Utils.Symbolic.html#VeraGridEngine.Utils.Symbolic.symbolic.Expr" title="VeraGridEngine.Utils.Symbolic.symbolic.Expr"><span class="pre">Expr</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">poc1_p</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="VeraGridEngine.Utils.Symbolic.html#VeraGridEngine.Utils.Symbolic.symbolic.Expr" title="VeraGridEngine.Utils.Symbolic.symbolic.Expr"><span class="pre">Expr</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">poc1_q</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="VeraGridEngine.Utils.Symbolic.html#VeraGridEngine.Utils.Symbolic.symbolic.Expr" title="VeraGridEngine.Utils.Symbolic.symbolic.Expr"><span class="pre">Expr</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">poc2_vm</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="VeraGridEngine.Utils.Symbolic.html#VeraGridEngine.Utils.Symbolic.symbolic.Expr" title="VeraGridEngine.Utils.Symbolic.symbolic.Expr"><span class="pre">Expr</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">poc2_va</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="VeraGridEngine.Utils.Symbolic.html#VeraGridEngine.Utils.Symbolic.symbolic.Expr" title="VeraGridEngine.Utils.Symbolic.symbolic.Expr"><span class="pre">Expr</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">poc2_p</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="VeraGridEngine.Utils.Symbolic.html#VeraGridEngine.Utils.Symbolic.symbolic.Expr" title="VeraGridEngine.Utils.Symbolic.symbolic.Expr"><span class="pre">Expr</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">poc2_q</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="VeraGridEngine.Utils.Symbolic.html#VeraGridEngine.Utils.Symbolic.symbolic.Expr" title="VeraGridEngine.Utils.Symbolic.symbolic.Expr"><span class="pre">Expr</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">ucap</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="VeraGridEngine.Utils.Symbolic.html#VeraGridEngine.Utils.Symbolic.symbolic.Expr" title="VeraGridEngine.Utils.Symbolic.symbolic.Expr"><span class="pre">Expr</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">measured_frequency_hz</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="VeraGridEngine.Utils.Symbolic.html#VeraGridEngine.Utils.Symbolic.symbolic.Expr" title="VeraGridEngine.Utils.Symbolic.symbolic.Expr"><span class="pre">Expr</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">tuple</span><span class="p"><span class="pre">[</span></span><span class="pre">list</span><span class="p"><span class="pre">[</span></span><a class="reference internal" href="VeraGridEngine.Utils.Symbolic.html#VeraGridEngine.Utils.Symbolic.block.Block" title="VeraGridEngine.Utils.Symbolic.block.Block"><span class="pre">Block</span></a><span class="p"><span class="pre">]</span></span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">Dict</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><a class="reference internal" href="VeraGridEngine.Utils.Symbolic.html#VeraGridEngine.Utils.Symbolic.symbolic.Var" title="VeraGridEngine.Utils.Symbolic.symbolic.Var"><span class="pre">Var</span></a><span class="p"><span class="pre">]</span></span><span class="p"><span class="pre">]</span></span></span></span><a class="reference internal" href="../../../_modules/VeraGridEngine/Templates/Rms/buses/rms_meter_templates.html#build_rms_station_meter_bundle"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#VeraGridEngine.Templates.Rms.buses.rms_meter_templates.build_rms_station_meter_bundle" title="Link to this definition"></a></dt>
+<dd><p>Build a complete VeraGrid RMS station measurement bundle.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>vf</strong> – Shared variable factory.</p></li>
+<li><p><strong>label</strong> – Stable suffix appended to generated block names.</p></li>
+<li><p><strong>dc_plus_v</strong> – Positive DC terminal voltage.</p></li>
+<li><p><strong>dc_minus_v</strong> – Negative DC terminal voltage.</p></li>
+<li><p><strong>dc_current</strong> – DC current seen by the control.</p></li>
+<li><p><strong>nominal_frequency_hz</strong> – Nominal frequency in Hz.</p></li>
+<li><p><strong>local_vm</strong> – Local AC voltage magnitude.</p></li>
+<li><p><strong>local_va</strong> – Local AC voltage angle.</p></li>
+<li><p><strong>local_p</strong> – Local active power.</p></li>
+<li><p><strong>local_q</strong> – Local reactive power.</p></li>
+<li><p><strong>poc1_vm</strong> – PoC1 voltage magnitude.</p></li>
+<li><p><strong>poc1_va</strong> – PoC1 voltage angle.</p></li>
+<li><p><strong>poc1_p</strong> – PoC1 active power.</p></li>
+<li><p><strong>poc1_q</strong> – PoC1 reactive power.</p></li>
+<li><p><strong>poc2_vm</strong> – PoC2 voltage magnitude.</p></li>
+<li><p><strong>poc2_va</strong> – PoC2 voltage angle.</p></li>
+<li><p><strong>poc2_p</strong> – PoC2 active power.</p></li>
+<li><p><strong>poc2_q</strong> – PoC2 reactive power.</p></li>
+<li><p><strong>ucap</strong> – Optional capacitor-voltage proxy.</p></li>
+<li><p><strong>measured_frequency_hz</strong> – Optional measured frequency override.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>Pair <code class="docutils literal notranslate"><span class="pre">(measurement_blocks,</span> <span class="pre">signal_output_by_name)</span></code>.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="VeraGridEngine.Templates.Rms.buses.rms_meter_templates.build_rms_voltage_meter_outputs_from_dc">
+<span class="sig-prename descclassname"><span class="pre">VeraGridEngine.Templates.Rms.buses.rms_meter_templates.</span></span><span class="sig-name descname"><span class="pre">build_rms_voltage_meter_outputs_from_dc</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">vdc</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="VeraGridEngine.Utils.Symbolic.html#VeraGridEngine.Utils.Symbolic.symbolic.Expr" title="VeraGridEngine.Utils.Symbolic.symbolic.Expr"><span class="pre">Expr</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">nominal_frequency_hz</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="VeraGridEngine.Utils.Symbolic.html#VeraGridEngine.Utils.Symbolic.symbolic.Expr" title="VeraGridEngine.Utils.Symbolic.symbolic.Expr"><span class="pre">Expr</span></a></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">Dict</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><a class="reference internal" href="VeraGridEngine.Utils.Symbolic.html#VeraGridEngine.Utils.Symbolic.symbolic.Expr" title="VeraGridEngine.Utils.Symbolic.symbolic.Expr"><span class="pre">Expr</span></a><span class="p"><span class="pre">]</span></span></span></span><a class="reference internal" href="../../../_modules/VeraGridEngine/Templates/Rms/buses/rms_meter_templates.html#build_rms_voltage_meter_outputs_from_dc"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#VeraGridEngine.Templates.Rms.buses.rms_meter_templates.build_rms_voltage_meter_outputs_from_dc" title="Link to this definition"></a></dt>
+<dd><p>Build the VeraGrid RMS output set of one DC voltage meter.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>vdc</strong> – DC voltage magnitude.</p></li>
+<li><p><strong>nominal_frequency_hz</strong> – Nominal frequency in Hz.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>Signal-name to expression mapping.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="VeraGridEngine.Templates.Rms.buses.rms_meter_templates.build_rms_voltage_meter_outputs_from_polar">
+<span class="sig-prename descclassname"><span class="pre">VeraGridEngine.Templates.Rms.buses.rms_meter_templates.</span></span><span class="sig-name descname"><span class="pre">build_rms_voltage_meter_outputs_from_polar</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">vm</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="VeraGridEngine.Utils.Symbolic.html#VeraGridEngine.Utils.Symbolic.symbolic.Expr" title="VeraGridEngine.Utils.Symbolic.symbolic.Expr"><span class="pre">Expr</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">va</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="VeraGridEngine.Utils.Symbolic.html#VeraGridEngine.Utils.Symbolic.symbolic.Expr" title="VeraGridEngine.Utils.Symbolic.symbolic.Expr"><span class="pre">Expr</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">measured_frequency_hz</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="VeraGridEngine.Utils.Symbolic.html#VeraGridEngine.Utils.Symbolic.symbolic.Expr" title="VeraGridEngine.Utils.Symbolic.symbolic.Expr"><span class="pre">Expr</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">nominal_frequency_hz</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="VeraGridEngine.Utils.Symbolic.html#VeraGridEngine.Utils.Symbolic.symbolic.Expr" title="VeraGridEngine.Utils.Symbolic.symbolic.Expr"><span class="pre">Expr</span></a></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">Dict</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><a class="reference internal" href="VeraGridEngine.Utils.Symbolic.html#VeraGridEngine.Utils.Symbolic.symbolic.Expr" title="VeraGridEngine.Utils.Symbolic.symbolic.Expr"><span class="pre">Expr</span></a><span class="p"><span class="pre">]</span></span></span></span><a class="reference internal" href="../../../_modules/VeraGridEngine/Templates/Rms/buses/rms_meter_templates.html#build_rms_voltage_meter_outputs_from_polar"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#VeraGridEngine.Templates.Rms.buses.rms_meter_templates.build_rms_voltage_meter_outputs_from_polar" title="Link to this definition"></a></dt>
+<dd><p>Build the VeraGrid RMS output set of one AC voltage meter.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>vm</strong> – Voltage magnitude.</p></li>
+<li><p><strong>va</strong> – Voltage angle in radians.</p></li>
+<li><p><strong>measured_frequency_hz</strong> – Measured frequency in Hz.</p></li>
+<li><p><strong>nominal_frequency_hz</strong> – Nominal frequency in Hz.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>Signal-name to expression mapping.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="VeraGridEngine.Templates.Rms.buses.rms_meter_templates.build_signal_meter_block">
+<span class="sig-prename descclassname"><span class="pre">VeraGridEngine.Templates.Rms.buses.rms_meter_templates.</span></span><span class="sig-name descname"><span class="pre">build_signal_meter_block</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">vf</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="VeraGridEngine.Devices.Dynamic.html#VeraGridEngine.Devices.Dynamic.var_factory.VarFactory" title="VeraGridEngine.Devices.Dynamic.var_factory.VarFactory"><span class="pre">VarFactory</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">signal_expressions</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Dict</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><a class="reference internal" href="VeraGridEngine.Utils.Symbolic.html#VeraGridEngine.Utils.Symbolic.symbolic.Expr" title="VeraGridEngine.Utils.Symbolic.symbolic.Expr"><span class="pre">Expr</span></a><span class="p"><span class="pre">]</span></span></span></em>, <em class="sig-param"><span class="n"><span class="pre">name</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">output_signal_names</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">tuple</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="p"><span class="pre">...</span></span><span class="p"><span class="pre">]</span></span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">symbol_suffix</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">tuple</span><span class="p"><span class="pre">[</span></span><a class="reference internal" href="VeraGridEngine.Utils.Symbolic.html#VeraGridEngine.Utils.Symbolic.block.Block" title="VeraGridEngine.Utils.Symbolic.block.Block"><span class="pre">Block</span></a><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">Dict</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><a class="reference internal" href="VeraGridEngine.Utils.Symbolic.html#VeraGridEngine.Utils.Symbolic.symbolic.Var" title="VeraGridEngine.Utils.Symbolic.symbolic.Var"><span class="pre">Var</span></a><span class="p"><span class="pre">]</span></span><span class="p"><span class="pre">]</span></span></span></span><a class="reference internal" href="../../../_modules/VeraGridEngine/Templates/Rms/buses/rms_meter_templates.html#build_signal_meter_block"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#VeraGridEngine.Templates.Rms.buses.rms_meter_templates.build_signal_meter_block" title="Link to this definition"></a></dt>
+<dd><p>Materialize one reusable dynamic measurement block from named expressions.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>vf</strong> – Shared variable factory.</p></li>
+<li><p><strong>signal_expressions</strong> – Signal-name to expression mapping.</p></li>
+<li><p><strong>name</strong> – Block name suffix.</p></li>
+<li><p><strong>output_signal_names</strong> – Optional user-facing output names paired by
+insertion order with <code class="docutils literal notranslate"><span class="pre">signal_expressions</span></code>.</p></li>
+<li><p><strong>symbol_suffix</strong> – Optional parser-safe suffix for generated variables.
+<code class="docutils literal notranslate"><span class="pre">None</span></code> preserves established imported symbolic identities.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>Pair <code class="docutils literal notranslate"><span class="pre">(block,</span> <span class="pre">output_var_by_signal_name)</span></code>.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="VeraGridEngine.Templates.Rms.buses.rms_meter_templates.connect_meter_signal_outputs_to_block_inputs">
+<span class="sig-prename descclassname"><span class="pre">VeraGridEngine.Templates.Rms.buses.rms_meter_templates.</span></span><span class="sig-name descname"><span class="pre">connect_meter_signal_outputs_to_block_inputs</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">block</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="VeraGridEngine.Utils.Symbolic.html#VeraGridEngine.Utils.Symbolic.block.Block" title="VeraGridEngine.Utils.Symbolic.block.Block"><span class="pre">Block</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">signal_output_by_name</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Dict</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><a class="reference internal" href="VeraGridEngine.Utils.Symbolic.html#VeraGridEngine.Utils.Symbolic.symbolic.Var" title="VeraGridEngine.Utils.Symbolic.symbolic.Var"><span class="pre">Var</span></a><span class="p"><span class="pre">]</span></span></span></em>, <em class="sig-param"><span class="n"><span class="pre">var_factory</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="VeraGridEngine.Devices.Dynamic.html#VeraGridEngine.Devices.Dynamic.var_factory.VarFactory" title="VeraGridEngine.Devices.Dynamic.var_factory.VarFactory"><span class="pre">VarFactory</span></a></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">None</span></span></span><a class="reference internal" href="../../../_modules/VeraGridEngine/Templates/Rms/buses/rms_meter_templates.html#connect_meter_signal_outputs_to_block_inputs"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#VeraGridEngine.Templates.Rms.buses.rms_meter_templates.connect_meter_signal_outputs_to_block_inputs" title="Link to this definition"></a></dt>
+<dd><p>Connect block input variables to one signal dictionary by exact name.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>block</strong> – Target block receiving the signals.</p></li>
+<li><p><strong>signal_output_by_name</strong> – Signal-name to source-variable mapping.</p></li>
+<li><p><strong>var_factory</strong> – Shared variable factory.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>None.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="VeraGridEngine.Templates.Rms.buses.rms_meter_templates.normalize_rms_meter_symbol_fragment">
+<span class="sig-prename descclassname"><span class="pre">VeraGridEngine.Templates.Rms.buses.rms_meter_templates.</span></span><span class="sig-name descname"><span class="pre">normalize_rms_meter_symbol_fragment</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">fragment</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">str</span></span></span><a class="reference internal" href="../../../_modules/VeraGridEngine/Templates/Rms/buses/rms_meter_templates.html#normalize_rms_meter_symbol_fragment"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#VeraGridEngine.Templates.Rms.buses.rms_meter_templates.normalize_rms_meter_symbol_fragment" title="Link to this definition"></a></dt>
+<dd><p>Normalize one human-facing meter label for use in a DAE symbol.</p>
+<p>Block names remain untouched for presentation. Only the variable fragment
+is restricted to ASCII letters, digits, and underscores so the generated
+equations can always be reopened in the Python-based DAE editor.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>fragment</strong> – Human-facing output or block-name fragment.</p>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>Non-empty fragment that is safe inside a Python identifier.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="VeraGridEngine.Templates.Rms.buses.rms_meter_templates.select_basic_balanced_rms_meter_outputs">
+<span class="sig-prename descclassname"><span class="pre">VeraGridEngine.Templates.Rms.buses.rms_meter_templates.</span></span><span class="sig-name descname"><span class="pre">select_basic_balanced_rms_meter_outputs</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">signal_expressions</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Dict</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><a class="reference internal" href="VeraGridEngine.Utils.Symbolic.html#VeraGridEngine.Utils.Symbolic.symbolic.Expr" title="VeraGridEngine.Utils.Symbolic.symbolic.Expr"><span class="pre">Expr</span></a><span class="p"><span class="pre">]</span></span></span></em>, <em class="sig-param"><span class="n"><span class="pre">meter_kind</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="VeraGridEngine.html#VeraGridEngine.enumerations.RmsPhysicalMeterKind" title="VeraGridEngine.enumerations.RmsPhysicalMeterKind"><span class="pre">RmsPhysicalMeterKind</span></a></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">Dict</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><a class="reference internal" href="VeraGridEngine.Utils.Symbolic.html#VeraGridEngine.Utils.Symbolic.symbolic.Expr" title="VeraGridEngine.Utils.Symbolic.symbolic.Expr"><span class="pre">Expr</span></a><span class="p"><span class="pre">]</span></span></span></span><a class="reference internal" href="../../../_modules/VeraGridEngine/Templates/Rms/buses/rms_meter_templates.html#select_basic_balanced_rms_meter_outputs"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#VeraGridEngine.Templates.Rms.buses.rms_meter_templates.select_basic_balanced_rms_meter_outputs" title="Link to this definition"></a></dt>
+<dd><p>Select only quantities represented by the balanced RMS problem.</p>
+<p>The current RMS bus state owns one positive-sequence magnitude and angle;
+it has no negative- or zero-sequence state. Native basic meters therefore
+must not advertise synthetic sequence channels. Import adapters can still
+request the wider compatibility set explicitly when an imported controller
+contract requires those aliases.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>signal_expressions</strong> – Complete compatibility output lookup.</p></li>
+<li><p><strong>meter_kind</strong> – Physical quantity family used to select balanced outputs.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>Ordered basic balanced-RMS output lookup.</p>
+</dd>
+</dl>
+</dd></dl>
+
+</section>
+<section id="module-VeraGridEngine.Templates.Rms.buses.shunt_template">
+<span id="veragridengine-templates-rms-buses-shunt-template-module"></span><h2>VeraGridEngine.Templates.Rms.buses.shunt_template module<a class="headerlink" href="#module-VeraGridEngine.Templates.Rms.buses.shunt_template" title="Link to this heading"></a></h2>
+<dl class="py function">
+<dt class="sig sig-object py" id="VeraGridEngine.Templates.Rms.buses.shunt_template.ShuntLoadBuild">
+<span class="sig-prename descclassname"><span class="pre">VeraGridEngine.Templates.Rms.buses.shunt_template.</span></span><span class="sig-name descname"><span class="pre">ShuntLoadBuild</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">vfactory</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="VeraGridEngine.Devices.Dynamic.html#VeraGridEngine.Devices.Dynamic.var_factory.VarFactory" title="VeraGridEngine.Devices.Dynamic.var_factory.VarFactory"><span class="pre">VarFactory</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">name</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">'Shunt</span> <span class="pre">RMS</span> <span class="pre">template'</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="VeraGridEngine.Devices.Dynamic.html#VeraGridEngine.Devices.Dynamic.rms_template.RmsModelTemplate" title="VeraGridEngine.Devices.Dynamic.rms_template.RmsModelTemplate"><span class="pre">RmsModelTemplate</span></a></span></span><a class="reference internal" href="../../../_modules/VeraGridEngine/Templates/Rms/buses/shunt_template.html#ShuntLoadBuild"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#VeraGridEngine.Templates.Rms.buses.shunt_template.ShuntLoadBuild" title="Link to this definition"></a></dt>
+<dd><p>Build the polar-voltage constant-admittance shunt model.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>vfactory</strong> – Factory that owns the model’s symbolic variables.</p></li>
+<li><p><strong>name</strong> – Name assigned to the generated RMS model template.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>Configured polar shunt RMS model template.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="VeraGridEngine.Templates.Rms.buses.shunt_template.ShuntPhasorBuild">
+<span class="sig-prename descclassname"><span class="pre">VeraGridEngine.Templates.Rms.buses.shunt_template.</span></span><span class="sig-name descname"><span class="pre">ShuntPhasorBuild</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">vfactory</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="VeraGridEngine.Devices.Dynamic.html#VeraGridEngine.Devices.Dynamic.var_factory.VarFactory" title="VeraGridEngine.Devices.Dynamic.var_factory.VarFactory"><span class="pre">VarFactory</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">name</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">'Shunt</span> <span class="pre">phasor</span> <span class="pre">RMS</span> <span class="pre">template'</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="VeraGridEngine.Devices.Dynamic.html#VeraGridEngine.Devices.Dynamic.rms_template.RmsModelTemplate" title="VeraGridEngine.Devices.Dynamic.rms_template.RmsModelTemplate"><span class="pre">RmsModelTemplate</span></a></span></span><a class="reference internal" href="../../../_modules/VeraGridEngine/Templates/Rms/buses/shunt_template.html#ShuntPhasorBuild"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#VeraGridEngine.Templates.Rms.buses.shunt_template.ShuntPhasorBuild" title="Link to this definition"></a></dt>
+<dd><p>Build the rectangular-phasor constant-admittance shunt model.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>vfactory</strong> – Factory that owns the model’s symbolic variables.</p></li>
+<li><p><strong>name</strong> – Name assigned to the generated RMS model template.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>Configured phasor-current shunt RMS model template.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="VeraGridEngine.Templates.Rms.buses.shunt_template.ShuntTemplate">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">VeraGridEngine.Templates.Rms.buses.shunt_template.</span></span><span class="sig-name descname"><span class="pre">ShuntTemplate</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">vf</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../../_modules/VeraGridEngine/Templates/Rms/buses/shunt_template.html#ShuntTemplate"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#VeraGridEngine.Templates.Rms.buses.shunt_template.ShuntTemplate" title="Link to this definition"></a></dt>
+<dd><p>Bases: <a class="reference internal" href="VeraGridEngine.Templates.html#VeraGridEngine.Templates.template_types.TemplateDefinition" title="VeraGridEngine.Templates.template_types.TemplateDefinition"><code class="xref py py-class docutils literal notranslate"><span class="pre">TemplateDefinition</span></code></a></p>
+<dl class="py method">
+<dt class="sig sig-object py" id="VeraGridEngine.Templates.Rms.buses.shunt_template.ShuntTemplate.eval">
+<span class="sig-name descname"><span class="pre">eval</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="VeraGridEngine.Devices.Dynamic.html#VeraGridEngine.Devices.Dynamic.rms_template.RmsModelTemplate" title="VeraGridEngine.Devices.Dynamic.rms_template.RmsModelTemplate"><span class="pre">RmsModelTemplate</span></a></span></span><a class="reference internal" href="../../../_modules/VeraGridEngine/Templates/Rms/buses/shunt_template.html#ShuntTemplate.eval"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#VeraGridEngine.Templates.Rms.buses.shunt_template.ShuntTemplate.eval" title="Link to this definition"></a></dt>
+<dd><p>Materialize the concrete template represented by this builder.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Concrete template object.</p>
+</dd>
+</dl>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="VeraGridEngine.Templates.Rms.buses.shunt_template.get_dc_shunt_template">
+<span class="sig-prename descclassname"><span class="pre">VeraGridEngine.Templates.Rms.buses.shunt_template.</span></span><span class="sig-name descname"><span class="pre">get_dc_shunt_template</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">vfactory</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="VeraGridEngine.Devices.Dynamic.html#VeraGridEngine.Devices.Dynamic.var_factory.VarFactory" title="VeraGridEngine.Devices.Dynamic.var_factory.VarFactory"><span class="pre">VarFactory</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">name</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">'DC</span> <span class="pre">shunt</span> <span class="pre">RMS</span> <span class="pre">template'</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="VeraGridEngine.Devices.Dynamic.html#VeraGridEngine.Devices.Dynamic.rms_template.RmsModelTemplate" title="VeraGridEngine.Devices.Dynamic.rms_template.RmsModelTemplate"><span class="pre">RmsModelTemplate</span></a></span></span><a class="reference internal" href="../../../_modules/VeraGridEngine/Templates/Rms/buses/shunt_template.html#get_dc_shunt_template"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#VeraGridEngine.Templates.Rms.buses.shunt_template.get_dc_shunt_template" title="Link to this definition"></a></dt>
+<dd><p>Build a grounded DC conductance without fictitious reactive power.</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="VeraGridEngine.Templates.Rms.buses.shunt_template.get_shunt_template">
+<span class="sig-prename descclassname"><span class="pre">VeraGridEngine.Templates.Rms.buses.shunt_template.</span></span><span class="sig-name descname"><span class="pre">get_shunt_template</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">vfactory</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="VeraGridEngine.Devices.Dynamic.html#VeraGridEngine.Devices.Dynamic.var_factory.VarFactory" title="VeraGridEngine.Devices.Dynamic.var_factory.VarFactory"><span class="pre">VarFactory</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">name</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">'Shunt</span> <span class="pre">phasor</span> <span class="pre">RMS</span> <span class="pre">template'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">phasor</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">bool</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">True</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="VeraGridEngine.Devices.Dynamic.html#VeraGridEngine.Devices.Dynamic.rms_template.RmsModelTemplate" title="VeraGridEngine.Devices.Dynamic.rms_template.RmsModelTemplate"><span class="pre">RmsModelTemplate</span></a></span></span><a class="reference internal" href="../../../_modules/VeraGridEngine/Templates/Rms/buses/shunt_template.html#get_shunt_template"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#VeraGridEngine.Templates.Rms.buses.shunt_template.get_shunt_template" title="Link to this definition"></a></dt>
+<dd><p>Select and build the requested shunt formulation.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>vfactory</strong> – Factory that owns the model’s symbolic variables.</p></li>
+<li><p><strong>name</strong> – Name assigned to the generated RMS model template.</p></li>
+<li><p><strong>phasor</strong> – Select the rectangular-phasor model when <code class="docutils literal notranslate"><span class="pre">True</span></code> or the
+polar-voltage model when <code class="docutils literal notranslate"><span class="pre">False</span></code>.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>Configured shunt RMS model template.</p>
+</dd>
+</dl>
+</dd></dl>
+
+</section>
+<section id="module-VeraGridEngine.Templates.Rms.buses">
+<span id="module-contents"></span><h2>Module contents<a class="headerlink" href="#module-VeraGridEngine.Templates.Rms.buses" title="Link to this heading"></a></h2>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="VeraGridEngine.Templates.Rms.battery_energy_storage.html" class="btn btn-neutral float-left" title="VeraGridEngine.Templates.Rms.battery_energy_storage package" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="VeraGridEngine.Templates.Rms.common.html" class="btn btn-neutral float-right" title="VeraGridEngine.Templates.Rms.common package" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2025, Santiago Peñate Vera et. al..</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

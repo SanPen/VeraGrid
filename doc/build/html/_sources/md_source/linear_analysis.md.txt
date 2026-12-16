@@ -1,5 +1,14 @@
 # 📏 Linear analysis
 
+## Settings
+
+Open **Settings** and select the corresponding page:
+
+**Linear / PTDF**
+
+![Linear / PTDF settings](figures/settings/vg-setting-linear-ptdf.png)
+
+
 Linear analysis in VeraGrid provides a fast approximation of the power flow and 
 power transfer impacts using sensitivity factors instead of solving the full 
 non-linear power flow every time. It is especially useful for screening studies, 
@@ -140,7 +149,7 @@ if grid.time_profile is not None:
 
 ## Options
 
-![](figures/settings-pf.png)
+
 
 The linear analysis options are:
 
@@ -618,7 +627,7 @@ Do not apply the slack matrix to both the PTDF and the input vector, because tha
 The Automatic Power Reduction System, or **SRAP**, is a linear sensitivity-based mechanism used in contingency analysis
 to determine whether an overload can be dismissed by corrective generation re-dispatch.
 
-![](figures/settings-con.png)
+![Contingencies settings](figures/settings/vg-setting-contingencies.png)
 
 ![](figures/SRAP.png)
 

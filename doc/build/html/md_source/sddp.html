@@ -6,16 +6,16 @@
   <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>💧🔋 Stochastic Dual Dynamic Programming (SDDP) &mdash; VeraGrid 7.0.0 documentation</title>
+  <title>💧🔋 Stochastic Dual Dynamic Programming (SDDP) &mdash; VeraGrid 7.0.3 documentation</title>
       <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=b86133f3" />
       <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=9edc463e" />
       <link rel="stylesheet" type="text/css" href="../_static/graphviz.css?v=4ae1632d" />
-      <link rel="stylesheet" type="text/css" href="../_static/style.css?v=ba3a54df" />
+      <link rel="stylesheet" type="text/css" href="../_static/style.css?v=551622eb" />
 
   
       <script src="../_static/jquery.js?v=5d32c60e"></script>
       <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
-      <script src="../_static/documentation_options.js?v=efe5be6f"></script>
+      <script src="../_static/documentation_options.js?v=d81d3405"></script>
       <script src="../_static/doctools.js?v=fd6eb6e6"></script>
       <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../_static/js/theme.js"></script>
@@ -35,6 +35,7 @@
           
           <a href="../index.html" class="icon icon-home">
             VeraGrid
+              <img src="../_static/veragrid-logo.svg" class="logo" alt="Logo"/>
           </a>
 <div role="search">
   <form id="rtd-search-form" class="wy-form" action="../search.html" method="get">
@@ -54,6 +55,8 @@
 <li class="toctree-l1"><a class="reference internal" href="device_relationships.html">🌟 Device Relationship Graph</a></li>
 <li class="toctree-l1"><a class="reference internal" href="model_debugging.html">🪲 Model debugging</a></li>
 <li class="toctree-l1"><a class="reference internal" href="file_operations.html">💾 File loading and saving</a></li>
+<li class="toctree-l1"><a class="reference internal" href="import.html">Importing data</a></li>
+<li class="toctree-l1"><a class="reference internal" href="export.html">Exporting data</a></li>
 <li class="toctree-l1"><a class="reference internal" href="topology.html">🌵 Topology</a></li>
 <li class="toctree-l1"><a class="reference internal" href="clustering.html">🎳 Clustering</a></li>
 <li class="toctree-l1"><a class="reference internal" href="grid_reduction.html">👾 Grid Reduction</a></li>
@@ -63,6 +66,7 @@
 <li class="toctree-l1"><a class="reference internal" href="linear_analysis.html">📏 Linear analysis</a></li>
 <li class="toctree-l1"><a class="reference internal" href="optimal_power_flow.html">🏁 Optimal power flow</a></li>
 <li class="toctree-l1 current"><a class="current reference internal" href="#">💧🔋 Stochastic Dual Dynamic Programming (SDDP)</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="#settings">Settings</a></li>
 <li class="toctree-l2"><a class="reference internal" href="#zero-to-hero-guide-academic-foundations-creating-an-sddp-study-in-veragrid">0. Zero-to-Hero Guide: Academic Foundations &amp; Creating an SDDP Study in VeraGrid</a><ul>
 <li class="toctree-l3"><a class="reference internal" href="#academic-foundations-from-economic-dispatch-to-sddp">0.1 Academic Foundations (From Economic Dispatch to SDDP)</a><ul>
 <li class="toctree-l4"><a class="reference internal" href="#level-1-why-static-myopic-opf-cannot-price-storage">Level 1 — Why Static &amp; Myopic OPF Cannot Price Storage</a></li>
@@ -183,11 +187,17 @@
              
   <section class="tex2jax_ignore mathjax_ignore" id="stochastic-dual-dynamic-programming-sddp">
 <h1>💧🔋 Stochastic Dual Dynamic Programming (SDDP)<a class="headerlink" href="#stochastic-dual-dynamic-programming-sddp" title="Link to this heading"></a></h1>
+<section id="settings">
+<h2>Settings<a class="headerlink" href="#settings" title="Link to this heading"></a></h2>
+<p>Open <strong>Settings</strong> and select the corresponding page:</p>
+<p><strong>SDDP</strong></p>
+<p><img alt="SDDP settings" src="../_images/vg-setting-sddp.png" /></p>
 <p>Stochastic Dual Dynamic Programming (<strong>SDDP</strong>) in VeraGrid is a multi-stage stochastic optimization study designed to compute the optimal operating policy and the <strong>marginal opportunity value of stored energy</strong> across hydro reservoirs and battery energy storage systems:</p>
 <ul class="simple">
 <li><p><strong>Water Value (<img class="math" src="../_images/math/1d0b7d2e900bee33be642f273d0686f9a47d275f.svg" alt="\text{WV}"/>)</strong>: The marginal reduction in expected future system operating cost achieved by storing one additional cubic meter of water (<img class="math" src="../_images/math/736c6e9f433d29ca56def1cbaab20e8fc371c07b.svg" alt="\text{currency}/\text{m}^3"/>, or equivalent <img class="math" src="../_images/math/b7e7a59a5d82e13e79370f23c1ce016514fb491f.svg" alt="\text{currency}/\text{MWh}"/>) in a <code class="docutils literal notranslate"><span class="pre">FluidNode</span></code> reservoir.</p></li>
 <li><p><strong>Battery Electricity Value (<img class="math" src="../_images/math/334244cc15fa769027cfe7550dc6328a1dd08e0e.svg" alt="\text{BV}"/>)</strong>: The marginal reduction in expected future system operating cost achieved by holding one additional megawatt-hour of stored electrical energy (<img class="math" src="../_images/math/b7e7a59a5d82e13e79370f23c1ce016514fb491f.svg" alt="\text{currency}/\text{MWh}"/>) in a <code class="docutils literal notranslate"><span class="pre">Battery</span></code>.</p></li>
 </ul>
+</section>
 <hr class="docutils" />
 <section id="zero-to-hero-guide-academic-foundations-creating-an-sddp-study-in-veragrid">
 <h2>0. Zero-to-Hero Guide: Academic Foundations &amp; Creating an SDDP Study in VeraGrid<a class="headerlink" href="#zero-to-hero-guide-academic-foundations-creating-an-sddp-study-in-veragrid" title="Link to this heading"></a></h2>
@@ -294,7 +304,7 @@
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">VeraGridEngine.api</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">gce</span>
 
 <span class="c1"># 1. Load a hydrothermal + battery grid with time_profile</span>
-<span class="n">grid</span> <span class="o">=</span> <span class="n">gce</span><span class="o">.</span><span class="n">open_file</span><span class="p">(</span><span class="s2">"path/to/hydro_battery_grid.veragrid"</span><span class="p">)</span>
+<span class="n">grid</span> <span class="o">=</span> <span class="n">gce</span><span class="o">.</span><span class="n">open_file</span><span class="p">(</span><span class="s2">&quot;path/to/hydro_battery_grid.veragrid&quot;</span><span class="p">)</span>
 
 <span class="c1"># 2. (Optional) Generate 3 PAR(1) hydro scenarios + calibrated Markov matrix</span>
 <span class="n">transition_matrix</span> <span class="o">=</span> <span class="n">gce</span><span class="o">.</span><span class="n">fit_and_generate_par_inflow_scenarios</span><span class="p">(</span>
@@ -320,10 +330,10 @@
 <span class="n">results</span> <span class="o">=</span> <span class="n">gce</span><span class="o">.</span><span class="n">sddp</span><span class="p">(</span><span class="n">grid</span><span class="o">=</span><span class="n">grid</span><span class="p">,</span> <span class="n">options</span><span class="o">=</span><span class="n">options</span><span class="p">)</span>
 
 <span class="c1"># 4. Inspect Water Values, Bid Curves &amp; Save Cuts</span>
-<span class="nb">print</span><span class="p">(</span><span class="s2">"Stage 0 Water Values:"</span><span class="p">,</span> <span class="n">results</span><span class="o">.</span><span class="n">stage_water_values</span><span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="p">:])</span>
-<span class="nb">print</span><span class="p">(</span><span class="s2">"Stage 0 Battery Values:"</span><span class="p">,</span> <span class="n">results</span><span class="o">.</span><span class="n">stage_battery_values</span><span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="p">:])</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Stage 0 Water Values:&quot;</span><span class="p">,</span> <span class="n">results</span><span class="o">.</span><span class="n">stage_water_values</span><span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="p">:])</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Stage 0 Battery Values:&quot;</span><span class="p">,</span> <span class="n">results</span><span class="o">.</span><span class="n">stage_battery_values</span><span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="p">:])</span>
 <span class="n">bid_curves_df</span> <span class="o">=</span> <span class="n">results</span><span class="o">.</span><span class="n">to_bid_curves</span><span class="p">(</span><span class="n">stage_idx</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span> <span class="n">n_blocks</span><span class="o">=</span><span class="mi">12</span><span class="p">)</span>
-<span class="n">results</span><span class="o">.</span><span class="n">save_cuts_json</span><span class="p">(</span><span class="s2">"learned_sddp_cuts.json"</span><span class="p">)</span>
+<span class="n">results</span><span class="o">.</span><span class="n">save_cuts_json</span><span class="p">(</span><span class="s2">&quot;learned_sddp_cuts.json&quot;</span><span class="p">)</span>
 </pre></div>
 </div>
 </section>
@@ -556,16 +566,16 @@ Periodically evaluates all accumulated cuts at the visited trial states <code cl
 <section id="sddp-forward-backward-algorithm">
 <h3>2.8 SDDP Forward-Backward Algorithm<a class="headerlink" href="#sddp-forward-backward-algorithm" title="Link to this heading"></a></h3>
 <div class="highlight-mermaid notranslate"><div class="highlight"><pre><span></span>flowchart TD
-    INIT["1. Initialize Stage Partitioning, Initial Storage (e_0, v_0) &amp; Terminal Salvage Cuts"] --&gt; FW
-    subgraph LOOP["Iterative Forward-Backward SDDP Loop"]
-        FW["2. Forward Pass (Monte Carlo Simulation)\nSample K scenario paths (IID or Markov P)\nSolve Stage 0 .. S-1 forward using current cuts\nRecord trial states (e_s^m, v_s^m) &amp; Upper Bound"]
-        BW["3. Backward Pass (Benders Cut Generation)\nFor stage s = S-1 down to 1 and each trial state m:\nSolve all scenarios omega = 0 .. Omega-1\nCompute CVaR / Markov weights &amp; append SddpCut to Stage s-1"]
-        PR["4. Cyclic Wrap-Around &amp; Dominated Cut Pruning\nOptionally wrap Stage-0 subgradients to Stage S-1\nand prune inactive cuts"]
-        LB["5. Lower Bound &amp; Convergence Check\nSolve Stage 0 across all scenarios with updated cuts\nEvaluate Lower Bound &amp; check stopping tolerance"]
+    INIT[&quot;1. Initialize Stage Partitioning, Initial Storage (e_0, v_0) &amp; Terminal Salvage Cuts&quot;] --&gt; FW
+    subgraph LOOP[&quot;Iterative Forward-Backward SDDP Loop&quot;]
+        FW[&quot;2. Forward Pass (Monte Carlo Simulation)\nSample K scenario paths (IID or Markov P)\nSolve Stage 0 .. S-1 forward using current cuts\nRecord trial states (e_s^m, v_s^m) &amp; Upper Bound&quot;]
+        BW[&quot;3. Backward Pass (Benders Cut Generation)\nFor stage s = S-1 down to 1 and each trial state m:\nSolve all scenarios omega = 0 .. Omega-1\nCompute CVaR / Markov weights &amp; append SddpCut to Stage s-1&quot;]
+        PR[&quot;4. Cyclic Wrap-Around &amp; Dominated Cut Pruning\nOptionally wrap Stage-0 subgradients to Stage S-1\nand prune inactive cuts&quot;]
+        LB[&quot;5. Lower Bound &amp; Convergence Check\nSolve Stage 0 across all scenarios with updated cuts\nEvaluate Lower Bound &amp; check stopping tolerance&quot;]
         FW --&gt; BW --&gt; PR --&gt; LB
     end
-    LB --&gt;|"Not converged &amp; it &lt; max_iterations"| FW
-    LB --&gt;|"Converged"| EVAL["6. Final Policy Evaluation\nSimulate converged policy across all scenarios\nPopulate expected 2D, scenario 3D &amp; bid curve results"]
+    LB --&gt;|&quot;Not converged &amp; it &lt; max_iterations&quot;| FW
+    LB --&gt;|&quot;Converged&quot;| EVAL[&quot;6. Final Policy Evaluation\nSimulate converged policy across all scenarios\nPopulate expected 2D, scenario 3D &amp; bid curve results&quot;]
 </pre></div>
 </div>
 </section>
@@ -1011,37 +1021,37 @@ Periodically evaluates all accumulated cuts at the visited trial states <code cl
     <span class="n">n_hours</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">24</span><span class="p">,</span>
     <span class="n">n_scenarios</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">1</span><span class="p">,</span>
 <span class="p">)</span> <span class="o">-&gt;</span> <span class="n">gce</span><span class="o">.</span><span class="n">MultiCircuit</span><span class="p">:</span>
-    <span class="n">grid</span> <span class="o">=</span> <span class="n">gce</span><span class="o">.</span><span class="n">MultiCircuit</span><span class="p">(</span><span class="n">name</span><span class="o">=</span><span class="s2">"Hydro_Battery_SDDP_System"</span><span class="p">)</span>
+    <span class="n">grid</span> <span class="o">=</span> <span class="n">gce</span><span class="o">.</span><span class="n">MultiCircuit</span><span class="p">(</span><span class="n">name</span><span class="o">=</span><span class="s2">&quot;Hydro_Battery_SDDP_System&quot;</span><span class="p">)</span>
 
-    <span class="n">dates</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">date_range</span><span class="p">(</span><span class="n">start</span><span class="o">=</span><span class="s2">"2026-01-01 00:00:00"</span><span class="p">,</span> <span class="n">periods</span><span class="o">=</span><span class="n">n_hours</span><span class="p">,</span> <span class="n">freq</span><span class="o">=</span><span class="s2">"1h"</span><span class="p">)</span>
+    <span class="n">dates</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">date_range</span><span class="p">(</span><span class="n">start</span><span class="o">=</span><span class="s2">&quot;2026-01-01 00:00:00&quot;</span><span class="p">,</span> <span class="n">periods</span><span class="o">=</span><span class="n">n_hours</span><span class="p">,</span> <span class="n">freq</span><span class="o">=</span><span class="s2">&quot;1h&quot;</span><span class="p">)</span>
     <span class="n">grid</span><span class="o">.</span><span class="n">time_profile</span> <span class="o">=</span> <span class="n">dates</span>
 
     <span class="k">if</span> <span class="n">n_scenarios</span> <span class="o">==</span> <span class="mi">3</span><span class="p">:</span>
         <span class="n">grid</span><span class="o">.</span><span class="n">scenarios</span> <span class="o">=</span> <span class="p">[</span>
-            <span class="n">gce</span><span class="o">.</span><span class="n">StochasticScenario</span><span class="p">(</span><span class="n">name</span><span class="o">=</span><span class="s2">"Dry_HighLoad"</span><span class="p">,</span> <span class="n">probability</span><span class="o">=</span><span class="mf">0.25</span><span class="p">),</span>
-            <span class="n">gce</span><span class="o">.</span><span class="n">StochasticScenario</span><span class="p">(</span><span class="n">name</span><span class="o">=</span><span class="s2">"Normal"</span><span class="p">,</span> <span class="n">probability</span><span class="o">=</span><span class="mf">0.50</span><span class="p">),</span>
-            <span class="n">gce</span><span class="o">.</span><span class="n">StochasticScenario</span><span class="p">(</span><span class="n">name</span><span class="o">=</span><span class="s2">"Wet_LowLoad"</span><span class="p">,</span> <span class="n">probability</span><span class="o">=</span><span class="mf">0.25</span><span class="p">),</span>
+            <span class="n">gce</span><span class="o">.</span><span class="n">StochasticScenario</span><span class="p">(</span><span class="n">name</span><span class="o">=</span><span class="s2">&quot;Dry_HighLoad&quot;</span><span class="p">,</span> <span class="n">probability</span><span class="o">=</span><span class="mf">0.25</span><span class="p">),</span>
+            <span class="n">gce</span><span class="o">.</span><span class="n">StochasticScenario</span><span class="p">(</span><span class="n">name</span><span class="o">=</span><span class="s2">&quot;Normal&quot;</span><span class="p">,</span> <span class="n">probability</span><span class="o">=</span><span class="mf">0.50</span><span class="p">),</span>
+            <span class="n">gce</span><span class="o">.</span><span class="n">StochasticScenario</span><span class="p">(</span><span class="n">name</span><span class="o">=</span><span class="s2">&quot;Wet_LowLoad&quot;</span><span class="p">,</span> <span class="n">probability</span><span class="o">=</span><span class="mf">0.25</span><span class="p">),</span>
         <span class="p">]</span>
     <span class="k">else</span><span class="p">:</span>
-        <span class="n">grid</span><span class="o">.</span><span class="n">scenarios</span> <span class="o">=</span> <span class="p">[</span><span class="n">gce</span><span class="o">.</span><span class="n">StochasticScenario</span><span class="p">(</span><span class="n">name</span><span class="o">=</span><span class="s2">"Base"</span><span class="p">,</span> <span class="n">probability</span><span class="o">=</span><span class="mf">1.0</span><span class="p">)]</span>
+        <span class="n">grid</span><span class="o">.</span><span class="n">scenarios</span> <span class="o">=</span> <span class="p">[</span><span class="n">gce</span><span class="o">.</span><span class="n">StochasticScenario</span><span class="p">(</span><span class="n">name</span><span class="o">=</span><span class="s2">&quot;Base&quot;</span><span class="p">,</span> <span class="n">probability</span><span class="o">=</span><span class="mf">1.0</span><span class="p">)]</span>
 
-    <span class="n">bus_1</span> <span class="o">=</span> <span class="n">gce</span><span class="o">.</span><span class="n">Bus</span><span class="p">(</span><span class="n">name</span><span class="o">=</span><span class="s2">"Bus_1_Hydro"</span><span class="p">,</span> <span class="n">Vnom</span><span class="o">=</span><span class="mf">110.0</span><span class="p">)</span>
-    <span class="n">bus_2</span> <span class="o">=</span> <span class="n">gce</span><span class="o">.</span><span class="n">Bus</span><span class="p">(</span><span class="n">name</span><span class="o">=</span><span class="s2">"Bus_2_Load"</span><span class="p">,</span> <span class="n">Vnom</span><span class="o">=</span><span class="mf">110.0</span><span class="p">)</span>
+    <span class="n">bus_1</span> <span class="o">=</span> <span class="n">gce</span><span class="o">.</span><span class="n">Bus</span><span class="p">(</span><span class="n">name</span><span class="o">=</span><span class="s2">&quot;Bus_1_Hydro&quot;</span><span class="p">,</span> <span class="n">Vnom</span><span class="o">=</span><span class="mf">110.0</span><span class="p">)</span>
+    <span class="n">bus_2</span> <span class="o">=</span> <span class="n">gce</span><span class="o">.</span><span class="n">Bus</span><span class="p">(</span><span class="n">name</span><span class="o">=</span><span class="s2">&quot;Bus_2_Load&quot;</span><span class="p">,</span> <span class="n">Vnom</span><span class="o">=</span><span class="mf">110.0</span><span class="p">)</span>
     <span class="n">grid</span><span class="o">.</span><span class="n">add_bus</span><span class="p">(</span><span class="n">bus_1</span><span class="p">)</span>
     <span class="n">grid</span><span class="o">.</span><span class="n">add_bus</span><span class="p">(</span><span class="n">bus_2</span><span class="p">)</span>
     <span class="n">grid</span><span class="o">.</span><span class="n">add_line</span><span class="p">(</span>
-        <span class="n">gce</span><span class="o">.</span><span class="n">Line</span><span class="p">(</span><span class="n">name</span><span class="o">=</span><span class="s2">"Line_1_2"</span><span class="p">,</span> <span class="n">bus_from</span><span class="o">=</span><span class="n">bus_1</span><span class="p">,</span> <span class="n">bus_to</span><span class="o">=</span><span class="n">bus_2</span><span class="p">,</span> <span class="n">r</span><span class="o">=</span><span class="mf">0.005</span><span class="p">,</span> <span class="n">x</span><span class="o">=</span><span class="mf">0.05</span><span class="p">,</span> <span class="n">rate</span><span class="o">=</span><span class="mf">100.0</span><span class="p">)</span>
+        <span class="n">gce</span><span class="o">.</span><span class="n">Line</span><span class="p">(</span><span class="n">name</span><span class="o">=</span><span class="s2">&quot;Line_1_2&quot;</span><span class="p">,</span> <span class="n">bus_from</span><span class="o">=</span><span class="n">bus_1</span><span class="p">,</span> <span class="n">bus_to</span><span class="o">=</span><span class="n">bus_2</span><span class="p">,</span> <span class="n">r</span><span class="o">=</span><span class="mf">0.005</span><span class="p">,</span> <span class="n">x</span><span class="o">=</span><span class="mf">0.05</span><span class="p">,</span> <span class="n">rate</span><span class="o">=</span><span class="mf">100.0</span><span class="p">)</span>
     <span class="p">)</span>
 
-    <span class="n">gen_hydro</span> <span class="o">=</span> <span class="n">gce</span><span class="o">.</span><span class="n">Generator</span><span class="p">(</span><span class="n">name</span><span class="o">=</span><span class="s2">"Hydro_Turbine_Gen"</span><span class="p">,</span> <span class="n">P</span><span class="o">=</span><span class="mf">0.0</span><span class="p">,</span> <span class="n">Pmin</span><span class="o">=</span><span class="mf">0.0</span><span class="p">,</span> <span class="n">Pmax</span><span class="o">=</span><span class="mf">50.0</span><span class="p">,</span> <span class="n">Cost</span><span class="o">=</span><span class="mf">0.0</span><span class="p">)</span>
-    <span class="n">gen_base</span> <span class="o">=</span> <span class="n">gce</span><span class="o">.</span><span class="n">Generator</span><span class="p">(</span><span class="n">name</span><span class="o">=</span><span class="s2">"Thermal_Base_Gen"</span><span class="p">,</span> <span class="n">P</span><span class="o">=</span><span class="mf">20.0</span><span class="p">,</span> <span class="n">Pmin</span><span class="o">=</span><span class="mf">0.0</span><span class="p">,</span> <span class="n">Pmax</span><span class="o">=</span><span class="mf">35.0</span><span class="p">,</span> <span class="n">Cost</span><span class="o">=</span><span class="mf">35.0</span><span class="p">)</span>
-    <span class="n">gen_peaker</span> <span class="o">=</span> <span class="n">gce</span><span class="o">.</span><span class="n">Generator</span><span class="p">(</span><span class="n">name</span><span class="o">=</span><span class="s2">"Thermal_Peaker_Gen"</span><span class="p">,</span> <span class="n">P</span><span class="o">=</span><span class="mf">10.0</span><span class="p">,</span> <span class="n">Pmin</span><span class="o">=</span><span class="mf">0.0</span><span class="p">,</span> <span class="n">Pmax</span><span class="o">=</span><span class="mf">80.0</span><span class="p">,</span> <span class="n">Cost</span><span class="o">=</span><span class="mf">95.0</span><span class="p">)</span>
+    <span class="n">gen_hydro</span> <span class="o">=</span> <span class="n">gce</span><span class="o">.</span><span class="n">Generator</span><span class="p">(</span><span class="n">name</span><span class="o">=</span><span class="s2">&quot;Hydro_Turbine_Gen&quot;</span><span class="p">,</span> <span class="n">P</span><span class="o">=</span><span class="mf">0.0</span><span class="p">,</span> <span class="n">Pmin</span><span class="o">=</span><span class="mf">0.0</span><span class="p">,</span> <span class="n">Pmax</span><span class="o">=</span><span class="mf">50.0</span><span class="p">,</span> <span class="n">Cost</span><span class="o">=</span><span class="mf">0.0</span><span class="p">)</span>
+    <span class="n">gen_base</span> <span class="o">=</span> <span class="n">gce</span><span class="o">.</span><span class="n">Generator</span><span class="p">(</span><span class="n">name</span><span class="o">=</span><span class="s2">&quot;Thermal_Base_Gen&quot;</span><span class="p">,</span> <span class="n">P</span><span class="o">=</span><span class="mf">20.0</span><span class="p">,</span> <span class="n">Pmin</span><span class="o">=</span><span class="mf">0.0</span><span class="p">,</span> <span class="n">Pmax</span><span class="o">=</span><span class="mf">35.0</span><span class="p">,</span> <span class="n">Cost</span><span class="o">=</span><span class="mf">35.0</span><span class="p">)</span>
+    <span class="n">gen_peaker</span> <span class="o">=</span> <span class="n">gce</span><span class="o">.</span><span class="n">Generator</span><span class="p">(</span><span class="n">name</span><span class="o">=</span><span class="s2">&quot;Thermal_Peaker_Gen&quot;</span><span class="p">,</span> <span class="n">P</span><span class="o">=</span><span class="mf">10.0</span><span class="p">,</span> <span class="n">Pmin</span><span class="o">=</span><span class="mf">0.0</span><span class="p">,</span> <span class="n">Pmax</span><span class="o">=</span><span class="mf">80.0</span><span class="p">,</span> <span class="n">Cost</span><span class="o">=</span><span class="mf">95.0</span><span class="p">)</span>
     <span class="n">grid</span><span class="o">.</span><span class="n">add_generator</span><span class="p">(</span><span class="n">bus</span><span class="o">=</span><span class="n">bus_1</span><span class="p">,</span> <span class="n">api_obj</span><span class="o">=</span><span class="n">gen_hydro</span><span class="p">)</span>
     <span class="n">grid</span><span class="o">.</span><span class="n">add_generator</span><span class="p">(</span><span class="n">bus</span><span class="o">=</span><span class="n">bus_1</span><span class="p">,</span> <span class="n">api_obj</span><span class="o">=</span><span class="n">gen_base</span><span class="p">)</span>
     <span class="n">grid</span><span class="o">.</span><span class="n">add_generator</span><span class="p">(</span><span class="n">bus</span><span class="o">=</span><span class="n">bus_2</span><span class="p">,</span> <span class="n">api_obj</span><span class="o">=</span><span class="n">gen_peaker</span><span class="p">)</span>
 
     <span class="n">battery</span> <span class="o">=</span> <span class="n">gce</span><span class="o">.</span><span class="n">Battery</span><span class="p">(</span>
-        <span class="n">name</span><span class="o">=</span><span class="s2">"Grid_Battery_1"</span><span class="p">,</span>
+        <span class="n">name</span><span class="o">=</span><span class="s2">&quot;Grid_Battery_1&quot;</span><span class="p">,</span>
         <span class="n">P</span><span class="o">=</span><span class="mf">0.0</span><span class="p">,</span>
         <span class="n">Pmin</span><span class="o">=-</span><span class="mf">25.0</span><span class="p">,</span>
         <span class="n">Pmax</span><span class="o">=</span><span class="mf">25.0</span><span class="p">,</span>
@@ -1056,7 +1066,7 @@ Periodically evaluates all accumulated cuts at the visited trial states <code cl
     <span class="n">grid</span><span class="o">.</span><span class="n">add_battery</span><span class="p">(</span><span class="n">bus</span><span class="o">=</span><span class="n">bus_2</span><span class="p">,</span> <span class="n">api_obj</span><span class="o">=</span><span class="n">battery</span><span class="p">)</span>
 
     <span class="n">upper_reservoir</span> <span class="o">=</span> <span class="n">gce</span><span class="o">.</span><span class="n">FluidNode</span><span class="p">(</span>
-        <span class="n">name</span><span class="o">=</span><span class="s2">"Upper_Reservoir"</span><span class="p">,</span>
+        <span class="n">name</span><span class="o">=</span><span class="s2">&quot;Upper_Reservoir&quot;</span><span class="p">,</span>
         <span class="n">min_level</span><span class="o">=</span><span class="mf">1.0</span><span class="p">,</span>
         <span class="n">max_level</span><span class="o">=</span><span class="mf">10.0</span><span class="p">,</span>
         <span class="n">min_soc</span><span class="o">=</span><span class="mf">0.10</span><span class="p">,</span>
@@ -1068,7 +1078,7 @@ Periodically evaluates all accumulated cuts at the visited trial states <code cl
         <span class="n">bus</span><span class="o">=</span><span class="n">bus_1</span><span class="p">,</span>
     <span class="p">)</span>
     <span class="n">downstream_sink</span> <span class="o">=</span> <span class="n">gce</span><span class="o">.</span><span class="n">FluidNode</span><span class="p">(</span>
-        <span class="n">name</span><span class="o">=</span><span class="s2">"Downstream_River_Sink"</span><span class="p">,</span>
+        <span class="n">name</span><span class="o">=</span><span class="s2">&quot;Downstream_River_Sink&quot;</span><span class="p">,</span>
         <span class="n">min_level</span><span class="o">=</span><span class="mf">0.0</span><span class="p">,</span>
         <span class="n">max_level</span><span class="o">=</span><span class="mf">50.0</span><span class="p">,</span>
         <span class="n">min_soc</span><span class="o">=</span><span class="mf">0.0</span><span class="p">,</span>
@@ -1082,7 +1092,7 @@ Periodically evaluates all accumulated cuts at the visited trial states <code cl
     <span class="n">grid</span><span class="o">.</span><span class="n">add_fluid_node</span><span class="p">(</span><span class="n">downstream_sink</span><span class="p">)</span>
     <span class="n">grid</span><span class="o">.</span><span class="n">add_fluid_path</span><span class="p">(</span>
         <span class="n">gce</span><span class="o">.</span><span class="n">FluidPath</span><span class="p">(</span>
-            <span class="n">name</span><span class="o">=</span><span class="s2">"Tailrace_River_Path"</span><span class="p">,</span>
+            <span class="n">name</span><span class="o">=</span><span class="s2">&quot;Tailrace_River_Path&quot;</span><span class="p">,</span>
             <span class="n">source</span><span class="o">=</span><span class="n">upper_reservoir</span><span class="p">,</span>
             <span class="n">target</span><span class="o">=</span><span class="n">downstream_sink</span><span class="p">,</span>
             <span class="n">min_flow</span><span class="o">=</span><span class="mf">0.0</span><span class="p">,</span>
@@ -1093,7 +1103,7 @@ Periodically evaluates all accumulated cuts at the visited trial states <code cl
     <span class="n">grid</span><span class="o">.</span><span class="n">add_fluid_turbine</span><span class="p">(</span>
         <span class="n">upper_reservoir</span><span class="p">,</span>
         <span class="n">gce</span><span class="o">.</span><span class="n">FluidTurbine</span><span class="p">(</span>
-            <span class="n">name</span><span class="o">=</span><span class="s2">"Hydro_Turbine_1"</span><span class="p">,</span>
+            <span class="n">name</span><span class="o">=</span><span class="s2">&quot;Hydro_Turbine_1&quot;</span><span class="p">,</span>
             <span class="n">efficiency</span><span class="o">=</span><span class="mf">0.90</span><span class="p">,</span>
             <span class="n">max_flow_rate</span><span class="o">=</span><span class="mf">45.0</span><span class="p">,</span>
             <span class="n">plant</span><span class="o">=</span><span class="n">upper_reservoir</span><span class="p">,</span>
@@ -1101,7 +1111,7 @@ Periodically evaluates all accumulated cuts at the visited trial states <code cl
         <span class="p">),</span>
     <span class="p">)</span>
 
-    <span class="n">load</span> <span class="o">=</span> <span class="n">gce</span><span class="o">.</span><span class="n">Load</span><span class="p">(</span><span class="n">name</span><span class="o">=</span><span class="s2">"City_Load"</span><span class="p">,</span> <span class="n">P</span><span class="o">=</span><span class="mf">50.0</span><span class="p">,</span> <span class="n">Q</span><span class="o">=</span><span class="mf">10.0</span><span class="p">)</span>
+    <span class="n">load</span> <span class="o">=</span> <span class="n">gce</span><span class="o">.</span><span class="n">Load</span><span class="p">(</span><span class="n">name</span><span class="o">=</span><span class="s2">&quot;City_Load&quot;</span><span class="p">,</span> <span class="n">P</span><span class="o">=</span><span class="mf">50.0</span><span class="p">,</span> <span class="n">Q</span><span class="o">=</span><span class="mf">10.0</span><span class="p">)</span>
     <span class="n">grid</span><span class="o">.</span><span class="n">add_load</span><span class="p">(</span><span class="n">bus</span><span class="o">=</span><span class="n">bus_2</span><span class="p">,</span> <span class="n">api_obj</span><span class="o">=</span><span class="n">load</span><span class="p">)</span>
 
     <span class="n">grid</span><span class="o">.</span><span class="n">format_profiles</span><span class="p">(</span><span class="n">index</span><span class="o">=</span><span class="n">dates</span><span class="p">)</span>
@@ -1177,12 +1187,12 @@ Periodically evaluates all accumulated cuts at the visited trial states <code cl
 <span class="n">sddp_drv</span> <span class="o">=</span> <span class="n">gce</span><span class="o">.</span><span class="n">SddpDriver</span><span class="p">(</span><span class="n">grid</span><span class="o">=</span><span class="n">grid</span><span class="p">,</span> <span class="n">options</span><span class="o">=</span><span class="n">sddp_options</span><span class="p">)</span>
 <span class="n">sddp_drv</span><span class="o">.</span><span class="n">run</span><span class="p">()</span>
 
-<span class="nb">print</span><span class="p">(</span><span class="s2">"Final Lower Bound:"</span><span class="p">,</span> <span class="n">sddp_drv</span><span class="o">.</span><span class="n">results</span><span class="o">.</span><span class="n">lower_bounds</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">])</span>
-<span class="nb">print</span><span class="p">(</span><span class="s2">"Final Upper Bound:"</span><span class="p">,</span> <span class="n">sddp_drv</span><span class="o">.</span><span class="n">results</span><span class="o">.</span><span class="n">upper_bounds</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">])</span>
-<span class="nb">print</span><span class="p">(</span><span class="s2">"Stage-0 Water Value (Mono vs SDDP):"</span><span class="p">,</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Final Lower Bound:&quot;</span><span class="p">,</span> <span class="n">sddp_drv</span><span class="o">.</span><span class="n">results</span><span class="o">.</span><span class="n">lower_bounds</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">])</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Final Upper Bound:&quot;</span><span class="p">,</span> <span class="n">sddp_drv</span><span class="o">.</span><span class="n">results</span><span class="o">.</span><span class="n">upper_bounds</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">])</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Stage-0 Water Value (Mono vs SDDP):&quot;</span><span class="p">,</span>
       <span class="n">mono_drv</span><span class="o">.</span><span class="n">results</span><span class="o">.</span><span class="n">fluid_node_fluid_value</span><span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">],</span>
       <span class="n">sddp_drv</span><span class="o">.</span><span class="n">results</span><span class="o">.</span><span class="n">fluid_node_fluid_value</span><span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">])</span>
-<span class="nb">print</span><span class="p">(</span><span class="s2">"Stage-0 Battery Value (Mono vs SDDP):"</span><span class="p">,</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Stage-0 Battery Value (Mono vs SDDP):&quot;</span><span class="p">,</span>
       <span class="n">mono_drv</span><span class="o">.</span><span class="n">results</span><span class="o">.</span><span class="n">battery_energy_value</span><span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">],</span>
       <span class="n">sddp_drv</span><span class="o">.</span><span class="n">results</span><span class="o">.</span><span class="n">battery_energy_value</span><span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">])</span>
 </pre></div>
@@ -1224,12 +1234,12 @@ Periodically evaluates all accumulated cuts at the visited trial states <code cl
 <span class="n">ra_driver</span><span class="o">.</span><span class="n">run</span><span class="p">()</span>
 
 <span class="c1"># Expected chronological trajectories (weighted by scenario probabilities)</span>
-<span class="nb">print</span><span class="p">(</span><span class="s2">"Expected Water Values (LP/m3):</span><span class="se">\n</span><span class="s2">"</span><span class="p">,</span> <span class="n">ra_driver</span><span class="o">.</span><span class="n">results</span><span class="o">.</span><span class="n">fluid_node_fluid_value</span><span class="p">)</span>
-<span class="nb">print</span><span class="p">(</span><span class="s2">"Expected Battery Values (EUR/MWh):</span><span class="se">\n</span><span class="s2">"</span><span class="p">,</span> <span class="n">ra_driver</span><span class="o">.</span><span class="n">results</span><span class="o">.</span><span class="n">battery_energy_value</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Expected Water Values (LP/m3):</span><span class="se">\n</span><span class="s2">&quot;</span><span class="p">,</span> <span class="n">ra_driver</span><span class="o">.</span><span class="n">results</span><span class="o">.</span><span class="n">fluid_node_fluid_value</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Expected Battery Values (EUR/MWh):</span><span class="se">\n</span><span class="s2">&quot;</span><span class="p">,</span> <span class="n">ra_driver</span><span class="o">.</span><span class="n">results</span><span class="o">.</span><span class="n">battery_energy_value</span><span class="p">)</span>
 
 <span class="c1"># Stage-boundary Water and Battery Values</span>
-<span class="nb">print</span><span class="p">(</span><span class="s2">"Stage Water Values:</span><span class="se">\n</span><span class="s2">"</span><span class="p">,</span> <span class="n">ra_driver</span><span class="o">.</span><span class="n">results</span><span class="o">.</span><span class="n">stage_water_values</span><span class="p">)</span>
-<span class="nb">print</span><span class="p">(</span><span class="s2">"Stage Battery Values:</span><span class="se">\n</span><span class="s2">"</span><span class="p">,</span> <span class="n">ra_driver</span><span class="o">.</span><span class="n">results</span><span class="o">.</span><span class="n">stage_battery_values</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Stage Water Values:</span><span class="se">\n</span><span class="s2">&quot;</span><span class="p">,</span> <span class="n">ra_driver</span><span class="o">.</span><span class="n">results</span><span class="o">.</span><span class="n">stage_water_values</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Stage Battery Values:</span><span class="se">\n</span><span class="s2">&quot;</span><span class="p">,</span> <span class="n">ra_driver</span><span class="o">.</span><span class="n">results</span><span class="o">.</span><span class="n">stage_battery_values</span><span class="p">)</span>
 
 <span class="c1"># Scenario-specific 3D trajectories: shape (nt, n_device, n_scenarios)</span>
 <span class="n">dry_battery_values</span> <span class="o">=</span> <span class="n">ra_driver</span><span class="o">.</span><span class="n">results</span><span class="o">.</span><span class="n">scenario_battery_value</span><span class="p">[:,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">]</span>
@@ -1262,10 +1272,10 @@ Periodically evaluates all accumulated cuts at the visited trial states <code cl
     <span class="p">)</span>
     <span class="n">wv_eur_per_mwh</span> <span class="o">=</span> <span class="p">(</span><span class="nb">float</span><span class="p">(</span><span class="n">wv_vec</span><span class="p">[</span><span class="mi">0</span><span class="p">])</span> <span class="o">*</span> <span class="n">sbase</span><span class="p">)</span> <span class="o">/</span> <span class="n">turbine_mwh_per_m3</span>
     <span class="nb">print</span><span class="p">(</span>
-        <span class="sa">f</span><span class="s2">"Reservoir = </span><span class="si">{</span><span class="n">level_hm3</span><span class="si">:</span><span class="s2">4.2f</span><span class="si">}</span><span class="s2"> hm3 -&gt; "</span>
-        <span class="sa">f</span><span class="s2">"Future Cost = </span><span class="si">{</span><span class="n">future_lp_cost</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">sbase</span><span class="si">:</span><span class="s2">8.2f</span><span class="si">}</span><span class="s2"> EUR | "</span>
-        <span class="sa">f</span><span class="s2">"Water Value = </span><span class="si">{</span><span class="n">wv_eur_per_mwh</span><span class="si">:</span><span class="s2">6.2f</span><span class="si">}</span><span class="s2"> EUR/MWh | "</span>
-        <span class="sa">f</span><span class="s2">"Battery Value = </span><span class="si">{</span><span class="n">bv_vec</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="si">:</span><span class="s2">6.2f</span><span class="si">}</span><span class="s2"> EUR/MWh"</span>
+        <span class="sa">f</span><span class="s2">&quot;Reservoir = </span><span class="si">{</span><span class="n">level_hm3</span><span class="si">:</span><span class="s2">4.2f</span><span class="si">}</span><span class="s2"> hm3 -&gt; &quot;</span>
+        <span class="sa">f</span><span class="s2">&quot;Future Cost = </span><span class="si">{</span><span class="n">future_lp_cost</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">sbase</span><span class="si">:</span><span class="s2">8.2f</span><span class="si">}</span><span class="s2"> EUR | &quot;</span>
+        <span class="sa">f</span><span class="s2">&quot;Water Value = </span><span class="si">{</span><span class="n">wv_eur_per_mwh</span><span class="si">:</span><span class="s2">6.2f</span><span class="si">}</span><span class="s2"> EUR/MWh | &quot;</span>
+        <span class="sa">f</span><span class="s2">&quot;Battery Value = </span><span class="si">{</span><span class="n">bv_vec</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="si">:</span><span class="s2">6.2f</span><span class="si">}</span><span class="s2"> EUR/MWh&quot;</span>
     <span class="p">)</span>
 
 <span class="c1"># Export all learned Benders cuts as a pandas DataFrame</span>
@@ -1393,8 +1403,8 @@ Periodically evaluates all accumulated cuts at the visited trial states <code cl
 <span class="n">sddp_res</span> <span class="o">=</span> <span class="n">gce</span><span class="o">.</span><span class="n">sddp</span><span class="p">(</span><span class="n">grid</span><span class="o">=</span><span class="n">grid</span><span class="p">,</span> <span class="n">options</span><span class="o">=</span><span class="n">opts</span><span class="p">)</span>
 
 <span class="c1"># 3. Export cuts to JSON and warm-start a new SDDP run</span>
-<span class="n">sddp_res</span><span class="o">.</span><span class="n">save_cuts_json</span><span class="p">(</span><span class="s2">"sddp_benders_cuts.json"</span><span class="p">)</span>
-<span class="n">loaded_cuts</span> <span class="o">=</span> <span class="n">gce</span><span class="o">.</span><span class="n">load_cuts_from_json</span><span class="p">(</span><span class="s2">"sddp_benders_cuts.json"</span><span class="p">)</span>
+<span class="n">sddp_res</span><span class="o">.</span><span class="n">save_cuts_json</span><span class="p">(</span><span class="s2">&quot;sddp_benders_cuts.json&quot;</span><span class="p">)</span>
+<span class="n">loaded_cuts</span> <span class="o">=</span> <span class="n">gce</span><span class="o">.</span><span class="n">load_cuts_from_json</span><span class="p">(</span><span class="s2">&quot;sddp_benders_cuts.json&quot;</span><span class="p">)</span>
 
 <span class="n">warm_opts</span> <span class="o">=</span> <span class="n">gce</span><span class="o">.</span><span class="n">SddpOptions</span><span class="p">(</span>
     <span class="n">time_grouping</span><span class="o">=</span><span class="n">gce</span><span class="o">.</span><span class="n">TimeGrouping</span><span class="o">.</span><span class="n">NoGrouping</span><span class="p">,</span>

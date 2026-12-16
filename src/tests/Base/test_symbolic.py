@@ -49,6 +49,19 @@ from VeraGridEngine.Utils.procedural_logic import AnalogFlipFlopLogic, FixedSamp
 from VeraGrid.Gui.DynamicModelEditor.Editor.dynamic_editor_models import copy_block_state
 from tests.symbolic_block_roundtrip import parse_saved_blocks
 
+
+@pytest.mark.parametrize('value,expected', ((-2., -1.), (0., 0.), (2., 1.)))
+def test_absolute_value_analytic_derivative(value: float, expected: float) -> None:
+    """Differentiate absolute value with its signed slope away from zero.
+
+    :param value: Point at which the derivative is evaluated.
+    :param expected: Expected signed slope, with zero at the nondifferentiable point.
+    :return: None.
+    """
+    variable: sym.Var = sym.Var('abs_test')
+    derivative: sym.Expr = sym.abs(variable).diff(variable)
+    assert derivative.eval_uid({variable.uid: value}) == pytest.approx(expected)
+
 # -----------------------------------------------------------------------------
 # Atomic & basic operations
 # -----------------------------------------------------------------------------

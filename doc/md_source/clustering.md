@@ -1,10 +1,23 @@
 # 🎳 Clustering
 
+## Settings
+
+Open **Settings** and select the corresponding page:
+
+**Clustering**
+
+![Clustering settings](figures/settings/vg-setting-clustering.png)
+
+**Node Grouping**
+
+![Node Grouping settings](figures/settings/vg-setting-node-grouping.png)
+
+
 In VeraGrid you can perform a clustering simulation.
 This will create a ClusteringResults object that we can "recycle" 
 to run other time series simulations.
 
-![](figures/settings-ml.png)
+
 
 For instance, if we have a yearly (8760h) profile,
 and we run a 400h cluster, then when running a

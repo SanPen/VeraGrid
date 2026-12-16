@@ -1,9 +1,18 @@
 # ➿ Continuation power flow
 
+## Settings
+
+Open **Settings** and select the corresponding page:
+
+**Continuation PF**
+
+![Continuation PF settings](figures/settings/vg-setting-continuation-pf.png)
+
+
 
 VeraGrid can run continuation power flows (voltage collapse studies) 
 
-![](figures/settings-cpf.png)
+
 
 Max. Iterations
     Number of iteration to perform at each voltage stability (predictor-corrector) stage.

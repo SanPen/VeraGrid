@@ -43,20 +43,36 @@ Load property `emt_equivalent` (EMT category of the Load tables):
 | `Constant Z series` | Series R/L/C derived from the Load. |
 
 With a constant-impedance option, every EMT run rebuilds the Load model from
-its connection (all star types and Delta), active phases and per-phase P/Q,
-sized at the solved power-flow voltage. The element kind is chosen per phase:
-Q > 0 uses R-L, Q < 0 uses R-C and Q = 0 uses R, so one Load can mix them.
-The EMT log reports the choice for each Load and phase.
+its connection (all star types and Delta), active phases and per-phase ZIP
+data, sized at the solved power-flow voltage. With a three-phase power flow,
+each phase (or delta branch) uses the power that power flow consumes there:
+
+$$
+S_{eff} = S + |V|\,\overline{I} + |V|^2\,\overline{Y}
+$$
+
+at the branch voltage |V| (a delta branch uses |V| conj(I)/sqrt(3) and
+|V|^2 conj(Y)/3, as the three-phase delta stamp). The phase data are read
+exactly as the three-phase power flow reads them: a GroundedStar uses its
+explicit phases when any is nonzero and otherwise splits the total; a
+FloatingStar uses its explicit phases only when all three are nonzero (else
+that component draws nothing); NeutralStar and Delta use their explicit phase
+(branch) values only, ignoring totals; `use_kw` is not applied, as in the
+three-phase power flow. With a balanced power flow, the balanced operating
+power of the Load (totals, kW-scaled with `use_kw`) is split equally. The
+element kind is chosen per phase: consumed Q > 0 uses R-L, Q < 0 uses R-C and
+Q = 0 uses R, so one Load can mix them. The EMT log reports the choice and
+the S, I|V| and Z|V|^2 parts for each Load and phase.
 
 As in PowerFactory and ParaEMT, the equivalent is a constant impedance fixed
 at EMT initialization from the power-flow operating point. Changing P or Q
 during the run, for example through a sign change of Q, does not switch the
 elements; rebuild the EMT problem instead.
 
-Only the selection is saved with the grid. The derived model is never saved,
-nor are its R, L and C values, and it does not replace the Load's assigned
-template or user EMT model. Returning to `Template` uses that model again
-unchanged.
+Only the selection is saved with the grid. Each EMT problem owns its
+Load equivalent; neither the derived model nor its R, L and C values are
+saved. The derived model does not replace the Load's assigned template or
+user EMT model. Returning to `Template` uses that model again unchanged.
 
 For an unbalanced Load, run a three-phase power flow: a balanced power flow
 cannot supply the unbalanced operating point, so the EMT start would not be
@@ -64,15 +80,25 @@ periodic and the log warns about it. With a three-phase power flow, a floating
 star uses the solved load neutral (`load_Vn`): each branch is sized at its
 phase-to-neutral voltage, the neutral and branch states start from that
 operating point, and the source is initialized with the power seen at the bus
-terminal. Without a matching three-phase result the neutral starts at the mean
-of the phase voltages, which is exact only for equal phase admittances. EMT rejects
+terminal. The three-phase power flow solves the S, I and Y parts of a floating
+star as separate stars, each with its own zero-current neutral (the Y part is
+Kron-reduced to sum(Y V)/sum(Y), which is the reported `load_Vn` whenever Y is
+present). The single EMT star therefore carries the sum of their exact terminal
+currents, and the logged S, I|V| and Z|V|^2 parts are those currents' powers at
+the common branch voltage (equal to the formula above when the neutrals
+coincide); the Y part removed from the source seed uses the Y neutral.
+Without a matching three-phase result the neutral starts at the mean
+of the phase voltages, which is exact only for equal phase admittances. The
+three-phase power flow does not read the Load phase flags (only the bus
+phases), whereas EMT connects only the active Load phases, so a Load with a
+disabled phase that still carries data does not match the power flow. EMT rejects
 a delta Load with fewer than two active phases and identifies the Load in the
 topology error; opening it instead could invalidate the power-flow operating
 point. NeutralStar is built through the same wrapper but is not yet verified,
 because it needs a four-wire network.
 
-With the per-phase voltage V and power S = P + jQ on the system base
-(delta branches A-B, B-C, C-A use phases A, B, C):
+With the per-phase branch voltage V and power S = P + jQ (the S_eff above)
+on the system base (delta branches A-B, B-C, C-A use phases A, B, C):
 
 $$
 Z_{series} = \frac{V^2}{3\,\overline{S}}, \qquad
@@ -84,14 +110,13 @@ $$
 The series branch inductance is Im Z / omega when Im Z > 0. When Im Z < 0, the
 capacitance is -1/(omega Im Z). Inductor currents and capacitor voltages start
 from the periodic power-flow phasor, so the run starts in steady state. The
-delta branch voltage assumes 120-degree phase spacing.
+delta branch voltage |Vf - Vt| is taken from the three-phase power-flow
+phasors; with a balanced power flow it is sqrt(3) times the phase voltage.
 
 Known limits:
 
 * NeutralStar is not verified on a four-wire network.
-* Delta sizing is exact only for 120-degree phase spacing.
-* The derived model is held by the Load while a problem is built; build one
-  EMT problem at a time for the same circuit.
+* With a balanced power flow, sizing is exact only for a balanced Load.
 
 ## Shunt-governed constant-impedance equivalent
 
@@ -136,9 +161,11 @@ which is the shunt neutral published by the three-phase power flow
 (`shunt_Vn`). A delta shunt with fewer than two active phases is rejected with
 a topology error. The EMT log reports the choice for each shunt and phase.
 
-Only the selection is saved. Because the three-phase power flow computes bus
-power through the admittance matrix, which already contains the shunt, the
-sources are not asked to supply it a second time.
+Only the selection is saved. Each EMT problem owns its shunt equivalent
+without replacing the assigned template or user EMT model. Because the
+three-phase power flow computes bus power through the admittance matrix,
+which already contains the shunt, the sources are not asked to supply it a
+second time.
 
 Known limits:
 
@@ -147,8 +174,7 @@ Known limits:
   start is not periodic there.
 * The three-phase power flow does not apply `use_kw` to a fixed Shunt; the EMT
   equivalent converts it, so that case does not start periodically.
-* NeutralStar is not verified on a four-wire network, and the derived model is
-  held by the shunt while a problem is built, as for the Load.
+* NeutralStar is not verified on a four-wire network.
 
 ## Shunt filter layouts (ElmShnt-like)
 
@@ -212,6 +238,87 @@ start, source seed and floating neutral use the derived admittance, so the
 start matches the three-phase power flow. An open layout keeps the template
 model and logs a warning. The limits above apply. Only the fixed `Shunt`
 has layouts; `ControllableShunt` steps are not covered.
+
+## Series element layouts (ElmSind/ElmScap-like)
+
+A `SeriesReactance` is the static owner of a two-terminal series passive
+element, like PowerFactory ElmSind (series reactor) and ElmScap (series
+capacitor). `layout` selects the network:
+
+| Layout | Series network |
+| --- | --- |
+| None (default) | the entered R/X, unchanged behavior |
+| R-L | R in series with L (reactor) |
+| C | C (series capacitor) |
+| R-L-C | R, L and C in series |
+
+`layout_input` selects the sizing data:
+
+* Physical: `layout_R_ohm` (ohm), `layout_L_mH` (mH) and `layout_C_uF` (uF);
+  `X_L = w L` and `X_C = 1/(w C)` at `w = 2 pi fBase`.
+* Rated: the reactor `rated_Sn` (MVA), `rated_uk` (%) and `rated_Pcu` (kW),
+  and the capacitor `rated_Q` (Mvar), both at `rated_Ur` (kV):
+
+$$
+Z_k = \frac{u_k}{100}\frac{U_r^2}{S_n}, \qquad R = \frac{P_{cu}}{1000}\frac{U_r^2}{S_n^2}, \qquad
+X_L = \sqrt{Z_k^2 - R^2}, \qquad X_C = \frac{U_r^2}{Q}
+$$
+
+A non-positive L, C, Sn, uk or Q means that element is absent (bypassed); a
+negative R is taken as zero. A rated reactor whose Pcu gives R > Zk keeps only
+R (X_L = 0) and logs a warning. `apply_layout`, called by
+`MultiCircuit.apply_all_branch_types`, when the reactance is added to a grid
+and by the GUI after a layout edit, materializes the totals
+`layout_R = R/Zbase`, `layout_X = (X_L - X_C)/Zbase` and
+`layout_XC = X_C/Zbase` on `Zbase = Vnom_from^2/Sbase` at the grid fBase, like
+the line types of `Line.apply_template`. Missing Vnom or Sbase, or a layout
+without any element, logs a warning and leaves the layout not materialized.
+
+The materialized totals are None until a successful apply, and every
+assignment to a layout input (`layout`, `layout_input`, the physical and the
+rated fields) sets them back to None. While a layout is applied, R/X return
+the read-only totals; while it is not (never applied, edited since, or
+invalid), R/X return the stored values, so a pending layout never gives a
+zero-impedance branch. Sequence rule: with an applied layout, R0/X0 and R2/X2
+return the layout R/X unless Z0 or Z2 was entered explicitly (|Z| > 1e-10);
+otherwise they return the stored values. The power flows, three-phase power
+flow, short circuit and RMS read them through the normal getters. The stored
+R/X are kept and saved next to the layout fields, so they come back when the
+layout returns to None, also after reopening and in copies; `change_base`
+scales the stored and the materialized values.
+
+Series resonance: when `X_L = X_C` at fBase the PF sees `X = 0` and only R,
+while EMT keeps the exact R-L-C network, whose impedance is resistive only at
+fBase and reactive at every other frequency.
+
+In EMT, a constant-impedance `emt_equivalent` (series or parallel, which
+give the same series network) builds the exact per-phase series network
+between both terminals from the same materialized totals the power flow
+used: `R = layout_R`, `X_C = layout_XC` and `X_L = layout_X + layout_XC` in pu
+of `Zbase = Vnom^2/Sbase`, with `L = X_L/w` and `C = 1/(w X_C)` at the
+current fBase. A grid whose fBase changed after the last apply therefore
+starts on its PF phasor. Without a layout it derives R-L for X > 0 and R-C
+for X < 0 from R/X. The branch uses the series law above with `v = vf - vt`,
+`if = i` and `it = -i`, and starts on the PF or PF3 phasor: the initialized
+`if` and `it` equal the analytic branch current `(Vf - Vt)/(R + jX)` and its
+negative. Each EMT problem owns its derived series block without replacing
+or saving the `SeriesReactance` device's assigned model. To inspect the
+block used by a problem, call `problem.get_device_emt_model(reactance)`.
+With `Template`, the accessor returns the assigned model. Terminals with
+different Vnom, a layout that is not materialized, or a reactance without
+any element also use the assigned model and log a warning.
+
+Unbalanced sequence data: PF3 stamps the phase admittance of the reactance
+from Z0, Z1 and Z2 through Fortescue, with Z0 or Z2 at or below 1e-10
+inheriting Z1. The per-phase series network is diagonal, so it reproduces
+PF3 only when the effective Z0 and Z2 equal Z1 (`is_sequence_balanced`).
+Otherwise, with or without a layout, EMT keeps the template model and logs
+"Series reactance Z0 or Z2 differs from Z1; the per-phase EMT series network
+cannot represent it and EMT keeps its template model" with Z0, Z1 and Z2, so
+Z0 is never dropped silently. A coupled ABC network (self and mutual
+impedances `Zs = (Z0 + 2 Z1)/3`, `Zm = (Z0 - Z1)/3`) is not built: with a
+series capacitor the zero-sequence X0 cannot be split into L and C from the
+static data.
 
 ## Interface table
 

@@ -784,28 +784,40 @@ class Var(Expr):
         return hash(self.uid)
 
 
-def get_expr_factors(expr: Expr) -> List[Expr]:
+def get_expr_factors(expr: Expr, memory: Dict[int, Expr] | None = None) -> List[Expr]:
     """
+    Extract multiplicative factors of an expression.
 
-    :param expr:
-    :type expr: Union[VeraGridEngine.Utils.Symbolic.symbolic.BinOp, VeraGridEngine.Utils.Symbolic.symbolic.UnOp, VeraGridEngine.Utils.Symbolic.symbolic.Const, VeraGridEngine.Utils.Symbolic.symbolic.Var, VeraGridEngine.Utils.Symbolic.symbolic.Func]
-    :return:
-    :rtype: Union[List[VeraGridEngine.Utils.Symbolic.symbolic.BinOp], List[VeraGridEngine.Utils.Symbolic.symbolic.UnOp], List[VeraGridEngine.Utils.Symbolic.symbolic.Const], List[VeraGridEngine.Utils.Symbolic.symbolic.Var], List[VeraGridEngine.Utils.Symbolic.symbolic.Func]]
+    :param expr: Expression to factorize.
+    :param memory: Optional simplification memoization table keyed by node identity.
+    :return: List of multiplicative factor expressions.
     """
+    cache: Dict[int, Expr] = dict() if memory is None else memory
     if isinstance(expr, BinOp) and expr.op == '*':
-        return get_expr_factors(expr.left.simplify()) + get_expr_factors(expr.right.simplify())
+        # Use _simplify_expression with the shared cache so DAG subexpressions
+        # are not re-traversed exponentially without memoization.
+        return (
+            get_expr_factors(_simplify_expression(expr.left, cache), cache)
+            + get_expr_factors(_simplify_expression(expr.right, cache), cache)
+        )
     # Limited expansion of integer powers
     elif isinstance(expr, BinOp) and expr.op == '**':
-        base, exp_ = expr.left.simplify(), expr.right.simplify()
+        base: Expr = _simplify_expression(expr.left, cache)
+        exp_: Expr = _simplify_expression(expr.right, cache)
 
         if isinstance(exp_, Const):
             n = exp_.value
             if isinstance(n, int) and n >= 1:
-                return get_expr_factors(base) * n
+                return get_expr_factors(base, cache) * n
+            else:
+                pass
+        else:
+            pass
 
         # otherwise: keep power atomic
         return [expr]
-    return [expr]
+    else:
+        return [expr]
 
 
 def build_mul(factors: List[Expr]) -> Expr:
@@ -890,18 +902,7 @@ class BinOp(Expr):
         :return:
         """
         # return self._impl[self.op](self.left.eval_uid(uid_bindings), self.right.eval_uid(uid_bindings))
-        if self.op == "+":
-            return self.left.eval_uid(uid_bindings) + self.right.eval_uid(uid_bindings)
-        elif self.op == "-":
-            return self.left.eval_uid(uid_bindings) - self.right.eval_uid(uid_bindings)
-        elif self.op == "*":
-            return self.left.eval_uid(uid_bindings) * self.right.eval_uid(uid_bindings)
-        elif self.op == "/":
-            return self.left.eval_uid(uid_bindings) / self.right.eval_uid(uid_bindings)
-        elif self.op == "**":
-            return self.left.eval_uid(uid_bindings) ** self.right.eval_uid(uid_bindings)
-        else:
-            raise ValueError(f"operation {self.op} not implemented")
+        return _eval_uid_graph(self, uid_bindings, dict())
 
     def _diff1(self, var: Var | str, dt: Var | None = None,
                memory: Dict[int, Expr] | None = None) -> Expr:
@@ -914,17 +915,64 @@ class BinOp(Expr):
         cache: Dict[int, Expr] = dict() if memory is None else memory
         du: Expr = _differentiate_expression(u, var, dt, cache)
         dv: Expr = _differentiate_expression(v, var, dt, cache)
+        du_zero: bool = isinstance(du, Const) and du.value == 0
+        dv_zero: bool = isinstance(dv, Const) and dv.value == 0
+        # Short-circuit zero derivatives before building BinOp nodes so we avoid
+        # allocating dead expressions and UIDs that simplify() would discard.
         if self.op == "+":
-            return du + dv
+            if du_zero and dv_zero:
+                return Const(0)
+            elif du_zero:
+                return dv
+            elif dv_zero:
+                return du
+            else:
+                return du + dv
         if self.op == "-":
-            return du - dv
+            if du_zero and dv_zero:
+                return Const(0)
+            elif du_zero:
+                return -dv
+            elif dv_zero:
+                return du
+            else:
+                return du - dv
         if self.op == "*":
-            return du * v + u * dv
+            if du_zero and dv_zero:
+                return Const(0)
+            elif du_zero:
+                if isinstance(u, Const) and u.value == 1:
+                    return dv
+                else:
+                    return u * dv
+            elif dv_zero:
+                if isinstance(v, Const) and v.value == 1:
+                    return du
+                else:
+                    return du * v
+            else:
+                return du * v + u * dv
         if self.op == "/":
-            return (du * v - u * dv) / (v ** Const(2))
+            if du_zero and dv_zero:
+                return Const(0)
+            elif du_zero:
+                return (-u * dv) / (v ** Const(2))
+            elif dv_zero:
+                return du / v
+            else:
+                return (du * v - u * dv) / (v ** Const(2))
         if self.op == "**":
-            du = du.simplify()
-            dv = dv.simplify()
+            # Share one simplification cache between du and dv and skip already
+            # constant derivatives to avoid redundant DAG traversals.
+            simp_cache: Dict[int, Expr] = dict()
+            if not isinstance(du, Const):
+                du = _simplify_expression(du, simp_cache)
+            else:
+                pass
+            if not isinstance(dv, Const):
+                dv = _simplify_expression(dv, simp_cache)
+            else:
+                pass
             if isinstance(v, Const) and v.value is not None:
                 # numeric exponent
                 return Const(v.value) * (u ** Const(v.value - 1)) * du
@@ -1003,8 +1051,8 @@ class BinOp(Expr):
             elif l.uid == r.uid:
                 return Const(1)
             else:
-                num_factors = get_expr_factors(l)
-                den_factors = get_expr_factors(r)
+                num_factors = get_expr_factors(l, cache)
+                den_factors = get_expr_factors(r, cache)
 
                 new_num: List[Expr] = list()
                 new_den = den_factors.copy()
@@ -1022,12 +1070,25 @@ class BinOp(Expr):
 
                 if isinstance(den_expr, Const) and den_expr.value == 1:
                     return num_expr
-                return BinOp(num_expr, '/', den_expr)
+                else:
+                    pass
+                # Preserve existing nodes when no factor cancelled and children
+                # are unchanged so simplify() does not allocate redundant UIDs.
+                if len(new_num) == len(num_factors):
+                    if l is self.left and r is self.right:
+                        return self
+                    else:
+                        return BinOp(l, "/", r)
+                else:
+                    return BinOp(num_expr, '/', den_expr)
 
-        return BinOp(l, self.op, r)
+        if l is self.left and r is self.right:
+            return self
+        else:
+            return BinOp(l, self.op, r)
 
     def contains_var(self, var: Var) -> bool:
-        return self.left.contains_var(var) or self.right.contains_var(var)
+        return _contains_var(self, var)
 
     def __str__(self) -> str:
         return f"({self.left}) {self.op} ({self.right})"
@@ -1086,15 +1147,12 @@ class UnOp(Expr):
 
     def eval_uid(self, uid_bindings: Dict[int, NUMBER]) -> NUMBER:
         """
+        Evaluate using node UIDs with DAG memoization.
 
-        :param uid_bindings:
-        :return:
+        :param uid_bindings: Mapping from variable UID to numeric value.
+        :return: Numeric evaluation result.
         """
-        val = self.operand.eval_uid(uid_bindings)
-        if self.op == "-":
-            return -val
-        else:
-            raise ValueError(f"Unknown operand {self.op}")
+        return _eval_uid_graph(self, uid_bindings, dict())
 
     def _diff1(self, var: Var | str, dt: Var | None = None,
                memory: Dict[int, Expr] | None = None) -> "Expr":
@@ -1118,10 +1176,19 @@ class UnOp(Expr):
         opr: Expr = _simplify_expression(self.operand, cache)
         if isinstance(opr, Const):
             return Const(-opr.value)
-        return UnOp(self.op, opr)
+        elif self.op == "-" and isinstance(opr, UnOp) and opr.op == "-":
+            # Fold double negation (-(-x) -> x) produced by repeated diff() passes.
+            return opr.operand
+        else:
+            pass
+        # Reuse self when the operand did not change to avoid allocating a new node.
+        if opr is self.operand:
+            return self
+        else:
+            return UnOp(self.op, opr)
 
     def contains_var(self, var: Var) -> bool:
-        return self.operand.contains_var(var)
+        return _contains_var(self, var)
 
     def __str__(self) -> str:
         return f"{self.op}({self.operand})"
@@ -1274,7 +1341,8 @@ def _differentiate_unary_function(op: str, u: Expr, du: Expr) -> Expr:
         return cosh_diff(u, du)
     elif op == "tanh":
         return tanh_diff(u, du)
-    elif op in {"floor", "ceil", "round"}:
+    elif op in {"floor", "ceil", "round", "rand"}:
+        # Stepwise and stochastic functions have zero symbolic derivative.
         return Const(0.0)
     elif op == "abs":
         return abs_diff(u, du)
@@ -1348,8 +1416,13 @@ def binary_function_to_ad_python(name: str, arg1: str, derivative1: str,
             numerator = f"(({arg2}) * ({derivative1}))"
         else:
             numerator = f"(({arg2}) * ({derivative1}) - ({arg1}) * ({derivative2}))"
-        # Preserve the true singularity at the origin rather than adding an epsilon.
-        derivative = f"({numerator} / (({arg1}) ** 2 + ({arg2}) ** 2))"
+        # Match Func2._diff1(): keep the exact analytical derivative for nonzero
+        # (arg1, arg2), and replace an exact zero denominator with 1.0 (not an
+        # epsilon) so (0, 0) yields 0.0 instead of 0/0 = NaN.
+        denom_raw: str = f"(({arg1}) ** 2 + ({arg2}) ** 2)"
+        denom_nonzero: str = f"(_heaviside({denom_raw}) + _heaviside(-({denom_raw})))"
+        effective_denom: str = f"({denom_nonzero} * {denom_raw} + (1.0 - {denom_nonzero}) * 1.0)"
+        derivative = f"({numerator} / {effective_denom})"
     else:
         first_gate: str
         second_gate: str
@@ -1434,7 +1507,7 @@ class Func(Expr):
             return result
 
     def eval_uid(self, uid_bindings: Dict[int, NUMBER]) -> NUMBER:
-        return _evaluate_unary_function(self.op, self.arg.eval_uid(uid_bindings))
+        return _eval_uid_graph(self, uid_bindings, dict())
 
     @staticmethod
     def parse(data: Dict[str, Any]) -> Expr:
@@ -1467,8 +1540,34 @@ class Func(Expr):
         else:
             return _differentiate_unary_function(self.op, u, du)
 
+    def simplify(self, memory: Dict[int, Expr] | None = None) -> "Expr":
+        """
+        Simplify the unary function argument and fold constant operands.
+
+        :param memory: Optional memoization table keyed by node identity.
+        :return: Folded constant or simplified unary function node.
+        """
+        cache: Dict[int, Expr] = dict() if memory is None else memory
+        # Simplify the child first so constant subexpressions can fold upward.
+        arg_s: Expr = _simplify_expression(self.arg, cache)
+
+        if isinstance(arg_s, Const) and arg_s.value is not None and self.op != "rand":
+            # Fold deterministic constant arguments, keeping domain errors symbolic.
+            try:
+                return Const(_evaluate_unary_function(self.op, arg_s.value))
+            except (ValueError, ZeroDivisionError):
+                pass
+        else:
+            pass
+
+        # Reuse self when the argument did not change to avoid allocating a new node.
+        if arg_s is self.arg:
+            return self
+        else:
+            return Func(arg_s, self.op)
+
     def contains_var(self, var: Var) -> bool:
-        return self.arg.contains_var(var)
+        return _contains_var(self, var)
 
     def __str__(self) -> str:
         return f"{self.op}({self.arg})"
@@ -1488,7 +1587,13 @@ def _symbolic_abs(x: Expr) -> Expr:
 
 
 def abs_diff(u: Expr, du: Expr) -> Expr:
-    return heaviside(u) * du
+    """Differentiate absolute value with zero slope at the origin.
+
+    :param u: Absolute-value argument.
+    :param du: Derivative of the argument.
+    :return: Signed analytic derivative.
+    """
+    return (heaviside(u) - heaviside(-u)) * du
 
 
 def real(x: Expr) -> Expr:
@@ -1874,7 +1979,7 @@ class Func2(Expr):
             return result
 
     def eval_uid(self, uid_bindings: Dict[int, NUMBER]) -> NUMBER:
-        return _evaluate_binary_function(self.name, self.arg1.eval_uid(uid_bindings), self.arg2.eval_uid(uid_bindings))
+        return _eval_uid_graph(self, uid_bindings, dict())
 
     def _diff1(self, var: Var | str, dt: Var | None,
                memory: Dict[int, Expr] | None = None) -> Expr:
@@ -1941,14 +2046,22 @@ class Func2(Expr):
                 pass  # domain error – keep symbolic
 
         # min(x, x) → x ; max(x, x) → x
-        if (a_s == b_s) and self.name in ("min", "max"):
+        # Compare UIDs rather than `a_s == b_s` because Expr.__eq__ returns a
+        # truthy Comparison node instead of a bool, which would collapse every
+        # min/max expression to its first operand.
+        if (a_s.uid == b_s.uid) and self.name in ("min", "max"):
             return a_s
+        else:
+            pass
 
-        # return simplified symbolic form
-        return Func2(self.name, a_s, b_s)
+        # Reuse self when neither argument changed to avoid allocating a new node.
+        if a_s is self.arg1 and b_s is self.arg2:
+            return self
+        else:
+            return Func2(self.name, a_s, b_s)
 
     def contains_var(self, var: Var) -> bool:
-        return self.arg1.contains_var(var) or self.arg2.contains_var(var)
+        return _contains_var(self, var)
 
     def __str__(self) -> str:
         return f"{self.name}({self.arg1}, {self.arg2})"
@@ -2129,21 +2242,35 @@ def expr_to_dict(expr: Expr | Comparison) -> Dict[str, Any]:
     raise TypeError(f"Unsupported Expr subclass: {type(expr).__name__}")
 
 
-def dict_to_expr(data: Dict[str, Any]) -> Expr | Var | Const | Comparison:
+def _dict_to_expr_memo(data: Dict[str, Any], memo: Dict[int, Expr | Var | Const]) -> Expr | Var | Const | Comparison:
     """
-    De-Serialize expression from dictionary
-    :param data:
-    :return:
+    Deserialize an expression dictionary while memoizing repeated UIDs into a DAG.
+
+    :param data: Serialized expression dictionary.
+    :param memo: Per-call cache keyed by node UID.
+    :return: Reconstructed symbolic expression or comparison.
     """
     t = data["type"]
+    raw_uid: Any = data.get("uid", None)
+    node_uid: int | None = raw_uid if isinstance(raw_uid, int) and not isinstance(raw_uid, bool) else None
+    if t != "Comparison" and node_uid is not None:
+        cached: Expr | Var | Const | None = memo.get(node_uid, None)
+        if cached is not None:
+            return cached
+        else:
+            pass
+    else:
+        pass
+
+    obj: Expr | Var | Const
     if t == "Const":
         if data.get("kind") == "complex":
             arr = data["value"]
-            obj = Const(complex(arr[0], arr[1]))
+            obj = Const(complex(arr[0], arr[1]), uid=node_uid)
         elif data.get("kind") == "undefined":
-            obj = Const()
+            obj = Const(uid=node_uid)
         else:
-            obj = Const(data["value"])
+            obj = Const(data["value"], uid=node_uid)
     elif t == "Var":
         non_mutable_uid_value: Any = data.get("non_mutable_uid", data["uid"])
         if isinstance(non_mutable_uid_value, int) and not isinstance(non_mutable_uid_value, bool):
@@ -2203,41 +2330,54 @@ def dict_to_expr(data: Dict[str, Any]) -> Expr | Var | Const | Comparison:
                 network_conn=network_conn,
                 shared_reference=shared_reference,
                 non_mutable_uid=non_mutable_uid,
+                uid=node_uid,
             )
         else:
             # reconstruct base_var
             base_data = data["base_var"]
-            base_var = dict_to_expr(base_data)
+            base_var = _dict_to_expr_memo(base_data, memo)
             if not isinstance(base_var, Var):
                 raise TypeError("base_var must be a Var")
+            else:
+                pass
 
             obj = Var(name=data["name"],
                       reference=reference,
                       network_conn=network_conn,
                       shared_reference=shared_reference,
                       non_mutable_uid=non_mutable_uid,
+                      uid=node_uid,
                       base_var=base_var)
 
-
     elif t == "BinOp":
-        obj = BinOp(dict_to_expr(data["left"]), data["op"], dict_to_expr(data["right"]))
+        left_expr = _dict_to_expr_memo(data["left"], memo)
+        right_expr = _dict_to_expr_memo(data["right"], memo)
+        obj = BinOp(left_expr, data["op"], right_expr, uid=node_uid)
 
     elif t == "UnOp":
-        obj = UnOp(data["op"], dict_to_expr(data["operand"]))
+        operand_expr = _dict_to_expr_memo(data["operand"], memo)
+        obj = UnOp(data["op"], operand_expr, uid=node_uid)
 
     elif t == "Func":
         op = data.get("op", None)
         if op is None:
             op = data["name"]
-        obj = Func(dict_to_expr(data["arg"]), op)
+        else:
+            pass
+        arg_expr = _dict_to_expr_memo(data["arg"], memo)
+        obj = Func(arg_expr, op, uid=node_uid)
 
     elif t == "Func2":
-        obj = Func2(data["name"], dict_to_expr(data["arg1"]), dict_to_expr(data["arg2"]))
+        arg1_expr = _dict_to_expr_memo(data["arg1"], memo)
+        arg2_expr = _dict_to_expr_memo(data["arg2"], memo)
+        obj = Func2(data["name"], arg1_expr, arg2_expr, uid=node_uid)
     elif t == "Comparison":
-        lhs_expr = dict_to_expr(data["lhs"])
-        rhs_expr = dict_to_expr(data["rhs"])
+        lhs_expr = _dict_to_expr_memo(data["lhs"], memo)
+        rhs_expr = _dict_to_expr_memo(data["rhs"], memo)
         if not isinstance(lhs_expr, Expr) or not isinstance(rhs_expr, Expr):
             raise TypeError("Comparison serialization expects symbolic Expr operands")
+        else:
+            pass
 
         op_value = data["op"]
         if op_value == CmpOp.LE.value:
@@ -2257,8 +2397,20 @@ def dict_to_expr(data: Dict[str, Any]) -> Expr | Var | Const | Comparison:
     else:
         raise ValueError(f"Unknown type '{t}' in deserialisation")
 
-    obj.uid = data["uid"]
+    if node_uid is not None:
+        memo[node_uid] = obj
+    else:
+        obj.uid = data["uid"]
     return obj
+
+
+def dict_to_expr(data: Dict[str, Any]) -> Expr | Var | Const | Comparison:
+    """
+    De-Serialize expression from dictionary
+    :param data:
+    :return:
+    """
+    return _dict_to_expr_memo(data, dict())
 
 
 # ----------------------------------------------------------------------------------------------------------------------
@@ -2312,6 +2464,67 @@ def diff(expr: Expr, var: Var | str, order: int = 1) -> Expr:  # noqa: D401 – 
     return expr.diff(var, order)
 
 
+def _eval_uid_graph(expr: Expr, uid_bindings: Dict[int, NUMBER], memo: Dict[int, NUMBER]) -> NUMBER:
+    """
+    Evaluate an expression DAG using UID bindings, memoizing each shared node.
+
+    :param expr: Expression node to evaluate.
+    :param uid_bindings: Mapping from variable UID to numeric value.
+    :param memo: Per-call memoization table keyed by ``id(expr)``.
+    :return: Numeric evaluation result.
+    """
+    expr_id: int = id(expr)
+    cached: NUMBER | None = memo.get(expr_id, None)
+    if cached is not None:
+        return cached
+    else:
+        pass
+
+    result: NUMBER
+    if isinstance(expr, Const):
+        result = expr.value  # type: ignore[assignment]
+    elif isinstance(expr, Var):
+        result = expr.eval_uid(uid_bindings)
+    elif isinstance(expr, UnOp):
+        val: NUMBER = _eval_uid_graph(expr.operand, uid_bindings, memo)
+        if expr.op == "-":
+            result = -val
+        else:
+            raise ValueError(f"Unknown operand {expr.op}")
+    elif isinstance(expr, BinOp):
+        left_val: NUMBER = _eval_uid_graph(expr.left, uid_bindings, memo)
+        right_val: NUMBER = _eval_uid_graph(expr.right, uid_bindings, memo)
+        if expr.op == "+":
+            result = left_val + right_val
+        elif expr.op == "-":
+            result = left_val - right_val
+        elif expr.op == "*":
+            result = left_val * right_val
+        elif expr.op == "/":
+            result = left_val / right_val
+        elif expr.op == "**":
+            result = left_val ** right_val
+        else:
+            raise ValueError(f"operation {expr.op} not implemented")
+    elif isinstance(expr, Func):
+        arg_val: NUMBER = _eval_uid_graph(expr.arg, uid_bindings, memo)
+        result = _evaluate_unary_function(expr.op, arg_val)
+        if expr.op == "rand":
+            # Stochastic nodes must not be memoized across occurrences.
+            return result
+        else:
+            pass
+    elif isinstance(expr, Func2):
+        arg1_val: NUMBER = _eval_uid_graph(expr.arg1, uid_bindings, memo)
+        arg2_val: NUMBER = _eval_uid_graph(expr.arg2, uid_bindings, memo)
+        result = _evaluate_binary_function(expr.name, arg1_val, arg2_val)
+    else:
+        raise TypeError(f"Unsupported expression type in _eval_uid_graph: {type(expr)}")
+
+    memo[expr_id] = result
+    return result
+
+
 def eval_uid(expr: Expr, uid_bindings: Dict[int, NUMBER]) -> NUMBER:  # noqa: D401 – simple
     """
     Evaluate *expr* with a mapping from node UID → numeric value.
@@ -2319,7 +2532,192 @@ def eval_uid(expr: Expr, uid_bindings: Dict[int, NUMBER]) -> NUMBER:  # noqa: D4
     :param uid_bindings:
     :return:
     """
-    return expr.eval_uid(uid_bindings)
+    return _eval_uid_graph(expr, uid_bindings, dict())
+
+
+def simplify_expressions(expressions: Sequence[Expr]) -> List[Expr]:
+    """
+    Simplify a sequence of expressions while sharing one memoization table.
+
+    :param expressions: Expressions that may share common subgraphs.
+    :return: List of simplified expressions in the same order.
+    """
+    shared_memory: Dict[int, Expr] = dict()
+    result: List[Expr] = list()
+    for expr in expressions:
+        result.append(_simplify_expression(expr, shared_memory))
+    return result
+
+
+def _accumulate_adjoint(adjoints: Dict[int, Expr], node: Expr, contribution: Expr) -> None:
+    """
+    Accumulate an adjoint derivative contribution for one DAG node.
+
+    :param adjoints: Mapping from ``id(node)`` to accumulated adjoint expression.
+    :param node: Target child expression receiving the contribution.
+    :param contribution: Adjoint contribution to add.
+    :return: None.
+    """
+    node_id: int = id(node)
+    existing: Expr | None = adjoints.get(node_id, None)
+    if existing is None:
+        adjoints[node_id] = contribution
+    else:
+        adjoints[node_id] = existing + contribution
+
+
+def reverse_diff(expr: Expr, variables: Sequence[Var]) -> Dict[int, Expr]:
+    """
+    Compute symbolic derivatives of ``expr`` with respect to all ``variables``
+    in a single reverse-mode pass over the expression DAG.
+
+    :param expr: Output expression to differentiate.
+    :param variables: Target variables to differentiate with respect to.
+    :return: Mapping from ``var.uid`` to simplified derivative expression for
+        each variable present in ``expr``.
+    """
+    # 1. Iterative post-order traversal to obtain a topological ordering.
+    topo_order: List[Expr] = list()
+    visited: Set[int] = set()
+    stack: List[Tuple[Expr, bool]] = list(((expr, False),))
+    while stack:
+        current, expanded = stack.pop()
+        current_id: int = id(current)
+        if expanded:
+            topo_order.append(current)
+        elif current_id not in visited:
+            visited.add(current_id)
+            stack.append((current, True))
+            if isinstance(current, UnOp):
+                stack.append((current.operand, False))
+            elif isinstance(current, BinOp):
+                stack.append((current.right, False))
+                stack.append((current.left, False))
+            elif isinstance(current, Func):
+                stack.append((current.arg, False))
+            elif isinstance(current, Func2):
+                stack.append((current.arg2, False))
+                stack.append((current.arg1, False))
+            else:
+                pass
+        else:
+            pass
+
+    # 2. Reverse pass from root to leaves, propagating adjoints once per node.
+    adjoints: Dict[int, Expr] = dict()
+    adjoints[id(expr)] = Const(1)
+
+    for node in reversed(topo_order):
+        adj: Expr | None = adjoints.get(id(node), None)
+        if adj is None:
+            pass
+        elif isinstance(node, UnOp):
+            if node.op == "-":
+                _accumulate_adjoint(adjoints, node.operand, -adj)
+            else:
+                raise ValueError(f"Unknown operand {node.op}")
+        elif isinstance(node, BinOp):
+            u: Expr = node.left
+            v: Expr = node.right
+            if node.op == "+":
+                _accumulate_adjoint(adjoints, u, adj)
+                _accumulate_adjoint(adjoints, v, adj)
+            elif node.op == "-":
+                _accumulate_adjoint(adjoints, u, adj)
+                _accumulate_adjoint(adjoints, v, -adj)
+            elif node.op == "*":
+                _accumulate_adjoint(adjoints, u, adj * v)
+                _accumulate_adjoint(adjoints, v, adj * u)
+            elif node.op == "/":
+                _accumulate_adjoint(adjoints, u, adj / v)
+                _accumulate_adjoint(adjoints, v, (-adj * u) / (v ** Const(2)))
+            elif node.op == "**":
+                if isinstance(v, Const) and v.value is not None:
+                    _accumulate_adjoint(adjoints, u, adj * Const(v.value) * (u ** Const(v.value - 1)))
+                else:
+                    _accumulate_adjoint(adjoints, u, adj * v * (u ** (v - Const(1))))
+                    _accumulate_adjoint(adjoints, v, adj * node * log(u))
+            else:
+                raise ValueError("Unsupported operator for diff")
+        elif isinstance(node, Func):
+            _accumulate_adjoint(adjoints, node.arg, _differentiate_unary_function(node.op, node.arg, adj))
+        elif isinstance(node, Func2):
+            x_arg: Expr = node.arg1
+            y_arg: Expr = node.arg2
+            if node.name == "atan2":
+                denom: Expr = x_arg ** Const(2) + y_arg ** Const(2)
+                _accumulate_adjoint(adjoints, x_arg, safe_divide(adj * y_arg, denom, Const(1.0)))
+                _accumulate_adjoint(adjoints, y_arg, safe_divide(-adj * x_arg, denom, Const(1.0)))
+            elif node.name == "min":
+                _accumulate_adjoint(adjoints, x_arg, adj * heaviside(y_arg - x_arg))
+                _accumulate_adjoint(adjoints, y_arg, adj * heaviside(x_arg - y_arg))
+            elif node.name == "max":
+                _accumulate_adjoint(adjoints, x_arg, adj * heaviside(x_arg - y_arg))
+                _accumulate_adjoint(adjoints, y_arg, adj * heaviside(y_arg - x_arg))
+            else:
+                raise ValueError(f"Unknown binary function '{node.name}'")
+        else:
+            pass
+
+    # 3. Collect and simplify derivatives for requested variables using one cache.
+    target_uids: Set[int] = set(v.uid for v in variables)
+    simp_cache: Dict[int, Expr] = dict()
+    derivatives: Dict[int, Expr] = dict()
+    for node in topo_order:
+        if isinstance(node, Var) and node.uid in target_uids:
+            var_adj: Expr | None = adjoints.get(id(node), None)
+            if var_adj is not None:
+                simplified_adj: Expr = _simplify_expression(var_adj, simp_cache)
+                prev: Expr | None = derivatives.get(node.uid, None)
+                if prev is None:
+                    derivatives[node.uid] = simplified_adj
+                else:
+                    derivatives[node.uid] = _simplify_expression(prev + simplified_adj, simp_cache)
+            else:
+                pass
+        else:
+            pass
+
+    return derivatives
+
+
+def _contains_var(expr: Expr, var: Var) -> bool:
+    """Check whether ``var`` appears in an expression DAG, visiting each node once.
+
+    :param expr: Root of the expression graph.
+    :param var: Target variable to search for by UID.
+    :return: ``True`` if ``var`` is reachable in ``expr``, else ``False``.
+    """
+    visited: Set[int] = set()
+    pending: List[Expr] = list((expr,))
+    target_uid: int = var.uid
+
+    while pending:
+        current: Expr = pending.pop()
+        current_id: int = id(current)
+        if current_id not in visited:
+            visited.add(current_id)
+            if isinstance(current, Var):
+                if current.uid == target_uid:
+                    return True
+                else:
+                    pass
+            elif isinstance(current, UnOp):
+                pending.append(current.operand)
+            elif isinstance(current, BinOp):
+                pending.append(current.left)
+                pending.append(current.right)
+            elif isinstance(current, Func):
+                pending.append(current.arg)
+            elif isinstance(current, Func2):
+                pending.append(current.arg1)
+                pending.append(current.arg2)
+            else:
+                pass
+        else:
+            pass
+
+    return False
 
 
 def _collect_vars(expr: Expr, out: Set[Var]) -> None:
@@ -2440,11 +2838,15 @@ def expression2numba(expr: Expr,
             # compound expression. Preserve that value as one operand instead
             # of letting its textual operators escape the symbolic grouping.
             if parent_prec > 0:
-                bound_expression: ast.expr = ast.parse(s, mode="eval").body
-                if isinstance(bound_expression, (ast.Name, ast.Subscript, ast.Attribute, ast.Call, ast.Constant)):
+                # Fast-path plain identifiers to avoid invoking ast.parse() on every Var.
+                if s.isidentifier():
                     pass
                 else:
-                    my_prec = 0
+                    bound_expression: ast.expr = ast.parse(s, mode="eval").body
+                    if isinstance(bound_expression, (ast.Name, ast.Subscript, ast.Attribute, ast.Call, ast.Constant)):
+                        pass
+                    else:
+                        my_prec = 0
             else:
                 pass
         elif expr.name in {"time", "glob_time"}:
@@ -2801,6 +3203,9 @@ def _call_symbolic_parser_function(function_name: str, arg_expr: Expr) -> Expr:
         return ceil(arg_expr)
     elif function_name == "round":
         return round(arg_expr)
+    elif function_name == "frac":
+        # Register frac in the parser to match the public symbolic helper.
+        return frac(arg_expr)
     else:
         raise ValueError(f"Unknown function '{function_name}'")
 
@@ -2835,6 +3240,7 @@ def _get_symbolic_parser_unary_function_names_internal() -> List[str]:
         "floor",
         "ceil",
         "round",
+        "frac",
     ))
 
 
@@ -2998,35 +3404,61 @@ def get_symbolic_parser_function_arity(function_name: str) -> int | None:
     return result
 
 
+def _symbolic_to_string_memo(expr: Expr | Comparison | NUMBER, memo: Dict[int, str]) -> str:
+    """
+    Convert a symbolic expression into a string while memoizing shared subgraphs.
+
+    :param expr: Symbolic expression, comparison, or numeric constant.
+    :param memo: Per-call memoization table keyed by ``id(expr)``.
+    :return: String representation.
+    """
+    if isinstance(expr, NUMBER):
+        return str(expr)
+    else:
+        pass
+
+    expr_id: int = id(expr)
+    cached: str | None = memo.get(expr_id, None)
+    if cached is not None:
+        return cached
+    else:
+        pass
+
+    result: str
+    if isinstance(expr, Const):
+        result = str(expr.value)
+    elif isinstance(expr, Var):
+        result = expr.name
+    elif isinstance(expr, UnOp):
+        inner: str = _symbolic_to_string_memo(expr.operand, memo)
+        if expr.op == "-":
+            result = f"-({inner})"
+        else:
+            result = f"{expr.op}({inner})"
+    elif isinstance(expr, BinOp):
+        left: str = _symbolic_to_string_memo(expr.left, memo)
+        right: str = _symbolic_to_string_memo(expr.right, memo)
+        result = f"({left} {expr.op} {right})"
+    elif isinstance(expr, Func):
+        result = f"{expr.op}({_symbolic_to_string_memo(expr.arg, memo)})"
+    elif isinstance(expr, Func2):
+        result = f"{expr.name}({_symbolic_to_string_memo(expr.arg1, memo)}, {_symbolic_to_string_memo(expr.arg2, memo)})"
+    elif isinstance(expr, Comparison):
+        left_cmp: str = _symbolic_to_string_memo(expr.lhs, memo)
+        right_cmp: str = _symbolic_to_string_memo(expr.rhs, memo)
+        result = f"({left_cmp} {expr.op.value} {right_cmp})"
+    else:
+        raise TypeError(f"Unsupported expression type: {type(expr)}")
+
+    memo[expr_id] = result
+    return result
+
+
 def symbolic_to_string(expr: Expr | Comparison | NUMBER) -> str:
     """
     Convert a symbolic expression into a string (parsable by parse_expr).
     """
-
-    if isinstance(expr, NUMBER):
-        return str(expr)
-    if isinstance(expr, Const):
-        return str(expr.value)
-    elif isinstance(expr, Var):
-        return expr.name
-    elif isinstance(expr, UnOp):
-        if expr.op == "-":
-            return f"-({symbolic_to_string(expr.operand)})"
-        return f"{expr.op}({symbolic_to_string(expr.operand)})"
-    elif isinstance(expr, BinOp):
-        left = symbolic_to_string(expr.left)
-        right = symbolic_to_string(expr.right)
-        return f"({left} {expr.op} {right})"
-    elif isinstance(expr, Func):
-        return f"{expr.op}({symbolic_to_string(expr.arg)})"
-    elif isinstance(expr, Func2):
-        return f"{expr.name}({symbolic_to_string(expr.arg1)}, {symbolic_to_string(expr.arg2)})"
-    elif isinstance(expr, Comparison):
-        left = symbolic_to_string(expr.lhs)
-        right = symbolic_to_string(expr.rhs)
-        return f"({left} {expr.op.value} {right})"
-    else:
-        raise TypeError(f"Unsupported expression type: {type(expr)}")
+    return _symbolic_to_string_memo(expr, dict())
 
 
 # -----------------------------------------------------------------------------
@@ -3038,6 +3470,7 @@ __all__ = [
     "sin", "cos", "tan", "exp", "log", "sqrt",
     "asin", "acos", "atan", "sinh", "cosh",
     "diff", "eval_uid",
+    "simplify_expressions", "reverse_diff",
     "find_vars_order",
     "heaviside",
     "rand",

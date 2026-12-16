@@ -6,16 +6,16 @@
   <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Writing DAE models in VeraGrid &mdash; VeraGrid 7.0.0 documentation</title>
+  <title>Writing DAE models in VeraGrid &mdash; VeraGrid 7.0.3 documentation</title>
       <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=b86133f3" />
       <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=9edc463e" />
       <link rel="stylesheet" type="text/css" href="../_static/graphviz.css?v=4ae1632d" />
-      <link rel="stylesheet" type="text/css" href="../_static/style.css?v=ba3a54df" />
+      <link rel="stylesheet" type="text/css" href="../_static/style.css?v=551622eb" />
 
   
       <script src="../_static/jquery.js?v=5d32c60e"></script>
       <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
-      <script src="../_static/documentation_options.js?v=efe5be6f"></script>
+      <script src="../_static/documentation_options.js?v=d81d3405"></script>
       <script src="../_static/doctools.js?v=fd6eb6e6"></script>
       <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../_static/js/theme.js"></script>
@@ -35,6 +35,7 @@
           
           <a href="../index.html" class="icon icon-home">
             VeraGrid
+              <img src="../_static/veragrid-logo.svg" class="logo" alt="Logo"/>
           </a>
 <div role="search">
   <form id="rtd-search-form" class="wy-form" action="../search.html" method="get">
@@ -277,10 +278,10 @@
 <h2>Variables and symbolic expressions<a class="headerlink" href="#variables-and-symbolic-expressions" title="Link to this heading"></a></h2>
 <p>Create variables and constants through the <code class="docutils literal notranslate"><span class="pre">VarFactory</span></code> associated with the grid:</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">voltage</span><span class="p">:</span> <span class="n">Var</span> <span class="o">=</span> <span class="n">var_factory</span><span class="o">.</span><span class="n">add_var</span><span class="p">(</span>
-    <span class="n">name</span><span class="o">=</span><span class="s2">"Vm"</span><span class="p">,</span>
+    <span class="n">name</span><span class="o">=</span><span class="s2">&quot;Vm&quot;</span><span class="p">,</span>
     <span class="n">reference</span><span class="o">=</span><span class="n">VarPowerFlowReferenceType</span><span class="o">.</span><span class="n">Vm</span><span class="p">,</span>
 <span class="p">)</span>
-<span class="n">gain</span><span class="p">:</span> <span class="n">Var</span> <span class="o">=</span> <span class="n">var_factory</span><span class="o">.</span><span class="n">add_var</span><span class="p">(</span><span class="n">name</span><span class="o">=</span><span class="s2">"K"</span><span class="p">)</span>
+<span class="n">gain</span><span class="p">:</span> <span class="n">Var</span> <span class="o">=</span> <span class="n">var_factory</span><span class="o">.</span><span class="n">add_var</span><span class="p">(</span><span class="n">name</span><span class="o">=</span><span class="s2">&quot;K&quot;</span><span class="p">)</span>
 <span class="n">gain_value</span><span class="p">:</span> <span class="n">Const</span> <span class="o">=</span> <span class="n">var_factory</span><span class="o">.</span><span class="n">add_const</span><span class="p">(</span><span class="mf">2.0</span><span class="p">)</span>
 <span class="n">epsilon</span><span class="p">:</span> <span class="n">Const</span> <span class="o">=</span> <span class="n">var_factory</span><span class="o">.</span><span class="n">add_const</span><span class="p">(</span><span class="mf">1e-9</span><span class="p">)</span>
 </pre></div>
@@ -524,9 +525,9 @@
 <p>The following fragment creates an undervoltage latch. The continuous equations may read <code class="docutils literal notranslate"><span class="pre">trip_mode</span></code>, while the procedural entry is its only writer:</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.Utils.procedural_logic</span><span class="w"> </span><span class="kn">import</span> <span class="n">flipflop</span>
 
-<span class="n">trip_mode</span><span class="p">:</span> <span class="n">Var</span> <span class="o">=</span> <span class="n">var_factory</span><span class="o">.</span><span class="n">add_var</span><span class="p">(</span><span class="n">name</span><span class="o">=</span><span class="s2">"trip_mode"</span><span class="p">)</span>
-<span class="n">trip_voltage</span><span class="p">:</span> <span class="n">Var</span> <span class="o">=</span> <span class="n">var_factory</span><span class="o">.</span><span class="n">add_var</span><span class="p">(</span><span class="n">name</span><span class="o">=</span><span class="s2">"V_trip"</span><span class="p">)</span>
-<span class="n">reset_voltage</span><span class="p">:</span> <span class="n">Var</span> <span class="o">=</span> <span class="n">var_factory</span><span class="o">.</span><span class="n">add_var</span><span class="p">(</span><span class="n">name</span><span class="o">=</span><span class="s2">"V_reset"</span><span class="p">)</span>
+<span class="n">trip_mode</span><span class="p">:</span> <span class="n">Var</span> <span class="o">=</span> <span class="n">var_factory</span><span class="o">.</span><span class="n">add_var</span><span class="p">(</span><span class="n">name</span><span class="o">=</span><span class="s2">&quot;trip_mode&quot;</span><span class="p">)</span>
+<span class="n">trip_voltage</span><span class="p">:</span> <span class="n">Var</span> <span class="o">=</span> <span class="n">var_factory</span><span class="o">.</span><span class="n">add_var</span><span class="p">(</span><span class="n">name</span><span class="o">=</span><span class="s2">&quot;V_trip&quot;</span><span class="p">)</span>
+<span class="n">reset_voltage</span><span class="p">:</span> <span class="n">Var</span> <span class="o">=</span> <span class="n">var_factory</span><span class="o">.</span><span class="n">add_var</span><span class="p">(</span><span class="n">name</span><span class="o">=</span><span class="s2">&quot;V_reset&quot;</span><span class="p">)</span>
 
 <span class="n">block</span><span class="o">.</span><span class="n">mode_dict</span><span class="p">[</span><span class="n">trip_mode</span><span class="p">]</span> <span class="o">=</span> <span class="n">var_factory</span><span class="o">.</span><span class="n">add_const</span><span class="p">(</span><span class="mf">0.0</span><span class="p">)</span>
 <span class="n">block</span><span class="o">.</span><span class="n">parameters</span><span class="p">[</span><span class="n">trip_voltage</span><span class="p">]</span> <span class="o">=</span> <span class="n">var_factory</span><span class="o">.</span><span class="n">add_const</span><span class="p">(</span><span class="mf">0.80</span><span class="p">)</span>
@@ -536,7 +537,7 @@
         <span class="n">boolset</span><span class="o">=</span><span class="n">voltage_magnitude</span> <span class="o">&lt;=</span> <span class="n">trip_voltage</span><span class="p">,</span>
         <span class="n">boolreset</span><span class="o">=</span><span class="n">voltage_magnitude</span> <span class="o">&gt;=</span> <span class="n">reset_voltage</span><span class="p">,</span>
         <span class="n">output</span><span class="o">=</span><span class="n">trip_mode</span><span class="p">,</span>
-        <span class="n">name</span><span class="o">=</span><span class="s2">"undervoltage_trip"</span><span class="p">,</span>
+        <span class="n">name</span><span class="o">=</span><span class="s2">&quot;undervoltage_trip&quot;</span><span class="p">,</span>
     <span class="p">),</span>
 <span class="p">])</span>
 </pre></div>
@@ -575,47 +576,47 @@
 
 <span class="k">def</span><span class="w"> </span><span class="nf">build_lagged_load_rms</span><span class="p">(</span>
     <span class="n">var_factory</span><span class="p">:</span> <span class="n">VarFactory</span><span class="p">,</span>
-    <span class="n">name</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">"Lagged RMS load"</span><span class="p">,</span>
+    <span class="n">name</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">&quot;Lagged RMS load&quot;</span><span class="p">,</span>
 <span class="p">)</span> <span class="o">-&gt;</span> <span class="n">RmsModelTemplate</span><span class="p">:</span>
-<span class="w">    </span><span class="sd">"""Build a constant-Q load with a lagged active-power reference.</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Build a constant-Q load with a lagged active-power reference.</span>
 
 <span class="sd">    :param var_factory: Grid-owned factory used to create symbolic identities.</span>
 <span class="sd">    :param name: Human-readable template and root-block name.</span>
 <span class="sd">    :return: RMS load template ready to attach to a load device.</span>
-<span class="sd">    """</span>
+<span class="sd">    &quot;&quot;&quot;</span>
     <span class="n">template</span><span class="p">:</span> <span class="n">RmsModelTemplate</span> <span class="o">=</span> <span class="n">RmsModelTemplate</span><span class="p">(</span><span class="n">name</span><span class="o">=</span><span class="n">name</span><span class="p">)</span>
     <span class="n">template</span><span class="o">.</span><span class="n">tpe</span> <span class="o">=</span> <span class="n">DeviceType</span><span class="o">.</span><span class="n">LoadDevice</span>
 
     <span class="c1"># The bus supplies voltage, while the load exposes solved active and</span>
     <span class="c1"># reactive power through the root contract.</span>
     <span class="n">voltage_magnitude</span><span class="p">:</span> <span class="n">Var</span> <span class="o">=</span> <span class="n">var_factory</span><span class="o">.</span><span class="n">add_var</span><span class="p">(</span>
-        <span class="n">name</span><span class="o">=</span><span class="s2">"Vm"</span><span class="p">,</span>
+        <span class="n">name</span><span class="o">=</span><span class="s2">&quot;Vm&quot;</span><span class="p">,</span>
         <span class="n">reference</span><span class="o">=</span><span class="n">VarPowerFlowReferenceType</span><span class="o">.</span><span class="n">Vm</span><span class="p">,</span>
     <span class="p">)</span>
     <span class="n">voltage_angle</span><span class="p">:</span> <span class="n">Var</span> <span class="o">=</span> <span class="n">var_factory</span><span class="o">.</span><span class="n">add_var</span><span class="p">(</span>
-        <span class="n">name</span><span class="o">=</span><span class="s2">"Va"</span><span class="p">,</span>
+        <span class="n">name</span><span class="o">=</span><span class="s2">&quot;Va&quot;</span><span class="p">,</span>
         <span class="n">reference</span><span class="o">=</span><span class="n">VarPowerFlowReferenceType</span><span class="o">.</span><span class="n">Va</span><span class="p">,</span>
     <span class="p">)</span>
     <span class="n">active_power</span><span class="p">:</span> <span class="n">Var</span> <span class="o">=</span> <span class="n">var_factory</span><span class="o">.</span><span class="n">add_var</span><span class="p">(</span>
-        <span class="n">name</span><span class="o">=</span><span class="s2">"Pl"</span><span class="p">,</span>
+        <span class="n">name</span><span class="o">=</span><span class="s2">&quot;Pl&quot;</span><span class="p">,</span>
         <span class="n">reference</span><span class="o">=</span><span class="n">VarPowerFlowReferenceType</span><span class="o">.</span><span class="n">P</span><span class="p">,</span>
     <span class="p">)</span>
     <span class="n">reactive_power</span><span class="p">:</span> <span class="n">Var</span> <span class="o">=</span> <span class="n">var_factory</span><span class="o">.</span><span class="n">add_var</span><span class="p">(</span>
-        <span class="n">name</span><span class="o">=</span><span class="s2">"Ql"</span><span class="p">,</span>
+        <span class="n">name</span><span class="o">=</span><span class="s2">&quot;Ql&quot;</span><span class="p">,</span>
         <span class="n">reference</span><span class="o">=</span><span class="n">VarPowerFlowReferenceType</span><span class="o">.</span><span class="n">Q</span><span class="p">,</span>
     <span class="p">)</span>
 
     <span class="c1"># The filtered reference is a physical controller state. The two runtime</span>
     <span class="c1"># references are dynamic parameters because grid events may change them.</span>
-    <span class="n">filtered_active_power</span><span class="p">:</span> <span class="n">Var</span> <span class="o">=</span> <span class="n">var_factory</span><span class="o">.</span><span class="n">add_var</span><span class="p">(</span><span class="n">name</span><span class="o">=</span><span class="s2">"Pl_filtered"</span><span class="p">)</span>
-    <span class="n">active_power_reference</span><span class="p">:</span> <span class="n">Var</span> <span class="o">=</span> <span class="n">var_factory</span><span class="o">.</span><span class="n">add_var</span><span class="p">(</span><span class="n">name</span><span class="o">=</span><span class="s2">"Pl_ref"</span><span class="p">)</span>
-    <span class="n">reactive_power_reference</span><span class="p">:</span> <span class="n">Var</span> <span class="o">=</span> <span class="n">var_factory</span><span class="o">.</span><span class="n">add_var</span><span class="p">(</span><span class="n">name</span><span class="o">=</span><span class="s2">"Ql_ref"</span><span class="p">)</span>
+    <span class="n">filtered_active_power</span><span class="p">:</span> <span class="n">Var</span> <span class="o">=</span> <span class="n">var_factory</span><span class="o">.</span><span class="n">add_var</span><span class="p">(</span><span class="n">name</span><span class="o">=</span><span class="s2">&quot;Pl_filtered&quot;</span><span class="p">)</span>
+    <span class="n">active_power_reference</span><span class="p">:</span> <span class="n">Var</span> <span class="o">=</span> <span class="n">var_factory</span><span class="o">.</span><span class="n">add_var</span><span class="p">(</span><span class="n">name</span><span class="o">=</span><span class="s2">&quot;Pl_ref&quot;</span><span class="p">)</span>
+    <span class="n">reactive_power_reference</span><span class="p">:</span> <span class="n">Var</span> <span class="o">=</span> <span class="n">var_factory</span><span class="o">.</span><span class="n">add_var</span><span class="p">(</span><span class="n">name</span><span class="o">=</span><span class="s2">&quot;Ql_ref&quot;</span><span class="p">)</span>
 
     <span class="c1"># These particular API mappings populate fixed seed parameters. A mapped</span>
     <span class="c1"># event_dict target would instead remain event-capable after initialization.</span>
-    <span class="n">initial_active_power</span><span class="p">:</span> <span class="n">Var</span> <span class="o">=</span> <span class="n">var_factory</span><span class="o">.</span><span class="n">add_var</span><span class="p">(</span><span class="n">name</span><span class="o">=</span><span class="s2">"Pl0_device"</span><span class="p">)</span>
-    <span class="n">initial_reactive_power</span><span class="p">:</span> <span class="n">Var</span> <span class="o">=</span> <span class="n">var_factory</span><span class="o">.</span><span class="n">add_var</span><span class="p">(</span><span class="n">name</span><span class="o">=</span><span class="s2">"Ql0_device"</span><span class="p">)</span>
-    <span class="n">time_constant</span><span class="p">:</span> <span class="n">Var</span> <span class="o">=</span> <span class="n">var_factory</span><span class="o">.</span><span class="n">add_var</span><span class="p">(</span><span class="n">name</span><span class="o">=</span><span class="s2">"T_p"</span><span class="p">)</span>
+    <span class="n">initial_active_power</span><span class="p">:</span> <span class="n">Var</span> <span class="o">=</span> <span class="n">var_factory</span><span class="o">.</span><span class="n">add_var</span><span class="p">(</span><span class="n">name</span><span class="o">=</span><span class="s2">&quot;Pl0_device&quot;</span><span class="p">)</span>
+    <span class="n">initial_reactive_power</span><span class="p">:</span> <span class="n">Var</span> <span class="o">=</span> <span class="n">var_factory</span><span class="o">.</span><span class="n">add_var</span><span class="p">(</span><span class="n">name</span><span class="o">=</span><span class="s2">&quot;Ql0_device&quot;</span><span class="p">)</span>
+    <span class="n">time_constant</span><span class="p">:</span> <span class="n">Var</span> <span class="o">=</span> <span class="n">var_factory</span><span class="o">.</span><span class="n">add_var</span><span class="p">(</span><span class="n">name</span><span class="o">=</span><span class="s2">&quot;T_p&quot;</span><span class="p">)</span>
 
     <span class="c1"># The time constant is required to be positive. A very small regularizer</span>
     <span class="c1"># protects evaluation at an accidental zero without replacing validation.</span>

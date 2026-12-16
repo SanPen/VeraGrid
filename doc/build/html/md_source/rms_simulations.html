@@ -6,16 +6,16 @@
   <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>⏱️ RMS simulations &mdash; VeraGrid 7.0.0 documentation</title>
+  <title>⏱️ RMS simulations &mdash; VeraGrid 7.0.3 documentation</title>
       <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=b86133f3" />
       <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=9edc463e" />
       <link rel="stylesheet" type="text/css" href="../_static/graphviz.css?v=4ae1632d" />
-      <link rel="stylesheet" type="text/css" href="../_static/style.css?v=ba3a54df" />
+      <link rel="stylesheet" type="text/css" href="../_static/style.css?v=551622eb" />
 
   
       <script src="../_static/jquery.js?v=5d32c60e"></script>
       <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
-      <script src="../_static/documentation_options.js?v=efe5be6f"></script>
+      <script src="../_static/documentation_options.js?v=d81d3405"></script>
       <script src="../_static/doctools.js?v=fd6eb6e6"></script>
       <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../_static/js/theme.js"></script>
@@ -35,6 +35,7 @@
           
           <a href="../index.html" class="icon icon-home">
             VeraGrid
+              <img src="../_static/veragrid-logo.svg" class="logo" alt="Logo"/>
           </a>
 <div role="search">
   <form id="rtd-search-form" class="wy-form" action="../search.html" method="get">
@@ -54,6 +55,8 @@
 <li class="toctree-l1"><a class="reference internal" href="device_relationships.html">🌟 Device Relationship Graph</a></li>
 <li class="toctree-l1"><a class="reference internal" href="model_debugging.html">🪲 Model debugging</a></li>
 <li class="toctree-l1"><a class="reference internal" href="file_operations.html">💾 File loading and saving</a></li>
+<li class="toctree-l1"><a class="reference internal" href="import.html">Importing data</a></li>
+<li class="toctree-l1"><a class="reference internal" href="export.html">Exporting data</a></li>
 <li class="toctree-l1"><a class="reference internal" href="topology.html">🌵 Topology</a></li>
 <li class="toctree-l1"><a class="reference internal" href="clustering.html">🎳 Clustering</a></li>
 <li class="toctree-l1"><a class="reference internal" href="grid_reduction.html">👾 Grid Reduction</a></li>
@@ -82,6 +85,7 @@
 <li class="toctree-l2 current"><a class="reference internal" href="dynamic_simulations.html#dynamic-simulation-theory">1. Dynamic simulation theory</a><ul class="current">
 <li class="toctree-l3"><a class="reference internal" href="dynamic_theory.html">Dynamic simulation theory</a></li>
 <li class="toctree-l3 current"><a class="current reference internal" href="#">⏱️ RMS simulations</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#settings">Settings</a></li>
 <li class="toctree-l4"><a class="reference internal" href="#zero-to-hero-guide-rms-simulations">0. Zero-to-Hero Guide: RMS Simulations</a></li>
 <li class="toctree-l4"><a class="reference internal" href="#when-to-use-rms">When to use RMS</a></li>
 <li class="toctree-l4"><a class="reference internal" href="#rms-workflow-gui-settings">RMS workflow &amp; GUI settings</a></li>
@@ -138,7 +142,13 @@
              
   <section class="tex2jax_ignore mathjax_ignore" id="rms-simulations">
 <h1>⏱️ RMS simulations<a class="headerlink" href="#rms-simulations" title="Link to this heading"></a></h1>
+<section id="settings">
+<h2>Settings<a class="headerlink" href="#settings" title="Link to this heading"></a></h2>
+<p>Open <strong>Settings</strong> and select the corresponding page:</p>
+<p><strong>RMS Dynamics</strong></p>
+<p><img alt="RMS Dynamics settings" src="../_images/vg-setting-rms-dynamics.png" /></p>
 <p>Root-mean-square (RMS) simulation is VeraGrid’s phasor-domain workflow for electromechanical and controller time scales. It captures the system response without resolving the instantaneous waveform of every electrical cycle.</p>
+</section>
 <hr class="docutils" />
 <section id="zero-to-hero-guide-rms-simulations">
 <h2>0. Zero-to-Hero Guide: RMS Simulations<a class="headerlink" href="#zero-to-hero-guide-rms-simulations" title="Link to this heading"></a></h2>
@@ -520,8 +530,8 @@
 
 <span class="n">grid</span><span class="p">:</span> <span class="n">vg</span><span class="o">.</span><span class="n">MultiCircuit</span> <span class="o">=</span> <span class="n">vg</span><span class="o">.</span><span class="n">MultiCircuit</span><span class="p">(</span><span class="n">Sbase</span><span class="o">=</span><span class="mf">100.0</span><span class="p">,</span> <span class="n">fbase</span><span class="o">=</span><span class="mf">50.0</span><span class="p">)</span>
 
-<span class="n">bus0</span><span class="p">:</span> <span class="n">Bus</span> <span class="o">=</span> <span class="n">Bus</span><span class="p">(</span><span class="n">name</span><span class="o">=</span><span class="s2">"Bus0"</span><span class="p">,</span> <span class="n">Vnom</span><span class="o">=</span><span class="mf">10.0</span><span class="p">,</span> <span class="n">is_slack</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
-<span class="n">bus1</span><span class="p">:</span> <span class="n">Bus</span> <span class="o">=</span> <span class="n">Bus</span><span class="p">(</span><span class="n">name</span><span class="o">=</span><span class="s2">"Bus1"</span><span class="p">,</span> <span class="n">Vnom</span><span class="o">=</span><span class="mf">10.0</span><span class="p">)</span>
+<span class="n">bus0</span><span class="p">:</span> <span class="n">Bus</span> <span class="o">=</span> <span class="n">Bus</span><span class="p">(</span><span class="n">name</span><span class="o">=</span><span class="s2">&quot;Bus0&quot;</span><span class="p">,</span> <span class="n">Vnom</span><span class="o">=</span><span class="mf">10.0</span><span class="p">,</span> <span class="n">is_slack</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<span class="n">bus1</span><span class="p">:</span> <span class="n">Bus</span> <span class="o">=</span> <span class="n">Bus</span><span class="p">(</span><span class="n">name</span><span class="o">=</span><span class="s2">&quot;Bus1&quot;</span><span class="p">,</span> <span class="n">Vnom</span><span class="o">=</span><span class="mf">10.0</span><span class="p">)</span>
 <span class="n">grid</span><span class="o">.</span><span class="n">add_bus</span><span class="p">(</span><span class="n">bus0</span><span class="p">)</span>
 <span class="n">grid</span><span class="o">.</span><span class="n">add_bus</span><span class="p">(</span><span class="n">bus1</span><span class="p">)</span>
 
@@ -530,7 +540,7 @@
     <span class="n">initialize_bus_rms</span><span class="p">(</span><span class="n">bus</span><span class="o">=</span><span class="n">bus</span><span class="p">,</span> <span class="n">vf</span><span class="o">=</span><span class="n">grid</span><span class="o">.</span><span class="n">var_factory</span><span class="p">)</span>
 
 <span class="n">line</span><span class="p">:</span> <span class="n">vg</span><span class="o">.</span><span class="n">Line</span> <span class="o">=</span> <span class="n">vg</span><span class="o">.</span><span class="n">Line</span><span class="p">(</span>
-    <span class="n">name</span><span class="o">=</span><span class="s2">"Line 0-1"</span><span class="p">,</span>
+    <span class="n">name</span><span class="o">=</span><span class="s2">&quot;Line 0-1&quot;</span><span class="p">,</span>
     <span class="n">bus_from</span><span class="o">=</span><span class="n">bus0</span><span class="p">,</span>
     <span class="n">bus_to</span><span class="o">=</span><span class="n">bus1</span><span class="p">,</span>
     <span class="n">r</span><span class="o">=</span><span class="mf">0.029585</span><span class="p">,</span>
@@ -540,11 +550,11 @@
 <span class="p">)</span>
 <span class="n">grid</span><span class="o">.</span><span class="n">add_line</span><span class="p">(</span><span class="n">line</span><span class="p">)</span>
 
-<span class="n">load</span><span class="p">:</span> <span class="n">Load</span> <span class="o">=</span> <span class="n">Load</span><span class="p">(</span><span class="n">name</span><span class="o">=</span><span class="s2">"Load1"</span><span class="p">,</span> <span class="n">P</span><span class="o">=</span><span class="mf">9.999999</span><span class="p">,</span> <span class="n">Q</span><span class="o">=</span><span class="mf">0.999999</span><span class="p">)</span>
+<span class="n">load</span><span class="p">:</span> <span class="n">Load</span> <span class="o">=</span> <span class="n">Load</span><span class="p">(</span><span class="n">name</span><span class="o">=</span><span class="s2">&quot;Load1&quot;</span><span class="p">,</span> <span class="n">P</span><span class="o">=</span><span class="mf">9.999999</span><span class="p">,</span> <span class="n">Q</span><span class="o">=</span><span class="mf">0.999999</span><span class="p">)</span>
 <span class="n">grid</span><span class="o">.</span><span class="n">add_load</span><span class="p">(</span><span class="n">bus</span><span class="o">=</span><span class="n">bus1</span><span class="p">,</span> <span class="n">api_obj</span><span class="o">=</span><span class="n">load</span><span class="p">)</span>
 
 <span class="n">generator</span><span class="p">:</span> <span class="n">Generator</span> <span class="o">=</span> <span class="n">Generator</span><span class="p">(</span>
-    <span class="n">name</span><span class="o">=</span><span class="s2">"Gen0"</span><span class="p">,</span>
+    <span class="n">name</span><span class="o">=</span><span class="s2">&quot;Gen0&quot;</span><span class="p">,</span>
     <span class="n">P</span><span class="o">=</span><span class="mf">10.0</span><span class="p">,</span>
     <span class="n">vset</span><span class="o">=</span><span class="mf">1.0</span><span class="p">,</span>
     <span class="n">Snom</span><span class="o">=</span><span class="mf">900.0</span><span class="p">,</span>
@@ -562,7 +572,7 @@
 <span class="n">set_rms_model</span><span class="p">(</span><span class="n">device</span><span class="o">=</span><span class="n">line</span><span class="p">,</span> <span class="n">model</span><span class="o">=</span><span class="n">line_model</span><span class="p">,</span> <span class="n">var_factory</span><span class="o">=</span><span class="n">grid</span><span class="o">.</span><span class="n">var_factory</span><span class="p">)</span>
 <span class="n">set_rms_model</span><span class="p">(</span><span class="n">device</span><span class="o">=</span><span class="n">load</span><span class="p">,</span> <span class="n">model</span><span class="o">=</span><span class="n">load_model</span><span class="p">,</span> <span class="n">var_factory</span><span class="o">=</span><span class="n">grid</span><span class="o">.</span><span class="n">var_factory</span><span class="p">)</span>
 
-<span class="n">base_case</span><span class="p">:</span> <span class="n">vg</span><span class="o">.</span><span class="n">RmsEventsGroup</span> <span class="o">=</span> <span class="n">vg</span><span class="o">.</span><span class="n">RmsEventsGroup</span><span class="p">(</span><span class="n">name</span><span class="o">=</span><span class="s2">"Base case"</span><span class="p">)</span>
+<span class="n">base_case</span><span class="p">:</span> <span class="n">vg</span><span class="o">.</span><span class="n">RmsEventsGroup</span> <span class="o">=</span> <span class="n">vg</span><span class="o">.</span><span class="n">RmsEventsGroup</span><span class="p">(</span><span class="n">name</span><span class="o">=</span><span class="s2">&quot;Base case&quot;</span><span class="p">)</span>
 <span class="n">grid</span><span class="o">.</span><span class="n">add_rms_events_group</span><span class="p">(</span><span class="n">base_case</span><span class="p">)</span>
 
 <span class="n">power_flow_options</span><span class="p">:</span> <span class="n">PowerFlowOptions</span> <span class="o">=</span> <span class="n">PowerFlowOptions</span><span class="p">(</span>
@@ -598,9 +608,9 @@
         <span class="nb">print</span><span class="p">(</span><span class="n">results</span><span class="o">.</span><span class="n">well_initialized</span><span class="p">[</span><span class="n">group_index</span><span class="p">])</span>
         <span class="nb">print</span><span class="p">(</span><span class="n">scenario_values</span><span class="o">.</span><span class="n">shape</span><span class="p">)</span>
     <span class="k">else</span><span class="p">:</span>
-        <span class="nb">print</span><span class="p">(</span><span class="s2">"The base-case scenario did not produce results."</span><span class="p">)</span>
+        <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;The base-case scenario did not produce results.&quot;</span><span class="p">)</span>
 <span class="k">else</span><span class="p">:</span>
-    <span class="nb">print</span><span class="p">(</span><span class="s2">"The RMS driver did not create a result object."</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;The RMS driver did not create a result object.&quot;</span><span class="p">)</span>
 </pre></div>
 </div>
 <p>To add disturbances programmatically, create <code class="docutils literal notranslate"><span class="pre">RmsEvent</span></code> objects inside an <code class="docutils literal notranslate"><span class="pre">RmsEventsGroup</span></code> rather than modifying the model’s stored base parameters.</p>

@@ -1,5 +1,14 @@
 # 🌊 Three-phase harmonics
 
+## Settings
+
+Open **Settings** and select the corresponding page:
+
+**Harmonics**
+
+![Harmonics settings](figures/settings/vg-setting-harmonics.png)
+
+
 For a reproducible OpenDSS comparison, see the [harmonic benchmark example](#5-opendss-benchmark-three-phase-load-and-line).
 
 The **Harmonics 3ph** study calculates steady-state voltages and branch currents at selected frequencies using the network's three-phase representation. It first runs a three-phase power flow to establish the fundamental operating point, initializes harmonic current sources from the connected devices' spectra, and solves a separate linear network for each requested order. A previous power-flow result is not required.

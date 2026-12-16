@@ -211,7 +211,7 @@ def get_pgm_shunts(circuit: MultiCircuit, bus_dict, idx0):
     :param circuit: VeraGrid circuit
     :param bus_dict: dictionary of bus id to LFE'sPGM index
     :param idx0: First object index
-    :returns shunts, last object index
+    :returns: shunts, last object index
     """
     devices = circuit.get_shunts()
 

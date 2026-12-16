@@ -6,16 +6,16 @@
   <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>🔌 Functional Mock-up Units (FMUs) &mdash; VeraGrid 7.0.0 documentation</title>
+  <title>🔌 Functional Mock-up Units (FMUs) &mdash; VeraGrid 7.0.3 documentation</title>
       <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=b86133f3" />
       <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=9edc463e" />
       <link rel="stylesheet" type="text/css" href="../_static/graphviz.css?v=4ae1632d" />
-      <link rel="stylesheet" type="text/css" href="../_static/style.css?v=ba3a54df" />
+      <link rel="stylesheet" type="text/css" href="../_static/style.css?v=551622eb" />
 
   
       <script src="../_static/jquery.js?v=5d32c60e"></script>
       <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
-      <script src="../_static/documentation_options.js?v=efe5be6f"></script>
+      <script src="../_static/documentation_options.js?v=d81d3405"></script>
       <script src="../_static/doctools.js?v=fd6eb6e6"></script>
       <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../_static/js/theme.js"></script>
@@ -35,6 +35,7 @@
           
           <a href="../index.html" class="icon icon-home">
             VeraGrid
+              <img src="../_static/veragrid-logo.svg" class="logo" alt="Logo"/>
           </a>
 <div role="search">
   <form id="rtd-search-form" class="wy-form" action="../search.html" method="get">
@@ -234,21 +235,21 @@ VeraGrid’s shared <code class="docutils literal notranslate"><span class="pre"
 <span class="p">)</span>
 
 <span class="c1"># 1. Define a symbolic Block model</span>
-<span class="n">state</span> <span class="o">=</span> <span class="n">Var</span><span class="p">(</span><span class="s2">"x"</span><span class="p">)</span>
-<span class="n">derivative</span> <span class="o">=</span> <span class="n">Var</span><span class="p">(</span><span class="s2">"dx"</span><span class="p">,</span> <span class="n">base_var</span><span class="o">=</span><span class="n">state</span><span class="p">)</span>
+<span class="n">state</span> <span class="o">=</span> <span class="n">Var</span><span class="p">(</span><span class="s2">&quot;x&quot;</span><span class="p">)</span>
+<span class="n">derivative</span> <span class="o">=</span> <span class="n">Var</span><span class="p">(</span><span class="s2">&quot;dx&quot;</span><span class="p">,</span> <span class="n">base_var</span><span class="o">=</span><span class="n">state</span><span class="p">)</span>
 <span class="n">model</span> <span class="o">=</span> <span class="n">Block</span><span class="p">(</span>
     <span class="n">state_vars</span><span class="o">=</span><span class="p">[</span><span class="n">state</span><span class="p">],</span>
     <span class="n">state_eqs</span><span class="o">=</span><span class="p">[</span><span class="n">Const</span><span class="p">(</span><span class="mf">1.0</span><span class="p">)],</span>
     <span class="n">diff_vars</span><span class="o">=</span><span class="p">[</span><span class="n">derivative</span><span class="p">],</span>
     <span class="n">init_values</span><span class="o">=</span><span class="p">{</span><span class="n">state</span><span class="p">:</span> <span class="n">Const</span><span class="p">(</span><span class="mf">0.0</span><span class="p">)},</span>
     <span class="n">out_vars</span><span class="o">=</span><span class="p">[</span><span class="n">state</span><span class="p">],</span>
-    <span class="n">name</span><span class="o">=</span><span class="s2">"FirstOrder"</span><span class="p">,</span>
+    <span class="n">name</span><span class="o">=</span><span class="s2">&quot;FirstOrder&quot;</span><span class="p">,</span>
 <span class="p">)</span>
 
 <span class="c1"># 2. Export as an FMI 2.0 Co-Simulation FMU</span>
 <span class="n">cfg</span> <span class="o">=</span> <span class="n">ExportConfig</span><span class="p">(</span>
-    <span class="n">model_name</span><span class="o">=</span><span class="s2">"FirstOrderCS"</span><span class="p">,</span>
-    <span class="n">output_path</span><span class="o">=</span><span class="n">Path</span><span class="p">(</span><span class="s2">"build/FirstOrderCS.fmu"</span><span class="p">),</span>
+    <span class="n">model_name</span><span class="o">=</span><span class="s2">&quot;FirstOrderCS&quot;</span><span class="p">,</span>
+    <span class="n">output_path</span><span class="o">=</span><span class="n">Path</span><span class="p">(</span><span class="s2">&quot;build/FirstOrderCS.fmu&quot;</span><span class="p">),</span>
     <span class="n">interface_type</span><span class="o">=</span><span class="n">InterfaceType</span><span class="o">.</span><span class="n">CO_SIMULATION</span><span class="p">,</span>
     <span class="n">fmi_version</span><span class="o">=</span><span class="n">FmiVersion</span><span class="o">.</span><span class="n">FMI_2_0</span><span class="p">,</span>
     <span class="n">fixed_step</span><span class="o">=</span><span class="mf">1.0e-3</span><span class="p">,</span>
@@ -257,18 +258,18 @@ VeraGrid’s shared <code class="docutils literal notranslate"><span class="pre"
 
 <span class="c1"># 3. Inspect metadata, validate, and run a standalone FMPy check</span>
 <span class="n">metadata</span> <span class="o">=</span> <span class="n">read_fmu_model_description</span><span class="p">(</span><span class="n">fmu_path</span><span class="p">)</span>
-<span class="nb">print</span><span class="p">(</span><span class="s2">"Variables:"</span><span class="p">,</span> <span class="n">metadata</span><span class="o">.</span><span class="n">get_variable_names</span><span class="p">())</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Variables:&quot;</span><span class="p">,</span> <span class="n">metadata</span><span class="o">.</span><span class="n">get_variable_names</span><span class="p">())</span>
 <span class="n">issues</span> <span class="o">=</span> <span class="n">validate_fmu</span><span class="p">(</span><span class="nb">str</span><span class="p">(</span><span class="n">fmu_path</span><span class="p">))</span>
-<span class="k">assert</span> <span class="ow">not</span> <span class="n">issues</span><span class="p">,</span> <span class="sa">f</span><span class="s2">"FMU validation failed: </span><span class="si">{</span><span class="n">issues</span><span class="si">}</span><span class="s2">"</span>
-<span class="n">sim_res</span> <span class="o">=</span> <span class="n">simulate_fmu</span><span class="p">(</span><span class="nb">str</span><span class="p">(</span><span class="n">fmu_path</span><span class="p">),</span> <span class="n">start_time</span><span class="o">=</span><span class="mf">0.0</span><span class="p">,</span> <span class="n">stop_time</span><span class="o">=</span><span class="mf">0.01</span><span class="p">,</span> <span class="n">step_size</span><span class="o">=</span><span class="mf">1.0e-3</span><span class="p">,</span> <span class="n">output</span><span class="o">=</span><span class="p">(</span><span class="s2">"x"</span><span class="p">,))</span>
+<span class="k">assert</span> <span class="ow">not</span> <span class="n">issues</span><span class="p">,</span> <span class="sa">f</span><span class="s2">&quot;FMU validation failed: </span><span class="si">{</span><span class="n">issues</span><span class="si">}</span><span class="s2">&quot;</span>
+<span class="n">sim_res</span> <span class="o">=</span> <span class="n">simulate_fmu</span><span class="p">(</span><span class="nb">str</span><span class="p">(</span><span class="n">fmu_path</span><span class="p">),</span> <span class="n">start_time</span><span class="o">=</span><span class="mf">0.0</span><span class="p">,</span> <span class="n">stop_time</span><span class="o">=</span><span class="mf">0.01</span><span class="p">,</span> <span class="n">step_size</span><span class="o">=</span><span class="mf">1.0e-3</span><span class="p">,</span> <span class="n">output</span><span class="o">=</span><span class="p">(</span><span class="s2">&quot;x&quot;</span><span class="p">,))</span>
 
 <span class="c1"># 4. Attach the FMU to an existing RMS device in a MultiCircuit (`grid`)</span>
 <span class="n">request</span> <span class="o">=</span> <span class="n">FmuDeviceAttachmentRequest</span><span class="p">(</span>
     <span class="n">fmu_path</span><span class="o">=</span><span class="n">fmu_path</span><span class="p">,</span>
     <span class="n">domain</span><span class="o">=</span><span class="n">FmuDeviceDomain</span><span class="o">.</span><span class="n">RMS</span><span class="p">,</span>
     <span class="n">mode</span><span class="o">=</span><span class="n">FmuInterfaceMode</span><span class="o">.</span><span class="n">CO_SIMULATION</span><span class="p">,</span>
-    <span class="n">input_bindings</span><span class="o">=</span><span class="p">(</span><span class="n">FmuRefBinding</span><span class="p">(</span><span class="n">reference</span><span class="o">=</span><span class="n">VarPowerFlowReferenceType</span><span class="o">.</span><span class="n">Vm</span><span class="p">,</span> <span class="n">fmu_variable_name</span><span class="o">=</span><span class="s2">"u"</span><span class="p">),),</span>
-    <span class="n">output_bindings</span><span class="o">=</span><span class="p">(</span><span class="n">FmuRefBinding</span><span class="p">(</span><span class="n">reference</span><span class="o">=</span><span class="n">VarPowerFlowReferenceType</span><span class="o">.</span><span class="n">P</span><span class="p">,</span> <span class="n">fmu_variable_name</span><span class="o">=</span><span class="s2">"x"</span><span class="p">),),</span>
+    <span class="n">input_bindings</span><span class="o">=</span><span class="p">(</span><span class="n">FmuRefBinding</span><span class="p">(</span><span class="n">reference</span><span class="o">=</span><span class="n">VarPowerFlowReferenceType</span><span class="o">.</span><span class="n">Vm</span><span class="p">,</span> <span class="n">fmu_variable_name</span><span class="o">=</span><span class="s2">&quot;u&quot;</span><span class="p">),),</span>
+    <span class="n">output_bindings</span><span class="o">=</span><span class="p">(</span><span class="n">FmuRefBinding</span><span class="p">(</span><span class="n">reference</span><span class="o">=</span><span class="n">VarPowerFlowReferenceType</span><span class="o">.</span><span class="n">P</span><span class="p">,</span> <span class="n">fmu_variable_name</span><span class="o">=</span><span class="s2">&quot;x&quot;</span><span class="p">),),</span>
     <span class="n">output_defaults</span><span class="o">=</span><span class="p">(</span><span class="n">FmuReferenceValue</span><span class="p">(</span><span class="n">reference</span><span class="o">=</span><span class="n">VarPowerFlowReferenceType</span><span class="o">.</span><span class="n">P</span><span class="p">,</span> <span class="n">value</span><span class="o">=</span><span class="mf">0.0</span><span class="p">),),</span>
 <span class="p">)</span>
 <span class="n">attached_block</span> <span class="o">=</span> <span class="n">attach_fmu_to_device</span><span class="p">(</span><span class="n">device</span><span class="o">=</span><span class="n">device</span><span class="p">,</span> <span class="n">grid</span><span class="o">=</span><span class="n">grid</span><span class="p">,</span> <span class="n">request</span><span class="o">=</span><span class="n">request</span><span class="p">)</span>
@@ -300,20 +301,20 @@ library, and packages the result as a <code class="docutils literal notranslate"
 <span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.enumerations</span><span class="w"> </span><span class="kn">import</span> <span class="n">FmiVersion</span><span class="p">,</span> <span class="n">InterfaceType</span>
 
 
-<span class="n">state</span><span class="p">:</span> <span class="n">Var</span> <span class="o">=</span> <span class="n">Var</span><span class="p">(</span><span class="s2">"x"</span><span class="p">)</span>
-<span class="n">derivative</span><span class="p">:</span> <span class="n">Var</span> <span class="o">=</span> <span class="n">Var</span><span class="p">(</span><span class="s2">"dx"</span><span class="p">,</span> <span class="n">base_var</span><span class="o">=</span><span class="n">state</span><span class="p">)</span>
+<span class="n">state</span><span class="p">:</span> <span class="n">Var</span> <span class="o">=</span> <span class="n">Var</span><span class="p">(</span><span class="s2">&quot;x&quot;</span><span class="p">)</span>
+<span class="n">derivative</span><span class="p">:</span> <span class="n">Var</span> <span class="o">=</span> <span class="n">Var</span><span class="p">(</span><span class="s2">&quot;dx&quot;</span><span class="p">,</span> <span class="n">base_var</span><span class="o">=</span><span class="n">state</span><span class="p">)</span>
 <span class="n">model</span><span class="p">:</span> <span class="n">Block</span> <span class="o">=</span> <span class="n">Block</span><span class="p">(</span>
     <span class="n">state_vars</span><span class="o">=</span><span class="p">[</span><span class="n">state</span><span class="p">],</span>
     <span class="n">state_eqs</span><span class="o">=</span><span class="p">[</span><span class="n">Const</span><span class="p">(</span><span class="mf">1.0</span><span class="p">)],</span>
     <span class="n">diff_vars</span><span class="o">=</span><span class="p">[</span><span class="n">derivative</span><span class="p">],</span>
     <span class="n">init_values</span><span class="o">=</span><span class="p">{</span><span class="n">state</span><span class="p">:</span> <span class="n">Const</span><span class="p">(</span><span class="mf">0.0</span><span class="p">)},</span>
     <span class="n">out_vars</span><span class="o">=</span><span class="p">[</span><span class="n">state</span><span class="p">],</span>
-    <span class="n">name</span><span class="o">=</span><span class="s2">"FirstOrder"</span><span class="p">,</span>
+    <span class="n">name</span><span class="o">=</span><span class="s2">&quot;FirstOrder&quot;</span><span class="p">,</span>
 <span class="p">)</span>
 
 <span class="n">config</span><span class="p">:</span> <span class="n">ExportConfig</span> <span class="o">=</span> <span class="n">ExportConfig</span><span class="p">(</span>
-    <span class="n">model_name</span><span class="o">=</span><span class="s2">"FirstOrderCS"</span><span class="p">,</span>
-    <span class="n">output_path</span><span class="o">=</span><span class="n">Path</span><span class="p">(</span><span class="s2">"build/FirstOrderCS.fmu"</span><span class="p">),</span>
+    <span class="n">model_name</span><span class="o">=</span><span class="s2">&quot;FirstOrderCS&quot;</span><span class="p">,</span>
+    <span class="n">output_path</span><span class="o">=</span><span class="n">Path</span><span class="p">(</span><span class="s2">&quot;build/FirstOrderCS.fmu&quot;</span><span class="p">),</span>
     <span class="n">interface_type</span><span class="o">=</span><span class="n">InterfaceType</span><span class="o">.</span><span class="n">CO_SIMULATION</span><span class="p">,</span>
     <span class="n">fmi_version</span><span class="o">=</span><span class="n">FmiVersion</span><span class="o">.</span><span class="n">FMI_2_0</span><span class="p">,</span>
     <span class="n">fixed_step</span><span class="o">=</span><span class="mf">1.0e-3</span><span class="p">,</span>
@@ -330,8 +331,8 @@ library, and packages the result as a <code class="docutils literal notranslate"
 <p>Model Exchange must be selected explicitly because <code class="docutils literal notranslate"><span class="pre">ExportConfig</span></code> defaults to
 Co-Simulation.</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">config</span><span class="p">:</span> <span class="n">ExportConfig</span> <span class="o">=</span> <span class="n">ExportConfig</span><span class="p">(</span>
-    <span class="n">model_name</span><span class="o">=</span><span class="s2">"FirstOrderME"</span><span class="p">,</span>
-    <span class="n">output_path</span><span class="o">=</span><span class="n">Path</span><span class="p">(</span><span class="s2">"build/FirstOrderME.fmu"</span><span class="p">),</span>
+    <span class="n">model_name</span><span class="o">=</span><span class="s2">&quot;FirstOrderME&quot;</span><span class="p">,</span>
+    <span class="n">output_path</span><span class="o">=</span><span class="n">Path</span><span class="p">(</span><span class="s2">&quot;build/FirstOrderME.fmu&quot;</span><span class="p">),</span>
     <span class="n">interface_type</span><span class="o">=</span><span class="n">InterfaceType</span><span class="o">.</span><span class="n">MODEL_EXCHANGE</span><span class="p">,</span>
     <span class="n">fmi_version</span><span class="o">=</span><span class="n">FmiVersion</span><span class="o">.</span><span class="n">FMI_2_0</span><span class="p">,</span>
 <span class="p">)</span>
@@ -368,7 +369,7 @@ metadata without executing native code.</p>
 <span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.enumerations</span><span class="w"> </span><span class="kn">import</span> <span class="n">FmuInterfaceMode</span>
 
 
-<span class="n">fmu_path</span><span class="p">:</span> <span class="n">Path</span> <span class="o">=</span> <span class="n">Path</span><span class="p">(</span><span class="s2">"build/FirstOrderCS.fmu"</span><span class="p">)</span>
+<span class="n">fmu_path</span><span class="p">:</span> <span class="n">Path</span> <span class="o">=</span> <span class="n">Path</span><span class="p">(</span><span class="s2">&quot;build/FirstOrderCS.fmu&quot;</span><span class="p">)</span>
 <span class="n">metadata</span> <span class="o">=</span> <span class="n">read_fmu_model_description</span><span class="p">(</span><span class="n">fmu_path</span><span class="p">)</span>
 <span class="nb">print</span><span class="p">(</span><span class="n">metadata</span><span class="o">.</span><span class="n">fmi_version</span><span class="p">)</span>
 <span class="nb">print</span><span class="p">(</span><span class="n">metadata</span><span class="o">.</span><span class="n">model_name</span><span class="p">)</span>
@@ -394,18 +395,18 @@ one:</p>
 <span class="kn">from</span><span class="w"> </span><span class="nn">fmpy.validation</span><span class="w"> </span><span class="kn">import</span> <span class="n">validate_fmu</span>
 
 
-<span class="n">validation_issues</span> <span class="o">=</span> <span class="n">validate_fmu</span><span class="p">(</span><span class="s2">"build/FirstOrderCS.fmu"</span><span class="p">)</span>
+<span class="n">validation_issues</span> <span class="o">=</span> <span class="n">validate_fmu</span><span class="p">(</span><span class="s2">&quot;build/FirstOrderCS.fmu&quot;</span><span class="p">)</span>
 <span class="k">if</span> <span class="n">validation_issues</span><span class="p">:</span>
     <span class="k">raise</span> <span class="ne">RuntimeError</span><span class="p">(</span><span class="n">validation_issues</span><span class="p">)</span>
 
 <span class="n">result</span> <span class="o">=</span> <span class="n">simulate_fmu</span><span class="p">(</span>
-    <span class="n">filename</span><span class="o">=</span><span class="s2">"build/FirstOrderCS.fmu"</span><span class="p">,</span>
+    <span class="n">filename</span><span class="o">=</span><span class="s2">&quot;build/FirstOrderCS.fmu&quot;</span><span class="p">,</span>
     <span class="n">start_time</span><span class="o">=</span><span class="mf">0.0</span><span class="p">,</span>
     <span class="n">stop_time</span><span class="o">=</span><span class="mf">0.01</span><span class="p">,</span>
     <span class="n">step_size</span><span class="o">=</span><span class="mf">1.0e-3</span><span class="p">,</span>
-    <span class="n">output</span><span class="o">=</span><span class="p">(</span><span class="s2">"x"</span><span class="p">,),</span>
+    <span class="n">output</span><span class="o">=</span><span class="p">(</span><span class="s2">&quot;x&quot;</span><span class="p">,),</span>
 <span class="p">)</span>
-<span class="nb">print</span><span class="p">(</span><span class="n">result</span><span class="p">[</span><span class="s2">"x"</span><span class="p">])</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">result</span><span class="p">[</span><span class="s2">&quot;x&quot;</span><span class="p">])</span>
 </pre></div>
 </div>
 <p>Use VeraGrid’s execution and device APIs when the FMU participates in an RMS
@@ -428,19 +429,19 @@ the typed <code class="docutils literal notranslate"><span class="pre">FmuRefBin
 
 
 <span class="n">request</span><span class="p">:</span> <span class="n">FmuDeviceAttachmentRequest</span> <span class="o">=</span> <span class="n">FmuDeviceAttachmentRequest</span><span class="p">(</span>
-    <span class="n">fmu_path</span><span class="o">=</span><span class="n">Path</span><span class="p">(</span><span class="s2">"build/FirstOrderCS.fmu"</span><span class="p">),</span>
+    <span class="n">fmu_path</span><span class="o">=</span><span class="n">Path</span><span class="p">(</span><span class="s2">&quot;build/FirstOrderCS.fmu&quot;</span><span class="p">),</span>
     <span class="n">domain</span><span class="o">=</span><span class="n">FmuDeviceDomain</span><span class="o">.</span><span class="n">RMS</span><span class="p">,</span>
     <span class="n">mode</span><span class="o">=</span><span class="n">FmuInterfaceMode</span><span class="o">.</span><span class="n">CO_SIMULATION</span><span class="p">,</span>
     <span class="n">input_bindings</span><span class="o">=</span><span class="p">(</span>
         <span class="n">FmuRefBinding</span><span class="p">(</span>
             <span class="n">reference</span><span class="o">=</span><span class="n">VarPowerFlowReferenceType</span><span class="o">.</span><span class="n">Vm</span><span class="p">,</span>
-            <span class="n">fmu_variable_name</span><span class="o">=</span><span class="s2">"u"</span><span class="p">,</span>
+            <span class="n">fmu_variable_name</span><span class="o">=</span><span class="s2">&quot;u&quot;</span><span class="p">,</span>
         <span class="p">),</span>
     <span class="p">),</span>
     <span class="n">output_bindings</span><span class="o">=</span><span class="p">(</span>
         <span class="n">FmuRefBinding</span><span class="p">(</span>
             <span class="n">reference</span><span class="o">=</span><span class="n">VarPowerFlowReferenceType</span><span class="o">.</span><span class="n">P</span><span class="p">,</span>
-            <span class="n">fmu_variable_name</span><span class="o">=</span><span class="s2">"x"</span><span class="p">,</span>
+            <span class="n">fmu_variable_name</span><span class="o">=</span><span class="s2">&quot;x&quot;</span><span class="p">,</span>
         <span class="p">),</span>
     <span class="p">),</span>
     <span class="n">output_defaults</span><span class="o">=</span><span class="p">(</span>

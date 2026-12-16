@@ -381,7 +381,17 @@ def build_legacy_sections(source_text: str) -> Dict[str, str]:
 
 
 def write_text(path: Path, text: str) -> None:
-    path.write_text(text.rstrip() + "\n", encoding="utf-8")
+    """Update a generated page only when its content changes.
+
+    :param path: Destination file.
+    :param text: Generated page content.
+    :return: None.
+    """
+    content: str = text.rstrip() + "\n"
+    if not path.exists() or path.read_text(encoding="utf-8") != content:
+        path.write_text(content, encoding="utf-8")
+    else:
+        pass
 
 
 def generate_device_docs() -> None:

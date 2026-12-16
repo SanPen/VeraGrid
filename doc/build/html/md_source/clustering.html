@@ -6,16 +6,16 @@
   <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>🎳 Clustering &mdash; VeraGrid 7.0.0 documentation</title>
+  <title>🎳 Clustering &mdash; VeraGrid 7.0.3 documentation</title>
       <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=b86133f3" />
       <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=9edc463e" />
       <link rel="stylesheet" type="text/css" href="../_static/graphviz.css?v=4ae1632d" />
-      <link rel="stylesheet" type="text/css" href="../_static/style.css?v=ba3a54df" />
+      <link rel="stylesheet" type="text/css" href="../_static/style.css?v=551622eb" />
 
   
       <script src="../_static/jquery.js?v=5d32c60e"></script>
       <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
-      <script src="../_static/documentation_options.js?v=efe5be6f"></script>
+      <script src="../_static/documentation_options.js?v=d81d3405"></script>
       <script src="../_static/doctools.js?v=fd6eb6e6"></script>
       <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../_static/js/theme.js"></script>
@@ -35,6 +35,7 @@
           
           <a href="../index.html" class="icon icon-home">
             VeraGrid
+              <img src="../_static/veragrid-logo.svg" class="logo" alt="Logo"/>
           </a>
 <div role="search">
   <form id="rtd-search-form" class="wy-form" action="../search.html" method="get">
@@ -54,8 +55,11 @@
 <li class="toctree-l1"><a class="reference internal" href="device_relationships.html">🌟 Device Relationship Graph</a></li>
 <li class="toctree-l1"><a class="reference internal" href="model_debugging.html">🪲 Model debugging</a></li>
 <li class="toctree-l1"><a class="reference internal" href="file_operations.html">💾 File loading and saving</a></li>
+<li class="toctree-l1"><a class="reference internal" href="import.html">📥 Importing data</a></li>
+<li class="toctree-l1"><a class="reference internal" href="export.html">📤 Exporting data</a></li>
 <li class="toctree-l1"><a class="reference internal" href="topology.html">🌵 Topology</a></li>
 <li class="toctree-l1 current"><a class="current reference internal" href="#">🎳 Clustering</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="#settings">Settings</a></li>
 <li class="toctree-l2"><a class="reference internal" href="#zero-to-hero-guide-clustering">0. Zero-to-Hero Guide: Clustering</a><ul>
 <li class="toctree-l3"><a class="reference internal" href="#conceptual-mathematical-foundations">0.1 Conceptual &amp; Mathematical Foundations</a><ul>
 <li class="toctree-l4"><a class="reference internal" href="#level-1-why-full-year-time-series-simulation-needs-compression">Level 1 — Why Full-Year Time-Series Simulation Needs Compression</a></li>
@@ -137,10 +141,16 @@
              
   <section class="tex2jax_ignore mathjax_ignore" id="clustering">
 <h1>🎳 Clustering<a class="headerlink" href="#clustering" title="Link to this heading"></a></h1>
+<section id="settings">
+<h2>Settings<a class="headerlink" href="#settings" title="Link to this heading"></a></h2>
+<p>Open <strong>Settings</strong> and select the corresponding page:</p>
+<p><strong>Clustering</strong></p>
+<p><img alt="Clustering settings" src="../_images/vg-setting-clustering.png" /></p>
+<p><strong>Node Grouping</strong></p>
+<p><img alt="Node Grouping settings" src="../_images/vg-setting-node-grouping.png" /></p>
 <p>In VeraGrid you can perform a clustering simulation.
 This will create a ClusteringResults object that we can “recycle”
 to run other time series simulations.</p>
-<p><img alt="" src="../_images/settings-ml.png" /></p>
 <p>For instance, if we have a yearly (8760h) profile,
 and we run a 400h cluster, then when running a
 time series power flow with clustering, you will only
@@ -148,6 +158,7 @@ simulate 400 time steps, and then the results will be expanded
 to 8760 time stamps afterward using the clustering information.</p>
 <p>The clustering activation button is next to the clustering
 run button in the simulations buttons ribbon or the simulations menu.</p>
+</section>
 <hr class="docutils" />
 <section id="zero-to-hero-guide-clustering">
 <h2>0. Zero-to-Hero Guide: Clustering<a class="headerlink" href="#zero-to-hero-guide-clustering" title="Link to this heading"></a></h2>
@@ -209,7 +220,7 @@ run button in the simulations buttons ribbon or the simulations menu.</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">VeraGridEngine</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">vg</span>
 
 <span class="c1"># 1. Load a grid with time-series profiles</span>
-<span class="n">grid</span> <span class="o">=</span> <span class="n">vg</span><span class="o">.</span><span class="n">open_file</span><span class="p">(</span><span class="s2">"IEEE39_1W.veragrid"</span><span class="p">)</span>
+<span class="n">grid</span> <span class="o">=</span> <span class="n">vg</span><span class="o">.</span><span class="n">open_file</span><span class="p">(</span><span class="s2">&quot;IEEE39_1W.veragrid&quot;</span><span class="p">)</span>
 
 <span class="c1"># 2. Configure and run clustering analysis</span>
 <span class="n">cl_options</span> <span class="o">=</span> <span class="n">vg</span><span class="o">.</span><span class="n">ClusteringAnalysisOptions</span><span class="p">(</span><span class="n">n_points</span><span class="o">=</span><span class="mi">200</span><span class="p">)</span>
@@ -218,8 +229,8 @@ run button in the simulations buttons ribbon or the simulations menu.</p>
 
 <span class="c1"># Inspect selected representative time indices and probabilities</span>
 <span class="n">cl_res</span> <span class="o">=</span> <span class="n">cl_drv</span><span class="o">.</span><span class="n">results</span>
-<span class="nb">print</span><span class="p">(</span><span class="s2">"Selected steps:"</span><span class="p">,</span> <span class="nb">len</span><span class="p">(</span><span class="n">cl_res</span><span class="o">.</span><span class="n">time_indices</span><span class="p">))</span>
-<span class="nb">print</span><span class="p">(</span><span class="s2">"Sum of probabilities:"</span><span class="p">,</span> <span class="n">cl_res</span><span class="o">.</span><span class="n">sampled_probabilities</span><span class="o">.</span><span class="n">sum</span><span class="p">())</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Selected steps:&quot;</span><span class="p">,</span> <span class="nb">len</span><span class="p">(</span><span class="n">cl_res</span><span class="o">.</span><span class="n">time_indices</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Sum of probabilities:&quot;</span><span class="p">,</span> <span class="n">cl_res</span><span class="o">.</span><span class="n">sampled_probabilities</span><span class="o">.</span><span class="n">sum</span><span class="p">())</span>
 
 <span class="c1"># 3. Run a clustered time-series power flow (auto-expands to full horizon)</span>
 <span class="n">pf_options</span> <span class="o">=</span> <span class="n">vg</span><span class="o">.</span><span class="n">PowerFlowOptions</span><span class="p">()</span>
@@ -231,7 +242,7 @@ run button in the simulations buttons ribbon or the simulations menu.</p>
 <span class="n">pf_ts_driver</span><span class="o">.</span><span class="n">run</span><span class="p">()</span>
 
 <span class="n">pf_res</span><span class="p">:</span> <span class="n">vg</span><span class="o">.</span><span class="n">PowerFlowTimeSeriesResults</span> <span class="o">=</span> <span class="n">pf_ts_driver</span><span class="o">.</span><span class="n">results</span>
-<span class="nb">print</span><span class="p">(</span><span class="s2">"Expanded bus voltage shape:"</span><span class="p">,</span> <span class="n">pf_res</span><span class="o">.</span><span class="n">voltage</span><span class="o">.</span><span class="n">shape</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Expanded bus voltage shape:&quot;</span><span class="p">,</span> <span class="n">pf_res</span><span class="o">.</span><span class="n">voltage</span><span class="o">.</span><span class="n">shape</span><span class="p">)</span>
 </pre></div>
 </div>
 </section>
@@ -301,7 +312,7 @@ conjunction with a time series simulation programmatically.</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">VeraGridEngine</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">vg</span>
 
 <span class="c1"># import some grid with time series</span>
-<span class="n">grid</span> <span class="o">=</span> <span class="n">vg</span><span class="o">.</span><span class="n">open_file</span><span class="p">(</span><span class="s2">"IEEE39_1W.veragrid"</span><span class="p">)</span>
+<span class="n">grid</span> <span class="o">=</span> <span class="n">vg</span><span class="o">.</span><span class="n">open_file</span><span class="p">(</span><span class="s2">&quot;IEEE39_1W.veragrid&quot;</span><span class="p">)</span>
 
 <span class="c1"># run a clustering analysis</span>
 <span class="n">cl_options</span> <span class="o">=</span> <span class="n">vg</span><span class="o">.</span><span class="n">ClusteringAnalysisOptions</span><span class="p">(</span><span class="n">n_points</span><span class="o">=</span><span class="mi">200</span><span class="p">)</span>

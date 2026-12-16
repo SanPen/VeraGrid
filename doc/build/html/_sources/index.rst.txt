@@ -1,8 +1,33 @@
-Welcome to VeraGrid's documentation!
-====================================
+VeraGrid documentation
+======================
 
-.. figure:: img/VeraGrid_banner.png
-    :alt: VeraGrid banner
+Plan, model and analyse power systems with VeraGrid.
+
+.. container:: docs-quicklinks
+
+    .. container:: docs-quicklink
+
+        **Get started**
+
+        Install VeraGrid and prepare your environment.
+
+        :doc:`Installation <md_source/installation>` →
+
+    .. container:: docs-quicklink
+
+        **Explore the interface**
+
+        Find your way around the application.
+
+        :doc:`User interface <md_source/user_interface>` →
+
+    .. container:: docs-quicklink
+
+        **Work with Python**
+
+        Build and run studies from scripts.
+
+        :doc:`Scripting guide <md_source/veragrid_scripting_guide>` →
 
 VeraGrid is a top tier power systems planning and simulation software. As
 such it has all the static analysis studies that you can think of, plus
@@ -10,8 +35,8 @@ linear and non-linear optimization functions. Some of these functions
 are well known, while others you may have never heard of as they are a
 product of cutting-edge research.
 
-.. figure:: md_source/figures/VeraGrid_yt.png
-    :alt: VeraGrid main figure
+.. figure:: md_source/figures/veragrid-world-map.png
+    :alt: VeraGrid displaying a world map of power grids
 
 |OpenSSF Best Practices| |Dependency Graph| |Scorecard Supply-Chain Security| |CodeQL|
 
@@ -66,6 +91,8 @@ Contents
     md_source/device_relationships.md
     md_source/model_debugging.md
     md_source/file_operations.md
+    md_source/import.md
+    md_source/export.md
 
 
     md_source/topology.md

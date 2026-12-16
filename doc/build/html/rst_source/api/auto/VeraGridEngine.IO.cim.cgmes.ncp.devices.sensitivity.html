@@ -6,16 +6,16 @@
   <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>VeraGridEngine.IO.cim.cgmes.ncp.devices.sensitivity package &mdash; VeraGrid 7.0.0 documentation</title>
+  <title>VeraGridEngine.IO.cim.cgmes.ncp.devices.sensitivity package &mdash; VeraGrid 7.0.3 documentation</title>
       <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=b86133f3" />
       <link rel="stylesheet" type="text/css" href="../../../_static/css/theme.css?v=9edc463e" />
       <link rel="stylesheet" type="text/css" href="../../../_static/graphviz.css?v=4ae1632d" />
-      <link rel="stylesheet" type="text/css" href="../../../_static/style.css?v=ba3a54df" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/style.css?v=551622eb" />
 
   
       <script src="../../../_static/jquery.js?v=5d32c60e"></script>
       <script src="../../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
-      <script src="../../../_static/documentation_options.js?v=efe5be6f"></script>
+      <script src="../../../_static/documentation_options.js?v=d81d3405"></script>
       <script src="../../../_static/doctools.js?v=fd6eb6e6"></script>
       <script src="../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../../_static/js/theme.js"></script>
@@ -35,6 +35,7 @@
           
           <a href="../../../index.html" class="icon icon-home">
             VeraGrid
+              <img src="../../../_static/veragrid-logo.svg" class="logo" alt="Logo"/>
           </a>
 <div role="search">
   <form id="rtd-search-form" class="wy-form" action="../../../search.html" method="get">
@@ -59,6 +60,7 @@
 <li class="toctree-l1"><a class="reference internal" href="../../../md_source/grid_reduction.html">👾 Grid Reduction</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../md_source/procedural_grid.html">🕸️ Procedural Grid Expansion</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../md_source/power_flow.html">🔥 Power flow</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/harmonics.html">🌊 Three-phase harmonics</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../md_source/linear_analysis.html">📏 Linear analysis</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../md_source/optimal_power_flow.html">🏁 Optimal power flow</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../md_source/sddp.html">💧🔋 Stochastic Dual Dynamic Programming (SDDP)</a></li>
@@ -101,7 +103,6 @@
 <li class="toctree-l3"><a class="reference internal" href="VeraGridEngine.html#module-VeraGridEngine.basic_structures">VeraGridEngine.basic_structures module</a></li>
 <li class="toctree-l3"><a class="reference internal" href="VeraGridEngine.html#module-VeraGridEngine.data_logger">VeraGridEngine.data_logger module</a></li>
 <li class="toctree-l3"><a class="reference internal" href="VeraGridEngine.html#module-VeraGridEngine.enumerations">VeraGridEngine.enumerations module</a></li>
-<li class="toctree-l3"><a class="reference internal" href="VeraGridEngine.html#veragridengine-setup-module">VeraGridEngine.setup module</a></li>
 <li class="toctree-l3"><a class="reference internal" href="VeraGridEngine.html#module-VeraGridEngine">Module contents</a></li>
 </ul>
 </li>
@@ -167,7 +168,7 @@
 
 <dl class="py attribute">
 <dt class="sig sig-object py" id="VeraGridEngine.IO.cim.cgmes.ncp.devices.sensitivity.controllable_quantity.ControllableQuantity.GridStateAlteration">
-<span class="sig-name descname"><span class="pre">GridStateAlteration</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">object</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><a class="headerlink" href="#VeraGridEngine.IO.cim.cgmes.ncp.devices.sensitivity.controllable_quantity.ControllableQuantity.GridStateAlteration" title="Link to this definition"></a></dt>
+<span class="sig-name descname"><span class="pre">GridStateAlteration</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference internal" href="VeraGridEngine.IO.dgs.devices.other.html#VeraGridEngine.IO.dgs.devices.other.elmfile.ElmFile.object" title="VeraGridEngine.IO.dgs.devices.other.elmfile.ElmFile.object"><span class="pre">object</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><a class="headerlink" href="#VeraGridEngine.IO.cim.cgmes.ncp.devices.sensitivity.controllable_quantity.ControllableQuantity.GridStateAlteration" title="Link to this definition"></a></dt>
 <dd></dd></dl>
 
 <dl class="py attribute">
@@ -177,12 +178,12 @@
 
 <dl class="py attribute">
 <dt class="sig sig-object py" id="VeraGridEngine.IO.cim.cgmes.ncp.devices.sensitivity.controllable_quantity.ControllableQuantity.RemedialAction">
-<span class="sig-name descname"><span class="pre">RemedialAction</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">object</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><a class="headerlink" href="#VeraGridEngine.IO.cim.cgmes.ncp.devices.sensitivity.controllable_quantity.ControllableQuantity.RemedialAction" title="Link to this definition"></a></dt>
+<span class="sig-name descname"><span class="pre">RemedialAction</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference internal" href="VeraGridEngine.IO.dgs.devices.other.html#VeraGridEngine.IO.dgs.devices.other.elmfile.ElmFile.object" title="VeraGridEngine.IO.dgs.devices.other.elmfile.ElmFile.object"><span class="pre">object</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><a class="headerlink" href="#VeraGridEngine.IO.cim.cgmes.ncp.devices.sensitivity.controllable_quantity.ControllableQuantity.RemedialAction" title="Link to this definition"></a></dt>
 <dd></dd></dl>
 
 <dl class="py attribute">
 <dt class="sig sig-object py" id="VeraGridEngine.IO.cim.cgmes.ncp.devices.sensitivity.controllable_quantity.ControllableQuantity.SensitivityFactor">
-<span class="sig-name descname"><span class="pre">SensitivityFactor</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">object</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><a class="headerlink" href="#VeraGridEngine.IO.cim.cgmes.ncp.devices.sensitivity.controllable_quantity.ControllableQuantity.SensitivityFactor" title="Link to this definition"></a></dt>
+<span class="sig-name descname"><span class="pre">SensitivityFactor</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference internal" href="VeraGridEngine.IO.dgs.devices.other.html#VeraGridEngine.IO.dgs.devices.other.elmfile.ElmFile.object" title="VeraGridEngine.IO.dgs.devices.other.elmfile.ElmFile.object"><span class="pre">object</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><a class="headerlink" href="#VeraGridEngine.IO.cim.cgmes.ncp.devices.sensitivity.controllable_quantity.ControllableQuantity.SensitivityFactor" title="Link to this definition"></a></dt>
 <dd></dd></dl>
 
 <dl class="py method">
@@ -227,7 +228,7 @@
 </dl>
 <dl class="py attribute">
 <dt class="sig sig-object py" id="VeraGridEngine.IO.cim.cgmes.ncp.devices.sensitivity.observable_quantity.ObservableQuantity.AssessedElement">
-<span class="sig-name descname"><span class="pre">AssessedElement</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">object</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><a class="headerlink" href="#VeraGridEngine.IO.cim.cgmes.ncp.devices.sensitivity.observable_quantity.ObservableQuantity.AssessedElement" title="Link to this definition"></a></dt>
+<span class="sig-name descname"><span class="pre">AssessedElement</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference internal" href="VeraGridEngine.IO.dgs.devices.other.html#VeraGridEngine.IO.dgs.devices.other.elmfile.ElmFile.object" title="VeraGridEngine.IO.dgs.devices.other.elmfile.ElmFile.object"><span class="pre">object</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><a class="headerlink" href="#VeraGridEngine.IO.cim.cgmes.ncp.devices.sensitivity.observable_quantity.ObservableQuantity.AssessedElement" title="Link to this definition"></a></dt>
 <dd></dd></dl>
 
 <dl class="py attribute">
@@ -237,7 +238,7 @@
 
 <dl class="py attribute">
 <dt class="sig sig-object py" id="VeraGridEngine.IO.cim.cgmes.ncp.devices.sensitivity.observable_quantity.ObservableQuantity.Contingency">
-<span class="sig-name descname"><span class="pre">Contingency</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">object</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><a class="headerlink" href="#VeraGridEngine.IO.cim.cgmes.ncp.devices.sensitivity.observable_quantity.ObservableQuantity.Contingency" title="Link to this definition"></a></dt>
+<span class="sig-name descname"><span class="pre">Contingency</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference internal" href="VeraGridEngine.IO.dgs.devices.other.html#VeraGridEngine.IO.dgs.devices.other.elmfile.ElmFile.object" title="VeraGridEngine.IO.dgs.devices.other.elmfile.ElmFile.object"><span class="pre">object</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><a class="headerlink" href="#VeraGridEngine.IO.cim.cgmes.ncp.devices.sensitivity.observable_quantity.ObservableQuantity.Contingency" title="Link to this definition"></a></dt>
 <dd></dd></dl>
 
 <dl class="py attribute">
@@ -247,7 +248,7 @@
 
 <dl class="py attribute">
 <dt class="sig sig-object py" id="VeraGridEngine.IO.cim.cgmes.ncp.devices.sensitivity.observable_quantity.ObservableQuantity.SensitivityFactor">
-<span class="sig-name descname"><span class="pre">SensitivityFactor</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">object</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><a class="headerlink" href="#VeraGridEngine.IO.cim.cgmes.ncp.devices.sensitivity.observable_quantity.ObservableQuantity.SensitivityFactor" title="Link to this definition"></a></dt>
+<span class="sig-name descname"><span class="pre">SensitivityFactor</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference internal" href="VeraGridEngine.IO.dgs.devices.other.html#VeraGridEngine.IO.dgs.devices.other.elmfile.ElmFile.object" title="VeraGridEngine.IO.dgs.devices.other.elmfile.ElmFile.object"><span class="pre">object</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><a class="headerlink" href="#VeraGridEngine.IO.cim.cgmes.ncp.devices.sensitivity.observable_quantity.ObservableQuantity.SensitivityFactor" title="Link to this definition"></a></dt>
 <dd></dd></dl>
 
 <dl class="py attribute">
@@ -302,7 +303,7 @@
 
 <dl class="py attribute">
 <dt class="sig sig-object py" id="VeraGridEngine.IO.cim.cgmes.ncp.devices.sensitivity.sensitivity_area.SensitivityArea.QuantitativeRemedialActionImpact">
-<span class="sig-name descname"><span class="pre">QuantitativeRemedialActionImpact</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">object</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><a class="headerlink" href="#VeraGridEngine.IO.cim.cgmes.ncp.devices.sensitivity.sensitivity_area.SensitivityArea.QuantitativeRemedialActionImpact" title="Link to this definition"></a></dt>
+<span class="sig-name descname"><span class="pre">QuantitativeRemedialActionImpact</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference internal" href="VeraGridEngine.IO.dgs.devices.other.html#VeraGridEngine.IO.dgs.devices.other.elmfile.ElmFile.object" title="VeraGridEngine.IO.dgs.devices.other.elmfile.ElmFile.object"><span class="pre">object</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><a class="headerlink" href="#VeraGridEngine.IO.cim.cgmes.ncp.devices.sensitivity.sensitivity_area.SensitivityArea.QuantitativeRemedialActionImpact" title="Link to this definition"></a></dt>
 <dd></dd></dl>
 
 <dl class="py method">
@@ -347,7 +348,7 @@
 
 <dl class="py attribute">
 <dt class="sig sig-object py" id="VeraGridEngine.IO.cim.cgmes.ncp.devices.sensitivity.sensitivity_factor.SensitivityFactor.ControllableQuantity">
-<span class="sig-name descname"><span class="pre">ControllableQuantity</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">object</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><a class="headerlink" href="#VeraGridEngine.IO.cim.cgmes.ncp.devices.sensitivity.sensitivity_factor.SensitivityFactor.ControllableQuantity" title="Link to this definition"></a></dt>
+<span class="sig-name descname"><span class="pre">ControllableQuantity</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference internal" href="VeraGridEngine.IO.dgs.devices.other.html#VeraGridEngine.IO.dgs.devices.other.elmfile.ElmFile.object" title="VeraGridEngine.IO.dgs.devices.other.elmfile.ElmFile.object"><span class="pre">object</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><a class="headerlink" href="#VeraGridEngine.IO.cim.cgmes.ncp.devices.sensitivity.sensitivity_factor.SensitivityFactor.ControllableQuantity" title="Link to this definition"></a></dt>
 <dd></dd></dl>
 
 <dl class="py attribute">
@@ -357,12 +358,12 @@
 
 <dl class="py attribute">
 <dt class="sig sig-object py" id="VeraGridEngine.IO.cim.cgmes.ncp.devices.sensitivity.sensitivity_factor.SensitivityFactor.ObservableQuantity">
-<span class="sig-name descname"><span class="pre">ObservableQuantity</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">object</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><a class="headerlink" href="#VeraGridEngine.IO.cim.cgmes.ncp.devices.sensitivity.sensitivity_factor.SensitivityFactor.ObservableQuantity" title="Link to this definition"></a></dt>
+<span class="sig-name descname"><span class="pre">ObservableQuantity</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference internal" href="VeraGridEngine.IO.dgs.devices.other.html#VeraGridEngine.IO.dgs.devices.other.elmfile.ElmFile.object" title="VeraGridEngine.IO.dgs.devices.other.elmfile.ElmFile.object"><span class="pre">object</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><a class="headerlink" href="#VeraGridEngine.IO.cim.cgmes.ncp.devices.sensitivity.sensitivity_factor.SensitivityFactor.ObservableQuantity" title="Link to this definition"></a></dt>
 <dd></dd></dl>
 
 <dl class="py attribute">
 <dt class="sig sig-object py" id="VeraGridEngine.IO.cim.cgmes.ncp.devices.sensitivity.sensitivity_factor.SensitivityFactor.SensitivityMatrix">
-<span class="sig-name descname"><span class="pre">SensitivityMatrix</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">object</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><a class="headerlink" href="#VeraGridEngine.IO.cim.cgmes.ncp.devices.sensitivity.sensitivity_factor.SensitivityFactor.SensitivityMatrix" title="Link to this definition"></a></dt>
+<span class="sig-name descname"><span class="pre">SensitivityMatrix</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference internal" href="VeraGridEngine.IO.dgs.devices.other.html#VeraGridEngine.IO.dgs.devices.other.elmfile.ElmFile.object" title="VeraGridEngine.IO.dgs.devices.other.elmfile.ElmFile.object"><span class="pre">object</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><a class="headerlink" href="#VeraGridEngine.IO.cim.cgmes.ncp.devices.sensitivity.sensitivity_factor.SensitivityFactor.SensitivityMatrix" title="Link to this definition"></a></dt>
 <dd></dd></dl>
 
 <dl class="py method">
@@ -417,7 +418,7 @@
 
 <dl class="py attribute">
 <dt class="sig sig-object py" id="VeraGridEngine.IO.cim.cgmes.ncp.devices.sensitivity.sensitivity_matrix.SensitivityMatrix.SensitivityFactor">
-<span class="sig-name descname"><span class="pre">SensitivityFactor</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">object</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><a class="headerlink" href="#VeraGridEngine.IO.cim.cgmes.ncp.devices.sensitivity.sensitivity_matrix.SensitivityMatrix.SensitivityFactor" title="Link to this definition"></a></dt>
+<span class="sig-name descname"><span class="pre">SensitivityFactor</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference internal" href="VeraGridEngine.IO.dgs.devices.other.html#VeraGridEngine.IO.dgs.devices.other.elmfile.ElmFile.object" title="VeraGridEngine.IO.dgs.devices.other.elmfile.ElmFile.object"><span class="pre">object</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><a class="headerlink" href="#VeraGridEngine.IO.cim.cgmes.ncp.devices.sensitivity.sensitivity_matrix.SensitivityMatrix.SensitivityFactor" title="Link to this definition"></a></dt>
 <dd></dd></dl>
 
 <dl class="py attribute">

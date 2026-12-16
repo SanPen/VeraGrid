@@ -1,0 +1,795 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../../../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VeraGridEngine.Templates.Functions.mathematical_functions.trigonometric_functions package &mdash; VeraGrid 7.0.3 documentation</title>
+      <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/graphviz.css?v=4ae1632d" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/style.css?v=551622eb" />
+
+  
+      <script src="../../../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../../../_static/documentation_options.js?v=d81d3405"></script>
+      <script src="../../../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../../../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../../../genindex.html" />
+    <link rel="search" title="Search" href="../../../search.html" />
+    <link rel="next" title="VeraGridEngine.Templates.Functions.measurements_and_conversions package" href="VeraGridEngine.Templates.Functions.measurements_and_conversions.html" />
+    <link rel="prev" title="VeraGridEngine.Templates.Functions.mathematical_functions.square_root package" href="VeraGridEngine.Templates.Functions.mathematical_functions.square_root.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../../../index.html" class="icon icon-home">
+            VeraGrid
+              <img src="../../../_static/veragrid-logo.svg" class="logo" alt="Logo"/>
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../../../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/installation.html">💽 Installation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/user_interface.html">📊 User interface</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/veragrid_scripting_guide.html">📑 VeraGrid scripting guide</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/grid_analysis.html">🔎 Grid analysis</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/structure.html">🌁 Structure of VeraGrid</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/modelling.html">📐 Grid Modelling</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/device_relationships.html">🌟 Device Relationship Graph</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/model_debugging.html">🪲 Model debugging</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/file_operations.html">💾 File loading and saving</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/topology.html">🌵 Topology</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/clustering.html">🎳 Clustering</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/grid_reduction.html">👾 Grid Reduction</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/procedural_grid.html">🕸️ Procedural Grid Expansion</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/power_flow.html">🔥 Power flow</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/harmonics.html">🌊 Three-phase harmonics</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/linear_analysis.html">📏 Linear analysis</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/optimal_power_flow.html">🏁 Optimal power flow</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/sddp.html">💧🔋 Stochastic Dual Dynamic Programming (SDDP)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/short_circuit.html">⚡ Short-Circuit</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/protection_coordination.html">🛡️ Protection Coordination</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/protection_sequence.html">⚡ Protection Operation Sequences</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/stochastic_power_flow.html">🎲 Stochastic power flow</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/continuation_power_flow.html">➿ Continuation power flow</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/sigma_analysis.html">🌘 Sigma analysis</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/solar_wizard.html">☀️ Solar power wizard</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/contingency_analysis.html">💥 Contingency analysis</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/investment_optimization.html">🏦 Investment optimization</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/cascading.html">🎢 Cascading</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/net_transfer_capacity.html">🚢 Net transfer capacity optimization</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/nodal_hosting_capacity.html">🏭 Nodal hosting capacity</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/reliability.html">🚧 Reliability</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/state_estimation.html">🌀 State estimation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/dynamic_simulations.html">🧲 Dynamic simulations</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/fmu.html">🔌 Functional Mock-up Units (FMUs)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/development.html">💻 Development</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/plugins.html">🧩 Plugins</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/license.html">📜 License</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/data_models.html">Data Models</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="modules.html">VeraGridEngine</a><ul class="current">
+<li class="toctree-l2 current"><a class="reference internal" href="VeraGridEngine.html">VeraGridEngine package</a><ul class="current">
+<li class="toctree-l3 current"><a class="reference internal" href="VeraGridEngine.html#subpackages">Subpackages</a><ul class="current">
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.Compilers.html">VeraGridEngine.Compilers package</a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.DataStructures.html">VeraGridEngine.DataStructures package</a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.Devices.html">VeraGridEngine.Devices package</a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.html">VeraGridEngine.IO package</a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.Simulations.html">VeraGridEngine.Simulations package</a></li>
+<li class="toctree-l4 current"><a class="reference internal" href="VeraGridEngine.Templates.html">VeraGridEngine.Templates package</a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.Topology.html">VeraGridEngine.Topology package</a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.Utils.html">VeraGridEngine.Utils package</a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.data.html">VeraGridEngine.data package</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="VeraGridEngine.html#submodules">Submodules</a></li>
+<li class="toctree-l3"><a class="reference internal" href="VeraGridEngine.html#module-VeraGridEngine.api">VeraGridEngine.api module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="VeraGridEngine.html#module-VeraGridEngine.basic_structures">VeraGridEngine.basic_structures module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="VeraGridEngine.html#module-VeraGridEngine.data_logger">VeraGridEngine.data_logger module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="VeraGridEngine.html#module-VeraGridEngine.enumerations">VeraGridEngine.enumerations module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="VeraGridEngine.html#module-VeraGridEngine">Module contents</a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../../index.html">VeraGrid</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../../../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="modules.html">VeraGridEngine</a></li>
+          <li class="breadcrumb-item"><a href="VeraGridEngine.html">VeraGridEngine package</a></li>
+          <li class="breadcrumb-item"><a href="VeraGridEngine.Templates.html">VeraGridEngine.Templates package</a></li>
+          <li class="breadcrumb-item"><a href="VeraGridEngine.Templates.Functions.html">VeraGridEngine.Templates.Functions package</a></li>
+          <li class="breadcrumb-item"><a href="VeraGridEngine.Templates.Functions.mathematical_functions.html">VeraGridEngine.Templates.Functions.mathematical_functions package</a></li>
+      <li class="breadcrumb-item active">VeraGridEngine.Templates.Functions.mathematical_functions.trigonometric_functions package</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="../../../_sources/rst_source/api/auto/VeraGridEngine.Templates.Functions.mathematical_functions.trigonometric_functions.rst.txt" rel="nofollow"> View page source</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="veragridengine-templates-functions-mathematical-functions-trigonometric-functions-package">
+<h1>VeraGridEngine.Templates.Functions.mathematical_functions.trigonometric_functions package<a class="headerlink" href="#veragridengine-templates-functions-mathematical-functions-trigonometric-functions-package" title="Link to this heading"></a></h1>
+<section id="submodules">
+<h2>Submodules<a class="headerlink" href="#submodules" title="Link to this heading"></a></h2>
+</section>
+<section id="module-VeraGridEngine.Templates.Functions.mathematical_functions.trigonometric_functions.typ_383__acos">
+<span id="veragridengine-templates-functions-mathematical-functions-trigonometric-functions-typ-383-acos-module"></span><h2>VeraGridEngine.Templates.Functions.mathematical_functions.trigonometric_functions.typ_383__acos module<a class="headerlink" href="#module-VeraGridEngine.Templates.Functions.mathematical_functions.trigonometric_functions.typ_383__acos" title="Link to this heading"></a></h2>
+<p>Standalone EMT template for the basic catalog block ‘ACOS’.</p>
+<p>This module is generated from the shipped VeraGrid catalog artifacts and keeps the
+symbolic surface explicit so both humans and tools can inspect it directly.</p>
+<dl class="py function">
+<dt class="sig sig-object py" id="VeraGridEngine.Templates.Functions.mathematical_functions.trigonometric_functions.typ_383__acos.build_typ_383__acos_default_template_name">
+<span class="sig-prename descclassname"><span class="pre">VeraGridEngine.Templates.Functions.mathematical_functions.trigonometric_functions.typ_383__acos.</span></span><span class="sig-name descname"><span class="pre">build_typ_383__acos_default_template_name</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">str</span></span></span><a class="reference internal" href="../../../_modules/VeraGridEngine/Templates/Functions/mathematical_functions/trigonometric_functions/typ_383__acos.html#build_typ_383__acos_default_template_name"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#VeraGridEngine.Templates.Functions.mathematical_functions.trigonometric_functions.typ_383__acos.build_typ_383__acos_default_template_name" title="Link to this definition"></a></dt>
+<dd><p>Return the canonical runtime name for this standalone template.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Default template name.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="VeraGridEngine.Templates.Functions.mathematical_functions.trigonometric_functions.typ_383__acos.build_typ_383__acos_template">
+<span class="sig-prename descclassname"><span class="pre">VeraGridEngine.Templates.Functions.mathematical_functions.trigonometric_functions.typ_383__acos.</span></span><span class="sig-name descname"><span class="pre">build_typ_383__acos_template</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">vf</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="VeraGridEngine.Devices.Dynamic.html#VeraGridEngine.Devices.Dynamic.var_factory.VarFactory" title="VeraGridEngine.Devices.Dynamic.var_factory.VarFactory"><span class="pre">VarFactory</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">name</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="VeraGridEngine.Devices.Dynamic.html#VeraGridEngine.Devices.Dynamic.emt_template.EmtModelTemplate" title="VeraGridEngine.Devices.Dynamic.emt_template.EmtModelTemplate"><span class="pre">EmtModelTemplate</span></a></span></span><a class="reference internal" href="../../../_modules/VeraGridEngine/Templates/Functions/mathematical_functions/trigonometric_functions/typ_383__acos.html#build_typ_383__acos_template"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#VeraGridEngine.Templates.Functions.mathematical_functions.trigonometric_functions.typ_383__acos.build_typ_383__acos_template" title="Link to this definition"></a></dt>
+<dd><p>Materialize the standalone EMT template.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>vf</strong> – Variable factory used to allocate the symbolic surface.</p></li>
+<li><p><strong>name</strong> – Optional explicit runtime template name.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>Materialized EMT template.</p>
+</dd>
+</dl>
+</dd></dl>
+
+</section>
+<section id="module-VeraGridEngine.Templates.Functions.mathematical_functions.trigonometric_functions.typ_384__asin">
+<span id="veragridengine-templates-functions-mathematical-functions-trigonometric-functions-typ-384-asin-module"></span><h2>VeraGridEngine.Templates.Functions.mathematical_functions.trigonometric_functions.typ_384__asin module<a class="headerlink" href="#module-VeraGridEngine.Templates.Functions.mathematical_functions.trigonometric_functions.typ_384__asin" title="Link to this heading"></a></h2>
+<p>Standalone EMT template for the basic catalog block ‘ASIN’.</p>
+<p>This module is generated from the shipped VeraGrid catalog artifacts and keeps the
+symbolic surface explicit so both humans and tools can inspect it directly.</p>
+<dl class="py function">
+<dt class="sig sig-object py" id="VeraGridEngine.Templates.Functions.mathematical_functions.trigonometric_functions.typ_384__asin.build_typ_384__asin_default_template_name">
+<span class="sig-prename descclassname"><span class="pre">VeraGridEngine.Templates.Functions.mathematical_functions.trigonometric_functions.typ_384__asin.</span></span><span class="sig-name descname"><span class="pre">build_typ_384__asin_default_template_name</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">str</span></span></span><a class="reference internal" href="../../../_modules/VeraGridEngine/Templates/Functions/mathematical_functions/trigonometric_functions/typ_384__asin.html#build_typ_384__asin_default_template_name"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#VeraGridEngine.Templates.Functions.mathematical_functions.trigonometric_functions.typ_384__asin.build_typ_384__asin_default_template_name" title="Link to this definition"></a></dt>
+<dd><p>Return the canonical runtime name for this standalone template.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Default template name.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="VeraGridEngine.Templates.Functions.mathematical_functions.trigonometric_functions.typ_384__asin.build_typ_384__asin_template">
+<span class="sig-prename descclassname"><span class="pre">VeraGridEngine.Templates.Functions.mathematical_functions.trigonometric_functions.typ_384__asin.</span></span><span class="sig-name descname"><span class="pre">build_typ_384__asin_template</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">vf</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="VeraGridEngine.Devices.Dynamic.html#VeraGridEngine.Devices.Dynamic.var_factory.VarFactory" title="VeraGridEngine.Devices.Dynamic.var_factory.VarFactory"><span class="pre">VarFactory</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">name</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="VeraGridEngine.Devices.Dynamic.html#VeraGridEngine.Devices.Dynamic.emt_template.EmtModelTemplate" title="VeraGridEngine.Devices.Dynamic.emt_template.EmtModelTemplate"><span class="pre">EmtModelTemplate</span></a></span></span><a class="reference internal" href="../../../_modules/VeraGridEngine/Templates/Functions/mathematical_functions/trigonometric_functions/typ_384__asin.html#build_typ_384__asin_template"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#VeraGridEngine.Templates.Functions.mathematical_functions.trigonometric_functions.typ_384__asin.build_typ_384__asin_template" title="Link to this definition"></a></dt>
+<dd><p>Materialize the standalone EMT template.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>vf</strong> – Variable factory used to allocate the symbolic surface.</p></li>
+<li><p><strong>name</strong> – Optional explicit runtime template name.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>Materialized EMT template.</p>
+</dd>
+</dl>
+</dd></dl>
+
+</section>
+<section id="module-VeraGridEngine.Templates.Functions.mathematical_functions.trigonometric_functions.typ_385__atan">
+<span id="veragridengine-templates-functions-mathematical-functions-trigonometric-functions-typ-385-atan-module"></span><h2>VeraGridEngine.Templates.Functions.mathematical_functions.trigonometric_functions.typ_385__atan module<a class="headerlink" href="#module-VeraGridEngine.Templates.Functions.mathematical_functions.trigonometric_functions.typ_385__atan" title="Link to this heading"></a></h2>
+<p>Standalone EMT template for the basic catalog block ‘ATAN’.</p>
+<p>This module is generated from the shipped VeraGrid catalog artifacts and keeps the
+symbolic surface explicit so both humans and tools can inspect it directly.</p>
+<dl class="py function">
+<dt class="sig sig-object py" id="VeraGridEngine.Templates.Functions.mathematical_functions.trigonometric_functions.typ_385__atan.build_typ_385__atan_default_template_name">
+<span class="sig-prename descclassname"><span class="pre">VeraGridEngine.Templates.Functions.mathematical_functions.trigonometric_functions.typ_385__atan.</span></span><span class="sig-name descname"><span class="pre">build_typ_385__atan_default_template_name</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">str</span></span></span><a class="reference internal" href="../../../_modules/VeraGridEngine/Templates/Functions/mathematical_functions/trigonometric_functions/typ_385__atan.html#build_typ_385__atan_default_template_name"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#VeraGridEngine.Templates.Functions.mathematical_functions.trigonometric_functions.typ_385__atan.build_typ_385__atan_default_template_name" title="Link to this definition"></a></dt>
+<dd><p>Return the canonical runtime name for this standalone template.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Default template name.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="VeraGridEngine.Templates.Functions.mathematical_functions.trigonometric_functions.typ_385__atan.build_typ_385__atan_template">
+<span class="sig-prename descclassname"><span class="pre">VeraGridEngine.Templates.Functions.mathematical_functions.trigonometric_functions.typ_385__atan.</span></span><span class="sig-name descname"><span class="pre">build_typ_385__atan_template</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">vf</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="VeraGridEngine.Devices.Dynamic.html#VeraGridEngine.Devices.Dynamic.var_factory.VarFactory" title="VeraGridEngine.Devices.Dynamic.var_factory.VarFactory"><span class="pre">VarFactory</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">name</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="VeraGridEngine.Devices.Dynamic.html#VeraGridEngine.Devices.Dynamic.emt_template.EmtModelTemplate" title="VeraGridEngine.Devices.Dynamic.emt_template.EmtModelTemplate"><span class="pre">EmtModelTemplate</span></a></span></span><a class="reference internal" href="../../../_modules/VeraGridEngine/Templates/Functions/mathematical_functions/trigonometric_functions/typ_385__atan.html#build_typ_385__atan_template"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#VeraGridEngine.Templates.Functions.mathematical_functions.trigonometric_functions.typ_385__atan.build_typ_385__atan_template" title="Link to this definition"></a></dt>
+<dd><p>Materialize the standalone EMT template.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>vf</strong> – Variable factory used to allocate the symbolic surface.</p></li>
+<li><p><strong>name</strong> – Optional explicit runtime template name.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>Materialized EMT template.</p>
+</dd>
+</dl>
+</dd></dl>
+
+</section>
+<section id="module-VeraGridEngine.Templates.Functions.mathematical_functions.trigonometric_functions.typ_386__atan2">
+<span id="veragridengine-templates-functions-mathematical-functions-trigonometric-functions-typ-386-atan2-module"></span><h2>VeraGridEngine.Templates.Functions.mathematical_functions.trigonometric_functions.typ_386__atan2 module<a class="headerlink" href="#module-VeraGridEngine.Templates.Functions.mathematical_functions.trigonometric_functions.typ_386__atan2" title="Link to this heading"></a></h2>
+<p>Standalone EMT template for the basic catalog block ‘ATAN2’.</p>
+<p>This module is generated from the shipped VeraGrid catalog artifacts and keeps the
+symbolic surface explicit so both humans and tools can inspect it directly.</p>
+<dl class="py function">
+<dt class="sig sig-object py" id="VeraGridEngine.Templates.Functions.mathematical_functions.trigonometric_functions.typ_386__atan2.build_typ_386__atan2_default_template_name">
+<span class="sig-prename descclassname"><span class="pre">VeraGridEngine.Templates.Functions.mathematical_functions.trigonometric_functions.typ_386__atan2.</span></span><span class="sig-name descname"><span class="pre">build_typ_386__atan2_default_template_name</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">str</span></span></span><a class="reference internal" href="../../../_modules/VeraGridEngine/Templates/Functions/mathematical_functions/trigonometric_functions/typ_386__atan2.html#build_typ_386__atan2_default_template_name"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#VeraGridEngine.Templates.Functions.mathematical_functions.trigonometric_functions.typ_386__atan2.build_typ_386__atan2_default_template_name" title="Link to this definition"></a></dt>
+<dd><p>Return the canonical runtime name for this standalone template.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Default template name.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="VeraGridEngine.Templates.Functions.mathematical_functions.trigonometric_functions.typ_386__atan2.build_typ_386__atan2_template">
+<span class="sig-prename descclassname"><span class="pre">VeraGridEngine.Templates.Functions.mathematical_functions.trigonometric_functions.typ_386__atan2.</span></span><span class="sig-name descname"><span class="pre">build_typ_386__atan2_template</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">vf</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="VeraGridEngine.Devices.Dynamic.html#VeraGridEngine.Devices.Dynamic.var_factory.VarFactory" title="VeraGridEngine.Devices.Dynamic.var_factory.VarFactory"><span class="pre">VarFactory</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">name</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="VeraGridEngine.Devices.Dynamic.html#VeraGridEngine.Devices.Dynamic.emt_template.EmtModelTemplate" title="VeraGridEngine.Devices.Dynamic.emt_template.EmtModelTemplate"><span class="pre">EmtModelTemplate</span></a></span></span><a class="reference internal" href="../../../_modules/VeraGridEngine/Templates/Functions/mathematical_functions/trigonometric_functions/typ_386__atan2.html#build_typ_386__atan2_template"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#VeraGridEngine.Templates.Functions.mathematical_functions.trigonometric_functions.typ_386__atan2.build_typ_386__atan2_template" title="Link to this definition"></a></dt>
+<dd><p>Materialize the standalone EMT template.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>vf</strong> – Variable factory used to allocate the symbolic surface.</p></li>
+<li><p><strong>name</strong> – Optional explicit runtime template name.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>Materialized EMT template.</p>
+</dd>
+</dl>
+</dd></dl>
+
+</section>
+<section id="module-VeraGridEngine.Templates.Functions.mathematical_functions.trigonometric_functions.typ_387__atan2d">
+<span id="veragridengine-templates-functions-mathematical-functions-trigonometric-functions-typ-387-atan2d-module"></span><h2>VeraGridEngine.Templates.Functions.mathematical_functions.trigonometric_functions.typ_387__atan2d module<a class="headerlink" href="#module-VeraGridEngine.Templates.Functions.mathematical_functions.trigonometric_functions.typ_387__atan2d" title="Link to this heading"></a></h2>
+<p>Standalone EMT template for the basic catalog block ‘ATAN2D’.</p>
+<p>This module is generated from the shipped VeraGrid catalog artifacts and keeps the
+symbolic surface explicit so both humans and tools can inspect it directly.</p>
+<dl class="py function">
+<dt class="sig sig-object py" id="VeraGridEngine.Templates.Functions.mathematical_functions.trigonometric_functions.typ_387__atan2d.build_typ_387__atan2d_default_template_name">
+<span class="sig-prename descclassname"><span class="pre">VeraGridEngine.Templates.Functions.mathematical_functions.trigonometric_functions.typ_387__atan2d.</span></span><span class="sig-name descname"><span class="pre">build_typ_387__atan2d_default_template_name</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">str</span></span></span><a class="reference internal" href="../../../_modules/VeraGridEngine/Templates/Functions/mathematical_functions/trigonometric_functions/typ_387__atan2d.html#build_typ_387__atan2d_default_template_name"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#VeraGridEngine.Templates.Functions.mathematical_functions.trigonometric_functions.typ_387__atan2d.build_typ_387__atan2d_default_template_name" title="Link to this definition"></a></dt>
+<dd><p>Return the canonical runtime name for this standalone template.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Default template name.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="VeraGridEngine.Templates.Functions.mathematical_functions.trigonometric_functions.typ_387__atan2d.build_typ_387__atan2d_template">
+<span class="sig-prename descclassname"><span class="pre">VeraGridEngine.Templates.Functions.mathematical_functions.trigonometric_functions.typ_387__atan2d.</span></span><span class="sig-name descname"><span class="pre">build_typ_387__atan2d_template</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">vf</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="VeraGridEngine.Devices.Dynamic.html#VeraGridEngine.Devices.Dynamic.var_factory.VarFactory" title="VeraGridEngine.Devices.Dynamic.var_factory.VarFactory"><span class="pre">VarFactory</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">name</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="VeraGridEngine.Devices.Dynamic.html#VeraGridEngine.Devices.Dynamic.emt_template.EmtModelTemplate" title="VeraGridEngine.Devices.Dynamic.emt_template.EmtModelTemplate"><span class="pre">EmtModelTemplate</span></a></span></span><a class="reference internal" href="../../../_modules/VeraGridEngine/Templates/Functions/mathematical_functions/trigonometric_functions/typ_387__atan2d.html#build_typ_387__atan2d_template"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#VeraGridEngine.Templates.Functions.mathematical_functions.trigonometric_functions.typ_387__atan2d.build_typ_387__atan2d_template" title="Link to this definition"></a></dt>
+<dd><p>Materialize the standalone EMT template.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>vf</strong> – Variable factory used to allocate the symbolic surface.</p></li>
+<li><p><strong>name</strong> – Optional explicit runtime template name.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>Materialized EMT template.</p>
+</dd>
+</dl>
+</dd></dl>
+
+</section>
+<section id="module-VeraGridEngine.Templates.Functions.mathematical_functions.trigonometric_functions.typ_388__atand">
+<span id="veragridengine-templates-functions-mathematical-functions-trigonometric-functions-typ-388-atand-module"></span><h2>VeraGridEngine.Templates.Functions.mathematical_functions.trigonometric_functions.typ_388__atand module<a class="headerlink" href="#module-VeraGridEngine.Templates.Functions.mathematical_functions.trigonometric_functions.typ_388__atand" title="Link to this heading"></a></h2>
+<p>Standalone EMT template for the basic catalog block ‘ATAND’.</p>
+<p>This module is generated from the shipped VeraGrid catalog artifacts and keeps the
+symbolic surface explicit so both humans and tools can inspect it directly.</p>
+<dl class="py function">
+<dt class="sig sig-object py" id="VeraGridEngine.Templates.Functions.mathematical_functions.trigonometric_functions.typ_388__atand.build_typ_388__atand_default_template_name">
+<span class="sig-prename descclassname"><span class="pre">VeraGridEngine.Templates.Functions.mathematical_functions.trigonometric_functions.typ_388__atand.</span></span><span class="sig-name descname"><span class="pre">build_typ_388__atand_default_template_name</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">str</span></span></span><a class="reference internal" href="../../../_modules/VeraGridEngine/Templates/Functions/mathematical_functions/trigonometric_functions/typ_388__atand.html#build_typ_388__atand_default_template_name"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#VeraGridEngine.Templates.Functions.mathematical_functions.trigonometric_functions.typ_388__atand.build_typ_388__atand_default_template_name" title="Link to this definition"></a></dt>
+<dd><p>Return the canonical runtime name for this standalone template.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Default template name.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="VeraGridEngine.Templates.Functions.mathematical_functions.trigonometric_functions.typ_388__atand.build_typ_388__atand_template">
+<span class="sig-prename descclassname"><span class="pre">VeraGridEngine.Templates.Functions.mathematical_functions.trigonometric_functions.typ_388__atand.</span></span><span class="sig-name descname"><span class="pre">build_typ_388__atand_template</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">vf</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="VeraGridEngine.Devices.Dynamic.html#VeraGridEngine.Devices.Dynamic.var_factory.VarFactory" title="VeraGridEngine.Devices.Dynamic.var_factory.VarFactory"><span class="pre">VarFactory</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">name</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="VeraGridEngine.Devices.Dynamic.html#VeraGridEngine.Devices.Dynamic.emt_template.EmtModelTemplate" title="VeraGridEngine.Devices.Dynamic.emt_template.EmtModelTemplate"><span class="pre">EmtModelTemplate</span></a></span></span><a class="reference internal" href="../../../_modules/VeraGridEngine/Templates/Functions/mathematical_functions/trigonometric_functions/typ_388__atand.html#build_typ_388__atand_template"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#VeraGridEngine.Templates.Functions.mathematical_functions.trigonometric_functions.typ_388__atand.build_typ_388__atand_template" title="Link to this definition"></a></dt>
+<dd><p>Materialize the standalone EMT template.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>vf</strong> – Variable factory used to allocate the symbolic surface.</p></li>
+<li><p><strong>name</strong> – Optional explicit runtime template name.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>Materialized EMT template.</p>
+</dd>
+</dl>
+</dd></dl>
+
+</section>
+<section id="module-VeraGridEngine.Templates.Functions.mathematical_functions.trigonometric_functions.typ_389__cos">
+<span id="veragridengine-templates-functions-mathematical-functions-trigonometric-functions-typ-389-cos-module"></span><h2>VeraGridEngine.Templates.Functions.mathematical_functions.trigonometric_functions.typ_389__cos module<a class="headerlink" href="#module-VeraGridEngine.Templates.Functions.mathematical_functions.trigonometric_functions.typ_389__cos" title="Link to this heading"></a></h2>
+<p>Standalone EMT template for the basic catalog block ‘COS’.</p>
+<p>This module is generated from the shipped VeraGrid catalog artifacts and keeps the
+symbolic surface explicit so both humans and tools can inspect it directly.</p>
+<dl class="py function">
+<dt class="sig sig-object py" id="VeraGridEngine.Templates.Functions.mathematical_functions.trigonometric_functions.typ_389__cos.build_typ_389__cos_default_template_name">
+<span class="sig-prename descclassname"><span class="pre">VeraGridEngine.Templates.Functions.mathematical_functions.trigonometric_functions.typ_389__cos.</span></span><span class="sig-name descname"><span class="pre">build_typ_389__cos_default_template_name</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">str</span></span></span><a class="reference internal" href="../../../_modules/VeraGridEngine/Templates/Functions/mathematical_functions/trigonometric_functions/typ_389__cos.html#build_typ_389__cos_default_template_name"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#VeraGridEngine.Templates.Functions.mathematical_functions.trigonometric_functions.typ_389__cos.build_typ_389__cos_default_template_name" title="Link to this definition"></a></dt>
+<dd><p>Return the canonical runtime name for this standalone template.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Default template name.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="VeraGridEngine.Templates.Functions.mathematical_functions.trigonometric_functions.typ_389__cos.build_typ_389__cos_template">
+<span class="sig-prename descclassname"><span class="pre">VeraGridEngine.Templates.Functions.mathematical_functions.trigonometric_functions.typ_389__cos.</span></span><span class="sig-name descname"><span class="pre">build_typ_389__cos_template</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">vf</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="VeraGridEngine.Devices.Dynamic.html#VeraGridEngine.Devices.Dynamic.var_factory.VarFactory" title="VeraGridEngine.Devices.Dynamic.var_factory.VarFactory"><span class="pre">VarFactory</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">name</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="VeraGridEngine.Devices.Dynamic.html#VeraGridEngine.Devices.Dynamic.emt_template.EmtModelTemplate" title="VeraGridEngine.Devices.Dynamic.emt_template.EmtModelTemplate"><span class="pre">EmtModelTemplate</span></a></span></span><a class="reference internal" href="../../../_modules/VeraGridEngine/Templates/Functions/mathematical_functions/trigonometric_functions/typ_389__cos.html#build_typ_389__cos_template"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#VeraGridEngine.Templates.Functions.mathematical_functions.trigonometric_functions.typ_389__cos.build_typ_389__cos_template" title="Link to this definition"></a></dt>
+<dd><p>Materialize the standalone EMT template.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>vf</strong> – Variable factory used to allocate the symbolic surface.</p></li>
+<li><p><strong>name</strong> – Optional explicit runtime template name.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>Materialized EMT template.</p>
+</dd>
+</dl>
+</dd></dl>
+
+</section>
+<section id="module-VeraGridEngine.Templates.Functions.mathematical_functions.trigonometric_functions.typ_390__cosd">
+<span id="veragridengine-templates-functions-mathematical-functions-trigonometric-functions-typ-390-cosd-module"></span><h2>VeraGridEngine.Templates.Functions.mathematical_functions.trigonometric_functions.typ_390__cosd module<a class="headerlink" href="#module-VeraGridEngine.Templates.Functions.mathematical_functions.trigonometric_functions.typ_390__cosd" title="Link to this heading"></a></h2>
+<p>Standalone EMT template for the basic catalog block ‘COSD’.</p>
+<p>This module is generated from the shipped VeraGrid catalog artifacts and keeps the
+symbolic surface explicit so both humans and tools can inspect it directly.</p>
+<dl class="py function">
+<dt class="sig sig-object py" id="VeraGridEngine.Templates.Functions.mathematical_functions.trigonometric_functions.typ_390__cosd.build_typ_390__cosd_default_template_name">
+<span class="sig-prename descclassname"><span class="pre">VeraGridEngine.Templates.Functions.mathematical_functions.trigonometric_functions.typ_390__cosd.</span></span><span class="sig-name descname"><span class="pre">build_typ_390__cosd_default_template_name</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">str</span></span></span><a class="reference internal" href="../../../_modules/VeraGridEngine/Templates/Functions/mathematical_functions/trigonometric_functions/typ_390__cosd.html#build_typ_390__cosd_default_template_name"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#VeraGridEngine.Templates.Functions.mathematical_functions.trigonometric_functions.typ_390__cosd.build_typ_390__cosd_default_template_name" title="Link to this definition"></a></dt>
+<dd><p>Return the canonical runtime name for this standalone template.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Default template name.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="VeraGridEngine.Templates.Functions.mathematical_functions.trigonometric_functions.typ_390__cosd.build_typ_390__cosd_template">
+<span class="sig-prename descclassname"><span class="pre">VeraGridEngine.Templates.Functions.mathematical_functions.trigonometric_functions.typ_390__cosd.</span></span><span class="sig-name descname"><span class="pre">build_typ_390__cosd_template</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">vf</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="VeraGridEngine.Devices.Dynamic.html#VeraGridEngine.Devices.Dynamic.var_factory.VarFactory" title="VeraGridEngine.Devices.Dynamic.var_factory.VarFactory"><span class="pre">VarFactory</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">name</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="VeraGridEngine.Devices.Dynamic.html#VeraGridEngine.Devices.Dynamic.emt_template.EmtModelTemplate" title="VeraGridEngine.Devices.Dynamic.emt_template.EmtModelTemplate"><span class="pre">EmtModelTemplate</span></a></span></span><a class="reference internal" href="../../../_modules/VeraGridEngine/Templates/Functions/mathematical_functions/trigonometric_functions/typ_390__cosd.html#build_typ_390__cosd_template"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#VeraGridEngine.Templates.Functions.mathematical_functions.trigonometric_functions.typ_390__cosd.build_typ_390__cosd_template" title="Link to this definition"></a></dt>
+<dd><p>Materialize the standalone EMT template.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>vf</strong> – Variable factory used to allocate the symbolic surface.</p></li>
+<li><p><strong>name</strong> – Optional explicit runtime template name.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>Materialized EMT template.</p>
+</dd>
+</dl>
+</dd></dl>
+
+</section>
+<section id="module-VeraGridEngine.Templates.Functions.mathematical_functions.trigonometric_functions.typ_391__cosh">
+<span id="veragridengine-templates-functions-mathematical-functions-trigonometric-functions-typ-391-cosh-module"></span><h2>VeraGridEngine.Templates.Functions.mathematical_functions.trigonometric_functions.typ_391__cosh module<a class="headerlink" href="#module-VeraGridEngine.Templates.Functions.mathematical_functions.trigonometric_functions.typ_391__cosh" title="Link to this heading"></a></h2>
+<p>Standalone EMT template for the basic catalog block ‘COSH’.</p>
+<p>This module is generated from the shipped VeraGrid catalog artifacts and keeps the
+symbolic surface explicit so both humans and tools can inspect it directly.</p>
+<dl class="py function">
+<dt class="sig sig-object py" id="VeraGridEngine.Templates.Functions.mathematical_functions.trigonometric_functions.typ_391__cosh.build_typ_391__cosh_default_template_name">
+<span class="sig-prename descclassname"><span class="pre">VeraGridEngine.Templates.Functions.mathematical_functions.trigonometric_functions.typ_391__cosh.</span></span><span class="sig-name descname"><span class="pre">build_typ_391__cosh_default_template_name</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">str</span></span></span><a class="reference internal" href="../../../_modules/VeraGridEngine/Templates/Functions/mathematical_functions/trigonometric_functions/typ_391__cosh.html#build_typ_391__cosh_default_template_name"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#VeraGridEngine.Templates.Functions.mathematical_functions.trigonometric_functions.typ_391__cosh.build_typ_391__cosh_default_template_name" title="Link to this definition"></a></dt>
+<dd><p>Return the canonical runtime name for this standalone template.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Default template name.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="VeraGridEngine.Templates.Functions.mathematical_functions.trigonometric_functions.typ_391__cosh.build_typ_391__cosh_template">
+<span class="sig-prename descclassname"><span class="pre">VeraGridEngine.Templates.Functions.mathematical_functions.trigonometric_functions.typ_391__cosh.</span></span><span class="sig-name descname"><span class="pre">build_typ_391__cosh_template</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">vf</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="VeraGridEngine.Devices.Dynamic.html#VeraGridEngine.Devices.Dynamic.var_factory.VarFactory" title="VeraGridEngine.Devices.Dynamic.var_factory.VarFactory"><span class="pre">VarFactory</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">name</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="VeraGridEngine.Devices.Dynamic.html#VeraGridEngine.Devices.Dynamic.emt_template.EmtModelTemplate" title="VeraGridEngine.Devices.Dynamic.emt_template.EmtModelTemplate"><span class="pre">EmtModelTemplate</span></a></span></span><a class="reference internal" href="../../../_modules/VeraGridEngine/Templates/Functions/mathematical_functions/trigonometric_functions/typ_391__cosh.html#build_typ_391__cosh_template"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#VeraGridEngine.Templates.Functions.mathematical_functions.trigonometric_functions.typ_391__cosh.build_typ_391__cosh_template" title="Link to this definition"></a></dt>
+<dd><p>Materialize the standalone EMT template.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>vf</strong> – Variable factory used to allocate the symbolic surface.</p></li>
+<li><p><strong>name</strong> – Optional explicit runtime template name.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>Materialized EMT template.</p>
+</dd>
+</dl>
+</dd></dl>
+
+</section>
+<section id="module-VeraGridEngine.Templates.Functions.mathematical_functions.trigonometric_functions.typ_392__coshd">
+<span id="veragridengine-templates-functions-mathematical-functions-trigonometric-functions-typ-392-coshd-module"></span><h2>VeraGridEngine.Templates.Functions.mathematical_functions.trigonometric_functions.typ_392__coshd module<a class="headerlink" href="#module-VeraGridEngine.Templates.Functions.mathematical_functions.trigonometric_functions.typ_392__coshd" title="Link to this heading"></a></h2>
+<p>Standalone EMT template for the basic catalog block ‘COSHD’.</p>
+<p>This module is generated from the shipped VeraGrid catalog artifacts and keeps the
+symbolic surface explicit so both humans and tools can inspect it directly.</p>
+<dl class="py function">
+<dt class="sig sig-object py" id="VeraGridEngine.Templates.Functions.mathematical_functions.trigonometric_functions.typ_392__coshd.build_typ_392__coshd_default_template_name">
+<span class="sig-prename descclassname"><span class="pre">VeraGridEngine.Templates.Functions.mathematical_functions.trigonometric_functions.typ_392__coshd.</span></span><span class="sig-name descname"><span class="pre">build_typ_392__coshd_default_template_name</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">str</span></span></span><a class="reference internal" href="../../../_modules/VeraGridEngine/Templates/Functions/mathematical_functions/trigonometric_functions/typ_392__coshd.html#build_typ_392__coshd_default_template_name"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#VeraGridEngine.Templates.Functions.mathematical_functions.trigonometric_functions.typ_392__coshd.build_typ_392__coshd_default_template_name" title="Link to this definition"></a></dt>
+<dd><p>Return the canonical runtime name for this standalone template.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Default template name.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="VeraGridEngine.Templates.Functions.mathematical_functions.trigonometric_functions.typ_392__coshd.build_typ_392__coshd_template">
+<span class="sig-prename descclassname"><span class="pre">VeraGridEngine.Templates.Functions.mathematical_functions.trigonometric_functions.typ_392__coshd.</span></span><span class="sig-name descname"><span class="pre">build_typ_392__coshd_template</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">vf</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="VeraGridEngine.Devices.Dynamic.html#VeraGridEngine.Devices.Dynamic.var_factory.VarFactory" title="VeraGridEngine.Devices.Dynamic.var_factory.VarFactory"><span class="pre">VarFactory</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">name</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="VeraGridEngine.Devices.Dynamic.html#VeraGridEngine.Devices.Dynamic.emt_template.EmtModelTemplate" title="VeraGridEngine.Devices.Dynamic.emt_template.EmtModelTemplate"><span class="pre">EmtModelTemplate</span></a></span></span><a class="reference internal" href="../../../_modules/VeraGridEngine/Templates/Functions/mathematical_functions/trigonometric_functions/typ_392__coshd.html#build_typ_392__coshd_template"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#VeraGridEngine.Templates.Functions.mathematical_functions.trigonometric_functions.typ_392__coshd.build_typ_392__coshd_template" title="Link to this definition"></a></dt>
+<dd><p>Materialize the standalone EMT template.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>vf</strong> – Variable factory used to allocate the symbolic surface.</p></li>
+<li><p><strong>name</strong> – Optional explicit runtime template name.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>Materialized EMT template.</p>
+</dd>
+</dl>
+</dd></dl>
+
+</section>
+<section id="module-VeraGridEngine.Templates.Functions.mathematical_functions.trigonometric_functions.typ_393__sin">
+<span id="veragridengine-templates-functions-mathematical-functions-trigonometric-functions-typ-393-sin-module"></span><h2>VeraGridEngine.Templates.Functions.mathematical_functions.trigonometric_functions.typ_393__sin module<a class="headerlink" href="#module-VeraGridEngine.Templates.Functions.mathematical_functions.trigonometric_functions.typ_393__sin" title="Link to this heading"></a></h2>
+<p>Standalone EMT template for the basic catalog block ‘SIN’.</p>
+<p>This module is generated from the shipped VeraGrid catalog artifacts and keeps the
+symbolic surface explicit so both humans and tools can inspect it directly.</p>
+<dl class="py function">
+<dt class="sig sig-object py" id="VeraGridEngine.Templates.Functions.mathematical_functions.trigonometric_functions.typ_393__sin.build_typ_393__sin_default_template_name">
+<span class="sig-prename descclassname"><span class="pre">VeraGridEngine.Templates.Functions.mathematical_functions.trigonometric_functions.typ_393__sin.</span></span><span class="sig-name descname"><span class="pre">build_typ_393__sin_default_template_name</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">str</span></span></span><a class="reference internal" href="../../../_modules/VeraGridEngine/Templates/Functions/mathematical_functions/trigonometric_functions/typ_393__sin.html#build_typ_393__sin_default_template_name"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#VeraGridEngine.Templates.Functions.mathematical_functions.trigonometric_functions.typ_393__sin.build_typ_393__sin_default_template_name" title="Link to this definition"></a></dt>
+<dd><p>Return the canonical runtime name for this standalone template.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Default template name.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="VeraGridEngine.Templates.Functions.mathematical_functions.trigonometric_functions.typ_393__sin.build_typ_393__sin_template">
+<span class="sig-prename descclassname"><span class="pre">VeraGridEngine.Templates.Functions.mathematical_functions.trigonometric_functions.typ_393__sin.</span></span><span class="sig-name descname"><span class="pre">build_typ_393__sin_template</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">vf</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="VeraGridEngine.Devices.Dynamic.html#VeraGridEngine.Devices.Dynamic.var_factory.VarFactory" title="VeraGridEngine.Devices.Dynamic.var_factory.VarFactory"><span class="pre">VarFactory</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">name</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="VeraGridEngine.Devices.Dynamic.html#VeraGridEngine.Devices.Dynamic.emt_template.EmtModelTemplate" title="VeraGridEngine.Devices.Dynamic.emt_template.EmtModelTemplate"><span class="pre">EmtModelTemplate</span></a></span></span><a class="reference internal" href="../../../_modules/VeraGridEngine/Templates/Functions/mathematical_functions/trigonometric_functions/typ_393__sin.html#build_typ_393__sin_template"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#VeraGridEngine.Templates.Functions.mathematical_functions.trigonometric_functions.typ_393__sin.build_typ_393__sin_template" title="Link to this definition"></a></dt>
+<dd><p>Materialize the standalone EMT template.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>vf</strong> – Variable factory used to allocate the symbolic surface.</p></li>
+<li><p><strong>name</strong> – Optional explicit runtime template name.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>Materialized EMT template.</p>
+</dd>
+</dl>
+</dd></dl>
+
+</section>
+<section id="module-VeraGridEngine.Templates.Functions.mathematical_functions.trigonometric_functions.typ_394__sind">
+<span id="veragridengine-templates-functions-mathematical-functions-trigonometric-functions-typ-394-sind-module"></span><h2>VeraGridEngine.Templates.Functions.mathematical_functions.trigonometric_functions.typ_394__sind module<a class="headerlink" href="#module-VeraGridEngine.Templates.Functions.mathematical_functions.trigonometric_functions.typ_394__sind" title="Link to this heading"></a></h2>
+<p>Standalone EMT template for the basic catalog block ‘SIND’.</p>
+<p>This module is generated from the shipped VeraGrid catalog artifacts and keeps the
+symbolic surface explicit so both humans and tools can inspect it directly.</p>
+<dl class="py function">
+<dt class="sig sig-object py" id="VeraGridEngine.Templates.Functions.mathematical_functions.trigonometric_functions.typ_394__sind.build_typ_394__sind_default_template_name">
+<span class="sig-prename descclassname"><span class="pre">VeraGridEngine.Templates.Functions.mathematical_functions.trigonometric_functions.typ_394__sind.</span></span><span class="sig-name descname"><span class="pre">build_typ_394__sind_default_template_name</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">str</span></span></span><a class="reference internal" href="../../../_modules/VeraGridEngine/Templates/Functions/mathematical_functions/trigonometric_functions/typ_394__sind.html#build_typ_394__sind_default_template_name"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#VeraGridEngine.Templates.Functions.mathematical_functions.trigonometric_functions.typ_394__sind.build_typ_394__sind_default_template_name" title="Link to this definition"></a></dt>
+<dd><p>Return the canonical runtime name for this standalone template.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Default template name.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="VeraGridEngine.Templates.Functions.mathematical_functions.trigonometric_functions.typ_394__sind.build_typ_394__sind_template">
+<span class="sig-prename descclassname"><span class="pre">VeraGridEngine.Templates.Functions.mathematical_functions.trigonometric_functions.typ_394__sind.</span></span><span class="sig-name descname"><span class="pre">build_typ_394__sind_template</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">vf</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="VeraGridEngine.Devices.Dynamic.html#VeraGridEngine.Devices.Dynamic.var_factory.VarFactory" title="VeraGridEngine.Devices.Dynamic.var_factory.VarFactory"><span class="pre">VarFactory</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">name</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="VeraGridEngine.Devices.Dynamic.html#VeraGridEngine.Devices.Dynamic.emt_template.EmtModelTemplate" title="VeraGridEngine.Devices.Dynamic.emt_template.EmtModelTemplate"><span class="pre">EmtModelTemplate</span></a></span></span><a class="reference internal" href="../../../_modules/VeraGridEngine/Templates/Functions/mathematical_functions/trigonometric_functions/typ_394__sind.html#build_typ_394__sind_template"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#VeraGridEngine.Templates.Functions.mathematical_functions.trigonometric_functions.typ_394__sind.build_typ_394__sind_template" title="Link to this definition"></a></dt>
+<dd><p>Materialize the standalone EMT template.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>vf</strong> – Variable factory used to allocate the symbolic surface.</p></li>
+<li><p><strong>name</strong> – Optional explicit runtime template name.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>Materialized EMT template.</p>
+</dd>
+</dl>
+</dd></dl>
+
+</section>
+<section id="module-VeraGridEngine.Templates.Functions.mathematical_functions.trigonometric_functions.typ_395__sinh">
+<span id="veragridengine-templates-functions-mathematical-functions-trigonometric-functions-typ-395-sinh-module"></span><h2>VeraGridEngine.Templates.Functions.mathematical_functions.trigonometric_functions.typ_395__sinh module<a class="headerlink" href="#module-VeraGridEngine.Templates.Functions.mathematical_functions.trigonometric_functions.typ_395__sinh" title="Link to this heading"></a></h2>
+<p>Standalone EMT template for the basic catalog block ‘SINH’.</p>
+<p>This module is generated from the shipped VeraGrid catalog artifacts and keeps the
+symbolic surface explicit so both humans and tools can inspect it directly.</p>
+<dl class="py function">
+<dt class="sig sig-object py" id="VeraGridEngine.Templates.Functions.mathematical_functions.trigonometric_functions.typ_395__sinh.build_typ_395__sinh_default_template_name">
+<span class="sig-prename descclassname"><span class="pre">VeraGridEngine.Templates.Functions.mathematical_functions.trigonometric_functions.typ_395__sinh.</span></span><span class="sig-name descname"><span class="pre">build_typ_395__sinh_default_template_name</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">str</span></span></span><a class="reference internal" href="../../../_modules/VeraGridEngine/Templates/Functions/mathematical_functions/trigonometric_functions/typ_395__sinh.html#build_typ_395__sinh_default_template_name"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#VeraGridEngine.Templates.Functions.mathematical_functions.trigonometric_functions.typ_395__sinh.build_typ_395__sinh_default_template_name" title="Link to this definition"></a></dt>
+<dd><p>Return the canonical runtime name for this standalone template.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Default template name.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="VeraGridEngine.Templates.Functions.mathematical_functions.trigonometric_functions.typ_395__sinh.build_typ_395__sinh_template">
+<span class="sig-prename descclassname"><span class="pre">VeraGridEngine.Templates.Functions.mathematical_functions.trigonometric_functions.typ_395__sinh.</span></span><span class="sig-name descname"><span class="pre">build_typ_395__sinh_template</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">vf</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="VeraGridEngine.Devices.Dynamic.html#VeraGridEngine.Devices.Dynamic.var_factory.VarFactory" title="VeraGridEngine.Devices.Dynamic.var_factory.VarFactory"><span class="pre">VarFactory</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">name</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="VeraGridEngine.Devices.Dynamic.html#VeraGridEngine.Devices.Dynamic.emt_template.EmtModelTemplate" title="VeraGridEngine.Devices.Dynamic.emt_template.EmtModelTemplate"><span class="pre">EmtModelTemplate</span></a></span></span><a class="reference internal" href="../../../_modules/VeraGridEngine/Templates/Functions/mathematical_functions/trigonometric_functions/typ_395__sinh.html#build_typ_395__sinh_template"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#VeraGridEngine.Templates.Functions.mathematical_functions.trigonometric_functions.typ_395__sinh.build_typ_395__sinh_template" title="Link to this definition"></a></dt>
+<dd><p>Materialize the standalone EMT template.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>vf</strong> – Variable factory used to allocate the symbolic surface.</p></li>
+<li><p><strong>name</strong> – Optional explicit runtime template name.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>Materialized EMT template.</p>
+</dd>
+</dl>
+</dd></dl>
+
+</section>
+<section id="module-VeraGridEngine.Templates.Functions.mathematical_functions.trigonometric_functions.typ_396__sinhd">
+<span id="veragridengine-templates-functions-mathematical-functions-trigonometric-functions-typ-396-sinhd-module"></span><h2>VeraGridEngine.Templates.Functions.mathematical_functions.trigonometric_functions.typ_396__sinhd module<a class="headerlink" href="#module-VeraGridEngine.Templates.Functions.mathematical_functions.trigonometric_functions.typ_396__sinhd" title="Link to this heading"></a></h2>
+<p>Standalone EMT template for the basic catalog block ‘SINHD’.</p>
+<p>This module is generated from the shipped VeraGrid catalog artifacts and keeps the
+symbolic surface explicit so both humans and tools can inspect it directly.</p>
+<dl class="py function">
+<dt class="sig sig-object py" id="VeraGridEngine.Templates.Functions.mathematical_functions.trigonometric_functions.typ_396__sinhd.build_typ_396__sinhd_default_template_name">
+<span class="sig-prename descclassname"><span class="pre">VeraGridEngine.Templates.Functions.mathematical_functions.trigonometric_functions.typ_396__sinhd.</span></span><span class="sig-name descname"><span class="pre">build_typ_396__sinhd_default_template_name</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">str</span></span></span><a class="reference internal" href="../../../_modules/VeraGridEngine/Templates/Functions/mathematical_functions/trigonometric_functions/typ_396__sinhd.html#build_typ_396__sinhd_default_template_name"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#VeraGridEngine.Templates.Functions.mathematical_functions.trigonometric_functions.typ_396__sinhd.build_typ_396__sinhd_default_template_name" title="Link to this definition"></a></dt>
+<dd><p>Return the canonical runtime name for this standalone template.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Default template name.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="VeraGridEngine.Templates.Functions.mathematical_functions.trigonometric_functions.typ_396__sinhd.build_typ_396__sinhd_template">
+<span class="sig-prename descclassname"><span class="pre">VeraGridEngine.Templates.Functions.mathematical_functions.trigonometric_functions.typ_396__sinhd.</span></span><span class="sig-name descname"><span class="pre">build_typ_396__sinhd_template</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">vf</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="VeraGridEngine.Devices.Dynamic.html#VeraGridEngine.Devices.Dynamic.var_factory.VarFactory" title="VeraGridEngine.Devices.Dynamic.var_factory.VarFactory"><span class="pre">VarFactory</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">name</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="VeraGridEngine.Devices.Dynamic.html#VeraGridEngine.Devices.Dynamic.emt_template.EmtModelTemplate" title="VeraGridEngine.Devices.Dynamic.emt_template.EmtModelTemplate"><span class="pre">EmtModelTemplate</span></a></span></span><a class="reference internal" href="../../../_modules/VeraGridEngine/Templates/Functions/mathematical_functions/trigonometric_functions/typ_396__sinhd.html#build_typ_396__sinhd_template"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#VeraGridEngine.Templates.Functions.mathematical_functions.trigonometric_functions.typ_396__sinhd.build_typ_396__sinhd_template" title="Link to this definition"></a></dt>
+<dd><p>Materialize the standalone EMT template.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>vf</strong> – Variable factory used to allocate the symbolic surface.</p></li>
+<li><p><strong>name</strong> – Optional explicit runtime template name.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>Materialized EMT template.</p>
+</dd>
+</dl>
+</dd></dl>
+
+</section>
+<section id="module-VeraGridEngine.Templates.Functions.mathematical_functions.trigonometric_functions.typ_397__tan">
+<span id="veragridengine-templates-functions-mathematical-functions-trigonometric-functions-typ-397-tan-module"></span><h2>VeraGridEngine.Templates.Functions.mathematical_functions.trigonometric_functions.typ_397__tan module<a class="headerlink" href="#module-VeraGridEngine.Templates.Functions.mathematical_functions.trigonometric_functions.typ_397__tan" title="Link to this heading"></a></h2>
+<p>Standalone EMT template for the basic catalog block ‘TAN’.</p>
+<p>This module is generated from the shipped VeraGrid catalog artifacts and keeps the
+symbolic surface explicit so both humans and tools can inspect it directly.</p>
+<dl class="py function">
+<dt class="sig sig-object py" id="VeraGridEngine.Templates.Functions.mathematical_functions.trigonometric_functions.typ_397__tan.build_typ_397__tan_default_template_name">
+<span class="sig-prename descclassname"><span class="pre">VeraGridEngine.Templates.Functions.mathematical_functions.trigonometric_functions.typ_397__tan.</span></span><span class="sig-name descname"><span class="pre">build_typ_397__tan_default_template_name</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">str</span></span></span><a class="reference internal" href="../../../_modules/VeraGridEngine/Templates/Functions/mathematical_functions/trigonometric_functions/typ_397__tan.html#build_typ_397__tan_default_template_name"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#VeraGridEngine.Templates.Functions.mathematical_functions.trigonometric_functions.typ_397__tan.build_typ_397__tan_default_template_name" title="Link to this definition"></a></dt>
+<dd><p>Return the canonical runtime name for this standalone template.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Default template name.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="VeraGridEngine.Templates.Functions.mathematical_functions.trigonometric_functions.typ_397__tan.build_typ_397__tan_template">
+<span class="sig-prename descclassname"><span class="pre">VeraGridEngine.Templates.Functions.mathematical_functions.trigonometric_functions.typ_397__tan.</span></span><span class="sig-name descname"><span class="pre">build_typ_397__tan_template</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">vf</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="VeraGridEngine.Devices.Dynamic.html#VeraGridEngine.Devices.Dynamic.var_factory.VarFactory" title="VeraGridEngine.Devices.Dynamic.var_factory.VarFactory"><span class="pre">VarFactory</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">name</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="VeraGridEngine.Devices.Dynamic.html#VeraGridEngine.Devices.Dynamic.emt_template.EmtModelTemplate" title="VeraGridEngine.Devices.Dynamic.emt_template.EmtModelTemplate"><span class="pre">EmtModelTemplate</span></a></span></span><a class="reference internal" href="../../../_modules/VeraGridEngine/Templates/Functions/mathematical_functions/trigonometric_functions/typ_397__tan.html#build_typ_397__tan_template"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#VeraGridEngine.Templates.Functions.mathematical_functions.trigonometric_functions.typ_397__tan.build_typ_397__tan_template" title="Link to this definition"></a></dt>
+<dd><p>Materialize the standalone EMT template.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>vf</strong> – Variable factory used to allocate the symbolic surface.</p></li>
+<li><p><strong>name</strong> – Optional explicit runtime template name.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>Materialized EMT template.</p>
+</dd>
+</dl>
+</dd></dl>
+
+</section>
+<section id="module-VeraGridEngine.Templates.Functions.mathematical_functions.trigonometric_functions.typ_398__tand">
+<span id="veragridengine-templates-functions-mathematical-functions-trigonometric-functions-typ-398-tand-module"></span><h2>VeraGridEngine.Templates.Functions.mathematical_functions.trigonometric_functions.typ_398__tand module<a class="headerlink" href="#module-VeraGridEngine.Templates.Functions.mathematical_functions.trigonometric_functions.typ_398__tand" title="Link to this heading"></a></h2>
+<p>Standalone EMT template for the basic catalog block ‘TAND’.</p>
+<p>This module is generated from the shipped VeraGrid catalog artifacts and keeps the
+symbolic surface explicit so both humans and tools can inspect it directly.</p>
+<dl class="py function">
+<dt class="sig sig-object py" id="VeraGridEngine.Templates.Functions.mathematical_functions.trigonometric_functions.typ_398__tand.build_typ_398__tand_default_template_name">
+<span class="sig-prename descclassname"><span class="pre">VeraGridEngine.Templates.Functions.mathematical_functions.trigonometric_functions.typ_398__tand.</span></span><span class="sig-name descname"><span class="pre">build_typ_398__tand_default_template_name</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">str</span></span></span><a class="reference internal" href="../../../_modules/VeraGridEngine/Templates/Functions/mathematical_functions/trigonometric_functions/typ_398__tand.html#build_typ_398__tand_default_template_name"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#VeraGridEngine.Templates.Functions.mathematical_functions.trigonometric_functions.typ_398__tand.build_typ_398__tand_default_template_name" title="Link to this definition"></a></dt>
+<dd><p>Return the canonical runtime name for this standalone template.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Default template name.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="VeraGridEngine.Templates.Functions.mathematical_functions.trigonometric_functions.typ_398__tand.build_typ_398__tand_template">
+<span class="sig-prename descclassname"><span class="pre">VeraGridEngine.Templates.Functions.mathematical_functions.trigonometric_functions.typ_398__tand.</span></span><span class="sig-name descname"><span class="pre">build_typ_398__tand_template</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">vf</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="VeraGridEngine.Devices.Dynamic.html#VeraGridEngine.Devices.Dynamic.var_factory.VarFactory" title="VeraGridEngine.Devices.Dynamic.var_factory.VarFactory"><span class="pre">VarFactory</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">name</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="VeraGridEngine.Devices.Dynamic.html#VeraGridEngine.Devices.Dynamic.emt_template.EmtModelTemplate" title="VeraGridEngine.Devices.Dynamic.emt_template.EmtModelTemplate"><span class="pre">EmtModelTemplate</span></a></span></span><a class="reference internal" href="../../../_modules/VeraGridEngine/Templates/Functions/mathematical_functions/trigonometric_functions/typ_398__tand.html#build_typ_398__tand_template"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#VeraGridEngine.Templates.Functions.mathematical_functions.trigonometric_functions.typ_398__tand.build_typ_398__tand_template" title="Link to this definition"></a></dt>
+<dd><p>Materialize the standalone EMT template.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>vf</strong> – Variable factory used to allocate the symbolic surface.</p></li>
+<li><p><strong>name</strong> – Optional explicit runtime template name.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>Materialized EMT template.</p>
+</dd>
+</dl>
+</dd></dl>
+
+</section>
+<section id="module-VeraGridEngine.Templates.Functions.mathematical_functions.trigonometric_functions.typ_399__tanh">
+<span id="veragridengine-templates-functions-mathematical-functions-trigonometric-functions-typ-399-tanh-module"></span><h2>VeraGridEngine.Templates.Functions.mathematical_functions.trigonometric_functions.typ_399__tanh module<a class="headerlink" href="#module-VeraGridEngine.Templates.Functions.mathematical_functions.trigonometric_functions.typ_399__tanh" title="Link to this heading"></a></h2>
+<p>Standalone EMT template for the basic catalog block ‘TANH’.</p>
+<p>This module is generated from the shipped VeraGrid catalog artifacts and keeps the
+symbolic surface explicit so both humans and tools can inspect it directly.</p>
+<dl class="py function">
+<dt class="sig sig-object py" id="VeraGridEngine.Templates.Functions.mathematical_functions.trigonometric_functions.typ_399__tanh.build_typ_399__tanh_default_template_name">
+<span class="sig-prename descclassname"><span class="pre">VeraGridEngine.Templates.Functions.mathematical_functions.trigonometric_functions.typ_399__tanh.</span></span><span class="sig-name descname"><span class="pre">build_typ_399__tanh_default_template_name</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">str</span></span></span><a class="reference internal" href="../../../_modules/VeraGridEngine/Templates/Functions/mathematical_functions/trigonometric_functions/typ_399__tanh.html#build_typ_399__tanh_default_template_name"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#VeraGridEngine.Templates.Functions.mathematical_functions.trigonometric_functions.typ_399__tanh.build_typ_399__tanh_default_template_name" title="Link to this definition"></a></dt>
+<dd><p>Return the canonical runtime name for this standalone template.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Default template name.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="VeraGridEngine.Templates.Functions.mathematical_functions.trigonometric_functions.typ_399__tanh.build_typ_399__tanh_template">
+<span class="sig-prename descclassname"><span class="pre">VeraGridEngine.Templates.Functions.mathematical_functions.trigonometric_functions.typ_399__tanh.</span></span><span class="sig-name descname"><span class="pre">build_typ_399__tanh_template</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">vf</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="VeraGridEngine.Devices.Dynamic.html#VeraGridEngine.Devices.Dynamic.var_factory.VarFactory" title="VeraGridEngine.Devices.Dynamic.var_factory.VarFactory"><span class="pre">VarFactory</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">name</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="VeraGridEngine.Devices.Dynamic.html#VeraGridEngine.Devices.Dynamic.emt_template.EmtModelTemplate" title="VeraGridEngine.Devices.Dynamic.emt_template.EmtModelTemplate"><span class="pre">EmtModelTemplate</span></a></span></span><a class="reference internal" href="../../../_modules/VeraGridEngine/Templates/Functions/mathematical_functions/trigonometric_functions/typ_399__tanh.html#build_typ_399__tanh_template"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#VeraGridEngine.Templates.Functions.mathematical_functions.trigonometric_functions.typ_399__tanh.build_typ_399__tanh_template" title="Link to this definition"></a></dt>
+<dd><p>Materialize the standalone EMT template.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>vf</strong> – Variable factory used to allocate the symbolic surface.</p></li>
+<li><p><strong>name</strong> – Optional explicit runtime template name.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>Materialized EMT template.</p>
+</dd>
+</dl>
+</dd></dl>
+
+</section>
+<section id="module-VeraGridEngine.Templates.Functions.mathematical_functions.trigonometric_functions.typ_400__tanhd">
+<span id="veragridengine-templates-functions-mathematical-functions-trigonometric-functions-typ-400-tanhd-module"></span><h2>VeraGridEngine.Templates.Functions.mathematical_functions.trigonometric_functions.typ_400__tanhd module<a class="headerlink" href="#module-VeraGridEngine.Templates.Functions.mathematical_functions.trigonometric_functions.typ_400__tanhd" title="Link to this heading"></a></h2>
+<p>Standalone EMT template for the basic catalog block ‘TANHD’.</p>
+<p>This module is generated from the shipped VeraGrid catalog artifacts and keeps the
+symbolic surface explicit so both humans and tools can inspect it directly.</p>
+<dl class="py function">
+<dt class="sig sig-object py" id="VeraGridEngine.Templates.Functions.mathematical_functions.trigonometric_functions.typ_400__tanhd.build_typ_400__tanhd_default_template_name">
+<span class="sig-prename descclassname"><span class="pre">VeraGridEngine.Templates.Functions.mathematical_functions.trigonometric_functions.typ_400__tanhd.</span></span><span class="sig-name descname"><span class="pre">build_typ_400__tanhd_default_template_name</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">str</span></span></span><a class="reference internal" href="../../../_modules/VeraGridEngine/Templates/Functions/mathematical_functions/trigonometric_functions/typ_400__tanhd.html#build_typ_400__tanhd_default_template_name"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#VeraGridEngine.Templates.Functions.mathematical_functions.trigonometric_functions.typ_400__tanhd.build_typ_400__tanhd_default_template_name" title="Link to this definition"></a></dt>
+<dd><p>Return the canonical runtime name for this standalone template.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Default template name.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="VeraGridEngine.Templates.Functions.mathematical_functions.trigonometric_functions.typ_400__tanhd.build_typ_400__tanhd_template">
+<span class="sig-prename descclassname"><span class="pre">VeraGridEngine.Templates.Functions.mathematical_functions.trigonometric_functions.typ_400__tanhd.</span></span><span class="sig-name descname"><span class="pre">build_typ_400__tanhd_template</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">vf</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="VeraGridEngine.Devices.Dynamic.html#VeraGridEngine.Devices.Dynamic.var_factory.VarFactory" title="VeraGridEngine.Devices.Dynamic.var_factory.VarFactory"><span class="pre">VarFactory</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">name</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="VeraGridEngine.Devices.Dynamic.html#VeraGridEngine.Devices.Dynamic.emt_template.EmtModelTemplate" title="VeraGridEngine.Devices.Dynamic.emt_template.EmtModelTemplate"><span class="pre">EmtModelTemplate</span></a></span></span><a class="reference internal" href="../../../_modules/VeraGridEngine/Templates/Functions/mathematical_functions/trigonometric_functions/typ_400__tanhd.html#build_typ_400__tanhd_template"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#VeraGridEngine.Templates.Functions.mathematical_functions.trigonometric_functions.typ_400__tanhd.build_typ_400__tanhd_template" title="Link to this definition"></a></dt>
+<dd><p>Materialize the standalone EMT template.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>vf</strong> – Variable factory used to allocate the symbolic surface.</p></li>
+<li><p><strong>name</strong> – Optional explicit runtime template name.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>Materialized EMT template.</p>
+</dd>
+</dl>
+</dd></dl>
+
+</section>
+<section id="module-VeraGridEngine.Templates.Functions.mathematical_functions.trigonometric_functions">
+<span id="module-contents"></span><h2>Module contents<a class="headerlink" href="#module-VeraGridEngine.Templates.Functions.mathematical_functions.trigonometric_functions" title="Link to this heading"></a></h2>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="VeraGridEngine.Templates.Functions.mathematical_functions.square_root.html" class="btn btn-neutral float-left" title="VeraGridEngine.Templates.Functions.mathematical_functions.square_root package" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="VeraGridEngine.Templates.Functions.measurements_and_conversions.html" class="btn btn-neutral float-right" title="VeraGridEngine.Templates.Functions.measurements_and_conversions package" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2025, Santiago Peñate Vera et. al..</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

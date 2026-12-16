@@ -32,6 +32,8 @@ from VeraGridEngine.Devices.multi_circuit import MultiCircuit
 from VeraGridEngine.Simulations.driver_template import SimulationDriverTemplate
 from VeraGridEngine.Simulations.PowerFlow.power_flow_results import PowerFlowResults
 from VeraGridEngine.Simulations.SmallSignalStabilityRms.small_signal_options import RmsSmallSignalStabilityOptions
+from VeraGridEngine.Compilers.Gslv.activation import GSLV_AVAILABLE, GSLV_UNAVAILABLE_REASON
+from VeraGridEngine.Compilers.Gslv.Simulations.small_signal_rms import gslv_small_signal_rms
 from VeraGridEngine.Simulations.SmallSignalStabilityRms.small_signal_results import SmallSignalStabilityRmsResults
 from VeraGridEngine.Simulations.SmallSignalStabilityRms.island_filter import exclude_single_node_islands
 from VeraGridEngine.Simulations.SmallSignalStabilityRms.rms_port_analysis import (
@@ -719,6 +721,7 @@ class SmallSignalStabilityRmsDriver(SimulationDriverTemplate):
         'assessment_time',
         'k',
         'rms_options',
+        'pf_results',
         'integration_methods_dict',
     ]
 
@@ -776,20 +779,31 @@ class SmallSignalStabilityRmsDriver(SimulationDriverTemplate):
         else:
             pass
 
-        self.problem = RmsProblemDae(grid=grid,
-                                     options=self.rms_options,
-                                     pf_results=pf_results,
-                                     logger=self.logger)
+        if self.engine == EngineType.GSLV and not GSLV_AVAILABLE:
+            self.engine = EngineType.VeraGrid
+            self.logger.add_warning(f'GSLV unavailable: {GSLV_UNAVAILABLE_REASON}; falling back to VeraGrid')
 
-        self.problem.set_events_group(events_group)
+        if self.engine == EngineType.GSLV:
+            self.pf_results = pf_results
+            self.problem = None
+            self.assessment_time = self.sss_options.ss_assessment_time
+            self.k = self.sss_options.k if self.sss_options.k is not None else 0
+            self.integration_methods_dict: dict[DynamicIntegrationMethod, type] = dict()
+        else:
+            self.problem = RmsProblemDae(grid=grid,
+                                         options=self.rms_options,
+                                         pf_results=pf_results,
+                                         logger=self.logger)
 
-        self.assessment_time = self.sss_options.ss_assessment_time
+            self.problem.set_events_group(events_group)
 
-        n_modes = self.problem.get_states_number() + self.problem.get_diff_var_number()
-        self.k = self.sss_options.k if self.sss_options.k is not None else n_modes
+            self.assessment_time = self.sss_options.ss_assessment_time
 
-        self.integration_methods_dict: dict[DynamicIntegrationMethod, type] = dict()
-        self.integration_methods_dict[DynamicIntegrationMethod.DaeBackEuler] = BackEulerImplicitIntegration
+            n_modes = self.problem.get_states_number() + self.problem.get_diff_var_number()
+            self.k = self.sss_options.k if self.sss_options.k is not None else n_modes
+
+            self.integration_methods_dict: dict[DynamicIntegrationMethod, type] = dict()
+            self.integration_methods_dict[DynamicIntegrationMethod.DaeBackEuler] = BackEulerImplicitIntegration
 
         self.results: SmallSignalStabilityRmsResults = SmallSignalStabilityRmsResults(eigenvalues=np.empty(0),
                                                                                       right_eigenvectors=np.empty((0, 0)),
@@ -808,8 +822,21 @@ class SmallSignalStabilityRmsDriver(SimulationDriverTemplate):
         logs the outcome. It handles and logs any exceptions raised during execution.
         :return:
         """
-        # Run the dynamic simulation
-        self.run_small_signal_stability()
+        if self.engine == EngineType.GSLV:
+            self.tic()
+            self.progress_signal.emit(0)
+            self.results = gslv_small_signal_rms(
+                circuit=self.grid,
+                rms_options=self.rms_options,
+                sss_options=self.sss_options,
+                pf_results=self.pf_results,
+                logger=self.logger,
+            )
+            self.toc()
+            self.progress_signal.emit(100)
+        else:
+            # Run the dynamic simulation
+            self.run_small_signal_stability()
 
     def prepare_device_port(self, device: InjectionParent) -> PortLinearization:
         """

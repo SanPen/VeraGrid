@@ -20,7 +20,8 @@ from VeraGrid.Gui.DynamicModelEditor.Editor.DynamicLibrary.dynamic_editor_librar
 )
 from VeraGridEngine.enumerations import DeviceType, DynamicSimulationMode
 from VeraGridEngine.Devices.multi_circuit import MultiCircuit
-from VeraGridEngine.Templates.harmonic_spectra import get_harmonic_spectrum_templates
+from VeraGridEngine.Templates.Infrastructure.harmonic_spectra import get_harmonic_spectrum_templates
+from VeraGridEngine.Templates.Infrastructure.towers import get_tower_catalogue
 from VeraGrid.templates import (get_transformer_catalogue, get_cables_catalogue,
                                 get_wires_catalogue, get_sequence_lines_catalogue)
 
@@ -203,8 +204,8 @@ class CatalogueElementsSelectionDialogue(QtWidgets.QDialog):
                                                        name=str(obj.name),
                                                        voltage_text=f"{float(obj.HV):.3g}/{float(obj.LV):.3g} kV",
                                                        power_text=f"{float(obj.Sn):.3g} MVA",
-                                                       description_text='',
-                                                       unique_key=f"{obj.name}|{obj.HV}|{obj.LV}|{obj.Sn}"))
+                                                       description_text=f"{obj.frequency:g} Hz",
+                                                       unique_key=f"{obj.name}|{obj.HV}|{obj.LV}|{obj.Sn}|{obj.frequency}"))
         categories['Transformer types'] = transformer_actions
 
         cable_actions: List[CatalogueAction] = list()
@@ -228,6 +229,15 @@ class CatalogueElementsSelectionDialogue(QtWidgets.QDialog):
                                                 description_text='',
                                                 unique_key=str(obj.name)))
         categories['Wire types'] = wire_actions
+
+        tower_actions: List[CatalogueAction] = list()
+        for obj in get_tower_catalogue():
+            tower_actions.append(CatalogueAction(kind=CatalogueActionKind.AddOverheadLineType,
+                                                  args=(obj,), name=obj.name,
+                                                  voltage_text=f"{obj.Vnom:g} kV", power_text='',
+                                                  description_text=f"{obj.frequency:g} Hz",
+                                                  unique_key=f"{obj.name}|{obj.Vnom}|{obj.frequency}"))
+        categories['Overhead line types'] = tower_actions
 
         sequence_actions: List[CatalogueAction] = list()
         for obj in get_sequence_lines_catalogue():
@@ -352,11 +362,13 @@ class CatalogueElementsSelectionDialogue(QtWidgets.QDialog):
         existing_keys: Dict[str, bool] = dict()
 
         for tpe in self._circuit.transformer_types:
-            existing_keys[f"Transformer types|{tpe.name}|{tpe.HV}|{tpe.LV}|{tpe.Sn}"] = True
+            existing_keys[f"Transformer types|{tpe.name}|{tpe.HV}|{tpe.LV}|{tpe.Sn}|{tpe.frequency}"] = True
         for tpe in self._circuit.underground_cable_types:
             existing_keys[f"Underground line types|{tpe.name}|{tpe.Vnom}|{tpe.Imax}"] = True
         for tpe in self._circuit.wire_types:
             existing_keys[f"Wire types|{tpe.name}"] = True
+        for tpe in self._circuit.overhead_line_types:
+            existing_keys[f"Overhead line types|{tpe.name}|{tpe.Vnom}|{tpe.frequency}"] = True
         for tpe in self._circuit.sequence_line_types:
             existing_keys[f"Sequence line types|{tpe.name}|{tpe.Vnom}|{tpe.Imax}"] = True
         for spectrum in self._circuit.harmonic_spectra:

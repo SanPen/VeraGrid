@@ -6,16 +6,16 @@
   <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>🏭 Nodal hosting capacity &mdash; VeraGrid 7.0.0 documentation</title>
+  <title>🏭 Nodal hosting capacity &mdash; VeraGrid 7.0.3 documentation</title>
       <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=b86133f3" />
       <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=9edc463e" />
       <link rel="stylesheet" type="text/css" href="../_static/graphviz.css?v=4ae1632d" />
-      <link rel="stylesheet" type="text/css" href="../_static/style.css?v=ba3a54df" />
+      <link rel="stylesheet" type="text/css" href="../_static/style.css?v=551622eb" />
 
   
       <script src="../_static/jquery.js?v=5d32c60e"></script>
       <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
-      <script src="../_static/documentation_options.js?v=efe5be6f"></script>
+      <script src="../_static/documentation_options.js?v=d81d3405"></script>
       <script src="../_static/doctools.js?v=fd6eb6e6"></script>
       <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../_static/js/theme.js"></script>
@@ -35,6 +35,7 @@
           
           <a href="../index.html" class="icon icon-home">
             VeraGrid
+              <img src="../_static/veragrid-logo.svg" class="logo" alt="Logo"/>
           </a>
 <div role="search">
   <form id="rtd-search-form" class="wy-form" action="../search.html" method="get">
@@ -54,6 +55,8 @@
 <li class="toctree-l1"><a class="reference internal" href="device_relationships.html">🌟 Device Relationship Graph</a></li>
 <li class="toctree-l1"><a class="reference internal" href="model_debugging.html">🪲 Model debugging</a></li>
 <li class="toctree-l1"><a class="reference internal" href="file_operations.html">💾 File loading and saving</a></li>
+<li class="toctree-l1"><a class="reference internal" href="import.html">Importing data</a></li>
+<li class="toctree-l1"><a class="reference internal" href="export.html">Exporting data</a></li>
 <li class="toctree-l1"><a class="reference internal" href="topology.html">🌵 Topology</a></li>
 <li class="toctree-l1"><a class="reference internal" href="clustering.html">🎳 Clustering</a></li>
 <li class="toctree-l1"><a class="reference internal" href="grid_reduction.html">👾 Grid Reduction</a></li>
@@ -75,6 +78,7 @@
 <li class="toctree-l1"><a class="reference internal" href="cascading.html">🎢 Cascading</a></li>
 <li class="toctree-l1"><a class="reference internal" href="net_transfer_capacity.html">🚢 Net transfer capacity optimization</a></li>
 <li class="toctree-l1 current"><a class="current reference internal" href="#">🏭 Nodal hosting capacity</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="#settings">Settings</a></li>
 <li class="toctree-l2"><a class="reference internal" href="#zero-to-hero-guide-nodal-hosting-capacity">0. Zero-to-Hero Guide: Nodal Hosting Capacity</a><ul>
 <li class="toctree-l3"><a class="reference internal" href="#academic-physical-foundations">0.1 Academic &amp; Physical Foundations</a><ul>
 <li class="toctree-l4"><a class="reference internal" href="#level-1-intuition-why-optimization-beats-trial-and-error-sweeps">Level 1 — Intuition &amp; Why Optimization Beats Trial-and-Error Sweeps</a></li>
@@ -141,10 +145,15 @@
              
   <section class="tex2jax_ignore mathjax_ignore" id="nodal-hosting-capacity">
 <h1>🏭 Nodal hosting capacity<a class="headerlink" href="#nodal-hosting-capacity" title="Link to this heading"></a></h1>
+<section id="settings">
+<h2>Settings<a class="headerlink" href="#settings" title="Link to this heading"></a></h2>
+<p>Open <strong>Settings</strong> and select the corresponding page:</p>
+<p><strong>Nodal Hosting Capacity</strong></p>
+<p><img alt="Nodal Hosting Capacity settings" src="../_images/vg-setting-nodal-hosting-capacity.png" /></p>
 <p>The hosting capacity on VeraGrid is just a modification that lives in the respective
 linear and non-linear optimal power flow routines.</p>
-<p><img alt="" src="../_images/settings-opf.png" />
-<img alt="" src="../_images/settings-nhc.png" /></p>
+<p><img alt="OPF general settings" src="../_images/vg-setting-opf-general.png" /></p>
+</section>
 <hr class="docutils" />
 <section id="zero-to-hero-guide-nodal-hosting-capacity">
 <h2>0. Zero-to-Hero Guide: Nodal Hosting Capacity<a class="headerlink" href="#zero-to-hero-guide-nodal-hosting-capacity" title="Link to this heading"></a></h2>
@@ -197,8 +206,8 @@ linear and non-linear optimal power flow routines.</p>
 <h4>Step 2 — Path A: Running via the VeraGrid GUI<a class="headerlink" href="#step-2-path-a-running-via-the-veragrid-gui" title="Link to this heading"></a></h4>
 <ol class="arabic simple">
 <li><p><strong>Load Your Grid</strong>: Open a <code class="docutils literal notranslate"><span class="pre">.veragrid</span></code> model with branch ratings and generator/load limits configured.</p></li>
-<li><p><strong>Configure OPF Settings (<code class="docutils literal notranslate"><span class="pre">settings-opf.png</span></code>)</strong>: Select the linear or non-linear OPF formulation (<code class="docutils literal notranslate"><span class="pre">ACOPFstd</span></code> for full AC constraints) and solver tolerances.</p></li>
-<li><p><strong>Configure Nodal Hosting Capacity Settings (<code class="docutils literal notranslate"><span class="pre">settings-nhc.png</span></code>)</strong>: Enable <code class="docutils literal notranslate"><span class="pre">optimize_nodal_capacity</span></code>, select the candidate buses (<code class="docutils literal notranslate"><span class="pre">capacity_nodes_idx</span></code>), and choose the hosting direction (<code class="docutils literal notranslate"><span class="pre">nodal_capacity_sign</span> <span class="pre">&gt;</span> <span class="pre">0</span></code> for generation, <code class="docutils literal notranslate"><span class="pre">&lt;</span> <span class="pre">0</span></code> for load).</p></li>
+<li><p><strong>Configure OPF Settings (<strong>Settings → Optimal Power Flow</strong>)</strong>: Select the linear or non-linear OPF formulation (<code class="docutils literal notranslate"><span class="pre">ACOPFstd</span></code> for full AC constraints) and solver tolerances.</p></li>
+<li><p><strong>Configure Nodal Hosting Capacity Settings (<strong>Settings → Nodal Hosting Capacity</strong>)</strong>: Enable <code class="docutils literal notranslate"><span class="pre">optimize_nodal_capacity</span></code>, select the candidate buses (<code class="docutils literal notranslate"><span class="pre">capacity_nodes_idx</span></code>), and choose the hosting direction (<code class="docutils literal notranslate"><span class="pre">nodal_capacity_sign</span> <span class="pre">&gt;</span> <span class="pre">0</span></code> for generation, <code class="docutils literal notranslate"><span class="pre">&lt;</span> <span class="pre">0</span></code> for load).</p></li>
 <li><p><strong>Run OPF &amp; Inspect Results</strong>: Execute the OPF study and inspect <code class="docutils literal notranslate"><span class="pre">NodalCapacityTimeSeriesResults</span></code> (<code class="docutils literal notranslate"><span class="pre">capacity_nodes_idx</span></code> and <code class="docutils literal notranslate"><span class="pre">nodal_capacity</span></code>).</p></li>
 </ol>
 </section>
@@ -208,7 +217,7 @@ linear and non-linear optimal power flow routines.</p>
 <span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
 <span class="kn">import</span><span class="w"> </span><span class="nn">VeraGridEngine</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">vg</span>
 
-<span class="n">fname</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="s2">"data"</span><span class="p">,</span> <span class="s2">"grids"</span><span class="p">,</span> <span class="s2">"IEEE 14 zip costs.veragrid"</span><span class="p">)</span>
+<span class="n">fname</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="s2">&quot;data&quot;</span><span class="p">,</span> <span class="s2">&quot;grids&quot;</span><span class="p">,</span> <span class="s2">&quot;IEEE 14 zip costs.veragrid&quot;</span><span class="p">)</span>
 <span class="n">grid</span> <span class="o">=</span> <span class="n">vg</span><span class="o">.</span><span class="n">FileOpen</span><span class="p">(</span><span class="n">fname</span><span class="p">)</span><span class="o">.</span><span class="n">open</span><span class="p">()</span>
 
 <span class="c1"># Option 1: Fast Linear OPF hosting capacity (load hosting with sign=-1.0)</span>
@@ -219,7 +228,7 @@ linear and non-linear optimal power flow routines.</p>
     <span class="n">nodal_capacity_sign</span><span class="o">=-</span><span class="mf">1.0</span><span class="p">,</span>
     <span class="n">capacity_nodes_idx</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="mi">10</span><span class="p">,</span> <span class="mi">11</span><span class="p">]),</span>
 <span class="p">)</span>
-<span class="nb">print</span><span class="p">(</span><span class="s2">"Linear nodal capacity (p.u.):"</span><span class="p">,</span> <span class="n">res_lin</span><span class="o">.</span><span class="n">nodal_capacity_vars</span><span class="o">.</span><span class="n">P</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Linear nodal capacity (p.u.):&quot;</span><span class="p">,</span> <span class="n">res_lin</span><span class="o">.</span><span class="n">nodal_capacity_vars</span><span class="o">.</span><span class="n">P</span><span class="p">)</span>
 
 <span class="c1"># Option 2: Non-linear AC-OPF hosting capacity</span>
 <span class="n">pf_options</span> <span class="o">=</span> <span class="n">vg</span><span class="o">.</span><span class="n">PowerFlowOptions</span><span class="p">(</span><span class="n">solver_type</span><span class="o">=</span><span class="n">vg</span><span class="o">.</span><span class="n">SolverType</span><span class="o">.</span><span class="n">NR</span><span class="p">)</span>
@@ -238,7 +247,7 @@ linear and non-linear optimal power flow routines.</p>
     <span class="n">nodal_capacity_sign</span><span class="o">=-</span><span class="mf">1.0</span><span class="p">,</span>
     <span class="n">capacity_nodes_idx</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="mi">10</span><span class="p">,</span> <span class="mi">11</span><span class="p">]),</span>
 <span class="p">)</span>
-<span class="nb">print</span><span class="p">(</span><span class="s2">"Non-linear nodal capacity (p.u.):"</span><span class="p">,</span> <span class="n">res_nl</span><span class="o">.</span><span class="n">nodal_capacity</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Non-linear nodal capacity (p.u.):&quot;</span><span class="p">,</span> <span class="n">res_nl</span><span class="o">.</span><span class="n">nodal_capacity</span><span class="p">)</span>
 </pre></div>
 </div>
 </section>
@@ -349,7 +358,7 @@ linear and non-linear optimal power flow routines.</p>
 <span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
 <span class="kn">import</span><span class="w"> </span><span class="nn">VeraGridEngine</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">gce</span>
 
-<span class="n">fname</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="s1">'data'</span><span class="p">,</span> <span class="s1">'grids'</span><span class="p">,</span> <span class="s1">'IEEE 14 zip costs.veragrid'</span><span class="p">)</span>
+<span class="n">fname</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="s1">&#39;data&#39;</span><span class="p">,</span> <span class="s1">&#39;grids&#39;</span><span class="p">,</span> <span class="s1">&#39;IEEE 14 zip costs.veragrid&#39;</span><span class="p">)</span>
 <span class="n">grid</span> <span class="o">=</span> <span class="n">gce</span><span class="o">.</span><span class="n">FileOpen</span><span class="p">(</span><span class="n">fname</span><span class="p">)</span><span class="o">.</span><span class="n">open</span><span class="p">()</span>
 
 <span class="c1"># Linear OPF</span>
@@ -361,7 +370,7 @@ linear and non-linear optimal power flow routines.</p>
     <span class="n">capacity_nodes_idx</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="mi">10</span><span class="p">,</span> <span class="mi">11</span><span class="p">])</span>
 <span class="p">)</span>
 
-<span class="nb">print</span><span class="p">(</span><span class="s1">'P linear nodal capacity: '</span><span class="p">,</span> <span class="n">res</span><span class="o">.</span><span class="n">nodal_capacity_vars</span><span class="o">.</span><span class="n">P</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s1">&#39;P linear nodal capacity: &#39;</span><span class="p">,</span> <span class="n">res</span><span class="o">.</span><span class="n">nodal_capacity_vars</span><span class="o">.</span><span class="n">P</span><span class="p">)</span>
 </pre></div>
 </div>
 <blockquote>
@@ -376,7 +385,7 @@ Here, the key parameters are passed onto the `OptimalPowerFlowOptions object.</p
 <span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
 <span class="kn">import</span><span class="w"> </span><span class="nn">VeraGridEngine</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">vg</span>
 
-<span class="n">fname</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="s1">'data'</span><span class="p">,</span> <span class="s1">'grids'</span><span class="p">,</span> <span class="s1">'IEEE 14 zip costs.veragrid'</span><span class="p">)</span>
+<span class="n">fname</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="s1">&#39;data&#39;</span><span class="p">,</span> <span class="s1">&#39;grids&#39;</span><span class="p">,</span> <span class="s1">&#39;IEEE 14 zip costs.veragrid&#39;</span><span class="p">)</span>
 <span class="n">grid</span> <span class="o">=</span> <span class="n">vg</span><span class="o">.</span><span class="n">FileOpen</span><span class="p">(</span><span class="n">fname</span><span class="p">)</span><span class="o">.</span><span class="n">open</span><span class="p">()</span>
 
 <span class="c1"># Nonlinear OPF</span>
@@ -401,7 +410,7 @@ Here, the key parameters are passed onto the `OptimalPowerFlowOptions object.</p
     <span class="n">capacity_nodes_idx</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="mi">10</span><span class="p">,</span> <span class="mi">11</span><span class="p">])</span>
 <span class="p">)</span>
 
-<span class="nb">print</span><span class="p">(</span><span class="s1">'P non-linear nodal capacity: '</span><span class="p">,</span> <span class="n">res</span><span class="o">.</span><span class="n">nodal_capacity</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s1">&#39;P non-linear nodal capacity: &#39;</span><span class="p">,</span> <span class="n">res</span><span class="o">.</span><span class="n">nodal_capacity</span><span class="p">)</span>
 </pre></div>
 </div>
 <blockquote>

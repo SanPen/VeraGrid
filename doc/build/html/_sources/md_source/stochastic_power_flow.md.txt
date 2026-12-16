@@ -1,5 +1,14 @@
 # 🎲 Stochastic power flow
 
+## Settings
+
+Open **Settings** and select the corresponding page:
+
+**Stochastic PF**
+
+![Stochastic PF settings](figures/settings/vg-setting-stochastic-pf.png)
+
+
 The stochastic power flow in VeraGrid evaluates the network under many sampled operating points instead of solving only
 one deterministic case. Its purpose is to estimate how uncertainty in injections propagates to voltages, branch flows,
 loading, and losses.
@@ -64,7 +73,7 @@ Before launching a stochastic power flow, verify your `MultiCircuit` has:
 #### Step 2 — Path A: Running via the VeraGrid GUI
 1. **Load Your Grid**: Open a `.veragrid` model that contains populated time-series profiles (`grid.time_profile`).
 2. **Verify Deterministic Base Case**: Run a standard power flow first to confirm the base network converges cleanly.
-3. **Configure Stochastic Settings**: Open the **Stochastic Power Flow** settings panel (`settings-ml.png`):
+3. **Configure Stochastic Settings**: Open the **Stochastic Power Flow** settings panel (**Settings → Stochastic PF**):
    - Choose the **Sampling Mode**: **Monte Carlo** (pure random sampling) or **Latin Hypercube** (stratified coverage for smaller sample budgets).
    - Set `sampling_points` (maximum number of sampled operating points, e.g., `1000` for Latin Hypercube screening or `5000+` for tail-risk Monte Carlo).
    - Set `batch_size` (batch size for the simulation workflow, e.g., `100`) and `mc_tol` (convergence target for the Monte Carlo error indicator, e.g., `1e-3`).
@@ -173,7 +182,7 @@ The corresponding API enum is `StochasticPowerFlowType`:
 - `StochasticPowerFlowType.MonteCarlo`
 - `StochasticPowerFlowType.LatinHypercube`
 
-![](figures/settings-ml.png)
+
 
 In general:
 

@@ -6,16 +6,16 @@
   <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>🎢 Cascading &mdash; VeraGrid 7.0.0 documentation</title>
+  <title>🎢 Cascading &mdash; VeraGrid 7.0.3 documentation</title>
       <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=b86133f3" />
       <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=9edc463e" />
       <link rel="stylesheet" type="text/css" href="../_static/graphviz.css?v=4ae1632d" />
-      <link rel="stylesheet" type="text/css" href="../_static/style.css?v=ba3a54df" />
+      <link rel="stylesheet" type="text/css" href="../_static/style.css?v=551622eb" />
 
   
       <script src="../_static/jquery.js?v=5d32c60e"></script>
       <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
-      <script src="../_static/documentation_options.js?v=efe5be6f"></script>
+      <script src="../_static/documentation_options.js?v=d81d3405"></script>
       <script src="../_static/doctools.js?v=fd6eb6e6"></script>
       <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../_static/js/theme.js"></script>
@@ -35,6 +35,7 @@
           
           <a href="../index.html" class="icon icon-home">
             VeraGrid
+              <img src="../_static/veragrid-logo.svg" class="logo" alt="Logo"/>
           </a>
 <div role="search">
   <form id="rtd-search-form" class="wy-form" action="../search.html" method="get">
@@ -54,6 +55,8 @@
 <li class="toctree-l1"><a class="reference internal" href="device_relationships.html">🌟 Device Relationship Graph</a></li>
 <li class="toctree-l1"><a class="reference internal" href="model_debugging.html">🪲 Model debugging</a></li>
 <li class="toctree-l1"><a class="reference internal" href="file_operations.html">💾 File loading and saving</a></li>
+<li class="toctree-l1"><a class="reference internal" href="import.html">Importing data</a></li>
+<li class="toctree-l1"><a class="reference internal" href="export.html">Exporting data</a></li>
 <li class="toctree-l1"><a class="reference internal" href="topology.html">🌵 Topology</a></li>
 <li class="toctree-l1"><a class="reference internal" href="clustering.html">🎳 Clustering</a></li>
 <li class="toctree-l1"><a class="reference internal" href="grid_reduction.html">👾 Grid Reduction</a></li>
@@ -73,6 +76,7 @@
 <li class="toctree-l1"><a class="reference internal" href="contingency_analysis.html">💥 Contingency analysis</a></li>
 <li class="toctree-l1"><a class="reference internal" href="investment_optimization.html">🏦 Investment optimization</a></li>
 <li class="toctree-l1 current"><a class="current reference internal" href="#">🎢 Cascading</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="#settings">Settings</a></li>
 <li class="toctree-l2"><a class="reference internal" href="#zero-to-hero-guide-cascading-outage-simulation-in-veragrid">0. Zero-to-Hero Guide: Cascading Outage Simulation in VeraGrid</a><ul>
 <li class="toctree-l3"><a class="reference internal" href="#academic-physical-foundations">0.1 Academic &amp; Physical Foundations</a><ul>
 <li class="toctree-l4"><a class="reference internal" href="#level-1-intuition-why-sequential-outages-cause-blackouts">Level 1 — Intuition: Why Sequential Outages Cause Blackouts</a></li>
@@ -143,11 +147,17 @@
              
   <section class="tex2jax_ignore mathjax_ignore" id="cascading">
 <h1>🎢 Cascading<a class="headerlink" href="#cascading" title="Link to this heading"></a></h1>
+<section id="settings">
+<h2>Settings<a class="headerlink" href="#settings" title="Link to this heading"></a></h2>
+<p>Open <strong>Settings</strong> and select the corresponding page:</p>
+<p><strong>Cascading</strong></p>
+<p><img alt="Cascading settings" src="../_images/vg-setting-cascading.png" /></p>
 <p>The cascading study in VeraGrid simulates progressive branch outages after an initial disturbance. Its purpose is to
 study how an overloaded network can deteriorate step by step, potentially splitting into islands and causing a broader
 blackout than the original triggering event.</p>
 <p>At each cascade step, VeraGrid runs a network simulation, identifies the branches to remove, updates the topology, and
 repeats the process until the stopping criterion is reached.</p>
+</section>
 <hr class="docutils" />
 <section id="zero-to-hero-guide-cascading-outage-simulation-in-veragrid">
 <h2>0. Zero-to-Hero Guide: Cascading Outage Simulation in VeraGrid<a class="headerlink" href="#zero-to-hero-guide-cascading-outage-simulation-in-veragrid" title="Link to this heading"></a></h2>
@@ -220,7 +230,7 @@ repeats the process until the stopping criterion is reached.</p>
 <span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.Simulations.Reliability.blackout_driver</span><span class="w"> </span><span class="kn">import</span> <span class="n">CascadingDriver</span>
 
 <span class="c1"># 1. Load grid</span>
-<span class="n">grid</span> <span class="o">=</span> <span class="n">vg</span><span class="o">.</span><span class="n">open_file</span><span class="p">(</span><span class="s2">"my_grid.veragrid"</span><span class="p">)</span>
+<span class="n">grid</span> <span class="o">=</span> <span class="n">vg</span><span class="o">.</span><span class="n">open_file</span><span class="p">(</span><span class="s2">&quot;my_grid.veragrid&quot;</span><span class="p">)</span>
 
 <span class="c1"># 2. Deterministic full cascade from an initiating branch outage</span>
 <span class="n">drv</span> <span class="o">=</span> <span class="n">CascadingDriver</span><span class="p">(</span>
@@ -234,8 +244,8 @@ repeats the process until the stopping criterion is reached.</p>
 
 <span class="c1"># 3. Inspect cascade summary table and removed branches</span>
 <span class="nb">print</span><span class="p">(</span><span class="n">drv</span><span class="o">.</span><span class="n">results</span><span class="o">.</span><span class="n">get_table</span><span class="p">())</span>
-<span class="nb">print</span><span class="p">(</span><span class="s2">"Failed branch indices:"</span><span class="p">,</span> <span class="n">drv</span><span class="o">.</span><span class="n">results</span><span class="o">.</span><span class="n">get_failed_idx</span><span class="p">())</span>
-<span class="nb">print</span><span class="p">(</span><span class="s2">"Number of cascade steps:"</span><span class="p">,</span> <span class="nb">len</span><span class="p">(</span><span class="n">drv</span><span class="o">.</span><span class="n">results</span><span class="o">.</span><span class="n">events</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Failed branch indices:&quot;</span><span class="p">,</span> <span class="n">drv</span><span class="o">.</span><span class="n">results</span><span class="o">.</span><span class="n">get_failed_idx</span><span class="p">())</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Number of cascade steps:&quot;</span><span class="p">,</span> <span class="nb">len</span><span class="p">(</span><span class="n">drv</span><span class="o">.</span><span class="n">results</span><span class="o">.</span><span class="n">events</span><span class="p">))</span>
 
 <span class="c1"># 4. Stochastic Latin Hypercube cascade (no fixed trigger required)</span>
 <span class="n">drv_lhs</span> <span class="o">=</span> <span class="n">CascadingDriver</span><span class="p">(</span>
@@ -387,7 +397,7 @@ critical but not necessarily dominated by one obvious branch overload.</p></li>
 <span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.Simulations.PowerFlow.power_flow_options</span><span class="w"> </span><span class="kn">import</span> <span class="n">PowerFlowOptions</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.Simulations.Reliability.blackout_driver</span><span class="w"> </span><span class="kn">import</span> <span class="n">CascadingDriver</span>
 
-<span class="n">grid</span> <span class="o">=</span> <span class="n">vg</span><span class="o">.</span><span class="n">open_file</span><span class="p">(</span><span class="s2">"my_grid.veragrid"</span><span class="p">)</span>
+<span class="n">grid</span> <span class="o">=</span> <span class="n">vg</span><span class="o">.</span><span class="n">open_file</span><span class="p">(</span><span class="s2">&quot;my_grid.veragrid&quot;</span><span class="p">)</span>
 
 <span class="n">drv</span> <span class="o">=</span> <span class="n">CascadingDriver</span><span class="p">(</span>
     <span class="n">grid</span><span class="o">=</span><span class="n">grid</span><span class="p">,</span>
@@ -401,8 +411,8 @@ critical but not necessarily dominated by one obvious branch overload.</p></li>
 <span class="n">results</span> <span class="o">=</span> <span class="n">drv</span><span class="o">.</span><span class="n">results</span>
 
 <span class="nb">print</span><span class="p">(</span><span class="n">results</span><span class="o">.</span><span class="n">get_table</span><span class="p">())</span>
-<span class="nb">print</span><span class="p">(</span><span class="s2">"Failed branch indices:"</span><span class="p">,</span> <span class="n">results</span><span class="o">.</span><span class="n">get_failed_idx</span><span class="p">())</span>
-<span class="nb">print</span><span class="p">(</span><span class="s2">"Number of cascade steps:"</span><span class="p">,</span> <span class="nb">len</span><span class="p">(</span><span class="n">results</span><span class="o">.</span><span class="n">events</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Failed branch indices:&quot;</span><span class="p">,</span> <span class="n">results</span><span class="o">.</span><span class="n">get_failed_idx</span><span class="p">())</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Number of cascade steps:&quot;</span><span class="p">,</span> <span class="nb">len</span><span class="p">(</span><span class="n">results</span><span class="o">.</span><span class="n">events</span><span class="p">))</span>
 </pre></div>
 </div>
 <p>Using the Latin Hypercube mode:</p>
@@ -411,7 +421,7 @@ critical but not necessarily dominated by one obvious branch overload.</p></li>
 <span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.Simulations.PowerFlow.power_flow_options</span><span class="w"> </span><span class="kn">import</span> <span class="n">PowerFlowOptions</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.Simulations.Reliability.blackout_driver</span><span class="w"> </span><span class="kn">import</span> <span class="n">CascadingDriver</span>
 
-<span class="n">grid</span> <span class="o">=</span> <span class="n">vg</span><span class="o">.</span><span class="n">open_file</span><span class="p">(</span><span class="s2">"my_grid.veragrid"</span><span class="p">)</span>
+<span class="n">grid</span> <span class="o">=</span> <span class="n">vg</span><span class="o">.</span><span class="n">open_file</span><span class="p">(</span><span class="s2">&quot;my_grid.veragrid&quot;</span><span class="p">)</span>
 
 <span class="n">drv</span> <span class="o">=</span> <span class="n">CascadingDriver</span><span class="p">(</span>
     <span class="n">grid</span><span class="o">=</span><span class="n">grid</span><span class="p">,</span>
@@ -430,7 +440,7 @@ critical but not necessarily dominated by one obvious branch overload.</p></li>
 <span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.Simulations.PowerFlow.power_flow_options</span><span class="w"> </span><span class="kn">import</span> <span class="n">PowerFlowOptions</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.Simulations.Reliability.blackout_driver</span><span class="w"> </span><span class="kn">import</span> <span class="n">CascadingDriver</span>
 
-<span class="n">grid</span> <span class="o">=</span> <span class="n">vg</span><span class="o">.</span><span class="n">open_file</span><span class="p">(</span><span class="s2">"my_grid.veragrid"</span><span class="p">)</span>
+<span class="n">grid</span> <span class="o">=</span> <span class="n">vg</span><span class="o">.</span><span class="n">open_file</span><span class="p">(</span><span class="s2">&quot;my_grid.veragrid&quot;</span><span class="p">)</span>
 
 <span class="n">drv</span> <span class="o">=</span> <span class="n">CascadingDriver</span><span class="p">(</span>
     <span class="n">grid</span><span class="o">=</span><span class="n">grid</span><span class="p">,</span>

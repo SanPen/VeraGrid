@@ -20,6 +20,7 @@ Subpackages
    VeraGridEngine.IO.native_compiler
    VeraGridEngine.IO.opendss
    VeraGridEngine.IO.others
+   VeraGridEngine.IO.pgm
    VeraGridEngine.IO.raw
    VeraGridEngine.IO.sienna
    VeraGridEngine.IO.ucte

@@ -1,0 +1,711 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../../../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VeraGridEngine.Templates.Functions.logic_and_events package &mdash; VeraGrid 7.0.3 documentation</title>
+      <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/graphviz.css?v=4ae1632d" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/style.css?v=551622eb" />
+
+  
+      <script src="../../../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../../../_static/documentation_options.js?v=d81d3405"></script>
+      <script src="../../../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../../../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../../../genindex.html" />
+    <link rel="search" title="Search" href="../../../search.html" />
+    <link rel="next" title="VeraGridEngine.Templates.Functions.logic_and_events.comparator package" href="VeraGridEngine.Templates.Functions.logic_and_events.comparator.html" />
+    <link rel="prev" title="VeraGridEngine.Templates.Functions.limits_and_nonlinearities.saturation package" href="VeraGridEngine.Templates.Functions.limits_and_nonlinearities.saturation.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../../../index.html" class="icon icon-home">
+            VeraGrid
+              <img src="../../../_static/veragrid-logo.svg" class="logo" alt="Logo"/>
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../../../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/installation.html">💽 Installation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/user_interface.html">📊 User interface</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/veragrid_scripting_guide.html">📑 VeraGrid scripting guide</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/grid_analysis.html">🔎 Grid analysis</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/structure.html">🌁 Structure of VeraGrid</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/modelling.html">📐 Grid Modelling</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/device_relationships.html">🌟 Device Relationship Graph</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/model_debugging.html">🪲 Model debugging</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/file_operations.html">💾 File loading and saving</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/topology.html">🌵 Topology</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/clustering.html">🎳 Clustering</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/grid_reduction.html">👾 Grid Reduction</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/procedural_grid.html">🕸️ Procedural Grid Expansion</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/power_flow.html">🔥 Power flow</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/harmonics.html">🌊 Three-phase harmonics</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/linear_analysis.html">📏 Linear analysis</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/optimal_power_flow.html">🏁 Optimal power flow</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/sddp.html">💧🔋 Stochastic Dual Dynamic Programming (SDDP)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/short_circuit.html">⚡ Short-Circuit</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/protection_coordination.html">🛡️ Protection Coordination</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/protection_sequence.html">⚡ Protection Operation Sequences</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/stochastic_power_flow.html">🎲 Stochastic power flow</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/continuation_power_flow.html">➿ Continuation power flow</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/sigma_analysis.html">🌘 Sigma analysis</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/solar_wizard.html">☀️ Solar power wizard</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/contingency_analysis.html">💥 Contingency analysis</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/investment_optimization.html">🏦 Investment optimization</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/cascading.html">🎢 Cascading</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/net_transfer_capacity.html">🚢 Net transfer capacity optimization</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/nodal_hosting_capacity.html">🏭 Nodal hosting capacity</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/reliability.html">🚧 Reliability</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/state_estimation.html">🌀 State estimation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/dynamic_simulations.html">🧲 Dynamic simulations</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/fmu.html">🔌 Functional Mock-up Units (FMUs)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/development.html">💻 Development</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/plugins.html">🧩 Plugins</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/license.html">📜 License</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/data_models.html">Data Models</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="modules.html">VeraGridEngine</a><ul class="current">
+<li class="toctree-l2 current"><a class="reference internal" href="VeraGridEngine.html">VeraGridEngine package</a><ul class="current">
+<li class="toctree-l3 current"><a class="reference internal" href="VeraGridEngine.html#subpackages">Subpackages</a><ul class="current">
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.Compilers.html">VeraGridEngine.Compilers package</a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.DataStructures.html">VeraGridEngine.DataStructures package</a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.Devices.html">VeraGridEngine.Devices package</a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.html">VeraGridEngine.IO package</a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.Simulations.html">VeraGridEngine.Simulations package</a></li>
+<li class="toctree-l4 current"><a class="reference internal" href="VeraGridEngine.Templates.html">VeraGridEngine.Templates package</a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.Topology.html">VeraGridEngine.Topology package</a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.Utils.html">VeraGridEngine.Utils package</a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.data.html">VeraGridEngine.data package</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="VeraGridEngine.html#submodules">Submodules</a></li>
+<li class="toctree-l3"><a class="reference internal" href="VeraGridEngine.html#module-VeraGridEngine.api">VeraGridEngine.api module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="VeraGridEngine.html#module-VeraGridEngine.basic_structures">VeraGridEngine.basic_structures module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="VeraGridEngine.html#module-VeraGridEngine.data_logger">VeraGridEngine.data_logger module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="VeraGridEngine.html#module-VeraGridEngine.enumerations">VeraGridEngine.enumerations module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="VeraGridEngine.html#module-VeraGridEngine">Module contents</a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../../index.html">VeraGrid</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../../../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="modules.html">VeraGridEngine</a></li>
+          <li class="breadcrumb-item"><a href="VeraGridEngine.html">VeraGridEngine package</a></li>
+          <li class="breadcrumb-item"><a href="VeraGridEngine.Templates.html">VeraGridEngine.Templates package</a></li>
+          <li class="breadcrumb-item"><a href="VeraGridEngine.Templates.Functions.html">VeraGridEngine.Templates.Functions package</a></li>
+      <li class="breadcrumb-item active">VeraGridEngine.Templates.Functions.logic_and_events package</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="../../../_sources/rst_source/api/auto/VeraGridEngine.Templates.Functions.logic_and_events.rst.txt" rel="nofollow"> View page source</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="veragridengine-templates-functions-logic-and-events-package">
+<h1>VeraGridEngine.Templates.Functions.logic_and_events package<a class="headerlink" href="#veragridengine-templates-functions-logic-and-events-package" title="Link to this heading"></a></h1>
+<section id="subpackages">
+<h2>Subpackages<a class="headerlink" href="#subpackages" title="Link to this heading"></a></h2>
+<div class="toctree-wrapper compound">
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="VeraGridEngine.Templates.Functions.logic_and_events.comparator.html">VeraGridEngine.Templates.Functions.logic_and_events.comparator package</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="VeraGridEngine.Templates.Functions.logic_and_events.comparator.html#submodules">Submodules</a></li>
+<li class="toctree-l2"><a class="reference internal" href="VeraGridEngine.Templates.Functions.logic_and_events.comparator.html#module-VeraGridEngine.Templates.Functions.logic_and_events.comparator.typ_21__yi_equals_c">VeraGridEngine.Templates.Functions.logic_and_events.comparator.typ_21__yi_equals_c module</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="VeraGridEngine.Templates.Functions.logic_and_events.comparator.html#VeraGridEngine.Templates.Functions.logic_and_events.comparator.typ_21__yi_equals_c.build_typ_21__yi_equals_c_default_template_name"><code class="docutils literal notranslate"><span class="pre">build_typ_21__yi_equals_c_default_template_name()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="VeraGridEngine.Templates.Functions.logic_and_events.comparator.html#VeraGridEngine.Templates.Functions.logic_and_events.comparator.typ_21__yi_equals_c.build_typ_21__yi_equals_c_template"><code class="docutils literal notranslate"><span class="pre">build_typ_21__yi_equals_c_template()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="VeraGridEngine.Templates.Functions.logic_and_events.comparator.html#module-VeraGridEngine.Templates.Functions.logic_and_events.comparator.typ_22__yi_greater_than_c">VeraGridEngine.Templates.Functions.logic_and_events.comparator.typ_22__yi_greater_than_c module</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="VeraGridEngine.Templates.Functions.logic_and_events.comparator.html#VeraGridEngine.Templates.Functions.logic_and_events.comparator.typ_22__yi_greater_than_c.build_typ_22__yi_greater_than_c_default_template_name"><code class="docutils literal notranslate"><span class="pre">build_typ_22__yi_greater_than_c_default_template_name()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="VeraGridEngine.Templates.Functions.logic_and_events.comparator.html#VeraGridEngine.Templates.Functions.logic_and_events.comparator.typ_22__yi_greater_than_c.build_typ_22__yi_greater_than_c_template"><code class="docutils literal notranslate"><span class="pre">build_typ_22__yi_greater_than_c_template()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="VeraGridEngine.Templates.Functions.logic_and_events.comparator.html#module-VeraGridEngine.Templates.Functions.logic_and_events.comparator.typ_23__yi_greater_than_or_equal_c">VeraGridEngine.Templates.Functions.logic_and_events.comparator.typ_23__yi_greater_than_or_equal_c module</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="VeraGridEngine.Templates.Functions.logic_and_events.comparator.html#VeraGridEngine.Templates.Functions.logic_and_events.comparator.typ_23__yi_greater_than_or_equal_c.build_typ_23__yi_greater_than_or_equal_c_default_template_name"><code class="docutils literal notranslate"><span class="pre">build_typ_23__yi_greater_than_or_equal_c_default_template_name()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="VeraGridEngine.Templates.Functions.logic_and_events.comparator.html#VeraGridEngine.Templates.Functions.logic_and_events.comparator.typ_23__yi_greater_than_or_equal_c.build_typ_23__yi_greater_than_or_equal_c_template"><code class="docutils literal notranslate"><span class="pre">build_typ_23__yi_greater_than_or_equal_c_template()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="VeraGridEngine.Templates.Functions.logic_and_events.comparator.html#module-VeraGridEngine.Templates.Functions.logic_and_events.comparator.typ_24__yi_less_than_c">VeraGridEngine.Templates.Functions.logic_and_events.comparator.typ_24__yi_less_than_c module</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="VeraGridEngine.Templates.Functions.logic_and_events.comparator.html#VeraGridEngine.Templates.Functions.logic_and_events.comparator.typ_24__yi_less_than_c.build_typ_24__yi_less_than_c_default_template_name"><code class="docutils literal notranslate"><span class="pre">build_typ_24__yi_less_than_c_default_template_name()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="VeraGridEngine.Templates.Functions.logic_and_events.comparator.html#VeraGridEngine.Templates.Functions.logic_and_events.comparator.typ_24__yi_less_than_c.build_typ_24__yi_less_than_c_template"><code class="docutils literal notranslate"><span class="pre">build_typ_24__yi_less_than_c_template()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="VeraGridEngine.Templates.Functions.logic_and_events.comparator.html#module-VeraGridEngine.Templates.Functions.logic_and_events.comparator.typ_25__yi_less_than_or_equal_c">VeraGridEngine.Templates.Functions.logic_and_events.comparator.typ_25__yi_less_than_or_equal_c module</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="VeraGridEngine.Templates.Functions.logic_and_events.comparator.html#VeraGridEngine.Templates.Functions.logic_and_events.comparator.typ_25__yi_less_than_or_equal_c.build_typ_25__yi_less_than_or_equal_c_default_template_name"><code class="docutils literal notranslate"><span class="pre">build_typ_25__yi_less_than_or_equal_c_default_template_name()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="VeraGridEngine.Templates.Functions.logic_and_events.comparator.html#VeraGridEngine.Templates.Functions.logic_and_events.comparator.typ_25__yi_less_than_or_equal_c.build_typ_25__yi_less_than_or_equal_c_template"><code class="docutils literal notranslate"><span class="pre">build_typ_25__yi_less_than_or_equal_c_template()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="VeraGridEngine.Templates.Functions.logic_and_events.comparator.html#module-VeraGridEngine.Templates.Functions.logic_and_events.comparator.typ_26__yi_not_equals_c">VeraGridEngine.Templates.Functions.logic_and_events.comparator.typ_26__yi_not_equals_c module</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="VeraGridEngine.Templates.Functions.logic_and_events.comparator.html#VeraGridEngine.Templates.Functions.logic_and_events.comparator.typ_26__yi_not_equals_c.build_typ_26__yi_not_equals_c_default_template_name"><code class="docutils literal notranslate"><span class="pre">build_typ_26__yi_not_equals_c_default_template_name()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="VeraGridEngine.Templates.Functions.logic_and_events.comparator.html#VeraGridEngine.Templates.Functions.logic_and_events.comparator.typ_26__yi_not_equals_c.build_typ_26__yi_not_equals_c_template"><code class="docutils literal notranslate"><span class="pre">build_typ_26__yi_not_equals_c_template()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="VeraGridEngine.Templates.Functions.logic_and_events.comparator.html#module-VeraGridEngine.Templates.Functions.logic_and_events.comparator.typ_27__yi1_equals_yi2">VeraGridEngine.Templates.Functions.logic_and_events.comparator.typ_27__yi1_equals_yi2 module</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="VeraGridEngine.Templates.Functions.logic_and_events.comparator.html#VeraGridEngine.Templates.Functions.logic_and_events.comparator.typ_27__yi1_equals_yi2.build_typ_27__yi1_equals_yi2_default_template_name"><code class="docutils literal notranslate"><span class="pre">build_typ_27__yi1_equals_yi2_default_template_name()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="VeraGridEngine.Templates.Functions.logic_and_events.comparator.html#VeraGridEngine.Templates.Functions.logic_and_events.comparator.typ_27__yi1_equals_yi2.build_typ_27__yi1_equals_yi2_template"><code class="docutils literal notranslate"><span class="pre">build_typ_27__yi1_equals_yi2_template()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="VeraGridEngine.Templates.Functions.logic_and_events.comparator.html#module-VeraGridEngine.Templates.Functions.logic_and_events.comparator.typ_28__yi1_greater_than_or_equal_yi2">VeraGridEngine.Templates.Functions.logic_and_events.comparator.typ_28__yi1_greater_than_or_equal_yi2 module</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="VeraGridEngine.Templates.Functions.logic_and_events.comparator.html#VeraGridEngine.Templates.Functions.logic_and_events.comparator.typ_28__yi1_greater_than_or_equal_yi2.build_typ_28__yi1_greater_than_or_equal_yi2_default_template_name"><code class="docutils literal notranslate"><span class="pre">build_typ_28__yi1_greater_than_or_equal_yi2_default_template_name()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="VeraGridEngine.Templates.Functions.logic_and_events.comparator.html#VeraGridEngine.Templates.Functions.logic_and_events.comparator.typ_28__yi1_greater_than_or_equal_yi2.build_typ_28__yi1_greater_than_or_equal_yi2_template"><code class="docutils literal notranslate"><span class="pre">build_typ_28__yi1_greater_than_or_equal_yi2_template()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="VeraGridEngine.Templates.Functions.logic_and_events.comparator.html#module-VeraGridEngine.Templates.Functions.logic_and_events.comparator.typ_29__yi1_greater_than_yi2">VeraGridEngine.Templates.Functions.logic_and_events.comparator.typ_29__yi1_greater_than_yi2 module</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="VeraGridEngine.Templates.Functions.logic_and_events.comparator.html#VeraGridEngine.Templates.Functions.logic_and_events.comparator.typ_29__yi1_greater_than_yi2.build_typ_29__yi1_greater_than_yi2_default_template_name"><code class="docutils literal notranslate"><span class="pre">build_typ_29__yi1_greater_than_yi2_default_template_name()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="VeraGridEngine.Templates.Functions.logic_and_events.comparator.html#VeraGridEngine.Templates.Functions.logic_and_events.comparator.typ_29__yi1_greater_than_yi2.build_typ_29__yi1_greater_than_yi2_template"><code class="docutils literal notranslate"><span class="pre">build_typ_29__yi1_greater_than_yi2_template()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="VeraGridEngine.Templates.Functions.logic_and_events.comparator.html#module-VeraGridEngine.Templates.Functions.logic_and_events.comparator.typ_30__yi1_less_or_equal_than_yi2">VeraGridEngine.Templates.Functions.logic_and_events.comparator.typ_30__yi1_less_or_equal_than_yi2 module</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="VeraGridEngine.Templates.Functions.logic_and_events.comparator.html#VeraGridEngine.Templates.Functions.logic_and_events.comparator.typ_30__yi1_less_or_equal_than_yi2.build_typ_30__yi1_less_or_equal_than_yi2_default_template_name"><code class="docutils literal notranslate"><span class="pre">build_typ_30__yi1_less_or_equal_than_yi2_default_template_name()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="VeraGridEngine.Templates.Functions.logic_and_events.comparator.html#VeraGridEngine.Templates.Functions.logic_and_events.comparator.typ_30__yi1_less_or_equal_than_yi2.build_typ_30__yi1_less_or_equal_than_yi2_template"><code class="docutils literal notranslate"><span class="pre">build_typ_30__yi1_less_or_equal_than_yi2_template()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="VeraGridEngine.Templates.Functions.logic_and_events.comparator.html#module-VeraGridEngine.Templates.Functions.logic_and_events.comparator.typ_31__yi1_less_than_yi2">VeraGridEngine.Templates.Functions.logic_and_events.comparator.typ_31__yi1_less_than_yi2 module</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="VeraGridEngine.Templates.Functions.logic_and_events.comparator.html#VeraGridEngine.Templates.Functions.logic_and_events.comparator.typ_31__yi1_less_than_yi2.build_typ_31__yi1_less_than_yi2_default_template_name"><code class="docutils literal notranslate"><span class="pre">build_typ_31__yi1_less_than_yi2_default_template_name()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="VeraGridEngine.Templates.Functions.logic_and_events.comparator.html#VeraGridEngine.Templates.Functions.logic_and_events.comparator.typ_31__yi1_less_than_yi2.build_typ_31__yi1_less_than_yi2_template"><code class="docutils literal notranslate"><span class="pre">build_typ_31__yi1_less_than_yi2_template()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="VeraGridEngine.Templates.Functions.logic_and_events.comparator.html#module-VeraGridEngine.Templates.Functions.logic_and_events.comparator.typ_32__yi1_not_equals_yi2">VeraGridEngine.Templates.Functions.logic_and_events.comparator.typ_32__yi1_not_equals_yi2 module</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="VeraGridEngine.Templates.Functions.logic_and_events.comparator.html#VeraGridEngine.Templates.Functions.logic_and_events.comparator.typ_32__yi1_not_equals_yi2.build_typ_32__yi1_not_equals_yi2_default_template_name"><code class="docutils literal notranslate"><span class="pre">build_typ_32__yi1_not_equals_yi2_default_template_name()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="VeraGridEngine.Templates.Functions.logic_and_events.comparator.html#VeraGridEngine.Templates.Functions.logic_and_events.comparator.typ_32__yi1_not_equals_yi2.build_typ_32__yi1_not_equals_yi2_template"><code class="docutils literal notranslate"><span class="pre">build_typ_32__yi1_not_equals_yi2_template()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="VeraGridEngine.Templates.Functions.logic_and_events.comparator.html#module-VeraGridEngine.Templates.Functions.logic_and_events.comparator.typ_338__equal">VeraGridEngine.Templates.Functions.logic_and_events.comparator.typ_338__equal module</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="VeraGridEngine.Templates.Functions.logic_and_events.comparator.html#VeraGridEngine.Templates.Functions.logic_and_events.comparator.typ_338__equal.build_typ_338__equal_default_template_name"><code class="docutils literal notranslate"><span class="pre">build_typ_338__equal_default_template_name()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="VeraGridEngine.Templates.Functions.logic_and_events.comparator.html#VeraGridEngine.Templates.Functions.logic_and_events.comparator.typ_338__equal.build_typ_338__equal_template"><code class="docutils literal notranslate"><span class="pre">build_typ_338__equal_template()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="VeraGridEngine.Templates.Functions.logic_and_events.comparator.html#module-VeraGridEngine.Templates.Functions.logic_and_events.comparator.typ_45__yi_greater_than_c_eps">VeraGridEngine.Templates.Functions.logic_and_events.comparator.typ_45__yi_greater_than_c_eps module</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="VeraGridEngine.Templates.Functions.logic_and_events.comparator.html#VeraGridEngine.Templates.Functions.logic_and_events.comparator.typ_45__yi_greater_than_c_eps.build_typ_45__yi_greater_than_c_eps_default_template_name"><code class="docutils literal notranslate"><span class="pre">build_typ_45__yi_greater_than_c_eps_default_template_name()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="VeraGridEngine.Templates.Functions.logic_and_events.comparator.html#VeraGridEngine.Templates.Functions.logic_and_events.comparator.typ_45__yi_greater_than_c_eps.build_typ_45__yi_greater_than_c_eps_template"><code class="docutils literal notranslate"><span class="pre">build_typ_45__yi_greater_than_c_eps_template()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="VeraGridEngine.Templates.Functions.logic_and_events.comparator.html#module-VeraGridEngine.Templates.Functions.logic_and_events.comparator.typ_46__yi_less_than_c_eps">VeraGridEngine.Templates.Functions.logic_and_events.comparator.typ_46__yi_less_than_c_eps module</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="VeraGridEngine.Templates.Functions.logic_and_events.comparator.html#VeraGridEngine.Templates.Functions.logic_and_events.comparator.typ_46__yi_less_than_c_eps.build_typ_46__yi_less_than_c_eps_default_template_name"><code class="docutils literal notranslate"><span class="pre">build_typ_46__yi_less_than_c_eps_default_template_name()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="VeraGridEngine.Templates.Functions.logic_and_events.comparator.html#VeraGridEngine.Templates.Functions.logic_and_events.comparator.typ_46__yi_less_than_c_eps.build_typ_46__yi_less_than_c_eps_template"><code class="docutils literal notranslate"><span class="pre">build_typ_46__yi_less_than_c_eps_template()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="VeraGridEngine.Templates.Functions.logic_and_events.comparator.html#module-VeraGridEngine.Templates.Functions.logic_and_events.comparator.typ_47__yi1_greater_than_yi2_eps">VeraGridEngine.Templates.Functions.logic_and_events.comparator.typ_47__yi1_greater_than_yi2_eps module</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="VeraGridEngine.Templates.Functions.logic_and_events.comparator.html#VeraGridEngine.Templates.Functions.logic_and_events.comparator.typ_47__yi1_greater_than_yi2_eps.build_typ_47__yi1_greater_than_yi2_eps_default_template_name"><code class="docutils literal notranslate"><span class="pre">build_typ_47__yi1_greater_than_yi2_eps_default_template_name()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="VeraGridEngine.Templates.Functions.logic_and_events.comparator.html#VeraGridEngine.Templates.Functions.logic_and_events.comparator.typ_47__yi1_greater_than_yi2_eps.build_typ_47__yi1_greater_than_yi2_eps_template"><code class="docutils literal notranslate"><span class="pre">build_typ_47__yi1_greater_than_yi2_eps_template()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="VeraGridEngine.Templates.Functions.logic_and_events.comparator.html#module-VeraGridEngine.Templates.Functions.logic_and_events.comparator.typ_48__yi1_less_than_yi2_eps">VeraGridEngine.Templates.Functions.logic_and_events.comparator.typ_48__yi1_less_than_yi2_eps module</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="VeraGridEngine.Templates.Functions.logic_and_events.comparator.html#VeraGridEngine.Templates.Functions.logic_and_events.comparator.typ_48__yi1_less_than_yi2_eps.build_typ_48__yi1_less_than_yi2_eps_default_template_name"><code class="docutils literal notranslate"><span class="pre">build_typ_48__yi1_less_than_yi2_eps_default_template_name()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="VeraGridEngine.Templates.Functions.logic_and_events.comparator.html#VeraGridEngine.Templates.Functions.logic_and_events.comparator.typ_48__yi1_less_than_yi2_eps.build_typ_48__yi1_less_than_yi2_eps_template"><code class="docutils literal notranslate"><span class="pre">build_typ_48__yi1_less_than_yi2_eps_template()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="VeraGridEngine.Templates.Functions.logic_and_events.comparator.html#module-VeraGridEngine.Templates.Functions.logic_and_events.comparator">Module contents</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="VeraGridEngine.Templates.Functions.logic_and_events.edge_detector.html">VeraGridEngine.Templates.Functions.logic_and_events.edge_detector package</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="VeraGridEngine.Templates.Functions.logic_and_events.edge_detector.html#submodules">Submodules</a></li>
+<li class="toctree-l2"><a class="reference internal" href="VeraGridEngine.Templates.Functions.logic_and_events.edge_detector.html#module-VeraGridEngine.Templates.Functions.logic_and_events.edge_detector.typ_352__edge_detector">VeraGridEngine.Templates.Functions.logic_and_events.edge_detector.typ_352__edge_detector module</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="VeraGridEngine.Templates.Functions.logic_and_events.edge_detector.html#VeraGridEngine.Templates.Functions.logic_and_events.edge_detector.typ_352__edge_detector.build_typ_352__edge_detector_default_template_name"><code class="docutils literal notranslate"><span class="pre">build_typ_352__edge_detector_default_template_name()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="VeraGridEngine.Templates.Functions.logic_and_events.edge_detector.html#VeraGridEngine.Templates.Functions.logic_and_events.edge_detector.typ_352__edge_detector.build_typ_352__edge_detector_template"><code class="docutils literal notranslate"><span class="pre">build_typ_352__edge_detector_template()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="VeraGridEngine.Templates.Functions.logic_and_events.edge_detector.html#module-VeraGridEngine.Templates.Functions.logic_and_events.edge_detector">Module contents</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="VeraGridEngine.Templates.Functions.logic_and_events.latches_and_flip_flops.html">VeraGridEngine.Templates.Functions.logic_and_events.latches_and_flip_flops package</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="VeraGridEngine.Templates.Functions.logic_and_events.latches_and_flip_flops.html#submodules">Submodules</a></li>
+<li class="toctree-l2"><a class="reference internal" href="VeraGridEngine.Templates.Functions.logic_and_events.latches_and_flip_flops.html#module-VeraGridEngine.Templates.Functions.logic_and_events.latches_and_flip_flops.typ_351__bistable">VeraGridEngine.Templates.Functions.logic_and_events.latches_and_flip_flops.typ_351__bistable module</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="VeraGridEngine.Templates.Functions.logic_and_events.latches_and_flip_flops.html#VeraGridEngine.Templates.Functions.logic_and_events.latches_and_flip_flops.typ_351__bistable.build_typ_351__bistable_default_template_name"><code class="docutils literal notranslate"><span class="pre">build_typ_351__bistable_default_template_name()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="VeraGridEngine.Templates.Functions.logic_and_events.latches_and_flip_flops.html#VeraGridEngine.Templates.Functions.logic_and_events.latches_and_flip_flops.typ_351__bistable.build_typ_351__bistable_template"><code class="docutils literal notranslate"><span class="pre">build_typ_351__bistable_template()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="VeraGridEngine.Templates.Functions.logic_and_events.latches_and_flip_flops.html#module-VeraGridEngine.Templates.Functions.logic_and_events.latches_and_flip_flops.typ_65__aflipflop">VeraGridEngine.Templates.Functions.logic_and_events.latches_and_flip_flops.typ_65__aflipflop module</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="VeraGridEngine.Templates.Functions.logic_and_events.latches_and_flip_flops.html#VeraGridEngine.Templates.Functions.logic_and_events.latches_and_flip_flops.typ_65__aflipflop.build_typ_65__aflipflop_default_template_name"><code class="docutils literal notranslate"><span class="pre">build_typ_65__aflipflop_default_template_name()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="VeraGridEngine.Templates.Functions.logic_and_events.latches_and_flip_flops.html#VeraGridEngine.Templates.Functions.logic_and_events.latches_and_flip_flops.typ_65__aflipflop.build_typ_65__aflipflop_template"><code class="docutils literal notranslate"><span class="pre">build_typ_65__aflipflop_template()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="VeraGridEngine.Templates.Functions.logic_and_events.latches_and_flip_flops.html#module-VeraGridEngine.Templates.Functions.logic_and_events.latches_and_flip_flops.typ_68__flipflop">VeraGridEngine.Templates.Functions.logic_and_events.latches_and_flip_flops.typ_68__flipflop module</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="VeraGridEngine.Templates.Functions.logic_and_events.latches_and_flip_flops.html#VeraGridEngine.Templates.Functions.logic_and_events.latches_and_flip_flops.typ_68__flipflop.build_typ_68__flipflop_default_template_name"><code class="docutils literal notranslate"><span class="pre">build_typ_68__flipflop_default_template_name()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="VeraGridEngine.Templates.Functions.logic_and_events.latches_and_flip_flops.html#VeraGridEngine.Templates.Functions.logic_and_events.latches_and_flip_flops.typ_68__flipflop.build_typ_68__flipflop_template"><code class="docutils literal notranslate"><span class="pre">build_typ_68__flipflop_template()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="VeraGridEngine.Templates.Functions.logic_and_events.latches_and_flip_flops.html#module-VeraGridEngine.Templates.Functions.logic_and_events.latches_and_flip_flops">Module contents</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="VeraGridEngine.Templates.Functions.logic_and_events.logic_gate.html">VeraGridEngine.Templates.Functions.logic_and_events.logic_gate package</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="VeraGridEngine.Templates.Functions.logic_and_events.logic_gate.html#submodules">Submodules</a></li>
+<li class="toctree-l2"><a class="reference internal" href="VeraGridEngine.Templates.Functions.logic_and_events.logic_gate.html#module-VeraGridEngine.Templates.Functions.logic_and_events.logic_gate.typ_334__and2">VeraGridEngine.Templates.Functions.logic_and_events.logic_gate.typ_334__and2 module</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="VeraGridEngine.Templates.Functions.logic_and_events.logic_gate.html#VeraGridEngine.Templates.Functions.logic_and_events.logic_gate.typ_334__and2.build_typ_334__and2_default_template_name"><code class="docutils literal notranslate"><span class="pre">build_typ_334__and2_default_template_name()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="VeraGridEngine.Templates.Functions.logic_and_events.logic_gate.html#VeraGridEngine.Templates.Functions.logic_and_events.logic_gate.typ_334__and2.build_typ_334__and2_template"><code class="docutils literal notranslate"><span class="pre">build_typ_334__and2_template()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="VeraGridEngine.Templates.Functions.logic_and_events.logic_gate.html#module-VeraGridEngine.Templates.Functions.logic_and_events.logic_gate.typ_335__and3">VeraGridEngine.Templates.Functions.logic_and_events.logic_gate.typ_335__and3 module</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="VeraGridEngine.Templates.Functions.logic_and_events.logic_gate.html#VeraGridEngine.Templates.Functions.logic_and_events.logic_gate.typ_335__and3.build_typ_335__and3_default_template_name"><code class="docutils literal notranslate"><span class="pre">build_typ_335__and3_default_template_name()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="VeraGridEngine.Templates.Functions.logic_and_events.logic_gate.html#VeraGridEngine.Templates.Functions.logic_and_events.logic_gate.typ_335__and3.build_typ_335__and3_template"><code class="docutils literal notranslate"><span class="pre">build_typ_335__and3_template()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="VeraGridEngine.Templates.Functions.logic_and_events.logic_gate.html#module-VeraGridEngine.Templates.Functions.logic_and_events.logic_gate.typ_336__and4">VeraGridEngine.Templates.Functions.logic_and_events.logic_gate.typ_336__and4 module</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="VeraGridEngine.Templates.Functions.logic_and_events.logic_gate.html#VeraGridEngine.Templates.Functions.logic_and_events.logic_gate.typ_336__and4.build_typ_336__and4_default_template_name"><code class="docutils literal notranslate"><span class="pre">build_typ_336__and4_default_template_name()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="VeraGridEngine.Templates.Functions.logic_and_events.logic_gate.html#VeraGridEngine.Templates.Functions.logic_and_events.logic_gate.typ_336__and4.build_typ_336__and4_template"><code class="docutils literal notranslate"><span class="pre">build_typ_336__and4_template()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="VeraGridEngine.Templates.Functions.logic_and_events.logic_gate.html#module-VeraGridEngine.Templates.Functions.logic_and_events.logic_gate.typ_337__eor">VeraGridEngine.Templates.Functions.logic_and_events.logic_gate.typ_337__eor module</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="VeraGridEngine.Templates.Functions.logic_and_events.logic_gate.html#VeraGridEngine.Templates.Functions.logic_and_events.logic_gate.typ_337__eor.build_typ_337__eor_default_template_name"><code class="docutils literal notranslate"><span class="pre">build_typ_337__eor_default_template_name()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="VeraGridEngine.Templates.Functions.logic_and_events.logic_gate.html#VeraGridEngine.Templates.Functions.logic_and_events.logic_gate.typ_337__eor.build_typ_337__eor_template"><code class="docutils literal notranslate"><span class="pre">build_typ_337__eor_template()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="VeraGridEngine.Templates.Functions.logic_and_events.logic_gate.html#module-VeraGridEngine.Templates.Functions.logic_and_events.logic_gate.typ_339__nor">VeraGridEngine.Templates.Functions.logic_and_events.logic_gate.typ_339__nor module</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="VeraGridEngine.Templates.Functions.logic_and_events.logic_gate.html#VeraGridEngine.Templates.Functions.logic_and_events.logic_gate.typ_339__nor.build_typ_339__nor_default_template_name"><code class="docutils literal notranslate"><span class="pre">build_typ_339__nor_default_template_name()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="VeraGridEngine.Templates.Functions.logic_and_events.logic_gate.html#VeraGridEngine.Templates.Functions.logic_and_events.logic_gate.typ_339__nor.build_typ_339__nor_template"><code class="docutils literal notranslate"><span class="pre">build_typ_339__nor_template()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="VeraGridEngine.Templates.Functions.logic_and_events.logic_gate.html#module-VeraGridEngine.Templates.Functions.logic_and_events.logic_gate.typ_340__not">VeraGridEngine.Templates.Functions.logic_and_events.logic_gate.typ_340__not module</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="VeraGridEngine.Templates.Functions.logic_and_events.logic_gate.html#VeraGridEngine.Templates.Functions.logic_and_events.logic_gate.typ_340__not.build_typ_340__not_default_template_name"><code class="docutils literal notranslate"><span class="pre">build_typ_340__not_default_template_name()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="VeraGridEngine.Templates.Functions.logic_and_events.logic_gate.html#VeraGridEngine.Templates.Functions.logic_and_events.logic_gate.typ_340__not.build_typ_340__not_template"><code class="docutils literal notranslate"><span class="pre">build_typ_340__not_template()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="VeraGridEngine.Templates.Functions.logic_and_events.logic_gate.html#module-VeraGridEngine.Templates.Functions.logic_and_events.logic_gate.typ_341__or2">VeraGridEngine.Templates.Functions.logic_and_events.logic_gate.typ_341__or2 module</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="VeraGridEngine.Templates.Functions.logic_and_events.logic_gate.html#VeraGridEngine.Templates.Functions.logic_and_events.logic_gate.typ_341__or2.build_typ_341__or2_default_template_name"><code class="docutils literal notranslate"><span class="pre">build_typ_341__or2_default_template_name()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="VeraGridEngine.Templates.Functions.logic_and_events.logic_gate.html#VeraGridEngine.Templates.Functions.logic_and_events.logic_gate.typ_341__or2.build_typ_341__or2_template"><code class="docutils literal notranslate"><span class="pre">build_typ_341__or2_template()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="VeraGridEngine.Templates.Functions.logic_and_events.logic_gate.html#module-VeraGridEngine.Templates.Functions.logic_and_events.logic_gate.typ_342__or3">VeraGridEngine.Templates.Functions.logic_and_events.logic_gate.typ_342__or3 module</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="VeraGridEngine.Templates.Functions.logic_and_events.logic_gate.html#VeraGridEngine.Templates.Functions.logic_and_events.logic_gate.typ_342__or3.build_typ_342__or3_default_template_name"><code class="docutils literal notranslate"><span class="pre">build_typ_342__or3_default_template_name()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="VeraGridEngine.Templates.Functions.logic_and_events.logic_gate.html#VeraGridEngine.Templates.Functions.logic_and_events.logic_gate.typ_342__or3.build_typ_342__or3_template"><code class="docutils literal notranslate"><span class="pre">build_typ_342__or3_template()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="VeraGridEngine.Templates.Functions.logic_and_events.logic_gate.html#module-VeraGridEngine.Templates.Functions.logic_and_events.logic_gate.typ_343__or4">VeraGridEngine.Templates.Functions.logic_and_events.logic_gate.typ_343__or4 module</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="VeraGridEngine.Templates.Functions.logic_and_events.logic_gate.html#VeraGridEngine.Templates.Functions.logic_and_events.logic_gate.typ_343__or4.build_typ_343__or4_default_template_name"><code class="docutils literal notranslate"><span class="pre">build_typ_343__or4_default_template_name()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="VeraGridEngine.Templates.Functions.logic_and_events.logic_gate.html#VeraGridEngine.Templates.Functions.logic_and_events.logic_gate.typ_343__or4.build_typ_343__or4_template"><code class="docutils literal notranslate"><span class="pre">build_typ_343__or4_template()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="VeraGridEngine.Templates.Functions.logic_and_events.logic_gate.html#module-VeraGridEngine.Templates.Functions.logic_and_events.logic_gate.typ_344__2_out_of_3_ip">VeraGridEngine.Templates.Functions.logic_and_events.logic_gate.typ_344__2_out_of_3_ip module</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="VeraGridEngine.Templates.Functions.logic_and_events.logic_gate.html#VeraGridEngine.Templates.Functions.logic_and_events.logic_gate.typ_344__2_out_of_3_ip.build_typ_344__2_out_of_3_ip_default_template_name"><code class="docutils literal notranslate"><span class="pre">build_typ_344__2_out_of_3_ip_default_template_name()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="VeraGridEngine.Templates.Functions.logic_and_events.logic_gate.html#VeraGridEngine.Templates.Functions.logic_and_events.logic_gate.typ_344__2_out_of_3_ip.build_typ_344__2_out_of_3_ip_template"><code class="docutils literal notranslate"><span class="pre">build_typ_344__2_out_of_3_ip_template()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="VeraGridEngine.Templates.Functions.logic_and_events.logic_gate.html#module-VeraGridEngine.Templates.Functions.logic_and_events.logic_gate.typ_345__and2_ip">VeraGridEngine.Templates.Functions.logic_and_events.logic_gate.typ_345__and2_ip module</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="VeraGridEngine.Templates.Functions.logic_and_events.logic_gate.html#VeraGridEngine.Templates.Functions.logic_and_events.logic_gate.typ_345__and2_ip.build_typ_345__and2_ip_default_template_name"><code class="docutils literal notranslate"><span class="pre">build_typ_345__and2_ip_default_template_name()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="VeraGridEngine.Templates.Functions.logic_and_events.logic_gate.html#VeraGridEngine.Templates.Functions.logic_and_events.logic_gate.typ_345__and2_ip.build_typ_345__and2_ip_template"><code class="docutils literal notranslate"><span class="pre">build_typ_345__and2_ip_template()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="VeraGridEngine.Templates.Functions.logic_and_events.logic_gate.html#module-VeraGridEngine.Templates.Functions.logic_and_events.logic_gate.typ_346__and3_ip">VeraGridEngine.Templates.Functions.logic_and_events.logic_gate.typ_346__and3_ip module</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="VeraGridEngine.Templates.Functions.logic_and_events.logic_gate.html#VeraGridEngine.Templates.Functions.logic_and_events.logic_gate.typ_346__and3_ip.build_typ_346__and3_ip_default_template_name"><code class="docutils literal notranslate"><span class="pre">build_typ_346__and3_ip_default_template_name()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="VeraGridEngine.Templates.Functions.logic_and_events.logic_gate.html#VeraGridEngine.Templates.Functions.logic_and_events.logic_gate.typ_346__and3_ip.build_typ_346__and3_ip_template"><code class="docutils literal notranslate"><span class="pre">build_typ_346__and3_ip_template()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="VeraGridEngine.Templates.Functions.logic_and_events.logic_gate.html#module-VeraGridEngine.Templates.Functions.logic_and_events.logic_gate.typ_347__invert_logic_ip">VeraGridEngine.Templates.Functions.logic_and_events.logic_gate.typ_347__invert_logic_ip module</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="VeraGridEngine.Templates.Functions.logic_and_events.logic_gate.html#VeraGridEngine.Templates.Functions.logic_and_events.logic_gate.typ_347__invert_logic_ip.build_typ_347__invert_logic_ip_default_template_name"><code class="docutils literal notranslate"><span class="pre">build_typ_347__invert_logic_ip_default_template_name()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="VeraGridEngine.Templates.Functions.logic_and_events.logic_gate.html#VeraGridEngine.Templates.Functions.logic_and_events.logic_gate.typ_347__invert_logic_ip.build_typ_347__invert_logic_ip_template"><code class="docutils literal notranslate"><span class="pre">build_typ_347__invert_logic_ip_template()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="VeraGridEngine.Templates.Functions.logic_and_events.logic_gate.html#module-VeraGridEngine.Templates.Functions.logic_and_events.logic_gate.typ_348__not_ip">VeraGridEngine.Templates.Functions.logic_and_events.logic_gate.typ_348__not_ip module</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="VeraGridEngine.Templates.Functions.logic_and_events.logic_gate.html#VeraGridEngine.Templates.Functions.logic_and_events.logic_gate.typ_348__not_ip.build_typ_348__not_ip_default_template_name"><code class="docutils literal notranslate"><span class="pre">build_typ_348__not_ip_default_template_name()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="VeraGridEngine.Templates.Functions.logic_and_events.logic_gate.html#VeraGridEngine.Templates.Functions.logic_and_events.logic_gate.typ_348__not_ip.build_typ_348__not_ip_template"><code class="docutils literal notranslate"><span class="pre">build_typ_348__not_ip_template()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="VeraGridEngine.Templates.Functions.logic_and_events.logic_gate.html#module-VeraGridEngine.Templates.Functions.logic_and_events.logic_gate.typ_349__or2_ip">VeraGridEngine.Templates.Functions.logic_and_events.logic_gate.typ_349__or2_ip module</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="VeraGridEngine.Templates.Functions.logic_and_events.logic_gate.html#VeraGridEngine.Templates.Functions.logic_and_events.logic_gate.typ_349__or2_ip.build_typ_349__or2_ip_default_template_name"><code class="docutils literal notranslate"><span class="pre">build_typ_349__or2_ip_default_template_name()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="VeraGridEngine.Templates.Functions.logic_and_events.logic_gate.html#VeraGridEngine.Templates.Functions.logic_and_events.logic_gate.typ_349__or2_ip.build_typ_349__or2_ip_template"><code class="docutils literal notranslate"><span class="pre">build_typ_349__or2_ip_template()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="VeraGridEngine.Templates.Functions.logic_and_events.logic_gate.html#module-VeraGridEngine.Templates.Functions.logic_and_events.logic_gate.typ_350__or3_ip">VeraGridEngine.Templates.Functions.logic_and_events.logic_gate.typ_350__or3_ip module</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="VeraGridEngine.Templates.Functions.logic_and_events.logic_gate.html#VeraGridEngine.Templates.Functions.logic_and_events.logic_gate.typ_350__or3_ip.build_typ_350__or3_ip_default_template_name"><code class="docutils literal notranslate"><span class="pre">build_typ_350__or3_ip_default_template_name()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="VeraGridEngine.Templates.Functions.logic_and_events.logic_gate.html#VeraGridEngine.Templates.Functions.logic_and_events.logic_gate.typ_350__or3_ip.build_typ_350__or3_ip_template"><code class="docutils literal notranslate"><span class="pre">build_typ_350__or3_ip_template()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="VeraGridEngine.Templates.Functions.logic_and_events.logic_gate.html#module-VeraGridEngine.Templates.Functions.logic_and_events.logic_gate">Module contents</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="VeraGridEngine.Templates.Functions.logic_and_events.selector_switch.html">VeraGridEngine.Templates.Functions.logic_and_events.selector_switch package</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="VeraGridEngine.Templates.Functions.logic_and_events.selector_switch.html#submodules">Submodules</a></li>
+<li class="toctree-l2"><a class="reference internal" href="VeraGridEngine.Templates.Functions.logic_and_events.selector_switch.html#module-VeraGridEngine.Templates.Functions.logic_and_events.selector_switch.typ_491__enable_1_sig_hold">VeraGridEngine.Templates.Functions.logic_and_events.selector_switch.typ_491__enable_1_sig_hold module</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="VeraGridEngine.Templates.Functions.logic_and_events.selector_switch.html#VeraGridEngine.Templates.Functions.logic_and_events.selector_switch.typ_491__enable_1_sig_hold.build_typ_491__enable_1_sig_hold_default_template_name"><code class="docutils literal notranslate"><span class="pre">build_typ_491__enable_1_sig_hold_default_template_name()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="VeraGridEngine.Templates.Functions.logic_and_events.selector_switch.html#VeraGridEngine.Templates.Functions.logic_and_events.selector_switch.typ_491__enable_1_sig_hold.build_typ_491__enable_1_sig_hold_template"><code class="docutils literal notranslate"><span class="pre">build_typ_491__enable_1_sig_hold_template()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="VeraGridEngine.Templates.Functions.logic_and_events.selector_switch.html#module-VeraGridEngine.Templates.Functions.logic_and_events.selector_switch.typ_492__enable_1_sig">VeraGridEngine.Templates.Functions.logic_and_events.selector_switch.typ_492__enable_1_sig module</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="VeraGridEngine.Templates.Functions.logic_and_events.selector_switch.html#VeraGridEngine.Templates.Functions.logic_and_events.selector_switch.typ_492__enable_1_sig.build_typ_492__enable_1_sig_default_template_name"><code class="docutils literal notranslate"><span class="pre">build_typ_492__enable_1_sig_default_template_name()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="VeraGridEngine.Templates.Functions.logic_and_events.selector_switch.html#VeraGridEngine.Templates.Functions.logic_and_events.selector_switch.typ_492__enable_1_sig.build_typ_492__enable_1_sig_template"><code class="docutils literal notranslate"><span class="pre">build_typ_492__enable_1_sig_template()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="VeraGridEngine.Templates.Functions.logic_and_events.selector_switch.html#module-VeraGridEngine.Templates.Functions.logic_and_events.selector_switch.typ_493__enable_2_sig_hold">VeraGridEngine.Templates.Functions.logic_and_events.selector_switch.typ_493__enable_2_sig_hold module</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="VeraGridEngine.Templates.Functions.logic_and_events.selector_switch.html#VeraGridEngine.Templates.Functions.logic_and_events.selector_switch.typ_493__enable_2_sig_hold.build_typ_493__enable_2_sig_hold_default_template_name"><code class="docutils literal notranslate"><span class="pre">build_typ_493__enable_2_sig_hold_default_template_name()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="VeraGridEngine.Templates.Functions.logic_and_events.selector_switch.html#VeraGridEngine.Templates.Functions.logic_and_events.selector_switch.typ_493__enable_2_sig_hold.build_typ_493__enable_2_sig_hold_template"><code class="docutils literal notranslate"><span class="pre">build_typ_493__enable_2_sig_hold_template()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="VeraGridEngine.Templates.Functions.logic_and_events.selector_switch.html#module-VeraGridEngine.Templates.Functions.logic_and_events.selector_switch.typ_494__enable_2_sig">VeraGridEngine.Templates.Functions.logic_and_events.selector_switch.typ_494__enable_2_sig module</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="VeraGridEngine.Templates.Functions.logic_and_events.selector_switch.html#VeraGridEngine.Templates.Functions.logic_and_events.selector_switch.typ_494__enable_2_sig.build_typ_494__enable_2_sig_default_template_name"><code class="docutils literal notranslate"><span class="pre">build_typ_494__enable_2_sig_default_template_name()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="VeraGridEngine.Templates.Functions.logic_and_events.selector_switch.html#VeraGridEngine.Templates.Functions.logic_and_events.selector_switch.typ_494__enable_2_sig.build_typ_494__enable_2_sig_template"><code class="docutils literal notranslate"><span class="pre">build_typ_494__enable_2_sig_template()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="VeraGridEngine.Templates.Functions.logic_and_events.selector_switch.html#module-VeraGridEngine.Templates.Functions.logic_and_events.selector_switch.typ_495__enable_3_sig_hold">VeraGridEngine.Templates.Functions.logic_and_events.selector_switch.typ_495__enable_3_sig_hold module</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="VeraGridEngine.Templates.Functions.logic_and_events.selector_switch.html#VeraGridEngine.Templates.Functions.logic_and_events.selector_switch.typ_495__enable_3_sig_hold.build_typ_495__enable_3_sig_hold_default_template_name"><code class="docutils literal notranslate"><span class="pre">build_typ_495__enable_3_sig_hold_default_template_name()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="VeraGridEngine.Templates.Functions.logic_and_events.selector_switch.html#VeraGridEngine.Templates.Functions.logic_and_events.selector_switch.typ_495__enable_3_sig_hold.build_typ_495__enable_3_sig_hold_template"><code class="docutils literal notranslate"><span class="pre">build_typ_495__enable_3_sig_hold_template()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="VeraGridEngine.Templates.Functions.logic_and_events.selector_switch.html#module-VeraGridEngine.Templates.Functions.logic_and_events.selector_switch.typ_496__enable_3_sig">VeraGridEngine.Templates.Functions.logic_and_events.selector_switch.typ_496__enable_3_sig module</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="VeraGridEngine.Templates.Functions.logic_and_events.selector_switch.html#VeraGridEngine.Templates.Functions.logic_and_events.selector_switch.typ_496__enable_3_sig.build_typ_496__enable_3_sig_default_template_name"><code class="docutils literal notranslate"><span class="pre">build_typ_496__enable_3_sig_default_template_name()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="VeraGridEngine.Templates.Functions.logic_and_events.selector_switch.html#VeraGridEngine.Templates.Functions.logic_and_events.selector_switch.typ_496__enable_3_sig.build_typ_496__enable_3_sig_template"><code class="docutils literal notranslate"><span class="pre">build_typ_496__enable_3_sig_template()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="VeraGridEngine.Templates.Functions.logic_and_events.selector_switch.html#module-VeraGridEngine.Templates.Functions.logic_and_events.selector_switch.typ_497__enable_4_sig_hold">VeraGridEngine.Templates.Functions.logic_and_events.selector_switch.typ_497__enable_4_sig_hold module</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="VeraGridEngine.Templates.Functions.logic_and_events.selector_switch.html#VeraGridEngine.Templates.Functions.logic_and_events.selector_switch.typ_497__enable_4_sig_hold.build_typ_497__enable_4_sig_hold_default_template_name"><code class="docutils literal notranslate"><span class="pre">build_typ_497__enable_4_sig_hold_default_template_name()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="VeraGridEngine.Templates.Functions.logic_and_events.selector_switch.html#VeraGridEngine.Templates.Functions.logic_and_events.selector_switch.typ_497__enable_4_sig_hold.build_typ_497__enable_4_sig_hold_template"><code class="docutils literal notranslate"><span class="pre">build_typ_497__enable_4_sig_hold_template()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="VeraGridEngine.Templates.Functions.logic_and_events.selector_switch.html#module-VeraGridEngine.Templates.Functions.logic_and_events.selector_switch.typ_498__enable_4_sig">VeraGridEngine.Templates.Functions.logic_and_events.selector_switch.typ_498__enable_4_sig module</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="VeraGridEngine.Templates.Functions.logic_and_events.selector_switch.html#VeraGridEngine.Templates.Functions.logic_and_events.selector_switch.typ_498__enable_4_sig.build_typ_498__enable_4_sig_default_template_name"><code class="docutils literal notranslate"><span class="pre">build_typ_498__enable_4_sig_default_template_name()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="VeraGridEngine.Templates.Functions.logic_and_events.selector_switch.html#VeraGridEngine.Templates.Functions.logic_and_events.selector_switch.typ_498__enable_4_sig.build_typ_498__enable_4_sig_template"><code class="docutils literal notranslate"><span class="pre">build_typ_498__enable_4_sig_template()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="VeraGridEngine.Templates.Functions.logic_and_events.selector_switch.html#module-VeraGridEngine.Templates.Functions.logic_and_events.selector_switch.typ_499__enable_5_sig_hold">VeraGridEngine.Templates.Functions.logic_and_events.selector_switch.typ_499__enable_5_sig_hold module</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="VeraGridEngine.Templates.Functions.logic_and_events.selector_switch.html#VeraGridEngine.Templates.Functions.logic_and_events.selector_switch.typ_499__enable_5_sig_hold.build_typ_499__enable_5_sig_hold_default_template_name"><code class="docutils literal notranslate"><span class="pre">build_typ_499__enable_5_sig_hold_default_template_name()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="VeraGridEngine.Templates.Functions.logic_and_events.selector_switch.html#VeraGridEngine.Templates.Functions.logic_and_events.selector_switch.typ_499__enable_5_sig_hold.build_typ_499__enable_5_sig_hold_template"><code class="docutils literal notranslate"><span class="pre">build_typ_499__enable_5_sig_hold_template()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="VeraGridEngine.Templates.Functions.logic_and_events.selector_switch.html#module-VeraGridEngine.Templates.Functions.logic_and_events.selector_switch.typ_500__enable_5_sig">VeraGridEngine.Templates.Functions.logic_and_events.selector_switch.typ_500__enable_5_sig module</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="VeraGridEngine.Templates.Functions.logic_and_events.selector_switch.html#VeraGridEngine.Templates.Functions.logic_and_events.selector_switch.typ_500__enable_5_sig.build_typ_500__enable_5_sig_default_template_name"><code class="docutils literal notranslate"><span class="pre">build_typ_500__enable_5_sig_default_template_name()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="VeraGridEngine.Templates.Functions.logic_and_events.selector_switch.html#VeraGridEngine.Templates.Functions.logic_and_events.selector_switch.typ_500__enable_5_sig.build_typ_500__enable_5_sig_template"><code class="docutils literal notranslate"><span class="pre">build_typ_500__enable_5_sig_template()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="VeraGridEngine.Templates.Functions.logic_and_events.selector_switch.html#module-VeraGridEngine.Templates.Functions.logic_and_events.selector_switch.typ_501__enable_6_sig_hold">VeraGridEngine.Templates.Functions.logic_and_events.selector_switch.typ_501__enable_6_sig_hold module</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="VeraGridEngine.Templates.Functions.logic_and_events.selector_switch.html#VeraGridEngine.Templates.Functions.logic_and_events.selector_switch.typ_501__enable_6_sig_hold.build_typ_501__enable_6_sig_hold_default_template_name"><code class="docutils literal notranslate"><span class="pre">build_typ_501__enable_6_sig_hold_default_template_name()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="VeraGridEngine.Templates.Functions.logic_and_events.selector_switch.html#VeraGridEngine.Templates.Functions.logic_and_events.selector_switch.typ_501__enable_6_sig_hold.build_typ_501__enable_6_sig_hold_template"><code class="docutils literal notranslate"><span class="pre">build_typ_501__enable_6_sig_hold_template()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="VeraGridEngine.Templates.Functions.logic_and_events.selector_switch.html#module-VeraGridEngine.Templates.Functions.logic_and_events.selector_switch.typ_502__enable_7_sig_hold">VeraGridEngine.Templates.Functions.logic_and_events.selector_switch.typ_502__enable_7_sig_hold module</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="VeraGridEngine.Templates.Functions.logic_and_events.selector_switch.html#VeraGridEngine.Templates.Functions.logic_and_events.selector_switch.typ_502__enable_7_sig_hold.build_typ_502__enable_7_sig_hold_default_template_name"><code class="docutils literal notranslate"><span class="pre">build_typ_502__enable_7_sig_hold_default_template_name()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="VeraGridEngine.Templates.Functions.logic_and_events.selector_switch.html#VeraGridEngine.Templates.Functions.logic_and_events.selector_switch.typ_502__enable_7_sig_hold.build_typ_502__enable_7_sig_hold_template"><code class="docutils literal notranslate"><span class="pre">build_typ_502__enable_7_sig_hold_template()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="VeraGridEngine.Templates.Functions.logic_and_events.selector_switch.html#module-VeraGridEngine.Templates.Functions.logic_and_events.selector_switch.typ_503__enable_8_sig_hold">VeraGridEngine.Templates.Functions.logic_and_events.selector_switch.typ_503__enable_8_sig_hold module</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="VeraGridEngine.Templates.Functions.logic_and_events.selector_switch.html#VeraGridEngine.Templates.Functions.logic_and_events.selector_switch.typ_503__enable_8_sig_hold.build_typ_503__enable_8_sig_hold_default_template_name"><code class="docutils literal notranslate"><span class="pre">build_typ_503__enable_8_sig_hold_default_template_name()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="VeraGridEngine.Templates.Functions.logic_and_events.selector_switch.html#VeraGridEngine.Templates.Functions.logic_and_events.selector_switch.typ_503__enable_8_sig_hold.build_typ_503__enable_8_sig_hold_template"><code class="docutils literal notranslate"><span class="pre">build_typ_503__enable_8_sig_hold_template()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="VeraGridEngine.Templates.Functions.logic_and_events.selector_switch.html#module-VeraGridEngine.Templates.Functions.logic_and_events.selector_switch.typ_504__enable_signal_fixed">VeraGridEngine.Templates.Functions.logic_and_events.selector_switch.typ_504__enable_signal_fixed module</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="VeraGridEngine.Templates.Functions.logic_and_events.selector_switch.html#VeraGridEngine.Templates.Functions.logic_and_events.selector_switch.typ_504__enable_signal_fixed.build_typ_504__enable_signal_fixed_default_template_name"><code class="docutils literal notranslate"><span class="pre">build_typ_504__enable_signal_fixed_default_template_name()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="VeraGridEngine.Templates.Functions.logic_and_events.selector_switch.html#VeraGridEngine.Templates.Functions.logic_and_events.selector_switch.typ_504__enable_signal_fixed.build_typ_504__enable_signal_fixed_template"><code class="docutils literal notranslate"><span class="pre">build_typ_504__enable_signal_fixed_template()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="VeraGridEngine.Templates.Functions.logic_and_events.selector_switch.html#module-VeraGridEngine.Templates.Functions.logic_and_events.selector_switch.typ_505__enable_signal">VeraGridEngine.Templates.Functions.logic_and_events.selector_switch.typ_505__enable_signal module</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="VeraGridEngine.Templates.Functions.logic_and_events.selector_switch.html#VeraGridEngine.Templates.Functions.logic_and_events.selector_switch.typ_505__enable_signal.build_typ_505__enable_signal_default_template_name"><code class="docutils literal notranslate"><span class="pre">build_typ_505__enable_signal_default_template_name()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="VeraGridEngine.Templates.Functions.logic_and_events.selector_switch.html#VeraGridEngine.Templates.Functions.logic_and_events.selector_switch.typ_505__enable_signal.build_typ_505__enable_signal_template"><code class="docutils literal notranslate"><span class="pre">build_typ_505__enable_signal_template()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="VeraGridEngine.Templates.Functions.logic_and_events.selector_switch.html#module-VeraGridEngine.Templates.Functions.logic_and_events.selector_switch.typ_506__switch_par_1_1_by_par_fixed">VeraGridEngine.Templates.Functions.logic_and_events.selector_switch.typ_506__switch_par_1_1_by_par_fixed module</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="VeraGridEngine.Templates.Functions.logic_and_events.selector_switch.html#VeraGridEngine.Templates.Functions.logic_and_events.selector_switch.typ_506__switch_par_1_1_by_par_fixed.build_typ_506__switch_par_1_1_by_par_fixed_default_template_name"><code class="docutils literal notranslate"><span class="pre">build_typ_506__switch_par_1_1_by_par_fixed_default_template_name()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="VeraGridEngine.Templates.Functions.logic_and_events.selector_switch.html#VeraGridEngine.Templates.Functions.logic_and_events.selector_switch.typ_506__switch_par_1_1_by_par_fixed.build_typ_506__switch_par_1_1_by_par_fixed_template"><code class="docutils literal notranslate"><span class="pre">build_typ_506__switch_par_1_1_by_par_fixed_template()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="VeraGridEngine.Templates.Functions.logic_and_events.selector_switch.html#module-VeraGridEngine.Templates.Functions.logic_and_events.selector_switch.typ_507__switch_par_1_1_by_par">VeraGridEngine.Templates.Functions.logic_and_events.selector_switch.typ_507__switch_par_1_1_by_par module</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="VeraGridEngine.Templates.Functions.logic_and_events.selector_switch.html#VeraGridEngine.Templates.Functions.logic_and_events.selector_switch.typ_507__switch_par_1_1_by_par.build_typ_507__switch_par_1_1_by_par_default_template_name"><code class="docutils literal notranslate"><span class="pre">build_typ_507__switch_par_1_1_by_par_default_template_name()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="VeraGridEngine.Templates.Functions.logic_and_events.selector_switch.html#VeraGridEngine.Templates.Functions.logic_and_events.selector_switch.typ_507__switch_par_1_1_by_par.build_typ_507__switch_par_1_1_by_par_template"><code class="docutils literal notranslate"><span class="pre">build_typ_507__switch_par_1_1_by_par_template()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="VeraGridEngine.Templates.Functions.logic_and_events.selector_switch.html#module-VeraGridEngine.Templates.Functions.logic_and_events.selector_switch.typ_508__switch_par_1_2_by_par">VeraGridEngine.Templates.Functions.logic_and_events.selector_switch.typ_508__switch_par_1_2_by_par module</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="VeraGridEngine.Templates.Functions.logic_and_events.selector_switch.html#VeraGridEngine.Templates.Functions.logic_and_events.selector_switch.typ_508__switch_par_1_2_by_par.build_typ_508__switch_par_1_2_by_par_default_template_name"><code class="docutils literal notranslate"><span class="pre">build_typ_508__switch_par_1_2_by_par_default_template_name()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="VeraGridEngine.Templates.Functions.logic_and_events.selector_switch.html#VeraGridEngine.Templates.Functions.logic_and_events.selector_switch.typ_508__switch_par_1_2_by_par.build_typ_508__switch_par_1_2_by_par_template"><code class="docutils literal notranslate"><span class="pre">build_typ_508__switch_par_1_2_by_par_template()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="VeraGridEngine.Templates.Functions.logic_and_events.selector_switch.html#module-VeraGridEngine.Templates.Functions.logic_and_events.selector_switch.typ_509__switch_par_1_2_by_sig">VeraGridEngine.Templates.Functions.logic_and_events.selector_switch.typ_509__switch_par_1_2_by_sig module</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="VeraGridEngine.Templates.Functions.logic_and_events.selector_switch.html#VeraGridEngine.Templates.Functions.logic_and_events.selector_switch.typ_509__switch_par_1_2_by_sig.build_typ_509__switch_par_1_2_by_sig_default_template_name"><code class="docutils literal notranslate"><span class="pre">build_typ_509__switch_par_1_2_by_sig_default_template_name()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="VeraGridEngine.Templates.Functions.logic_and_events.selector_switch.html#VeraGridEngine.Templates.Functions.logic_and_events.selector_switch.typ_509__switch_par_1_2_by_sig.build_typ_509__switch_par_1_2_by_sig_template"><code class="docutils literal notranslate"><span class="pre">build_typ_509__switch_par_1_2_by_sig_template()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="VeraGridEngine.Templates.Functions.logic_and_events.selector_switch.html#module-VeraGridEngine.Templates.Functions.logic_and_events.selector_switch.typ_510__switch_par_2_1_by_par">VeraGridEngine.Templates.Functions.logic_and_events.selector_switch.typ_510__switch_par_2_1_by_par module</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="VeraGridEngine.Templates.Functions.logic_and_events.selector_switch.html#VeraGridEngine.Templates.Functions.logic_and_events.selector_switch.typ_510__switch_par_2_1_by_par.build_typ_510__switch_par_2_1_by_par_default_template_name"><code class="docutils literal notranslate"><span class="pre">build_typ_510__switch_par_2_1_by_par_default_template_name()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="VeraGridEngine.Templates.Functions.logic_and_events.selector_switch.html#VeraGridEngine.Templates.Functions.logic_and_events.selector_switch.typ_510__switch_par_2_1_by_par.build_typ_510__switch_par_2_1_by_par_template"><code class="docutils literal notranslate"><span class="pre">build_typ_510__switch_par_2_1_by_par_template()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="VeraGridEngine.Templates.Functions.logic_and_events.selector_switch.html#module-VeraGridEngine.Templates.Functions.logic_and_events.selector_switch.typ_511__switch_par_2_1_by_sig">VeraGridEngine.Templates.Functions.logic_and_events.selector_switch.typ_511__switch_par_2_1_by_sig module</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="VeraGridEngine.Templates.Functions.logic_and_events.selector_switch.html#VeraGridEngine.Templates.Functions.logic_and_events.selector_switch.typ_511__switch_par_2_1_by_sig.build_typ_511__switch_par_2_1_by_sig_default_template_name"><code class="docutils literal notranslate"><span class="pre">build_typ_511__switch_par_2_1_by_sig_default_template_name()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="VeraGridEngine.Templates.Functions.logic_and_events.selector_switch.html#VeraGridEngine.Templates.Functions.logic_and_events.selector_switch.typ_511__switch_par_2_1_by_sig.build_typ_511__switch_par_2_1_by_sig_template"><code class="docutils literal notranslate"><span class="pre">build_typ_511__switch_par_2_1_by_sig_template()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="VeraGridEngine.Templates.Functions.logic_and_events.selector_switch.html#module-VeraGridEngine.Templates.Functions.logic_and_events.selector_switch.typ_512__switch_sig_1_1_by_sig_fixed">VeraGridEngine.Templates.Functions.logic_and_events.selector_switch.typ_512__switch_sig_1_1_by_sig_fixed module</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="VeraGridEngine.Templates.Functions.logic_and_events.selector_switch.html#VeraGridEngine.Templates.Functions.logic_and_events.selector_switch.typ_512__switch_sig_1_1_by_sig_fixed.build_typ_512__switch_sig_1_1_by_sig_fixed_default_template_name"><code class="docutils literal notranslate"><span class="pre">build_typ_512__switch_sig_1_1_by_sig_fixed_default_template_name()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="VeraGridEngine.Templates.Functions.logic_and_events.selector_switch.html#VeraGridEngine.Templates.Functions.logic_and_events.selector_switch.typ_512__switch_sig_1_1_by_sig_fixed.build_typ_512__switch_sig_1_1_by_sig_fixed_template"><code class="docutils literal notranslate"><span class="pre">build_typ_512__switch_sig_1_1_by_sig_fixed_template()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="VeraGridEngine.Templates.Functions.logic_and_events.selector_switch.html#module-VeraGridEngine.Templates.Functions.logic_and_events.selector_switch.typ_513__switch_sig_1_1_by_sig">VeraGridEngine.Templates.Functions.logic_and_events.selector_switch.typ_513__switch_sig_1_1_by_sig module</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="VeraGridEngine.Templates.Functions.logic_and_events.selector_switch.html#VeraGridEngine.Templates.Functions.logic_and_events.selector_switch.typ_513__switch_sig_1_1_by_sig.build_typ_513__switch_sig_1_1_by_sig_default_template_name"><code class="docutils literal notranslate"><span class="pre">build_typ_513__switch_sig_1_1_by_sig_default_template_name()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="VeraGridEngine.Templates.Functions.logic_and_events.selector_switch.html#VeraGridEngine.Templates.Functions.logic_and_events.selector_switch.typ_513__switch_sig_1_1_by_sig.build_typ_513__switch_sig_1_1_by_sig_template"><code class="docutils literal notranslate"><span class="pre">build_typ_513__switch_sig_1_1_by_sig_template()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="VeraGridEngine.Templates.Functions.logic_and_events.selector_switch.html#module-VeraGridEngine.Templates.Functions.logic_and_events.selector_switch.typ_514__switch_sig_1_2_by_par_bool">VeraGridEngine.Templates.Functions.logic_and_events.selector_switch.typ_514__switch_sig_1_2_by_par_bool module</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="VeraGridEngine.Templates.Functions.logic_and_events.selector_switch.html#VeraGridEngine.Templates.Functions.logic_and_events.selector_switch.typ_514__switch_sig_1_2_by_par_bool.build_typ_514__switch_sig_1_2_by_par_bool_default_template_name"><code class="docutils literal notranslate"><span class="pre">build_typ_514__switch_sig_1_2_by_par_bool_default_template_name()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="VeraGridEngine.Templates.Functions.logic_and_events.selector_switch.html#VeraGridEngine.Templates.Functions.logic_and_events.selector_switch.typ_514__switch_sig_1_2_by_par_bool.build_typ_514__switch_sig_1_2_by_par_bool_template"><code class="docutils literal notranslate"><span class="pre">build_typ_514__switch_sig_1_2_by_par_bool_template()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="VeraGridEngine.Templates.Functions.logic_and_events.selector_switch.html#module-VeraGridEngine.Templates.Functions.logic_and_events.selector_switch.typ_515__switch_sig_1_2_by_par">VeraGridEngine.Templates.Functions.logic_and_events.selector_switch.typ_515__switch_sig_1_2_by_par module</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="VeraGridEngine.Templates.Functions.logic_and_events.selector_switch.html#VeraGridEngine.Templates.Functions.logic_and_events.selector_switch.typ_515__switch_sig_1_2_by_par.build_typ_515__switch_sig_1_2_by_par_default_template_name"><code class="docutils literal notranslate"><span class="pre">build_typ_515__switch_sig_1_2_by_par_default_template_name()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="VeraGridEngine.Templates.Functions.logic_and_events.selector_switch.html#VeraGridEngine.Templates.Functions.logic_and_events.selector_switch.typ_515__switch_sig_1_2_by_par.build_typ_515__switch_sig_1_2_by_par_template"><code class="docutils literal notranslate"><span class="pre">build_typ_515__switch_sig_1_2_by_par_template()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="VeraGridEngine.Templates.Functions.logic_and_events.selector_switch.html#module-VeraGridEngine.Templates.Functions.logic_and_events.selector_switch.typ_516__switch_sig_1_2_by_sig">VeraGridEngine.Templates.Functions.logic_and_events.selector_switch.typ_516__switch_sig_1_2_by_sig module</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="VeraGridEngine.Templates.Functions.logic_and_events.selector_switch.html#VeraGridEngine.Templates.Functions.logic_and_events.selector_switch.typ_516__switch_sig_1_2_by_sig.build_typ_516__switch_sig_1_2_by_sig_default_template_name"><code class="docutils literal notranslate"><span class="pre">build_typ_516__switch_sig_1_2_by_sig_default_template_name()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="VeraGridEngine.Templates.Functions.logic_and_events.selector_switch.html#VeraGridEngine.Templates.Functions.logic_and_events.selector_switch.typ_516__switch_sig_1_2_by_sig.build_typ_516__switch_sig_1_2_by_sig_template"><code class="docutils literal notranslate"><span class="pre">build_typ_516__switch_sig_1_2_by_sig_template()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="VeraGridEngine.Templates.Functions.logic_and_events.selector_switch.html#module-VeraGridEngine.Templates.Functions.logic_and_events.selector_switch.typ_517__switch_sig_2_1_not_eq_k_by_s_p">VeraGridEngine.Templates.Functions.logic_and_events.selector_switch.typ_517__switch_sig_2_1_not_eq_k_by_s_p module</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="VeraGridEngine.Templates.Functions.logic_and_events.selector_switch.html#VeraGridEngine.Templates.Functions.logic_and_events.selector_switch.typ_517__switch_sig_2_1_not_eq_k_by_s_p.build_typ_517__switch_sig_2_1_not_eq_k_by_s_p_default_template_name"><code class="docutils literal notranslate"><span class="pre">build_typ_517__switch_sig_2_1_not_eq_k_by_s_p_default_template_name()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="VeraGridEngine.Templates.Functions.logic_and_events.selector_switch.html#VeraGridEngine.Templates.Functions.logic_and_events.selector_switch.typ_517__switch_sig_2_1_not_eq_k_by_s_p.build_typ_517__switch_sig_2_1_not_eq_k_by_s_p_template"><code class="docutils literal notranslate"><span class="pre">build_typ_517__switch_sig_2_1_not_eq_k_by_s_p_template()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="VeraGridEngine.Templates.Functions.logic_and_events.selector_switch.html#module-VeraGridEngine.Templates.Functions.logic_and_events.selector_switch.typ_518__switch_sig_2_1_by_par_bool">VeraGridEngine.Templates.Functions.logic_and_events.selector_switch.typ_518__switch_sig_2_1_by_par_bool module</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="VeraGridEngine.Templates.Functions.logic_and_events.selector_switch.html#VeraGridEngine.Templates.Functions.logic_and_events.selector_switch.typ_518__switch_sig_2_1_by_par_bool.build_typ_518__switch_sig_2_1_by_par_bool_default_template_name"><code class="docutils literal notranslate"><span class="pre">build_typ_518__switch_sig_2_1_by_par_bool_default_template_name()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="VeraGridEngine.Templates.Functions.logic_and_events.selector_switch.html#VeraGridEngine.Templates.Functions.logic_and_events.selector_switch.typ_518__switch_sig_2_1_by_par_bool.build_typ_518__switch_sig_2_1_by_par_bool_template"><code class="docutils literal notranslate"><span class="pre">build_typ_518__switch_sig_2_1_by_par_bool_template()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="VeraGridEngine.Templates.Functions.logic_and_events.selector_switch.html#module-VeraGridEngine.Templates.Functions.logic_and_events.selector_switch.typ_519__switch_sig_2_1_by_par">VeraGridEngine.Templates.Functions.logic_and_events.selector_switch.typ_519__switch_sig_2_1_by_par module</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="VeraGridEngine.Templates.Functions.logic_and_events.selector_switch.html#VeraGridEngine.Templates.Functions.logic_and_events.selector_switch.typ_519__switch_sig_2_1_by_par.build_typ_519__switch_sig_2_1_by_par_default_template_name"><code class="docutils literal notranslate"><span class="pre">build_typ_519__switch_sig_2_1_by_par_default_template_name()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="VeraGridEngine.Templates.Functions.logic_and_events.selector_switch.html#VeraGridEngine.Templates.Functions.logic_and_events.selector_switch.typ_519__switch_sig_2_1_by_par.build_typ_519__switch_sig_2_1_by_par_template"><code class="docutils literal notranslate"><span class="pre">build_typ_519__switch_sig_2_1_by_par_template()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="VeraGridEngine.Templates.Functions.logic_and_events.selector_switch.html#module-VeraGridEngine.Templates.Functions.logic_and_events.selector_switch.typ_520__switch_sig_2_1_by_sig_bool">VeraGridEngine.Templates.Functions.logic_and_events.selector_switch.typ_520__switch_sig_2_1_by_sig_bool module</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="VeraGridEngine.Templates.Functions.logic_and_events.selector_switch.html#VeraGridEngine.Templates.Functions.logic_and_events.selector_switch.typ_520__switch_sig_2_1_by_sig_bool.build_typ_520__switch_sig_2_1_by_sig_bool_default_template_name"><code class="docutils literal notranslate"><span class="pre">build_typ_520__switch_sig_2_1_by_sig_bool_default_template_name()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="VeraGridEngine.Templates.Functions.logic_and_events.selector_switch.html#VeraGridEngine.Templates.Functions.logic_and_events.selector_switch.typ_520__switch_sig_2_1_by_sig_bool.build_typ_520__switch_sig_2_1_by_sig_bool_template"><code class="docutils literal notranslate"><span class="pre">build_typ_520__switch_sig_2_1_by_sig_bool_template()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="VeraGridEngine.Templates.Functions.logic_and_events.selector_switch.html#module-VeraGridEngine.Templates.Functions.logic_and_events.selector_switch.typ_521__switch_sig_2_1_by_sig_fixed">VeraGridEngine.Templates.Functions.logic_and_events.selector_switch.typ_521__switch_sig_2_1_by_sig_fixed module</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="VeraGridEngine.Templates.Functions.logic_and_events.selector_switch.html#VeraGridEngine.Templates.Functions.logic_and_events.selector_switch.typ_521__switch_sig_2_1_by_sig_fixed.build_typ_521__switch_sig_2_1_by_sig_fixed_default_template_name"><code class="docutils literal notranslate"><span class="pre">build_typ_521__switch_sig_2_1_by_sig_fixed_default_template_name()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="VeraGridEngine.Templates.Functions.logic_and_events.selector_switch.html#VeraGridEngine.Templates.Functions.logic_and_events.selector_switch.typ_521__switch_sig_2_1_by_sig_fixed.build_typ_521__switch_sig_2_1_by_sig_fixed_template"><code class="docutils literal notranslate"><span class="pre">build_typ_521__switch_sig_2_1_by_sig_fixed_template()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="VeraGridEngine.Templates.Functions.logic_and_events.selector_switch.html#module-VeraGridEngine.Templates.Functions.logic_and_events.selector_switch.typ_522__switch_sig_2_1_by_sig">VeraGridEngine.Templates.Functions.logic_and_events.selector_switch.typ_522__switch_sig_2_1_by_sig module</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="VeraGridEngine.Templates.Functions.logic_and_events.selector_switch.html#VeraGridEngine.Templates.Functions.logic_and_events.selector_switch.typ_522__switch_sig_2_1_by_sig.build_typ_522__switch_sig_2_1_by_sig_default_template_name"><code class="docutils literal notranslate"><span class="pre">build_typ_522__switch_sig_2_1_by_sig_default_template_name()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="VeraGridEngine.Templates.Functions.logic_and_events.selector_switch.html#VeraGridEngine.Templates.Functions.logic_and_events.selector_switch.typ_522__switch_sig_2_1_by_sig.build_typ_522__switch_sig_2_1_by_sig_template"><code class="docutils literal notranslate"><span class="pre">build_typ_522__switch_sig_2_1_by_sig_template()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="VeraGridEngine.Templates.Functions.logic_and_events.selector_switch.html#module-VeraGridEngine.Templates.Functions.logic_and_events.selector_switch.typ_523__switch_sig_3_1_by_sig">VeraGridEngine.Templates.Functions.logic_and_events.selector_switch.typ_523__switch_sig_3_1_by_sig module</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="VeraGridEngine.Templates.Functions.logic_and_events.selector_switch.html#VeraGridEngine.Templates.Functions.logic_and_events.selector_switch.typ_523__switch_sig_3_1_by_sig.build_typ_523__switch_sig_3_1_by_sig_default_template_name"><code class="docutils literal notranslate"><span class="pre">build_typ_523__switch_sig_3_1_by_sig_default_template_name()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="VeraGridEngine.Templates.Functions.logic_and_events.selector_switch.html#VeraGridEngine.Templates.Functions.logic_and_events.selector_switch.typ_523__switch_sig_3_1_by_sig.build_typ_523__switch_sig_3_1_by_sig_template"><code class="docutils literal notranslate"><span class="pre">build_typ_523__switch_sig_3_1_by_sig_template()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="VeraGridEngine.Templates.Functions.logic_and_events.selector_switch.html#module-VeraGridEngine.Templates.Functions.logic_and_events.selector_switch.typ_524__switch_sig_4_1_by_sig">VeraGridEngine.Templates.Functions.logic_and_events.selector_switch.typ_524__switch_sig_4_1_by_sig module</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="VeraGridEngine.Templates.Functions.logic_and_events.selector_switch.html#VeraGridEngine.Templates.Functions.logic_and_events.selector_switch.typ_524__switch_sig_4_1_by_sig.build_typ_524__switch_sig_4_1_by_sig_default_template_name"><code class="docutils literal notranslate"><span class="pre">build_typ_524__switch_sig_4_1_by_sig_default_template_name()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="VeraGridEngine.Templates.Functions.logic_and_events.selector_switch.html#VeraGridEngine.Templates.Functions.logic_and_events.selector_switch.typ_524__switch_sig_4_1_by_sig.build_typ_524__switch_sig_4_1_by_sig_template"><code class="docutils literal notranslate"><span class="pre">build_typ_524__switch_sig_4_1_by_sig_template()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="VeraGridEngine.Templates.Functions.logic_and_events.selector_switch.html#module-VeraGridEngine.Templates.Functions.logic_and_events.selector_switch.typ_525__switch_sw_equal_c_2s_1s">VeraGridEngine.Templates.Functions.logic_and_events.selector_switch.typ_525__switch_sw_equal_c_2s_1s module</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="VeraGridEngine.Templates.Functions.logic_and_events.selector_switch.html#VeraGridEngine.Templates.Functions.logic_and_events.selector_switch.typ_525__switch_sw_equal_c_2s_1s.build_typ_525__switch_sw_equal_c_2s_1s_default_template_name"><code class="docutils literal notranslate"><span class="pre">build_typ_525__switch_sw_equal_c_2s_1s_default_template_name()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="VeraGridEngine.Templates.Functions.logic_and_events.selector_switch.html#VeraGridEngine.Templates.Functions.logic_and_events.selector_switch.typ_525__switch_sw_equal_c_2s_1s.build_typ_525__switch_sw_equal_c_2s_1s_template"><code class="docutils literal notranslate"><span class="pre">build_typ_525__switch_sw_equal_c_2s_1s_template()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="VeraGridEngine.Templates.Functions.logic_and_events.selector_switch.html#module-VeraGridEngine.Templates.Functions.logic_and_events.selector_switch.typ_526__switch_sw_greater_than_c_2s_1s">VeraGridEngine.Templates.Functions.logic_and_events.selector_switch.typ_526__switch_sw_greater_than_c_2s_1s module</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="VeraGridEngine.Templates.Functions.logic_and_events.selector_switch.html#VeraGridEngine.Templates.Functions.logic_and_events.selector_switch.typ_526__switch_sw_greater_than_c_2s_1s.build_typ_526__switch_sw_greater_than_c_2s_1s_default_template_name"><code class="docutils literal notranslate"><span class="pre">build_typ_526__switch_sw_greater_than_c_2s_1s_default_template_name()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="VeraGridEngine.Templates.Functions.logic_and_events.selector_switch.html#VeraGridEngine.Templates.Functions.logic_and_events.selector_switch.typ_526__switch_sw_greater_than_c_2s_1s.build_typ_526__switch_sw_greater_than_c_2s_1s_template"><code class="docutils literal notranslate"><span class="pre">build_typ_526__switch_sw_greater_than_c_2s_1s_template()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="VeraGridEngine.Templates.Functions.logic_and_events.selector_switch.html#module-VeraGridEngine.Templates.Functions.logic_and_events.selector_switch.typ_527__switch_sw_greater_than_or_equal_c_2s_1s">VeraGridEngine.Templates.Functions.logic_and_events.selector_switch.typ_527__switch_sw_greater_than_or_equal_c_2s_1s module</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="VeraGridEngine.Templates.Functions.logic_and_events.selector_switch.html#VeraGridEngine.Templates.Functions.logic_and_events.selector_switch.typ_527__switch_sw_greater_than_or_equal_c_2s_1s.build_typ_527__switch_sw_greater_than_or_equal_c_2s_1s_default_template_name"><code class="docutils literal notranslate"><span class="pre">build_typ_527__switch_sw_greater_than_or_equal_c_2s_1s_default_template_name()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="VeraGridEngine.Templates.Functions.logic_and_events.selector_switch.html#VeraGridEngine.Templates.Functions.logic_and_events.selector_switch.typ_527__switch_sw_greater_than_or_equal_c_2s_1s.build_typ_527__switch_sw_greater_than_or_equal_c_2s_1s_template"><code class="docutils literal notranslate"><span class="pre">build_typ_527__switch_sw_greater_than_or_equal_c_2s_1s_template()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="VeraGridEngine.Templates.Functions.logic_and_events.selector_switch.html#module-VeraGridEngine.Templates.Functions.logic_and_events.selector_switch.typ_528__switch_sw_not_equal_c_2s_1s">VeraGridEngine.Templates.Functions.logic_and_events.selector_switch.typ_528__switch_sw_not_equal_c_2s_1s module</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="VeraGridEngine.Templates.Functions.logic_and_events.selector_switch.html#VeraGridEngine.Templates.Functions.logic_and_events.selector_switch.typ_528__switch_sw_not_equal_c_2s_1s.build_typ_528__switch_sw_not_equal_c_2s_1s_default_template_name"><code class="docutils literal notranslate"><span class="pre">build_typ_528__switch_sw_not_equal_c_2s_1s_default_template_name()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="VeraGridEngine.Templates.Functions.logic_and_events.selector_switch.html#VeraGridEngine.Templates.Functions.logic_and_events.selector_switch.typ_528__switch_sw_not_equal_c_2s_1s.build_typ_528__switch_sw_not_equal_c_2s_1s_template"><code class="docutils literal notranslate"><span class="pre">build_typ_528__switch_sw_not_equal_c_2s_1s_template()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="VeraGridEngine.Templates.Functions.logic_and_events.selector_switch.html#module-VeraGridEngine.Templates.Functions.logic_and_events.selector_switch.typ_529__switch_sw_smaller_than_c_2s_1s">VeraGridEngine.Templates.Functions.logic_and_events.selector_switch.typ_529__switch_sw_smaller_than_c_2s_1s module</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="VeraGridEngine.Templates.Functions.logic_and_events.selector_switch.html#VeraGridEngine.Templates.Functions.logic_and_events.selector_switch.typ_529__switch_sw_smaller_than_c_2s_1s.build_typ_529__switch_sw_smaller_than_c_2s_1s_default_template_name"><code class="docutils literal notranslate"><span class="pre">build_typ_529__switch_sw_smaller_than_c_2s_1s_default_template_name()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="VeraGridEngine.Templates.Functions.logic_and_events.selector_switch.html#VeraGridEngine.Templates.Functions.logic_and_events.selector_switch.typ_529__switch_sw_smaller_than_c_2s_1s.build_typ_529__switch_sw_smaller_than_c_2s_1s_template"><code class="docutils literal notranslate"><span class="pre">build_typ_529__switch_sw_smaller_than_c_2s_1s_template()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="VeraGridEngine.Templates.Functions.logic_and_events.selector_switch.html#module-VeraGridEngine.Templates.Functions.logic_and_events.selector_switch.typ_530__switch_sw_smaller_than_or_equal_c_2s_1s">VeraGridEngine.Templates.Functions.logic_and_events.selector_switch.typ_530__switch_sw_smaller_than_or_equal_c_2s_1s module</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="VeraGridEngine.Templates.Functions.logic_and_events.selector_switch.html#VeraGridEngine.Templates.Functions.logic_and_events.selector_switch.typ_530__switch_sw_smaller_than_or_equal_c_2s_1s.build_typ_530__switch_sw_smaller_than_or_equal_c_2s_1s_default_template_name"><code class="docutils literal notranslate"><span class="pre">build_typ_530__switch_sw_smaller_than_or_equal_c_2s_1s_default_template_name()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="VeraGridEngine.Templates.Functions.logic_and_events.selector_switch.html#VeraGridEngine.Templates.Functions.logic_and_events.selector_switch.typ_530__switch_sw_smaller_than_or_equal_c_2s_1s.build_typ_530__switch_sw_smaller_than_or_equal_c_2s_1s_template"><code class="docutils literal notranslate"><span class="pre">build_typ_530__switch_sw_smaller_than_or_equal_c_2s_1s_template()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="VeraGridEngine.Templates.Functions.logic_and_events.selector_switch.html#module-VeraGridEngine.Templates.Functions.logic_and_events.selector_switch.typ_83__select">VeraGridEngine.Templates.Functions.logic_and_events.selector_switch.typ_83__select module</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="VeraGridEngine.Templates.Functions.logic_and_events.selector_switch.html#VeraGridEngine.Templates.Functions.logic_and_events.selector_switch.typ_83__select.build_typ_83__select_default_template_name"><code class="docutils literal notranslate"><span class="pre">build_typ_83__select_default_template_name()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="VeraGridEngine.Templates.Functions.logic_and_events.selector_switch.html#VeraGridEngine.Templates.Functions.logic_and_events.selector_switch.typ_83__select.build_typ_83__select_template"><code class="docutils literal notranslate"><span class="pre">build_typ_83__select_template()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="VeraGridEngine.Templates.Functions.logic_and_events.selector_switch.html#module-VeraGridEngine.Templates.Functions.logic_and_events.selector_switch.typ_84__select_const">VeraGridEngine.Templates.Functions.logic_and_events.selector_switch.typ_84__select_const module</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="VeraGridEngine.Templates.Functions.logic_and_events.selector_switch.html#VeraGridEngine.Templates.Functions.logic_and_events.selector_switch.typ_84__select_const.build_typ_84__select_const_default_template_name"><code class="docutils literal notranslate"><span class="pre">build_typ_84__select_const_default_template_name()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="VeraGridEngine.Templates.Functions.logic_and_events.selector_switch.html#VeraGridEngine.Templates.Functions.logic_and_events.selector_switch.typ_84__select_const.build_typ_84__select_const_template"><code class="docutils literal notranslate"><span class="pre">build_typ_84__select_const_template()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="VeraGridEngine.Templates.Functions.logic_and_events.selector_switch.html#module-VeraGridEngine.Templates.Functions.logic_and_events.selector_switch.typ_85__selfix">VeraGridEngine.Templates.Functions.logic_and_events.selector_switch.typ_85__selfix module</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="VeraGridEngine.Templates.Functions.logic_and_events.selector_switch.html#VeraGridEngine.Templates.Functions.logic_and_events.selector_switch.typ_85__selfix.build_typ_85__selfix_default_template_name"><code class="docutils literal notranslate"><span class="pre">build_typ_85__selfix_default_template_name()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="VeraGridEngine.Templates.Functions.logic_and_events.selector_switch.html#VeraGridEngine.Templates.Functions.logic_and_events.selector_switch.typ_85__selfix.build_typ_85__selfix_template"><code class="docutils literal notranslate"><span class="pre">build_typ_85__selfix_template()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="VeraGridEngine.Templates.Functions.logic_and_events.selector_switch.html#module-VeraGridEngine.Templates.Functions.logic_and_events.selector_switch.typ_86__selfix_const">VeraGridEngine.Templates.Functions.logic_and_events.selector_switch.typ_86__selfix_const module</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="VeraGridEngine.Templates.Functions.logic_and_events.selector_switch.html#VeraGridEngine.Templates.Functions.logic_and_events.selector_switch.typ_86__selfix_const.build_typ_86__selfix_const_default_template_name"><code class="docutils literal notranslate"><span class="pre">build_typ_86__selfix_const_default_template_name()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="VeraGridEngine.Templates.Functions.logic_and_events.selector_switch.html#VeraGridEngine.Templates.Functions.logic_and_events.selector_switch.typ_86__selfix_const.build_typ_86__selfix_const_template"><code class="docutils literal notranslate"><span class="pre">build_typ_86__selfix_const_template()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="VeraGridEngine.Templates.Functions.logic_and_events.selector_switch.html#module-VeraGridEngine.Templates.Functions.logic_and_events.selector_switch">Module contents</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="VeraGridEngine.Templates.Functions.logic_and_events.timed_comparator.html">VeraGridEngine.Templates.Functions.logic_and_events.timed_comparator package</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="VeraGridEngine.Templates.Functions.logic_and_events.timed_comparator.html#submodules">Submodules</a></li>
+<li class="toctree-l2"><a class="reference internal" href="VeraGridEngine.Templates.Functions.logic_and_events.timed_comparator.html#module-VeraGridEngine.Templates.Functions.logic_and_events.timed_comparator.typ_33__abs_in_greater_than_c_ip">VeraGridEngine.Templates.Functions.logic_and_events.timed_comparator.typ_33__abs_in_greater_than_c_ip module</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="VeraGridEngine.Templates.Functions.logic_and_events.timed_comparator.html#VeraGridEngine.Templates.Functions.logic_and_events.timed_comparator.typ_33__abs_in_greater_than_c_ip.build_typ_33__abs_in_greater_than_c_ip_default_template_name"><code class="docutils literal notranslate"><span class="pre">build_typ_33__abs_in_greater_than_c_ip_default_template_name()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="VeraGridEngine.Templates.Functions.logic_and_events.timed_comparator.html#VeraGridEngine.Templates.Functions.logic_and_events.timed_comparator.typ_33__abs_in_greater_than_c_ip.build_typ_33__abs_in_greater_than_c_ip_template"><code class="docutils literal notranslate"><span class="pre">build_typ_33__abs_in_greater_than_c_ip_template()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="VeraGridEngine.Templates.Functions.logic_and_events.timed_comparator.html#module-VeraGridEngine.Templates.Functions.logic_and_events.timed_comparator.typ_34__abs_in_less_than_c_ip">VeraGridEngine.Templates.Functions.logic_and_events.timed_comparator.typ_34__abs_in_less_than_c_ip module</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="VeraGridEngine.Templates.Functions.logic_and_events.timed_comparator.html#VeraGridEngine.Templates.Functions.logic_and_events.timed_comparator.typ_34__abs_in_less_than_c_ip.build_typ_34__abs_in_less_than_c_ip_default_template_name"><code class="docutils literal notranslate"><span class="pre">build_typ_34__abs_in_less_than_c_ip_default_template_name()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="VeraGridEngine.Templates.Functions.logic_and_events.timed_comparator.html#VeraGridEngine.Templates.Functions.logic_and_events.timed_comparator.typ_34__abs_in_less_than_c_ip.build_typ_34__abs_in_less_than_c_ip_template"><code class="docutils literal notranslate"><span class="pre">build_typ_34__abs_in_less_than_c_ip_template()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="VeraGridEngine.Templates.Functions.logic_and_events.timed_comparator.html#module-VeraGridEngine.Templates.Functions.logic_and_events.timed_comparator.typ_35__yi_equals_c_ip">VeraGridEngine.Templates.Functions.logic_and_events.timed_comparator.typ_35__yi_equals_c_ip module</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="VeraGridEngine.Templates.Functions.logic_and_events.timed_comparator.html#VeraGridEngine.Templates.Functions.logic_and_events.timed_comparator.typ_35__yi_equals_c_ip.build_typ_35__yi_equals_c_ip_default_template_name"><code class="docutils literal notranslate"><span class="pre">build_typ_35__yi_equals_c_ip_default_template_name()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="VeraGridEngine.Templates.Functions.logic_and_events.timed_comparator.html#VeraGridEngine.Templates.Functions.logic_and_events.timed_comparator.typ_35__yi_equals_c_ip.build_typ_35__yi_equals_c_ip_template"><code class="docutils literal notranslate"><span class="pre">build_typ_35__yi_equals_c_ip_template()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="VeraGridEngine.Templates.Functions.logic_and_events.timed_comparator.html#module-VeraGridEngine.Templates.Functions.logic_and_events.timed_comparator.typ_36__yi_greater_than_c_ip">VeraGridEngine.Templates.Functions.logic_and_events.timed_comparator.typ_36__yi_greater_than_c_ip module</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="VeraGridEngine.Templates.Functions.logic_and_events.timed_comparator.html#VeraGridEngine.Templates.Functions.logic_and_events.timed_comparator.typ_36__yi_greater_than_c_ip.build_typ_36__yi_greater_than_c_ip_default_template_name"><code class="docutils literal notranslate"><span class="pre">build_typ_36__yi_greater_than_c_ip_default_template_name()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="VeraGridEngine.Templates.Functions.logic_and_events.timed_comparator.html#VeraGridEngine.Templates.Functions.logic_and_events.timed_comparator.typ_36__yi_greater_than_c_ip.build_typ_36__yi_greater_than_c_ip_template"><code class="docutils literal notranslate"><span class="pre">build_typ_36__yi_greater_than_c_ip_template()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="VeraGridEngine.Templates.Functions.logic_and_events.timed_comparator.html#module-VeraGridEngine.Templates.Functions.logic_and_events.timed_comparator.typ_37__yi_greater_than_or_equal_c_ip">VeraGridEngine.Templates.Functions.logic_and_events.timed_comparator.typ_37__yi_greater_than_or_equal_c_ip module</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="VeraGridEngine.Templates.Functions.logic_and_events.timed_comparator.html#VeraGridEngine.Templates.Functions.logic_and_events.timed_comparator.typ_37__yi_greater_than_or_equal_c_ip.build_typ_37__yi_greater_than_or_equal_c_ip_default_template_name"><code class="docutils literal notranslate"><span class="pre">build_typ_37__yi_greater_than_or_equal_c_ip_default_template_name()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="VeraGridEngine.Templates.Functions.logic_and_events.timed_comparator.html#VeraGridEngine.Templates.Functions.logic_and_events.timed_comparator.typ_37__yi_greater_than_or_equal_c_ip.build_typ_37__yi_greater_than_or_equal_c_ip_template"><code class="docutils literal notranslate"><span class="pre">build_typ_37__yi_greater_than_or_equal_c_ip_template()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="VeraGridEngine.Templates.Functions.logic_and_events.timed_comparator.html#module-VeraGridEngine.Templates.Functions.logic_and_events.timed_comparator.typ_38__yi_less_than_c_ip">VeraGridEngine.Templates.Functions.logic_and_events.timed_comparator.typ_38__yi_less_than_c_ip module</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="VeraGridEngine.Templates.Functions.logic_and_events.timed_comparator.html#VeraGridEngine.Templates.Functions.logic_and_events.timed_comparator.typ_38__yi_less_than_c_ip.build_typ_38__yi_less_than_c_ip_default_template_name"><code class="docutils literal notranslate"><span class="pre">build_typ_38__yi_less_than_c_ip_default_template_name()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="VeraGridEngine.Templates.Functions.logic_and_events.timed_comparator.html#VeraGridEngine.Templates.Functions.logic_and_events.timed_comparator.typ_38__yi_less_than_c_ip.build_typ_38__yi_less_than_c_ip_template"><code class="docutils literal notranslate"><span class="pre">build_typ_38__yi_less_than_c_ip_template()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="VeraGridEngine.Templates.Functions.logic_and_events.timed_comparator.html#module-VeraGridEngine.Templates.Functions.logic_and_events.timed_comparator.typ_39__yi_less_than_or_equal_c_ip">VeraGridEngine.Templates.Functions.logic_and_events.timed_comparator.typ_39__yi_less_than_or_equal_c_ip module</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="VeraGridEngine.Templates.Functions.logic_and_events.timed_comparator.html#VeraGridEngine.Templates.Functions.logic_and_events.timed_comparator.typ_39__yi_less_than_or_equal_c_ip.build_typ_39__yi_less_than_or_equal_c_ip_default_template_name"><code class="docutils literal notranslate"><span class="pre">build_typ_39__yi_less_than_or_equal_c_ip_default_template_name()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="VeraGridEngine.Templates.Functions.logic_and_events.timed_comparator.html#VeraGridEngine.Templates.Functions.logic_and_events.timed_comparator.typ_39__yi_less_than_or_equal_c_ip.build_typ_39__yi_less_than_or_equal_c_ip_template"><code class="docutils literal notranslate"><span class="pre">build_typ_39__yi_less_than_or_equal_c_ip_template()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="VeraGridEngine.Templates.Functions.logic_and_events.timed_comparator.html#module-VeraGridEngine.Templates.Functions.logic_and_events.timed_comparator.typ_40__yi1_equals_yi2_ip">VeraGridEngine.Templates.Functions.logic_and_events.timed_comparator.typ_40__yi1_equals_yi2_ip module</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="VeraGridEngine.Templates.Functions.logic_and_events.timed_comparator.html#VeraGridEngine.Templates.Functions.logic_and_events.timed_comparator.typ_40__yi1_equals_yi2_ip.build_typ_40__yi1_equals_yi2_ip_default_template_name"><code class="docutils literal notranslate"><span class="pre">build_typ_40__yi1_equals_yi2_ip_default_template_name()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="VeraGridEngine.Templates.Functions.logic_and_events.timed_comparator.html#VeraGridEngine.Templates.Functions.logic_and_events.timed_comparator.typ_40__yi1_equals_yi2_ip.build_typ_40__yi1_equals_yi2_ip_template"><code class="docutils literal notranslate"><span class="pre">build_typ_40__yi1_equals_yi2_ip_template()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="VeraGridEngine.Templates.Functions.logic_and_events.timed_comparator.html#module-VeraGridEngine.Templates.Functions.logic_and_events.timed_comparator.typ_41__yi1_greater_than_or_equal_yi2_ip">VeraGridEngine.Templates.Functions.logic_and_events.timed_comparator.typ_41__yi1_greater_than_or_equal_yi2_ip module</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="VeraGridEngine.Templates.Functions.logic_and_events.timed_comparator.html#VeraGridEngine.Templates.Functions.logic_and_events.timed_comparator.typ_41__yi1_greater_than_or_equal_yi2_ip.build_typ_41__yi1_greater_than_or_equal_yi2_ip_default_template_name"><code class="docutils literal notranslate"><span class="pre">build_typ_41__yi1_greater_than_or_equal_yi2_ip_default_template_name()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="VeraGridEngine.Templates.Functions.logic_and_events.timed_comparator.html#VeraGridEngine.Templates.Functions.logic_and_events.timed_comparator.typ_41__yi1_greater_than_or_equal_yi2_ip.build_typ_41__yi1_greater_than_or_equal_yi2_ip_template"><code class="docutils literal notranslate"><span class="pre">build_typ_41__yi1_greater_than_or_equal_yi2_ip_template()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="VeraGridEngine.Templates.Functions.logic_and_events.timed_comparator.html#module-VeraGridEngine.Templates.Functions.logic_and_events.timed_comparator.typ_42__yi1_greater_than_yi2_ip">VeraGridEngine.Templates.Functions.logic_and_events.timed_comparator.typ_42__yi1_greater_than_yi2_ip module</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="VeraGridEngine.Templates.Functions.logic_and_events.timed_comparator.html#VeraGridEngine.Templates.Functions.logic_and_events.timed_comparator.typ_42__yi1_greater_than_yi2_ip.build_typ_42__yi1_greater_than_yi2_ip_default_template_name"><code class="docutils literal notranslate"><span class="pre">build_typ_42__yi1_greater_than_yi2_ip_default_template_name()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="VeraGridEngine.Templates.Functions.logic_and_events.timed_comparator.html#VeraGridEngine.Templates.Functions.logic_and_events.timed_comparator.typ_42__yi1_greater_than_yi2_ip.build_typ_42__yi1_greater_than_yi2_ip_template"><code class="docutils literal notranslate"><span class="pre">build_typ_42__yi1_greater_than_yi2_ip_template()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="VeraGridEngine.Templates.Functions.logic_and_events.timed_comparator.html#module-VeraGridEngine.Templates.Functions.logic_and_events.timed_comparator.typ_43__yi1_less_than_or_equal_yi2_ip">VeraGridEngine.Templates.Functions.logic_and_events.timed_comparator.typ_43__yi1_less_than_or_equal_yi2_ip module</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="VeraGridEngine.Templates.Functions.logic_and_events.timed_comparator.html#VeraGridEngine.Templates.Functions.logic_and_events.timed_comparator.typ_43__yi1_less_than_or_equal_yi2_ip.build_typ_43__yi1_less_than_or_equal_yi2_ip_default_template_name"><code class="docutils literal notranslate"><span class="pre">build_typ_43__yi1_less_than_or_equal_yi2_ip_default_template_name()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="VeraGridEngine.Templates.Functions.logic_and_events.timed_comparator.html#VeraGridEngine.Templates.Functions.logic_and_events.timed_comparator.typ_43__yi1_less_than_or_equal_yi2_ip.build_typ_43__yi1_less_than_or_equal_yi2_ip_template"><code class="docutils literal notranslate"><span class="pre">build_typ_43__yi1_less_than_or_equal_yi2_ip_template()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="VeraGridEngine.Templates.Functions.logic_and_events.timed_comparator.html#module-VeraGridEngine.Templates.Functions.logic_and_events.timed_comparator.typ_44__yi1_less_than_yi2_ip">VeraGridEngine.Templates.Functions.logic_and_events.timed_comparator.typ_44__yi1_less_than_yi2_ip module</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="VeraGridEngine.Templates.Functions.logic_and_events.timed_comparator.html#VeraGridEngine.Templates.Functions.logic_and_events.timed_comparator.typ_44__yi1_less_than_yi2_ip.build_typ_44__yi1_less_than_yi2_ip_default_template_name"><code class="docutils literal notranslate"><span class="pre">build_typ_44__yi1_less_than_yi2_ip_default_template_name()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="VeraGridEngine.Templates.Functions.logic_and_events.timed_comparator.html#VeraGridEngine.Templates.Functions.logic_and_events.timed_comparator.typ_44__yi1_less_than_yi2_ip.build_typ_44__yi1_less_than_yi2_ip_template"><code class="docutils literal notranslate"><span class="pre">build_typ_44__yi1_less_than_yi2_ip_template()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="VeraGridEngine.Templates.Functions.logic_and_events.timed_comparator.html#module-VeraGridEngine.Templates.Functions.logic_and_events.timed_comparator.typ_78__picdro">VeraGridEngine.Templates.Functions.logic_and_events.timed_comparator.typ_78__picdro module</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="VeraGridEngine.Templates.Functions.logic_and_events.timed_comparator.html#VeraGridEngine.Templates.Functions.logic_and_events.timed_comparator.typ_78__picdro.build_typ_78__picdro_default_template_name"><code class="docutils literal notranslate"><span class="pre">build_typ_78__picdro_default_template_name()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="VeraGridEngine.Templates.Functions.logic_and_events.timed_comparator.html#VeraGridEngine.Templates.Functions.logic_and_events.timed_comparator.typ_78__picdro.build_typ_78__picdro_template"><code class="docutils literal notranslate"><span class="pre">build_typ_78__picdro_template()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="VeraGridEngine.Templates.Functions.logic_and_events.timed_comparator.html#module-VeraGridEngine.Templates.Functions.logic_and_events.timed_comparator.typ_79__picdro_const">VeraGridEngine.Templates.Functions.logic_and_events.timed_comparator.typ_79__picdro_const module</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="VeraGridEngine.Templates.Functions.logic_and_events.timed_comparator.html#VeraGridEngine.Templates.Functions.logic_and_events.timed_comparator.typ_79__picdro_const.build_typ_79__picdro_const_default_template_name"><code class="docutils literal notranslate"><span class="pre">build_typ_79__picdro_const_default_template_name()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="VeraGridEngine.Templates.Functions.logic_and_events.timed_comparator.html#VeraGridEngine.Templates.Functions.logic_and_events.timed_comparator.typ_79__picdro_const.build_typ_79__picdro_const_template"><code class="docutils literal notranslate"><span class="pre">build_typ_79__picdro_const_template()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="VeraGridEngine.Templates.Functions.logic_and_events.timed_comparator.html#module-VeraGridEngine.Templates.Functions.logic_and_events.timed_comparator">Module contents</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="VeraGridEngine.Templates.Functions.logic_and_events.timers.html">VeraGridEngine.Templates.Functions.logic_and_events.timers package</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="VeraGridEngine.Templates.Functions.logic_and_events.timers.html#submodules">Submodules</a></li>
+<li class="toctree-l2"><a class="reference internal" href="VeraGridEngine.Templates.Functions.logic_and_events.timers.html#module-VeraGridEngine.Templates.Functions.logic_and_events.timers.typ_353__monostable">VeraGridEngine.Templates.Functions.logic_and_events.timers.typ_353__monostable module</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="VeraGridEngine.Templates.Functions.logic_and_events.timers.html#VeraGridEngine.Templates.Functions.logic_and_events.timers.typ_353__monostable.build_typ_353__monostable_default_template_name"><code class="docutils literal notranslate"><span class="pre">build_typ_353__monostable_default_template_name()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="VeraGridEngine.Templates.Functions.logic_and_events.timers.html#VeraGridEngine.Templates.Functions.logic_and_events.timers.typ_353__monostable.build_typ_353__monostable_template"><code class="docutils literal notranslate"><span class="pre">build_typ_353__monostable_template()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="VeraGridEngine.Templates.Functions.logic_and_events.timers.html#module-VeraGridEngine.Templates.Functions.logic_and_events.timers.typ_531__timer_reset">VeraGridEngine.Templates.Functions.logic_and_events.timers.typ_531__timer_reset module</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="VeraGridEngine.Templates.Functions.logic_and_events.timers.html#VeraGridEngine.Templates.Functions.logic_and_events.timers.typ_531__timer_reset.build_typ_531__timer_reset_default_template_name"><code class="docutils literal notranslate"><span class="pre">build_typ_531__timer_reset_default_template_name()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="VeraGridEngine.Templates.Functions.logic_and_events.timers.html#VeraGridEngine.Templates.Functions.logic_and_events.timers.typ_531__timer_reset.build_typ_531__timer_reset_template"><code class="docutils literal notranslate"><span class="pre">build_typ_531__timer_reset_template()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="VeraGridEngine.Templates.Functions.logic_and_events.timers.html#module-VeraGridEngine.Templates.Functions.logic_and_events.timers.typ_532__timer_reset_hold_reset_t0_reset_incfw">VeraGridEngine.Templates.Functions.logic_and_events.timers.typ_532__timer_reset_hold_reset_t0_reset_incfw module</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="VeraGridEngine.Templates.Functions.logic_and_events.timers.html#VeraGridEngine.Templates.Functions.logic_and_events.timers.typ_532__timer_reset_hold_reset_t0_reset_incfw.build_typ_532__timer_reset_hold_reset_t0_reset_incfw_default_template_name"><code class="docutils literal notranslate"><span class="pre">build_typ_532__timer_reset_hold_reset_t0_reset_incfw_default_template_name()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="VeraGridEngine.Templates.Functions.logic_and_events.timers.html#VeraGridEngine.Templates.Functions.logic_and_events.timers.typ_532__timer_reset_hold_reset_t0_reset_incfw.build_typ_532__timer_reset_hold_reset_t0_reset_incfw_template"><code class="docutils literal notranslate"><span class="pre">build_typ_532__timer_reset_hold_reset_t0_reset_incfw_template()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="VeraGridEngine.Templates.Functions.logic_and_events.timers.html#module-VeraGridEngine.Templates.Functions.logic_and_events.timers">Module contents</a></li>
+</ul>
+</li>
+</ul>
+</div>
+</section>
+<section id="module-VeraGridEngine.Templates.Functions.logic_and_events">
+<span id="module-contents"></span><h2>Module contents<a class="headerlink" href="#module-VeraGridEngine.Templates.Functions.logic_and_events" title="Link to this heading"></a></h2>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="VeraGridEngine.Templates.Functions.limits_and_nonlinearities.saturation.html" class="btn btn-neutral float-left" title="VeraGridEngine.Templates.Functions.limits_and_nonlinearities.saturation package" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="VeraGridEngine.Templates.Functions.logic_and_events.comparator.html" class="btn btn-neutral float-right" title="VeraGridEngine.Templates.Functions.logic_and_events.comparator package" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2025, Santiago Peñate Vera et. al..</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

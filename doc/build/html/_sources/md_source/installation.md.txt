@@ -11,112 +11,21 @@ pip install veragrid
 
 ---
 
-## 0. Zero-to-Hero Guide: Installing & Maintaining VeraGrid
+## Windows setup
 
-This section takes you from choosing the right installation path for your operating system and workflow to running, updating, and troubleshooting VeraGrid cleanly.
-
-### 0.1 Conceptual & Architectural Foundations
-
-#### Level 1 — Why Installation Choices Matter
-VeraGrid is written in Python and relies on compiled scientific libraries (such as NumPy) and a Qt-based desktop interface. Unlike a single static executable, Python applications share an interpreter and package environment. Installing VeraGrid into an isolated environment—or choosing the standalone Windows installer—prevents dependency version conflicts with other Python projects on your machine while keeping upgrades predictable.
-
-#### Level 2 — Core Package Architecture (`VeraGrid` vs. `VeraGridEngine`)
-VeraGrid is split into two main PyPI packages with distinct roles:
-
-| Package | What It Includes | Primary Use Case |
-| :--- | :--- | :--- |
-| **`VeraGrid`** | Full Qt graphical user interface + `VeraGridEngine` | Interactive desktop modeling, schematic/map editing, and visual inspection. |
-| **`VeraGridEngine`** | Headless data model (`MultiCircuit`, `NumericalCircuit`) + simulation drivers | Automated Python scripts, batch calculations, server backends, and AI training. |
-| **Windows Standalone Setup** | Bundled Windows installer (`https://eroots.tech/veragrid-form`) | Windows users who want a standard desktop installer without managing Python. |
-
-#### Level 3 — How VeraGrid Implements Launch, Updates & Optional Add-ons
-- **Isolated Virtual Environments**: Creating a dedicated `venv` (`python3 -m venv vg5venv`) isolates `VeraGrid` and its dependencies from your global Python installation and registers the `veragrid` console launcher script inside the environment's `bin/` (or `Scripts\`) directory.
-- **Direct Python Entry Point**: If `veragrid` is not on your shell `PATH`, the GUI can always be launched directly from Python via `from VeraGrid.ExecuteVeraGrid import runVeraGrid; runVeraGrid()` (which you can also save in a desktop shortcut).
-- **In-App Updater**: Inside the GUI, **Help** $\rightarrow$ **About** opens the built-in update dialog to upgrade VeraGrid and its key dependencies without manually running `pip` commands.
-- **Optional Local AI (`llama-cpp-python`)**: Local AI features on Ubuntu Linux with NVIDIA GPUs use a CUDA-enabled build of `llama-cpp-python==0.3.23` compiled with `nvidia-cuda-toolkit` and `CMAKE_ARGS="-DGGML_CUDA=on -DGGML_CUDA_FORCE_CUBLAS=on -DLLAVA_BUILD=off -DCMAKE_CUDA_ARCHITECTURES=native"`.
-
-#### Level 4 — Common Pitfalls & Best Practices
-- **Global `pip install` pollution**: Avoid installing `VeraGrid` into your system Python; always activate a dedicated `venv` first so system tools and other projects remain unaffected.
-- **`pip` vs. `pip3` on Linux/macOS**: On systems where Python 2/3 aliases coexist or `pip` is unmapped, use `pip3` (or `python3 -m pip`) inside your activated `venv`.
-- **Silent crashes on ARM-based macOS (Apple Silicon)**: Standard PyPI `numpy` wheels compiled against OpenBLAS can conflict with macOS Accelerate and cause sudden crashes. Rebuilding NumPy from source (`python -m pip install -U --no-binary :all: numpy` with Xcode installed) resolves this.
-- **Installing the wrong package**: Installing `VeraGridEngine` alone does **not** include the Qt GUI; if you want the desktop application, install `VeraGrid`.
-
----
-
-### 0.2 Step-by-Step Practical Guide
-
-#### Step 1 — Prerequisites Checklist
-Before installing, verify:
-1. **Operating System & Path Choice**: Decide between the **Windows standalone installer** (no Python setup needed) or a **Python virtual environment** (Windows, Linux, or macOS).
-2. **Python Interpreter**: For Python-based installs, ensure Python 3 is installed (`python3 --version`).
-3. **Optional Tooling**:
-   - On **ARM macOS**, ensure `xcode` command-line tools are available if you need to rebuild `numpy` from source.
-   - On **Ubuntu Linux with NVIDIA GPU** (only if using local AI), ensure `nvidia-cuda-toolkit` is available.
-
-#### Step 2 — Path A: Windows Standalone Installer (No Python Required)
-1. Download the Windows installer from [eroots.tech/veragrid-form](https://eroots.tech/veragrid-form).
-2. Run the installer as a standard Windows program (see the [setup tutorial video](https://youtu.be/SY66WgLGo54) if you need visual guidance).
-3. Launch VeraGrid from the Windows Start Menu or desktop shortcut.
-4. To update later, open **Help** $\rightarrow$ **About** inside the GUI and trigger the built-in updater.
-
-#### Step 3 — Path B: Python Virtual Environment (GUI or Headless Engine)
-Run the following commands in your terminal (Linux/macOS shown; on Windows PowerShell/CMD activate with `vg5venv\Scripts\activate`):
-
-```bash
-# 1. Create and activate a clean virtual environment
-python3 -m venv vg5venv
-source vg5venv/bin/activate
-
-# 2. Install either the full GUI (+ engine) or the headless engine only
-pip install VeraGrid          # Full Qt GUI + VeraGridEngine
-# OR, for scripts/servers without a GUI:
-# pip install VeraGridEngine  # Headless engine only
-
-# 3. Launch the VeraGrid GUI (if VeraGrid was installed)
-veragrid
-```
-
-If `veragrid` is not recognized on your `PATH`, launch the GUI directly via Python:
-
-```bash
-python -c "from VeraGrid.ExecuteVeraGrid import runVeraGrid; runVeraGrid()"
-```
-
-*(Optional — Local AI on Ubuntu CUDA)*: Uninstall any CPU-only `llama-cpp-python` and build `llama-cpp-python==0.3.23` with `CMAKE_ARGS` and `FORCE_CMAKE=1` as shown in the **Additional packages for local AI** section below.
-
-#### Step 4 — Verification & Troubleshooting
-| Check / Symptom | Verification Command or Action | Resolution |
-| :--- | :--- | :--- |
-| **Verify engine import** | `python -c "import VeraGridEngine as vg; print(vg.__file__)"` | Confirm your `vg5venv` is activated before running `python`. |
-| **Verify GUI launch** | Run `veragrid` in the activated `venv` | Use `python -c "from VeraGrid.ExecuteVeraGrid import runVeraGrid; runVeraGrid()"`. |
-| **Keep VeraGrid updated** | GUI: **Help** $\rightarrow$ **About** | Click update in the About dialog, or run `pip install -U VeraGrid` in `vg5venv`. |
-| **Clean crash on ARM macOS** | Reproduces when running linear algebra / power flow | Run `python -m pip uninstall numpy` then `python -m pip install -U --no-binary :all: numpy` (requires `xcode`). |
-
----
-
-## Standalone setup
-
-If you don't know what is this Python thing, we offer a windows' installation:
+If you prefer an installer that does not require Python, use the Windows setup:
 
 [💻 Windows setup](https://eroots.tech/veragrid-form)
 
-This will install VeraGrid as a normal windows program, and you don't need to worry
+This installs VeraGrid as a normal Windows program, and you don't need to worry
 about any of the previous instructions. Still, if you need some guidance, the
-following video might be of assistance: 
+following video might be of assistance:
 
 [📺 Setup tutorial (video)](https://youtu.be/SY66WgLGo54).
 
-## Package installation
+## macOS setup
 
-We recommend to install the latest version of [Python](www.python.org) and then,
-install VeraGrid with the following terminal command:
-
-```
-pip install VeraGrid
-```
-
-You may need to use `pip3` if you are under Linux or MacOS, both of which
-come with Python pre-installed already.
+Install [Python 3](https://www.python.org/downloads/), then run `pip install veragrid` in Terminal as shown above. A dedicated virtual environment is recommended; see [Install into an environment](#install-into-an-environment) for the steps. If VeraGrid crashes on Apple Silicon, see [Troubleshooting](#troubleshooting).
 
 ## Install into an environment
 

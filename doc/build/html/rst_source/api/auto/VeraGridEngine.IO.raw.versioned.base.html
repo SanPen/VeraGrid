@@ -6,16 +6,16 @@
   <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>VeraGridEngine.IO.raw.versioned.base package &mdash; VeraGrid 7.0.0 documentation</title>
+  <title>VeraGridEngine.IO.raw.versioned.base package &mdash; VeraGrid 7.0.3 documentation</title>
       <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=b86133f3" />
       <link rel="stylesheet" type="text/css" href="../../../_static/css/theme.css?v=9edc463e" />
       <link rel="stylesheet" type="text/css" href="../../../_static/graphviz.css?v=4ae1632d" />
-      <link rel="stylesheet" type="text/css" href="../../../_static/style.css?v=ba3a54df" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/style.css?v=551622eb" />
 
   
       <script src="../../../_static/jquery.js?v=5d32c60e"></script>
       <script src="../../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
-      <script src="../../../_static/documentation_options.js?v=efe5be6f"></script>
+      <script src="../../../_static/documentation_options.js?v=d81d3405"></script>
       <script src="../../../_static/doctools.js?v=fd6eb6e6"></script>
       <script src="../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../../_static/js/theme.js"></script>
@@ -35,6 +35,7 @@
           
           <a href="../../../index.html" class="icon icon-home">
             VeraGrid
+              <img src="../../../_static/veragrid-logo.svg" class="logo" alt="Logo"/>
           </a>
 <div role="search">
   <form id="rtd-search-form" class="wy-form" action="../../../search.html" method="get">
@@ -59,6 +60,7 @@
 <li class="toctree-l1"><a class="reference internal" href="../../../md_source/grid_reduction.html">👾 Grid Reduction</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../md_source/procedural_grid.html">🕸️ Procedural Grid Expansion</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../md_source/power_flow.html">🔥 Power flow</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/harmonics.html">🌊 Three-phase harmonics</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../md_source/linear_analysis.html">📏 Linear analysis</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../md_source/optimal_power_flow.html">🏁 Optimal power flow</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../md_source/sddp.html">💧🔋 Stochastic Dual Dynamic Programming (SDDP)</a></li>
@@ -101,7 +103,6 @@
 <li class="toctree-l3"><a class="reference internal" href="VeraGridEngine.html#module-VeraGridEngine.basic_structures">VeraGridEngine.basic_structures module</a></li>
 <li class="toctree-l3"><a class="reference internal" href="VeraGridEngine.html#module-VeraGridEngine.data_logger">VeraGridEngine.data_logger module</a></li>
 <li class="toctree-l3"><a class="reference internal" href="VeraGridEngine.html#module-VeraGridEngine.enumerations">VeraGridEngine.enumerations module</a></li>
-<li class="toctree-l3"><a class="reference internal" href="VeraGridEngine.html#veragridengine-setup-module">VeraGridEngine.setup module</a></li>
 <li class="toctree-l3"><a class="reference internal" href="VeraGridEngine.html#module-VeraGridEngine">Module contents</a></li>
 </ul>
 </li>
@@ -1317,7 +1318,7 @@ Each device will implement its own way of generating this
 </section>
 <section id="module-VeraGridEngine.IO.raw.versioned.base.con_">
 <span id="veragridengine-io-raw-versioned-base-con-module"></span><h2>VeraGridEngine.IO.raw.versioned.base.con_ module<a class="headerlink" href="#module-VeraGridEngine.IO.raw.versioned.base.con_" title="Link to this heading"></a></h2>
-<p>Typed CON grammar (POM 33 section 8.1.4; DataFormats 36 section 12.4).</p>
+<p>Typed CON grammar.</p>
 <p>Automatic requests remain requests until a network is supplied. They must never
 be presented as already expanded individual outages.</p>
 <dl class="py class">
@@ -1724,8 +1725,7 @@ be presented as already expanded individual outages.</p>
 <section id="module-VeraGridEngine.IO.raw.versioned.base.dyr">
 <span id="veragridengine-io-raw-versioned-base-dyr-module"></span><h2>VeraGridEngine.IO.raw.versioned.base.dyr module<a class="headerlink" href="#module-VeraGridEngine.IO.raw.versioned.base.dyr" title="Link to this heading"></a></h2>
 <p>Typed dynamic assignments and explicit model schemas.</p>
-<p>Sources: POM 33 section 15.1.1; POM 35 section 16.1.1; ModelLibrary 35
-GENCLS, GENROU and GENSAL data sheets. User-model payloads are NI ICONs then
+<p>User-model payloads are NI ICONs then
 NC CONs, not NS states or NV variables. Unknown models remain inspectable and
 are explicitly unsupported until a reviewed schema is supplied.</p>
 <dl class="py class">
@@ -1769,7 +1769,7 @@ are explicitly unsupported until a reviewed schema is supplied.</p>
 <dt class="sig sig-object py" id="VeraGridEngine.IO.raw.versioned.base.dyr.DynamicParameter">
 <span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">VeraGridEngine.IO.raw.versioned.base.dyr.</span></span><span class="sig-name descname"><span class="pre">DynamicParameter</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">name</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">value</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../../_modules/VeraGridEngine/IO/raw/versioned/base/dyr.html#DynamicParameter"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#VeraGridEngine.IO.raw.versioned.base.dyr.DynamicParameter" title="Link to this definition"></a></dt>
 <dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">object</span></code></p>
-<p>A named model constant, defined by a reviewed model data sheet.</p>
+<p>A named model constant, defined by a reviewed source schema.</p>
 <dl class="py attribute">
 <dt class="sig sig-object py" id="VeraGridEngine.IO.raw.versioned.base.dyr.DynamicParameter.name">
 <span class="sig-name descname"><span class="pre">name</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">str</span></span><a class="headerlink" href="#VeraGridEngine.IO.raw.versioned.base.dyr.DynamicParameter.name" title="Link to this definition"></a></dt>
@@ -2191,7 +2191,7 @@ are explicitly unsupported until a reviewed schema is supplied.</p>
 <dt class="sig sig-object py" id="VeraGridEngine.IO.raw.versioned.base.dyr.UserModelType">
 <span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">VeraGridEngine.IO.raw.versioned.base.dyr.</span></span><span class="sig-name descname"><span class="pre">UserModelType</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="o"><span class="pre">*</span></span><span class="n"><span class="pre">values</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../../_modules/VeraGridEngine/IO/raw/versioned/base/dyr.html#UserModelType"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#VeraGridEngine.IO.raw.versioned.base.dyr.UserModelType" title="Link to this definition"></a></dt>
 <dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">IntEnum</span></code></p>
-<p>IC calling-sequence codes from POM 33/35; unknown codes stay explicit.</p>
+<p>IC calling-sequence codes; unknown codes stay explicit.</p>
 <dl class="py attribute">
 <dt class="sig sig-object py" id="VeraGridEngine.IO.raw.versioned.base.dyr.UserModelType.AUXILIARY_SIGNAL">
 <span class="sig-name descname"><span class="pre">AUXILIARY_SIGNAL</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">17</span></span><a class="headerlink" href="#VeraGridEngine.IO.raw.versioned.base.dyr.UserModelType.AUXILIARY_SIGNAL" title="Link to this definition"></a></dt>
@@ -2500,7 +2500,7 @@ are explicitly unsupported until a reviewed schema is supplied.</p>
 </section>
 <section id="module-VeraGridEngine.IO.raw.versioned.base.dyr_standard_schemas">
 <span id="veragridengine-io-raw-versioned-base-dyr-standard-schemas-module"></span><h2>VeraGridEngine.IO.raw.versioned.base.dyr_standard_schemas module<a class="headerlink" href="#module-VeraGridEngine.IO.raw.versioned.base.dyr_standard_schemas" title="Link to this heading"></a></h2>
-<p>Reviewed numeric machine/controller CON orders, ModelLibrary 35.2 data sheets.</p>
+<p>Reviewed numeric machine/controller CON orders.</p>
 <p>These layouts use BUS, quoted MODEL, ID followed by CONs; models with ICON or
 remote-signal headers need their own grammar and must not be inferred here.</p>
 <dl class="py function">
@@ -2774,7 +2774,7 @@ remote-signal headers need their own grammar and must not be inferred here.</p>
 
 <dl class="py method">
 <dt class="sig sig-object py" id="VeraGridEngine.IO.raw.versioned.base.facts.RawFACTS.is_connected">
-<span class="sig-name descname"><span class="pre">is_connected</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="../../../_modules/VeraGridEngine/IO/raw/versioned/base/facts.html#RawFACTS.is_connected"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#VeraGridEngine.IO.raw.versioned.base.facts.RawFACTS.is_connected" title="Link to this definition"></a></dt>
+<span class="sig-name descname"><span class="pre">is_connected</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">bool</span></span></span><a class="reference internal" href="../../../_modules/VeraGridEngine/IO/raw/versioned/base/facts.html#RawFACTS.is_connected"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#VeraGridEngine.IO.raw.versioned.base.facts.RawFACTS.is_connected" title="Link to this definition"></a></dt>
 <dd></dd></dl>
 
 <dl class="py method">
@@ -2856,7 +2856,7 @@ remote-signal headers need their own grammar and must not be inferred here.</p>
 </section>
 <section id="module-VeraGridEngine.IO.raw.versioned.base.gcp">
 <span id="veragridengine-io-raw-versioned-base-gcp-module"></span><h2>VeraGridEngine.IO.raw.versioned.base.gcp module<a class="headerlink" href="#module-VeraGridEngine.IO.raw.versioned.base.gcp" title="Link to this heading"></a></h2>
-<p>Machine capability curves: POM 33 §11.21.1; DataFormats 35/36.</p>
+<p>Machine capability curves.</p>
 <p>The 33 GCAP file has no change header and may imply a point at zero power.
 The 35 REGC file has an IC,REV header and requires at least two explicit points.
 These are distinct grammars, not an auto-detected interchangeable header.</p>
@@ -3955,7 +3955,7 @@ Each device will implement its own way of generating this
 </section>
 <section id="module-VeraGridEngine.IO.raw.versioned.base.loc">
 <span id="veragridengine-io-raw-versioned-base-loc-module"></span><h2>VeraGridEngine.IO.raw.versioned.base.loc module<a class="headerlink" href="#module-VeraGridEngine.IO.raw.versioned.base.loc" title="Link to this heading"></a></h2>
-<p>Diagram locations: GUI Guide 33 §3.6.8; DataFormats 36 chapter 17.</p>
+<p>Diagram locations.</p>
 <p>LOC needs its own scanner: an apostrophe in a DMS coordinate is a unit marker,
 not an unterminated quoted equipment identifier. No projection is performed.</p>
 <dl class="py class">
@@ -4308,7 +4308,7 @@ not an unterminated quoted equipment identifier. No projection is performed.</p>
 </section>
 <section id="module-VeraGridEngine.IO.raw.versioned.base.mon">
 <span id="veragridengine-io-raw-versioned-base-mon-module"></span><h2>VeraGridEngine.IO.raw.versioned.base.mon module<a class="headerlink" href="#module-VeraGridEngine.IO.raw.versioned.base.mon" title="Link to this heading"></a></h2>
-<p>Typed MON operations (POM 33 section 8.1.3; CheatSheets 35 section 1.3).</p>
+<p>Typed MON operations.</p>
 <dl class="py class">
 <dt class="sig sig-object py" id="VeraGridEngine.IO.raw.versioned.base.mon.MonitorKind">
 <span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">VeraGridEngine.IO.raw.versioned.base.mon.</span></span><span class="sig-name descname"><span class="pre">MonitorKind</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="o"><span class="pre">*</span></span><span class="n"><span class="pre">values</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../../_modules/VeraGridEngine/IO/raw/versioned/base/mon.html#MonitorKind"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#VeraGridEngine.IO.raw.versioned.base.mon.MonitorKind" title="Link to this definition"></a></dt>
@@ -4649,6 +4649,372 @@ Each device will implement its own way of generating this
 </dd></dl>
 
 </section>
+<section id="module-VeraGridEngine.IO.raw.versioned.base.multi_terminal_dc">
+<span id="veragridengine-io-raw-versioned-base-multi-terminal-dc-module"></span><h2>VeraGridEngine.IO.raw.versioned.base.multi_terminal_dc module<a class="headerlink" href="#module-VeraGridEngine.IO.raw.versioned.base.multi_terminal_dc" title="Link to this heading"></a></h2>
+<p>PSS/E multi-terminal DC RAW and RAWX record types.</p>
+<dl class="py class">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.raw.versioned.base.multi_terminal_dc.RawMultiTerminalDC">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">VeraGridEngine.IO.raw.versioned.base.multi_terminal_dc.</span></span><span class="sig-name descname"><span class="pre">RawMultiTerminalDC</span></span><a class="reference internal" href="../../../_modules/VeraGridEngine/IO/raw/versioned/base/multi_terminal_dc.html#RawMultiTerminalDC"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#VeraGridEngine.IO.raw.versioned.base.multi_terminal_dc.RawMultiTerminalDC" title="Link to this definition"></a></dt>
+<dd><p>Bases: <a class="reference internal" href="VeraGridEngine.IO.raw.html#VeraGridEngine.IO.raw.psse_object.RawObject" title="VeraGridEngine.IO.raw.psse_object.RawObject"><code class="xref py py-class docutils literal notranslate"><span class="pre">RawObject</span></code></a></p>
+<p>Represent one multi-terminal dc network record.</p>
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.raw.versioned.base.multi_terminal_dc.RawMultiTerminalDC.CLASS_PROPERTIES">
+<span class="sig-name descname"><span class="pre">CLASS_PROPERTIES</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">Tuple</span><span class="p"><span class="pre">[</span></span><a class="reference internal" href="VeraGridEngine.IO.raw.html#VeraGridEngine.IO.raw.psse_property.PsseProperty" title="VeraGridEngine.IO.raw.psse_property.PsseProperty"><span class="pre">PsseProperty</span></a><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="p"><span class="pre">...</span></span><span class="p"><span class="pre">]</span></span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">(&lt;VeraGridEngine.IO.raw.psse_property.PsseProperty</span> <span class="pre">object&gt;,</span> <span class="pre">&lt;VeraGridEngine.IO.raw.psse_property.PsseProperty</span> <span class="pre">object&gt;,</span> <span class="pre">&lt;VeraGridEngine.IO.raw.psse_property.PsseProperty</span> <span class="pre">object&gt;,</span> <span class="pre">&lt;VeraGridEngine.IO.raw.psse_property.PsseProperty</span> <span class="pre">object&gt;,</span> <span class="pre">&lt;VeraGridEngine.IO.raw.psse_property.PsseProperty</span> <span class="pre">object&gt;,</span> <span class="pre">&lt;VeraGridEngine.IO.raw.psse_property.PsseProperty</span> <span class="pre">object&gt;,</span> <span class="pre">&lt;VeraGridEngine.IO.raw.psse_property.PsseProperty</span> <span class="pre">object&gt;,</span> <span class="pre">&lt;VeraGridEngine.IO.raw.psse_property.PsseProperty</span> <span class="pre">object&gt;,</span> <span class="pre">&lt;VeraGridEngine.IO.raw.psse_property.PsseProperty</span> <span class="pre">object&gt;)</span></span><a class="headerlink" href="#VeraGridEngine.IO.raw.versioned.base.multi_terminal_dc.RawMultiTerminalDC.CLASS_PROPERTIES" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.raw.versioned.base.multi_terminal_dc.RawMultiTerminalDC.CLASS_REGISTERED_PROPERTIES">
+<span class="sig-name descname"><span class="pre">CLASS_REGISTERED_PROPERTIES</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">Dict</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><a class="reference internal" href="VeraGridEngine.IO.raw.html#VeraGridEngine.IO.raw.psse_property.PsseProperty" title="VeraGridEngine.IO.raw.psse_property.PsseProperty"><span class="pre">PsseProperty</span></a><span class="p"><span class="pre">]</span></span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">{'MDC':</span> <span class="pre">&lt;VeraGridEngine.IO.raw.psse_property.PsseProperty</span> <span class="pre">object&gt;,</span> <span class="pre">'NAME':</span> <span class="pre">&lt;VeraGridEngine.IO.raw.psse_property.PsseProperty</span> <span class="pre">object&gt;,</span> <span class="pre">'NCONV':</span> <span class="pre">&lt;VeraGridEngine.IO.raw.psse_property.PsseProperty</span> <span class="pre">object&gt;,</span> <span class="pre">'NDCBS':</span> <span class="pre">&lt;VeraGridEngine.IO.raw.psse_property.PsseProperty</span> <span class="pre">object&gt;,</span> <span class="pre">'NDCLN':</span> <span class="pre">&lt;VeraGridEngine.IO.raw.psse_property.PsseProperty</span> <span class="pre">object&gt;,</span> <span class="pre">'VCMOD':</span> <span class="pre">&lt;VeraGridEngine.IO.raw.psse_property.PsseProperty</span> <span class="pre">object&gt;,</span> <span class="pre">'VCONV':</span> <span class="pre">&lt;VeraGridEngine.IO.raw.psse_property.PsseProperty</span> <span class="pre">object&gt;,</span> <span class="pre">'VCONVN':</span> <span class="pre">&lt;VeraGridEngine.IO.raw.psse_property.PsseProperty</span> <span class="pre">object&gt;,</span> <span class="pre">'idtag':</span> <span class="pre">&lt;VeraGridEngine.IO.raw.psse_property.PsseProperty</span> <span class="pre">object&gt;}</span></span><a class="headerlink" href="#VeraGridEngine.IO.raw.versioned.base.multi_terminal_dc.RawMultiTerminalDC.CLASS_REGISTERED_PROPERTIES" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.raw.versioned.base.multi_terminal_dc.RawMultiTerminalDC.LOCAL_PROPERTIES">
+<span class="sig-name descname"><span class="pre">LOCAL_PROPERTIES</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">tuple</span><span class="p"><span class="pre">[</span></span><a class="reference internal" href="VeraGridEngine.IO.raw.html#VeraGridEngine.IO.raw.psse_property.PsseProperty" title="VeraGridEngine.IO.raw.psse_property.PsseProperty"><span class="pre">PsseProperty</span></a><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="p"><span class="pre">...</span></span><span class="p"><span class="pre">]</span></span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">(&lt;VeraGridEngine.IO.raw.psse_property.PsseProperty</span> <span class="pre">object&gt;,</span> <span class="pre">&lt;VeraGridEngine.IO.raw.psse_property.PsseProperty</span> <span class="pre">object&gt;,</span> <span class="pre">&lt;VeraGridEngine.IO.raw.psse_property.PsseProperty</span> <span class="pre">object&gt;,</span> <span class="pre">&lt;VeraGridEngine.IO.raw.psse_property.PsseProperty</span> <span class="pre">object&gt;,</span> <span class="pre">&lt;VeraGridEngine.IO.raw.psse_property.PsseProperty</span> <span class="pre">object&gt;,</span> <span class="pre">&lt;VeraGridEngine.IO.raw.psse_property.PsseProperty</span> <span class="pre">object&gt;,</span> <span class="pre">&lt;VeraGridEngine.IO.raw.psse_property.PsseProperty</span> <span class="pre">object&gt;,</span> <span class="pre">&lt;VeraGridEngine.IO.raw.psse_property.PsseProperty</span> <span class="pre">object&gt;)</span></span><a class="headerlink" href="#VeraGridEngine.IO.raw.versioned.base.multi_terminal_dc.RawMultiTerminalDC.LOCAL_PROPERTIES" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.raw.versioned.base.multi_terminal_dc.RawMultiTerminalDC.MDC">
+<span class="sig-name descname"><span class="pre">MDC</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">int</span></span><a class="headerlink" href="#VeraGridEngine.IO.raw.versioned.base.multi_terminal_dc.RawMultiTerminalDC.MDC" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.raw.versioned.base.multi_terminal_dc.RawMultiTerminalDC.NAME">
+<span class="sig-name descname"><span class="pre">NAME</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">str</span></span><a class="headerlink" href="#VeraGridEngine.IO.raw.versioned.base.multi_terminal_dc.RawMultiTerminalDC.NAME" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.raw.versioned.base.multi_terminal_dc.RawMultiTerminalDC.NCONV">
+<span class="sig-name descname"><span class="pre">NCONV</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">int</span></span><a class="headerlink" href="#VeraGridEngine.IO.raw.versioned.base.multi_terminal_dc.RawMultiTerminalDC.NCONV" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.raw.versioned.base.multi_terminal_dc.RawMultiTerminalDC.NDCBS">
+<span class="sig-name descname"><span class="pre">NDCBS</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">int</span></span><a class="headerlink" href="#VeraGridEngine.IO.raw.versioned.base.multi_terminal_dc.RawMultiTerminalDC.NDCBS" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.raw.versioned.base.multi_terminal_dc.RawMultiTerminalDC.NDCLN">
+<span class="sig-name descname"><span class="pre">NDCLN</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">int</span></span><a class="headerlink" href="#VeraGridEngine.IO.raw.versioned.base.multi_terminal_dc.RawMultiTerminalDC.NDCLN" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.raw.versioned.base.multi_terminal_dc.RawMultiTerminalDC.VCMOD">
+<span class="sig-name descname"><span class="pre">VCMOD</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">float</span></span><a class="headerlink" href="#VeraGridEngine.IO.raw.versioned.base.multi_terminal_dc.RawMultiTerminalDC.VCMOD" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.raw.versioned.base.multi_terminal_dc.RawMultiTerminalDC.VCONV">
+<span class="sig-name descname"><span class="pre">VCONV</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">int</span></span><a class="headerlink" href="#VeraGridEngine.IO.raw.versioned.base.multi_terminal_dc.RawMultiTerminalDC.VCONV" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.raw.versioned.base.multi_terminal_dc.RawMultiTerminalDC.VCONVN">
+<span class="sig-name descname"><span class="pre">VCONVN</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">int</span></span><a class="headerlink" href="#VeraGridEngine.IO.raw.versioned.base.multi_terminal_dc.RawMultiTerminalDC.VCONVN" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.raw.versioned.base.multi_terminal_dc.RawMultiTerminalDC.get_id">
+<span class="sig-name descname"><span class="pre">get_id</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">str</span></span></span><a class="reference internal" href="../../../_modules/VeraGridEngine/IO/raw/versioned/base/multi_terminal_dc.html#RawMultiTerminalDC.get_id"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#VeraGridEngine.IO.raw.versioned.base.multi_terminal_dc.RawMultiTerminalDC.get_id" title="Link to this definition"></a></dt>
+<dd><p>Return the record identity.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p>PSS/E identity.</p>
+</dd>
+</dl>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.raw.versioned.base.multi_terminal_dc.RawMultiTerminalDCBus">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">VeraGridEngine.IO.raw.versioned.base.multi_terminal_dc.</span></span><span class="sig-name descname"><span class="pre">RawMultiTerminalDCBus</span></span><a class="reference internal" href="../../../_modules/VeraGridEngine/IO/raw/versioned/base/multi_terminal_dc.html#RawMultiTerminalDCBus"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#VeraGridEngine.IO.raw.versioned.base.multi_terminal_dc.RawMultiTerminalDCBus" title="Link to this definition"></a></dt>
+<dd><p>Bases: <a class="reference internal" href="VeraGridEngine.IO.raw.html#VeraGridEngine.IO.raw.psse_object.RawObject" title="VeraGridEngine.IO.raw.psse_object.RawObject"><code class="xref py py-class docutils literal notranslate"><span class="pre">RawObject</span></code></a></p>
+<p>Represent one multi-terminal dc bus record.</p>
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.raw.versioned.base.multi_terminal_dc.RawMultiTerminalDCBus.AREA">
+<span class="sig-name descname"><span class="pre">AREA</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">int</span></span><a class="headerlink" href="#VeraGridEngine.IO.raw.versioned.base.multi_terminal_dc.RawMultiTerminalDCBus.AREA" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.raw.versioned.base.multi_terminal_dc.RawMultiTerminalDCBus.CLASS_PROPERTIES">
+<span class="sig-name descname"><span class="pre">CLASS_PROPERTIES</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">Tuple</span><span class="p"><span class="pre">[</span></span><a class="reference internal" href="VeraGridEngine.IO.raw.html#VeraGridEngine.IO.raw.psse_property.PsseProperty" title="VeraGridEngine.IO.raw.psse_property.PsseProperty"><span class="pre">PsseProperty</span></a><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="p"><span class="pre">...</span></span><span class="p"><span class="pre">]</span></span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">(&lt;VeraGridEngine.IO.raw.psse_property.PsseProperty</span> <span class="pre">object&gt;,</span> <span class="pre">&lt;VeraGridEngine.IO.raw.psse_property.PsseProperty</span> <span class="pre">object&gt;,</span> <span class="pre">&lt;VeraGridEngine.IO.raw.psse_property.PsseProperty</span> <span class="pre">object&gt;,</span> <span class="pre">&lt;VeraGridEngine.IO.raw.psse_property.PsseProperty</span> <span class="pre">object&gt;,</span> <span class="pre">&lt;VeraGridEngine.IO.raw.psse_property.PsseProperty</span> <span class="pre">object&gt;,</span> <span class="pre">&lt;VeraGridEngine.IO.raw.psse_property.PsseProperty</span> <span class="pre">object&gt;,</span> <span class="pre">&lt;VeraGridEngine.IO.raw.psse_property.PsseProperty</span> <span class="pre">object&gt;,</span> <span class="pre">&lt;VeraGridEngine.IO.raw.psse_property.PsseProperty</span> <span class="pre">object&gt;,</span> <span class="pre">&lt;VeraGridEngine.IO.raw.psse_property.PsseProperty</span> <span class="pre">object&gt;,</span> <span class="pre">&lt;VeraGridEngine.IO.raw.psse_property.PsseProperty</span> <span class="pre">object&gt;)</span></span><a class="headerlink" href="#VeraGridEngine.IO.raw.versioned.base.multi_terminal_dc.RawMultiTerminalDCBus.CLASS_PROPERTIES" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.raw.versioned.base.multi_terminal_dc.RawMultiTerminalDCBus.CLASS_REGISTERED_PROPERTIES">
+<span class="sig-name descname"><span class="pre">CLASS_REGISTERED_PROPERTIES</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">Dict</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><a class="reference internal" href="VeraGridEngine.IO.raw.html#VeraGridEngine.IO.raw.psse_property.PsseProperty" title="VeraGridEngine.IO.raw.psse_property.PsseProperty"><span class="pre">PsseProperty</span></a><span class="p"><span class="pre">]</span></span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">{'AREA':</span> <span class="pre">&lt;VeraGridEngine.IO.raw.psse_property.PsseProperty</span> <span class="pre">object&gt;,</span> <span class="pre">'DCNAME':</span> <span class="pre">&lt;VeraGridEngine.IO.raw.psse_property.PsseProperty</span> <span class="pre">object&gt;,</span> <span class="pre">'IB':</span> <span class="pre">&lt;VeraGridEngine.IO.raw.psse_property.PsseProperty</span> <span class="pre">object&gt;,</span> <span class="pre">'IDC':</span> <span class="pre">&lt;VeraGridEngine.IO.raw.psse_property.PsseProperty</span> <span class="pre">object&gt;,</span> <span class="pre">'IDC2':</span> <span class="pre">&lt;VeraGridEngine.IO.raw.psse_property.PsseProperty</span> <span class="pre">object&gt;,</span> <span class="pre">'NAME':</span> <span class="pre">&lt;VeraGridEngine.IO.raw.psse_property.PsseProperty</span> <span class="pre">object&gt;,</span> <span class="pre">'OWNER':</span> <span class="pre">&lt;VeraGridEngine.IO.raw.psse_property.PsseProperty</span> <span class="pre">object&gt;,</span> <span class="pre">'RGRND':</span> <span class="pre">&lt;VeraGridEngine.IO.raw.psse_property.PsseProperty</span> <span class="pre">object&gt;,</span> <span class="pre">'ZONE':</span> <span class="pre">&lt;VeraGridEngine.IO.raw.psse_property.PsseProperty</span> <span class="pre">object&gt;,</span> <span class="pre">'idtag':</span> <span class="pre">&lt;VeraGridEngine.IO.raw.psse_property.PsseProperty</span> <span class="pre">object&gt;}</span></span><a class="headerlink" href="#VeraGridEngine.IO.raw.versioned.base.multi_terminal_dc.RawMultiTerminalDCBus.CLASS_REGISTERED_PROPERTIES" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.raw.versioned.base.multi_terminal_dc.RawMultiTerminalDCBus.DCNAME">
+<span class="sig-name descname"><span class="pre">DCNAME</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">str</span></span><a class="headerlink" href="#VeraGridEngine.IO.raw.versioned.base.multi_terminal_dc.RawMultiTerminalDCBus.DCNAME" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.raw.versioned.base.multi_terminal_dc.RawMultiTerminalDCBus.IB">
+<span class="sig-name descname"><span class="pre">IB</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">int</span></span><a class="headerlink" href="#VeraGridEngine.IO.raw.versioned.base.multi_terminal_dc.RawMultiTerminalDCBus.IB" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.raw.versioned.base.multi_terminal_dc.RawMultiTerminalDCBus.IDC">
+<span class="sig-name descname"><span class="pre">IDC</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">int</span></span><a class="headerlink" href="#VeraGridEngine.IO.raw.versioned.base.multi_terminal_dc.RawMultiTerminalDCBus.IDC" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.raw.versioned.base.multi_terminal_dc.RawMultiTerminalDCBus.IDC2">
+<span class="sig-name descname"><span class="pre">IDC2</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">int</span></span><a class="headerlink" href="#VeraGridEngine.IO.raw.versioned.base.multi_terminal_dc.RawMultiTerminalDCBus.IDC2" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.raw.versioned.base.multi_terminal_dc.RawMultiTerminalDCBus.LOCAL_PROPERTIES">
+<span class="sig-name descname"><span class="pre">LOCAL_PROPERTIES</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">tuple</span><span class="p"><span class="pre">[</span></span><a class="reference internal" href="VeraGridEngine.IO.raw.html#VeraGridEngine.IO.raw.psse_property.PsseProperty" title="VeraGridEngine.IO.raw.psse_property.PsseProperty"><span class="pre">PsseProperty</span></a><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="p"><span class="pre">...</span></span><span class="p"><span class="pre">]</span></span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">(&lt;VeraGridEngine.IO.raw.psse_property.PsseProperty</span> <span class="pre">object&gt;,</span> <span class="pre">&lt;VeraGridEngine.IO.raw.psse_property.PsseProperty</span> <span class="pre">object&gt;,</span> <span class="pre">&lt;VeraGridEngine.IO.raw.psse_property.PsseProperty</span> <span class="pre">object&gt;,</span> <span class="pre">&lt;VeraGridEngine.IO.raw.psse_property.PsseProperty</span> <span class="pre">object&gt;,</span> <span class="pre">&lt;VeraGridEngine.IO.raw.psse_property.PsseProperty</span> <span class="pre">object&gt;,</span> <span class="pre">&lt;VeraGridEngine.IO.raw.psse_property.PsseProperty</span> <span class="pre">object&gt;,</span> <span class="pre">&lt;VeraGridEngine.IO.raw.psse_property.PsseProperty</span> <span class="pre">object&gt;,</span> <span class="pre">&lt;VeraGridEngine.IO.raw.psse_property.PsseProperty</span> <span class="pre">object&gt;,</span> <span class="pre">&lt;VeraGridEngine.IO.raw.psse_property.PsseProperty</span> <span class="pre">object&gt;)</span></span><a class="headerlink" href="#VeraGridEngine.IO.raw.versioned.base.multi_terminal_dc.RawMultiTerminalDCBus.LOCAL_PROPERTIES" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.raw.versioned.base.multi_terminal_dc.RawMultiTerminalDCBus.NAME">
+<span class="sig-name descname"><span class="pre">NAME</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">str</span></span><a class="headerlink" href="#VeraGridEngine.IO.raw.versioned.base.multi_terminal_dc.RawMultiTerminalDCBus.NAME" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.raw.versioned.base.multi_terminal_dc.RawMultiTerminalDCBus.OWNER">
+<span class="sig-name descname"><span class="pre">OWNER</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">int</span></span><a class="headerlink" href="#VeraGridEngine.IO.raw.versioned.base.multi_terminal_dc.RawMultiTerminalDCBus.OWNER" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.raw.versioned.base.multi_terminal_dc.RawMultiTerminalDCBus.RGRND">
+<span class="sig-name descname"><span class="pre">RGRND</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">float</span></span><a class="headerlink" href="#VeraGridEngine.IO.raw.versioned.base.multi_terminal_dc.RawMultiTerminalDCBus.RGRND" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.raw.versioned.base.multi_terminal_dc.RawMultiTerminalDCBus.ZONE">
+<span class="sig-name descname"><span class="pre">ZONE</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">int</span></span><a class="headerlink" href="#VeraGridEngine.IO.raw.versioned.base.multi_terminal_dc.RawMultiTerminalDCBus.ZONE" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.raw.versioned.base.multi_terminal_dc.RawMultiTerminalDCBus.get_id">
+<span class="sig-name descname"><span class="pre">get_id</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">str</span></span></span><a class="reference internal" href="../../../_modules/VeraGridEngine/IO/raw/versioned/base/multi_terminal_dc.html#RawMultiTerminalDCBus.get_id"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#VeraGridEngine.IO.raw.versioned.base.multi_terminal_dc.RawMultiTerminalDCBus.get_id" title="Link to this definition"></a></dt>
+<dd><p>Return the record identity.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p>PSS/E identity.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.raw.versioned.base.multi_terminal_dc.RawMultiTerminalDCBus.saved_voltage_kv">
+<span class="sig-name descname"><span class="pre">saved_voltage_kv</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">float</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><a class="headerlink" href="#VeraGridEngine.IO.raw.versioned.base.multi_terminal_dc.RawMultiTerminalDCBus.saved_voltage_kv" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.raw.versioned.base.multi_terminal_dc.RawMultiTerminalDCConverter">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">VeraGridEngine.IO.raw.versioned.base.multi_terminal_dc.</span></span><span class="sig-name descname"><span class="pre">RawMultiTerminalDCConverter</span></span><a class="reference internal" href="../../../_modules/VeraGridEngine/IO/raw/versioned/base/multi_terminal_dc.html#RawMultiTerminalDCConverter"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#VeraGridEngine.IO.raw.versioned.base.multi_terminal_dc.RawMultiTerminalDCConverter" title="Link to this definition"></a></dt>
+<dd><p>Bases: <a class="reference internal" href="VeraGridEngine.IO.raw.html#VeraGridEngine.IO.raw.psse_object.RawObject" title="VeraGridEngine.IO.raw.psse_object.RawObject"><code class="xref py py-class docutils literal notranslate"><span class="pre">RawObject</span></code></a></p>
+<p>Represent one multi-terminal dc converter record.</p>
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.raw.versioned.base.multi_terminal_dc.RawMultiTerminalDCConverter.ANGMN">
+<span class="sig-name descname"><span class="pre">ANGMN</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">float</span></span><a class="headerlink" href="#VeraGridEngine.IO.raw.versioned.base.multi_terminal_dc.RawMultiTerminalDCConverter.ANGMN" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.raw.versioned.base.multi_terminal_dc.RawMultiTerminalDCConverter.ANGMX">
+<span class="sig-name descname"><span class="pre">ANGMX</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">float</span></span><a class="headerlink" href="#VeraGridEngine.IO.raw.versioned.base.multi_terminal_dc.RawMultiTerminalDCConverter.ANGMX" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.raw.versioned.base.multi_terminal_dc.RawMultiTerminalDCConverter.CLASS_PROPERTIES">
+<span class="sig-name descname"><span class="pre">CLASS_PROPERTIES</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">Tuple</span><span class="p"><span class="pre">[</span></span><a class="reference internal" href="VeraGridEngine.IO.raw.html#VeraGridEngine.IO.raw.psse_property.PsseProperty" title="VeraGridEngine.IO.raw.psse_property.PsseProperty"><span class="pre">PsseProperty</span></a><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="p"><span class="pre">...</span></span><span class="p"><span class="pre">]</span></span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">(&lt;VeraGridEngine.IO.raw.psse_property.PsseProperty</span> <span class="pre">object&gt;,</span> <span class="pre">&lt;VeraGridEngine.IO.raw.psse_property.PsseProperty</span> <span class="pre">object&gt;,</span> <span class="pre">&lt;VeraGridEngine.IO.raw.psse_property.PsseProperty</span> <span class="pre">object&gt;,</span> <span class="pre">&lt;VeraGridEngine.IO.raw.psse_property.PsseProperty</span> <span class="pre">object&gt;,</span> <span class="pre">&lt;VeraGridEngine.IO.raw.psse_property.PsseProperty</span> <span class="pre">object&gt;,</span> <span class="pre">&lt;VeraGridEngine.IO.raw.psse_property.PsseProperty</span> <span class="pre">object&gt;,</span> <span class="pre">&lt;VeraGridEngine.IO.raw.psse_property.PsseProperty</span> <span class="pre">object&gt;,</span> <span class="pre">&lt;VeraGridEngine.IO.raw.psse_property.PsseProperty</span> <span class="pre">object&gt;,</span> <span class="pre">&lt;VeraGridEngine.IO.raw.psse_property.PsseProperty</span> <span class="pre">object&gt;,</span> <span class="pre">&lt;VeraGridEngine.IO.raw.psse_property.PsseProperty</span> <span class="pre">object&gt;,</span> <span class="pre">&lt;VeraGridEngine.IO.raw.psse_property.PsseProperty</span> <span class="pre">object&gt;,</span> <span class="pre">&lt;VeraGridEngine.IO.raw.psse_property.PsseProperty</span> <span class="pre">object&gt;,</span> <span class="pre">&lt;VeraGridEngine.IO.raw.psse_property.PsseProperty</span> <span class="pre">object&gt;,</span> <span class="pre">&lt;VeraGridEngine.IO.raw.psse_property.PsseProperty</span> <span class="pre">object&gt;,</span> <span class="pre">&lt;VeraGridEngine.IO.raw.psse_property.PsseProperty</span> <span class="pre">object&gt;,</span> <span class="pre">&lt;VeraGridEngine.IO.raw.psse_property.PsseProperty</span> <span class="pre">object&gt;,</span> <span class="pre">&lt;VeraGridEngine.IO.raw.psse_property.PsseProperty</span> <span class="pre">object&gt;,</span> <span class="pre">&lt;VeraGridEngine.IO.raw.psse_property.PsseProperty</span> <span class="pre">object&gt;)</span></span><a class="headerlink" href="#VeraGridEngine.IO.raw.versioned.base.multi_terminal_dc.RawMultiTerminalDCConverter.CLASS_PROPERTIES" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.raw.versioned.base.multi_terminal_dc.RawMultiTerminalDCConverter.CLASS_REGISTERED_PROPERTIES">
+<span class="sig-name descname"><span class="pre">CLASS_REGISTERED_PROPERTIES</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">Dict</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><a class="reference internal" href="VeraGridEngine.IO.raw.html#VeraGridEngine.IO.raw.psse_property.PsseProperty" title="VeraGridEngine.IO.raw.psse_property.PsseProperty"><span class="pre">PsseProperty</span></a><span class="p"><span class="pre">]</span></span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">{'ANGMN':</span> <span class="pre">&lt;VeraGridEngine.IO.raw.psse_property.PsseProperty</span> <span class="pre">object&gt;,</span> <span class="pre">'ANGMX':</span> <span class="pre">&lt;VeraGridEngine.IO.raw.psse_property.PsseProperty</span> <span class="pre">object&gt;,</span> <span class="pre">'CNVCOD':</span> <span class="pre">&lt;VeraGridEngine.IO.raw.psse_property.PsseProperty</span> <span class="pre">object&gt;,</span> <span class="pre">'DCPF':</span> <span class="pre">&lt;VeraGridEngine.IO.raw.psse_property.PsseProperty</span> <span class="pre">object&gt;,</span> <span class="pre">'EBAS':</span> <span class="pre">&lt;VeraGridEngine.IO.raw.psse_property.PsseProperty</span> <span class="pre">object&gt;,</span> <span class="pre">'IB':</span> <span class="pre">&lt;VeraGridEngine.IO.raw.psse_property.PsseProperty</span> <span class="pre">object&gt;,</span> <span class="pre">'MARG':</span> <span class="pre">&lt;VeraGridEngine.IO.raw.psse_property.PsseProperty</span> <span class="pre">object&gt;,</span> <span class="pre">'N':</span> <span class="pre">&lt;VeraGridEngine.IO.raw.psse_property.PsseProperty</span> <span class="pre">object&gt;,</span> <span class="pre">'NAME':</span> <span class="pre">&lt;VeraGridEngine.IO.raw.psse_property.PsseProperty</span> <span class="pre">object&gt;,</span> <span class="pre">'RC':</span> <span class="pre">&lt;VeraGridEngine.IO.raw.psse_property.PsseProperty</span> <span class="pre">object&gt;,</span> <span class="pre">'SETVL':</span> <span class="pre">&lt;VeraGridEngine.IO.raw.psse_property.PsseProperty</span> <span class="pre">object&gt;,</span> <span class="pre">'TAP':</span> <span class="pre">&lt;VeraGridEngine.IO.raw.psse_property.PsseProperty</span> <span class="pre">object&gt;,</span> <span class="pre">'TPMN':</span> <span class="pre">&lt;VeraGridEngine.IO.raw.psse_property.PsseProperty</span> <span class="pre">object&gt;,</span> <span class="pre">'TPMX':</span> <span class="pre">&lt;VeraGridEngine.IO.raw.psse_property.PsseProperty</span> <span class="pre">object&gt;,</span> <span class="pre">'TR':</span> <span class="pre">&lt;VeraGridEngine.IO.raw.psse_property.PsseProperty</span> <span class="pre">object&gt;,</span> <span class="pre">'TSTP':</span> <span class="pre">&lt;VeraGridEngine.IO.raw.psse_property.PsseProperty</span> <span class="pre">object&gt;,</span> <span class="pre">'XC':</span> <span class="pre">&lt;VeraGridEngine.IO.raw.psse_property.PsseProperty</span> <span class="pre">object&gt;,</span> <span class="pre">'idtag':</span> <span class="pre">&lt;VeraGridEngine.IO.raw.psse_property.PsseProperty</span> <span class="pre">object&gt;}</span></span><a class="headerlink" href="#VeraGridEngine.IO.raw.versioned.base.multi_terminal_dc.RawMultiTerminalDCConverter.CLASS_REGISTERED_PROPERTIES" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.raw.versioned.base.multi_terminal_dc.RawMultiTerminalDCConverter.CNVCOD">
+<span class="sig-name descname"><span class="pre">CNVCOD</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">int</span></span><a class="headerlink" href="#VeraGridEngine.IO.raw.versioned.base.multi_terminal_dc.RawMultiTerminalDCConverter.CNVCOD" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.raw.versioned.base.multi_terminal_dc.RawMultiTerminalDCConverter.DCPF">
+<span class="sig-name descname"><span class="pre">DCPF</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">float</span></span><a class="headerlink" href="#VeraGridEngine.IO.raw.versioned.base.multi_terminal_dc.RawMultiTerminalDCConverter.DCPF" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.raw.versioned.base.multi_terminal_dc.RawMultiTerminalDCConverter.EBAS">
+<span class="sig-name descname"><span class="pre">EBAS</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">float</span></span><a class="headerlink" href="#VeraGridEngine.IO.raw.versioned.base.multi_terminal_dc.RawMultiTerminalDCConverter.EBAS" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.raw.versioned.base.multi_terminal_dc.RawMultiTerminalDCConverter.IB">
+<span class="sig-name descname"><span class="pre">IB</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">int</span></span><a class="headerlink" href="#VeraGridEngine.IO.raw.versioned.base.multi_terminal_dc.RawMultiTerminalDCConverter.IB" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.raw.versioned.base.multi_terminal_dc.RawMultiTerminalDCConverter.LOCAL_PROPERTIES">
+<span class="sig-name descname"><span class="pre">LOCAL_PROPERTIES</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">tuple</span><span class="p"><span class="pre">[</span></span><a class="reference internal" href="VeraGridEngine.IO.raw.html#VeraGridEngine.IO.raw.psse_property.PsseProperty" title="VeraGridEngine.IO.raw.psse_property.PsseProperty"><span class="pre">PsseProperty</span></a><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="p"><span class="pre">...</span></span><span class="p"><span class="pre">]</span></span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">(&lt;VeraGridEngine.IO.raw.psse_property.PsseProperty</span> <span class="pre">object&gt;,</span> <span class="pre">&lt;VeraGridEngine.IO.raw.psse_property.PsseProperty</span> <span class="pre">object&gt;,</span> <span class="pre">&lt;VeraGridEngine.IO.raw.psse_property.PsseProperty</span> <span class="pre">object&gt;,</span> <span class="pre">&lt;VeraGridEngine.IO.raw.psse_property.PsseProperty</span> <span class="pre">object&gt;,</span> <span class="pre">&lt;VeraGridEngine.IO.raw.psse_property.PsseProperty</span> <span class="pre">object&gt;,</span> <span class="pre">&lt;VeraGridEngine.IO.raw.psse_property.PsseProperty</span> <span class="pre">object&gt;,</span> <span class="pre">&lt;VeraGridEngine.IO.raw.psse_property.PsseProperty</span> <span class="pre">object&gt;,</span> <span class="pre">&lt;VeraGridEngine.IO.raw.psse_property.PsseProperty</span> <span class="pre">object&gt;,</span> <span class="pre">&lt;VeraGridEngine.IO.raw.psse_property.PsseProperty</span> <span class="pre">object&gt;,</span> <span class="pre">&lt;VeraGridEngine.IO.raw.psse_property.PsseProperty</span> <span class="pre">object&gt;,</span> <span class="pre">&lt;VeraGridEngine.IO.raw.psse_property.PsseProperty</span> <span class="pre">object&gt;,</span> <span class="pre">&lt;VeraGridEngine.IO.raw.psse_property.PsseProperty</span> <span class="pre">object&gt;,</span> <span class="pre">&lt;VeraGridEngine.IO.raw.psse_property.PsseProperty</span> <span class="pre">object&gt;,</span> <span class="pre">&lt;VeraGridEngine.IO.raw.psse_property.PsseProperty</span> <span class="pre">object&gt;,</span> <span class="pre">&lt;VeraGridEngine.IO.raw.psse_property.PsseProperty</span> <span class="pre">object&gt;,</span> <span class="pre">&lt;VeraGridEngine.IO.raw.psse_property.PsseProperty</span> <span class="pre">object&gt;,</span> <span class="pre">&lt;VeraGridEngine.IO.raw.psse_property.PsseProperty</span> <span class="pre">object&gt;)</span></span><a class="headerlink" href="#VeraGridEngine.IO.raw.versioned.base.multi_terminal_dc.RawMultiTerminalDCConverter.LOCAL_PROPERTIES" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.raw.versioned.base.multi_terminal_dc.RawMultiTerminalDCConverter.MARG">
+<span class="sig-name descname"><span class="pre">MARG</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">float</span></span><a class="headerlink" href="#VeraGridEngine.IO.raw.versioned.base.multi_terminal_dc.RawMultiTerminalDCConverter.MARG" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.raw.versioned.base.multi_terminal_dc.RawMultiTerminalDCConverter.N">
+<span class="sig-name descname"><span class="pre">N</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">int</span></span><a class="headerlink" href="#VeraGridEngine.IO.raw.versioned.base.multi_terminal_dc.RawMultiTerminalDCConverter.N" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.raw.versioned.base.multi_terminal_dc.RawMultiTerminalDCConverter.NAME">
+<span class="sig-name descname"><span class="pre">NAME</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">str</span></span><a class="headerlink" href="#VeraGridEngine.IO.raw.versioned.base.multi_terminal_dc.RawMultiTerminalDCConverter.NAME" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.raw.versioned.base.multi_terminal_dc.RawMultiTerminalDCConverter.RC">
+<span class="sig-name descname"><span class="pre">RC</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">float</span></span><a class="headerlink" href="#VeraGridEngine.IO.raw.versioned.base.multi_terminal_dc.RawMultiTerminalDCConverter.RC" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.raw.versioned.base.multi_terminal_dc.RawMultiTerminalDCConverter.SETVL">
+<span class="sig-name descname"><span class="pre">SETVL</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">float</span></span><a class="headerlink" href="#VeraGridEngine.IO.raw.versioned.base.multi_terminal_dc.RawMultiTerminalDCConverter.SETVL" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.raw.versioned.base.multi_terminal_dc.RawMultiTerminalDCConverter.TAP">
+<span class="sig-name descname"><span class="pre">TAP</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">float</span></span><a class="headerlink" href="#VeraGridEngine.IO.raw.versioned.base.multi_terminal_dc.RawMultiTerminalDCConverter.TAP" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.raw.versioned.base.multi_terminal_dc.RawMultiTerminalDCConverter.TPMN">
+<span class="sig-name descname"><span class="pre">TPMN</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">float</span></span><a class="headerlink" href="#VeraGridEngine.IO.raw.versioned.base.multi_terminal_dc.RawMultiTerminalDCConverter.TPMN" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.raw.versioned.base.multi_terminal_dc.RawMultiTerminalDCConverter.TPMX">
+<span class="sig-name descname"><span class="pre">TPMX</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">float</span></span><a class="headerlink" href="#VeraGridEngine.IO.raw.versioned.base.multi_terminal_dc.RawMultiTerminalDCConverter.TPMX" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.raw.versioned.base.multi_terminal_dc.RawMultiTerminalDCConverter.TR">
+<span class="sig-name descname"><span class="pre">TR</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">float</span></span><a class="headerlink" href="#VeraGridEngine.IO.raw.versioned.base.multi_terminal_dc.RawMultiTerminalDCConverter.TR" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.raw.versioned.base.multi_terminal_dc.RawMultiTerminalDCConverter.TSTP">
+<span class="sig-name descname"><span class="pre">TSTP</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">float</span></span><a class="headerlink" href="#VeraGridEngine.IO.raw.versioned.base.multi_terminal_dc.RawMultiTerminalDCConverter.TSTP" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.raw.versioned.base.multi_terminal_dc.RawMultiTerminalDCConverter.XC">
+<span class="sig-name descname"><span class="pre">XC</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">float</span></span><a class="headerlink" href="#VeraGridEngine.IO.raw.versioned.base.multi_terminal_dc.RawMultiTerminalDCConverter.XC" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.raw.versioned.base.multi_terminal_dc.RawMultiTerminalDCConverter.get_id">
+<span class="sig-name descname"><span class="pre">get_id</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">str</span></span></span><a class="reference internal" href="../../../_modules/VeraGridEngine/IO/raw/versioned/base/multi_terminal_dc.html#RawMultiTerminalDCConverter.get_id"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#VeraGridEngine.IO.raw.versioned.base.multi_terminal_dc.RawMultiTerminalDCConverter.get_id" title="Link to this definition"></a></dt>
+<dd><p>Return the record identity.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p>PSS/E identity.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.raw.versioned.base.multi_terminal_dc.RawMultiTerminalDCConverter.saved_ac_node">
+<span class="sig-name descname"><span class="pre">saved_ac_node</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">int</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><a class="headerlink" href="#VeraGridEngine.IO.raw.versioned.base.multi_terminal_dc.RawMultiTerminalDCConverter.saved_ac_node" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.raw.versioned.base.multi_terminal_dc.RawMultiTerminalDCConverter.saved_dc_bus_index">
+<span class="sig-name descname"><span class="pre">saved_dc_bus_index</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">int</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><a class="headerlink" href="#VeraGridEngine.IO.raw.versioned.base.multi_terminal_dc.RawMultiTerminalDCConverter.saved_dc_bus_index" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.raw.versioned.base.multi_terminal_dc.RawMultiTerminalDCConverter.saved_p_mw">
+<span class="sig-name descname"><span class="pre">saved_p_mw</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">float</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><a class="headerlink" href="#VeraGridEngine.IO.raw.versioned.base.multi_terminal_dc.RawMultiTerminalDCConverter.saved_p_mw" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.raw.versioned.base.multi_terminal_dc.RawMultiTerminalDCConverter.saved_q_mvar">
+<span class="sig-name descname"><span class="pre">saved_q_mvar</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">float</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><a class="headerlink" href="#VeraGridEngine.IO.raw.versioned.base.multi_terminal_dc.RawMultiTerminalDCConverter.saved_q_mvar" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.raw.versioned.base.multi_terminal_dc.RawMultiTerminalDCLink">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">VeraGridEngine.IO.raw.versioned.base.multi_terminal_dc.</span></span><span class="sig-name descname"><span class="pre">RawMultiTerminalDCLink</span></span><a class="reference internal" href="../../../_modules/VeraGridEngine/IO/raw/versioned/base/multi_terminal_dc.html#RawMultiTerminalDCLink"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#VeraGridEngine.IO.raw.versioned.base.multi_terminal_dc.RawMultiTerminalDCLink" title="Link to this definition"></a></dt>
+<dd><p>Bases: <a class="reference internal" href="VeraGridEngine.IO.raw.html#VeraGridEngine.IO.raw.psse_object.RawObject" title="VeraGridEngine.IO.raw.psse_object.RawObject"><code class="xref py py-class docutils literal notranslate"><span class="pre">RawObject</span></code></a></p>
+<p>Represent one multi-terminal dc link record.</p>
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.raw.versioned.base.multi_terminal_dc.RawMultiTerminalDCLink.CKT">
+<span class="sig-name descname"><span class="pre">CKT</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">str</span></span><a class="headerlink" href="#VeraGridEngine.IO.raw.versioned.base.multi_terminal_dc.RawMultiTerminalDCLink.CKT" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.raw.versioned.base.multi_terminal_dc.RawMultiTerminalDCLink.CLASS_PROPERTIES">
+<span class="sig-name descname"><span class="pre">CLASS_PROPERTIES</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">Tuple</span><span class="p"><span class="pre">[</span></span><a class="reference internal" href="VeraGridEngine.IO.raw.html#VeraGridEngine.IO.raw.psse_property.PsseProperty" title="VeraGridEngine.IO.raw.psse_property.PsseProperty"><span class="pre">PsseProperty</span></a><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="p"><span class="pre">...</span></span><span class="p"><span class="pre">]</span></span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">(&lt;VeraGridEngine.IO.raw.psse_property.PsseProperty</span> <span class="pre">object&gt;,</span> <span class="pre">&lt;VeraGridEngine.IO.raw.psse_property.PsseProperty</span> <span class="pre">object&gt;,</span> <span class="pre">&lt;VeraGridEngine.IO.raw.psse_property.PsseProperty</span> <span class="pre">object&gt;,</span> <span class="pre">&lt;VeraGridEngine.IO.raw.psse_property.PsseProperty</span> <span class="pre">object&gt;,</span> <span class="pre">&lt;VeraGridEngine.IO.raw.psse_property.PsseProperty</span> <span class="pre">object&gt;,</span> <span class="pre">&lt;VeraGridEngine.IO.raw.psse_property.PsseProperty</span> <span class="pre">object&gt;,</span> <span class="pre">&lt;VeraGridEngine.IO.raw.psse_property.PsseProperty</span> <span class="pre">object&gt;,</span> <span class="pre">&lt;VeraGridEngine.IO.raw.psse_property.PsseProperty</span> <span class="pre">object&gt;)</span></span><a class="headerlink" href="#VeraGridEngine.IO.raw.versioned.base.multi_terminal_dc.RawMultiTerminalDCLink.CLASS_PROPERTIES" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.raw.versioned.base.multi_terminal_dc.RawMultiTerminalDCLink.CLASS_REGISTERED_PROPERTIES">
+<span class="sig-name descname"><span class="pre">CLASS_REGISTERED_PROPERTIES</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">Dict</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><a class="reference internal" href="VeraGridEngine.IO.raw.html#VeraGridEngine.IO.raw.psse_property.PsseProperty" title="VeraGridEngine.IO.raw.psse_property.PsseProperty"><span class="pre">PsseProperty</span></a><span class="p"><span class="pre">]</span></span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">{'CKT':</span> <span class="pre">&lt;VeraGridEngine.IO.raw.psse_property.PsseProperty</span> <span class="pre">object&gt;,</span> <span class="pre">'IDC':</span> <span class="pre">&lt;VeraGridEngine.IO.raw.psse_property.PsseProperty</span> <span class="pre">object&gt;,</span> <span class="pre">'JDC':</span> <span class="pre">&lt;VeraGridEngine.IO.raw.psse_property.PsseProperty</span> <span class="pre">object&gt;,</span> <span class="pre">'LDC':</span> <span class="pre">&lt;VeraGridEngine.IO.raw.psse_property.PsseProperty</span> <span class="pre">object&gt;,</span> <span class="pre">'MET':</span> <span class="pre">&lt;VeraGridEngine.IO.raw.psse_property.PsseProperty</span> <span class="pre">object&gt;,</span> <span class="pre">'NAME':</span> <span class="pre">&lt;VeraGridEngine.IO.raw.psse_property.PsseProperty</span> <span class="pre">object&gt;,</span> <span class="pre">'RDC':</span> <span class="pre">&lt;VeraGridEngine.IO.raw.psse_property.PsseProperty</span> <span class="pre">object&gt;,</span> <span class="pre">'idtag':</span> <span class="pre">&lt;VeraGridEngine.IO.raw.psse_property.PsseProperty</span> <span class="pre">object&gt;}</span></span><a class="headerlink" href="#VeraGridEngine.IO.raw.versioned.base.multi_terminal_dc.RawMultiTerminalDCLink.CLASS_REGISTERED_PROPERTIES" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.raw.versioned.base.multi_terminal_dc.RawMultiTerminalDCLink.IDC">
+<span class="sig-name descname"><span class="pre">IDC</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">int</span></span><a class="headerlink" href="#VeraGridEngine.IO.raw.versioned.base.multi_terminal_dc.RawMultiTerminalDCLink.IDC" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.raw.versioned.base.multi_terminal_dc.RawMultiTerminalDCLink.JDC">
+<span class="sig-name descname"><span class="pre">JDC</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">int</span></span><a class="headerlink" href="#VeraGridEngine.IO.raw.versioned.base.multi_terminal_dc.RawMultiTerminalDCLink.JDC" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.raw.versioned.base.multi_terminal_dc.RawMultiTerminalDCLink.LDC">
+<span class="sig-name descname"><span class="pre">LDC</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">float</span></span><a class="headerlink" href="#VeraGridEngine.IO.raw.versioned.base.multi_terminal_dc.RawMultiTerminalDCLink.LDC" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.raw.versioned.base.multi_terminal_dc.RawMultiTerminalDCLink.LOCAL_PROPERTIES">
+<span class="sig-name descname"><span class="pre">LOCAL_PROPERTIES</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">tuple</span><span class="p"><span class="pre">[</span></span><a class="reference internal" href="VeraGridEngine.IO.raw.html#VeraGridEngine.IO.raw.psse_property.PsseProperty" title="VeraGridEngine.IO.raw.psse_property.PsseProperty"><span class="pre">PsseProperty</span></a><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="p"><span class="pre">...</span></span><span class="p"><span class="pre">]</span></span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">(&lt;VeraGridEngine.IO.raw.psse_property.PsseProperty</span> <span class="pre">object&gt;,</span> <span class="pre">&lt;VeraGridEngine.IO.raw.psse_property.PsseProperty</span> <span class="pre">object&gt;,</span> <span class="pre">&lt;VeraGridEngine.IO.raw.psse_property.PsseProperty</span> <span class="pre">object&gt;,</span> <span class="pre">&lt;VeraGridEngine.IO.raw.psse_property.PsseProperty</span> <span class="pre">object&gt;,</span> <span class="pre">&lt;VeraGridEngine.IO.raw.psse_property.PsseProperty</span> <span class="pre">object&gt;,</span> <span class="pre">&lt;VeraGridEngine.IO.raw.psse_property.PsseProperty</span> <span class="pre">object&gt;,</span> <span class="pre">&lt;VeraGridEngine.IO.raw.psse_property.PsseProperty</span> <span class="pre">object&gt;)</span></span><a class="headerlink" href="#VeraGridEngine.IO.raw.versioned.base.multi_terminal_dc.RawMultiTerminalDCLink.LOCAL_PROPERTIES" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.raw.versioned.base.multi_terminal_dc.RawMultiTerminalDCLink.MET">
+<span class="sig-name descname"><span class="pre">MET</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">int</span></span><a class="headerlink" href="#VeraGridEngine.IO.raw.versioned.base.multi_terminal_dc.RawMultiTerminalDCLink.MET" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.raw.versioned.base.multi_terminal_dc.RawMultiTerminalDCLink.NAME">
+<span class="sig-name descname"><span class="pre">NAME</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">str</span></span><a class="headerlink" href="#VeraGridEngine.IO.raw.versioned.base.multi_terminal_dc.RawMultiTerminalDCLink.NAME" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.raw.versioned.base.multi_terminal_dc.RawMultiTerminalDCLink.RDC">
+<span class="sig-name descname"><span class="pre">RDC</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">float</span></span><a class="headerlink" href="#VeraGridEngine.IO.raw.versioned.base.multi_terminal_dc.RawMultiTerminalDCLink.RDC" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.raw.versioned.base.multi_terminal_dc.RawMultiTerminalDCLink.get_id">
+<span class="sig-name descname"><span class="pre">get_id</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">str</span></span></span><a class="reference internal" href="../../../_modules/VeraGridEngine/IO/raw/versioned/base/multi_terminal_dc.html#RawMultiTerminalDCLink.get_id"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#VeraGridEngine.IO.raw.versioned.base.multi_terminal_dc.RawMultiTerminalDCLink.get_id" title="Link to this definition"></a></dt>
+<dd><p>Return the record identity.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p>PSS/E identity.</p>
+</dd>
+</dl>
+</dd></dl>
+
+</dd></dl>
+
+</section>
 <section id="module-VeraGridEngine.IO.raw.versioned.base.node">
 <span id="veragridengine-io-raw-versioned-base-node-module"></span><h2>VeraGridEngine.IO.raw.versioned.base.node module<a class="headerlink" href="#module-VeraGridEngine.IO.raw.versioned.base.node" title="Link to this heading"></a></h2>
 <dl class="py class">
@@ -4793,7 +5159,7 @@ Each device will implement its own way of generating this
 </section>
 <section id="module-VeraGridEngine.IO.raw.versioned.base.rop">
 <span id="veragridengine-io-raw-versioned-base-rop-module"></span><h2>VeraGridEngine.IO.raw.versioned.base.rop module<a class="headerlink" href="#module-VeraGridEngine.IO.raw.versioned.base.rop" title="Link to this heading"></a></h2>
-<p>OPF records and nested framing; POM 33 §14.9 / DataFormats 34–36.</p>
+<p>OPF records and nested framing.</p>
 <p>A zero closes a reserve/interface/equation member list before another zero can
 close its section. Piecewise curves consume NPAIRS points, not a zero sentinel.</p>
 <dl class="py class">
@@ -5084,8 +5450,8 @@ close its section. Piecewise curves consume NPAIRS points, not a zero sentinel.<
 </section>
 <section id="module-VeraGridEngine.IO.raw.versioned.base.rop_records">
 <span id="veragridengine-io-raw-versioned-base-rop-records-module"></span><h2>VeraGridEngine.IO.raw.versioned.base.rop_records module<a class="headerlink" href="#module-VeraGridEngine.IO.raw.versioned.base.rop_records" title="Link to this heading"></a></h2>
-<p>Named OPF fields from POM 33 §14.9 and DataFormats 34–36 OPF chapters.</p>
-<p>Units are those of the manual; None retains a case-dependent omission.</p>
+<p>Named OPF fields for versions 33 through 36.</p>
+<p>Units follow the source format; None retains a case-dependent omission.</p>
 <dl class="py class">
 <dt class="sig sig-object py" id="VeraGridEngine.IO.raw.versioned.base.rop_records.RopActiveDispatch">
 <span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">VeraGridEngine.IO.raw.versioned.base.rop_records.</span></span><span class="sig-name descname"><span class="pre">RopActiveDispatch</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">reader</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="VeraGridEngine.IO.raw.html#VeraGridEngine.IO.raw.psse_data.DataReader" title="VeraGridEngine.IO.raw.psse_data.DataReader"><span class="pre">DataReader</span></a></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../../_modules/VeraGridEngine/IO/raw/versioned/base/rop_records.html#RopActiveDispatch"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#VeraGridEngine.IO.raw.versioned.base.rop_records.RopActiveDispatch" title="Link to this definition"></a></dt>
@@ -5795,7 +6161,7 @@ close its section. Piecewise curves consume NPAIRS points, not a zero sentinel.<
 </section>
 <section id="module-VeraGridEngine.IO.raw.versioned.base.seq">
 <span id="veragridengine-io-raw-versioned-base-seq-module"></span><h2>VeraGridEngine.IO.raw.versioned.base.seq module<a class="headerlink" href="#module-VeraGridEngine.IO.raw.versioned.base.seq" title="Link to this heading"></a></h2>
-<p>Sequence data framing (POM 33 §5.5.1; DataFormats 34–36 sequence chapters).</p>
+<p>Sequence data framing.</p>
 <p>Version 35 defaults to the documented 35.2 layout; Sequence35Layout selects
 35.0/35.1 explicitly because REV=35 alone cannot identify the NCS layout.</p>
 <dl class="py class">
@@ -6163,7 +6529,7 @@ close its section. Piecewise curves consume NPAIRS points, not a zero sentinel.<
 </section>
 <section id="module-VeraGridEngine.IO.raw.versioned.base.seq_records">
 <span id="veragridengine-io-raw-versioned-base-seq-records-module"></span><h2>VeraGridEngine.IO.raw.versioned.base.seq_records module<a class="headerlink" href="#module-VeraGridEngine.IO.raw.versioned.base.seq_records" title="Link to this heading"></a></h2>
-<p>Named SEQ fields from POM 33 §5.5.1 and DataFormats 34/35/36.</p>
+<p>Named SEQ fields for versions 33 through 36.</p>
 <p>Omitted optional values remain None, including values whose defaults depend on
 RAW data. Version layout differences are explicit constructor parameters fixed
 by the version-specific document classes, not inferred from input field counts.</p>
@@ -6720,7 +7086,7 @@ by the version-specific document classes, not inferred from input field counts.<
 </section>
 <section id="module-VeraGridEngine.IO.raw.versioned.base.sub">
 <span id="veragridengine-io-raw-versioned-base-sub-module"></span><h2>VeraGridEngine.IO.raw.versioned.base.sub module<a class="headerlink" href="#module-VeraGridEngine.IO.raw.versioned.base.sub" title="Link to this heading"></a></h2>
-<p>Typed SUB grammar: POM 33 section 8.1.2; CheatSheets 35 and DataFormats 36.</p>
+<p>Typed SUB grammar.</p>
 <p>Union, intersection, exclusion and participation remain ordered operations.
 Evaluation against a network case is intentionally outside this file.</p>
 <dl class="py class">

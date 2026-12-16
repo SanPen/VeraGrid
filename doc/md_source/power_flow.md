@@ -1,9 +1,18 @@
 # 🔥 Power flow
 
+## Settings
+
+Open **Settings** and select the corresponding page:
+
+**Power Flow**
+
+![Power Flow settings](figures/settings/vg-setting-power-flow.png)
+
+
 VeraGrid has the most power flow features in any open-source software.
 This is the power flow settings page:
 
-![](figures/settings-pf.png)
+
 
 🎥 [Watch the IEEE14 demo on YouTube](https://www.youtube.com/watch?v=d9dTyO4wels)
 

@@ -6,16 +6,16 @@
   <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>🌁 Structure of VeraGrid &mdash; VeraGrid 7.0.0 documentation</title>
+  <title>🌁 Structure of VeraGrid &mdash; VeraGrid 7.0.3 documentation</title>
       <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=b86133f3" />
       <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=9edc463e" />
       <link rel="stylesheet" type="text/css" href="../_static/graphviz.css?v=4ae1632d" />
-      <link rel="stylesheet" type="text/css" href="../_static/style.css?v=ba3a54df" />
+      <link rel="stylesheet" type="text/css" href="../_static/style.css?v=551622eb" />
 
   
       <script src="../_static/jquery.js?v=5d32c60e"></script>
       <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
-      <script src="../_static/documentation_options.js?v=efe5be6f"></script>
+      <script src="../_static/documentation_options.js?v=d81d3405"></script>
       <script src="../_static/doctools.js?v=fd6eb6e6"></script>
       <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../_static/js/theme.js"></script>
@@ -35,6 +35,7 @@
           
           <a href="../index.html" class="icon icon-home">
             VeraGrid
+              <img src="../_static/veragrid-logo.svg" class="logo" alt="Logo"/>
           </a>
 <div role="search">
   <form id="rtd-search-form" class="wy-form" action="../search.html" method="get">
@@ -250,7 +251,7 @@ Although this may seem overly complicated, it has proven to be maintainable and 
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">VeraGridEngine</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">gce</span>
 
 <span class="c1"># Stage 1: Hold the object-oriented network in MultiCircuit</span>
-<span class="n">my_grid</span> <span class="o">=</span> <span class="n">gce</span><span class="o">.</span><span class="n">open_file</span><span class="p">(</span><span class="s2">"path/to/grid.veragrid"</span><span class="p">)</span>
+<span class="n">my_grid</span> <span class="o">=</span> <span class="n">gce</span><span class="o">.</span><span class="n">open_file</span><span class="p">(</span><span class="s2">&quot;path/to/grid.veragrid&quot;</span><span class="p">)</span>
 
 <span class="c1"># (Optional) Populate a Line from physical design units instead of per-unit</span>
 <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">my_grid</span><span class="o">.</span><span class="n">lines</span><span class="p">)</span> <span class="o">&gt;</span> <span class="mi">0</span><span class="p">:</span>
@@ -260,13 +261,13 @@ Although this may seem overly complicated, it has proven to be maintainable and 
 
 <span class="c1"># Stage 2: Compile a snapshot (t_idx=None) into 1D arrays in NumericalCircuit</span>
 <span class="n">nc</span> <span class="o">=</span> <span class="n">gce</span><span class="o">.</span><span class="n">compile_numerical_circuit_at</span><span class="p">(</span><span class="n">circuit</span><span class="o">=</span><span class="n">my_grid</span><span class="p">,</span> <span class="n">t_idx</span><span class="o">=</span><span class="kc">None</span><span class="p">)</span>
-<span class="nb">print</span><span class="p">(</span><span class="s2">"Compiled buses:"</span><span class="p">,</span> <span class="n">nc</span><span class="o">.</span><span class="n">nbus</span><span class="p">,</span> <span class="s2">"| Compiled branches:"</span><span class="p">,</span> <span class="n">nc</span><span class="o">.</span><span class="n">nbr</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Compiled buses:&quot;</span><span class="p">,</span> <span class="n">nc</span><span class="o">.</span><span class="n">nbus</span><span class="p">,</span> <span class="s2">&quot;| Compiled branches:&quot;</span><span class="p">,</span> <span class="n">nc</span><span class="o">.</span><span class="n">nbr</span><span class="p">)</span>
 
 <span class="c1"># Stage 3 &amp; 4: Run a Driver and read the immutable Results object</span>
 <span class="n">driver</span> <span class="o">=</span> <span class="n">gce</span><span class="o">.</span><span class="n">PowerFlowDriver</span><span class="p">(</span><span class="n">grid</span><span class="o">=</span><span class="n">my_grid</span><span class="p">,</span> <span class="n">options</span><span class="o">=</span><span class="n">gce</span><span class="o">.</span><span class="n">PowerFlowOptions</span><span class="p">())</span>
 <span class="n">driver</span><span class="o">.</span><span class="n">run</span><span class="p">()</span>
 <span class="n">results</span> <span class="o">=</span> <span class="n">driver</span><span class="o">.</span><span class="n">results</span>
-<span class="nb">print</span><span class="p">(</span><span class="s2">"Converged:"</span><span class="p">,</span> <span class="n">results</span><span class="o">.</span><span class="n">converged</span><span class="p">,</span> <span class="s2">"| Bus voltages (pu):"</span><span class="p">,</span> <span class="nb">abs</span><span class="p">(</span><span class="n">results</span><span class="o">.</span><span class="n">voltage</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Converged:&quot;</span><span class="p">,</span> <span class="n">results</span><span class="o">.</span><span class="n">converged</span><span class="p">,</span> <span class="s2">&quot;| Bus voltages (pu):&quot;</span><span class="p">,</span> <span class="nb">abs</span><span class="p">(</span><span class="n">results</span><span class="o">.</span><span class="n">voltage</span><span class="p">))</span>
 </pre></div>
 </div>
 </section>
@@ -394,10 +395,10 @@ that when adopting a table based structure, one shall immediately think of panda
 to implement the structure. Furthermore, a dictionary of tables seems to be the
 most flexible.</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="p">{</span>
-  <span class="s2">"buses"</span><span class="p">:</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">(</span><span class="o">...</span><span class="p">),</span>
-  <span class="s2">"branches"</span><span class="p">:</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">(</span><span class="o">...</span><span class="p">),</span>
-  <span class="s2">"loads"</span><span class="p">:</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">(</span><span class="o">...</span><span class="p">),</span>
-  <span class="s2">"generators"</span><span class="p">:</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">(</span><span class="o">...</span><span class="p">),</span>
+  <span class="s2">&quot;buses&quot;</span><span class="p">:</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">(</span><span class="o">...</span><span class="p">),</span>
+  <span class="s2">&quot;branches&quot;</span><span class="p">:</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">(</span><span class="o">...</span><span class="p">),</span>
+  <span class="s2">&quot;loads&quot;</span><span class="p">:</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">(</span><span class="o">...</span><span class="p">),</span>
+  <span class="s2">&quot;generators&quot;</span><span class="p">:</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">(</span><span class="o">...</span><span class="p">),</span>
   <span class="o">...</span>
 <span class="p">}</span>
 </pre></div>
@@ -467,7 +468,7 @@ we would like to run a simulation since numerical simulations require the
 per-unit system. Furthermore, we discovered that using the compatible units
 as input does not forbid to provide the design units trough extra functions or design focused parameters.
 We can have the cake and eat it too.</p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">elm</span> <span class="o">=</span> <span class="n">Line</span><span class="p">(</span><span class="n">bus_from</span><span class="o">=</span><span class="n">bus1</span><span class="p">,</span> <span class="n">bus_to</span><span class="o">=</span><span class="n">bus2</span><span class="p">,</span> <span class="n">name</span><span class="o">=</span><span class="s2">"Line 1,</span>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">elm</span> <span class="o">=</span> <span class="n">Line</span><span class="p">(</span><span class="n">bus_from</span><span class="o">=</span><span class="n">bus1</span><span class="p">,</span> <span class="n">bus_to</span><span class="o">=</span><span class="n">bus2</span><span class="p">,</span> <span class="n">name</span><span class="o">=</span><span class="s2">&quot;Line 1,</span>
            <span class="n">r</span><span class="o">=</span><span class="n">resistance</span> <span class="ow">in</span> <span class="n">per</span> <span class="n">unit</span><span class="p">,</span>
            <span class="n">x</span><span class="o">=</span><span class="n">reactance</span> <span class="ow">in</span> <span class="n">per</span> <span class="n">unit</span><span class="p">,</span>
            <span class="n">b</span><span class="o">=</span><span class="n">shunt</span> <span class="n">susceptance</span> <span class="ow">in</span> <span class="n">per</span><span class="o">-</span><span class="n">unit</span><span class="p">,</span>

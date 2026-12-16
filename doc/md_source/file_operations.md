@@ -49,11 +49,8 @@ VeraGrid supports a great deal of file formats.
 The other supported formats are handled natively.
 
 
-Some additional file settings are found at the Settings>File tab:
-
-![img](figures/settings-file.png)
-
-These are specially relevant for CGMES and raw/rawx formats.
+See the [import window](import.md) and [export window](export.md) guides for
+the available format-specific settings.
 
 ---
 
@@ -86,7 +83,7 @@ VeraGrid uses a **hub-and-spoke** conversion model centered on its native `Multi
 #### Level 4 — Common Pitfalls & Best Practices
 - **Optional dependencies for `.p` and `.nc`/PyPSA `.hdf5`**: All formats except PandaPower (`.p`) and PyPSA (`.nc`, `.hdf5`) are handled natively; install `pip install pandapower` or `pip install pypsa` if you need those readers.
 - **Non-lossless external conversions**: Formats such as PowerFactory `.dgs` and PSLF `.epc` are not fully lossless—always review the conversion logs dialog (or `logger.print()`) after import.
-- **CGMES boundary sets & `Settings > File`**: When importing or exporting CGMES or `raw`/`rawx`, check **Settings** $\rightarrow$ **File** in the GUI (and supply a valid boundary set for CGMES export).
+- **CGMES boundary sets and format options**: Configure the relevant [import](import.md) or [export](export.md) page and supply a boundary set for CGMES export.
 
 ---
 
@@ -99,7 +96,7 @@ VeraGrid uses a **hub-and-spoke** conversion model centered on its native `Multi
 
 #### Step 2 — Path A: Loading & Exporting in the VeraGrid GUI
 1. **Load a grid**: Drag and drop the grid file (or multiple CGMES XML/ZIP files) directly onto the VeraGrid window, or use the **Open** dialog.
-2. **Review conversion feedback**: Inspect the logs dialog (and the dedicated CGMES information window when loading CGMES). Adjust format-specific options in **Settings** $\rightarrow$ **File** if needed.
+2. **Review conversion feedback**: Inspect the logs dialog (and the dedicated CGMES information window when loading CGMES). Adjust format-specific options in the import window if needed.
 3. **Save or export**: Save the converted model as a native `.veragrid` file for lossless future reloads, or export to any supported target format.
 
 #### Step 3 — Path B: Python File I/O, CGMES Export & Result Packaging

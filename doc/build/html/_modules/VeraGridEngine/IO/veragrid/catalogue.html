@@ -5,16 +5,16 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>VeraGridEngine.IO.veragrid.catalogue &mdash; VeraGrid 7.0.0 documentation</title>
+  <title>VeraGridEngine.IO.veragrid.catalogue &mdash; VeraGrid 7.0.3 documentation</title>
       <link rel="stylesheet" type="text/css" href="../../../../_static/pygments.css?v=b86133f3" />
       <link rel="stylesheet" type="text/css" href="../../../../_static/css/theme.css?v=9edc463e" />
       <link rel="stylesheet" type="text/css" href="../../../../_static/graphviz.css?v=4ae1632d" />
-      <link rel="stylesheet" type="text/css" href="../../../../_static/style.css?v=ba3a54df" />
+      <link rel="stylesheet" type="text/css" href="../../../../_static/style.css?v=ce5b6787" />
 
   
       <script src="../../../../_static/jquery.js?v=5d32c60e"></script>
       <script src="../../../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
-      <script src="../../../../_static/documentation_options.js?v=efe5be6f"></script>
+      <script src="../../../../_static/documentation_options.js?v=d81d3405"></script>
       <script src="../../../../_static/doctools.js?v=fd6eb6e6"></script>
       <script src="../../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../../../_static/js/theme.js"></script>
@@ -32,6 +32,7 @@
           
           <a href="../../../../index.html" class="icon icon-home">
             VeraGrid
+              <img src="../../../../_static/veragrid-logo.svg" class="logo" alt="Logo"/>
           </a>
 <div role="search">
   <form id="rtd-search-form" class="wy-form" action="../../../../search.html" method="get">
@@ -63,7 +64,6 @@
 <li class="toctree-l1"><a class="reference internal" href="../../../../md_source/short_circuit.html">⚡ Short-Circuit</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../../md_source/protection_coordination.html">🛡️ Protection Coordination</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../../md_source/protection_sequence.html">⚡ Protection Operation Sequences</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/opendss_benchmarks.html">OpenDSS harmonic and protection benchmarks</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../../md_source/stochastic_power_flow.html">🎲 Stochastic power flow</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../../md_source/continuation_power_flow.html">➿ Continuation power flow</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../../md_source/sigma_analysis.html">🌘 Sigma analysis</a></li>
@@ -141,6 +141,7 @@
             <span class="s1">&#39;HV (kV)&#39;</span><span class="p">:</span> <span class="n">elm</span><span class="o">.</span><span class="n">HV</span><span class="p">,</span>
             <span class="s1">&#39;LV (kV)&#39;</span><span class="p">:</span> <span class="n">elm</span><span class="o">.</span><span class="n">LV</span><span class="p">,</span>
             <span class="s1">&#39;Rate (MVA)&#39;</span><span class="p">:</span> <span class="n">elm</span><span class="o">.</span><span class="n">Sn</span><span class="p">,</span>
+            <span class="s1">&#39;Frequency (Hz)&#39;</span><span class="p">:</span> <span class="n">elm</span><span class="o">.</span><span class="n">frequency</span><span class="p">,</span>
             <span class="s1">&#39;Copper losses (kW)&#39;</span><span class="p">:</span> <span class="n">elm</span><span class="o">.</span><span class="n">Pcu</span><span class="p">,</span>
             <span class="s1">&#39;No load losses (kW)&#39;</span><span class="p">:</span> <span class="n">elm</span><span class="o">.</span><span class="n">Pfe</span><span class="p">,</span>
             <span class="s1">&#39;No load current (%)&#39;</span><span class="p">:</span> <span class="n">elm</span><span class="o">.</span><span class="n">I0</span><span class="p">,</span>
@@ -246,6 +247,7 @@
             <span class="n">iron_losses</span><span class="o">=</span><span class="n">item</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s1">&#39;No load losses (kW)&#39;</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">),</span>
             <span class="n">no_load_current</span><span class="o">=</span><span class="n">item</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s1">&#39;No load current (%)&#39;</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">),</span>
             <span class="n">short_circuit_voltage</span><span class="o">=</span><span class="n">item</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s1">&#39;V short circuit (%)&#39;</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">),</span>
+            <span class="n">frequency</span><span class="o">=</span><span class="n">item</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s1">&#39;Frequency (Hz)&#39;</span><span class="p">,</span> <span class="mf">50.0</span><span class="p">),</span>
             <span class="n">gr_hv1</span><span class="o">=</span><span class="n">item</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">&quot;gr_hv1&quot;</span><span class="p">,</span> <span class="mf">0.5</span><span class="p">),</span>
             <span class="n">gx_hv1</span><span class="o">=</span><span class="n">item</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">&quot;gx_hv1&quot;</span><span class="p">,</span> <span class="mf">0.5</span><span class="p">),</span>
             <span class="n">name</span><span class="o">=</span><span class="n">item</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s1">&#39;Name&#39;</span><span class="p">,</span> <span class="s2">&quot;TransformerType_</span><span class="si">{}</span><span class="s2">&quot;</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="n">i</span><span class="p">)),</span>

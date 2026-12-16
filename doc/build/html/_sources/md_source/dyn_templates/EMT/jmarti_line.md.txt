@@ -12,7 +12,8 @@
 The J. Martí line is a travelling-wave transmission-line model with
 frequency-dependent modal propagation and characteristic admittance. It fits
 rational functions to sampled line data and uses those fitted poles and
-residues during the EMT simulation.
+residues during the EMT simulation. For matrix-valued propagation in phase
+coordinates, see the separate [ULM line](ulm_line.md).
 
 ## Model workflow
 

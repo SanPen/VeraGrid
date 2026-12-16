@@ -1,5 +1,14 @@
 # 🚧 Reliability
 
+## Settings
+
+Open **Settings** and select the corresponding page:
+
+**Reliability**
+
+![Reliability settings](figures/settings/vg-setting-reliability.png)
+
+
 The reliability study in VeraGrid estimates how often the system enters degraded states and what the operational
 consequences are when devices fail and recover over time. It is a Monte Carlo study driven by the reliability
 parameters of the network elements, mainly their `mttf` and `mttr`.

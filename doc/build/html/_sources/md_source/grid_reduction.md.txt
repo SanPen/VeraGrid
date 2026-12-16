@@ -1,5 +1,18 @@
 # 👾 Grid Reduction
 
+## Settings
+
+Open **Settings** and select the corresponding page:
+
+**Grid Reduction**
+
+![Grid Reduction settings](figures/settings/vg-setting-grid-reduction.png)
+
+**Branch Rating**
+
+![Branch Rating settings](figures/settings/vg-setting-branch-rating.png)
+
+
 VeraGrid has the ability to perform planning-style grid reductions.
 
 A) From the schematic:

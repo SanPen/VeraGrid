@@ -23,8 +23,10 @@ from VeraGridEngine.Simulations.SmallSignalStabilityEmt.small_signal_stability_e
 from VeraGridEngine.Simulations.SmallSignalStabilityEmt.small_signal_stability_emt_results import \
     SmallSignalStabilityEmtResults
 from VeraGridEngine.Simulations.SmallSignalStabilityEmt.emt_floquet_numba_kernels import bmgs_twice_numba
+from VeraGridEngine.Compilers.Gslv.activation import GSLV_AVAILABLE, GSLV_UNAVAILABLE_REASON
+from VeraGridEngine.Compilers.Gslv.Simulations.small_signal_emt import gslv_small_signal_emt
 from VeraGridEngine.basic_structures import Vec, CxVec, Mat, CxMat
-from VeraGridEngine.enumerations import SmallSignalEmtBuildTypes
+from VeraGridEngine.enumerations import EngineType, SmallSignalEmtBuildTypes
 
 
 def build_restart_seed(U_sel: CxMat, p_target: int, seed: int = 42) -> Mat:
@@ -265,7 +267,8 @@ class SmallSignalStabilityEmtDriver(SimulationDriverTemplate):
                  grid: MultiCircuit,
                  emt_options: EmtOptions,
                  sss_options: SmallSignalStabilityEmtOptions,
-                 pf_results: Union[PowerFlowResults|PowerFlowResults3Ph]):
+                 pf_results: Union[PowerFlowResults|PowerFlowResults3Ph],
+                 engine: EngineType = EngineType.VeraGrid):
         """
         Initializes the EMT Small Signal Stability Driver.
 
@@ -273,23 +276,33 @@ class SmallSignalStabilityEmtDriver(SimulationDriverTemplate):
         :param emt_options: Integration settings for the limit cycle capture.
         :param sss_options: Specific algorithm settings for the Floquet analysis.
         :param pf_results: 3Ph or balanced power flow results
+        :param engine: EngineType (i.e., EngineType.VeraGrid) (optional)
         """
 
-        SimulationDriverTemplate.__init__(self, grid=grid)
+        SimulationDriverTemplate.__init__(self, grid=grid, engine=engine)
         self.pf_results = pf_results
         self.emt_options: EmtOptions = emt_options
         self.sss_options: SmallSignalStabilityEmtOptions = sss_options
 
-        if isinstance(pf_results, PowerFlowResults) :
-            self.problem = build_emt_problem(grid=grid,
-                                         options=emt_options,
-                                         pf_results=pf_results,
-                                         logger=self.logger)
-        elif isinstance(pf_results, PowerFlowResults3Ph):
-            self.problem = build_emt_problem(grid=grid,
-                                         options=emt_options,
-                                         pf_results_3ph=pf_results,
-                                         logger=self.logger)
+        if self.engine == EngineType.GSLV and not GSLV_AVAILABLE:
+            self.engine = EngineType.VeraGrid
+            self.logger.add_warning(f'GSLV unavailable: {GSLV_UNAVAILABLE_REASON}; falling back to VeraGrid')
+        else:
+            pass
+
+        if self.engine == EngineType.GSLV:
+            self.problem = None
+        else:
+            if isinstance(pf_results, PowerFlowResults) :
+                self.problem = build_emt_problem(grid=grid,
+                                             options=emt_options,
+                                             pf_results=pf_results,
+                                             logger=self.logger)
+            elif isinstance(pf_results, PowerFlowResults3Ph):
+                self.problem = build_emt_problem(grid=grid,
+                                             options=emt_options,
+                                             pf_results_3ph=pf_results,
+                                             logger=self.logger)
         
         # self.results: SmallSignalStabilityEmtResults = SmallSignalStabilityEmtResults(multipliers=np.empty(0),
         #                                                                               right_vecs=np.empty(0),
@@ -715,7 +728,19 @@ class SmallSignalStabilityEmtDriver(SimulationDriverTemplate):
         """
         Executes the analysis based on the selected builder type in the options.
         """
-        if self.sss_options.build_type == SmallSignalEmtBuildTypes.Arnoldi:
+        if self.engine == EngineType.GSLV:
+            self.tic()
+            self.progress_signal.emit(0)
+            self.results = gslv_small_signal_emt(
+                circuit=self.grid,
+                emt_options=self.emt_options,
+                sss_options=self.sss_options,
+                pf_results=self.pf_results,
+                logger=self.logger,
+            )
+            self.toc()
+            self.progress_signal.emit(100)
+        elif self.sss_options.build_type == SmallSignalEmtBuildTypes.Arnoldi:
             self.run_arnoldi()
         elif self.sss_options.build_type == SmallSignalEmtBuildTypes.HybridArnoldi:
             self.run_arnoldi_hybrid()

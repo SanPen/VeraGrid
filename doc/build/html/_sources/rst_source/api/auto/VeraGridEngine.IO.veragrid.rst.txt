@@ -84,6 +84,22 @@ VeraGridEngine.IO.veragrid.sqlite\_interface module
    :show-inheritance:
    :undoc-members:
 
+VeraGridEngine.IO.veragrid.symbolic\_block\_store module
+--------------------------------------------------------
+
+.. automodule:: VeraGridEngine.IO.veragrid.symbolic_block_store
+   :members:
+   :show-inheritance:
+   :undoc-members:
+
+VeraGridEngine.IO.veragrid.user\_symbolic\_block\_io module
+-----------------------------------------------------------
+
+.. automodule:: VeraGridEngine.IO.veragrid.user_symbolic_block_io
+   :members:
+   :show-inheritance:
+   :undoc-members:
+
 VeraGridEngine.IO.veragrid.zip\_interface module
 ------------------------------------------------
 

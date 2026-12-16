@@ -6,16 +6,16 @@
   <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Dynamic workspace and editors &mdash; VeraGrid 7.0.0 documentation</title>
+  <title>Dynamic workspace and editors &mdash; VeraGrid 7.0.3 documentation</title>
       <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=b86133f3" />
       <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=9edc463e" />
       <link rel="stylesheet" type="text/css" href="../_static/graphviz.css?v=4ae1632d" />
-      <link rel="stylesheet" type="text/css" href="../_static/style.css?v=ba3a54df" />
+      <link rel="stylesheet" type="text/css" href="../_static/style.css?v=551622eb" />
 
   
       <script src="../_static/jquery.js?v=5d32c60e"></script>
       <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
-      <script src="../_static/documentation_options.js?v=efe5be6f"></script>
+      <script src="../_static/documentation_options.js?v=d81d3405"></script>
       <script src="../_static/doctools.js?v=fd6eb6e6"></script>
       <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../_static/js/theme.js"></script>
@@ -35,6 +35,7 @@
           
           <a href="../index.html" class="icon icon-home">
             VeraGrid
+              <img src="../_static/veragrid-logo.svg" class="logo" alt="Logo"/>
           </a>
 <div role="search">
   <form id="rtd-search-form" class="wy-form" action="../search.html" method="get">
@@ -257,9 +258,10 @@
 <h3>Working on the canvas<a class="headerlink" href="#working-on-the-canvas" title="Link to this heading"></a></h3>
 <ul class="simple">
 <li><p><strong>Connect blocks</strong> by dragging from an output port to a compatible input port.</p></li>
+<li><p><strong>Add an input while connecting</strong>: release a wire on the left half of a Generic device or of another composite block. A new input is added to the block and the wire is connected to it.</p></li>
 <li><p><strong>Select several blocks</strong> by holding <strong>Ctrl</strong> and dragging a selection rectangle from an empty area of the canvas.</p></li>
-<li><p><strong>Copy and paste</strong> selected blocks with <strong>Ctrl+C</strong> and <strong>Ctrl+V</strong>. Pasted blocks are independent copies; wires are not copied.</p></li>
-<li><p><strong>Delete</strong> selected blocks or wires with the <strong>Delete</strong> key.</p></li>
+<li><p><strong>Copy and paste</strong> selected blocks with <strong>Ctrl+C</strong> and <strong>Ctrl+V</strong>, or with <strong>Copy</strong> and <strong>Paste</strong> in the context menu. Right-click an empty area of the canvas to paste there. Pasted blocks are independent copies; wires are not copied.</p></li>
+<li><p><strong>Delete</strong> selected blocks or wires with the <strong>Delete</strong> key, or one element with <strong>Remove</strong> in its context menu.</p></li>
 <li><p><strong>Move the view</strong> by dragging an empty area of the canvas, or by dragging with the middle mouse button.</p></li>
 <li><p><strong>Zoom</strong> with the mouse wheel.</p></li>
 </ul>
@@ -272,19 +274,25 @@
 </thead>
 <tbody>
 <tr class="row-even"><td><p>Block</p></td>
-<td><p><strong>Properties</strong>, <strong>Open internals</strong>, <strong>Block info</strong>, <strong>Remove</strong>, <strong>Change Color</strong>, <strong>Change Name</strong></p></td>
+<td><p><strong>Properties</strong>, <strong>Open internals</strong>, <strong>Block info</strong>, <strong>Copy</strong>, <strong>Paste</strong>, <strong>Remove</strong>, <strong>Change Color</strong>, <strong>Change Name</strong></p></td>
 </tr>
-<tr class="row-odd"><td><p>Measurements or Interconnection out</p></td>
+<tr class="row-odd"><td><p>Measurements</p></td>
 <td><p><strong>Edit</strong>, <strong>Remove</strong>, <strong>Change Color</strong></p></td>
 </tr>
-<tr class="row-even"><td><p>Signal pair tag</p></td>
+<tr class="row-even"><td><p>Interconnection out</p></td>
+<td><p><strong>Edit</strong>, <strong>Copy</strong>, <strong>Paste</strong>, <strong>Remove</strong>, <strong>Change Color</strong></p></td>
+</tr>
+<tr class="row-odd"><td><p>Signal pair tag</p></td>
 <td><p><strong>Remove</strong>, <strong>Duplicate</strong> (To tag only), <strong>Change Color</strong></p></td>
 </tr>
-<tr class="row-odd"><td><p>Wire</p></td>
+<tr class="row-even"><td><p>Wire</p></td>
 <td><p><strong>Add to plot…</strong>, <strong>Remove</strong>, <strong>Change Color</strong></p></td>
 </tr>
-<tr class="row-even"><td><p>Grid connection variable</p></td>
+<tr class="row-odd"><td><p>Grid connection variable</p></td>
 <td><p><strong>Change Variable Name</strong></p></td>
+</tr>
+<tr class="row-even"><td><p>Port of the opened block</p></td>
+<td><p><strong>Copy</strong>, <strong>Paste</strong>, <strong>Remove</strong>, <strong>Change Color</strong>, <strong>Change Name</strong></p></td>
 </tr>
 </tbody>
 </table>
@@ -296,6 +304,23 @@
 <p>Many blocks contain other blocks. To open the internal diagram of a block, <strong>Ctrl+click</strong> it, or right-click it and choose <strong>Open internals</strong>. A breadcrumb at the top of the editor shows the current position in the hierarchy; click any of its levels to go back.</p>
 <p>Some blocks are defined only by equations and have no internal diagram. When one of these blocks is opened, VeraGrid asks for confirmation before generating a diagram of elementary operation blocks from its equations. The behaviour of the model does not change, but the original organization and formatting of the equations are lost, and the operation cannot be undone in the current editing session.</p>
 <p><img alt="Confirmation before generating an internal diagram" src="../_images/editor_generate_internal_diagram.png" /></p>
+<section id="ports-of-the-opened-block">
+<h4>Ports of the opened block<a class="headerlink" href="#ports-of-the-opened-block" title="Link to this heading"></a></h4>
+<p>Inside a composite block, every public input and output of that block is drawn as a capsule. A capsule is not a block with equations: it is the point where a signal enters or leaves the block. The number below the capsule is the position of the port on the block, as seen from the parent diagram. Inputs are numbered from top to bottom on the left side of the block, and outputs on the right side.</p>
+<p>The interface of a Generic device, or of any other composite block, can be edited from inside:</p>
+<ul class="simple">
+<li><p><strong>Add a port</strong>: drag <strong>Input port</strong> or <strong>Output port</strong> from <strong>Tools</strong> onto the canvas, or copy an existing capsule and paste it. Each new port receives the next free name (<code class="docutils literal notranslate"><span class="pre">input2</span></code>, <code class="docutils literal notranslate"><span class="pre">output1</span></code>, and so on) and is added after the existing ports of the same side.</p></li>
+<li><p><strong>Rename a port</strong>: double-click the capsule and write the new name. The new name is used both inside the block and in the parent diagram.</p></li>
+<li><p><strong>Remove a port</strong>: select the capsule and press <strong>Delete</strong>, or choose <strong>Remove</strong> in its context menu. The wire connected to that port in the parent diagram is removed, and the following ports of the same side move up one position, keeping their wires.</p></li>
+</ul>
+<p>Some ports cannot be changed from the canvas:</p>
+<ul class="simple">
+<li><p>A port used by the equations of the block cannot be removed. Remove it from the equations in the block properties first.</p></li>
+<li><p>Blocks whose ports are bound to network terminals keep the interface defined by those terminals.</p></li>
+<li><p>Blocks defined only by equations keep a fixed interface. Their inputs and outputs are changed from the block properties.</p></li>
+</ul>
+<p>New ports always receive a name that is not used by any other variable of the block. When a wire is connected to an input, the input takes the name of the incoming signal.</p>
+</section>
 </section>
 <section id="tools">
 <h3>Tools<a class="headerlink" href="#tools" title="Link to this heading"></a></h3>
@@ -322,6 +347,11 @@
 <h4>Generic device<a class="headerlink" href="#generic-device" title="Link to this heading"></a></h4>
 <p>A Generic device is an empty block with a configurable number of inputs and outputs. Use it to write a custom model directly in equations, or as a container in which to build a sub-diagram.</p>
 <p>Open its properties to set the number of inputs and outputs and the block name, and then write its equations in the <strong>DAE model</strong> page. To build its content graphically instead, open its internal diagram with <strong>Ctrl+click</strong>.</p>
+<p>Inputs can also be added directly on the canvas, by releasing a wire on the left half of the block, and ports can be added, renamed, and removed from inside the block. See <a class="reference internal" href="#ports-of-the-opened-block"><span class="xref myst">Ports of the opened block</span></a>.</p>
+</section>
+<section id="input-port-and-output-port">
+<h4>Input port and Output port<a class="headerlink" href="#input-port-and-output-port" title="Link to this heading"></a></h4>
+<p>These entries are available only inside a block. Each one adds a new public input or output to the block being edited. See <a class="reference internal" href="#ports-of-the-opened-block"><span class="xref myst">Ports of the opened block</span></a>.</p>
 </section>
 <section id="interconnection-in-and-interconnection-out">
 <h4>Interconnection in and Interconnection out<a class="headerlink" href="#interconnection-in-and-interconnection-out" title="Link to this heading"></a></h4>
@@ -455,59 +485,63 @@
 <p>The same functions are used by the GUI and are available from Python:</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.Devices.Dynamic.emt_template</span><span class="w"> </span><span class="kn">import</span> <span class="n">EmtModelTemplate</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.Devices.Dynamic.rms_template</span><span class="w"> </span><span class="kn">import</span> <span class="n">RmsModelTemplate</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.basic_structures</span><span class="w"> </span><span class="kn">import</span> <span class="n">Logger</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.Devices.multi_circuit</span><span class="w"> </span><span class="kn">import</span> <span class="n">MultiCircuit</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.enumerations</span><span class="w"> </span><span class="kn">import</span> <span class="n">DeviceType</span><span class="p">,</span> <span class="n">DynamicSimulationMode</span>
-<span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.IO.veragrid</span><span class="w"> </span><span class="kn">import</span> <span class="p">(</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.IO.veragrid.user_symbolic_block_io</span><span class="w"> </span><span class="kn">import</span> <span class="p">(</span>
     <span class="n">convert_symbolic_template_domain</span><span class="p">,</span>
     <span class="n">export_user_symbolic_template</span><span class="p">,</span>
-<span class="p">)</span>
-<span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.IO.veragrid.symbolic_template_import_driver</span><span class="w"> </span><span class="kn">import</span> <span class="p">(</span>
-    <span class="n">SymbolicTemplateCircuitImportDriver</span><span class="p">,</span>
-    <span class="n">UserSymbolicTemplateImportDriver</span><span class="p">,</span>
+    <span class="n">import_symbolic_templates_from_circuit</span><span class="p">,</span>
+    <span class="n">open_user_symbolic_template_archive</span><span class="p">,</span>
 <span class="p">)</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.Templates.Rms.load_characteristics.load1_rms_template</span><span class="w"> </span><span class="kn">import</span> <span class="n">get_load1_rms_template</span>
 
 <span class="c1"># 1. Build a template in a source circuit and export it.</span>
-<span class="n">source_circuit</span><span class="p">:</span> <span class="n">MultiCircuit</span> <span class="o">=</span> <span class="n">MultiCircuit</span><span class="p">(</span><span class="n">name</span><span class="o">=</span><span class="s2">"Template source"</span><span class="p">)</span>
+<span class="n">source_circuit</span><span class="p">:</span> <span class="n">MultiCircuit</span> <span class="o">=</span> <span class="n">MultiCircuit</span><span class="p">(</span><span class="n">name</span><span class="o">=</span><span class="s2">&quot;Template source&quot;</span><span class="p">)</span>
 <span class="n">template</span><span class="p">:</span> <span class="n">RmsModelTemplate</span> <span class="o">=</span> <span class="n">get_load1_rms_template</span><span class="p">(</span>
     <span class="n">var_factory</span><span class="o">=</span><span class="n">source_circuit</span><span class="o">.</span><span class="n">var_factory</span><span class="p">,</span>
-    <span class="n">name</span><span class="o">=</span><span class="s2">"Reusable load model"</span><span class="p">,</span>
+    <span class="n">name</span><span class="o">=</span><span class="s2">&quot;Reusable load model&quot;</span><span class="p">,</span>
 <span class="p">)</span>
 <span class="n">template</span><span class="o">.</span><span class="n">tpe</span> <span class="o">=</span> <span class="n">DeviceType</span><span class="o">.</span><span class="n">LoadDevice</span>
-<span class="n">template</span><span class="o">.</span><span class="n">comment</span> <span class="o">=</span> <span class="s2">"Voltage-dependent load model"</span>
+<span class="n">template</span><span class="o">.</span><span class="n">comment</span> <span class="o">=</span> <span class="s2">&quot;Voltage-dependent load model&quot;</span>
 <span class="n">source_circuit</span><span class="o">.</span><span class="n">add_rms_model</span><span class="p">(</span><span class="n">obj</span><span class="o">=</span><span class="n">template</span><span class="p">)</span>
 
 <span class="n">export_user_symbolic_template</span><span class="p">(</span>
-    <span class="n">file_name</span><span class="o">=</span><span class="s2">"reusable_load_model.vgblock"</span><span class="p">,</span>
+    <span class="n">file_name</span><span class="o">=</span><span class="s2">&quot;reusable_load_model.vgblock&quot;</span><span class="p">,</span>
     <span class="n">template</span><span class="o">=</span><span class="n">template</span><span class="p">,</span>
     <span class="n">source_var_factory</span><span class="o">=</span><span class="n">source_circuit</span><span class="o">.</span><span class="n">var_factory</span><span class="p">,</span>
 <span class="p">)</span>
 
-<span class="c1"># 2. Import the archive into another circuit.</span>
-<span class="n">target_circuit</span><span class="p">:</span> <span class="n">MultiCircuit</span> <span class="o">=</span> <span class="n">MultiCircuit</span><span class="p">()</span>
-<span class="n">driver</span><span class="p">:</span> <span class="n">UserSymbolicTemplateImportDriver</span> <span class="o">=</span> <span class="n">UserSymbolicTemplateImportDriver</span><span class="p">(</span>
-    <span class="n">file_name</span><span class="o">=</span><span class="s2">"reusable_load_model.vgblock"</span><span class="p">,</span>
-    <span class="n">circuit</span><span class="o">=</span><span class="n">target_circuit</span><span class="p">,</span>
+<span class="c1"># 2. Open the archive and import its template into another circuit.</span>
+<span class="n">archive_circuit</span><span class="p">:</span> <span class="n">MultiCircuit</span> <span class="o">|</span> <span class="kc">None</span>
+<span class="n">archive_logger</span><span class="p">:</span> <span class="n">Logger</span>
+<span class="n">archive_circuit</span><span class="p">,</span> <span class="n">archive_logger</span> <span class="o">=</span> <span class="n">open_user_symbolic_template_archive</span><span class="p">(</span>
+    <span class="n">file_name</span><span class="o">=</span><span class="s2">&quot;reusable_load_model.vgblock&quot;</span><span class="p">,</span>
 <span class="p">)</span>
-<span class="n">imported</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="n">RmsModelTemplate</span> <span class="o">|</span> <span class="n">EmtModelTemplate</span><span class="p">]</span> <span class="o">=</span> <span class="n">driver</span><span class="o">.</span><span class="n">run</span><span class="p">()</span>
-<span class="k">if</span> <span class="n">driver</span><span class="o">.</span><span class="n">logger</span><span class="o">.</span><span class="n">has_logs</span><span class="p">():</span>
-    <span class="nb">print</span><span class="p">(</span><span class="n">driver</span><span class="o">.</span><span class="n">logger</span><span class="p">)</span>
+<span class="k">if</span> <span class="n">archive_logger</span><span class="o">.</span><span class="n">has_logs</span><span class="p">():</span>
+    <span class="nb">print</span><span class="p">(</span><span class="n">archive_logger</span><span class="p">)</span>
+
+<span class="n">target_circuit</span><span class="p">:</span> <span class="n">MultiCircuit</span> <span class="o">=</span> <span class="n">MultiCircuit</span><span class="p">()</span>
+<span class="k">if</span> <span class="n">archive_circuit</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+    <span class="n">imported</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="n">RmsModelTemplate</span> <span class="o">|</span> <span class="n">EmtModelTemplate</span><span class="p">]</span> <span class="o">=</span> <span class="n">import_symbolic_templates_from_circuit</span><span class="p">(</span>
+        <span class="n">source_circuit</span><span class="o">=</span><span class="n">archive_circuit</span><span class="p">,</span>
+        <span class="n">target_circuit</span><span class="o">=</span><span class="n">target_circuit</span><span class="p">,</span>
+    <span class="p">)</span>
 
 <span class="c1"># 3. Copy templates from a loaded circuit, optionally changing their domain.</span>
 <span class="n">emt_wrapper</span><span class="p">:</span> <span class="n">RmsModelTemplate</span> <span class="o">|</span> <span class="n">EmtModelTemplate</span> <span class="o">=</span> <span class="n">convert_symbolic_template_domain</span><span class="p">(</span>
     <span class="n">template</span><span class="o">=</span><span class="n">template</span><span class="p">,</span>
     <span class="n">target_mode</span><span class="o">=</span><span class="n">DynamicSimulationMode</span><span class="o">.</span><span class="n">EMT</span><span class="p">,</span>
 <span class="p">)</span>
-<span class="n">emt_wrapper</span><span class="o">.</span><span class="n">name</span> <span class="o">=</span> <span class="s2">"Reusable EMT controller"</span>
-<span class="n">copy_driver</span><span class="p">:</span> <span class="n">SymbolicTemplateCircuitImportDriver</span> <span class="o">=</span> <span class="n">SymbolicTemplateCircuitImportDriver</span><span class="p">(</span>
+<span class="n">emt_wrapper</span><span class="o">.</span><span class="n">name</span> <span class="o">=</span> <span class="s2">&quot;Reusable EMT controller&quot;</span>
+<span class="n">copied</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="n">RmsModelTemplate</span> <span class="o">|</span> <span class="n">EmtModelTemplate</span><span class="p">]</span> <span class="o">=</span> <span class="n">import_symbolic_templates_from_circuit</span><span class="p">(</span>
     <span class="n">source_circuit</span><span class="o">=</span><span class="n">source_circuit</span><span class="p">,</span>
     <span class="n">target_circuit</span><span class="o">=</span><span class="n">target_circuit</span><span class="p">,</span>
     <span class="n">source_templates</span><span class="o">=</span><span class="nb">list</span><span class="p">((</span><span class="n">emt_wrapper</span><span class="p">,)),</span>
 <span class="p">)</span>
-<span class="n">copied</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="n">RmsModelTemplate</span> <span class="o">|</span> <span class="n">EmtModelTemplate</span><span class="p">]</span> <span class="o">=</span> <span class="n">copy_driver</span><span class="o">.</span><span class="n">run</span><span class="p">()</span>
 </pre></div>
 </div>
-<p><code class="docutils literal notranslate"><span class="pre">export_user_symbolic_template</span></code> copies the block into the archive, so the source model is not modified. Both import drivers record problems in <code class="docutils literal notranslate"><span class="pre">driver.logger</span></code> instead of raising exceptions. If <code class="docutils literal notranslate"><span class="pre">source_templates</span></code> is omitted, <code class="docutils literal notranslate"><span class="pre">SymbolicTemplateCircuitImportDriver</span></code> copies every RMS and EMT template of the source circuit. As in the GUI, <code class="docutils literal notranslate"><span class="pre">convert_symbolic_template_domain</span></code> changes only the template wrapper and does not adapt the equations.</p>
+<p><code class="docutils literal notranslate"><span class="pre">export_user_symbolic_template</span></code> copies the block into the archive, so the source model is not modified. <code class="docutils literal notranslate"><span class="pre">open_user_symbolic_template_archive</span></code> records problems in the returned logger instead of raising exceptions, and returns <code class="docutils literal notranslate"><span class="pre">None</span></code> instead of a circuit when the archive is not valid. <code class="docutils literal notranslate"><span class="pre">import_symbolic_templates_from_circuit</span></code> copies each block into the target circuit; if <code class="docutils literal notranslate"><span class="pre">source_templates</span></code> is omitted, it copies every RMS and EMT template of the source circuit. As in the GUI, <code class="docutils literal notranslate"><span class="pre">convert_symbolic_template_domain</span></code> changes only the template wrapper and does not adapt the equations.</p>
 </section>
 <section id="limitations">
 <h3>Limitations<a class="headerlink" href="#limitations" title="Link to this heading"></a></h3>

@@ -7,19 +7,19 @@
     <x>0</x>
     <y>0</y>
     <width>560</width>
-    <height>340</height>
+    <height>440</height>
    </rect>
   </property>
   <property name="minimumSize">
    <size>
     <width>560</width>
-    <height>340</height>
+    <height>440</height>
    </size>
   </property>
   <property name="maximumSize">
    <size>
     <width>560</width>
-    <height>340</height>
+    <height>440</height>
    </size>
   </property>
   <property name="windowTitle">
@@ -179,7 +179,47 @@
         </property>
        </widget>
       </item>
-      <item row="6" column="2">
+      <item row="6" column="0" colspan="6">
+       <widget class="QCheckBox" name="assemble_check">
+        <property name="toolTip">
+         <string>Keep the largest transmission component, infer nearby connections and estimate electrical parameters. Mapped plants need review; demand is not included.</string>
+        </property>
+        <property name="text">
+         <string>Assemble a connected transmission grid</string>
+        </property>
+        <property name="checked">
+         <bool>true</bool>
+        </property>
+       </widget>
+      </item>
+      <item row="7" column="0" colspan="3">
+       <widget class="QLabel" name="minimum_voltage_label">
+        <property name="text"><string>Minimum line voltage:</string></property>
+        <property name="buddy"><cstring>minimum_voltage</cstring></property>
+       </widget>
+      </item>
+      <item row="7" column="5">
+       <widget class="QDoubleSpinBox" name="minimum_voltage">
+        <property name="suffix"><string> kV</string></property>
+        <property name="minimum"><double>0.100000000000000</double></property>
+        <property name="maximum"><double>1000.000000000000000</double></property>
+        <property name="value"><double>60.000000000000000</double></property>
+       </widget>
+      </item>
+      <item row="8" column="0" colspan="3">
+       <widget class="QLabel" name="maximum_gap_label">
+        <property name="text"><string>Maximum inferred connection:</string></property>
+        <property name="buddy"><cstring>maximum_gap</cstring></property>
+       </widget>
+      </item>
+      <item row="8" column="5">
+       <widget class="QDoubleSpinBox" name="maximum_gap">
+        <property name="suffix"><string> km</string></property>
+        <property name="maximum"><double>100.000000000000000</double></property>
+        <property name="value"><double>5.000000000000000</double></property>
+       </widget>
+      </item>
+      <item row="9" column="2">
        <spacer name="verticalSpacer">
         <property name="orientation">
          <enum>Qt::Orientation::Vertical</enum>
@@ -192,7 +232,7 @@
         </property>
        </spacer>
       </item>
-      <item row="7" column="5">
+      <item row="10" column="5">
        <widget class="QPushButton" name="accept_button">
         <property name="text">
          <string>Accept</string>
@@ -216,6 +256,9 @@
   <tabstop>waypoint_skip_spinBox</tabstop>
   <tabstop>aggressiveness_comboBox</tabstop>
   <tabstop>snap_distance_spinBox</tabstop>
+  <tabstop>assemble_check</tabstop>
+  <tabstop>minimum_voltage</tabstop>
+  <tabstop>maximum_gap</tabstop>
   <tabstop>accept_button</tabstop>
  </tabstops>
  <resources>

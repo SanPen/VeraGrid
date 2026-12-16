@@ -3,6 +3,8 @@
 # file, You can obtain one at https://mozilla.org/MPL/2.0/.
 # SPDX-License-Identifier: MPL-2.0
 import os
+from io import StringIO
+from pathlib import Path
 from typing import Dict
 import pandas as pd
 from pytablewriter import RstSimpleTableWriter, MarkdownTableWriter
@@ -332,14 +334,13 @@ def write_models_to_rst(filename):
         write_dataframes_to_rst2(w, gridcal_info, "VeraGrid")
 
 
-def write_models_to_md(filename):
-    """
+def write_models_to_md(filename: str) -> None:
+    """Write generated model tables only when their contents change.
 
-    :param filename:
-    :return:
+    :param filename: Destination Markdown file.
+    :return: None.
     """
-    # with open(filename, 'w') as w:
-    with open(filename, 'w', encoding='utf-8') as w:
+    with StringIO() as w:
         w.write("# Data Models\n")
 
         cgmes_info = get_cgmes_data_frames()
@@ -347,6 +348,13 @@ def write_models_to_md(filename):
 
         write_dataframes_to_md(w, gridcal_info, "VeraGrid")
         write_dataframes_to_md(w, cgmes_info, "CGMES")
+        content: str = w.getvalue()
+
+    path: Path = Path(filename)
+    if not path.exists() or path.read_text(encoding='utf-8') != content:
+        path.write_text(content, encoding='utf-8')
+    else:
+        pass
 
 
 if __name__ == '__main__':

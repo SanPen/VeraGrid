@@ -60,24 +60,34 @@ def apply_power_line_catalogue(imported: MultiCircuit, catalogue: MultiCircuit, 
         matches: list[OverheadLineType | UndergroundLineType | SequenceLineType] = list()
         for template in templates:
             if (count > 0 and voltage > 0 and template.n_circuits == count
-                    and math.isclose(template.Vnom, voltage, rel_tol=0.001, abs_tol=0.001)):
+                    and math.isclose(template.Vnom, voltage, rel_tol=0.001, abs_tol=0.001)
+                    and not (isinstance(template, OverheadLineType)
+                             and (properties.get('power', None) == 'cable' or properties.get('type', None) == 'cable'
+                                  or properties.get('location', None) in ('underground', 'underwater')))):
                 matches.append(template)
             else:
                 pass
         if len(matches) == 1:
             template = matches[0]
-            if isinstance(template, OverheadLineType) and not template.is_computed():
-                logger.add_warning('Matching overhead template has no computed data', device=line.name, value=template.name)
+            if isinstance(template, OverheadLineType) and not math.isclose(template.frequency, catalogue.fBase):
+                logger.add_warning('Matching tower frequency differs from project frequency', device=line.name, value=template.name)
             elif isinstance(template, UndergroundLineType) and template.has_physical_data() and not template.is_computed():
                 logger.add_warning('Matching underground template has no computed data', device=line.name, value=template.name)
             else:
-                line.apply_template(template, Sbase=catalogue.Sbase, freq=catalogue.fBase, logger=logger)
-                line.design_rate = line.rate
-                logger.add_info('Matched line catalogue template', device=line.name, value=template.name)
-                if count > 1:
-                    logger.add_warning('Only the first circuit is represented; parallel circuits require review', device=line.name)
+                if isinstance(template, OverheadLineType) and not template.is_computed():
+                    template.compute()
                 else:
                     pass
+                if isinstance(template, OverheadLineType) and not template.is_computed():
+                    logger.add_warning('Matching overhead template has no computed data', device=line.name, value=template.name)
+                else:
+                    line.apply_template(template, Sbase=catalogue.Sbase, freq=catalogue.fBase, logger=logger)
+                    line.design_rate = line.rate
+                    logger.add_info('Matched line catalogue template', device=line.name, value=template.name)
+                    if count > 1:
+                        logger.add_warning('Only the first circuit is represented; parallel circuits require review', device=line.name)
+                    else:
+                        pass
         elif len(matches) > 1:
             logger.add_warning('Multiple line templates match; no template assigned', device=line.name, value=len(matches))
         else:

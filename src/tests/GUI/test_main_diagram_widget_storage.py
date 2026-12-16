@@ -157,6 +157,15 @@ def test_imported_power_lines_draw_on_map(tmp_path: Path) -> None:
     _run_gui_scenario(tmp_path=tmp_path, scenario="imported_power_map")
 
 
+def test_assembled_power_import_keeps_one_active_island(tmp_path: Path) -> None:
+    """Transfer an assembled OSM grid and its tower into the GUI project.
+
+    :param tmp_path: Temporary workspace for the GUI subprocess.
+    :return: None.
+    """
+    _run_gui_scenario(tmp_path=tmp_path, scenario="assembled_power_import")
+
+
 def test_merge_substations_requests_missing_voltages(tmp_path: Path) -> None:
     """A cancelled merge leaves voltages untouched; an accepted one repairs them.
 

@@ -12,6 +12,8 @@ from VeraGridEngine.Simulations.Rms.numerical.adaptive_bdf12 import AdaptiveBdf1
 from VeraGridEngine.Simulations.Rms.numerical.adaptive_bdf15 import AdaptiveBdf15Integration
 from VeraGridEngine.Simulations.Rms.numerical.state_limit_residual import StateLimitResidual, StateLimitRow
 from VeraGridEngine.Utils.Sparse.csc_numba import Csc, csc_from_coo
+from VeraGridEngine.Utils.Symbolic.block import Block
+from VeraGridEngine.Utils.Symbolic.symbolic import Const, Var
 from tests.RMS.test_adaptive_bdf15 import DecayDae
 
 
@@ -19,6 +21,27 @@ class LimitProblem:
     """Provide runtime parameters to the compiled limit callbacks."""
 
     variable_parameters_values: np.ndarray = np.zeros(1)
+
+
+class CompiledLimitProblem:
+    """Supply a coupled limit to the production symbolic compiler."""
+
+    def __init__(self) -> None:
+        """Build a state whose lower bound and derivative depend on another variable.
+
+        :return: None.
+        """
+        state: Var = Var('limited')
+        other: Var = Var('other')
+        self.sys_block: Block = Block(state_vars=[state], algebraic_vars=[other],
+                                      state_limits={state: (other, Const(.25) * other, Const(1.))})
+        self._uid2idx_vars: dict[int, int] = {state.uid: 0, other.uid: 1}
+        self._uid2idx_event_params: dict[int, int] = dict()
+        self._uid2idx_params: dict[int, int] = dict()
+        self._parameters_values: list[Const] = list()
+        self._glob_time: Var = Var('time')
+        self._model_state_eq_start_idx: dict[int, int] = {self.sys_block.uid: 0}
+        self.variable_parameters_values: np.ndarray = np.zeros(0)
 
 
 def slope(x: np.ndarray, runtime: np.ndarray, fixed: np.ndarray, sample: float, target: float) -> float:
@@ -36,6 +59,30 @@ def upper(x: np.ndarray, runtime: np.ndarray, fixed: np.ndarray, sample: float, 
     return 1.
 
 
+def zero_partial(x: np.ndarray, runtime: np.ndarray, fixed: np.ndarray, sample: float, target: float) -> float:
+    """Return the derivative of a constant expression.
+
+    :return: Zero.
+    """
+    return 0.
+
+
+def one_partial(x: np.ndarray, runtime: np.ndarray, fixed: np.ndarray, sample: float, target: float) -> float:
+    """Return the derivative of the second state.
+
+    :return: One.
+    """
+    return 1.
+
+
+def quarter_partial(x: np.ndarray, runtime: np.ndarray, fixed: np.ndarray, sample: float, target: float) -> float:
+    """Return the derivative of the moving lower limit.
+
+    :return: One quarter.
+    """
+    return .25
+
+
 @pytest.mark.parametrize('previous,velocity,candidate,expected', (
     (.3, -.4, .1, 0.),
     (.3, .4, .5, 0.),
@@ -48,7 +95,8 @@ def test_state_constraint_projection_and_release(previous: float, velocity: floa
     binding: StateLimitResidual = StateLimitResidual.__new__(StateLimitResidual)
     binding.problem = LimitProblem()
     binding.fixed_values = np.zeros(0)
-    row: StateLimitRow = StateLimitRow(0, 0, (0, 1), slope, lower, upper)
+    row: StateLimitRow = StateLimitRow(0, 0, (0, 1), slope, lower, upper,
+        ((zero_partial, zero_partial, zero_partial), (one_partial, quarter_partial, zero_partial)))
     binding.rows = [row]
     result: float = binding.residual(row, np.array([candidate, velocity]), np.array([previous, velocity]), .5, .5)
     assert result == pytest.approx(expected)
@@ -59,7 +107,8 @@ def test_dynamic_bound_jacobian_preserves_other_rows() -> None:
     binding: StateLimitResidual = StateLimitResidual.__new__(StateLimitResidual)
     binding.problem = LimitProblem()
     binding.fixed_values = np.zeros(0)
-    binding.rows = [StateLimitRow(0, 0, (0, 1), slope, lower, upper)]
+    binding.rows = [StateLimitRow(0, 0, (0, 1), slope, lower, upper,
+        ((zero_partial, zero_partial, zero_partial), (one_partial, quarter_partial, zero_partial)))]
     original: Csc = csc_from_coo(2, 2, np.array([0, 1], dtype=np.int32),
                                  np.array([0, 1], dtype=np.int32), np.array([9., 7.]))
     matrix: Csc = binding.apply_jacobian(original, np.array([-.1, -.4]), np.array([.01, -.4]), .5, .5)
@@ -74,12 +123,33 @@ def test_dynamic_bound_jacobian_preserves_other_rows() -> None:
     assert entries[(1, 1)] == 7.
 
 
+@pytest.mark.parametrize('previous,other,expected', ((.01, -.4, -.25), (.1, -.4, -.25),
+                                                   (.3, .3, -.5), (.6, .8, 0.), (.9, .8, 0.)))
+def test_compiled_limit_partials(previous: float, other: float, expected: float) -> None:
+    """Compile derivatives for lower, interior and upper projection branches.
+
+    :param previous: Previous limited state.
+    :param other: Coupled state value.
+    :param expected: Expected Jacobian entry for the coupled state.
+    :return: None.
+    """
+    problem: CompiledLimitProblem = CompiledLimitProblem()
+    binding: StateLimitResidual = StateLimitResidual(problem)
+    matrix: Csc = csc_from_coo(2, 2, np.array([0, 1], dtype=np.int32),
+                               np.array([0, 1], dtype=np.int32), np.array([9., 7.]))
+    result: Csc = binding.apply_jacobian(matrix, np.array([.2, other]), np.array([previous, other]), .5, .5)
+    assert result.toarray()[0, 0] == pytest.approx(1.)
+    assert result.toarray()[0, 1] == pytest.approx(expected)
+    assert result.toarray()[1, 1] == pytest.approx(7.)
+
+
 def test_variable_order_bdf_history_and_scaled_jacobian() -> None:
     """Use the BDF history term and leading coefficient in the projected defect."""
     binding: StateLimitResidual = StateLimitResidual.__new__(StateLimitResidual)
     binding.problem = LimitProblem()
     binding.fixed_values = np.zeros(0)
-    binding.rows = [StateLimitRow(0, 0, (0, 1), slope, lower, upper)]
+    binding.rows = [StateLimitRow(0, 0, (0, 1), slope, lower, upper,
+        ((zero_partial, zero_partial, zero_partial), (one_partial, quarter_partial, zero_partial)))]
     alpha: float = 3.
     history: np.ndarray = np.array([-.9, 0.])
     candidate: np.ndarray = np.array([.4, .3])
@@ -100,7 +170,8 @@ def test_reversed_dynamic_bounds_are_rejected() -> None:
     binding: StateLimitResidual = StateLimitResidual.__new__(StateLimitResidual)
     binding.problem = LimitProblem()
     binding.fixed_values = np.zeros(0)
-    row: StateLimitRow = StateLimitRow(0, 0, (0, 1), slope, lower, upper)
+    row: StateLimitRow = StateLimitRow(0, 0, (0, 1), slope, lower, upper,
+        ((zero_partial, zero_partial, zero_partial), (one_partial, quarter_partial, zero_partial)))
     with pytest.raises(ValueError, match='lower limit exceeds upper limit'):
         binding.residual(row, np.array([0., 8.]), np.array([0., 8.]), .5, .5)
 
@@ -110,7 +181,8 @@ def test_nonfinite_derivative_is_not_hidden_by_projection() -> None:
     binding: StateLimitResidual = StateLimitResidual.__new__(StateLimitResidual)
     binding.problem = LimitProblem()
     binding.fixed_values = np.zeros(0)
-    row: StateLimitRow = StateLimitRow(0, 0, (0, 1), slope, lower, upper)
+    row: StateLimitRow = StateLimitRow(0, 0, (0, 1), slope, lower, upper,
+        ((zero_partial, zero_partial, zero_partial), (one_partial, quarter_partial, zero_partial)))
     assert np.isnan(binding.residual(row, np.array([0., np.nan]), np.array([0., 0.]), .5, .5))
 
 
@@ -175,7 +247,8 @@ def test_adaptive_bdf_retains_limits_through_rejected_trials() -> None:
     binding: StateLimitResidual = StateLimitResidual.__new__(StateLimitResidual)
     binding.problem = problem
     binding.fixed_values = np.zeros(0)
-    binding.rows = [StateLimitRow(0, 0, (0,), negative_one, half_bound, high_bound)]
+    binding.rows = [StateLimitRow(0, 0, (0,), negative_one, half_bound, high_bound,
+        ((zero_partial, zero_partial, zero_partial),))]
     solver._state_limit_residual = binding
     times, values, initialized, converged = solver.simulate()
     assert initialized and converged
@@ -221,7 +294,8 @@ def test_variable_order_bdf_localizes_state_stop(reject_first: bool) -> None:
     binding: StateLimitResidual = StateLimitResidual.__new__(StateLimitResidual)
     binding.problem = problem
     binding.fixed_values = np.zeros(0)
-    binding.rows = [StateLimitRow(0, 0, (0,), negative_one, half_bound, high_bound)]
+    binding.rows = [StateLimitRow(0, 0, (0,), negative_one, half_bound, high_bound,
+        ((zero_partial, zero_partial, zero_partial),))]
     solver._state_limit_residual = binding
     times, values, initialized, converged = solver.simulate()
     assert initialized and converged, solver.stop_reason
@@ -268,7 +342,8 @@ def test_variable_order_bdf_releases_stop_after_scheduled_reversal() -> None:
     binding: StateLimitResidual = StateLimitResidual.__new__(StateLimitResidual)
     binding.problem = problem
     binding.fixed_values = np.zeros(0)
-    binding.rows = [StateLimitRow(0, 0, (0,), switched_slope, half_bound, high_bound)]
+    binding.rows = [StateLimitRow(0, 0, (0,), switched_slope, half_bound, high_bound,
+        ((zero_partial, zero_partial, zero_partial),))]
     solver._state_limit_residual = binding
     times, values, initialized, converged = solver.simulate()
     assert initialized and converged, solver.stop_reason

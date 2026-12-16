@@ -655,7 +655,7 @@ class Panda2VeraGrid:
             #     tan(α) = (δu · sinΘ) / (1 + δu · cosΘ)
             #     ⇒ Θ = α + arcsin(sin(α) / δu)
             #
-            #   If δu = 0 or |sin(α)| > δu:
+            #   If ``δu = 0`` or ``|sin(α)| > δu``:
             #     Fallback → treat as Ideal phase shifter:
             #       dV = 0
             #       asymmetry_angle = α

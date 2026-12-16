@@ -1,5 +1,14 @@
 # 💧🔋 Stochastic Dual Dynamic Programming (SDDP)
 
+## Settings
+
+Open **Settings** and select the corresponding page:
+
+**SDDP**
+
+![SDDP settings](figures/settings/vg-setting-sddp.png)
+
+
 Stochastic Dual Dynamic Programming (**SDDP**) in VeraGrid is a multi-stage stochastic optimization study designed to compute the optimal operating policy and the **marginal opportunity value of stored energy** across hydro reservoirs and battery energy storage systems:
 
 - **Water Value ($\text{WV}$)**: The marginal reduction in expected future system operating cost achieved by storing one additional cubic meter of water ($\text{currency}/\text{m}^3$, or equivalent $\text{currency}/\text{MWh}$) in a `FluidNode` reservoir.

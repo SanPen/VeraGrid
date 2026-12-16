@@ -6,16 +6,16 @@
   <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>🛡️ Protection Coordination &mdash; VeraGrid 7.0.0 documentation</title>
+  <title>🛡️ Protection Coordination &mdash; VeraGrid 7.0.3 documentation</title>
       <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=b86133f3" />
       <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=9edc463e" />
       <link rel="stylesheet" type="text/css" href="../_static/graphviz.css?v=4ae1632d" />
-      <link rel="stylesheet" type="text/css" href="../_static/style.css?v=ba3a54df" />
+      <link rel="stylesheet" type="text/css" href="../_static/style.css?v=551622eb" />
 
   
       <script src="../_static/jquery.js?v=5d32c60e"></script>
       <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
-      <script src="../_static/documentation_options.js?v=efe5be6f"></script>
+      <script src="../_static/documentation_options.js?v=d81d3405"></script>
       <script src="../_static/doctools.js?v=fd6eb6e6"></script>
       <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../_static/js/theme.js"></script>
@@ -35,6 +35,7 @@
           
           <a href="../index.html" class="icon icon-home">
             VeraGrid
+              <img src="../_static/veragrid-logo.svg" class="logo" alt="Logo"/>
           </a>
 <div role="search">
   <form id="rtd-search-form" class="wy-form" action="../search.html" method="get">
@@ -125,6 +126,7 @@
 </ul>
 </li>
 <li class="toctree-l2"><a class="reference internal" href="#limitations-and-troubleshooting">Limitations and Troubleshooting</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#opendss-benchmark-primary-and-backup-relays">OpenDSS benchmark: primary and backup relays</a></li>
 </ul>
 </li>
 <li class="toctree-l1"><a class="reference internal" href="protection_sequence.html">⚡ Protection Operation Sequences</a></li>
@@ -174,6 +176,7 @@
              
   <section class="tex2jax_ignore mathjax_ignore" id="protection-coordination">
 <h1>🛡️ Protection Coordination<a class="headerlink" href="#protection-coordination" title="Link to this heading"></a></h1>
+<p>For an OpenDSS primary and backup comparison, see the <a class="reference internal" href="#opendss-benchmark-primary-and-backup-relays">coordination benchmark</a>.</p>
 <p>Protection coordination studies how protective devices respond to faults and whether the device closest to a fault clears it before its backup operates. VeraGrid provides two complementary studies:</p>
 <ul class="simple">
 <li><p><strong>Protection coordination</strong> compares all active database primary/backup pairs across all declared short-circuit events using their calculated fault currents and voltages.</p></li>
@@ -877,16 +880,16 @@ Z_{AB} = \frac{V_a - V_b}{I_a - I_b}."/></p>
     <span class="n">ProtectionCoordinationDriver</span><span class="p">,</span>
 <span class="p">)</span>
 
-<span class="n">grid</span> <span class="o">=</span> <span class="n">MultiCircuit</span><span class="p">(</span><span class="n">name</span><span class="o">=</span><span class="s2">"Protected feeder"</span><span class="p">,</span> <span class="n">Sbase</span><span class="o">=</span><span class="mf">100.0</span><span class="p">)</span>
-<span class="n">source</span> <span class="o">=</span> <span class="n">grid</span><span class="o">.</span><span class="n">add_bus</span><span class="p">(</span><span class="n">Bus</span><span class="p">(</span><span class="n">name</span><span class="o">=</span><span class="s2">"Source"</span><span class="p">,</span> <span class="n">Vnom</span><span class="o">=</span><span class="mf">10.0</span><span class="p">,</span> <span class="n">is_slack</span><span class="o">=</span><span class="kc">True</span><span class="p">))</span>
-<span class="n">upstream</span> <span class="o">=</span> <span class="n">grid</span><span class="o">.</span><span class="n">add_bus</span><span class="p">(</span><span class="n">Bus</span><span class="p">(</span><span class="n">name</span><span class="o">=</span><span class="s2">"Upstream"</span><span class="p">,</span> <span class="n">Vnom</span><span class="o">=</span><span class="mf">10.0</span><span class="p">))</span>
-<span class="n">junction</span> <span class="o">=</span> <span class="n">grid</span><span class="o">.</span><span class="n">add_bus</span><span class="p">(</span><span class="n">Bus</span><span class="p">(</span><span class="n">name</span><span class="o">=</span><span class="s2">"Junction"</span><span class="p">,</span> <span class="n">Vnom</span><span class="o">=</span><span class="mf">10.0</span><span class="p">))</span>
-<span class="n">downstream</span> <span class="o">=</span> <span class="n">grid</span><span class="o">.</span><span class="n">add_bus</span><span class="p">(</span><span class="n">Bus</span><span class="p">(</span><span class="n">name</span><span class="o">=</span><span class="s2">"Downstream"</span><span class="p">,</span> <span class="n">Vnom</span><span class="o">=</span><span class="mf">10.0</span><span class="p">))</span>
-<span class="n">fault_bus</span> <span class="o">=</span> <span class="n">grid</span><span class="o">.</span><span class="n">add_bus</span><span class="p">(</span><span class="n">Bus</span><span class="p">(</span><span class="n">name</span><span class="o">=</span><span class="s2">"Fault"</span><span class="p">,</span> <span class="n">Vnom</span><span class="o">=</span><span class="mf">10.0</span><span class="p">))</span>
+<span class="n">grid</span> <span class="o">=</span> <span class="n">MultiCircuit</span><span class="p">(</span><span class="n">name</span><span class="o">=</span><span class="s2">&quot;Protected feeder&quot;</span><span class="p">,</span> <span class="n">Sbase</span><span class="o">=</span><span class="mf">100.0</span><span class="p">)</span>
+<span class="n">source</span> <span class="o">=</span> <span class="n">grid</span><span class="o">.</span><span class="n">add_bus</span><span class="p">(</span><span class="n">Bus</span><span class="p">(</span><span class="n">name</span><span class="o">=</span><span class="s2">&quot;Source&quot;</span><span class="p">,</span> <span class="n">Vnom</span><span class="o">=</span><span class="mf">10.0</span><span class="p">,</span> <span class="n">is_slack</span><span class="o">=</span><span class="kc">True</span><span class="p">))</span>
+<span class="n">upstream</span> <span class="o">=</span> <span class="n">grid</span><span class="o">.</span><span class="n">add_bus</span><span class="p">(</span><span class="n">Bus</span><span class="p">(</span><span class="n">name</span><span class="o">=</span><span class="s2">&quot;Upstream&quot;</span><span class="p">,</span> <span class="n">Vnom</span><span class="o">=</span><span class="mf">10.0</span><span class="p">))</span>
+<span class="n">junction</span> <span class="o">=</span> <span class="n">grid</span><span class="o">.</span><span class="n">add_bus</span><span class="p">(</span><span class="n">Bus</span><span class="p">(</span><span class="n">name</span><span class="o">=</span><span class="s2">&quot;Junction&quot;</span><span class="p">,</span> <span class="n">Vnom</span><span class="o">=</span><span class="mf">10.0</span><span class="p">))</span>
+<span class="n">downstream</span> <span class="o">=</span> <span class="n">grid</span><span class="o">.</span><span class="n">add_bus</span><span class="p">(</span><span class="n">Bus</span><span class="p">(</span><span class="n">name</span><span class="o">=</span><span class="s2">&quot;Downstream&quot;</span><span class="p">,</span> <span class="n">Vnom</span><span class="o">=</span><span class="mf">10.0</span><span class="p">))</span>
+<span class="n">fault_bus</span> <span class="o">=</span> <span class="n">grid</span><span class="o">.</span><span class="n">add_bus</span><span class="p">(</span><span class="n">Bus</span><span class="p">(</span><span class="n">name</span><span class="o">=</span><span class="s2">&quot;Fault&quot;</span><span class="p">,</span> <span class="n">Vnom</span><span class="o">=</span><span class="mf">10.0</span><span class="p">))</span>
 
 <span class="n">grid</span><span class="o">.</span><span class="n">add_generator</span><span class="p">(</span><span class="n">source</span><span class="p">,</span> <span class="n">Generator</span><span class="p">(</span><span class="n">r0</span><span class="o">=</span><span class="mf">0.01</span><span class="p">,</span> <span class="n">x0</span><span class="o">=</span><span class="mf">0.2</span><span class="p">,</span> <span class="n">r1</span><span class="o">=</span><span class="mf">0.01</span><span class="p">,</span> <span class="n">x1</span><span class="o">=</span><span class="mf">0.2</span><span class="p">,</span> <span class="n">r2</span><span class="o">=</span><span class="mf">0.01</span><span class="p">,</span> <span class="n">x2</span><span class="o">=</span><span class="mf">0.2</span><span class="p">))</span>
-<span class="n">backup_breaker</span> <span class="o">=</span> <span class="n">Switch</span><span class="p">(</span><span class="n">name</span><span class="o">=</span><span class="s2">"Backup breaker"</span><span class="p">,</span> <span class="n">bus_from</span><span class="o">=</span><span class="n">source</span><span class="p">,</span> <span class="n">bus_to</span><span class="o">=</span><span class="n">upstream</span><span class="p">,</span> <span class="n">r</span><span class="o">=</span><span class="mf">0.001</span><span class="p">,</span> <span class="n">x</span><span class="o">=</span><span class="mf">0.01</span><span class="p">)</span>
-<span class="n">primary_breaker</span> <span class="o">=</span> <span class="n">Switch</span><span class="p">(</span><span class="n">name</span><span class="o">=</span><span class="s2">"Primary breaker"</span><span class="p">,</span> <span class="n">bus_from</span><span class="o">=</span><span class="n">junction</span><span class="p">,</span> <span class="n">bus_to</span><span class="o">=</span><span class="n">downstream</span><span class="p">,</span> <span class="n">r</span><span class="o">=</span><span class="mf">0.001</span><span class="p">,</span> <span class="n">x</span><span class="o">=</span><span class="mf">0.01</span><span class="p">)</span>
+<span class="n">backup_breaker</span> <span class="o">=</span> <span class="n">Switch</span><span class="p">(</span><span class="n">name</span><span class="o">=</span><span class="s2">&quot;Backup breaker&quot;</span><span class="p">,</span> <span class="n">bus_from</span><span class="o">=</span><span class="n">source</span><span class="p">,</span> <span class="n">bus_to</span><span class="o">=</span><span class="n">upstream</span><span class="p">,</span> <span class="n">r</span><span class="o">=</span><span class="mf">0.001</span><span class="p">,</span> <span class="n">x</span><span class="o">=</span><span class="mf">0.01</span><span class="p">)</span>
+<span class="n">primary_breaker</span> <span class="o">=</span> <span class="n">Switch</span><span class="p">(</span><span class="n">name</span><span class="o">=</span><span class="s2">&quot;Primary breaker&quot;</span><span class="p">,</span> <span class="n">bus_from</span><span class="o">=</span><span class="n">junction</span><span class="p">,</span> <span class="n">bus_to</span><span class="o">=</span><span class="n">downstream</span><span class="p">,</span> <span class="n">r</span><span class="o">=</span><span class="mf">0.001</span><span class="p">,</span> <span class="n">x</span><span class="o">=</span><span class="mf">0.01</span><span class="p">)</span>
 <span class="n">backup_breaker</span><span class="o">.</span><span class="n">reducible</span> <span class="o">=</span> <span class="kc">False</span>
 <span class="n">primary_breaker</span><span class="o">.</span><span class="n">reducible</span> <span class="o">=</span> <span class="kc">False</span>
 <span class="n">grid</span><span class="o">.</span><span class="n">add_switch</span><span class="p">(</span><span class="n">backup_breaker</span><span class="p">)</span>
@@ -895,16 +898,16 @@ Z_{AB} = \frac{V_a - V_b}{I_a - I_b}."/></p>
 <span class="n">grid</span><span class="o">.</span><span class="n">add_line</span><span class="p">(</span><span class="n">Line</span><span class="p">(</span><span class="n">bus_from</span><span class="o">=</span><span class="n">downstream</span><span class="p">,</span> <span class="n">bus_to</span><span class="o">=</span><span class="n">fault_bus</span><span class="p">,</span> <span class="n">r</span><span class="o">=</span><span class="mf">0.01</span><span class="p">,</span> <span class="n">x</span><span class="o">=</span><span class="mf">0.1</span><span class="p">,</span> <span class="n">r0</span><span class="o">=</span><span class="mf">0.02</span><span class="p">,</span> <span class="n">x0</span><span class="o">=</span><span class="mf">0.2</span><span class="p">))</span>
 
 <span class="n">primary</span> <span class="o">=</span> <span class="n">OvercurrentRelayDevice</span><span class="p">(</span>
-    <span class="n">name</span><span class="o">=</span><span class="s2">"Primary"</span><span class="p">,</span> <span class="n">device</span><span class="o">=</span><span class="n">primary_breaker</span><span class="p">,</span> <span class="n">breaker</span><span class="o">=</span><span class="n">primary_breaker</span><span class="p">,</span>
+    <span class="n">name</span><span class="o">=</span><span class="s2">&quot;Primary&quot;</span><span class="p">,</span> <span class="n">device</span><span class="o">=</span><span class="n">primary_breaker</span><span class="p">,</span> <span class="n">breaker</span><span class="o">=</span><span class="n">primary_breaker</span><span class="p">,</span>
     <span class="n">phase_pickup</span><span class="o">=</span><span class="mf">100.0</span><span class="p">,</span> <span class="n">phase_delay</span><span class="o">=</span><span class="mf">0.2</span><span class="p">,</span> <span class="n">breaker_time</span><span class="o">=</span><span class="mf">0.05</span><span class="p">,</span>
 <span class="p">)</span>
 <span class="n">backup</span> <span class="o">=</span> <span class="n">OvercurrentRelayDevice</span><span class="p">(</span>
-    <span class="n">name</span><span class="o">=</span><span class="s2">"Backup"</span><span class="p">,</span> <span class="n">device</span><span class="o">=</span><span class="n">backup_breaker</span><span class="p">,</span> <span class="n">breaker</span><span class="o">=</span><span class="n">backup_breaker</span><span class="p">,</span>
+    <span class="n">name</span><span class="o">=</span><span class="s2">&quot;Backup&quot;</span><span class="p">,</span> <span class="n">device</span><span class="o">=</span><span class="n">backup_breaker</span><span class="p">,</span> <span class="n">breaker</span><span class="o">=</span><span class="n">backup_breaker</span><span class="p">,</span>
     <span class="n">phase_pickup</span><span class="o">=</span><span class="mf">100.0</span><span class="p">,</span> <span class="n">phase_delay</span><span class="o">=</span><span class="mf">0.6</span><span class="p">,</span> <span class="n">breaker_time</span><span class="o">=</span><span class="mf">0.05</span><span class="p">,</span>
 <span class="p">)</span>
 <span class="n">grid</span><span class="o">.</span><span class="n">add_element</span><span class="p">(</span><span class="n">primary</span><span class="p">)</span>
 <span class="n">grid</span><span class="o">.</span><span class="n">add_element</span><span class="p">(</span><span class="n">backup</span><span class="p">)</span>
-<span class="n">grid</span><span class="o">.</span><span class="n">add_short_circuit_event</span><span class="p">(</span><span class="n">ShortCircuitEvent</span><span class="p">(</span><span class="n">name</span><span class="o">=</span><span class="s2">"Feeder fault"</span><span class="p">,</span> <span class="n">device</span><span class="o">=</span><span class="n">fault_bus</span><span class="p">,</span> <span class="n">fault_type</span><span class="o">=</span><span class="n">FaultType</span><span class="o">.</span><span class="n">LLLG</span><span class="p">))</span>
+<span class="n">grid</span><span class="o">.</span><span class="n">add_short_circuit_event</span><span class="p">(</span><span class="n">ShortCircuitEvent</span><span class="p">(</span><span class="n">name</span><span class="o">=</span><span class="s2">&quot;Feeder fault&quot;</span><span class="p">,</span> <span class="n">device</span><span class="o">=</span><span class="n">fault_bus</span><span class="p">,</span> <span class="n">fault_type</span><span class="o">=</span><span class="n">FaultType</span><span class="o">.</span><span class="n">LLLG</span><span class="p">))</span>
 
 <span class="n">options</span> <span class="o">=</span> <span class="n">PowerFlowOptions</span><span class="p">(</span><span class="n">control_q</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
 <span class="n">power_flow</span> <span class="o">=</span> <span class="n">PowerFlowDriver</span><span class="p">(</span><span class="n">grid</span><span class="p">,</span> <span class="n">options</span><span class="p">)</span>
@@ -918,7 +921,7 @@ Z_{AB} = \frac{V_a - V_b}{I_a - I_b}."/></p>
     <span class="k">raise</span> <span class="ne">RuntimeError</span><span class="p">(</span><span class="nb">str</span><span class="p">(</span><span class="n">fault</span><span class="o">.</span><span class="n">logger</span><span class="p">))</span>
 
 <span class="n">grid</span><span class="o">.</span><span class="n">add_element</span><span class="p">(</span><span class="n">ProtectionCoordinationPair</span><span class="p">(</span>
-    <span class="n">name</span><span class="o">=</span><span class="s2">"Primary and backup"</span><span class="p">,</span> <span class="n">primary</span><span class="o">=</span><span class="n">primary</span><span class="p">,</span> <span class="n">backup</span><span class="o">=</span><span class="n">backup</span><span class="p">,</span> <span class="n">minimum_margin</span><span class="o">=</span><span class="mf">0.3</span>
+    <span class="n">name</span><span class="o">=</span><span class="s2">&quot;Primary and backup&quot;</span><span class="p">,</span> <span class="n">primary</span><span class="o">=</span><span class="n">primary</span><span class="p">,</span> <span class="n">backup</span><span class="o">=</span><span class="n">backup</span><span class="p">,</span> <span class="n">minimum_margin</span><span class="o">=</span><span class="mf">0.3</span>
 <span class="p">))</span>
 <span class="n">coordination</span> <span class="o">=</span> <span class="n">ProtectionCoordinationDriver</span><span class="p">(</span><span class="n">fault</span><span class="p">)</span>
 <span class="n">coordination</span><span class="o">.</span><span class="n">run</span><span class="p">()</span>
@@ -940,13 +943,13 @@ Z_{AB} = \frac{V_a - V_b}{I_a - I_b}."/></p>
 <span class="n">primary</span><span class="o">.</span><span class="n">phase_curve</span><span class="o">.</span><span class="n">parse</span><span class="p">([[</span><span class="mf">1.0</span><span class="p">,</span> <span class="mf">10.0</span><span class="p">],</span> <span class="p">[</span><span class="mf">2.0</span><span class="p">,</span> <span class="mf">2.0</span><span class="p">],</span> <span class="p">[</span><span class="mf">10.0</span><span class="p">,</span> <span class="mf">0.2</span><span class="p">]])</span>
 
 <span class="c1"># Fuse</span>
-<span class="n">fuse</span> <span class="o">=</span> <span class="n">FuseDevice</span><span class="p">(</span><span class="n">name</span><span class="o">=</span><span class="s2">"Feeder fuse"</span><span class="p">,</span> <span class="n">device</span><span class="o">=</span><span class="n">primary_breaker</span><span class="p">,</span> <span class="n">breaker</span><span class="o">=</span><span class="n">primary_breaker</span><span class="p">,</span> <span class="n">rated_current</span><span class="o">=</span><span class="mf">100.0</span><span class="p">)</span>
+<span class="n">fuse</span> <span class="o">=</span> <span class="n">FuseDevice</span><span class="p">(</span><span class="n">name</span><span class="o">=</span><span class="s2">&quot;Feeder fuse&quot;</span><span class="p">,</span> <span class="n">device</span><span class="o">=</span><span class="n">primary_breaker</span><span class="p">,</span> <span class="n">breaker</span><span class="o">=</span><span class="n">primary_breaker</span><span class="p">,</span> <span class="n">rated_current</span><span class="o">=</span><span class="mf">100.0</span><span class="p">)</span>
 <span class="n">fuse</span><span class="o">.</span><span class="n">curve</span><span class="o">.</span><span class="n">parse</span><span class="p">([[</span><span class="mf">1.0</span><span class="p">,</span> <span class="mf">10.0</span><span class="p">],</span> <span class="p">[</span><span class="mf">2.0</span><span class="p">,</span> <span class="mf">1.0</span><span class="p">],</span> <span class="p">[</span><span class="mf">10.0</span><span class="p">,</span> <span class="mf">0.1</span><span class="p">]])</span>
 <span class="n">fuse</span><span class="o">.</span><span class="n">clearing_curve</span><span class="o">.</span><span class="n">parse</span><span class="p">([[</span><span class="mf">1.0</span><span class="p">,</span> <span class="mf">12.0</span><span class="p">],</span> <span class="p">[</span><span class="mf">2.0</span><span class="p">,</span> <span class="mf">1.2</span><span class="p">],</span> <span class="p">[</span><span class="mf">10.0</span><span class="p">,</span> <span class="mf">0.15</span><span class="p">]])</span>
 <span class="n">grid</span><span class="o">.</span><span class="n">add_element</span><span class="p">(</span><span class="n">fuse</span><span class="p">)</span>
 
 <span class="c1"># Voltage-supervised recloser</span>
-<span class="n">recloser</span> <span class="o">=</span> <span class="n">RecloserDevice</span><span class="p">(</span><span class="n">name</span><span class="o">=</span><span class="s2">"Feeder recloser"</span><span class="p">,</span> <span class="n">device</span><span class="o">=</span><span class="n">primary_breaker</span><span class="p">,</span> <span class="n">breaker</span><span class="o">=</span><span class="n">primary_breaker</span><span class="p">)</span>
+<span class="n">recloser</span> <span class="o">=</span> <span class="n">RecloserDevice</span><span class="p">(</span><span class="n">name</span><span class="o">=</span><span class="s2">&quot;Feeder recloser&quot;</span><span class="p">,</span> <span class="n">device</span><span class="o">=</span><span class="n">primary_breaker</span><span class="p">,</span> <span class="n">breaker</span><span class="o">=</span><span class="n">primary_breaker</span><span class="p">)</span>
 <span class="n">recloser</span><span class="o">.</span><span class="n">phase_pickup</span> <span class="o">=</span> <span class="mf">150.0</span>
 <span class="n">recloser</span><span class="o">.</span><span class="n">reclose_count</span> <span class="o">=</span> <span class="mi">2</span>
 <span class="n">recloser</span><span class="o">.</span><span class="n">interval_1</span> <span class="o">=</span> <span class="mf">0.5</span>
@@ -974,6 +977,39 @@ Z_{AB} = \frac{V_a - V_b}{I_a - I_b}."/></p>
 <li><p><strong>Measurements:</strong> Currents are measured at the selected terminal on its primary base; avoid monitoring reduced branches whose current may be indeterminate.</p></li>
 <li><p><strong>Models &amp; engineering review:</strong> Steady-state sequence models do not simulate waveform transients, CT saturation, communications, or manufacturer-specific logic. Verify all inputs, curves, and results against equipment datasheets before field decisions.</p></li>
 </ul>
+</section>
+<section id="opendss-benchmark-primary-and-backup-relays">
+<h2>OpenDSS benchmark: primary and backup relays<a class="headerlink" href="#opendss-benchmark-primary-and-backup-relays" title="Link to this heading"></a></h2>
+<p>OpenDSS input: <a class="reference download internal" download="" href="../_downloads/79c69d5907fc382b11496d81a35cef91/master.dss"><code class="xref download docutils literal notranslate"><span class="pre">protection_sequence/master.dss</span></code></a>. The repository contains the <a class="reference download internal" download="" href="../_downloads/fa674178868bb239796a86d169292ce7/run.py"><code class="xref download docutils literal notranslate"><span class="pre">case</span> <span class="pre">runner</span></code></a>, <a class="reference download internal" download="" href="../_downloads/65a73bb9974ac1a233ae180af5366a44/feature_benchmarks.py"><code class="xref download docutils literal notranslate"><span class="pre">shared</span> <span class="pre">comparison</span> <span class="pre">code</span></code></a> and <a class="reference download internal" download="" href="../_downloads/46b5540a108e1400874f4e78d9f5f95b/coordination.csv"><code class="xref download docutils literal notranslate"><span class="pre">comparison</span> <span class="pre">table</span></code></a>. Run the case from the repository root with:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>.venv/bin/python<span class="w"> </span>benchmarks/opendss_comparison/data/feature_benchmarks/protection_sequence/run.py
+</pre></div>
+</div>
+<p>The runner expects the neighboring <code class="docutils literal notranslate"><span class="pre">OpenDSS-C/OpenDSSC</span></code> build; it needs the repository layout and installed VeraGrid dependencies. To use another executable, run the full suite with <code class="docutils literal notranslate"><span class="pre">.venv/bin/python</span> <span class="pre">benchmarks/opendss_comparison/benchmark.py</span> <span class="pre">--opendss</span> <span class="pre">/path/to/OpenDSSC</span></code>. <code class="docutils literal notranslate"><span class="pre">compared</span></code> means values were produced, not that an accuracy threshold passed.</p>
+<p>The <code class="docutils literal notranslate"><span class="pre">protection_sequence</span></code> case has a source, two feeder sections, and primary and backup relays. A three-phase fault of 0.01 Ω is applied at the load bus. VeraGrid uses a three-phase prefault power flow and phase-domain short circuit. To obtain independent reference times, OpenDSS runs the same fault twice, disabling the other relay in each run. Both solvers use 0.2 s primary and 0.6 s backup settings.</p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Quantity</p></th>
+<th class="head text-right"><p>OpenDSS (s)</p></th>
+<th class="head text-right"><p>VeraGrid (s)</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Primary opening</p></td>
+<td class="text-right"><p>0.21</p></td>
+<td class="text-right"><p>0.20</p></td>
+</tr>
+<tr class="row-odd"><td><p>Backup opening</p></td>
+<td class="text-right"><p>0.61</p></td>
+<td class="text-right"><p>0.60</p></td>
+</tr>
+<tr class="row-even"><td><p>Coordination margin</p></td>
+<td class="text-right"><p>0.40</p></td>
+<td class="text-right"><p>0.40</p></td>
+</tr>
+</tbody>
+</table>
+<p>OpenDSS runs in duty mode with 0.01 s steps; VeraGrid records continuous event times. The 0.01 s opening-time difference is retained in the output. The combined run also checks that the primary opens before the backup operates. Raw event logs are saved beside the comparison table.</p>
+<p><img alt="Primary and backup relay clearing times" src="../_images/coordination.png" /></p>
 </section>
 </section>
 

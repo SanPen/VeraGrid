@@ -1,0 +1,625 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../../../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VeraGridEngine.Templates.Functions.continuous_dynamics.derivatives package &mdash; VeraGrid 7.0.3 documentation</title>
+      <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/graphviz.css?v=4ae1632d" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/style.css?v=551622eb" />
+
+  
+      <script src="../../../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../../../_static/documentation_options.js?v=d81d3405"></script>
+      <script src="../../../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../../../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../../../genindex.html" />
+    <link rel="search" title="Search" href="../../../search.html" />
+    <link rel="next" title="VeraGridEngine.Templates.Functions.continuous_dynamics.filters package" href="VeraGridEngine.Templates.Functions.continuous_dynamics.filters.html" />
+    <link rel="prev" title="VeraGridEngine.Templates.Functions.continuous_dynamics.delay_approximations package" href="VeraGridEngine.Templates.Functions.continuous_dynamics.delay_approximations.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../../../index.html" class="icon icon-home">
+            VeraGrid
+              <img src="../../../_static/veragrid-logo.svg" class="logo" alt="Logo"/>
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../../../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/installation.html">💽 Installation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/user_interface.html">📊 User interface</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/veragrid_scripting_guide.html">📑 VeraGrid scripting guide</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/grid_analysis.html">🔎 Grid analysis</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/structure.html">🌁 Structure of VeraGrid</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/modelling.html">📐 Grid Modelling</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/device_relationships.html">🌟 Device Relationship Graph</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/model_debugging.html">🪲 Model debugging</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/file_operations.html">💾 File loading and saving</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/topology.html">🌵 Topology</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/clustering.html">🎳 Clustering</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/grid_reduction.html">👾 Grid Reduction</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/procedural_grid.html">🕸️ Procedural Grid Expansion</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/power_flow.html">🔥 Power flow</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/harmonics.html">🌊 Three-phase harmonics</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/linear_analysis.html">📏 Linear analysis</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/optimal_power_flow.html">🏁 Optimal power flow</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/sddp.html">💧🔋 Stochastic Dual Dynamic Programming (SDDP)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/short_circuit.html">⚡ Short-Circuit</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/protection_coordination.html">🛡️ Protection Coordination</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/protection_sequence.html">⚡ Protection Operation Sequences</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/stochastic_power_flow.html">🎲 Stochastic power flow</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/continuation_power_flow.html">➿ Continuation power flow</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/sigma_analysis.html">🌘 Sigma analysis</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/solar_wizard.html">☀️ Solar power wizard</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/contingency_analysis.html">💥 Contingency analysis</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/investment_optimization.html">🏦 Investment optimization</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/cascading.html">🎢 Cascading</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/net_transfer_capacity.html">🚢 Net transfer capacity optimization</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/nodal_hosting_capacity.html">🏭 Nodal hosting capacity</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/reliability.html">🚧 Reliability</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/state_estimation.html">🌀 State estimation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/dynamic_simulations.html">🧲 Dynamic simulations</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/fmu.html">🔌 Functional Mock-up Units (FMUs)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/development.html">💻 Development</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/plugins.html">🧩 Plugins</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/license.html">📜 License</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/data_models.html">Data Models</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="modules.html">VeraGridEngine</a><ul class="current">
+<li class="toctree-l2 current"><a class="reference internal" href="VeraGridEngine.html">VeraGridEngine package</a><ul class="current">
+<li class="toctree-l3 current"><a class="reference internal" href="VeraGridEngine.html#subpackages">Subpackages</a><ul class="current">
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.Compilers.html">VeraGridEngine.Compilers package</a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.DataStructures.html">VeraGridEngine.DataStructures package</a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.Devices.html">VeraGridEngine.Devices package</a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.html">VeraGridEngine.IO package</a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.Simulations.html">VeraGridEngine.Simulations package</a></li>
+<li class="toctree-l4 current"><a class="reference internal" href="VeraGridEngine.Templates.html">VeraGridEngine.Templates package</a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.Topology.html">VeraGridEngine.Topology package</a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.Utils.html">VeraGridEngine.Utils package</a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.data.html">VeraGridEngine.data package</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="VeraGridEngine.html#submodules">Submodules</a></li>
+<li class="toctree-l3"><a class="reference internal" href="VeraGridEngine.html#module-VeraGridEngine.api">VeraGridEngine.api module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="VeraGridEngine.html#module-VeraGridEngine.basic_structures">VeraGridEngine.basic_structures module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="VeraGridEngine.html#module-VeraGridEngine.data_logger">VeraGridEngine.data_logger module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="VeraGridEngine.html#module-VeraGridEngine.enumerations">VeraGridEngine.enumerations module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="VeraGridEngine.html#module-VeraGridEngine">Module contents</a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../../index.html">VeraGrid</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../../../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="modules.html">VeraGridEngine</a></li>
+          <li class="breadcrumb-item"><a href="VeraGridEngine.html">VeraGridEngine package</a></li>
+          <li class="breadcrumb-item"><a href="VeraGridEngine.Templates.html">VeraGridEngine.Templates package</a></li>
+          <li class="breadcrumb-item"><a href="VeraGridEngine.Templates.Functions.html">VeraGridEngine.Templates.Functions package</a></li>
+          <li class="breadcrumb-item"><a href="VeraGridEngine.Templates.Functions.continuous_dynamics.html">VeraGridEngine.Templates.Functions.continuous_dynamics package</a></li>
+      <li class="breadcrumb-item active">VeraGridEngine.Templates.Functions.continuous_dynamics.derivatives package</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="../../../_sources/rst_source/api/auto/VeraGridEngine.Templates.Functions.continuous_dynamics.derivatives.rst.txt" rel="nofollow"> View page source</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="veragridengine-templates-functions-continuous-dynamics-derivatives-package">
+<h1>VeraGridEngine.Templates.Functions.continuous_dynamics.derivatives package<a class="headerlink" href="#veragridengine-templates-functions-continuous-dynamics-derivatives-package" title="Link to this heading"></a></h1>
+<section id="submodules">
+<h2>Submodules<a class="headerlink" href="#submodules" title="Link to this heading"></a></h2>
+</section>
+<section id="module-VeraGridEngine.Templates.Functions.continuous_dynamics.derivatives.typ_110__s_1_st">
+<span id="veragridengine-templates-functions-continuous-dynamics-derivatives-typ-110-s-1-st-module"></span><h2>VeraGridEngine.Templates.Functions.continuous_dynamics.derivatives.typ_110__s_1_st module<a class="headerlink" href="#module-VeraGridEngine.Templates.Functions.continuous_dynamics.derivatives.typ_110__s_1_st" title="Link to this heading"></a></h2>
+<p>Standalone EMT template for the basic catalog block ‘s/(1+sT)’.</p>
+<p>This module is generated from the shipped VeraGrid catalog artifacts and keeps the
+symbolic surface explicit so both humans and tools can inspect it directly.</p>
+<dl class="py function">
+<dt class="sig sig-object py" id="VeraGridEngine.Templates.Functions.continuous_dynamics.derivatives.typ_110__s_1_st.build_typ_110__s_1_st_default_template_name">
+<span class="sig-prename descclassname"><span class="pre">VeraGridEngine.Templates.Functions.continuous_dynamics.derivatives.typ_110__s_1_st.</span></span><span class="sig-name descname"><span class="pre">build_typ_110__s_1_st_default_template_name</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">str</span></span></span><a class="reference internal" href="../../../_modules/VeraGridEngine/Templates/Functions/continuous_dynamics/derivatives/typ_110__s_1_st.html#build_typ_110__s_1_st_default_template_name"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#VeraGridEngine.Templates.Functions.continuous_dynamics.derivatives.typ_110__s_1_st.build_typ_110__s_1_st_default_template_name" title="Link to this definition"></a></dt>
+<dd><p>Return the canonical runtime name for this standalone template.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Default template name.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="VeraGridEngine.Templates.Functions.continuous_dynamics.derivatives.typ_110__s_1_st.build_typ_110__s_1_st_template">
+<span class="sig-prename descclassname"><span class="pre">VeraGridEngine.Templates.Functions.continuous_dynamics.derivatives.typ_110__s_1_st.</span></span><span class="sig-name descname"><span class="pre">build_typ_110__s_1_st_template</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">vf</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="VeraGridEngine.Devices.Dynamic.html#VeraGridEngine.Devices.Dynamic.var_factory.VarFactory" title="VeraGridEngine.Devices.Dynamic.var_factory.VarFactory"><span class="pre">VarFactory</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">name</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="VeraGridEngine.Devices.Dynamic.html#VeraGridEngine.Devices.Dynamic.emt_template.EmtModelTemplate" title="VeraGridEngine.Devices.Dynamic.emt_template.EmtModelTemplate"><span class="pre">EmtModelTemplate</span></a></span></span><a class="reference internal" href="../../../_modules/VeraGridEngine/Templates/Functions/continuous_dynamics/derivatives/typ_110__s_1_st.html#build_typ_110__s_1_st_template"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#VeraGridEngine.Templates.Functions.continuous_dynamics.derivatives.typ_110__s_1_st.build_typ_110__s_1_st_template" title="Link to this definition"></a></dt>
+<dd><p>Materialize the standalone EMT template.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>vf</strong> – Variable factory used to allocate the symbolic surface.</p></li>
+<li><p><strong>name</strong> – Optional explicit runtime template name.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>Materialized EMT template.</p>
+</dd>
+</dl>
+</dd></dl>
+
+</section>
+<section id="module-VeraGridEngine.Templates.Functions.continuous_dynamics.derivatives.typ_111__sk_1_0_01s">
+<span id="veragridengine-templates-functions-continuous-dynamics-derivatives-typ-111-sk-1-0-01s-module"></span><h2>VeraGridEngine.Templates.Functions.continuous_dynamics.derivatives.typ_111__sk_1_0_01s module<a class="headerlink" href="#module-VeraGridEngine.Templates.Functions.continuous_dynamics.derivatives.typ_111__sk_1_0_01s" title="Link to this heading"></a></h2>
+<p>Standalone EMT template for the basic catalog block ‘sK/(1+0.01s)’.</p>
+<p>This module is generated from the shipped VeraGrid catalog artifacts and keeps the
+symbolic surface explicit so both humans and tools can inspect it directly.</p>
+<dl class="py function">
+<dt class="sig sig-object py" id="VeraGridEngine.Templates.Functions.continuous_dynamics.derivatives.typ_111__sk_1_0_01s.build_typ_111__sk_1_0_01s_default_template_name">
+<span class="sig-prename descclassname"><span class="pre">VeraGridEngine.Templates.Functions.continuous_dynamics.derivatives.typ_111__sk_1_0_01s.</span></span><span class="sig-name descname"><span class="pre">build_typ_111__sk_1_0_01s_default_template_name</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">str</span></span></span><a class="reference internal" href="../../../_modules/VeraGridEngine/Templates/Functions/continuous_dynamics/derivatives/typ_111__sk_1_0_01s.html#build_typ_111__sk_1_0_01s_default_template_name"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#VeraGridEngine.Templates.Functions.continuous_dynamics.derivatives.typ_111__sk_1_0_01s.build_typ_111__sk_1_0_01s_default_template_name" title="Link to this definition"></a></dt>
+<dd><p>Return the canonical runtime name for this standalone template.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Default template name.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="VeraGridEngine.Templates.Functions.continuous_dynamics.derivatives.typ_111__sk_1_0_01s.build_typ_111__sk_1_0_01s_template">
+<span class="sig-prename descclassname"><span class="pre">VeraGridEngine.Templates.Functions.continuous_dynamics.derivatives.typ_111__sk_1_0_01s.</span></span><span class="sig-name descname"><span class="pre">build_typ_111__sk_1_0_01s_template</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">vf</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="VeraGridEngine.Devices.Dynamic.html#VeraGridEngine.Devices.Dynamic.var_factory.VarFactory" title="VeraGridEngine.Devices.Dynamic.var_factory.VarFactory"><span class="pre">VarFactory</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">name</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="VeraGridEngine.Devices.Dynamic.html#VeraGridEngine.Devices.Dynamic.emt_template.EmtModelTemplate" title="VeraGridEngine.Devices.Dynamic.emt_template.EmtModelTemplate"><span class="pre">EmtModelTemplate</span></a></span></span><a class="reference internal" href="../../../_modules/VeraGridEngine/Templates/Functions/continuous_dynamics/derivatives/typ_111__sk_1_0_01s.html#build_typ_111__sk_1_0_01s_template"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#VeraGridEngine.Templates.Functions.continuous_dynamics.derivatives.typ_111__sk_1_0_01s.build_typ_111__sk_1_0_01s_template" title="Link to this definition"></a></dt>
+<dd><p>Materialize the standalone EMT template.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>vf</strong> – Variable factory used to allocate the symbolic surface.</p></li>
+<li><p><strong>name</strong> – Optional explicit runtime template name.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>Materialized EMT template.</p>
+</dd>
+</dl>
+</dd></dl>
+
+</section>
+<section id="module-VeraGridEngine.Templates.Functions.continuous_dynamics.derivatives.typ_112__sk_1_st_fb">
+<span id="veragridengine-templates-functions-continuous-dynamics-derivatives-typ-112-sk-1-st-fb-module"></span><h2>VeraGridEngine.Templates.Functions.continuous_dynamics.derivatives.typ_112__sk_1_st_fb module<a class="headerlink" href="#module-VeraGridEngine.Templates.Functions.continuous_dynamics.derivatives.typ_112__sk_1_st_fb" title="Link to this heading"></a></h2>
+<p>Standalone EMT template for the basic catalog block ‘sK/(1+sT) _fb’.</p>
+<p>This module is generated from the shipped VeraGrid catalog artifacts and keeps the
+symbolic surface explicit so both humans and tools can inspect it directly.</p>
+<dl class="py function">
+<dt class="sig sig-object py" id="VeraGridEngine.Templates.Functions.continuous_dynamics.derivatives.typ_112__sk_1_st_fb.build_typ_112__sk_1_st_fb_default_template_name">
+<span class="sig-prename descclassname"><span class="pre">VeraGridEngine.Templates.Functions.continuous_dynamics.derivatives.typ_112__sk_1_st_fb.</span></span><span class="sig-name descname"><span class="pre">build_typ_112__sk_1_st_fb_default_template_name</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">str</span></span></span><a class="reference internal" href="../../../_modules/VeraGridEngine/Templates/Functions/continuous_dynamics/derivatives/typ_112__sk_1_st_fb.html#build_typ_112__sk_1_st_fb_default_template_name"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#VeraGridEngine.Templates.Functions.continuous_dynamics.derivatives.typ_112__sk_1_st_fb.build_typ_112__sk_1_st_fb_default_template_name" title="Link to this definition"></a></dt>
+<dd><p>Return the canonical runtime name for this standalone template.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Default template name.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="VeraGridEngine.Templates.Functions.continuous_dynamics.derivatives.typ_112__sk_1_st_fb.build_typ_112__sk_1_st_fb_template">
+<span class="sig-prename descclassname"><span class="pre">VeraGridEngine.Templates.Functions.continuous_dynamics.derivatives.typ_112__sk_1_st_fb.</span></span><span class="sig-name descname"><span class="pre">build_typ_112__sk_1_st_fb_template</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">vf</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="VeraGridEngine.Devices.Dynamic.html#VeraGridEngine.Devices.Dynamic.var_factory.VarFactory" title="VeraGridEngine.Devices.Dynamic.var_factory.VarFactory"><span class="pre">VarFactory</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">name</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="VeraGridEngine.Devices.Dynamic.html#VeraGridEngine.Devices.Dynamic.emt_template.EmtModelTemplate" title="VeraGridEngine.Devices.Dynamic.emt_template.EmtModelTemplate"><span class="pre">EmtModelTemplate</span></a></span></span><a class="reference internal" href="../../../_modules/VeraGridEngine/Templates/Functions/continuous_dynamics/derivatives/typ_112__sk_1_st_fb.html#build_typ_112__sk_1_st_fb_template"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#VeraGridEngine.Templates.Functions.continuous_dynamics.derivatives.typ_112__sk_1_st_fb.build_typ_112__sk_1_st_fb_template" title="Link to this definition"></a></dt>
+<dd><p>Materialize the standalone EMT template.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>vf</strong> – Variable factory used to allocate the symbolic surface.</p></li>
+<li><p><strong>name</strong> – Optional explicit runtime template name.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>Materialized EMT template.</p>
+</dd>
+</dl>
+</dd></dl>
+
+</section>
+<section id="module-VeraGridEngine.Templates.Functions.continuous_dynamics.derivatives.typ_113__sk_1_st">
+<span id="veragridengine-templates-functions-continuous-dynamics-derivatives-typ-113-sk-1-st-module"></span><h2>VeraGridEngine.Templates.Functions.continuous_dynamics.derivatives.typ_113__sk_1_st module<a class="headerlink" href="#module-VeraGridEngine.Templates.Functions.continuous_dynamics.derivatives.typ_113__sk_1_st" title="Link to this heading"></a></h2>
+<p>Standalone EMT template for the basic catalog block ‘sK/(1+sT)’.</p>
+<p>This module is generated from the shipped VeraGrid catalog artifacts and keeps the
+symbolic surface explicit so both humans and tools can inspect it directly.</p>
+<dl class="py function">
+<dt class="sig sig-object py" id="VeraGridEngine.Templates.Functions.continuous_dynamics.derivatives.typ_113__sk_1_st.build_typ_113__sk_1_st_default_template_name">
+<span class="sig-prename descclassname"><span class="pre">VeraGridEngine.Templates.Functions.continuous_dynamics.derivatives.typ_113__sk_1_st.</span></span><span class="sig-name descname"><span class="pre">build_typ_113__sk_1_st_default_template_name</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">str</span></span></span><a class="reference internal" href="../../../_modules/VeraGridEngine/Templates/Functions/continuous_dynamics/derivatives/typ_113__sk_1_st.html#build_typ_113__sk_1_st_default_template_name"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#VeraGridEngine.Templates.Functions.continuous_dynamics.derivatives.typ_113__sk_1_st.build_typ_113__sk_1_st_default_template_name" title="Link to this definition"></a></dt>
+<dd><p>Return the canonical runtime name for this standalone template.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Default template name.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="VeraGridEngine.Templates.Functions.continuous_dynamics.derivatives.typ_113__sk_1_st.build_typ_113__sk_1_st_template">
+<span class="sig-prename descclassname"><span class="pre">VeraGridEngine.Templates.Functions.continuous_dynamics.derivatives.typ_113__sk_1_st.</span></span><span class="sig-name descname"><span class="pre">build_typ_113__sk_1_st_template</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">vf</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="VeraGridEngine.Devices.Dynamic.html#VeraGridEngine.Devices.Dynamic.var_factory.VarFactory" title="VeraGridEngine.Devices.Dynamic.var_factory.VarFactory"><span class="pre">VarFactory</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">name</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="VeraGridEngine.Devices.Dynamic.html#VeraGridEngine.Devices.Dynamic.emt_template.EmtModelTemplate" title="VeraGridEngine.Devices.Dynamic.emt_template.EmtModelTemplate"><span class="pre">EmtModelTemplate</span></a></span></span><a class="reference internal" href="../../../_modules/VeraGridEngine/Templates/Functions/continuous_dynamics/derivatives/typ_113__sk_1_st.html#build_typ_113__sk_1_st_template"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#VeraGridEngine.Templates.Functions.continuous_dynamics.derivatives.typ_113__sk_1_st.build_typ_113__sk_1_st_template" title="Link to this definition"></a></dt>
+<dd><p>Materialize the standalone EMT template.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>vf</strong> – Variable factory used to allocate the symbolic surface.</p></li>
+<li><p><strong>name</strong> – Optional explicit runtime template name.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>Materialized EMT template.</p>
+</dd>
+</dl>
+</dd></dl>
+
+</section>
+<section id="module-VeraGridEngine.Templates.Functions.continuous_dynamics.derivatives.typ_119__st_1_st_bypass">
+<span id="veragridengine-templates-functions-continuous-dynamics-derivatives-typ-119-st-1-st-bypass-module"></span><h2>VeraGridEngine.Templates.Functions.continuous_dynamics.derivatives.typ_119__st_1_st_bypass module<a class="headerlink" href="#module-VeraGridEngine.Templates.Functions.continuous_dynamics.derivatives.typ_119__st_1_st_bypass" title="Link to this heading"></a></h2>
+<p>Standalone EMT template for the basic catalog block ‘-sT/(1+sT) _bypass’.</p>
+<p>This module is generated from the shipped VeraGrid catalog artifacts and keeps the
+symbolic surface explicit so both humans and tools can inspect it directly.</p>
+<dl class="py function">
+<dt class="sig sig-object py" id="VeraGridEngine.Templates.Functions.continuous_dynamics.derivatives.typ_119__st_1_st_bypass.build_typ_119__st_1_st_bypass_default_template_name">
+<span class="sig-prename descclassname"><span class="pre">VeraGridEngine.Templates.Functions.continuous_dynamics.derivatives.typ_119__st_1_st_bypass.</span></span><span class="sig-name descname"><span class="pre">build_typ_119__st_1_st_bypass_default_template_name</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">str</span></span></span><a class="reference internal" href="../../../_modules/VeraGridEngine/Templates/Functions/continuous_dynamics/derivatives/typ_119__st_1_st_bypass.html#build_typ_119__st_1_st_bypass_default_template_name"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#VeraGridEngine.Templates.Functions.continuous_dynamics.derivatives.typ_119__st_1_st_bypass.build_typ_119__st_1_st_bypass_default_template_name" title="Link to this definition"></a></dt>
+<dd><p>Return the canonical runtime name for this standalone template.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Default template name.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="VeraGridEngine.Templates.Functions.continuous_dynamics.derivatives.typ_119__st_1_st_bypass.build_typ_119__st_1_st_bypass_template">
+<span class="sig-prename descclassname"><span class="pre">VeraGridEngine.Templates.Functions.continuous_dynamics.derivatives.typ_119__st_1_st_bypass.</span></span><span class="sig-name descname"><span class="pre">build_typ_119__st_1_st_bypass_template</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">vf</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="VeraGridEngine.Devices.Dynamic.html#VeraGridEngine.Devices.Dynamic.var_factory.VarFactory" title="VeraGridEngine.Devices.Dynamic.var_factory.VarFactory"><span class="pre">VarFactory</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">name</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="VeraGridEngine.Devices.Dynamic.html#VeraGridEngine.Devices.Dynamic.emt_template.EmtModelTemplate" title="VeraGridEngine.Devices.Dynamic.emt_template.EmtModelTemplate"><span class="pre">EmtModelTemplate</span></a></span></span><a class="reference internal" href="../../../_modules/VeraGridEngine/Templates/Functions/continuous_dynamics/derivatives/typ_119__st_1_st_bypass.html#build_typ_119__st_1_st_bypass_template"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#VeraGridEngine.Templates.Functions.continuous_dynamics.derivatives.typ_119__st_1_st_bypass.build_typ_119__st_1_st_bypass_template" title="Link to this definition"></a></dt>
+<dd><p>Materialize the standalone EMT template.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>vf</strong> – Variable factory used to allocate the symbolic surface.</p></li>
+<li><p><strong>name</strong> – Optional explicit runtime template name.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>Materialized EMT template.</p>
+</dd>
+</dl>
+</dd></dl>
+
+</section>
+<section id="module-VeraGridEngine.Templates.Functions.continuous_dynamics.derivatives.typ_120__st_1_st">
+<span id="veragridengine-templates-functions-continuous-dynamics-derivatives-typ-120-st-1-st-module"></span><h2>VeraGridEngine.Templates.Functions.continuous_dynamics.derivatives.typ_120__st_1_st module<a class="headerlink" href="#module-VeraGridEngine.Templates.Functions.continuous_dynamics.derivatives.typ_120__st_1_st" title="Link to this heading"></a></h2>
+<p>Standalone EMT template for the basic catalog block ‘-sT/(1+sT)’.</p>
+<p>This module is generated from the shipped VeraGrid catalog artifacts and keeps the
+symbolic surface explicit so both humans and tools can inspect it directly.</p>
+<dl class="py function">
+<dt class="sig sig-object py" id="VeraGridEngine.Templates.Functions.continuous_dynamics.derivatives.typ_120__st_1_st.build_typ_120__st_1_st_default_template_name">
+<span class="sig-prename descclassname"><span class="pre">VeraGridEngine.Templates.Functions.continuous_dynamics.derivatives.typ_120__st_1_st.</span></span><span class="sig-name descname"><span class="pre">build_typ_120__st_1_st_default_template_name</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">str</span></span></span><a class="reference internal" href="../../../_modules/VeraGridEngine/Templates/Functions/continuous_dynamics/derivatives/typ_120__st_1_st.html#build_typ_120__st_1_st_default_template_name"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#VeraGridEngine.Templates.Functions.continuous_dynamics.derivatives.typ_120__st_1_st.build_typ_120__st_1_st_default_template_name" title="Link to this definition"></a></dt>
+<dd><p>Return the canonical runtime name for this standalone template.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Default template name.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="VeraGridEngine.Templates.Functions.continuous_dynamics.derivatives.typ_120__st_1_st.build_typ_120__st_1_st_template">
+<span class="sig-prename descclassname"><span class="pre">VeraGridEngine.Templates.Functions.continuous_dynamics.derivatives.typ_120__st_1_st.</span></span><span class="sig-name descname"><span class="pre">build_typ_120__st_1_st_template</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">vf</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="VeraGridEngine.Devices.Dynamic.html#VeraGridEngine.Devices.Dynamic.var_factory.VarFactory" title="VeraGridEngine.Devices.Dynamic.var_factory.VarFactory"><span class="pre">VarFactory</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">name</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="VeraGridEngine.Devices.Dynamic.html#VeraGridEngine.Devices.Dynamic.emt_template.EmtModelTemplate" title="VeraGridEngine.Devices.Dynamic.emt_template.EmtModelTemplate"><span class="pre">EmtModelTemplate</span></a></span></span><a class="reference internal" href="../../../_modules/VeraGridEngine/Templates/Functions/continuous_dynamics/derivatives/typ_120__st_1_st.html#build_typ_120__st_1_st_template"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#VeraGridEngine.Templates.Functions.continuous_dynamics.derivatives.typ_120__st_1_st.build_typ_120__st_1_st_template" title="Link to this definition"></a></dt>
+<dd><p>Materialize the standalone EMT template.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>vf</strong> – Variable factory used to allocate the symbolic surface.</p></li>
+<li><p><strong>name</strong> – Optional explicit runtime template name.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>Materialized EMT template.</p>
+</dd>
+</dl>
+</dd></dl>
+
+</section>
+<section id="module-VeraGridEngine.Templates.Functions.continuous_dynamics.derivatives.typ_121__skt_1_st">
+<span id="veragridengine-templates-functions-continuous-dynamics-derivatives-typ-121-skt-1-st-module"></span><h2>VeraGridEngine.Templates.Functions.continuous_dynamics.derivatives.typ_121__skt_1_st module<a class="headerlink" href="#module-VeraGridEngine.Templates.Functions.continuous_dynamics.derivatives.typ_121__skt_1_st" title="Link to this heading"></a></h2>
+<p>Standalone EMT template for the basic catalog block ‘sKT/(1+sT)’.</p>
+<p>This module is generated from the shipped VeraGrid catalog artifacts and keeps the
+symbolic surface explicit so both humans and tools can inspect it directly.</p>
+<dl class="py function">
+<dt class="sig sig-object py" id="VeraGridEngine.Templates.Functions.continuous_dynamics.derivatives.typ_121__skt_1_st.build_typ_121__skt_1_st_default_template_name">
+<span class="sig-prename descclassname"><span class="pre">VeraGridEngine.Templates.Functions.continuous_dynamics.derivatives.typ_121__skt_1_st.</span></span><span class="sig-name descname"><span class="pre">build_typ_121__skt_1_st_default_template_name</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">str</span></span></span><a class="reference internal" href="../../../_modules/VeraGridEngine/Templates/Functions/continuous_dynamics/derivatives/typ_121__skt_1_st.html#build_typ_121__skt_1_st_default_template_name"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#VeraGridEngine.Templates.Functions.continuous_dynamics.derivatives.typ_121__skt_1_st.build_typ_121__skt_1_st_default_template_name" title="Link to this definition"></a></dt>
+<dd><p>Return the canonical runtime name for this standalone template.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Default template name.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="VeraGridEngine.Templates.Functions.continuous_dynamics.derivatives.typ_121__skt_1_st.build_typ_121__skt_1_st_template">
+<span class="sig-prename descclassname"><span class="pre">VeraGridEngine.Templates.Functions.continuous_dynamics.derivatives.typ_121__skt_1_st.</span></span><span class="sig-name descname"><span class="pre">build_typ_121__skt_1_st_template</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">vf</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="VeraGridEngine.Devices.Dynamic.html#VeraGridEngine.Devices.Dynamic.var_factory.VarFactory" title="VeraGridEngine.Devices.Dynamic.var_factory.VarFactory"><span class="pre">VarFactory</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">name</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="VeraGridEngine.Devices.Dynamic.html#VeraGridEngine.Devices.Dynamic.emt_template.EmtModelTemplate" title="VeraGridEngine.Devices.Dynamic.emt_template.EmtModelTemplate"><span class="pre">EmtModelTemplate</span></a></span></span><a class="reference internal" href="../../../_modules/VeraGridEngine/Templates/Functions/continuous_dynamics/derivatives/typ_121__skt_1_st.html#build_typ_121__skt_1_st_template"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#VeraGridEngine.Templates.Functions.continuous_dynamics.derivatives.typ_121__skt_1_st.build_typ_121__skt_1_st_template" title="Link to this definition"></a></dt>
+<dd><p>Materialize the standalone EMT template.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>vf</strong> – Variable factory used to allocate the symbolic surface.</p></li>
+<li><p><strong>name</strong> – Optional explicit runtime template name.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>Materialized EMT template.</p>
+</dd>
+</dl>
+</dd></dl>
+
+</section>
+<section id="module-VeraGridEngine.Templates.Functions.continuous_dynamics.derivatives.typ_122__sktd_1_st">
+<span id="veragridengine-templates-functions-continuous-dynamics-derivatives-typ-122-sktd-1-st-module"></span><h2>VeraGridEngine.Templates.Functions.continuous_dynamics.derivatives.typ_122__sktd_1_st module<a class="headerlink" href="#module-VeraGridEngine.Templates.Functions.continuous_dynamics.derivatives.typ_122__sktd_1_st" title="Link to this heading"></a></h2>
+<p>Standalone EMT template for the basic catalog block ‘sKTd/(1+sT)’.</p>
+<p>This module is generated from the shipped VeraGrid catalog artifacts and keeps the
+symbolic surface explicit so both humans and tools can inspect it directly.</p>
+<dl class="py function">
+<dt class="sig sig-object py" id="VeraGridEngine.Templates.Functions.continuous_dynamics.derivatives.typ_122__sktd_1_st.build_typ_122__sktd_1_st_default_template_name">
+<span class="sig-prename descclassname"><span class="pre">VeraGridEngine.Templates.Functions.continuous_dynamics.derivatives.typ_122__sktd_1_st.</span></span><span class="sig-name descname"><span class="pre">build_typ_122__sktd_1_st_default_template_name</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">str</span></span></span><a class="reference internal" href="../../../_modules/VeraGridEngine/Templates/Functions/continuous_dynamics/derivatives/typ_122__sktd_1_st.html#build_typ_122__sktd_1_st_default_template_name"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#VeraGridEngine.Templates.Functions.continuous_dynamics.derivatives.typ_122__sktd_1_st.build_typ_122__sktd_1_st_default_template_name" title="Link to this definition"></a></dt>
+<dd><p>Return the canonical runtime name for this standalone template.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Default template name.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="VeraGridEngine.Templates.Functions.continuous_dynamics.derivatives.typ_122__sktd_1_st.build_typ_122__sktd_1_st_template">
+<span class="sig-prename descclassname"><span class="pre">VeraGridEngine.Templates.Functions.continuous_dynamics.derivatives.typ_122__sktd_1_st.</span></span><span class="sig-name descname"><span class="pre">build_typ_122__sktd_1_st_template</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">vf</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="VeraGridEngine.Devices.Dynamic.html#VeraGridEngine.Devices.Dynamic.var_factory.VarFactory" title="VeraGridEngine.Devices.Dynamic.var_factory.VarFactory"><span class="pre">VarFactory</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">name</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="VeraGridEngine.Devices.Dynamic.html#VeraGridEngine.Devices.Dynamic.emt_template.EmtModelTemplate" title="VeraGridEngine.Devices.Dynamic.emt_template.EmtModelTemplate"><span class="pre">EmtModelTemplate</span></a></span></span><a class="reference internal" href="../../../_modules/VeraGridEngine/Templates/Functions/continuous_dynamics/derivatives/typ_122__sktd_1_st.html#build_typ_122__sktd_1_st_template"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#VeraGridEngine.Templates.Functions.continuous_dynamics.derivatives.typ_122__sktd_1_st.build_typ_122__sktd_1_st_template" title="Link to this definition"></a></dt>
+<dd><p>Materialize the standalone EMT template.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>vf</strong> – Variable factory used to allocate the symbolic surface.</p></li>
+<li><p><strong>name</strong> – Optional explicit runtime template name.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>Materialized EMT template.</p>
+</dd>
+</dl>
+</dd></dl>
+
+</section>
+<section id="module-VeraGridEngine.Templates.Functions.continuous_dynamics.derivatives.typ_123__st_1_st_bypass">
+<span id="veragridengine-templates-functions-continuous-dynamics-derivatives-typ-123-st-1-st-bypass-module"></span><h2>VeraGridEngine.Templates.Functions.continuous_dynamics.derivatives.typ_123__st_1_st_bypass module<a class="headerlink" href="#module-VeraGridEngine.Templates.Functions.continuous_dynamics.derivatives.typ_123__st_1_st_bypass" title="Link to this heading"></a></h2>
+<p>Standalone EMT template for the basic catalog block ‘sT/(1+sT) _bypass’.</p>
+<p>This module is generated from the shipped VeraGrid catalog artifacts and keeps the
+symbolic surface explicit so both humans and tools can inspect it directly.</p>
+<dl class="py function">
+<dt class="sig sig-object py" id="VeraGridEngine.Templates.Functions.continuous_dynamics.derivatives.typ_123__st_1_st_bypass.build_typ_123__st_1_st_bypass_default_template_name">
+<span class="sig-prename descclassname"><span class="pre">VeraGridEngine.Templates.Functions.continuous_dynamics.derivatives.typ_123__st_1_st_bypass.</span></span><span class="sig-name descname"><span class="pre">build_typ_123__st_1_st_bypass_default_template_name</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">str</span></span></span><a class="reference internal" href="../../../_modules/VeraGridEngine/Templates/Functions/continuous_dynamics/derivatives/typ_123__st_1_st_bypass.html#build_typ_123__st_1_st_bypass_default_template_name"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#VeraGridEngine.Templates.Functions.continuous_dynamics.derivatives.typ_123__st_1_st_bypass.build_typ_123__st_1_st_bypass_default_template_name" title="Link to this definition"></a></dt>
+<dd><p>Return the canonical runtime name for this standalone template.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Default template name.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="VeraGridEngine.Templates.Functions.continuous_dynamics.derivatives.typ_123__st_1_st_bypass.build_typ_123__st_1_st_bypass_template">
+<span class="sig-prename descclassname"><span class="pre">VeraGridEngine.Templates.Functions.continuous_dynamics.derivatives.typ_123__st_1_st_bypass.</span></span><span class="sig-name descname"><span class="pre">build_typ_123__st_1_st_bypass_template</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">vf</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="VeraGridEngine.Devices.Dynamic.html#VeraGridEngine.Devices.Dynamic.var_factory.VarFactory" title="VeraGridEngine.Devices.Dynamic.var_factory.VarFactory"><span class="pre">VarFactory</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">name</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="VeraGridEngine.Devices.Dynamic.html#VeraGridEngine.Devices.Dynamic.emt_template.EmtModelTemplate" title="VeraGridEngine.Devices.Dynamic.emt_template.EmtModelTemplate"><span class="pre">EmtModelTemplate</span></a></span></span><a class="reference internal" href="../../../_modules/VeraGridEngine/Templates/Functions/continuous_dynamics/derivatives/typ_123__st_1_st_bypass.html#build_typ_123__st_1_st_bypass_template"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#VeraGridEngine.Templates.Functions.continuous_dynamics.derivatives.typ_123__st_1_st_bypass.build_typ_123__st_1_st_bypass_template" title="Link to this definition"></a></dt>
+<dd><p>Materialize the standalone EMT template.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>vf</strong> – Variable factory used to allocate the symbolic surface.</p></li>
+<li><p><strong>name</strong> – Optional explicit runtime template name.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>Materialized EMT template.</p>
+</dd>
+</dl>
+</dd></dl>
+
+</section>
+<section id="module-VeraGridEngine.Templates.Functions.continuous_dynamics.derivatives.typ_124__st_1_st_enable">
+<span id="veragridengine-templates-functions-continuous-dynamics-derivatives-typ-124-st-1-st-enable-module"></span><h2>VeraGridEngine.Templates.Functions.continuous_dynamics.derivatives.typ_124__st_1_st_enable module<a class="headerlink" href="#module-VeraGridEngine.Templates.Functions.continuous_dynamics.derivatives.typ_124__st_1_st_enable" title="Link to this heading"></a></h2>
+<p>Standalone EMT template for the basic catalog block ‘sT/(1+sT) _enable’.</p>
+<p>This module is generated from the shipped VeraGrid catalog artifacts and keeps the
+symbolic surface explicit so both humans and tools can inspect it directly.</p>
+<dl class="py function">
+<dt class="sig sig-object py" id="VeraGridEngine.Templates.Functions.continuous_dynamics.derivatives.typ_124__st_1_st_enable.build_typ_124__st_1_st_enable_default_template_name">
+<span class="sig-prename descclassname"><span class="pre">VeraGridEngine.Templates.Functions.continuous_dynamics.derivatives.typ_124__st_1_st_enable.</span></span><span class="sig-name descname"><span class="pre">build_typ_124__st_1_st_enable_default_template_name</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">str</span></span></span><a class="reference internal" href="../../../_modules/VeraGridEngine/Templates/Functions/continuous_dynamics/derivatives/typ_124__st_1_st_enable.html#build_typ_124__st_1_st_enable_default_template_name"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#VeraGridEngine.Templates.Functions.continuous_dynamics.derivatives.typ_124__st_1_st_enable.build_typ_124__st_1_st_enable_default_template_name" title="Link to this definition"></a></dt>
+<dd><p>Return the canonical runtime name for this standalone template.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Default template name.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="VeraGridEngine.Templates.Functions.continuous_dynamics.derivatives.typ_124__st_1_st_enable.build_typ_124__st_1_st_enable_template">
+<span class="sig-prename descclassname"><span class="pre">VeraGridEngine.Templates.Functions.continuous_dynamics.derivatives.typ_124__st_1_st_enable.</span></span><span class="sig-name descname"><span class="pre">build_typ_124__st_1_st_enable_template</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">vf</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="VeraGridEngine.Devices.Dynamic.html#VeraGridEngine.Devices.Dynamic.var_factory.VarFactory" title="VeraGridEngine.Devices.Dynamic.var_factory.VarFactory"><span class="pre">VarFactory</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">name</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="VeraGridEngine.Devices.Dynamic.html#VeraGridEngine.Devices.Dynamic.emt_template.EmtModelTemplate" title="VeraGridEngine.Devices.Dynamic.emt_template.EmtModelTemplate"><span class="pre">EmtModelTemplate</span></a></span></span><a class="reference internal" href="../../../_modules/VeraGridEngine/Templates/Functions/continuous_dynamics/derivatives/typ_124__st_1_st_enable.html#build_typ_124__st_1_st_enable_template"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#VeraGridEngine.Templates.Functions.continuous_dynamics.derivatives.typ_124__st_1_st_enable.build_typ_124__st_1_st_enable_template" title="Link to this definition"></a></dt>
+<dd><p>Materialize the standalone EMT template.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>vf</strong> – Variable factory used to allocate the symbolic surface.</p></li>
+<li><p><strong>name</strong> – Optional explicit runtime template name.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>Materialized EMT template.</p>
+</dd>
+</dl>
+</dd></dl>
+
+</section>
+<section id="module-VeraGridEngine.Templates.Functions.continuous_dynamics.derivatives.typ_125__stb_1_sta_fb">
+<span id="veragridengine-templates-functions-continuous-dynamics-derivatives-typ-125-stb-1-sta-fb-module"></span><h2>VeraGridEngine.Templates.Functions.continuous_dynamics.derivatives.typ_125__stb_1_sta_fb module<a class="headerlink" href="#module-VeraGridEngine.Templates.Functions.continuous_dynamics.derivatives.typ_125__stb_1_sta_fb" title="Link to this heading"></a></h2>
+<p>Standalone EMT template for the basic catalog block ‘sTb/(1+sTa) _fb’.</p>
+<p>This module is generated from the shipped VeraGrid catalog artifacts and keeps the
+symbolic surface explicit so both humans and tools can inspect it directly.</p>
+<dl class="py function">
+<dt class="sig sig-object py" id="VeraGridEngine.Templates.Functions.continuous_dynamics.derivatives.typ_125__stb_1_sta_fb.build_typ_125__stb_1_sta_fb_default_template_name">
+<span class="sig-prename descclassname"><span class="pre">VeraGridEngine.Templates.Functions.continuous_dynamics.derivatives.typ_125__stb_1_sta_fb.</span></span><span class="sig-name descname"><span class="pre">build_typ_125__stb_1_sta_fb_default_template_name</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">str</span></span></span><a class="reference internal" href="../../../_modules/VeraGridEngine/Templates/Functions/continuous_dynamics/derivatives/typ_125__stb_1_sta_fb.html#build_typ_125__stb_1_sta_fb_default_template_name"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#VeraGridEngine.Templates.Functions.continuous_dynamics.derivatives.typ_125__stb_1_sta_fb.build_typ_125__stb_1_sta_fb_default_template_name" title="Link to this definition"></a></dt>
+<dd><p>Return the canonical runtime name for this standalone template.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Default template name.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="VeraGridEngine.Templates.Functions.continuous_dynamics.derivatives.typ_125__stb_1_sta_fb.build_typ_125__stb_1_sta_fb_template">
+<span class="sig-prename descclassname"><span class="pre">VeraGridEngine.Templates.Functions.continuous_dynamics.derivatives.typ_125__stb_1_sta_fb.</span></span><span class="sig-name descname"><span class="pre">build_typ_125__stb_1_sta_fb_template</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">vf</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="VeraGridEngine.Devices.Dynamic.html#VeraGridEngine.Devices.Dynamic.var_factory.VarFactory" title="VeraGridEngine.Devices.Dynamic.var_factory.VarFactory"><span class="pre">VarFactory</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">name</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="VeraGridEngine.Devices.Dynamic.html#VeraGridEngine.Devices.Dynamic.emt_template.EmtModelTemplate" title="VeraGridEngine.Devices.Dynamic.emt_template.EmtModelTemplate"><span class="pre">EmtModelTemplate</span></a></span></span><a class="reference internal" href="../../../_modules/VeraGridEngine/Templates/Functions/continuous_dynamics/derivatives/typ_125__stb_1_sta_fb.html#build_typ_125__stb_1_sta_fb_template"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#VeraGridEngine.Templates.Functions.continuous_dynamics.derivatives.typ_125__stb_1_sta_fb.build_typ_125__stb_1_sta_fb_template" title="Link to this definition"></a></dt>
+<dd><p>Materialize the standalone EMT template.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>vf</strong> – Variable factory used to allocate the symbolic surface.</p></li>
+<li><p><strong>name</strong> – Optional explicit runtime template name.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>Materialized EMT template.</p>
+</dd>
+</dl>
+</dd></dl>
+
+</section>
+<section id="module-VeraGridEngine.Templates.Functions.continuous_dynamics.derivatives.typ_126__stld_1_stlg_fb">
+<span id="veragridengine-templates-functions-continuous-dynamics-derivatives-typ-126-stld-1-stlg-fb-module"></span><h2>VeraGridEngine.Templates.Functions.continuous_dynamics.derivatives.typ_126__stld_1_stlg_fb module<a class="headerlink" href="#module-VeraGridEngine.Templates.Functions.continuous_dynamics.derivatives.typ_126__stld_1_stlg_fb" title="Link to this heading"></a></h2>
+<p>Standalone EMT template for the basic catalog block ‘sTld/(1+sTlg) _fb’.</p>
+<p>This module is generated from the shipped VeraGrid catalog artifacts and keeps the
+symbolic surface explicit so both humans and tools can inspect it directly.</p>
+<dl class="py function">
+<dt class="sig sig-object py" id="VeraGridEngine.Templates.Functions.continuous_dynamics.derivatives.typ_126__stld_1_stlg_fb.build_typ_126__stld_1_stlg_fb_default_template_name">
+<span class="sig-prename descclassname"><span class="pre">VeraGridEngine.Templates.Functions.continuous_dynamics.derivatives.typ_126__stld_1_stlg_fb.</span></span><span class="sig-name descname"><span class="pre">build_typ_126__stld_1_stlg_fb_default_template_name</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">str</span></span></span><a class="reference internal" href="../../../_modules/VeraGridEngine/Templates/Functions/continuous_dynamics/derivatives/typ_126__stld_1_stlg_fb.html#build_typ_126__stld_1_stlg_fb_default_template_name"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#VeraGridEngine.Templates.Functions.continuous_dynamics.derivatives.typ_126__stld_1_stlg_fb.build_typ_126__stld_1_stlg_fb_default_template_name" title="Link to this definition"></a></dt>
+<dd><p>Return the canonical runtime name for this standalone template.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Default template name.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="VeraGridEngine.Templates.Functions.continuous_dynamics.derivatives.typ_126__stld_1_stlg_fb.build_typ_126__stld_1_stlg_fb_template">
+<span class="sig-prename descclassname"><span class="pre">VeraGridEngine.Templates.Functions.continuous_dynamics.derivatives.typ_126__stld_1_stlg_fb.</span></span><span class="sig-name descname"><span class="pre">build_typ_126__stld_1_stlg_fb_template</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">vf</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="VeraGridEngine.Devices.Dynamic.html#VeraGridEngine.Devices.Dynamic.var_factory.VarFactory" title="VeraGridEngine.Devices.Dynamic.var_factory.VarFactory"><span class="pre">VarFactory</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">name</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="VeraGridEngine.Devices.Dynamic.html#VeraGridEngine.Devices.Dynamic.emt_template.EmtModelTemplate" title="VeraGridEngine.Devices.Dynamic.emt_template.EmtModelTemplate"><span class="pre">EmtModelTemplate</span></a></span></span><a class="reference internal" href="../../../_modules/VeraGridEngine/Templates/Functions/continuous_dynamics/derivatives/typ_126__stld_1_stlg_fb.html#build_typ_126__stld_1_stlg_fb_template"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#VeraGridEngine.Templates.Functions.continuous_dynamics.derivatives.typ_126__stld_1_stlg_fb.build_typ_126__stld_1_stlg_fb_template" title="Link to this definition"></a></dt>
+<dd><p>Materialize the standalone EMT template.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>vf</strong> – Variable factory used to allocate the symbolic surface.</p></li>
+<li><p><strong>name</strong> – Optional explicit runtime template name.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>Materialized EMT template.</p>
+</dd>
+</dl>
+</dd></dl>
+
+</section>
+<section id="module-VeraGridEngine.Templates.Functions.continuous_dynamics.derivatives.typ_205__s_2k_1_st_2">
+<span id="veragridengine-templates-functions-continuous-dynamics-derivatives-typ-205-s-2k-1-st-2-module"></span><h2>VeraGridEngine.Templates.Functions.continuous_dynamics.derivatives.typ_205__s_2k_1_st_2 module<a class="headerlink" href="#module-VeraGridEngine.Templates.Functions.continuous_dynamics.derivatives.typ_205__s_2k_1_st_2" title="Link to this heading"></a></h2>
+<p>Standalone EMT template for the basic catalog block ‘s^2K/(1+sT)^2’.</p>
+<p>This module is generated from the shipped VeraGrid catalog artifacts and keeps the
+symbolic surface explicit so both humans and tools can inspect it directly.</p>
+<dl class="py function">
+<dt class="sig sig-object py" id="VeraGridEngine.Templates.Functions.continuous_dynamics.derivatives.typ_205__s_2k_1_st_2.build_typ_205__s_2k_1_st_2_default_template_name">
+<span class="sig-prename descclassname"><span class="pre">VeraGridEngine.Templates.Functions.continuous_dynamics.derivatives.typ_205__s_2k_1_st_2.</span></span><span class="sig-name descname"><span class="pre">build_typ_205__s_2k_1_st_2_default_template_name</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">str</span></span></span><a class="reference internal" href="../../../_modules/VeraGridEngine/Templates/Functions/continuous_dynamics/derivatives/typ_205__s_2k_1_st_2.html#build_typ_205__s_2k_1_st_2_default_template_name"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#VeraGridEngine.Templates.Functions.continuous_dynamics.derivatives.typ_205__s_2k_1_st_2.build_typ_205__s_2k_1_st_2_default_template_name" title="Link to this definition"></a></dt>
+<dd><p>Return the canonical runtime name for this standalone template.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Default template name.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="VeraGridEngine.Templates.Functions.continuous_dynamics.derivatives.typ_205__s_2k_1_st_2.build_typ_205__s_2k_1_st_2_template">
+<span class="sig-prename descclassname"><span class="pre">VeraGridEngine.Templates.Functions.continuous_dynamics.derivatives.typ_205__s_2k_1_st_2.</span></span><span class="sig-name descname"><span class="pre">build_typ_205__s_2k_1_st_2_template</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">vf</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="VeraGridEngine.Devices.Dynamic.html#VeraGridEngine.Devices.Dynamic.var_factory.VarFactory" title="VeraGridEngine.Devices.Dynamic.var_factory.VarFactory"><span class="pre">VarFactory</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">name</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="VeraGridEngine.Devices.Dynamic.html#VeraGridEngine.Devices.Dynamic.emt_template.EmtModelTemplate" title="VeraGridEngine.Devices.Dynamic.emt_template.EmtModelTemplate"><span class="pre">EmtModelTemplate</span></a></span></span><a class="reference internal" href="../../../_modules/VeraGridEngine/Templates/Functions/continuous_dynamics/derivatives/typ_205__s_2k_1_st_2.html#build_typ_205__s_2k_1_st_2_template"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#VeraGridEngine.Templates.Functions.continuous_dynamics.derivatives.typ_205__s_2k_1_st_2.build_typ_205__s_2k_1_st_2_template" title="Link to this definition"></a></dt>
+<dd><p>Materialize the standalone EMT template.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>vf</strong> – Variable factory used to allocate the symbolic surface.</p></li>
+<li><p><strong>name</strong> – Optional explicit runtime template name.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>Materialized EMT template.</p>
+</dd>
+</dl>
+</dd></dl>
+
+</section>
+<section id="module-VeraGridEngine.Templates.Functions.continuous_dynamics.derivatives">
+<span id="module-contents"></span><h2>Module contents<a class="headerlink" href="#module-VeraGridEngine.Templates.Functions.continuous_dynamics.derivatives" title="Link to this heading"></a></h2>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="VeraGridEngine.Templates.Functions.continuous_dynamics.delay_approximations.html" class="btn btn-neutral float-left" title="VeraGridEngine.Templates.Functions.continuous_dynamics.delay_approximations package" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="VeraGridEngine.Templates.Functions.continuous_dynamics.filters.html" class="btn btn-neutral float-right" title="VeraGridEngine.Templates.Functions.continuous_dynamics.filters package" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2025, Santiago Peñate Vera et. al..</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

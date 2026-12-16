@@ -1,0 +1,477 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../../../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VeraGridEngine.Simulations.EMT.ULM_Sim package &mdash; VeraGrid 7.0.3 documentation</title>
+      <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/graphviz.css?v=4ae1632d" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/style.css?v=551622eb" />
+
+  
+      <script src="../../../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../../../_static/documentation_options.js?v=d81d3405"></script>
+      <script src="../../../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../../../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../../../genindex.html" />
+    <link rel="search" title="Search" href="../../../search.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../../../index.html" class="icon icon-home">
+            VeraGrid
+              <img src="../../../_static/veragrid-logo.svg" class="logo" alt="Logo"/>
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../../../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/installation.html">💽 Installation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/user_interface.html">📊 User interface</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/veragrid_scripting_guide.html">📑 VeraGrid scripting guide</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/grid_analysis.html">🔎 Grid analysis</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/structure.html">🌁 Structure of VeraGrid</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/modelling.html">📐 Grid Modelling</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/device_relationships.html">🌟 Device Relationship Graph</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/model_debugging.html">🪲 Model debugging</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/file_operations.html">💾 File loading and saving</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/topology.html">🌵 Topology</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/clustering.html">🎳 Clustering</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/grid_reduction.html">👾 Grid Reduction</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/procedural_grid.html">🕸️ Procedural Grid Expansion</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/power_flow.html">🔥 Power flow</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/harmonics.html">🌊 Three-phase harmonics</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/linear_analysis.html">📏 Linear analysis</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/optimal_power_flow.html">🏁 Optimal power flow</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/sddp.html">💧🔋 Stochastic Dual Dynamic Programming (SDDP)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/short_circuit.html">⚡ Short-Circuit</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/protection_coordination.html">🛡️ Protection Coordination</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/protection_sequence.html">⚡ Protection Operation Sequences</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/stochastic_power_flow.html">🎲 Stochastic power flow</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/continuation_power_flow.html">➿ Continuation power flow</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/sigma_analysis.html">🌘 Sigma analysis</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/solar_wizard.html">☀️ Solar power wizard</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/contingency_analysis.html">💥 Contingency analysis</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/investment_optimization.html">🏦 Investment optimization</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/cascading.html">🎢 Cascading</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/net_transfer_capacity.html">🚢 Net transfer capacity optimization</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/nodal_hosting_capacity.html">🏭 Nodal hosting capacity</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/reliability.html">🚧 Reliability</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/state_estimation.html">🌀 State estimation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/dynamic_simulations.html">🧲 Dynamic simulations</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/fmu.html">🔌 Functional Mock-up Units (FMUs)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/development.html">💻 Development</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/plugins.html">🧩 Plugins</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/license.html">📜 License</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/data_models.html">Data Models</a></li>
+<li class="toctree-l1"><a class="reference internal" href="modules.html">VeraGridEngine</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../../index.html">VeraGrid</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../../../index.html" class="icon icon-home" aria-label="Home"></a></li>
+      <li class="breadcrumb-item active">VeraGridEngine.Simulations.EMT.ULM_Sim package</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="../../../_sources/rst_source/api/auto/VeraGridEngine.Simulations.EMT.ULM_Sim.rst.txt" rel="nofollow"> View page source</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="veragridengine-simulations-emt-ulm-sim-package">
+<h1>VeraGridEngine.Simulations.EMT.ULM_Sim package<a class="headerlink" href="#veragridengine-simulations-emt-ulm-sim-package" title="Link to this heading"></a></h1>
+<section id="submodules">
+<h2>Submodules<a class="headerlink" href="#submodules" title="Link to this heading"></a></h2>
+</section>
+<section id="module-VeraGridEngine.Simulations.EMT.ULM_Sim.ulm_discretization">
+<span id="veragridengine-simulations-emt-ulm-sim-ulm-discretization-module"></span><h2>VeraGridEngine.Simulations.EMT.ULM_Sim.ulm_discretization module<a class="headerlink" href="#module-VeraGridEngine.Simulations.EMT.ULM_Sim.ulm_discretization" title="Link to this heading"></a></h2>
+<p>Discretize delayed ULM pole states against piecewise-linear input history.</p>
+<dl class="py class">
+<dt class="sig sig-object py" id="VeraGridEngine.Simulations.EMT.ULM_Sim.ulm_discretization.UlmDelayedPoleStep">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">VeraGridEngine.Simulations.EMT.ULM_Sim.ulm_discretization.</span></span><span class="sig-name descname"><span class="pre">UlmDelayedPoleStep</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">pole_multipliers</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">ndarray</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">input_weights</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">ndarray</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">delay_steps</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../../_modules/VeraGridEngine/Simulations/EMT/ULM_Sim/ulm_discretization.html#UlmDelayedPoleStep"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#VeraGridEngine.Simulations.EMT.ULM_Sim.ulm_discretization.UlmDelayedPoleStep" title="Link to this definition"></a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">object</span></code></p>
+<p>Pole multipliers and input weights for one delayed convolution step.</p>
+<p><code class="docutils literal notranslate"><span class="pre">input_weights[k]</span></code> multiplies the input at <code class="docutils literal notranslate"><span class="pre">n</span> <span class="pre">-</span> <span class="pre">delay_steps</span> <span class="pre">-</span> <span class="pre">k</span></code>;
+each column corresponds to one pole, before applying its phase residues.</p>
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.Simulations.EMT.ULM_Sim.ulm_discretization.UlmDelayedPoleStep.delay_steps">
+<span class="sig-name descname"><span class="pre">delay_steps</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">int</span></span><a class="headerlink" href="#VeraGridEngine.Simulations.EMT.ULM_Sim.ulm_discretization.UlmDelayedPoleStep.delay_steps" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.Simulations.EMT.ULM_Sim.ulm_discretization.UlmDelayedPoleStep.input_weights">
+<span class="sig-name descname"><span class="pre">input_weights</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">ndarray</span></span><a class="headerlink" href="#VeraGridEngine.Simulations.EMT.ULM_Sim.ulm_discretization.UlmDelayedPoleStep.input_weights" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.Simulations.EMT.ULM_Sim.ulm_discretization.UlmDelayedPoleStep.pole_multipliers">
+<span class="sig-name descname"><span class="pre">pole_multipliers</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">ndarray</span></span><a class="headerlink" href="#VeraGridEngine.Simulations.EMT.ULM_Sim.ulm_discretization.UlmDelayedPoleStep.pole_multipliers" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="VeraGridEngine.Simulations.EMT.ULM_Sim.ulm_discretization.build_ulm_delayed_pole_step">
+<span class="sig-prename descclassname"><span class="pre">VeraGridEngine.Simulations.EMT.ULM_Sim.ulm_discretization.</span></span><span class="sig-name descname"><span class="pre">build_ulm_delayed_pole_step</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">poles_s</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">ndarray</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">time_step_s</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">delay_s</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="#VeraGridEngine.Simulations.EMT.ULM_Sim.ulm_discretization.UlmDelayedPoleStep" title="VeraGridEngine.Simulations.EMT.ULM_Sim.ulm_discretization.UlmDelayedPoleStep"><span class="pre">UlmDelayedPoleStep</span></a></span></span><a class="reference internal" href="../../../_modules/VeraGridEngine/Simulations/EMT/ULM_Sim/ulm_discretization.html#build_ulm_delayed_pole_step"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#VeraGridEngine.Simulations.EMT.ULM_Sim.ulm_discretization.build_ulm_delayed_pole_step" title="Link to this definition"></a></dt>
+<dd><p>Discretize stable poles with exact integration of interpolated history.</p>
+<p>A fractional transport delay moves the history knot inside the integration
+step. Integrate on both sides of that knot to preserve the change of slope.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>poles_s</strong> – Nonempty vector of stable continuous poles in inverse seconds.</p></li>
+<li><p><strong>time_step_s</strong> – Positive, finite integration step in seconds.</p></li>
+<li><p><strong>delay_s</strong> – Nonnegative, finite transport delay in seconds.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>Pole and input coefficients for one recurrence step.</p>
+</dd>
+<dt class="field-odd">Raises<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>ValueError</strong> – If the poles, step, or delay are outside the model domain.</p>
+</dd>
+</dl>
+</dd></dl>
+
+</section>
+<section id="module-VeraGridEngine.Simulations.EMT.ULM_Sim.ulm_emt_binding">
+<span id="veragridengine-simulations-emt-ulm-sim-ulm-emt-binding-module"></span><h2>VeraGridEngine.Simulations.EMT.ULM_Sim.ulm_emt_binding module<a class="headerlink" href="#module-VeraGridEngine.Simulations.EMT.ULM_Sim.ulm_emt_binding" title="Link to this heading"></a></h2>
+<p>Bind one SI ULM companion to the problem’s per-unit EMT boundary.</p>
+<dl class="py class">
+<dt class="sig sig-object py" id="VeraGridEngine.Simulations.EMT.ULM_Sim.ulm_emt_binding.UlmEmtBinding">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">VeraGridEngine.Simulations.EMT.ULM_Sim.ulm_emt_binding.</span></span><span class="sig-name descname"><span class="pre">UlmEmtBinding</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">model</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="#VeraGridEngine.Simulations.EMT.ULM_Sim.ulm_model_data.UlmModelData" title="VeraGridEngine.Simulations.EMT.ULM_Sim.ulm_model_data.UlmModelData"><span class="pre">UlmModelData</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">step_s</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">voltage_vars</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">tuple</span><span class="p"><span class="pre">[</span></span><a class="reference internal" href="VeraGridEngine.Utils.Symbolic.html#VeraGridEngine.Utils.Symbolic.symbolic.Var" title="VeraGridEngine.Utils.Symbolic.symbolic.Var"><span class="pre">Var</span></a><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="p"><span class="pre">...</span></span><span class="p"><span class="pre">]</span></span></span></em>, <em class="sig-param"><span class="n"><span class="pre">history_vars</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">list</span><span class="p"><span class="pre">[</span></span><a class="reference internal" href="VeraGridEngine.Utils.Symbolic.html#VeraGridEngine.Utils.Symbolic.symbolic.Var" title="VeraGridEngine.Utils.Symbolic.symbolic.Var"><span class="pre">Var</span></a><span class="p"><span class="pre">]</span></span></span></em>, <em class="sig-param"><span class="n"><span class="pre">voltage_base</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">ndarray</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">inverse_current_base</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">ndarray</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">rms_voltage_pu</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">ndarray</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">omega_rad_s</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../../_modules/VeraGridEngine/Simulations/EMT/ULM_Sim/ulm_emt_binding.html#UlmEmtBinding"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#VeraGridEngine.Simulations.EMT.ULM_Sim.ulm_emt_binding.UlmEmtBinding" title="Link to this definition"></a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">object</span></code></p>
+<p>Keep the line’s fixed-step state and parameter indices inside its EMT problem.</p>
+<dl class="py method">
+<dt class="sig sig-object py" id="VeraGridEngine.Simulations.EMT.ULM_Sim.ulm_emt_binding.UlmEmtBinding.accept">
+<span class="sig-name descname"><span class="pre">accept</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">time_s</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">state</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">ndarray</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">params</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">ndarray</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">None</span></span></span><a class="reference internal" href="../../../_modules/VeraGridEngine/Simulations/EMT/ULM_Sim/ulm_emt_binding.html#UlmEmtBinding.accept"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#VeraGridEngine.Simulations.EMT.ULM_Sim.ulm_emt_binding.UlmEmtBinding.accept" title="Link to this definition"></a></dt>
+<dd><p>Advance exactly once for a converged new boundary.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>time_s</strong> – Converged boundary time.</p></li>
+<li><p><strong>state</strong> – Accepted state vector of the solver.</p></li>
+<li><p><strong>params</strong> – Full runtime parameter vector of the solver.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>None.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.Simulations.EMT.ULM_Sim.ulm_emt_binding.UlmEmtBinding.history_vars">
+<span class="sig-name descname"><span class="pre">history_vars</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">list</span><span class="p"><span class="pre">[</span></span><a class="reference internal" href="VeraGridEngine.Utils.Symbolic.html#VeraGridEngine.Utils.Symbolic.symbolic.Var" title="VeraGridEngine.Utils.Symbolic.symbolic.Var"><span class="pre">Var</span></a><span class="p"><span class="pre">]</span></span></span><a class="headerlink" href="#VeraGridEngine.Simulations.EMT.ULM_Sim.ulm_emt_binding.UlmEmtBinding.history_vars" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="VeraGridEngine.Simulations.EMT.ULM_Sim.ulm_emt_binding.UlmEmtBinding.publish">
+<span class="sig-name descname"><span class="pre">publish</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">time_s</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">params</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">ndarray</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">None</span></span></span><a class="reference internal" href="../../../_modules/VeraGridEngine/Simulations/EMT/ULM_Sim/ulm_emt_binding.html#UlmEmtBinding.publish"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#VeraGridEngine.Simulations.EMT.ULM_Sim.ulm_emt_binding.UlmEmtBinding.publish" title="Link to this definition"></a></dt>
+<dd><p>Publish the current for a trial without advancing the accepted state.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>time_s</strong> – Current accepted boundary or next nominal boundary time.</p></li>
+<li><p><strong>params</strong> – Full runtime parameter vector of the solver.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>None.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="VeraGridEngine.Simulations.EMT.ULM_Sim.ulm_emt_binding.UlmEmtBinding.reset">
+<span class="sig-name descname"><span class="pre">reset</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">ndarray</span></span></span><a class="reference internal" href="../../../_modules/VeraGridEngine/Simulations/EMT/ULM_Sim/ulm_emt_binding.html#UlmEmtBinding.reset"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#VeraGridEngine.Simulations.EMT.ULM_Sim.ulm_emt_binding.UlmEmtBinding.reset" title="Link to this definition"></a></dt>
+<dd><p>Return to the original t=0 orbit, or to zero if no phasors were given.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Inward Norton source at t=0, in per unit.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="VeraGridEngine.Simulations.EMT.ULM_Sim.ulm_emt_binding.UlmEmtBinding.setup_indices">
+<span class="sig-name descname"><span class="pre">setup_indices</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">uid2idx_vars</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Mapping</span><span class="p"><span class="pre">[</span></span><span class="pre">int</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">int</span><span class="p"><span class="pre">]</span></span></span></em>, <em class="sig-param"><span class="n"><span class="pre">uid2idx_event_params</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Mapping</span><span class="p"><span class="pre">[</span></span><span class="pre">int</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">int</span><span class="p"><span class="pre">]</span></span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">None</span></span></span><a class="reference internal" href="../../../_modules/VeraGridEngine/Simulations/EMT/ULM_Sim/ulm_emt_binding.html#UlmEmtBinding.setup_indices"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#VeraGridEngine.Simulations.EMT.ULM_Sim.ulm_emt_binding.UlmEmtBinding.setup_indices" title="Link to this definition"></a></dt>
+<dd><p>Resolve indices after the problem has registered and partitioned all variables.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>uid2idx_vars</strong> – Final solver indices of state variables by UID.</p></li>
+<li><p><strong>uid2idx_event_params</strong> – Final indices of retained runtime parameters by UID.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>None.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.Simulations.EMT.ULM_Sim.ulm_emt_binding.UlmEmtBinding.stamp_pu">
+<span class="sig-name descname"><span class="pre">stamp_pu</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">ndarray</span></span><a class="headerlink" href="#VeraGridEngine.Simulations.EMT.ULM_Sim.ulm_emt_binding.UlmEmtBinding.stamp_pu" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.Simulations.EMT.ULM_Sim.ulm_emt_binding.UlmEmtBinding.voltage_vars">
+<span class="sig-name descname"><span class="pre">voltage_vars</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">tuple</span><span class="p"><span class="pre">[</span></span><a class="reference internal" href="VeraGridEngine.Utils.Symbolic.html#VeraGridEngine.Utils.Symbolic.symbolic.Var" title="VeraGridEngine.Utils.Symbolic.symbolic.Var"><span class="pre">Var</span></a><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="p"><span class="pre">...</span></span><span class="p"><span class="pre">]</span></span></span><a class="headerlink" href="#VeraGridEngine.Simulations.EMT.ULM_Sim.ulm_emt_binding.UlmEmtBinding.voltage_vars" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+</dd></dl>
+
+</section>
+<section id="module-VeraGridEngine.Simulations.EMT.ULM_Sim.ulm_filter_history">
+<span id="veragridengine-simulations-emt-ulm-sim-ulm-filter-history-module"></span><h2>VeraGridEngine.Simulations.EMT.ULM_Sim.ulm_filter_history module<a class="headerlink" href="#module-VeraGridEngine.Simulations.EMT.ULM_Sim.ulm_filter_history" title="Link to this heading"></a></h2>
+<p>Private accepted history for a discrete ULM matrix filter.</p>
+<dl class="py class">
+<dt class="sig sig-object py" id="VeraGridEngine.Simulations.EMT.ULM_Sim.ulm_filter_history.UlmFilterHistory">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">VeraGridEngine.Simulations.EMT.ULM_Sim.ulm_filter_history.</span></span><span class="sig-name descname"><span class="pre">UlmFilterHistory</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">groups</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">tuple</span><span class="p"><span class="pre">[</span></span><a class="reference internal" href="#VeraGridEngine.Simulations.EMT.ULM_Sim.ulm_model_data.UlmPoleResidueGroup" title="VeraGridEngine.Simulations.EMT.ULM_Sim.ulm_model_data.UlmPoleResidueGroup"><span class="pre">UlmPoleResidueGroup</span></a><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="p"><span class="pre">...</span></span><span class="p"><span class="pre">]</span></span></span></em>, <em class="sig-param"><span class="n"><span class="pre">direct</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">ndarray</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">time_step_s</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">transpose</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">bool</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../../_modules/VeraGridEngine/Simulations/EMT/ULM_Sim/ulm_filter_history.html#UlmFilterHistory"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#VeraGridEngine.Simulations.EMT.ULM_Sim.ulm_filter_history.UlmFilterHistory" title="Link to this definition"></a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">object</span></code></p>
+<p>Keep trial output affine in the next sample without changing accepted state.</p>
+<dl class="py method">
+<dt class="sig sig-object py" id="VeraGridEngine.Simulations.EMT.ULM_Sim.ulm_filter_history.UlmFilterHistory.accept">
+<span class="sig-name descname"><span class="pre">accept</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">sample</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">ndarray</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">None</span></span></span><a class="reference internal" href="../../../_modules/VeraGridEngine/Simulations/EMT/ULM_Sim/ulm_filter_history.html#UlmFilterHistory.accept"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#VeraGridEngine.Simulations.EMT.ULM_Sim.ulm_filter_history.UlmFilterHistory.accept" title="Link to this definition"></a></dt>
+<dd><p>Advance each pole state and the input ring by one accepted step.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>sample</strong> – Real input in model phase order at the accepted boundary.</p>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>None.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="VeraGridEngine.Simulations.EMT.ULM_Sim.ulm_filter_history.UlmFilterHistory.frequency_response">
+<span class="sig-name descname"><span class="pre">frequency_response</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">omega_rad_s</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">ndarray</span></span></span><a class="reference internal" href="../../../_modules/VeraGridEngine/Simulations/EMT/ULM_Sim/ulm_filter_history.html#UlmFilterHistory.frequency_response"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#VeraGridEngine.Simulations.EMT.ULM_Sim.ulm_filter_history.UlmFilterHistory.frequency_response" title="Link to this definition"></a></dt>
+<dd><p>Evaluate the complete discrete filter for periodic initialization.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>omega_rad_s</strong> – Angular frequency in radians per second.</p>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>Complex response including the direct term exactly once.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="VeraGridEngine.Simulations.EMT.ULM_Sim.ulm_filter_history.UlmFilterHistory.history_output">
+<span class="sig-name descname"><span class="pre">history_output</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">ndarray</span></span></span><a class="reference internal" href="../../../_modules/VeraGridEngine/Simulations/EMT/ULM_Sim/ulm_filter_history.html#UlmFilterHistory.history_output"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#VeraGridEngine.Simulations.EMT.ULM_Sim.ulm_filter_history.UlmFilterHistory.history_output" title="Link to this definition"></a></dt>
+<dd><p>Return the next output due only to previously accepted inputs.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="VeraGridEngine.Simulations.EMT.ULM_Sim.ulm_filter_history.UlmFilterHistory.initialize_periodic">
+<span class="sig-name descname"><span class="pre">initialize_periodic</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">phasor</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">ndarray</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">omega_rad_s</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">None</span></span></span><a class="reference internal" href="../../../_modules/VeraGridEngine/Simulations/EMT/ULM_Sim/ulm_filter_history.html#UlmFilterHistory.initialize_periodic"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#VeraGridEngine.Simulations.EMT.ULM_Sim.ulm_filter_history.UlmFilterHistory.initialize_periodic" title="Link to this definition"></a></dt>
+<dd><p>Set accepted state at t=0 for the real discrete harmonic input.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>phasor</strong> – Complex input amplitude at t=0 in model phase order.</p></li>
+<li><p><strong>omega_rad_s</strong> – Fundamental angular frequency in radians per second.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>None.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="VeraGridEngine.Simulations.EMT.ULM_Sim.ulm_filter_history.UlmFilterHistory.instantaneous">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">instantaneous</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">ndarray</span></span><a class="headerlink" href="#VeraGridEngine.Simulations.EMT.ULM_Sim.ulm_filter_history.UlmFilterHistory.instantaneous" title="Link to this definition"></a></dt>
+<dd><p>Return the read-only matrix multiplying the next input sample.</p>
+</dd></dl>
+
+</dd></dl>
+
+</section>
+<section id="module-VeraGridEngine.Simulations.EMT.ULM_Sim.ulm_model_data">
+<span id="veragridengine-simulations-emt-ulm-sim-ulm-model-data-module"></span><h2>VeraGridEngine.Simulations.EMT.ULM_Sim.ulm_model_data module<a class="headerlink" href="#module-VeraGridEngine.Simulations.EMT.ULM_Sim.ulm_model_data" title="Link to this heading"></a></h2>
+<p>Continuous phase-domain ULM inputs supplied by an EMT study.</p>
+<dl class="py class">
+<dt class="sig sig-object py" id="VeraGridEngine.Simulations.EMT.ULM_Sim.ulm_model_data.UlmModelData">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">VeraGridEngine.Simulations.EMT.ULM_Sim.ulm_model_data.</span></span><span class="sig-name descname"><span class="pre">UlmModelData</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">phase_labels</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">tuple</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="p"><span class="pre">...</span></span><span class="p"><span class="pre">]</span></span></span></em>, <em class="sig-param"><span class="n"><span class="pre">characteristic_groups</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">tuple</span><span class="p"><span class="pre">[</span></span><a class="reference internal" href="#VeraGridEngine.Simulations.EMT.ULM_Sim.ulm_model_data.UlmPoleResidueGroup" title="VeraGridEngine.Simulations.EMT.ULM_Sim.ulm_model_data.UlmPoleResidueGroup"><span class="pre">UlmPoleResidueGroup</span></a><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="p"><span class="pre">...</span></span><span class="p"><span class="pre">]</span></span></span></em>, <em class="sig-param"><span class="n"><span class="pre">characteristic_direct_s</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">ndarray</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">propagation_groups</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">tuple</span><span class="p"><span class="pre">[</span></span><a class="reference internal" href="#VeraGridEngine.Simulations.EMT.ULM_Sim.ulm_model_data.UlmPoleResidueGroup" title="VeraGridEngine.Simulations.EMT.ULM_Sim.ulm_model_data.UlmPoleResidueGroup"><span class="pre">UlmPoleResidueGroup</span></a><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="p"><span class="pre">...</span></span><span class="p"><span class="pre">]</span></span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../../_modules/VeraGridEngine/Simulations/EMT/ULM_Sim/ulm_model_data.html#UlmModelData"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#VeraGridEngine.Simulations.EMT.ULM_Sim.ulm_model_data.UlmModelData" title="Link to this definition"></a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">object</span></code></p>
+<p>Continuous ULM coefficients in an explicit phase order, before discretization.</p>
+<p>This input contains no solver state. Shape and reality checks do not certify
+terminal passivity; that is a separate numerical validation.</p>
+<dl class="py property">
+<dt class="sig sig-object py" id="VeraGridEngine.Simulations.EMT.ULM_Sim.ulm_model_data.UlmModelData.characteristic_direct_s">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">characteristic_direct_s</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">ndarray</span></span><a class="headerlink" href="#VeraGridEngine.Simulations.EMT.ULM_Sim.ulm_model_data.UlmModelData.characteristic_direct_s" title="Link to this definition"></a></dt>
+<dd><p>Return the read-only characteristic feedthrough in siemens.</p>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="VeraGridEngine.Simulations.EMT.ULM_Sim.ulm_model_data.UlmModelData.characteristic_groups">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">characteristic_groups</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">tuple</span><span class="p"><span class="pre">[</span></span><a class="reference internal" href="#VeraGridEngine.Simulations.EMT.ULM_Sim.ulm_model_data.UlmPoleResidueGroup" title="VeraGridEngine.Simulations.EMT.ULM_Sim.ulm_model_data.UlmPoleResidueGroup"><span class="pre">UlmPoleResidueGroup</span></a><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="p"><span class="pre">...</span></span><span class="p"><span class="pre">]</span></span></span><a class="headerlink" href="#VeraGridEngine.Simulations.EMT.ULM_Sim.ulm_model_data.UlmModelData.characteristic_groups" title="Link to this definition"></a></dt>
+<dd><p>Return the pole groups of the continuous characteristic admittance.</p>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="VeraGridEngine.Simulations.EMT.ULM_Sim.ulm_model_data.UlmModelData.phase_labels">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">phase_labels</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">tuple</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="p"><span class="pre">...</span></span><span class="p"><span class="pre">]</span></span></span><a class="headerlink" href="#VeraGridEngine.Simulations.EMT.ULM_Sim.ulm_model_data.UlmModelData.phase_labels" title="Link to this definition"></a></dt>
+<dd><p>Return the phase coordinates in the supplied order.</p>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="VeraGridEngine.Simulations.EMT.ULM_Sim.ulm_model_data.UlmModelData.propagation_groups">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">propagation_groups</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">tuple</span><span class="p"><span class="pre">[</span></span><a class="reference internal" href="#VeraGridEngine.Simulations.EMT.ULM_Sim.ulm_model_data.UlmPoleResidueGroup" title="VeraGridEngine.Simulations.EMT.ULM_Sim.ulm_model_data.UlmPoleResidueGroup"><span class="pre">UlmPoleResidueGroup</span></a><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="p"><span class="pre">...</span></span><span class="p"><span class="pre">]</span></span></span><a class="headerlink" href="#VeraGridEngine.Simulations.EMT.ULM_Sim.ulm_model_data.UlmModelData.propagation_groups" title="Link to this definition"></a></dt>
+<dd><p>Return the pole and delay groups of the continuous propagation fit.</p>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="VeraGridEngine.Simulations.EMT.ULM_Sim.ulm_model_data.UlmPoleResidueGroup">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">VeraGridEngine.Simulations.EMT.ULM_Sim.ulm_model_data.</span></span><span class="sig-name descname"><span class="pre">UlmPoleResidueGroup</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">poles_s</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">ndarray</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">residues</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">ndarray</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">delay_s</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../../_modules/VeraGridEngine/Simulations/EMT/ULM_Sim/ulm_model_data.html#UlmPoleResidueGroup"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#VeraGridEngine.Simulations.EMT.ULM_Sim.ulm_model_data.UlmPoleResidueGroup" title="Link to this definition"></a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">object</span></code></p>
+<p>One group of matrix residues sharing a transport delay.</p>
+<dl class="py property">
+<dt class="sig sig-object py" id="VeraGridEngine.Simulations.EMT.ULM_Sim.ulm_model_data.UlmPoleResidueGroup.delay_s">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">delay_s</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">float</span></span><a class="headerlink" href="#VeraGridEngine.Simulations.EMT.ULM_Sim.ulm_model_data.UlmPoleResidueGroup.delay_s" title="Link to this definition"></a></dt>
+<dd><p>Return the common delay in seconds.</p>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="VeraGridEngine.Simulations.EMT.ULM_Sim.ulm_model_data.UlmPoleResidueGroup.poles_s">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">poles_s</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">ndarray</span></span><a class="headerlink" href="#VeraGridEngine.Simulations.EMT.ULM_Sim.ulm_model_data.UlmPoleResidueGroup.poles_s" title="Link to this definition"></a></dt>
+<dd><p>Return a read-only pole vector in residue order.</p>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="VeraGridEngine.Simulations.EMT.ULM_Sim.ulm_model_data.UlmPoleResidueGroup.residues">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">residues</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">ndarray</span></span><a class="headerlink" href="#VeraGridEngine.Simulations.EMT.ULM_Sim.ulm_model_data.UlmPoleResidueGroup.residues" title="Link to this definition"></a></dt>
+<dd><p>Return the read-only array of square phase residue matrices.</p>
+</dd></dl>
+
+</dd></dl>
+
+</section>
+<section id="module-VeraGridEngine.Simulations.EMT.ULM_Sim.ulm_runtime">
+<span id="veragridengine-simulations-emt-ulm-sim-ulm-runtime-module"></span><h2>VeraGridEngine.Simulations.EMT.ULM_Sim.ulm_runtime module<a class="headerlink" href="#module-VeraGridEngine.Simulations.EMT.ULM_Sim.ulm_runtime" title="Link to this heading"></a></h2>
+<p>Reciprocal phase-domain ULM Norton equivalent with accepted-step state.</p>
+<dl class="py class">
+<dt class="sig sig-object py" id="VeraGridEngine.Simulations.EMT.ULM_Sim.ulm_runtime.UlmHistoryRuntime">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">VeraGridEngine.Simulations.EMT.ULM_Sim.ulm_runtime.</span></span><span class="sig-name descname"><span class="pre">UlmHistoryRuntime</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">model</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="#VeraGridEngine.Simulations.EMT.ULM_Sim.ulm_model_data.UlmModelData" title="VeraGridEngine.Simulations.EMT.ULM_Sim.ulm_model_data.UlmModelData"><span class="pre">UlmModelData</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">time_step_s</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../../_modules/VeraGridEngine/Simulations/EMT/ULM_Sim/ulm_runtime.html#UlmHistoryRuntime"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#VeraGridEngine.Simulations.EMT.ULM_Sim.ulm_runtime.UlmHistoryRuntime" title="Link to this definition"></a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">object</span></code></p>
+<p>Norton companion for one line, with inward currents at both terminals.</p>
+<p>Terminal vectors contain all from-end phases followed by all to-end phases.
+The simulation owns this state; the input model remains continuous and fixed.</p>
+<dl class="py method">
+<dt class="sig sig-object py" id="VeraGridEngine.Simulations.EMT.ULM_Sim.ulm_runtime.UlmHistoryRuntime.accept">
+<span class="sig-name descname"><span class="pre">accept</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">voltage</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">ndarray</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">None</span></span></span><a class="reference internal" href="../../../_modules/VeraGridEngine/Simulations/EMT/ULM_Sim/ulm_runtime.html#UlmHistoryRuntime.accept"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#VeraGridEngine.Simulations.EMT.ULM_Sim.ulm_runtime.UlmHistoryRuntime.accept" title="Link to this definition"></a></dt>
+<dd><p>Update private histories using the accepted terminal voltages.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>voltage</strong> – Real terminal voltage vector in from/to phase order.</p>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>None.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="VeraGridEngine.Simulations.EMT.ULM_Sim.ulm_runtime.UlmHistoryRuntime.history_current">
+<span class="sig-name descname"><span class="pre">history_current</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">ndarray</span></span></span><a class="reference internal" href="../../../_modules/VeraGridEngine/Simulations/EMT/ULM_Sim/ulm_runtime.html#UlmHistoryRuntime.history_current"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#VeraGridEngine.Simulations.EMT.ULM_Sim.ulm_runtime.UlmHistoryRuntime.history_current" title="Link to this definition"></a></dt>
+<dd><p>Return the inward Norton history currents at the next trial boundary.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="VeraGridEngine.Simulations.EMT.ULM_Sim.ulm_runtime.UlmHistoryRuntime.initialize_periodic">
+<span class="sig-name descname"><span class="pre">initialize_periodic</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">phasor</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">ndarray</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">omega_rad_s</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">ndarray</span></span></span><a class="reference internal" href="../../../_modules/VeraGridEngine/Simulations/EMT/ULM_Sim/ulm_runtime.html#UlmHistoryRuntime.initialize_periodic"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#VeraGridEngine.Simulations.EMT.ULM_Sim.ulm_runtime.UlmHistoryRuntime.initialize_periodic" title="Link to this definition"></a></dt>
+<dd><p>Replace the accepted state with the discrete steady-state orbit at t=0.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>phasor</strong> – Terminal voltage amplitude in from/to phase order.</p></li>
+<li><p><strong>omega_rad_s</strong> – Fundamental angular frequency in radians per second.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>Inward Norton history currents at t=0 in amperes, not the next trial.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="VeraGridEngine.Simulations.EMT.ULM_Sim.ulm_runtime.UlmHistoryRuntime.instantaneous_admittance">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">instantaneous_admittance</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">ndarray</span></span><a class="headerlink" href="#VeraGridEngine.Simulations.EMT.ULM_Sim.ulm_runtime.UlmHistoryRuntime.instantaneous_admittance" title="Link to this definition"></a></dt>
+<dd><p>Return the read-only, real terminal Norton stamp in siemens.</p>
+</dd></dl>
+
+</dd></dl>
+
+</section>
+<section id="module-VeraGridEngine.Simulations.EMT.ULM_Sim">
+<span id="module-contents"></span><h2>Module contents<a class="headerlink" href="#module-VeraGridEngine.Simulations.EMT.ULM_Sim" title="Link to this heading"></a></h2>
+<p>Phase-domain ULM calculation models and EMT history.</p>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2025, Santiago Peñate Vera et. al..</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

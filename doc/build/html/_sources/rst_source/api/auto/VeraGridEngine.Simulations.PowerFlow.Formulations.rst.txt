@@ -4,14 +4,6 @@ VeraGridEngine.Simulations.PowerFlow.Formulations package
 Submodules
 ----------
 
-VeraGridEngine.Simulations.PowerFlow.Formulations.pf\_advanced\_formulation module
-----------------------------------------------------------------------------------
-
-.. automodule:: VeraGridEngine.Simulations.PowerFlow.Formulations.pf_advanced_formulation
-   :members:
-   :show-inheritance:
-   :undoc-members:
-
 VeraGridEngine.Simulations.PowerFlow.Formulations.pf\_basic\_formulation module
 -------------------------------------------------------------------------------
 
@@ -40,14 +32,6 @@ VeraGridEngine.Simulations.PowerFlow.Formulations.pf\_full\_acdc\_with\_negative
 --------------------------------------------------------------------------------------------------
 
 .. automodule:: VeraGridEngine.Simulations.PowerFlow.Formulations.pf_full_acdc_with_negative_poles_sc
-   :members:
-   :show-inheritance:
-   :undoc-members:
-
-VeraGridEngine.Simulations.PowerFlow.Formulations.pf\_generalized\_formulation module
--------------------------------------------------------------------------------------
-
-.. automodule:: VeraGridEngine.Simulations.PowerFlow.Formulations.pf_generalized_formulation
    :members:
    :show-inheritance:
    :undoc-members:

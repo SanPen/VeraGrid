@@ -24,6 +24,8 @@ from VeraGridEngine.Utils.NumericalMethods.external_sparse_solver_interface impo
 from VeraGridEngine.Utils.Sparse.sparse_solve import resolve_sparse_lu_provider
 from VeraGridEngine.Simulations.dynamic_parameter_results import collect_declared_dynamic_parameter_values
 from VeraGridEngine.enumerations import DynamicSimulationMode, EngineType, SimulationTypes, DynamicIntegrationMethod
+from VeraGridEngine.Compilers.Gslv.activation import GSLV_AVAILABLE, GSLV_UNAVAILABLE_REASON
+from VeraGridEngine.Compilers.Gslv.Simulations.rms import gslv_rms
 from VeraGridEngine.Simulations.PowerFlow.power_flow_driver import PowerFlowResults
 from VeraGridEngine.basic_structures import Vec, StrVec
 from VeraGridEngine.enumerations import PlotSimulationType, RmsProblemTypes, ImplicitDiscretization
@@ -191,6 +193,24 @@ class RmsSimulationDriver(SimulationDriverTemplate):
             self.report_text("Cancelled!")
             return
 
+        if self.engine == EngineType.GSLV and not GSLV_AVAILABLE:
+            self.engine = EngineType.VeraGrid
+            self.logger.add_warning(f'GSLV unavailable: {GSLV_UNAVAILABLE_REASON}; falling back to VeraGrid')
+
+        if self.engine == EngineType.GSLV:
+            self.tic()
+            self.results = gslv_rms(
+                circuit=self.grid,
+                options=self.options,
+                pf_results=self.pf_results,
+                t_idx=self.t_idx,
+                scn_idx=self.scn_idx,
+                logger=self.logger,
+            )
+            self.toc()
+            self.progress_signal.emit(100)
+            return
+
         problem = build_rms_problem(
             grid=self.grid,
             options=self.options,
@@ -204,6 +224,24 @@ class RmsSimulationDriver(SimulationDriverTemplate):
 
         if self.is_cancel():
             self.report_text("Cancelled!")
+            return
+
+        if self.engine == EngineType.GSLV and not GSLV_AVAILABLE:
+            self.engine = EngineType.VeraGrid
+            self.logger.add_warning(f'GSLV unavailable: {GSLV_UNAVAILABLE_REASON}; falling back to VeraGrid')
+
+        if self.engine == EngineType.GSLV:
+            self.tic()
+            self.results = gslv_rms(
+                circuit=self.grid,
+                options=self.options,
+                pf_results=self.pf_results,
+                t_idx=self.t_idx,
+                scn_idx=self.scn_idx,
+                logger=self.logger,
+            )
+            self.toc()
+            self.progress_signal.emit(100)
             return
 
         # The results container keeps the full declared event-group layout so

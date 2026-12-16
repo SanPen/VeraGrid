@@ -415,9 +415,9 @@ Changes made directly to the underlying circuit are immediately applied to the i
 
 The Settings tab contains the general grid configuration and the options associated with each simulation type.
 
-### Base settings
+### General settings
 
-![](figures/Setting_GUI.png)
+![General settings](figures/settings/vg-setting-general.png)
 
 The base settings are:
 - Grid name: Name used to identify the grid model.
@@ -430,7 +430,7 @@ The base settings are:
 
 Connect a coding agent to the open VeraGrid window through a local bridge. The agent can inspect and modify the circuit, run studies, and work with results using Python.
 
-![AI connection page in the VeraGrid settings](figures/ai_connection_settings.png)
+![AI connection page in the VeraGrid settings](figures/settings/vg-setting-ai-connection.png)
 
 1. Open **Settings → AI connection**. Select the play button (**Enable AI agent connection**).
 2. Read the access prompt and confirm to enable the connection.

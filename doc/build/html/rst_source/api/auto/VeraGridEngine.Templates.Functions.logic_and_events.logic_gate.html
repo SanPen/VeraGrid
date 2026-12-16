@@ -1,0 +1,727 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../../../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VeraGridEngine.Templates.Functions.logic_and_events.logic_gate package &mdash; VeraGrid 7.0.3 documentation</title>
+      <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/graphviz.css?v=4ae1632d" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/style.css?v=551622eb" />
+
+  
+      <script src="../../../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../../../_static/documentation_options.js?v=d81d3405"></script>
+      <script src="../../../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../../../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../../../genindex.html" />
+    <link rel="search" title="Search" href="../../../search.html" />
+    <link rel="next" title="VeraGridEngine.Templates.Functions.logic_and_events.selector_switch package" href="VeraGridEngine.Templates.Functions.logic_and_events.selector_switch.html" />
+    <link rel="prev" title="VeraGridEngine.Templates.Functions.logic_and_events.latches_and_flip_flops package" href="VeraGridEngine.Templates.Functions.logic_and_events.latches_and_flip_flops.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../../../index.html" class="icon icon-home">
+            VeraGrid
+              <img src="../../../_static/veragrid-logo.svg" class="logo" alt="Logo"/>
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../../../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/installation.html">💽 Installation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/user_interface.html">📊 User interface</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/veragrid_scripting_guide.html">📑 VeraGrid scripting guide</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/grid_analysis.html">🔎 Grid analysis</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/structure.html">🌁 Structure of VeraGrid</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/modelling.html">📐 Grid Modelling</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/device_relationships.html">🌟 Device Relationship Graph</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/model_debugging.html">🪲 Model debugging</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/file_operations.html">💾 File loading and saving</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/topology.html">🌵 Topology</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/clustering.html">🎳 Clustering</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/grid_reduction.html">👾 Grid Reduction</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/procedural_grid.html">🕸️ Procedural Grid Expansion</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/power_flow.html">🔥 Power flow</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/harmonics.html">🌊 Three-phase harmonics</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/linear_analysis.html">📏 Linear analysis</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/optimal_power_flow.html">🏁 Optimal power flow</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/sddp.html">💧🔋 Stochastic Dual Dynamic Programming (SDDP)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/short_circuit.html">⚡ Short-Circuit</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/protection_coordination.html">🛡️ Protection Coordination</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/protection_sequence.html">⚡ Protection Operation Sequences</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/stochastic_power_flow.html">🎲 Stochastic power flow</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/continuation_power_flow.html">➿ Continuation power flow</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/sigma_analysis.html">🌘 Sigma analysis</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/solar_wizard.html">☀️ Solar power wizard</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/contingency_analysis.html">💥 Contingency analysis</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/investment_optimization.html">🏦 Investment optimization</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/cascading.html">🎢 Cascading</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/net_transfer_capacity.html">🚢 Net transfer capacity optimization</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/nodal_hosting_capacity.html">🏭 Nodal hosting capacity</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/reliability.html">🚧 Reliability</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/state_estimation.html">🌀 State estimation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/dynamic_simulations.html">🧲 Dynamic simulations</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/fmu.html">🔌 Functional Mock-up Units (FMUs)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/development.html">💻 Development</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/plugins.html">🧩 Plugins</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/license.html">📜 License</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/data_models.html">Data Models</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="modules.html">VeraGridEngine</a><ul class="current">
+<li class="toctree-l2 current"><a class="reference internal" href="VeraGridEngine.html">VeraGridEngine package</a><ul class="current">
+<li class="toctree-l3 current"><a class="reference internal" href="VeraGridEngine.html#subpackages">Subpackages</a><ul class="current">
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.Compilers.html">VeraGridEngine.Compilers package</a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.DataStructures.html">VeraGridEngine.DataStructures package</a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.Devices.html">VeraGridEngine.Devices package</a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.html">VeraGridEngine.IO package</a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.Simulations.html">VeraGridEngine.Simulations package</a></li>
+<li class="toctree-l4 current"><a class="reference internal" href="VeraGridEngine.Templates.html">VeraGridEngine.Templates package</a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.Topology.html">VeraGridEngine.Topology package</a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.Utils.html">VeraGridEngine.Utils package</a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.data.html">VeraGridEngine.data package</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="VeraGridEngine.html#submodules">Submodules</a></li>
+<li class="toctree-l3"><a class="reference internal" href="VeraGridEngine.html#module-VeraGridEngine.api">VeraGridEngine.api module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="VeraGridEngine.html#module-VeraGridEngine.basic_structures">VeraGridEngine.basic_structures module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="VeraGridEngine.html#module-VeraGridEngine.data_logger">VeraGridEngine.data_logger module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="VeraGridEngine.html#module-VeraGridEngine.enumerations">VeraGridEngine.enumerations module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="VeraGridEngine.html#module-VeraGridEngine">Module contents</a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../../index.html">VeraGrid</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../../../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="modules.html">VeraGridEngine</a></li>
+          <li class="breadcrumb-item"><a href="VeraGridEngine.html">VeraGridEngine package</a></li>
+          <li class="breadcrumb-item"><a href="VeraGridEngine.Templates.html">VeraGridEngine.Templates package</a></li>
+          <li class="breadcrumb-item"><a href="VeraGridEngine.Templates.Functions.html">VeraGridEngine.Templates.Functions package</a></li>
+          <li class="breadcrumb-item"><a href="VeraGridEngine.Templates.Functions.logic_and_events.html">VeraGridEngine.Templates.Functions.logic_and_events package</a></li>
+      <li class="breadcrumb-item active">VeraGridEngine.Templates.Functions.logic_and_events.logic_gate package</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="../../../_sources/rst_source/api/auto/VeraGridEngine.Templates.Functions.logic_and_events.logic_gate.rst.txt" rel="nofollow"> View page source</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="veragridengine-templates-functions-logic-and-events-logic-gate-package">
+<h1>VeraGridEngine.Templates.Functions.logic_and_events.logic_gate package<a class="headerlink" href="#veragridengine-templates-functions-logic-and-events-logic-gate-package" title="Link to this heading"></a></h1>
+<section id="submodules">
+<h2>Submodules<a class="headerlink" href="#submodules" title="Link to this heading"></a></h2>
+</section>
+<section id="module-VeraGridEngine.Templates.Functions.logic_and_events.logic_gate.typ_334__and2">
+<span id="veragridengine-templates-functions-logic-and-events-logic-gate-typ-334-and2-module"></span><h2>VeraGridEngine.Templates.Functions.logic_and_events.logic_gate.typ_334__and2 module<a class="headerlink" href="#module-VeraGridEngine.Templates.Functions.logic_and_events.logic_gate.typ_334__and2" title="Link to this heading"></a></h2>
+<p>Standalone EMT template for the basic catalog block ‘AND2’.</p>
+<p>This module is generated from the shipped VeraGrid catalog artifacts and keeps the
+symbolic surface explicit so both humans and tools can inspect it directly.</p>
+<dl class="py function">
+<dt class="sig sig-object py" id="VeraGridEngine.Templates.Functions.logic_and_events.logic_gate.typ_334__and2.build_typ_334__and2_default_template_name">
+<span class="sig-prename descclassname"><span class="pre">VeraGridEngine.Templates.Functions.logic_and_events.logic_gate.typ_334__and2.</span></span><span class="sig-name descname"><span class="pre">build_typ_334__and2_default_template_name</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">str</span></span></span><a class="reference internal" href="../../../_modules/VeraGridEngine/Templates/Functions/logic_and_events/logic_gate/typ_334__and2.html#build_typ_334__and2_default_template_name"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#VeraGridEngine.Templates.Functions.logic_and_events.logic_gate.typ_334__and2.build_typ_334__and2_default_template_name" title="Link to this definition"></a></dt>
+<dd><p>Return the canonical runtime name for this standalone template.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Default template name.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="VeraGridEngine.Templates.Functions.logic_and_events.logic_gate.typ_334__and2.build_typ_334__and2_template">
+<span class="sig-prename descclassname"><span class="pre">VeraGridEngine.Templates.Functions.logic_and_events.logic_gate.typ_334__and2.</span></span><span class="sig-name descname"><span class="pre">build_typ_334__and2_template</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">vf</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="VeraGridEngine.Devices.Dynamic.html#VeraGridEngine.Devices.Dynamic.var_factory.VarFactory" title="VeraGridEngine.Devices.Dynamic.var_factory.VarFactory"><span class="pre">VarFactory</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">name</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="VeraGridEngine.Devices.Dynamic.html#VeraGridEngine.Devices.Dynamic.emt_template.EmtModelTemplate" title="VeraGridEngine.Devices.Dynamic.emt_template.EmtModelTemplate"><span class="pre">EmtModelTemplate</span></a></span></span><a class="reference internal" href="../../../_modules/VeraGridEngine/Templates/Functions/logic_and_events/logic_gate/typ_334__and2.html#build_typ_334__and2_template"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#VeraGridEngine.Templates.Functions.logic_and_events.logic_gate.typ_334__and2.build_typ_334__and2_template" title="Link to this definition"></a></dt>
+<dd><p>Materialize the standalone EMT template.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>vf</strong> – Variable factory used to allocate the symbolic surface.</p></li>
+<li><p><strong>name</strong> – Optional explicit runtime template name.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>Materialized EMT template.</p>
+</dd>
+</dl>
+</dd></dl>
+
+</section>
+<section id="module-VeraGridEngine.Templates.Functions.logic_and_events.logic_gate.typ_335__and3">
+<span id="veragridengine-templates-functions-logic-and-events-logic-gate-typ-335-and3-module"></span><h2>VeraGridEngine.Templates.Functions.logic_and_events.logic_gate.typ_335__and3 module<a class="headerlink" href="#module-VeraGridEngine.Templates.Functions.logic_and_events.logic_gate.typ_335__and3" title="Link to this heading"></a></h2>
+<p>Standalone EMT template for the basic catalog block ‘AND3’.</p>
+<p>This module is generated from the shipped VeraGrid catalog artifacts and keeps the
+symbolic surface explicit so both humans and tools can inspect it directly.</p>
+<dl class="py function">
+<dt class="sig sig-object py" id="VeraGridEngine.Templates.Functions.logic_and_events.logic_gate.typ_335__and3.build_typ_335__and3_default_template_name">
+<span class="sig-prename descclassname"><span class="pre">VeraGridEngine.Templates.Functions.logic_and_events.logic_gate.typ_335__and3.</span></span><span class="sig-name descname"><span class="pre">build_typ_335__and3_default_template_name</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">str</span></span></span><a class="reference internal" href="../../../_modules/VeraGridEngine/Templates/Functions/logic_and_events/logic_gate/typ_335__and3.html#build_typ_335__and3_default_template_name"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#VeraGridEngine.Templates.Functions.logic_and_events.logic_gate.typ_335__and3.build_typ_335__and3_default_template_name" title="Link to this definition"></a></dt>
+<dd><p>Return the canonical runtime name for this standalone template.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Default template name.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="VeraGridEngine.Templates.Functions.logic_and_events.logic_gate.typ_335__and3.build_typ_335__and3_template">
+<span class="sig-prename descclassname"><span class="pre">VeraGridEngine.Templates.Functions.logic_and_events.logic_gate.typ_335__and3.</span></span><span class="sig-name descname"><span class="pre">build_typ_335__and3_template</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">vf</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="VeraGridEngine.Devices.Dynamic.html#VeraGridEngine.Devices.Dynamic.var_factory.VarFactory" title="VeraGridEngine.Devices.Dynamic.var_factory.VarFactory"><span class="pre">VarFactory</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">name</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="VeraGridEngine.Devices.Dynamic.html#VeraGridEngine.Devices.Dynamic.emt_template.EmtModelTemplate" title="VeraGridEngine.Devices.Dynamic.emt_template.EmtModelTemplate"><span class="pre">EmtModelTemplate</span></a></span></span><a class="reference internal" href="../../../_modules/VeraGridEngine/Templates/Functions/logic_and_events/logic_gate/typ_335__and3.html#build_typ_335__and3_template"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#VeraGridEngine.Templates.Functions.logic_and_events.logic_gate.typ_335__and3.build_typ_335__and3_template" title="Link to this definition"></a></dt>
+<dd><p>Materialize the standalone EMT template.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>vf</strong> – Variable factory used to allocate the symbolic surface.</p></li>
+<li><p><strong>name</strong> – Optional explicit runtime template name.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>Materialized EMT template.</p>
+</dd>
+</dl>
+</dd></dl>
+
+</section>
+<section id="module-VeraGridEngine.Templates.Functions.logic_and_events.logic_gate.typ_336__and4">
+<span id="veragridengine-templates-functions-logic-and-events-logic-gate-typ-336-and4-module"></span><h2>VeraGridEngine.Templates.Functions.logic_and_events.logic_gate.typ_336__and4 module<a class="headerlink" href="#module-VeraGridEngine.Templates.Functions.logic_and_events.logic_gate.typ_336__and4" title="Link to this heading"></a></h2>
+<p>Standalone EMT template for the basic catalog block ‘AND4’.</p>
+<p>This module is generated from the shipped VeraGrid catalog artifacts and keeps the
+symbolic surface explicit so both humans and tools can inspect it directly.</p>
+<dl class="py function">
+<dt class="sig sig-object py" id="VeraGridEngine.Templates.Functions.logic_and_events.logic_gate.typ_336__and4.build_typ_336__and4_default_template_name">
+<span class="sig-prename descclassname"><span class="pre">VeraGridEngine.Templates.Functions.logic_and_events.logic_gate.typ_336__and4.</span></span><span class="sig-name descname"><span class="pre">build_typ_336__and4_default_template_name</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">str</span></span></span><a class="reference internal" href="../../../_modules/VeraGridEngine/Templates/Functions/logic_and_events/logic_gate/typ_336__and4.html#build_typ_336__and4_default_template_name"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#VeraGridEngine.Templates.Functions.logic_and_events.logic_gate.typ_336__and4.build_typ_336__and4_default_template_name" title="Link to this definition"></a></dt>
+<dd><p>Return the canonical runtime name for this standalone template.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Default template name.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="VeraGridEngine.Templates.Functions.logic_and_events.logic_gate.typ_336__and4.build_typ_336__and4_template">
+<span class="sig-prename descclassname"><span class="pre">VeraGridEngine.Templates.Functions.logic_and_events.logic_gate.typ_336__and4.</span></span><span class="sig-name descname"><span class="pre">build_typ_336__and4_template</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">vf</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="VeraGridEngine.Devices.Dynamic.html#VeraGridEngine.Devices.Dynamic.var_factory.VarFactory" title="VeraGridEngine.Devices.Dynamic.var_factory.VarFactory"><span class="pre">VarFactory</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">name</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="VeraGridEngine.Devices.Dynamic.html#VeraGridEngine.Devices.Dynamic.emt_template.EmtModelTemplate" title="VeraGridEngine.Devices.Dynamic.emt_template.EmtModelTemplate"><span class="pre">EmtModelTemplate</span></a></span></span><a class="reference internal" href="../../../_modules/VeraGridEngine/Templates/Functions/logic_and_events/logic_gate/typ_336__and4.html#build_typ_336__and4_template"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#VeraGridEngine.Templates.Functions.logic_and_events.logic_gate.typ_336__and4.build_typ_336__and4_template" title="Link to this definition"></a></dt>
+<dd><p>Materialize the standalone EMT template.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>vf</strong> – Variable factory used to allocate the symbolic surface.</p></li>
+<li><p><strong>name</strong> – Optional explicit runtime template name.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>Materialized EMT template.</p>
+</dd>
+</dl>
+</dd></dl>
+
+</section>
+<section id="module-VeraGridEngine.Templates.Functions.logic_and_events.logic_gate.typ_337__eor">
+<span id="veragridengine-templates-functions-logic-and-events-logic-gate-typ-337-eor-module"></span><h2>VeraGridEngine.Templates.Functions.logic_and_events.logic_gate.typ_337__eor module<a class="headerlink" href="#module-VeraGridEngine.Templates.Functions.logic_and_events.logic_gate.typ_337__eor" title="Link to this heading"></a></h2>
+<p>Standalone EMT template for the basic catalog block ‘EOR’.</p>
+<p>This module is generated from the shipped VeraGrid catalog artifacts and keeps the
+symbolic surface explicit so both humans and tools can inspect it directly.</p>
+<dl class="py function">
+<dt class="sig sig-object py" id="VeraGridEngine.Templates.Functions.logic_and_events.logic_gate.typ_337__eor.build_typ_337__eor_default_template_name">
+<span class="sig-prename descclassname"><span class="pre">VeraGridEngine.Templates.Functions.logic_and_events.logic_gate.typ_337__eor.</span></span><span class="sig-name descname"><span class="pre">build_typ_337__eor_default_template_name</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">str</span></span></span><a class="reference internal" href="../../../_modules/VeraGridEngine/Templates/Functions/logic_and_events/logic_gate/typ_337__eor.html#build_typ_337__eor_default_template_name"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#VeraGridEngine.Templates.Functions.logic_and_events.logic_gate.typ_337__eor.build_typ_337__eor_default_template_name" title="Link to this definition"></a></dt>
+<dd><p>Return the canonical runtime name for this standalone template.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Default template name.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="VeraGridEngine.Templates.Functions.logic_and_events.logic_gate.typ_337__eor.build_typ_337__eor_template">
+<span class="sig-prename descclassname"><span class="pre">VeraGridEngine.Templates.Functions.logic_and_events.logic_gate.typ_337__eor.</span></span><span class="sig-name descname"><span class="pre">build_typ_337__eor_template</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">vf</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="VeraGridEngine.Devices.Dynamic.html#VeraGridEngine.Devices.Dynamic.var_factory.VarFactory" title="VeraGridEngine.Devices.Dynamic.var_factory.VarFactory"><span class="pre">VarFactory</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">name</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="VeraGridEngine.Devices.Dynamic.html#VeraGridEngine.Devices.Dynamic.emt_template.EmtModelTemplate" title="VeraGridEngine.Devices.Dynamic.emt_template.EmtModelTemplate"><span class="pre">EmtModelTemplate</span></a></span></span><a class="reference internal" href="../../../_modules/VeraGridEngine/Templates/Functions/logic_and_events/logic_gate/typ_337__eor.html#build_typ_337__eor_template"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#VeraGridEngine.Templates.Functions.logic_and_events.logic_gate.typ_337__eor.build_typ_337__eor_template" title="Link to this definition"></a></dt>
+<dd><p>Materialize the standalone EMT template.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>vf</strong> – Variable factory used to allocate the symbolic surface.</p></li>
+<li><p><strong>name</strong> – Optional explicit runtime template name.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>Materialized EMT template.</p>
+</dd>
+</dl>
+</dd></dl>
+
+</section>
+<section id="module-VeraGridEngine.Templates.Functions.logic_and_events.logic_gate.typ_339__nor">
+<span id="veragridengine-templates-functions-logic-and-events-logic-gate-typ-339-nor-module"></span><h2>VeraGridEngine.Templates.Functions.logic_and_events.logic_gate.typ_339__nor module<a class="headerlink" href="#module-VeraGridEngine.Templates.Functions.logic_and_events.logic_gate.typ_339__nor" title="Link to this heading"></a></h2>
+<p>Standalone EMT template for the basic catalog block ‘NOR’.</p>
+<p>This module is generated from the shipped VeraGrid catalog artifacts and keeps the
+symbolic surface explicit so both humans and tools can inspect it directly.</p>
+<dl class="py function">
+<dt class="sig sig-object py" id="VeraGridEngine.Templates.Functions.logic_and_events.logic_gate.typ_339__nor.build_typ_339__nor_default_template_name">
+<span class="sig-prename descclassname"><span class="pre">VeraGridEngine.Templates.Functions.logic_and_events.logic_gate.typ_339__nor.</span></span><span class="sig-name descname"><span class="pre">build_typ_339__nor_default_template_name</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">str</span></span></span><a class="reference internal" href="../../../_modules/VeraGridEngine/Templates/Functions/logic_and_events/logic_gate/typ_339__nor.html#build_typ_339__nor_default_template_name"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#VeraGridEngine.Templates.Functions.logic_and_events.logic_gate.typ_339__nor.build_typ_339__nor_default_template_name" title="Link to this definition"></a></dt>
+<dd><p>Return the canonical runtime name for this standalone template.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Default template name.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="VeraGridEngine.Templates.Functions.logic_and_events.logic_gate.typ_339__nor.build_typ_339__nor_template">
+<span class="sig-prename descclassname"><span class="pre">VeraGridEngine.Templates.Functions.logic_and_events.logic_gate.typ_339__nor.</span></span><span class="sig-name descname"><span class="pre">build_typ_339__nor_template</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">vf</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="VeraGridEngine.Devices.Dynamic.html#VeraGridEngine.Devices.Dynamic.var_factory.VarFactory" title="VeraGridEngine.Devices.Dynamic.var_factory.VarFactory"><span class="pre">VarFactory</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">name</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="VeraGridEngine.Devices.Dynamic.html#VeraGridEngine.Devices.Dynamic.emt_template.EmtModelTemplate" title="VeraGridEngine.Devices.Dynamic.emt_template.EmtModelTemplate"><span class="pre">EmtModelTemplate</span></a></span></span><a class="reference internal" href="../../../_modules/VeraGridEngine/Templates/Functions/logic_and_events/logic_gate/typ_339__nor.html#build_typ_339__nor_template"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#VeraGridEngine.Templates.Functions.logic_and_events.logic_gate.typ_339__nor.build_typ_339__nor_template" title="Link to this definition"></a></dt>
+<dd><p>Materialize the standalone EMT template.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>vf</strong> – Variable factory used to allocate the symbolic surface.</p></li>
+<li><p><strong>name</strong> – Optional explicit runtime template name.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>Materialized EMT template.</p>
+</dd>
+</dl>
+</dd></dl>
+
+</section>
+<section id="module-VeraGridEngine.Templates.Functions.logic_and_events.logic_gate.typ_340__not">
+<span id="veragridengine-templates-functions-logic-and-events-logic-gate-typ-340-not-module"></span><h2>VeraGridEngine.Templates.Functions.logic_and_events.logic_gate.typ_340__not module<a class="headerlink" href="#module-VeraGridEngine.Templates.Functions.logic_and_events.logic_gate.typ_340__not" title="Link to this heading"></a></h2>
+<p>Standalone EMT template for the basic catalog block ‘NOT’.</p>
+<p>This module is generated from the shipped VeraGrid catalog artifacts and keeps the
+symbolic surface explicit so both humans and tools can inspect it directly.</p>
+<dl class="py function">
+<dt class="sig sig-object py" id="VeraGridEngine.Templates.Functions.logic_and_events.logic_gate.typ_340__not.build_typ_340__not_default_template_name">
+<span class="sig-prename descclassname"><span class="pre">VeraGridEngine.Templates.Functions.logic_and_events.logic_gate.typ_340__not.</span></span><span class="sig-name descname"><span class="pre">build_typ_340__not_default_template_name</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">str</span></span></span><a class="reference internal" href="../../../_modules/VeraGridEngine/Templates/Functions/logic_and_events/logic_gate/typ_340__not.html#build_typ_340__not_default_template_name"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#VeraGridEngine.Templates.Functions.logic_and_events.logic_gate.typ_340__not.build_typ_340__not_default_template_name" title="Link to this definition"></a></dt>
+<dd><p>Return the canonical runtime name for this standalone template.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Default template name.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="VeraGridEngine.Templates.Functions.logic_and_events.logic_gate.typ_340__not.build_typ_340__not_template">
+<span class="sig-prename descclassname"><span class="pre">VeraGridEngine.Templates.Functions.logic_and_events.logic_gate.typ_340__not.</span></span><span class="sig-name descname"><span class="pre">build_typ_340__not_template</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">vf</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="VeraGridEngine.Devices.Dynamic.html#VeraGridEngine.Devices.Dynamic.var_factory.VarFactory" title="VeraGridEngine.Devices.Dynamic.var_factory.VarFactory"><span class="pre">VarFactory</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">name</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="VeraGridEngine.Devices.Dynamic.html#VeraGridEngine.Devices.Dynamic.emt_template.EmtModelTemplate" title="VeraGridEngine.Devices.Dynamic.emt_template.EmtModelTemplate"><span class="pre">EmtModelTemplate</span></a></span></span><a class="reference internal" href="../../../_modules/VeraGridEngine/Templates/Functions/logic_and_events/logic_gate/typ_340__not.html#build_typ_340__not_template"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#VeraGridEngine.Templates.Functions.logic_and_events.logic_gate.typ_340__not.build_typ_340__not_template" title="Link to this definition"></a></dt>
+<dd><p>Materialize the standalone EMT template.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>vf</strong> – Variable factory used to allocate the symbolic surface.</p></li>
+<li><p><strong>name</strong> – Optional explicit runtime template name.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>Materialized EMT template.</p>
+</dd>
+</dl>
+</dd></dl>
+
+</section>
+<section id="module-VeraGridEngine.Templates.Functions.logic_and_events.logic_gate.typ_341__or2">
+<span id="veragridengine-templates-functions-logic-and-events-logic-gate-typ-341-or2-module"></span><h2>VeraGridEngine.Templates.Functions.logic_and_events.logic_gate.typ_341__or2 module<a class="headerlink" href="#module-VeraGridEngine.Templates.Functions.logic_and_events.logic_gate.typ_341__or2" title="Link to this heading"></a></h2>
+<p>Standalone EMT template for the basic catalog block ‘OR2’.</p>
+<p>This module is generated from the shipped VeraGrid catalog artifacts and keeps the
+symbolic surface explicit so both humans and tools can inspect it directly.</p>
+<dl class="py function">
+<dt class="sig sig-object py" id="VeraGridEngine.Templates.Functions.logic_and_events.logic_gate.typ_341__or2.build_typ_341__or2_default_template_name">
+<span class="sig-prename descclassname"><span class="pre">VeraGridEngine.Templates.Functions.logic_and_events.logic_gate.typ_341__or2.</span></span><span class="sig-name descname"><span class="pre">build_typ_341__or2_default_template_name</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">str</span></span></span><a class="reference internal" href="../../../_modules/VeraGridEngine/Templates/Functions/logic_and_events/logic_gate/typ_341__or2.html#build_typ_341__or2_default_template_name"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#VeraGridEngine.Templates.Functions.logic_and_events.logic_gate.typ_341__or2.build_typ_341__or2_default_template_name" title="Link to this definition"></a></dt>
+<dd><p>Return the canonical runtime name for this standalone template.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Default template name.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="VeraGridEngine.Templates.Functions.logic_and_events.logic_gate.typ_341__or2.build_typ_341__or2_template">
+<span class="sig-prename descclassname"><span class="pre">VeraGridEngine.Templates.Functions.logic_and_events.logic_gate.typ_341__or2.</span></span><span class="sig-name descname"><span class="pre">build_typ_341__or2_template</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">vf</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="VeraGridEngine.Devices.Dynamic.html#VeraGridEngine.Devices.Dynamic.var_factory.VarFactory" title="VeraGridEngine.Devices.Dynamic.var_factory.VarFactory"><span class="pre">VarFactory</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">name</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="VeraGridEngine.Devices.Dynamic.html#VeraGridEngine.Devices.Dynamic.emt_template.EmtModelTemplate" title="VeraGridEngine.Devices.Dynamic.emt_template.EmtModelTemplate"><span class="pre">EmtModelTemplate</span></a></span></span><a class="reference internal" href="../../../_modules/VeraGridEngine/Templates/Functions/logic_and_events/logic_gate/typ_341__or2.html#build_typ_341__or2_template"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#VeraGridEngine.Templates.Functions.logic_and_events.logic_gate.typ_341__or2.build_typ_341__or2_template" title="Link to this definition"></a></dt>
+<dd><p>Materialize the standalone EMT template.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>vf</strong> – Variable factory used to allocate the symbolic surface.</p></li>
+<li><p><strong>name</strong> – Optional explicit runtime template name.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>Materialized EMT template.</p>
+</dd>
+</dl>
+</dd></dl>
+
+</section>
+<section id="module-VeraGridEngine.Templates.Functions.logic_and_events.logic_gate.typ_342__or3">
+<span id="veragridengine-templates-functions-logic-and-events-logic-gate-typ-342-or3-module"></span><h2>VeraGridEngine.Templates.Functions.logic_and_events.logic_gate.typ_342__or3 module<a class="headerlink" href="#module-VeraGridEngine.Templates.Functions.logic_and_events.logic_gate.typ_342__or3" title="Link to this heading"></a></h2>
+<p>Standalone EMT template for the basic catalog block ‘OR3’.</p>
+<p>This module is generated from the shipped VeraGrid catalog artifacts and keeps the
+symbolic surface explicit so both humans and tools can inspect it directly.</p>
+<dl class="py function">
+<dt class="sig sig-object py" id="VeraGridEngine.Templates.Functions.logic_and_events.logic_gate.typ_342__or3.build_typ_342__or3_default_template_name">
+<span class="sig-prename descclassname"><span class="pre">VeraGridEngine.Templates.Functions.logic_and_events.logic_gate.typ_342__or3.</span></span><span class="sig-name descname"><span class="pre">build_typ_342__or3_default_template_name</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">str</span></span></span><a class="reference internal" href="../../../_modules/VeraGridEngine/Templates/Functions/logic_and_events/logic_gate/typ_342__or3.html#build_typ_342__or3_default_template_name"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#VeraGridEngine.Templates.Functions.logic_and_events.logic_gate.typ_342__or3.build_typ_342__or3_default_template_name" title="Link to this definition"></a></dt>
+<dd><p>Return the canonical runtime name for this standalone template.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Default template name.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="VeraGridEngine.Templates.Functions.logic_and_events.logic_gate.typ_342__or3.build_typ_342__or3_template">
+<span class="sig-prename descclassname"><span class="pre">VeraGridEngine.Templates.Functions.logic_and_events.logic_gate.typ_342__or3.</span></span><span class="sig-name descname"><span class="pre">build_typ_342__or3_template</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">vf</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="VeraGridEngine.Devices.Dynamic.html#VeraGridEngine.Devices.Dynamic.var_factory.VarFactory" title="VeraGridEngine.Devices.Dynamic.var_factory.VarFactory"><span class="pre">VarFactory</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">name</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="VeraGridEngine.Devices.Dynamic.html#VeraGridEngine.Devices.Dynamic.emt_template.EmtModelTemplate" title="VeraGridEngine.Devices.Dynamic.emt_template.EmtModelTemplate"><span class="pre">EmtModelTemplate</span></a></span></span><a class="reference internal" href="../../../_modules/VeraGridEngine/Templates/Functions/logic_and_events/logic_gate/typ_342__or3.html#build_typ_342__or3_template"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#VeraGridEngine.Templates.Functions.logic_and_events.logic_gate.typ_342__or3.build_typ_342__or3_template" title="Link to this definition"></a></dt>
+<dd><p>Materialize the standalone EMT template.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>vf</strong> – Variable factory used to allocate the symbolic surface.</p></li>
+<li><p><strong>name</strong> – Optional explicit runtime template name.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>Materialized EMT template.</p>
+</dd>
+</dl>
+</dd></dl>
+
+</section>
+<section id="module-VeraGridEngine.Templates.Functions.logic_and_events.logic_gate.typ_343__or4">
+<span id="veragridengine-templates-functions-logic-and-events-logic-gate-typ-343-or4-module"></span><h2>VeraGridEngine.Templates.Functions.logic_and_events.logic_gate.typ_343__or4 module<a class="headerlink" href="#module-VeraGridEngine.Templates.Functions.logic_and_events.logic_gate.typ_343__or4" title="Link to this heading"></a></h2>
+<p>Standalone EMT template for the basic catalog block ‘OR4’.</p>
+<p>This module is generated from the shipped VeraGrid catalog artifacts and keeps the
+symbolic surface explicit so both humans and tools can inspect it directly.</p>
+<dl class="py function">
+<dt class="sig sig-object py" id="VeraGridEngine.Templates.Functions.logic_and_events.logic_gate.typ_343__or4.build_typ_343__or4_default_template_name">
+<span class="sig-prename descclassname"><span class="pre">VeraGridEngine.Templates.Functions.logic_and_events.logic_gate.typ_343__or4.</span></span><span class="sig-name descname"><span class="pre">build_typ_343__or4_default_template_name</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">str</span></span></span><a class="reference internal" href="../../../_modules/VeraGridEngine/Templates/Functions/logic_and_events/logic_gate/typ_343__or4.html#build_typ_343__or4_default_template_name"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#VeraGridEngine.Templates.Functions.logic_and_events.logic_gate.typ_343__or4.build_typ_343__or4_default_template_name" title="Link to this definition"></a></dt>
+<dd><p>Return the canonical runtime name for this standalone template.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Default template name.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="VeraGridEngine.Templates.Functions.logic_and_events.logic_gate.typ_343__or4.build_typ_343__or4_template">
+<span class="sig-prename descclassname"><span class="pre">VeraGridEngine.Templates.Functions.logic_and_events.logic_gate.typ_343__or4.</span></span><span class="sig-name descname"><span class="pre">build_typ_343__or4_template</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">vf</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="VeraGridEngine.Devices.Dynamic.html#VeraGridEngine.Devices.Dynamic.var_factory.VarFactory" title="VeraGridEngine.Devices.Dynamic.var_factory.VarFactory"><span class="pre">VarFactory</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">name</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="VeraGridEngine.Devices.Dynamic.html#VeraGridEngine.Devices.Dynamic.emt_template.EmtModelTemplate" title="VeraGridEngine.Devices.Dynamic.emt_template.EmtModelTemplate"><span class="pre">EmtModelTemplate</span></a></span></span><a class="reference internal" href="../../../_modules/VeraGridEngine/Templates/Functions/logic_and_events/logic_gate/typ_343__or4.html#build_typ_343__or4_template"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#VeraGridEngine.Templates.Functions.logic_and_events.logic_gate.typ_343__or4.build_typ_343__or4_template" title="Link to this definition"></a></dt>
+<dd><p>Materialize the standalone EMT template.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>vf</strong> – Variable factory used to allocate the symbolic surface.</p></li>
+<li><p><strong>name</strong> – Optional explicit runtime template name.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>Materialized EMT template.</p>
+</dd>
+</dl>
+</dd></dl>
+
+</section>
+<section id="module-VeraGridEngine.Templates.Functions.logic_and_events.logic_gate.typ_344__2_out_of_3_ip">
+<span id="veragridengine-templates-functions-logic-and-events-logic-gate-typ-344-2-out-of-3-ip-module"></span><h2>VeraGridEngine.Templates.Functions.logic_and_events.logic_gate.typ_344__2_out_of_3_ip module<a class="headerlink" href="#module-VeraGridEngine.Templates.Functions.logic_and_events.logic_gate.typ_344__2_out_of_3_ip" title="Link to this heading"></a></h2>
+<p>Standalone EMT template for the basic catalog block ‘2_out_of_3 _ip’.</p>
+<p>This module is generated from the shipped VeraGrid catalog artifacts and keeps the
+symbolic surface explicit so both humans and tools can inspect it directly.</p>
+<dl class="py function">
+<dt class="sig sig-object py" id="VeraGridEngine.Templates.Functions.logic_and_events.logic_gate.typ_344__2_out_of_3_ip.build_typ_344__2_out_of_3_ip_default_template_name">
+<span class="sig-prename descclassname"><span class="pre">VeraGridEngine.Templates.Functions.logic_and_events.logic_gate.typ_344__2_out_of_3_ip.</span></span><span class="sig-name descname"><span class="pre">build_typ_344__2_out_of_3_ip_default_template_name</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">str</span></span></span><a class="reference internal" href="../../../_modules/VeraGridEngine/Templates/Functions/logic_and_events/logic_gate/typ_344__2_out_of_3_ip.html#build_typ_344__2_out_of_3_ip_default_template_name"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#VeraGridEngine.Templates.Functions.logic_and_events.logic_gate.typ_344__2_out_of_3_ip.build_typ_344__2_out_of_3_ip_default_template_name" title="Link to this definition"></a></dt>
+<dd><p>Return the canonical runtime name for this standalone template.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Default template name.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="VeraGridEngine.Templates.Functions.logic_and_events.logic_gate.typ_344__2_out_of_3_ip.build_typ_344__2_out_of_3_ip_template">
+<span class="sig-prename descclassname"><span class="pre">VeraGridEngine.Templates.Functions.logic_and_events.logic_gate.typ_344__2_out_of_3_ip.</span></span><span class="sig-name descname"><span class="pre">build_typ_344__2_out_of_3_ip_template</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">vf</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="VeraGridEngine.Devices.Dynamic.html#VeraGridEngine.Devices.Dynamic.var_factory.VarFactory" title="VeraGridEngine.Devices.Dynamic.var_factory.VarFactory"><span class="pre">VarFactory</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">name</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="VeraGridEngine.Devices.Dynamic.html#VeraGridEngine.Devices.Dynamic.emt_template.EmtModelTemplate" title="VeraGridEngine.Devices.Dynamic.emt_template.EmtModelTemplate"><span class="pre">EmtModelTemplate</span></a></span></span><a class="reference internal" href="../../../_modules/VeraGridEngine/Templates/Functions/logic_and_events/logic_gate/typ_344__2_out_of_3_ip.html#build_typ_344__2_out_of_3_ip_template"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#VeraGridEngine.Templates.Functions.logic_and_events.logic_gate.typ_344__2_out_of_3_ip.build_typ_344__2_out_of_3_ip_template" title="Link to this definition"></a></dt>
+<dd><p>Materialize the standalone EMT template.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>vf</strong> – Variable factory used to allocate the symbolic surface.</p></li>
+<li><p><strong>name</strong> – Optional explicit runtime template name.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>Materialized EMT template.</p>
+</dd>
+</dl>
+</dd></dl>
+
+</section>
+<section id="module-VeraGridEngine.Templates.Functions.logic_and_events.logic_gate.typ_345__and2_ip">
+<span id="veragridengine-templates-functions-logic-and-events-logic-gate-typ-345-and2-ip-module"></span><h2>VeraGridEngine.Templates.Functions.logic_and_events.logic_gate.typ_345__and2_ip module<a class="headerlink" href="#module-VeraGridEngine.Templates.Functions.logic_and_events.logic_gate.typ_345__and2_ip" title="Link to this heading"></a></h2>
+<p>Standalone EMT template for the basic catalog block ‘AND2 _ip’.</p>
+<p>This module is generated from the shipped VeraGrid catalog artifacts and keeps the
+symbolic surface explicit so both humans and tools can inspect it directly.</p>
+<dl class="py function">
+<dt class="sig sig-object py" id="VeraGridEngine.Templates.Functions.logic_and_events.logic_gate.typ_345__and2_ip.build_typ_345__and2_ip_default_template_name">
+<span class="sig-prename descclassname"><span class="pre">VeraGridEngine.Templates.Functions.logic_and_events.logic_gate.typ_345__and2_ip.</span></span><span class="sig-name descname"><span class="pre">build_typ_345__and2_ip_default_template_name</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">str</span></span></span><a class="reference internal" href="../../../_modules/VeraGridEngine/Templates/Functions/logic_and_events/logic_gate/typ_345__and2_ip.html#build_typ_345__and2_ip_default_template_name"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#VeraGridEngine.Templates.Functions.logic_and_events.logic_gate.typ_345__and2_ip.build_typ_345__and2_ip_default_template_name" title="Link to this definition"></a></dt>
+<dd><p>Return the canonical runtime name for this standalone template.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Default template name.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="VeraGridEngine.Templates.Functions.logic_and_events.logic_gate.typ_345__and2_ip.build_typ_345__and2_ip_template">
+<span class="sig-prename descclassname"><span class="pre">VeraGridEngine.Templates.Functions.logic_and_events.logic_gate.typ_345__and2_ip.</span></span><span class="sig-name descname"><span class="pre">build_typ_345__and2_ip_template</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">vf</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="VeraGridEngine.Devices.Dynamic.html#VeraGridEngine.Devices.Dynamic.var_factory.VarFactory" title="VeraGridEngine.Devices.Dynamic.var_factory.VarFactory"><span class="pre">VarFactory</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">name</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="VeraGridEngine.Devices.Dynamic.html#VeraGridEngine.Devices.Dynamic.emt_template.EmtModelTemplate" title="VeraGridEngine.Devices.Dynamic.emt_template.EmtModelTemplate"><span class="pre">EmtModelTemplate</span></a></span></span><a class="reference internal" href="../../../_modules/VeraGridEngine/Templates/Functions/logic_and_events/logic_gate/typ_345__and2_ip.html#build_typ_345__and2_ip_template"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#VeraGridEngine.Templates.Functions.logic_and_events.logic_gate.typ_345__and2_ip.build_typ_345__and2_ip_template" title="Link to this definition"></a></dt>
+<dd><p>Materialize the standalone EMT template.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>vf</strong> – Variable factory used to allocate the symbolic surface.</p></li>
+<li><p><strong>name</strong> – Optional explicit runtime template name.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>Materialized EMT template.</p>
+</dd>
+</dl>
+</dd></dl>
+
+</section>
+<section id="module-VeraGridEngine.Templates.Functions.logic_and_events.logic_gate.typ_346__and3_ip">
+<span id="veragridengine-templates-functions-logic-and-events-logic-gate-typ-346-and3-ip-module"></span><h2>VeraGridEngine.Templates.Functions.logic_and_events.logic_gate.typ_346__and3_ip module<a class="headerlink" href="#module-VeraGridEngine.Templates.Functions.logic_and_events.logic_gate.typ_346__and3_ip" title="Link to this heading"></a></h2>
+<p>Standalone EMT template for the basic catalog block ‘AND3 _ip’.</p>
+<p>This module is generated from the shipped VeraGrid catalog artifacts and keeps the
+symbolic surface explicit so both humans and tools can inspect it directly.</p>
+<dl class="py function">
+<dt class="sig sig-object py" id="VeraGridEngine.Templates.Functions.logic_and_events.logic_gate.typ_346__and3_ip.build_typ_346__and3_ip_default_template_name">
+<span class="sig-prename descclassname"><span class="pre">VeraGridEngine.Templates.Functions.logic_and_events.logic_gate.typ_346__and3_ip.</span></span><span class="sig-name descname"><span class="pre">build_typ_346__and3_ip_default_template_name</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">str</span></span></span><a class="reference internal" href="../../../_modules/VeraGridEngine/Templates/Functions/logic_and_events/logic_gate/typ_346__and3_ip.html#build_typ_346__and3_ip_default_template_name"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#VeraGridEngine.Templates.Functions.logic_and_events.logic_gate.typ_346__and3_ip.build_typ_346__and3_ip_default_template_name" title="Link to this definition"></a></dt>
+<dd><p>Return the canonical runtime name for this standalone template.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Default template name.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="VeraGridEngine.Templates.Functions.logic_and_events.logic_gate.typ_346__and3_ip.build_typ_346__and3_ip_template">
+<span class="sig-prename descclassname"><span class="pre">VeraGridEngine.Templates.Functions.logic_and_events.logic_gate.typ_346__and3_ip.</span></span><span class="sig-name descname"><span class="pre">build_typ_346__and3_ip_template</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">vf</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="VeraGridEngine.Devices.Dynamic.html#VeraGridEngine.Devices.Dynamic.var_factory.VarFactory" title="VeraGridEngine.Devices.Dynamic.var_factory.VarFactory"><span class="pre">VarFactory</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">name</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="VeraGridEngine.Devices.Dynamic.html#VeraGridEngine.Devices.Dynamic.emt_template.EmtModelTemplate" title="VeraGridEngine.Devices.Dynamic.emt_template.EmtModelTemplate"><span class="pre">EmtModelTemplate</span></a></span></span><a class="reference internal" href="../../../_modules/VeraGridEngine/Templates/Functions/logic_and_events/logic_gate/typ_346__and3_ip.html#build_typ_346__and3_ip_template"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#VeraGridEngine.Templates.Functions.logic_and_events.logic_gate.typ_346__and3_ip.build_typ_346__and3_ip_template" title="Link to this definition"></a></dt>
+<dd><p>Materialize the standalone EMT template.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>vf</strong> – Variable factory used to allocate the symbolic surface.</p></li>
+<li><p><strong>name</strong> – Optional explicit runtime template name.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>Materialized EMT template.</p>
+</dd>
+</dl>
+</dd></dl>
+
+</section>
+<section id="module-VeraGridEngine.Templates.Functions.logic_and_events.logic_gate.typ_347__invert_logic_ip">
+<span id="veragridengine-templates-functions-logic-and-events-logic-gate-typ-347-invert-logic-ip-module"></span><h2>VeraGridEngine.Templates.Functions.logic_and_events.logic_gate.typ_347__invert_logic_ip module<a class="headerlink" href="#module-VeraGridEngine.Templates.Functions.logic_and_events.logic_gate.typ_347__invert_logic_ip" title="Link to this heading"></a></h2>
+<p>Standalone EMT template for the basic catalog block ‘Invert Logic _ip’.</p>
+<p>This module is generated from the shipped VeraGrid catalog artifacts and keeps the
+symbolic surface explicit so both humans and tools can inspect it directly.</p>
+<dl class="py function">
+<dt class="sig sig-object py" id="VeraGridEngine.Templates.Functions.logic_and_events.logic_gate.typ_347__invert_logic_ip.build_typ_347__invert_logic_ip_default_template_name">
+<span class="sig-prename descclassname"><span class="pre">VeraGridEngine.Templates.Functions.logic_and_events.logic_gate.typ_347__invert_logic_ip.</span></span><span class="sig-name descname"><span class="pre">build_typ_347__invert_logic_ip_default_template_name</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">str</span></span></span><a class="reference internal" href="../../../_modules/VeraGridEngine/Templates/Functions/logic_and_events/logic_gate/typ_347__invert_logic_ip.html#build_typ_347__invert_logic_ip_default_template_name"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#VeraGridEngine.Templates.Functions.logic_and_events.logic_gate.typ_347__invert_logic_ip.build_typ_347__invert_logic_ip_default_template_name" title="Link to this definition"></a></dt>
+<dd><p>Return the canonical runtime name for this standalone template.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Default template name.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="VeraGridEngine.Templates.Functions.logic_and_events.logic_gate.typ_347__invert_logic_ip.build_typ_347__invert_logic_ip_template">
+<span class="sig-prename descclassname"><span class="pre">VeraGridEngine.Templates.Functions.logic_and_events.logic_gate.typ_347__invert_logic_ip.</span></span><span class="sig-name descname"><span class="pre">build_typ_347__invert_logic_ip_template</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">vf</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="VeraGridEngine.Devices.Dynamic.html#VeraGridEngine.Devices.Dynamic.var_factory.VarFactory" title="VeraGridEngine.Devices.Dynamic.var_factory.VarFactory"><span class="pre">VarFactory</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">name</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="VeraGridEngine.Devices.Dynamic.html#VeraGridEngine.Devices.Dynamic.emt_template.EmtModelTemplate" title="VeraGridEngine.Devices.Dynamic.emt_template.EmtModelTemplate"><span class="pre">EmtModelTemplate</span></a></span></span><a class="reference internal" href="../../../_modules/VeraGridEngine/Templates/Functions/logic_and_events/logic_gate/typ_347__invert_logic_ip.html#build_typ_347__invert_logic_ip_template"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#VeraGridEngine.Templates.Functions.logic_and_events.logic_gate.typ_347__invert_logic_ip.build_typ_347__invert_logic_ip_template" title="Link to this definition"></a></dt>
+<dd><p>Materialize the standalone EMT template.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>vf</strong> – Variable factory used to allocate the symbolic surface.</p></li>
+<li><p><strong>name</strong> – Optional explicit runtime template name.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>Materialized EMT template.</p>
+</dd>
+</dl>
+</dd></dl>
+
+</section>
+<section id="module-VeraGridEngine.Templates.Functions.logic_and_events.logic_gate.typ_348__not_ip">
+<span id="veragridengine-templates-functions-logic-and-events-logic-gate-typ-348-not-ip-module"></span><h2>VeraGridEngine.Templates.Functions.logic_and_events.logic_gate.typ_348__not_ip module<a class="headerlink" href="#module-VeraGridEngine.Templates.Functions.logic_and_events.logic_gate.typ_348__not_ip" title="Link to this heading"></a></h2>
+<p>Standalone EMT template for the basic catalog block ‘NOT _ip’.</p>
+<p>This module is generated from the shipped VeraGrid catalog artifacts and keeps the
+symbolic surface explicit so both humans and tools can inspect it directly.</p>
+<dl class="py function">
+<dt class="sig sig-object py" id="VeraGridEngine.Templates.Functions.logic_and_events.logic_gate.typ_348__not_ip.build_typ_348__not_ip_default_template_name">
+<span class="sig-prename descclassname"><span class="pre">VeraGridEngine.Templates.Functions.logic_and_events.logic_gate.typ_348__not_ip.</span></span><span class="sig-name descname"><span class="pre">build_typ_348__not_ip_default_template_name</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">str</span></span></span><a class="reference internal" href="../../../_modules/VeraGridEngine/Templates/Functions/logic_and_events/logic_gate/typ_348__not_ip.html#build_typ_348__not_ip_default_template_name"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#VeraGridEngine.Templates.Functions.logic_and_events.logic_gate.typ_348__not_ip.build_typ_348__not_ip_default_template_name" title="Link to this definition"></a></dt>
+<dd><p>Return the canonical runtime name for this standalone template.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Default template name.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="VeraGridEngine.Templates.Functions.logic_and_events.logic_gate.typ_348__not_ip.build_typ_348__not_ip_template">
+<span class="sig-prename descclassname"><span class="pre">VeraGridEngine.Templates.Functions.logic_and_events.logic_gate.typ_348__not_ip.</span></span><span class="sig-name descname"><span class="pre">build_typ_348__not_ip_template</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">vf</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="VeraGridEngine.Devices.Dynamic.html#VeraGridEngine.Devices.Dynamic.var_factory.VarFactory" title="VeraGridEngine.Devices.Dynamic.var_factory.VarFactory"><span class="pre">VarFactory</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">name</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="VeraGridEngine.Devices.Dynamic.html#VeraGridEngine.Devices.Dynamic.emt_template.EmtModelTemplate" title="VeraGridEngine.Devices.Dynamic.emt_template.EmtModelTemplate"><span class="pre">EmtModelTemplate</span></a></span></span><a class="reference internal" href="../../../_modules/VeraGridEngine/Templates/Functions/logic_and_events/logic_gate/typ_348__not_ip.html#build_typ_348__not_ip_template"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#VeraGridEngine.Templates.Functions.logic_and_events.logic_gate.typ_348__not_ip.build_typ_348__not_ip_template" title="Link to this definition"></a></dt>
+<dd><p>Materialize the standalone EMT template.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>vf</strong> – Variable factory used to allocate the symbolic surface.</p></li>
+<li><p><strong>name</strong> – Optional explicit runtime template name.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>Materialized EMT template.</p>
+</dd>
+</dl>
+</dd></dl>
+
+</section>
+<section id="module-VeraGridEngine.Templates.Functions.logic_and_events.logic_gate.typ_349__or2_ip">
+<span id="veragridengine-templates-functions-logic-and-events-logic-gate-typ-349-or2-ip-module"></span><h2>VeraGridEngine.Templates.Functions.logic_and_events.logic_gate.typ_349__or2_ip module<a class="headerlink" href="#module-VeraGridEngine.Templates.Functions.logic_and_events.logic_gate.typ_349__or2_ip" title="Link to this heading"></a></h2>
+<p>Standalone EMT template for the basic catalog block ‘OR2 _ip’.</p>
+<p>This module is generated from the shipped VeraGrid catalog artifacts and keeps the
+symbolic surface explicit so both humans and tools can inspect it directly.</p>
+<dl class="py function">
+<dt class="sig sig-object py" id="VeraGridEngine.Templates.Functions.logic_and_events.logic_gate.typ_349__or2_ip.build_typ_349__or2_ip_default_template_name">
+<span class="sig-prename descclassname"><span class="pre">VeraGridEngine.Templates.Functions.logic_and_events.logic_gate.typ_349__or2_ip.</span></span><span class="sig-name descname"><span class="pre">build_typ_349__or2_ip_default_template_name</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">str</span></span></span><a class="reference internal" href="../../../_modules/VeraGridEngine/Templates/Functions/logic_and_events/logic_gate/typ_349__or2_ip.html#build_typ_349__or2_ip_default_template_name"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#VeraGridEngine.Templates.Functions.logic_and_events.logic_gate.typ_349__or2_ip.build_typ_349__or2_ip_default_template_name" title="Link to this definition"></a></dt>
+<dd><p>Return the canonical runtime name for this standalone template.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Default template name.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="VeraGridEngine.Templates.Functions.logic_and_events.logic_gate.typ_349__or2_ip.build_typ_349__or2_ip_template">
+<span class="sig-prename descclassname"><span class="pre">VeraGridEngine.Templates.Functions.logic_and_events.logic_gate.typ_349__or2_ip.</span></span><span class="sig-name descname"><span class="pre">build_typ_349__or2_ip_template</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">vf</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="VeraGridEngine.Devices.Dynamic.html#VeraGridEngine.Devices.Dynamic.var_factory.VarFactory" title="VeraGridEngine.Devices.Dynamic.var_factory.VarFactory"><span class="pre">VarFactory</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">name</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="VeraGridEngine.Devices.Dynamic.html#VeraGridEngine.Devices.Dynamic.emt_template.EmtModelTemplate" title="VeraGridEngine.Devices.Dynamic.emt_template.EmtModelTemplate"><span class="pre">EmtModelTemplate</span></a></span></span><a class="reference internal" href="../../../_modules/VeraGridEngine/Templates/Functions/logic_and_events/logic_gate/typ_349__or2_ip.html#build_typ_349__or2_ip_template"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#VeraGridEngine.Templates.Functions.logic_and_events.logic_gate.typ_349__or2_ip.build_typ_349__or2_ip_template" title="Link to this definition"></a></dt>
+<dd><p>Materialize the standalone EMT template.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>vf</strong> – Variable factory used to allocate the symbolic surface.</p></li>
+<li><p><strong>name</strong> – Optional explicit runtime template name.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>Materialized EMT template.</p>
+</dd>
+</dl>
+</dd></dl>
+
+</section>
+<section id="module-VeraGridEngine.Templates.Functions.logic_and_events.logic_gate.typ_350__or3_ip">
+<span id="veragridengine-templates-functions-logic-and-events-logic-gate-typ-350-or3-ip-module"></span><h2>VeraGridEngine.Templates.Functions.logic_and_events.logic_gate.typ_350__or3_ip module<a class="headerlink" href="#module-VeraGridEngine.Templates.Functions.logic_and_events.logic_gate.typ_350__or3_ip" title="Link to this heading"></a></h2>
+<p>Standalone EMT template for the basic catalog block ‘OR3 _ip’.</p>
+<p>This module is generated from the shipped VeraGrid catalog artifacts and keeps the
+symbolic surface explicit so both humans and tools can inspect it directly.</p>
+<dl class="py function">
+<dt class="sig sig-object py" id="VeraGridEngine.Templates.Functions.logic_and_events.logic_gate.typ_350__or3_ip.build_typ_350__or3_ip_default_template_name">
+<span class="sig-prename descclassname"><span class="pre">VeraGridEngine.Templates.Functions.logic_and_events.logic_gate.typ_350__or3_ip.</span></span><span class="sig-name descname"><span class="pre">build_typ_350__or3_ip_default_template_name</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">str</span></span></span><a class="reference internal" href="../../../_modules/VeraGridEngine/Templates/Functions/logic_and_events/logic_gate/typ_350__or3_ip.html#build_typ_350__or3_ip_default_template_name"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#VeraGridEngine.Templates.Functions.logic_and_events.logic_gate.typ_350__or3_ip.build_typ_350__or3_ip_default_template_name" title="Link to this definition"></a></dt>
+<dd><p>Return the canonical runtime name for this standalone template.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Default template name.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="VeraGridEngine.Templates.Functions.logic_and_events.logic_gate.typ_350__or3_ip.build_typ_350__or3_ip_template">
+<span class="sig-prename descclassname"><span class="pre">VeraGridEngine.Templates.Functions.logic_and_events.logic_gate.typ_350__or3_ip.</span></span><span class="sig-name descname"><span class="pre">build_typ_350__or3_ip_template</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">vf</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="VeraGridEngine.Devices.Dynamic.html#VeraGridEngine.Devices.Dynamic.var_factory.VarFactory" title="VeraGridEngine.Devices.Dynamic.var_factory.VarFactory"><span class="pre">VarFactory</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">name</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="VeraGridEngine.Devices.Dynamic.html#VeraGridEngine.Devices.Dynamic.emt_template.EmtModelTemplate" title="VeraGridEngine.Devices.Dynamic.emt_template.EmtModelTemplate"><span class="pre">EmtModelTemplate</span></a></span></span><a class="reference internal" href="../../../_modules/VeraGridEngine/Templates/Functions/logic_and_events/logic_gate/typ_350__or3_ip.html#build_typ_350__or3_ip_template"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#VeraGridEngine.Templates.Functions.logic_and_events.logic_gate.typ_350__or3_ip.build_typ_350__or3_ip_template" title="Link to this definition"></a></dt>
+<dd><p>Materialize the standalone EMT template.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>vf</strong> – Variable factory used to allocate the symbolic surface.</p></li>
+<li><p><strong>name</strong> – Optional explicit runtime template name.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>Materialized EMT template.</p>
+</dd>
+</dl>
+</dd></dl>
+
+</section>
+<section id="module-VeraGridEngine.Templates.Functions.logic_and_events.logic_gate">
+<span id="module-contents"></span><h2>Module contents<a class="headerlink" href="#module-VeraGridEngine.Templates.Functions.logic_and_events.logic_gate" title="Link to this heading"></a></h2>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="VeraGridEngine.Templates.Functions.logic_and_events.latches_and_flip_flops.html" class="btn btn-neutral float-left" title="VeraGridEngine.Templates.Functions.logic_and_events.latches_and_flip_flops package" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="VeraGridEngine.Templates.Functions.logic_and_events.selector_switch.html" class="btn btn-neutral float-right" title="VeraGridEngine.Templates.Functions.logic_and_events.selector_switch package" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2025, Santiago Peñate Vera et. al..</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

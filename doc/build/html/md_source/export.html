@@ -1,0 +1,209 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>📤 Exporting data &mdash; VeraGrid 7.0.3 documentation</title>
+      <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="../_static/graphviz.css?v=4ae1632d" />
+      <link rel="stylesheet" type="text/css" href="../_static/style.css?v=551622eb" />
+
+  
+      <script src="../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../_static/documentation_options.js?v=d81d3405"></script>
+      <script src="../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="🌵 Topology" href="topology.html" />
+    <link rel="prev" title="📥 Importing data" href="import.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../index.html" class="icon icon-home">
+            VeraGrid
+              <img src="../_static/veragrid-logo.svg" class="logo" alt="Logo"/>
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="installation.html">💽 Installation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="user_interface.html">📊 User interface</a></li>
+<li class="toctree-l1"><a class="reference internal" href="veragrid_scripting_guide.html">📑 VeraGrid scripting guide</a></li>
+<li class="toctree-l1"><a class="reference internal" href="grid_analysis.html">🔎 Grid analysis</a></li>
+<li class="toctree-l1"><a class="reference internal" href="structure.html">🌁 Structure of VeraGrid</a></li>
+<li class="toctree-l1"><a class="reference internal" href="modelling.html">📐 Grid Modelling</a></li>
+<li class="toctree-l1"><a class="reference internal" href="device_relationships.html">🌟 Device Relationship Graph</a></li>
+<li class="toctree-l1"><a class="reference internal" href="model_debugging.html">🪲 Model debugging</a></li>
+<li class="toctree-l1"><a class="reference internal" href="file_operations.html">💾 File loading and saving</a></li>
+<li class="toctree-l1"><a class="reference internal" href="import.html">📥 Importing data</a></li>
+<li class="toctree-l1 current"><a class="current reference internal" href="#">📤 Exporting data</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="#grid-formats">Grid formats</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#time-series-export">Time-series export</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#cgmes">CGMES</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#pss-e">PSS/e</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#dgs-matpower-and-ucte">DGS, MATPOWER and UCTE</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#veragrid-formats">VeraGrid formats</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#data-and-results">Data and results</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="topology.html">🌵 Topology</a></li>
+<li class="toctree-l1"><a class="reference internal" href="clustering.html">🎳 Clustering</a></li>
+<li class="toctree-l1"><a class="reference internal" href="grid_reduction.html">👾 Grid Reduction</a></li>
+<li class="toctree-l1"><a class="reference internal" href="procedural_grid.html">🕸️ Procedural Grid Expansion</a></li>
+<li class="toctree-l1"><a class="reference internal" href="power_flow.html">🔥 Power flow</a></li>
+<li class="toctree-l1"><a class="reference internal" href="harmonics.html">🌊 Three-phase harmonics</a></li>
+<li class="toctree-l1"><a class="reference internal" href="linear_analysis.html">📏 Linear analysis</a></li>
+<li class="toctree-l1"><a class="reference internal" href="optimal_power_flow.html">🏁 Optimal power flow</a></li>
+<li class="toctree-l1"><a class="reference internal" href="sddp.html">💧🔋 Stochastic Dual Dynamic Programming (SDDP)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="short_circuit.html">⚡ Short-Circuit</a></li>
+<li class="toctree-l1"><a class="reference internal" href="protection_coordination.html">🛡️ Protection Coordination</a></li>
+<li class="toctree-l1"><a class="reference internal" href="protection_sequence.html">⚡ Protection Operation Sequences</a></li>
+<li class="toctree-l1"><a class="reference internal" href="stochastic_power_flow.html">🎲 Stochastic power flow</a></li>
+<li class="toctree-l1"><a class="reference internal" href="continuation_power_flow.html">➿ Continuation power flow</a></li>
+<li class="toctree-l1"><a class="reference internal" href="sigma_analysis.html">🌘 Sigma analysis</a></li>
+<li class="toctree-l1"><a class="reference internal" href="solar_wizard.html">☀️ Solar power wizard</a></li>
+<li class="toctree-l1"><a class="reference internal" href="contingency_analysis.html">💥 Contingency analysis</a></li>
+<li class="toctree-l1"><a class="reference internal" href="investment_optimization.html">🏦 Investment optimization</a></li>
+<li class="toctree-l1"><a class="reference internal" href="cascading.html">🎢 Cascading</a></li>
+<li class="toctree-l1"><a class="reference internal" href="net_transfer_capacity.html">🚢 Net transfer capacity optimization</a></li>
+<li class="toctree-l1"><a class="reference internal" href="nodal_hosting_capacity.html">🏭 Nodal hosting capacity</a></li>
+<li class="toctree-l1"><a class="reference internal" href="reliability.html">🚧 Reliability</a></li>
+<li class="toctree-l1"><a class="reference internal" href="state_estimation.html">🌀 State estimation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="dynamic_simulations.html">🧲 Dynamic simulations</a></li>
+<li class="toctree-l1"><a class="reference internal" href="fmu.html">🔌 Functional Mock-up Units (FMUs)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="development.html">💻 Development</a></li>
+<li class="toctree-l1"><a class="reference internal" href="plugins.html">🧩 Plugins</a></li>
+<li class="toctree-l1"><a class="reference internal" href="license.html">📜 License</a></li>
+<li class="toctree-l1"><a class="reference internal" href="data_models.html">Data Models</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../rst_source/api/auto/modules.html">VeraGridEngine</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../index.html">VeraGrid</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../index.html" class="icon icon-home" aria-label="Home"></a></li>
+      <li class="breadcrumb-item active">📤 Exporting data</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="../_sources/md_source/export.md.txt" rel="nofollow"> View page source</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section class="tex2jax_ignore mathjax_ignore" id="exporting-data">
+<h1>📤 Exporting data<a class="headerlink" href="#exporting-data" title="Link to this heading"></a></h1>
+<p>Open <strong>File → Export</strong> and select an output in the tree. Set the options on the selected page, choose <strong>Export</strong>, and provide the destination when prompted. Keep a native VeraGrid project as the working copy and review conversion logs when exchanging models with another format.</p>
+<p><img alt="VeraGrid export window with the CGMES page selected" src="../_images/export-window.png" /></p>
+<section id="grid-formats">
+<h2>Grid formats<a class="headerlink" href="#grid-formats" title="Link to this heading"></a></h2>
+<p>The grid-format pages are <strong>CGMES</strong>, <strong>UCTE</strong>, <strong>CIM</strong>, <strong>PSS/e (RAW / RAWX)</strong>, <strong>PowerFactory (DGS)</strong>, <strong>MATPOWER</strong>, and <strong>Power Grid Models</strong>. CIM and Power Grid Models provide destination selection and export; the other pages expose the options below.</p>
+<section id="time-series-export">
+<h3>Time-series export<a class="headerlink" href="#time-series-export" title="Link to this heading"></a></h3>
+<p>CGMES, PSS/e, DGS, MATPOWER and UCTE offer <strong>Export mode</strong>:</p>
+<ul class="simple">
+<li><p><strong>Single file</strong> exports the snapshot or the selected time slot. Use the <strong>Time slot</strong> slider when profile data is available.</p></li>
+<li><p><strong>Batch zip package</strong> exports a ZIP containing one file per time-series point. This mode requires time-series data.</p></li>
+</ul>
+</section>
+<section id="cgmes">
+<h3>CGMES<a class="headerlink" href="#cgmes" title="Link to this heading"></a></h3>
+<ul class="simple">
+<li><p><strong>Boundary set</strong> selects the CGMES boundary ZIP used in the export.</p></li>
+<li><p><strong>Export version</strong> chooses the CGMES schema version; <strong>Profiles to export</strong> selects the profiles to write.</p></li>
+<li><p><strong>One file per profile</strong> controls whether profiles are written separately.</p></li>
+<li><p><strong>Treat DC equipment as HvdcLines</strong> controls simplified HVDC mapping.</p></li>
+<li><p><strong>Map regions like raw files</strong> maps areas and zones to geographical regions and subregions; otherwise countries and communities are used.</p></li>
+<li><p><strong>Export mode</strong> and <strong>Time slot</strong> choose snapshot or time-series output as described above.</p></li>
+</ul>
+</section>
+<section id="pss-e">
+<h3>PSS/e<a class="headerlink" href="#pss-e" title="Link to this heading"></a></h3>
+<p>Choose <strong>File format</strong> (RAW or RAWX), <strong>Export version</strong>, and <strong>Topology mapping</strong>. <strong>Map substations to PSS/e nodes</strong> enables node/breaker mapping for supported version 34 and later. Select the export mode and time slot when applicable.</p>
+</section>
+<section id="dgs-matpower-and-ucte">
+<h3>DGS, MATPOWER and UCTE<a class="headerlink" href="#dgs-matpower-and-ucte" title="Link to this heading"></a></h3>
+<p>Each page offers the export mode and time-slot controls described above. Choose the output path after selecting <strong>Export</strong>.</p>
+</section>
+</section>
+<section id="veragrid-formats">
+<h2>VeraGrid formats<a class="headerlink" href="#veragrid-formats" title="Link to this heading"></a></h2>
+<p><strong>JSON (ejson3)</strong>, <strong>HDF5 (gch5)</strong>, <strong>Microsoft Excel</strong>, and <strong>SQLite</strong> export the active circuit in the selected format. <strong>VeraGrid Scenario</strong> exports the selected stochastic scenario as a standalone <code class="docutils literal notranslate"><span class="pre">.veragrid</span></code> file. Select a destination with <strong>Browse</strong> and choose <strong>Export</strong>.</p>
+</section>
+<section id="data-and-results">
+<h2>Data and results<a class="headerlink" href="#data-and-results" title="Link to this heading"></a></h2>
+<ul class="simple">
+<li><p><strong>Simulation Results (ZIP)</strong> exports available simulation results into a ZIP archive.</p></li>
+<li><p><strong>Device Profiles (Excel)</strong> exports device time-series profiles to a workbook.</p></li>
+<li><p><strong>Contingencies (JSON)</strong> exports contingencies and groups.</p></li>
+<li><p><strong>Custom Catalogue</strong> saves the circuit’s equipment catalogue for reuse.</p></li>
+</ul>
+<p>See <a class="reference internal" href="file_operations.html"><span class="std std-doc">File loading and saving</span></a> for compatibility information and Python examples.</p>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="import.html" class="btn btn-neutral float-left" title="📥 Importing data" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="topology.html" class="btn btn-neutral float-right" title="🌵 Topology" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2025, Santiago Peñate Vera et. al..</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

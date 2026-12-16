@@ -12,6 +12,7 @@ from VeraGridEngine.Devices.Branches.sequence_line_type import SequenceLineType
 from VeraGridEngine.Devices.Branches.transformer_type import TransformerType
 from VeraGridEngine.Devices.Branches.underground_line_type import UndergroundLineType
 from VeraGridEngine.Devices.Branches.wire import Wire
+from VeraGridEngine.Devices.Branches.overhead_line_type import OverheadLineType
 from VeraGridEngine.Devices.Dynamic.emt_template import EmtModelTemplate
 from VeraGridEngine.Devices.Dynamic.rms_template import RmsModelTemplate
 from VeraGridEngine.Devices.multi_circuit import MultiCircuit
@@ -36,6 +37,7 @@ class CatalogueActionKind(Enum):
     AddRmsTemplate = 5
     AddEmtTemplate = 6
     AddHarmonicSpectrum = 7
+    AddOverheadLineType = 8
 
 
 class CatalogueAction:
@@ -193,6 +195,20 @@ class CatalogueAction:
             wire_obj: object = self._args[0]
             if isinstance(wire_obj, Wire):
                 circuit.add_wire(obj=wire_obj)
+            else:
+                pass
+        elif self._kind == CatalogueActionKind.AddOverheadLineType:
+            tower_obj: object = self._args[0]
+            if isinstance(tower_obj, OverheadLineType):
+                existing_ids: set[str] = {wire.idtag for wire in circuit.wire_types}
+                for relationship in tower_obj.wires_in_tower.data:
+                    wire: Wire | None = relationship.wire
+                    if wire is not None and wire.idtag not in existing_ids:
+                        circuit.add_wire(wire)
+                        existing_ids.add(wire.idtag)
+                    else:
+                        pass
+                circuit.add_overhead_line(tower_obj)
             else:
                 pass
         elif self._kind == CatalogueActionKind.AddSequenceLineType:

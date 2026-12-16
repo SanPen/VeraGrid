@@ -6,16 +6,16 @@
   <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>🕸️ Procedural Grid Expansion &mdash; VeraGrid 7.0.0 documentation</title>
+  <title>🕸️ Procedural Grid Expansion &mdash; VeraGrid 7.0.3 documentation</title>
       <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=b86133f3" />
       <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=9edc463e" />
       <link rel="stylesheet" type="text/css" href="../_static/graphviz.css?v=4ae1632d" />
-      <link rel="stylesheet" type="text/css" href="../_static/style.css?v=ba3a54df" />
+      <link rel="stylesheet" type="text/css" href="../_static/style.css?v=551622eb" />
 
   
       <script src="../_static/jquery.js?v=5d32c60e"></script>
       <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
-      <script src="../_static/documentation_options.js?v=efe5be6f"></script>
+      <script src="../_static/documentation_options.js?v=d81d3405"></script>
       <script src="../_static/doctools.js?v=fd6eb6e6"></script>
       <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../_static/js/theme.js"></script>
@@ -35,6 +35,7 @@
           
           <a href="../index.html" class="icon icon-home">
             VeraGrid
+              <img src="../_static/veragrid-logo.svg" class="logo" alt="Logo"/>
           </a>
 <div role="search">
   <form id="rtd-search-form" class="wy-form" action="../search.html" method="get">
@@ -207,17 +208,17 @@
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">VeraGridEngine.api</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">gce</span>
 
 <span class="c1"># 1. Load the expanded .veragrid model saved from the Map Widget workflow</span>
-<span class="n">grid</span> <span class="o">=</span> <span class="n">gce</span><span class="o">.</span><span class="n">open_file</span><span class="p">(</span><span class="s2">"expanded_grid.veragrid"</span><span class="p">)</span>
+<span class="n">grid</span> <span class="o">=</span> <span class="n">gce</span><span class="o">.</span><span class="n">open_file</span><span class="p">(</span><span class="s2">&quot;expanded_grid.veragrid&quot;</span><span class="p">)</span>
 
 <span class="c1"># 2. Inspect newly added substations, buses, and branches</span>
-<span class="nb">print</span><span class="p">(</span><span class="s2">"Substations:"</span><span class="p">,</span> <span class="nb">len</span><span class="p">(</span><span class="n">grid</span><span class="o">.</span><span class="n">substations</span><span class="p">))</span>
-<span class="nb">print</span><span class="p">(</span><span class="s2">"Buses:"</span><span class="p">,</span> <span class="nb">len</span><span class="p">(</span><span class="n">grid</span><span class="o">.</span><span class="n">buses</span><span class="p">))</span>
-<span class="nb">print</span><span class="p">(</span><span class="s2">"Lines:"</span><span class="p">,</span> <span class="nb">len</span><span class="p">(</span><span class="n">grid</span><span class="o">.</span><span class="n">lines</span><span class="p">))</span>
-<span class="nb">print</span><span class="p">(</span><span class="s2">"Investment groups:"</span><span class="p">,</span> <span class="nb">len</span><span class="p">(</span><span class="n">grid</span><span class="o">.</span><span class="n">investments_groups</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Substations:&quot;</span><span class="p">,</span> <span class="nb">len</span><span class="p">(</span><span class="n">grid</span><span class="o">.</span><span class="n">substations</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Buses:&quot;</span><span class="p">,</span> <span class="nb">len</span><span class="p">(</span><span class="n">grid</span><span class="o">.</span><span class="n">buses</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Lines:&quot;</span><span class="p">,</span> <span class="nb">len</span><span class="p">(</span><span class="n">grid</span><span class="o">.</span><span class="n">lines</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Investment groups:&quot;</span><span class="p">,</span> <span class="nb">len</span><span class="p">(</span><span class="n">grid</span><span class="o">.</span><span class="n">investments_groups</span><span class="p">))</span>
 
 <span class="c1"># 3. Verify electrical feasibility of the expanded topology</span>
 <span class="n">pf_res</span> <span class="o">=</span> <span class="n">gce</span><span class="o">.</span><span class="n">power_flow</span><span class="p">(</span><span class="n">grid</span><span class="p">)</span>
-<span class="nb">print</span><span class="p">(</span><span class="s2">"Converged:"</span><span class="p">,</span> <span class="n">pf_res</span><span class="o">.</span><span class="n">converged</span><span class="p">,</span> <span class="s2">"| Error:"</span><span class="p">,</span> <span class="n">pf_res</span><span class="o">.</span><span class="n">error</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Converged:&quot;</span><span class="p">,</span> <span class="n">pf_res</span><span class="o">.</span><span class="n">converged</span><span class="p">,</span> <span class="s2">&quot;| Error:&quot;</span><span class="p">,</span> <span class="n">pf_res</span><span class="o">.</span><span class="n">error</span><span class="p">)</span>
 </pre></div>
 </div>
 </section>
@@ -294,27 +295,27 @@ in <a class="reference internal" href="investment_optimization.html"><span class
 <h2>User guide<a class="headerlink" href="#user-guide" title="Link to this heading"></a></h2>
 <p>To expand your network using VeraGrid, follow the steps below. This example was made using the New York transmission grid:</p>
 <p><strong>Step 1:</strong> Open a grid model that has a Map widget associated with it.</p>
-<p><img alt="" src="md_source/figures/Procedural%20grid/Screenshot_1.png" /></p>
+<p><img alt="Procedural grid screenshot" src="../_images/Screenshot_1.png" /></p>
 <p><strong>Step 2:</strong> Add the substations that are planned for construction in the map.</p>
-<p><img alt="" src="md_source/figures/Procedural%20grid/Screenshot_2_1.png" /></p>
+<p><img alt="Procedural grid screenshot" src="../_images/Screenshot_2_1.png" /></p>
 <p>⚠️ WARNING - If the added substations have a voltage level that does not exist in the current grid, the following message will pop up.</p>
-<p><img alt="" src="md_source/figures/Procedural%20grid/Screenshot_2_2.png" /></p>
+<p><img alt="Procedural grid screenshot" src="../_images/Screenshot_2_2.png" /></p>
 <p>This is done because the Steiner Tree method uses the existing grid infrastructure as the source database to expand the network. Indeed, it is unusual to consider new voltage levels in the grid.</p>
 <p><strong>Step 3:</strong> Select the substations you want to connect with the rest of the network.</p>
-<p><img alt="" src="md_source/figures/Procedural%20grid/Screenshot_3.png" /></p>
+<p><img alt="Procedural grid screenshot" src="../_images/Screenshot_3.png" /></p>
 <p><strong>Step 4:</strong> Click on the Procedural Grid Expansion button. Do not forget to click on the Map Widget on the right hand side panel before!</p>
-<p><img alt="" src="md_source/figures/Procedural%20grid/Screenshot_4.png" /></p>
+<p><img alt="Procedural grid screenshot" src="../_images/Screenshot_4.png" /></p>
 <p><strong>Step 5:</strong> Select the amount of candidate substations to connect the planned to be constructed substations and click on Get candidates. The closest ones will be chosen automatically and will appear on the Connection substations candidates box.</p>
-<p><img alt="" src="md_source/figures/Procedural%20grid/Screenshot_5.png" /></p>
+<p><img alt="Procedural grid screenshot" src="../_images/Screenshot_5.png" /></p>
 <p><strong>Step 6:</strong> Select the method that adapts best to the planning process you follow and click on Preview to observe the topology.</p>
-<p><img alt="" src="md_source/figures/Procedural%20grid/Screenshot_6.png" /></p>
+<p><img alt="Procedural grid screenshot" src="../_images/Screenshot_6.png" /></p>
 <p><strong>Step 7:</strong> If you are satisfied with the preview, click on Apply to add the expansion to the database and the Map widget.</p>
 <p>A pop-up window will appear to add the grid expansion as an investment. This could be useful to run an Investment Evaluation later.</p>
-<p><img alt="Investment prompt" src="md_source/figures/Procedural%20grid/Screenshot_7_1.png" /></p>
+<p><img alt="Investment prompt" src="../_images/Screenshot_7_1.png" /></p>
 <p>You can visualize the expanded grid in the Map widget view.</p>
-<p><img alt="" src="md_source/figures/Procedural%20grid/Screenshot_7_2.png" /></p>
+<p><img alt="Procedural grid screenshot" src="../_images/Screenshot_7_2.png" /></p>
 <p>You can also inspect the circuit diagram of the expansion that has been automatically added on the right panel.</p>
-<p><img alt="" src="md_source/figures/Procedural%20grid/Screenshot_7_3.png" /></p>
+<p><img alt="Procedural grid screenshot" src="../_images/Screenshot_7_3.png" /></p>
 </section>
 </section>
 

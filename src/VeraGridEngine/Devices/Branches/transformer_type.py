@@ -19,6 +19,7 @@ class TransformerType(DynamicDevice):
         '_Pfe',
         '_I0',
         '_Vsc',
+        '_frequency',
         'GR_hv1',
         'GX_hv1',
         '_tap_changer',
@@ -78,6 +79,13 @@ class TransformerType(DynamicDevice):
             units='%',
             tpe=float,
             definition='Short-circuit voltage',
+            cat=[PrpCat.TP],
+        ),
+        GCProp(
+            prop_name='frequency',
+            units='Hz',
+            tpe=float,
+            definition='Rated frequency',
             cat=[PrpCat.TP],
         ),
         GCProp(
@@ -204,7 +212,8 @@ class TransformerType(DynamicDevice):
                  idtag: Union[None, str] = None,
                  capex: float = 0.0,
                  opex: float = 0.0,
-                 vector_group_number: int = 0) -> None:
+                 vector_group_number: int = 0,
+                 frequency: float = 50.0) -> None:
         """
         Transformer template from the short circuit study
         :param hv_nominal_voltage: Nominal voltage of the high voltage side in kV
@@ -226,6 +235,7 @@ class TransformerType(DynamicDevice):
         :param capex: Capital expenditures
         :param opex: Operating expenditures
         :param vector_group_number: Vector Group Number
+        :param frequency: Rated frequency in Hz
         """
         DynamicDevice.__init__(self,
                                name=name,
@@ -246,6 +256,8 @@ class TransformerType(DynamicDevice):
         self.I0 = float(no_load_current)
 
         self.Vsc = float(short_circuit_voltage)
+
+        self.frequency = frequency
 
         self.GR_hv1 = float(gr_hv1)
 
@@ -439,6 +451,23 @@ class TransformerType(DynamicDevice):
                           tc_type=self.tc_type)
 
     # Scalar property accessors coerce assignments to the declared schema types.
+
+    @property
+    def frequency(self) -> float:
+        """Return the rated frequency in Hz.
+
+        :return: Rated frequency.
+        """
+        return self._frequency
+
+    @frequency.setter
+    def frequency(self, val: float) -> None:
+        """Set the rated frequency in Hz.
+
+        :param val: Rated frequency.
+        :return: None.
+        """
+        self._frequency = float(val)
 
     @property
     def HV(self) -> float:

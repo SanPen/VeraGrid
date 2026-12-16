@@ -44,14 +44,6 @@ VeraGridEngine.Simulations.Rms.numerical.back\_euler\_ts module
    :show-inheritance:
    :undoc-members:
 
-VeraGridEngine.Simulations.Rms.numerical.midpoint module
---------------------------------------------------------
-
-.. automodule:: VeraGridEngine.Simulations.Rms.numerical.midpoint
-   :members:
-   :show-inheritance:
-   :undoc-members:
-
 VeraGridEngine.Simulations.Rms.numerical.pseudo\_transient module
 -----------------------------------------------------------------
 
@@ -120,14 +112,6 @@ VeraGridEngine.Simulations.Rms.numerical.rms\_scalar\_equation\_views module
 ----------------------------------------------------------------------------
 
 .. automodule:: VeraGridEngine.Simulations.Rms.numerical.rms_scalar_equation_views
-   :members:
-   :show-inheritance:
-   :undoc-members:
-
-VeraGridEngine.Simulations.Rms.numerical.trapezoidal module
------------------------------------------------------------
-
-.. automodule:: VeraGridEngine.Simulations.Rms.numerical.trapezoidal
    :members:
    :show-inheritance:
    :undoc-members:

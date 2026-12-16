@@ -6,16 +6,16 @@
   <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>VeraGridEngine.IO.fmu.Elements package &mdash; VeraGrid 7.0.0 documentation</title>
+  <title>VeraGridEngine.IO.fmu.Elements package &mdash; VeraGrid 7.0.3 documentation</title>
       <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=b86133f3" />
       <link rel="stylesheet" type="text/css" href="../../../_static/css/theme.css?v=9edc463e" />
       <link rel="stylesheet" type="text/css" href="../../../_static/graphviz.css?v=4ae1632d" />
-      <link rel="stylesheet" type="text/css" href="../../../_static/style.css?v=ba3a54df" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/style.css?v=551622eb" />
 
   
       <script src="../../../_static/jquery.js?v=5d32c60e"></script>
       <script src="../../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
-      <script src="../../../_static/documentation_options.js?v=efe5be6f"></script>
+      <script src="../../../_static/documentation_options.js?v=d81d3405"></script>
       <script src="../../../_static/doctools.js?v=fd6eb6e6"></script>
       <script src="../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../../_static/js/theme.js"></script>
@@ -35,6 +35,7 @@
           
           <a href="../../../index.html" class="icon icon-home">
             VeraGrid
+              <img src="../../../_static/veragrid-logo.svg" class="logo" alt="Logo"/>
           </a>
 <div role="search">
   <form id="rtd-search-form" class="wy-form" action="../../../search.html" method="get">
@@ -59,6 +60,7 @@
 <li class="toctree-l1"><a class="reference internal" href="../../../md_source/grid_reduction.html">👾 Grid Reduction</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../md_source/procedural_grid.html">🕸️ Procedural Grid Expansion</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../md_source/power_flow.html">🔥 Power flow</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/harmonics.html">🌊 Three-phase harmonics</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../md_source/linear_analysis.html">📏 Linear analysis</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../md_source/optimal_power_flow.html">🏁 Optimal power flow</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../md_source/sddp.html">💧🔋 Stochastic Dual Dynamic Programming (SDDP)</a></li>
@@ -101,7 +103,6 @@
 <li class="toctree-l3"><a class="reference internal" href="VeraGridEngine.html#module-VeraGridEngine.basic_structures">VeraGridEngine.basic_structures module</a></li>
 <li class="toctree-l3"><a class="reference internal" href="VeraGridEngine.html#module-VeraGridEngine.data_logger">VeraGridEngine.data_logger module</a></li>
 <li class="toctree-l3"><a class="reference internal" href="VeraGridEngine.html#module-VeraGridEngine.enumerations">VeraGridEngine.enumerations module</a></li>
-<li class="toctree-l3"><a class="reference internal" href="VeraGridEngine.html#veragridengine-setup-module">VeraGridEngine.setup module</a></li>
 <li class="toctree-l3"><a class="reference internal" href="VeraGridEngine.html#module-VeraGridEngine">Module contents</a></li>
 </ul>
 </li>
@@ -548,6 +549,43 @@ variable name. Persistent numeric ownership remains in <code class="docutils lit
 </dd></dl>
 
 <dl class="py function">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.fmu.Elements.bindings.build_fmi_three_configuration_session_values">
+<span class="sig-prename descclassname"><span class="pre">VeraGridEngine.IO.fmu.Elements.bindings.</span></span><span class="sig-name descname"><span class="pre">build_fmi_three_configuration_session_values</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">configuration_float64_values</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">tuple</span><span class="p"><span class="pre">[</span></span><a class="reference internal" href="#VeraGridEngine.IO.fmu.Elements.bindings.FmiThreeFloat64ConfigurationValue" title="VeraGridEngine.IO.fmu.Elements.bindings.FmiThreeFloat64ConfigurationValue"><span class="pre">FmiThreeFloat64ConfigurationValue</span></a><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="p"><span class="pre">...</span></span><span class="p"><span class="pre">]</span></span></span></em>, <em class="sig-param"><span class="n"><span class="pre">configuration_uint64_values</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">tuple</span><span class="p"><span class="pre">[</span></span><a class="reference internal" href="#VeraGridEngine.IO.fmu.Elements.bindings.FmiThreeUInt64ConfigurationValue" title="VeraGridEngine.IO.fmu.Elements.bindings.FmiThreeUInt64ConfigurationValue"><span class="pre">FmiThreeUInt64ConfigurationValue</span></a><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="p"><span class="pre">...</span></span><span class="p"><span class="pre">]</span></span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="#VeraGridEngine.IO.fmu.Elements.bindings.FmiThreeConfigurationSessionValues" title="VeraGridEngine.IO.fmu.Elements.bindings.FmiThreeConfigurationSessionValues"><span class="pre">FmiThreeConfigurationSessionValues</span></a></span></span><a class="reference internal" href="../../../_modules/VeraGridEngine/IO/fmu/Elements/bindings.html#build_fmi_three_configuration_session_values"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#VeraGridEngine.IO.fmu.Elements.bindings.build_fmi_three_configuration_session_values" title="Link to this definition"></a></dt>
+<dd><p>Convert declarations into one ordered session-ready payload.</p>
+<p>UInt64 declarations remain separate because they must be applied first to
+settle configurable dimensions. Float64 arrays are concatenated in their
+declared FMI row-major order without changing ownership of source data.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>configuration_float64_values</strong> – Structural Float64 declarations.</p></li>
+<li><p><strong>configuration_uint64_values</strong> – Structural UInt64 declarations.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>Names and values ordered for the isolated runtime session.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.fmu.Elements.bindings.reject_indexed_fmu_ref_bindings">
+<span class="sig-prename descclassname"><span class="pre">VeraGridEngine.IO.fmu.Elements.bindings.</span></span><span class="sig-name descname"><span class="pre">reject_indexed_fmu_ref_bindings</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">input_bindings</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">tuple</span><span class="p"><span class="pre">[</span></span><a class="reference internal" href="#VeraGridEngine.IO.fmu.Elements.bindings.FmuRefBinding" title="VeraGridEngine.IO.fmu.Elements.bindings.FmuRefBinding"><span class="pre">FmuRefBinding</span></a><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="p"><span class="pre">...</span></span><span class="p"><span class="pre">]</span></span></span></em>, <em class="sig-param"><span class="n"><span class="pre">output_bindings</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">tuple</span><span class="p"><span class="pre">[</span></span><a class="reference internal" href="#VeraGridEngine.IO.fmu.Elements.bindings.FmuRefBinding" title="VeraGridEngine.IO.fmu.Elements.bindings.FmuRefBinding"><span class="pre">FmuRefBinding</span></a><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="p"><span class="pre">...</span></span><span class="p"><span class="pre">]</span></span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">None</span></span></span><a class="reference internal" href="../../../_modules/VeraGridEngine/IO/fmu/Elements/bindings.html#reject_indexed_fmu_ref_bindings"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#VeraGridEngine.IO.fmu.Elements.bindings.reject_indexed_fmu_ref_bindings" title="Link to this definition"></a></dt>
+<dd><p>Keep indexed bindings fail-closed until the vector consumer exists.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>input_bindings</strong> – Ordered VeraGrid-to-FMU bindings.</p></li>
+<li><p><strong>output_bindings</strong> – Ordered FMU-to-VeraGrid bindings.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>None.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
 <dt class="sig sig-object py" id="VeraGridEngine.IO.fmu.Elements.bindings.resolve_fmi_three_configurable_float64_binding_layouts">
 <span class="sig-prename descclassname"><span class="pre">VeraGridEngine.IO.fmu.Elements.bindings.</span></span><span class="sig-name descname"><span class="pre">resolve_fmi_three_configurable_float64_binding_layouts</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">metadata</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="#VeraGridEngine.IO.fmu.Elements.description.FmuModelDescription" title="VeraGridEngine.IO.fmu.Elements.description.FmuModelDescription"><span class="pre">FmuModelDescription</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">readable_variable_names</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">tuple</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="p"><span class="pre">...</span></span><span class="p"><span class="pre">]</span></span></span></em>, <em class="sig-param"><span class="n"><span class="pre">writable_variable_names</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">tuple</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="p"><span class="pre">...</span></span><span class="p"><span class="pre">]</span></span></span></em>, <em class="sig-param"><span class="n"><span class="pre">maximum_serialized_value_count</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">interface_mode</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="VeraGridEngine.html#VeraGridEngine.enumerations.FmuInterfaceMode" title="VeraGridEngine.enumerations.FmuInterfaceMode"><span class="pre">FmuInterfaceMode</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">CoSimulation</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">tuple</span><span class="p"><span class="pre">[</span></span><a class="reference internal" href="#VeraGridEngine.IO.fmu.Elements.bindings.FmiThreeFloat64BindingLayout" title="VeraGridEngine.IO.fmu.Elements.bindings.FmiThreeFloat64BindingLayout"><span class="pre">FmiThreeFloat64BindingLayout</span></a><span class="p"><span class="pre">,</span></span><span class="w"> </span><a class="reference internal" href="#VeraGridEngine.IO.fmu.Elements.bindings.FmiThreeFloat64BindingLayout" title="VeraGridEngine.IO.fmu.Elements.bindings.FmiThreeFloat64BindingLayout"><span class="pre">FmiThreeFloat64BindingLayout</span></a><span class="p"><span class="pre">]</span></span></span></span><a class="reference internal" href="../../../_modules/VeraGridEngine/IO/fmu/Elements/bindings.html#resolve_fmi_three_configurable_float64_binding_layouts"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#VeraGridEngine.IO.fmu.Elements.bindings.resolve_fmi_three_configurable_float64_binding_layouts" title="Link to this definition"></a></dt>
 <dd><p>Resolve initial layouts for Float64 arrays with referenced dimensions.</p>
@@ -802,6 +840,25 @@ array, or invalid for the requested write phase.</p></li>
 <dt class="sig sig-object py" id="VeraGridEngine.IO.fmu.Elements.bindings.validate_bindings">
 <span class="sig-prename descclassname"><span class="pre">VeraGridEngine.IO.fmu.Elements.bindings.</span></span><span class="sig-name descname"><span class="pre">validate_bindings</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">metadata</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="#VeraGridEngine.IO.fmu.Elements.description.FmuModelDescription" title="VeraGridEngine.IO.fmu.Elements.description.FmuModelDescription"><span class="pre">FmuModelDescription</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">bindings</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">tuple</span><span class="p"><span class="pre">[</span></span><a class="reference internal" href="#VeraGridEngine.IO.fmu.Elements.bindings.FmuVariableBinding" title="VeraGridEngine.IO.fmu.Elements.bindings.FmuVariableBinding"><span class="pre">FmuVariableBinding</span></a><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="p"><span class="pre">...</span></span><span class="p"><span class="pre">]</span></span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">None</span></span></span><a class="reference internal" href="../../../_modules/VeraGridEngine/IO/fmu/Elements/bindings.html#validate_bindings"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#VeraGridEngine.IO.fmu.Elements.bindings.validate_bindings" title="Link to this definition"></a></dt>
 <dd><p>Validate that the VeraGrid bindings respect the FMU variable causalities.</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.fmu.Elements.bindings.validate_fmi_three_configuration_values">
+<span class="sig-prename descclassname"><span class="pre">VeraGridEngine.IO.fmu.Elements.bindings.</span></span><span class="sig-name descname"><span class="pre">validate_fmi_three_configuration_values</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">configuration_float64_values</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">tuple</span><span class="p"><span class="pre">[</span></span><a class="reference internal" href="#VeraGridEngine.IO.fmu.Elements.bindings.FmiThreeFloat64ConfigurationValue" title="VeraGridEngine.IO.fmu.Elements.bindings.FmiThreeFloat64ConfigurationValue"><span class="pre">FmiThreeFloat64ConfigurationValue</span></a><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="p"><span class="pre">...</span></span><span class="p"><span class="pre">]</span></span></span></em>, <em class="sig-param"><span class="n"><span class="pre">configuration_uint64_values</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">tuple</span><span class="p"><span class="pre">[</span></span><a class="reference internal" href="#VeraGridEngine.IO.fmu.Elements.bindings.FmiThreeUInt64ConfigurationValue" title="VeraGridEngine.IO.fmu.Elements.bindings.FmiThreeUInt64ConfigurationValue"><span class="pre">FmiThreeUInt64ConfigurationValue</span></a><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="p"><span class="pre">...</span></span><span class="p"><span class="pre">]</span></span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">None</span></span></span><a class="reference internal" href="../../../_modules/VeraGridEngine/IO/fmu/Elements/bindings.html#validate_fmi_three_configuration_values"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#VeraGridEngine.IO.fmu.Elements.bindings.validate_fmi_three_configuration_values" title="Link to this definition"></a></dt>
+<dd><p>Validate complete and unique Configuration Mode declarations.</p>
+<p>Validation is repeated at each persistence boundary because these light
+declaration objects expose their data for the established importer API.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>configuration_float64_values</strong> – Structural Float64 declarations.</p></li>
+<li><p><strong>configuration_uint64_values</strong> – Structural UInt64 declarations.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>None.</p>
+</dd>
+</dl>
 </dd></dl>
 
 <dl class="py function">
@@ -1639,6 +1696,20 @@ and FMI 1/2 variables.</p></li>
 </dd></dl>
 
 <dl class="py function">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.fmu.Elements.device_configuration.build_output_parameter_name">
+<span class="sig-prename descclassname"><span class="pre">VeraGridEngine.IO.fmu.Elements.device_configuration.</span></span><span class="sig-name descname"><span class="pre">build_output_parameter_name</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">output_var_name</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">str</span></span></span><a class="reference internal" href="../../../_modules/VeraGridEngine/IO/fmu/Elements/device_configuration.html#build_output_parameter_name"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#VeraGridEngine.IO.fmu.Elements.device_configuration.build_output_parameter_name" title="Link to this definition"></a></dt>
+<dd><p>Build the event-parameter variable name associated with one FMU output variable.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>output_var_name</strong> – Symbolic output variable name.</p>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>Event-parameter variable name.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
 <dt class="sig sig-object py" id="VeraGridEngine.IO.fmu.Elements.device_configuration.build_record_from_device_arguments">
 <span class="sig-prename descclassname"><span class="pre">VeraGridEngine.IO.fmu.Elements.device_configuration.</span></span><span class="sig-name descname"><span class="pre">build_record_from_device_arguments</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">domain</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Any</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">config</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="#VeraGridEngine.IO.fmu.Elements.bindings.FmuImportConfig" title="VeraGridEngine.IO.fmu.Elements.bindings.FmuImportConfig"><span class="pre">FmuImportConfig</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">input_bindings</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">tuple</span><span class="p"><span class="pre">[</span></span><span class="pre">Any</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="p"><span class="pre">...</span></span><span class="p"><span class="pre">]</span></span></span></em>, <em class="sig-param"><span class="n"><span class="pre">output_bindings</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">tuple</span><span class="p"><span class="pre">[</span></span><span class="pre">Any</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="p"><span class="pre">...</span></span><span class="p"><span class="pre">]</span></span></span></em>, <em class="sig-param"><span class="n"><span class="pre">output_defaults</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">dict</span><span class="p"><span class="pre">[</span></span><a class="reference internal" href="VeraGridEngine.html#VeraGridEngine.enumerations.VarPowerFlowReferenceType" title="VeraGridEngine.enumerations.VarPowerFlowReferenceType"><span class="pre">VarPowerFlowReferenceType</span></a><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">float</span><span class="p"><span class="pre">]</span></span></span></em>, <em class="sig-param"><span class="n"><span class="pre">block</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="VeraGridEngine.Utils.Symbolic.html#VeraGridEngine.Utils.Symbolic.block.Block" title="VeraGridEngine.Utils.Symbolic.block.Block"><span class="pre">Block</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">worker_limits</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="VeraGridEngine.IO.fmu.html#VeraGridEngine.IO.fmu.worker_host.FmiThreeWorkerHostLimits" title="VeraGridEngine.IO.fmu.worker_host.FmiThreeWorkerHostLimits"><span class="pre">FmiThreeWorkerHostLimits</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">configuration_float64_values</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">tuple</span><span class="p"><span class="pre">[</span></span><a class="reference internal" href="#VeraGridEngine.IO.fmu.Elements.bindings.FmiThreeFloat64ConfigurationValue" title="VeraGridEngine.IO.fmu.Elements.bindings.FmiThreeFloat64ConfigurationValue"><span class="pre">FmiThreeFloat64ConfigurationValue</span></a><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="p"><span class="pre">...</span></span><span class="p"><span class="pre">]</span></span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">()</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">configuration_uint64_values</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">tuple</span><span class="p"><span class="pre">[</span></span><a class="reference internal" href="#VeraGridEngine.IO.fmu.Elements.bindings.FmiThreeUInt64ConfigurationValue" title="VeraGridEngine.IO.fmu.Elements.bindings.FmiThreeUInt64ConfigurationValue"><span class="pre">FmiThreeUInt64ConfigurationValue</span></a><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="p"><span class="pre">...</span></span><span class="p"><span class="pre">]</span></span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">()</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">parameter_bindings</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">tuple</span><span class="p"><span class="pre">[</span></span><a class="reference internal" href="#VeraGridEngine.IO.fmu.Elements.bindings.FmuVariableBinding" title="VeraGridEngine.IO.fmu.Elements.bindings.FmuVariableBinding"><span class="pre">FmuVariableBinding</span></a><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="p"><span class="pre">...</span></span><span class="p"><span class="pre">]</span></span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">()</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="#VeraGridEngine.IO.fmu.Elements.device_configuration.FmuCsDeviceConfigRecord" title="VeraGridEngine.IO.fmu.Elements.device_configuration.FmuCsDeviceConfigRecord"><span class="pre">FmuCsDeviceConfigRecord</span></a></span></span><a class="reference internal" href="../../../_modules/VeraGridEngine/IO/fmu/Elements/device_configuration.html#build_record_from_device_arguments"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#VeraGridEngine.IO.fmu.Elements.device_configuration.build_record_from_device_arguments" title="Link to this definition"></a></dt>
 <dd><p>Build a serializable FMU device record from runtime arguments.</p>
@@ -1659,6 +1730,37 @@ and FMI 1/2 variables.</p></li>
 </dd>
 <dt class="field-even">Returns<span class="colon">:</span></dt>
 <dd class="field-even"><p>Serialized FMU device record.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.fmu.Elements.device_configuration.dump_fmi_three_configuration_values">
+<span class="sig-prename descclassname"><span class="pre">VeraGridEngine.IO.fmu.Elements.device_configuration.</span></span><span class="sig-name descname"><span class="pre">dump_fmi_three_configuration_values</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">configuration_float64_values</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">tuple</span><span class="p"><span class="pre">[</span></span><a class="reference internal" href="#VeraGridEngine.IO.fmu.Elements.bindings.FmiThreeFloat64ConfigurationValue" title="VeraGridEngine.IO.fmu.Elements.bindings.FmiThreeFloat64ConfigurationValue"><span class="pre">FmiThreeFloat64ConfigurationValue</span></a><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="p"><span class="pre">...</span></span><span class="p"><span class="pre">]</span></span></span></em>, <em class="sig-param"><span class="n"><span class="pre">configuration_uint64_values</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">tuple</span><span class="p"><span class="pre">[</span></span><a class="reference internal" href="#VeraGridEngine.IO.fmu.Elements.bindings.FmiThreeUInt64ConfigurationValue" title="VeraGridEngine.IO.fmu.Elements.bindings.FmiThreeUInt64ConfigurationValue"><span class="pre">FmiThreeUInt64ConfigurationValue</span></a><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="p"><span class="pre">...</span></span><span class="p"><span class="pre">]</span></span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">tuple</span><span class="p"><span class="pre">[</span></span><span class="pre">list</span><span class="p"><span class="pre">[</span></span><span class="pre">tuple</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">tuple</span><span class="p"><span class="pre">[</span></span><span class="pre">float</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="p"><span class="pre">...</span></span><span class="p"><span class="pre">]</span></span><span class="p"><span class="pre">]</span></span><span class="p"><span class="pre">]</span></span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">list</span><span class="p"><span class="pre">[</span></span><span class="pre">tuple</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">int</span><span class="p"><span class="pre">]</span></span><span class="p"><span class="pre">]</span></span><span class="p"><span class="pre">]</span></span></span></span><a class="reference internal" href="../../../_modules/VeraGridEngine/IO/fmu/Elements/device_configuration.html#dump_fmi_three_configuration_values"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#VeraGridEngine.IO.fmu.Elements.device_configuration.dump_fmi_three_configuration_values" title="Link to this definition"></a></dt>
+<dd><p>Build the shared declarative Configuration Mode persistence payload.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>configuration_float64_values</strong> – Structural Float64 declarations.</p></li>
+<li><p><strong>configuration_uint64_values</strong> – Structural UInt64 declarations.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>Ordered Float64 and UInt64 primitive payload arrays.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.fmu.Elements.device_configuration.dump_fmi_three_worker_limits">
+<span class="sig-prename descclassname"><span class="pre">VeraGridEngine.IO.fmu.Elements.device_configuration.</span></span><span class="sig-name descname"><span class="pre">dump_fmi_three_worker_limits</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">worker_limits</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="VeraGridEngine.IO.fmu.html#VeraGridEngine.IO.fmu.worker_host.FmiThreeWorkerHostLimits" title="VeraGridEngine.IO.fmu.worker_host.FmiThreeWorkerHostLimits"><span class="pre">FmiThreeWorkerHostLimits</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">dict</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">int</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">float</span><span class="p"><span class="pre">]</span></span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span></span><a class="reference internal" href="../../../_modules/VeraGridEngine/IO/fmu/Elements/device_configuration.html#dump_fmi_three_worker_limits"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#VeraGridEngine.IO.fmu.Elements.device_configuration.dump_fmi_three_worker_limits" title="Link to this definition"></a></dt>
+<dd><p>Build the declarative payload for one optional worker policy.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>worker_limits</strong> – Validated FMI 3 worker supervision policy.</p>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>Primitive persistence payload, or <code class="docutils literal notranslate"><span class="pre">None</span></code> when no policy exists.</p>
 </dd>
 </dl>
 </dd></dl>
@@ -1692,6 +1794,40 @@ and FMI 1/2 variables.</p></li>
 </dd></dl>
 
 <dl class="py function">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.fmu.Elements.device_configuration.load_fmi_three_configuration_values">
+<span class="sig-prename descclassname"><span class="pre">VeraGridEngine.IO.fmu.Elements.device_configuration.</span></span><span class="sig-name descname"><span class="pre">load_fmi_three_configuration_values</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">float64_payload</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="VeraGridEngine.IO.dgs.devices.other.html#VeraGridEngine.IO.dgs.devices.other.elmfile.ElmFile.object" title="VeraGridEngine.IO.dgs.devices.other.elmfile.ElmFile.object"><span class="pre">object</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">uint64_payload</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="VeraGridEngine.IO.dgs.devices.other.html#VeraGridEngine.IO.dgs.devices.other.elmfile.ElmFile.object" title="VeraGridEngine.IO.dgs.devices.other.elmfile.ElmFile.object"><span class="pre">object</span></a></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">tuple</span><span class="p"><span class="pre">[</span></span><span class="pre">tuple</span><span class="p"><span class="pre">[</span></span><a class="reference internal" href="#VeraGridEngine.IO.fmu.Elements.bindings.FmiThreeFloat64ConfigurationValue" title="VeraGridEngine.IO.fmu.Elements.bindings.FmiThreeFloat64ConfigurationValue"><span class="pre">FmiThreeFloat64ConfigurationValue</span></a><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="p"><span class="pre">...</span></span><span class="p"><span class="pre">]</span></span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">tuple</span><span class="p"><span class="pre">[</span></span><a class="reference internal" href="#VeraGridEngine.IO.fmu.Elements.bindings.FmiThreeUInt64ConfigurationValue" title="VeraGridEngine.IO.fmu.Elements.bindings.FmiThreeUInt64ConfigurationValue"><span class="pre">FmiThreeUInt64ConfigurationValue</span></a><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="p"><span class="pre">...</span></span><span class="p"><span class="pre">]</span></span><span class="p"><span class="pre">]</span></span></span></span><a class="reference internal" href="../../../_modules/VeraGridEngine/IO/fmu/Elements/device_configuration.html#load_fmi_three_configuration_values"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#VeraGridEngine.IO.fmu.Elements.device_configuration.load_fmi_three_configuration_values" title="Link to this definition"></a></dt>
+<dd><p>Parse the shared Configuration Mode persistence payload fail-closed.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>float64_payload</strong> – Parsed JSON value for Float64 declarations.</p></li>
+<li><p><strong>uint64_payload</strong> – Parsed JSON value for UInt64 declarations.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>Validated typed Float64 and UInt64 declaration tuples.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.fmu.Elements.device_configuration.load_fmi_three_worker_limits">
+<span class="sig-prename descclassname"><span class="pre">VeraGridEngine.IO.fmu.Elements.device_configuration.</span></span><span class="sig-name descname"><span class="pre">load_fmi_three_worker_limits</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">worker_limits_payload</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="VeraGridEngine.IO.dgs.devices.other.html#VeraGridEngine.IO.dgs.devices.other.elmfile.ElmFile.object" title="VeraGridEngine.IO.dgs.devices.other.elmfile.ElmFile.object"><span class="pre">object</span></a></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="VeraGridEngine.IO.fmu.html#VeraGridEngine.IO.fmu.worker_host.FmiThreeWorkerHostLimits" title="VeraGridEngine.IO.fmu.worker_host.FmiThreeWorkerHostLimits"><span class="pre">FmiThreeWorkerHostLimits</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span></span><a class="reference internal" href="../../../_modules/VeraGridEngine/IO/fmu/Elements/device_configuration.html#load_fmi_three_worker_limits"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#VeraGridEngine.IO.fmu.Elements.device_configuration.load_fmi_three_worker_limits" title="Link to this definition"></a></dt>
+<dd><p>Restore one optional worker policy from declarative persistence data.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>worker_limits_payload</strong> – Parsed JSON value for the worker policy.</p>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>Validated worker limits, or <code class="docutils literal notranslate"><span class="pre">None</span></code> for legacy/absent policies.</p>
+</dd>
+<dt class="field-odd">Raises<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>ValueError</strong> – If the payload is neither an object nor <code class="docutils literal notranslate"><span class="pre">null</span></code>.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
 <dt class="sig sig-object py" id="VeraGridEngine.IO.fmu.Elements.device_configuration.load_fmu_cs_device_config">
 <span class="sig-prename descclassname"><span class="pre">VeraGridEngine.IO.fmu.Elements.device_configuration.</span></span><span class="sig-name descname"><span class="pre">load_fmu_cs_device_config</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">data</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="#VeraGridEngine.IO.fmu.Elements.device_configuration.FmuCsDeviceConfigRecord" title="VeraGridEngine.IO.fmu.Elements.device_configuration.FmuCsDeviceConfigRecord"><span class="pre">FmuCsDeviceConfigRecord</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span></span><a class="reference internal" href="../../../_modules/VeraGridEngine/IO/fmu/Elements/device_configuration.html#load_fmu_cs_device_config"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#VeraGridEngine.IO.fmu.Elements.device_configuration.load_fmu_cs_device_config" title="Link to this definition"></a></dt>
 <dd><p>Deserialize one imported FMU CS device configuration.</p>
@@ -1715,6 +1851,73 @@ and FMI 1/2 variables.</p></li>
 </dd>
 <dt class="field-even">Returns<span class="colon">:</span></dt>
 <dd class="field-even"><p>Parsed configuration record when available.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.fmu.Elements.device_configuration.reference_from_text">
+<span class="sig-prename descclassname"><span class="pre">VeraGridEngine.IO.fmu.Elements.device_configuration.</span></span><span class="sig-name descname"><span class="pre">reference_from_text</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">value</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="VeraGridEngine.html#VeraGridEngine.enumerations.VarPowerFlowReferenceType" title="VeraGridEngine.enumerations.VarPowerFlowReferenceType"><span class="pre">VarPowerFlowReferenceType</span></a></span></span><a class="reference internal" href="../../../_modules/VeraGridEngine/IO/fmu/Elements/device_configuration.html#reference_from_text"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#VeraGridEngine.IO.fmu.Elements.device_configuration.reference_from_text" title="Link to this definition"></a></dt>
+<dd><p>Restore one VeraGrid power-flow reference enum from text.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>value</strong> – Serialized enum value.</p>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>VeraGrid reference enum.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.fmu.Elements.device_configuration.reference_to_text">
+<span class="sig-prename descclassname"><span class="pre">VeraGridEngine.IO.fmu.Elements.device_configuration.</span></span><span class="sig-name descname"><span class="pre">reference_to_text</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">reference</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="VeraGridEngine.html#VeraGridEngine.enumerations.VarPowerFlowReferenceType" title="VeraGridEngine.enumerations.VarPowerFlowReferenceType"><span class="pre">VarPowerFlowReferenceType</span></a></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">str</span></span></span><a class="reference internal" href="../../../_modules/VeraGridEngine/IO/fmu/Elements/device_configuration.html#reference_to_text"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#VeraGridEngine.IO.fmu.Elements.device_configuration.reference_to_text" title="Link to this definition"></a></dt>
+<dd><p>Convert one VeraGrid power-flow reference enum into text.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>reference</strong> – VeraGrid reference enum.</p>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>Serialized enum value.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.fmu.Elements.device_configuration.resolve_parameter_values_from_block">
+<span class="sig-prename descclassname"><span class="pre">VeraGridEngine.IO.fmu.Elements.device_configuration.</span></span><span class="sig-name descname"><span class="pre">resolve_parameter_values_from_block</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">parameter_bindings</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">tuple</span><span class="p"><span class="pre">[</span></span><a class="reference internal" href="#VeraGridEngine.IO.fmu.Elements.bindings.FmuVariableBinding" title="VeraGridEngine.IO.fmu.Elements.bindings.FmuVariableBinding"><span class="pre">FmuVariableBinding</span></a><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="p"><span class="pre">...</span></span><span class="p"><span class="pre">]</span></span></span></em>, <em class="sig-param"><span class="n"><span class="pre">block</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="VeraGridEngine.Utils.Symbolic.html#VeraGridEngine.Utils.Symbolic.block.Block" title="VeraGridEngine.Utils.Symbolic.block.Block"><span class="pre">Block</span></a></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">tuple</span><span class="p"><span class="pre">[</span></span><a class="reference internal" href="#VeraGridEngine.IO.fmu.Elements.bindings.FmuFloat64ParameterValue" title="VeraGridEngine.IO.fmu.Elements.bindings.FmuFloat64ParameterValue"><span class="pre">FmuFloat64ParameterValue</span></a><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="p"><span class="pre">...</span></span><span class="p"><span class="pre">]</span></span></span></span><a class="reference internal" href="../../../_modules/VeraGridEngine/IO/fmu/Elements/device_configuration.html#resolve_parameter_values_from_block"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#VeraGridEngine.IO.fmu.Elements.device_configuration.resolve_parameter_values_from_block" title="Link to this definition"></a></dt>
+<dd><p>Resolve current Block constants through strict persisted identities.</p>
+<p>Persisted mappings are untrusted data. Every field and every current Block
+owner is validated before any runtime specification can be constructed.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>parameter_bindings</strong> – Persisted Block-symbol to FMU-name mappings.</p></li>
+<li><p><strong>block</strong> – Current canonical Block owning parameter constants.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>Ephemeral ordered runtime parameter values.</p>
+</dd>
+<dt class="field-odd">Raises<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>ValueError</strong> – If a mapping or current Block value is ambiguous or invalid.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.fmu.Elements.device_configuration.validate_parameter_binding_identities">
+<span class="sig-prename descclassname"><span class="pre">VeraGridEngine.IO.fmu.Elements.device_configuration.</span></span><span class="sig-name descname"><span class="pre">validate_parameter_binding_identities</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">parameter_bindings</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">tuple</span><span class="p"><span class="pre">[</span></span><a class="reference internal" href="#VeraGridEngine.IO.fmu.Elements.bindings.FmuVariableBinding" title="VeraGridEngine.IO.fmu.Elements.bindings.FmuVariableBinding"><span class="pre">FmuVariableBinding</span></a><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="p"><span class="pre">...</span></span><span class="p"><span class="pre">]</span></span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">None</span></span></span><a class="reference internal" href="../../../_modules/VeraGridEngine/IO/fmu/Elements/device_configuration.html#validate_parameter_binding_identities"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#VeraGridEngine.IO.fmu.Elements.device_configuration.validate_parameter_binding_identities" title="Link to this definition"></a></dt>
+<dd><p>Validate persisted parameter identities independently from Block data.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>parameter_bindings</strong> – Ordered Block-symbol to FMU-name mappings.</p>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>None.</p>
+</dd>
+<dt class="field-odd">Raises<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>ValueError</strong> – If ownership, identity, uniqueness, or transform is invalid.</p>
 </dd>
 </dl>
 </dd></dl>

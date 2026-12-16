@@ -5,16 +5,16 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>VeraGridEngine.Devices.Branches.overhead_line_type &mdash; VeraGrid 7.0.2 documentation</title>
+  <title>VeraGridEngine.Devices.Branches.overhead_line_type &mdash; VeraGrid 7.0.3 documentation</title>
       <link rel="stylesheet" type="text/css" href="../../../../_static/pygments.css?v=b86133f3" />
       <link rel="stylesheet" type="text/css" href="../../../../_static/css/theme.css?v=9edc463e" />
       <link rel="stylesheet" type="text/css" href="../../../../_static/graphviz.css?v=4ae1632d" />
-      <link rel="stylesheet" type="text/css" href="../../../../_static/style.css?v=ba3a54df" />
+      <link rel="stylesheet" type="text/css" href="../../../../_static/style.css?v=093d7a93" />
 
   
       <script src="../../../../_static/jquery.js?v=5d32c60e"></script>
       <script src="../../../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
-      <script src="../../../../_static/documentation_options.js?v=7c65b01c"></script>
+      <script src="../../../../_static/documentation_options.js?v=d81d3405"></script>
       <script src="../../../../_static/doctools.js?v=fd6eb6e6"></script>
       <script src="../../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../../../_static/js/theme.js"></script>
@@ -32,6 +32,7 @@
           
           <a href="../../../../index.html" class="icon icon-home">
             VeraGrid
+              <img src="../../../../_static/veragrid-logo.svg" class="logo" alt="Logo"/>
           </a>
 <div role="search">
   <form id="rtd-search-form" class="wy-form" action="../../../../search.html" method="get">
@@ -804,14 +805,14 @@
 <a class="viewcode-back" href="../../../../rst_source/api/auto/VeraGridEngine.Devices.Branches.html#VeraGridEngine.Devices.Branches.overhead_line_type.WireInTower.set_phase">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">set_phase</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">phase</span><span class="p">:</span> <span class="nb">int</span><span class="p">):</span>
 <span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
-<span class="sd">        Pase setter</span>
+<span class="sd">        Phase setter. The phase numbers map to circuits as follows::</span>
 
-<span class="sd">         A    B    C   circuit_idx</span>
-<span class="sd">        --------------------------</span>
-<span class="sd">         1    2    3       1</span>
-<span class="sd">         4    5    6       2</span>
-<span class="sd">         7    8    9       3</span>
-<span class="sd">         ...</span>
+<span class="sd">             A    B    C   circuit_idx</span>
+<span class="sd">            --------------------------</span>
+<span class="sd">             1    2    3       1</span>
+<span class="sd">             4    5    6       2</span>
+<span class="sd">             7    8    9       3</span>
+<span class="sd">             ...</span>
 
 <span class="sd">        :param phase:</span>
 <span class="sd">        :return: None</span>

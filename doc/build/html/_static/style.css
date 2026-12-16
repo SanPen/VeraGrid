@@ -1,5 +1,114 @@
+/* eRoots' digital palette and typography, applied to the existing RTD theme. */
+body, .wy-nav-content, .wy-menu, .wy-side-nav-search input {
+  font-family: Ubuntu, Arial, sans-serif;
+}
+
+h1, h2, h3, h4, h5, h6, legend {
+  font-family: Ubuntu, Arial, sans-serif;
+  color: #03384f;
+  letter-spacing: -0.02em;
+}
+
+code, pre, .rst-content tt, .rst-content code {
+  font-family: "Ubuntu Mono", "Courier New", monospace;
+}
+
+.wy-nav-side, .wy-side-scroll { background: #f5fdff; }
+.wy-nav-side { border-right: 1px solid #d5e8ed; }
+
+.wy-side-nav-search, .wy-nav-top {
+  background: #03384f;
+}
+
+.wy-side-nav-search > a img.logo {
+  width: 200px;
+  max-width: 100%;
+  height: auto;
+}
+
+.wy-side-nav-search input[type="text"] {
+  border: 1px solid #819ba7;
+  border-radius: 8px;
+}
+
+.wy-side-nav-search { padding: 24px 20px; margin-bottom: 12px; }
+.wy-side-nav-search > a { margin-bottom: 18px; }
+.wy-menu-vertical header, .wy-menu-vertical p.caption { color: #007caa; }
+.wy-menu-vertical a { color: #355968; line-height: 1.4; }
+.wy-menu-vertical a:hover, .wy-menu-vertical a:focus { background: #e1f7ff; }
+.wy-menu-vertical li.current { background: #eaf6f8; }
+.wy-menu-vertical li.current a { color: #355968; border: 0; }
+.wy-menu-vertical li.current a:hover { background: #d7eff4; }
+.wy-menu-vertical li.current > a,
+.wy-menu-vertical li.on a { background: #e1f7ff; color: #03384f; }
+.wy-menu-vertical li.toctree-l1.current > a {
+  border: 0;
+  border-left: 4px solid #00c684;
+}
+.wy-menu-vertical li.current > a:hover, .wy-menu-vertical li.on a:hover { background: #d7eff4; }
+
+.wy-nav-content-wrap { background: #fff; }
 .wy-nav-content {
-    max-width: 960px !important;
+  max-width: 1080px;
+  min-height: 100vh;
+  margin: 0 auto;
+  padding: 3rem 4rem;
+}
+
+.wy-breadcrumbs { color: #627d89; font-size: 0.875rem; }
+.wy-breadcrumbs + hr { border-color: #e1edf0; margin: 20px 0 36px; }
+
+.rst-content { color: #022633; }
+.rst-content p, .rst-content li { line-height: 1.65; }
+.rst-content a { color: #00678d; }
+.rst-content a:hover { color: #03384f; text-decoration: underline; }
+.rst-content a:focus-visible, .wy-menu a:focus-visible, input:focus-visible {
+  outline: 3px solid #00c684;
+  outline-offset: 2px;
+}
+
+.rst-content h1 { font-size: 2.4rem; line-height: 1.15; }
+.rst-content h1::after {
+  content: "";
+  display: block;
+  width: 48px;
+  height: 4px;
+  margin-top: 16px;
+  background: #00c684;
+}
+
+.rst-content .note, .rst-content .seealso, .rst-content .tip {
+  background: #f5fdff;
+  border: 1px solid #b8dce7;
+  border-radius: 8px;
+  overflow: hidden;
+}
+.rst-content .note .admonition-title,
+.rst-content .seealso .admonition-title,
+.rst-content .tip .admonition-title { background: #03384f; }
+.rst-content div[class^="highlight"] { border-radius: 4px; }
+.rst-content table.docutils th { background: #e1f7ff; color: #03384f; }
+.btn { border-radius: 8px; }
+
+.docs-quicklinks {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+  gap: 16px;
+  margin: 32px 0 40px;
+}
+.docs-quicklink {
+  padding: 24px;
+  border: 1px solid #cfe4e9;
+  border-radius: 16px;
+  background: #f5fdff;
+}
+.docs-quicklink p { margin-bottom: 12px; }
+.docs-quicklink p:first-child { color: #03384f; font-size: 1.15rem; }
+.docs-quicklink p:last-child { margin-bottom: 0; font-weight: 700; }
+
+@media screen and (max-width: 768px) {
+  .wy-nav-content { padding: 1.5rem; }
+  .rst-content h1 { font-size: 2rem; }
 }
 
 /* Keep the wide Block anatomy reference inside the article column. */
@@ -35,3 +144,55 @@
     width: auto;
   }
 }
+
+/* Dark surfaces use the brand's deep blues; code blocks retain their syntax colors. */
+body, .wy-nav-content-wrap, .wy-nav-content { background: #022633; color: #e1f7ff; }
+.wy-nav-side, .wy-side-scroll { background: #062f3d; }
+.wy-nav-side { border-color: #28505d; }
+.wy-side-nav-search, .wy-nav-top { background: #03384f; }
+.wy-menu-vertical header, .wy-menu-vertical p.caption { color: #40fe9f; }
+.wy-menu-vertical a, .wy-menu-vertical li.current a { color: #d3eaf0; }
+.wy-menu-vertical li.current { background: #0c3b4a; }
+.wy-menu-vertical a:hover, .wy-menu-vertical a:focus,
+.wy-menu-vertical li.current a:hover, .wy-menu-vertical li.current > a:hover,
+.wy-menu-vertical li.on a:hover { background: #164b59; }
+.wy-menu-vertical li.current > a, .wy-menu-vertical li.on a {
+  background: #164653;
+  color: #fff;
+}
+.wy-menu-vertical li button.toctree-expand,
+.wy-menu-vertical li.current > a button.toctree-expand { color: #c4e7ed; }
+
+.rst-content, .rst-content p, .rst-content li { color: #e1f7ff; }
+h1, h2, h3, h4, h5, h6, legend, .rst-content h1, .rst-content h2,
+.rst-content h3, .rst-content h4, .rst-content h5, .rst-content h6 { color: #f5fdff; }
+.rst-content a { color: #40fe9f; }
+.rst-content a:hover { color: #9fffd0; }
+.wy-breadcrumbs, .rst-content footer { color: #aecbd3; }
+.wy-breadcrumbs + hr, .rst-content footer hr { border-color: #28505d; }
+
+.docs-quicklink, .rst-content .note, .rst-content .seealso, .rst-content .tip {
+  background: #0b3a49;
+  border-color: #37616d;
+}
+.docs-quicklink p:first-child { color: #fff; }
+.rst-content .admonition { background: #0b3a49; color: #e1f7ff; }
+.rst-content .admonition .admonition-title { color: #fff; }
+.rst-content .admonition p { color: inherit; }
+.rst-content table.docutils, .rst-content table.docutils td,
+.rst-content table.docutils th, .rst-content table.field-list td,
+.rst-content table.field-list th, .rst-content .wy-table td,
+.rst-content .wy-table th { border-color: #416773; }
+.rst-content table.docutils th, .rst-content table.field-list th,
+.rst-content .wy-table th { background: #164653; color: #fff; }
+.rst-content table.docutils td, .rst-content table.field-list td,
+.rst-content .wy-table td { background: #0b3a49; color: #e1f7ff; }
+.rst-content table.docutils:not(.field-list) tr:nth-child(2n-1) td,
+.rst-content .wy-table-striped tr:nth-child(2n-1) td { background: #103f4d; }
+.rst-content table caption { color: #e1f7ff; }
+.rst-content code, .rst-content tt { background: #164653; border-color: #37616d; color: #b6ffda; }
+.rst-content div[class^="highlight"], .rst-content .highlight { background: #f8f8f8; }
+.rst-content .highlight pre { color: #202020; }
+.rst-content img.math { filter: invert(1); }
+.btn, .btn-neutral { background: #164653 !important; color: #f5fdff !important; border-color: #37616d; }
+.btn:hover, .btn-neutral:hover { background: #236174 !important; }

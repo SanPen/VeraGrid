@@ -1,0 +1,954 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../../../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VeraGridEngine.Templates.Rms.load_characteristics package &mdash; VeraGrid 7.0.3 documentation</title>
+      <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/graphviz.css?v=4ae1632d" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/style.css?v=551622eb" />
+
+  
+      <script src="../../../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../../../_static/documentation_options.js?v=d81d3405"></script>
+      <script src="../../../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../../../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../../../genindex.html" />
+    <link rel="search" title="Search" href="../../../search.html" />
+    <link rel="next" title="VeraGridEngine.Templates.Rms.power_system_stabilizers package" href="VeraGridEngine.Templates.Rms.power_system_stabilizers.html" />
+    <link rel="prev" title="VeraGridEngine.Templates.Rms.line package" href="VeraGridEngine.Templates.Rms.line.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../../../index.html" class="icon icon-home">
+            VeraGrid
+              <img src="../../../_static/veragrid-logo.svg" class="logo" alt="Logo"/>
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../../../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/installation.html">💽 Installation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/user_interface.html">📊 User interface</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/veragrid_scripting_guide.html">📑 VeraGrid scripting guide</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/grid_analysis.html">🔎 Grid analysis</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/structure.html">🌁 Structure of VeraGrid</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/modelling.html">📐 Grid Modelling</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/device_relationships.html">🌟 Device Relationship Graph</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/model_debugging.html">🪲 Model debugging</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/file_operations.html">💾 File loading and saving</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/import.html">Importing data</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/export.html">Exporting data</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/topology.html">🌵 Topology</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/clustering.html">🎳 Clustering</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/grid_reduction.html">👾 Grid Reduction</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/procedural_grid.html">🕸️ Procedural Grid Expansion</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/power_flow.html">🔥 Power flow</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/harmonics.html">🌊 Three-phase harmonics</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/linear_analysis.html">📏 Linear analysis</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/optimal_power_flow.html">🏁 Optimal power flow</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/sddp.html">💧🔋 Stochastic Dual Dynamic Programming (SDDP)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/short_circuit.html">⚡ Short-Circuit</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/protection_coordination.html">🛡️ Protection Coordination</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/protection_sequence.html">⚡ Protection Operation Sequences</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/stochastic_power_flow.html">🎲 Stochastic power flow</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/continuation_power_flow.html">➿ Continuation power flow</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/sigma_analysis.html">🌘 Sigma analysis</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/solar_wizard.html">☀️ Solar power wizard</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/contingency_analysis.html">💥 Contingency analysis</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/investment_optimization.html">🏦 Investment optimization</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/cascading.html">🎢 Cascading</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/net_transfer_capacity.html">🚢 Net transfer capacity optimization</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/nodal_hosting_capacity.html">🏭 Nodal hosting capacity</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/reliability.html">🚧 Reliability</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/state_estimation.html">🌀 State estimation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/dynamic_simulations.html">🧲 Dynamic simulations</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/fmu.html">🔌 Functional Mock-up Units (FMUs)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/development.html">💻 Development</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/plugins.html">🧩 Plugins</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/license.html">📜 License</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/data_models.html">Data Models</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="modules.html">VeraGridEngine</a><ul class="current">
+<li class="toctree-l2 current"><a class="reference internal" href="VeraGridEngine.html">VeraGridEngine package</a><ul class="current">
+<li class="toctree-l3 current"><a class="reference internal" href="VeraGridEngine.html#subpackages">Subpackages</a><ul class="current">
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.Compilers.html">VeraGridEngine.Compilers package</a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.DataStructures.html">VeraGridEngine.DataStructures package</a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.Devices.html">VeraGridEngine.Devices package</a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.html">VeraGridEngine.IO package</a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.Simulations.html">VeraGridEngine.Simulations package</a></li>
+<li class="toctree-l4 current"><a class="reference internal" href="VeraGridEngine.Templates.html">VeraGridEngine.Templates package</a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.Topology.html">VeraGridEngine.Topology package</a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.Utils.html">VeraGridEngine.Utils package</a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.data.html">VeraGridEngine.data package</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="VeraGridEngine.html#submodules">Submodules</a></li>
+<li class="toctree-l3"><a class="reference internal" href="VeraGridEngine.html#module-VeraGridEngine.api">VeraGridEngine.api module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="VeraGridEngine.html#module-VeraGridEngine.basic_structures">VeraGridEngine.basic_structures module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="VeraGridEngine.html#module-VeraGridEngine.data_logger">VeraGridEngine.data_logger module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="VeraGridEngine.html#module-VeraGridEngine.enumerations">VeraGridEngine.enumerations module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="VeraGridEngine.html#module-VeraGridEngine">Module contents</a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../../index.html">VeraGrid</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../../../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="modules.html">VeraGridEngine</a></li>
+          <li class="breadcrumb-item"><a href="VeraGridEngine.html">VeraGridEngine package</a></li>
+          <li class="breadcrumb-item"><a href="VeraGridEngine.Templates.html">VeraGridEngine.Templates package</a></li>
+          <li class="breadcrumb-item"><a href="VeraGridEngine.Templates.Rms.html">VeraGridEngine.Templates.Rms package</a></li>
+      <li class="breadcrumb-item active">VeraGridEngine.Templates.Rms.load_characteristics package</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="../../../_sources/rst_source/api/auto/VeraGridEngine.Templates.Rms.load_characteristics.rst.txt" rel="nofollow"> View page source</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="veragridengine-templates-rms-load-characteristics-package">
+<h1>VeraGridEngine.Templates.Rms.load_characteristics package<a class="headerlink" href="#veragridengine-templates-rms-load-characteristics-package" title="Link to this heading"></a></h1>
+<section id="submodules">
+<h2>Submodules<a class="headerlink" href="#submodules" title="Link to this heading"></a></h2>
+</section>
+<section id="module-VeraGridEngine.Templates.Rms.load_characteristics.acmt_characteristic">
+<span id="veragridengine-templates-rms-load-characteristics-acmt-characteristic-module"></span><h2>VeraGridEngine.Templates.Rms.load_characteristics.acmt_characteristic module<a class="headerlink" href="#module-VeraGridEngine.Templates.Rms.load_characteristics.acmt_characteristic" title="Link to this heading"></a></h2>
+<p>Run and stall power characteristic for the PSS/E ACMT motor.</p>
+<dl class="py class">
+<dt class="sig sig-object py" id="VeraGridEngine.Templates.Rms.load_characteristics.acmt_characteristic.AcmtCharacteristicParameters">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">VeraGridEngine.Templates.Rms.load_characteristics.acmt_characteristic.</span></span><span class="sig-name descname"><span class="pre">AcmtCharacteristicParameters</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">power_factor</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">stall_resistance_pu</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">stall_reactance_pu</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">kp1</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">np1</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">kq1</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">nq1</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">kp2</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">np2</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">kq2</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">nq2</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">breakdown_voltage_pu</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">active_frequency_coefficient</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">0.0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">reactive_frequency_coefficient</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">0.0</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../../_modules/VeraGridEngine/Templates/Rms/load_characteristics/acmt_characteristic.html#AcmtCharacteristicParameters"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#VeraGridEngine.Templates.Rms.load_characteristics.acmt_characteristic.AcmtCharacteristicParameters" title="Link to this definition"></a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">object</span></code></p>
+<p>Hold the ACMT running curve and stalled-motor impedance.</p>
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.Templates.Rms.load_characteristics.acmt_characteristic.AcmtCharacteristicParameters.active_frequency_coefficient">
+<span class="sig-name descname"><span class="pre">active_frequency_coefficient</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">float</span></span><a class="headerlink" href="#VeraGridEngine.Templates.Rms.load_characteristics.acmt_characteristic.AcmtCharacteristicParameters.active_frequency_coefficient" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.Templates.Rms.load_characteristics.acmt_characteristic.AcmtCharacteristicParameters.breakdown_voltage_pu">
+<span class="sig-name descname"><span class="pre">breakdown_voltage_pu</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">float</span></span><a class="headerlink" href="#VeraGridEngine.Templates.Rms.load_characteristics.acmt_characteristic.AcmtCharacteristicParameters.breakdown_voltage_pu" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.Templates.Rms.load_characteristics.acmt_characteristic.AcmtCharacteristicParameters.kp1">
+<span class="sig-name descname"><span class="pre">kp1</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">float</span></span><a class="headerlink" href="#VeraGridEngine.Templates.Rms.load_characteristics.acmt_characteristic.AcmtCharacteristicParameters.kp1" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.Templates.Rms.load_characteristics.acmt_characteristic.AcmtCharacteristicParameters.kp2">
+<span class="sig-name descname"><span class="pre">kp2</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">float</span></span><a class="headerlink" href="#VeraGridEngine.Templates.Rms.load_characteristics.acmt_characteristic.AcmtCharacteristicParameters.kp2" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.Templates.Rms.load_characteristics.acmt_characteristic.AcmtCharacteristicParameters.kq1">
+<span class="sig-name descname"><span class="pre">kq1</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">float</span></span><a class="headerlink" href="#VeraGridEngine.Templates.Rms.load_characteristics.acmt_characteristic.AcmtCharacteristicParameters.kq1" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.Templates.Rms.load_characteristics.acmt_characteristic.AcmtCharacteristicParameters.kq2">
+<span class="sig-name descname"><span class="pre">kq2</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">float</span></span><a class="headerlink" href="#VeraGridEngine.Templates.Rms.load_characteristics.acmt_characteristic.AcmtCharacteristicParameters.kq2" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.Templates.Rms.load_characteristics.acmt_characteristic.AcmtCharacteristicParameters.np1">
+<span class="sig-name descname"><span class="pre">np1</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">float</span></span><a class="headerlink" href="#VeraGridEngine.Templates.Rms.load_characteristics.acmt_characteristic.AcmtCharacteristicParameters.np1" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.Templates.Rms.load_characteristics.acmt_characteristic.AcmtCharacteristicParameters.np2">
+<span class="sig-name descname"><span class="pre">np2</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">float</span></span><a class="headerlink" href="#VeraGridEngine.Templates.Rms.load_characteristics.acmt_characteristic.AcmtCharacteristicParameters.np2" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.Templates.Rms.load_characteristics.acmt_characteristic.AcmtCharacteristicParameters.nq1">
+<span class="sig-name descname"><span class="pre">nq1</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">float</span></span><a class="headerlink" href="#VeraGridEngine.Templates.Rms.load_characteristics.acmt_characteristic.AcmtCharacteristicParameters.nq1" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.Templates.Rms.load_characteristics.acmt_characteristic.AcmtCharacteristicParameters.nq2">
+<span class="sig-name descname"><span class="pre">nq2</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">float</span></span><a class="headerlink" href="#VeraGridEngine.Templates.Rms.load_characteristics.acmt_characteristic.AcmtCharacteristicParameters.nq2" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.Templates.Rms.load_characteristics.acmt_characteristic.AcmtCharacteristicParameters.power_factor">
+<span class="sig-name descname"><span class="pre">power_factor</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">float</span></span><a class="headerlink" href="#VeraGridEngine.Templates.Rms.load_characteristics.acmt_characteristic.AcmtCharacteristicParameters.power_factor" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.Templates.Rms.load_characteristics.acmt_characteristic.AcmtCharacteristicParameters.reactive_frequency_coefficient">
+<span class="sig-name descname"><span class="pre">reactive_frequency_coefficient</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">float</span></span><a class="headerlink" href="#VeraGridEngine.Templates.Rms.load_characteristics.acmt_characteristic.AcmtCharacteristicParameters.reactive_frequency_coefficient" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.Templates.Rms.load_characteristics.acmt_characteristic.AcmtCharacteristicParameters.stall_reactance_pu">
+<span class="sig-name descname"><span class="pre">stall_reactance_pu</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">float</span></span><a class="headerlink" href="#VeraGridEngine.Templates.Rms.load_characteristics.acmt_characteristic.AcmtCharacteristicParameters.stall_reactance_pu" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.Templates.Rms.load_characteristics.acmt_characteristic.AcmtCharacteristicParameters.stall_resistance_pu">
+<span class="sig-name descname"><span class="pre">stall_resistance_pu</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">float</span></span><a class="headerlink" href="#VeraGridEngine.Templates.Rms.load_characteristics.acmt_characteristic.AcmtCharacteristicParameters.stall_resistance_pu" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="VeraGridEngine.Templates.Rms.load_characteristics.acmt_characteristic.build_acmt_power_characteristic">
+<span class="sig-prename descclassname"><span class="pre">VeraGridEngine.Templates.Rms.load_characteristics.acmt_characteristic.</span></span><span class="sig-name descname"><span class="pre">build_acmt_power_characteristic</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">vf</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="VeraGridEngine.Devices.Dynamic.html#VeraGridEngine.Devices.Dynamic.var_factory.VarFactory" title="VeraGridEngine.Devices.Dynamic.var_factory.VarFactory"><span class="pre">VarFactory</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">name</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">parameters</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="#VeraGridEngine.Templates.Rms.load_characteristics.acmt_characteristic.AcmtCharacteristicParameters" title="VeraGridEngine.Templates.Rms.load_characteristics.acmt_characteristic.AcmtCharacteristicParameters"><span class="pre">AcmtCharacteristicParameters</span></a></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="VeraGridEngine.Devices.Dynamic.html#VeraGridEngine.Devices.Dynamic.rms_template.RmsModelTemplate" title="VeraGridEngine.Devices.Dynamic.rms_template.RmsModelTemplate"><span class="pre">RmsModelTemplate</span></a></span></span><a class="reference internal" href="../../../_modules/VeraGridEngine/Templates/Rms/load_characteristics/acmt_characteristic.html#build_acmt_power_characteristic"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#VeraGridEngine.Templates.Rms.load_characteristics.acmt_characteristic.build_acmt_power_characteristic" title="Link to this definition"></a></dt>
+<dd><p>Build ACMT P/Q curves for host-provided voltage, frequency and run state.</p>
+<p>The input <code class="docutils literal notranslate"><span class="pre">Running</span></code> selects the published compressor curve or its
+<code class="docutils literal notranslate"><span class="pre">Rstall</span> <span class="pre">+</span> <span class="pre">j</span> <span class="pre">Xstall</span></code> impedance. Timers, protection logic and state changes
+belong to the composite host and are deliberately not inferred here.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>vf</strong> – Variable factory owning this component’s symbolic variables.</p></li>
+<li><p><strong>name</strong> – Unique component instance name.</p></li>
+<li><p><strong>parameters</strong> – Source coefficients with load-factor voltage adjustment applied.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>Load component with P/Q in motor-MVA-base per-unit.</p>
+</dd>
+<dt class="field-odd">Raises<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>ValueError</strong> – If a source coefficient is nonfinite or inconsistent.</p>
+</dd>
+</dl>
+</dd></dl>
+
+</section>
+<section id="module-VeraGridEngine.Templates.Rms.load_characteristics.acmt_measurement_filters">
+<span id="veragridengine-templates-rms-load-characteristics-acmt-measurement-filters-module"></span><h2>VeraGridEngine.Templates.Rms.load_characteristics.acmt_measurement_filters module<a class="headerlink" href="#module-VeraGridEngine.Templates.Rms.load_characteristics.acmt_measurement_filters" title="Link to this heading"></a></h2>
+<p>Voltage and frequency filters for the PSS/E ACMT compressor model.</p>
+<dl class="py class">
+<dt class="sig sig-object py" id="VeraGridEngine.Templates.Rms.load_characteristics.acmt_measurement_filters.AcmtMeasurementFilterParameters">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">VeraGridEngine.Templates.Rms.load_characteristics.acmt_measurement_filters.</span></span><span class="sig-name descname"><span class="pre">AcmtMeasurementFilterParameters</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">voltage_time</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">frequency_time</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">initial_voltage_pu</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">initial_frequency_pu</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">1.0</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../../_modules/VeraGridEngine/Templates/Rms/load_characteristics/acmt_measurement_filters.html#AcmtMeasurementFilterParameters"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#VeraGridEngine.Templates.Rms.load_characteristics.acmt_measurement_filters.AcmtMeasurementFilterParameters" title="Link to this definition"></a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">object</span></code></p>
+<p>Store the ACMT measurement lags and solved initial input values.</p>
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.Templates.Rms.load_characteristics.acmt_measurement_filters.AcmtMeasurementFilterParameters.frequency_time">
+<span class="sig-name descname"><span class="pre">frequency_time</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">float</span></span><a class="headerlink" href="#VeraGridEngine.Templates.Rms.load_characteristics.acmt_measurement_filters.AcmtMeasurementFilterParameters.frequency_time" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.Templates.Rms.load_characteristics.acmt_measurement_filters.AcmtMeasurementFilterParameters.initial_frequency_pu">
+<span class="sig-name descname"><span class="pre">initial_frequency_pu</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">float</span></span><a class="headerlink" href="#VeraGridEngine.Templates.Rms.load_characteristics.acmt_measurement_filters.AcmtMeasurementFilterParameters.initial_frequency_pu" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.Templates.Rms.load_characteristics.acmt_measurement_filters.AcmtMeasurementFilterParameters.initial_voltage_pu">
+<span class="sig-name descname"><span class="pre">initial_voltage_pu</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">float</span></span><a class="headerlink" href="#VeraGridEngine.Templates.Rms.load_characteristics.acmt_measurement_filters.AcmtMeasurementFilterParameters.initial_voltage_pu" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.Templates.Rms.load_characteristics.acmt_measurement_filters.AcmtMeasurementFilterParameters.voltage_time">
+<span class="sig-name descname"><span class="pre">voltage_time</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">float</span></span><a class="headerlink" href="#VeraGridEngine.Templates.Rms.load_characteristics.acmt_measurement_filters.AcmtMeasurementFilterParameters.voltage_time" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="VeraGridEngine.Templates.Rms.load_characteristics.acmt_measurement_filters.build_acmt_measurement_filters">
+<span class="sig-prename descclassname"><span class="pre">VeraGridEngine.Templates.Rms.load_characteristics.acmt_measurement_filters.</span></span><span class="sig-name descname"><span class="pre">build_acmt_measurement_filters</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">vf</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="VeraGridEngine.Devices.Dynamic.html#VeraGridEngine.Devices.Dynamic.var_factory.VarFactory" title="VeraGridEngine.Devices.Dynamic.var_factory.VarFactory"><span class="pre">VarFactory</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">name</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">parameters</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="#VeraGridEngine.Templates.Rms.load_characteristics.acmt_measurement_filters.AcmtMeasurementFilterParameters" title="VeraGridEngine.Templates.Rms.load_characteristics.acmt_measurement_filters.AcmtMeasurementFilterParameters"><span class="pre">AcmtMeasurementFilterParameters</span></a></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="VeraGridEngine.Devices.Dynamic.html#VeraGridEngine.Devices.Dynamic.rms_template.RmsModelTemplate" title="VeraGridEngine.Devices.Dynamic.rms_template.RmsModelTemplate"><span class="pre">RmsModelTemplate</span></a></span></span><a class="reference internal" href="../../../_modules/VeraGridEngine/Templates/Rms/load_characteristics/acmt_measurement_filters.html#build_acmt_measurement_filters"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#VeraGridEngine.Templates.Rms.load_characteristics.acmt_measurement_filters.build_acmt_measurement_filters" title="Link to this definition"></a></dt>
+<dd><p>Build the ACMT filtered voltage and absolute-frequency states.</p>
+<p>The second output is filtered <code class="docutils literal notranslate"><span class="pre">frequency_pu</span> <span class="pre">-</span> <span class="pre">1</span></code> because the ACMT P/Q
+characteristic uses frequency deviation while its source state is absolute
+per-unit bus frequency.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>vf</strong> – Variable factory owning this component’s equations.</p></li>
+<li><p><strong>name</strong> – Unique measurement-filter instance name.</p></li>
+<li><p><strong>parameters</strong> – Source lags and solved initial measurements.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>Component with two host inputs and filtered voltage/deviation outputs.</p>
+</dd>
+<dt class="field-odd">Raises<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>ValueError</strong> – If time constants or initial measurements are invalid.</p>
+</dd>
+</dl>
+</dd></dl>
+
+</section>
+<section id="module-VeraGridEngine.Templates.Rms.load_characteristics.acmt_thermal">
+<span id="veragridengine-templates-rms-load-characteristics-acmt-thermal-module"></span><h2>VeraGridEngine.Templates.Rms.load_characteristics.acmt_thermal module<a class="headerlink" href="#module-VeraGridEngine.Templates.Rms.load_characteristics.acmt_thermal" title="Link to this heading"></a></h2>
+<p>Thermal relay channel for the PSS/E ACMT compressor model.</p>
+<dl class="py class">
+<dt class="sig sig-object py" id="VeraGridEngine.Templates.Rms.load_characteristics.acmt_thermal.AcmtThermalParameters">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">VeraGridEngine.Templates.Rms.load_characteristics.acmt_thermal.</span></span><span class="sig-name descname"><span class="pre">AcmtThermalParameters</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">time_constant</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">trip_start_temperature</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">trip_end_temperature</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">initial_temperature</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../../_modules/VeraGridEngine/Templates/Rms/load_characteristics/acmt_thermal.html#AcmtThermalParameters"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#VeraGridEngine.Templates.Rms.load_characteristics.acmt_thermal.AcmtThermalParameters" title="Link to this definition"></a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">object</span></code></p>
+<p>Store the compressor winding thermal relay settings.</p>
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.Templates.Rms.load_characteristics.acmt_thermal.AcmtThermalParameters.initial_temperature">
+<span class="sig-name descname"><span class="pre">initial_temperature</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">float</span></span><a class="headerlink" href="#VeraGridEngine.Templates.Rms.load_characteristics.acmt_thermal.AcmtThermalParameters.initial_temperature" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.Templates.Rms.load_characteristics.acmt_thermal.AcmtThermalParameters.time_constant">
+<span class="sig-name descname"><span class="pre">time_constant</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">float</span></span><a class="headerlink" href="#VeraGridEngine.Templates.Rms.load_characteristics.acmt_thermal.AcmtThermalParameters.time_constant" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.Templates.Rms.load_characteristics.acmt_thermal.AcmtThermalParameters.trip_end_temperature">
+<span class="sig-name descname"><span class="pre">trip_end_temperature</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">float</span></span><a class="headerlink" href="#VeraGridEngine.Templates.Rms.load_characteristics.acmt_thermal.AcmtThermalParameters.trip_end_temperature" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.Templates.Rms.load_characteristics.acmt_thermal.AcmtThermalParameters.trip_start_temperature">
+<span class="sig-name descname"><span class="pre">trip_start_temperature</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">float</span></span><a class="headerlink" href="#VeraGridEngine.Templates.Rms.load_characteristics.acmt_thermal.AcmtThermalParameters.trip_start_temperature" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="VeraGridEngine.Templates.Rms.load_characteristics.acmt_thermal.build_acmt_thermal_relay">
+<span class="sig-prename descclassname"><span class="pre">VeraGridEngine.Templates.Rms.load_characteristics.acmt_thermal.</span></span><span class="sig-name descname"><span class="pre">build_acmt_thermal_relay</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">vf</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="VeraGridEngine.Devices.Dynamic.html#VeraGridEngine.Devices.Dynamic.var_factory.VarFactory" title="VeraGridEngine.Devices.Dynamic.var_factory.VarFactory"><span class="pre">VarFactory</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">name</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">parameters</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="#VeraGridEngine.Templates.Rms.load_characteristics.acmt_thermal.AcmtThermalParameters" title="VeraGridEngine.Templates.Rms.load_characteristics.acmt_thermal.AcmtThermalParameters"><span class="pre">AcmtThermalParameters</span></a></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="VeraGridEngine.Devices.Dynamic.html#VeraGridEngine.Devices.Dynamic.rms_template.RmsModelTemplate" title="VeraGridEngine.Devices.Dynamic.rms_template.RmsModelTemplate"><span class="pre">RmsModelTemplate</span></a></span></span><a class="reference internal" href="../../../_modules/VeraGridEngine/Templates/Rms/load_characteristics/acmt_thermal.html#build_acmt_thermal_relay"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#VeraGridEngine.Templates.Rms.load_characteristics.acmt_thermal.build_acmt_thermal_relay" title="Link to this definition"></a></dt>
+<dd><p>Build one ACMT thermal state and its surviving compressor fraction.</p>
+<p>The host supplies <code class="docutils literal notranslate"><span class="pre">I²Rstall</span></code> as <code class="docutils literal notranslate"><span class="pre">StallHeatPu</span></code>. PSS/E specifies immediate
+full tripping at the start threshold when <code class="docutils literal notranslate"><span class="pre">Th2t</span></code> is zero or <code class="docutils literal notranslate"><span class="pre">Th1t</span> <span class="pre">&gt;=</span> <span class="pre">Th2t</span></code>.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>vf</strong> – Variable factory owning the component symbols.</p></li>
+<li><p><strong>name</strong> – Unique thermal-channel instance name.</p></li>
+<li><p><strong>parameters</strong> – Thermal settings and initial state.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>Component with temperature input and surviving-fraction output.</p>
+</dd>
+<dt class="field-odd">Raises<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>ValueError</strong> – If the thermal settings are nonfinite or invalid.</p>
+</dd>
+</dl>
+</dd></dl>
+
+</section>
+<section id="module-VeraGridEngine.Templates.Rms.load_characteristics.cmld_static">
+<span id="veragridengine-templates-rms-load-characteristics-cmld-static-module"></span><h2>VeraGridEngine.Templates.Rms.load_characteristics.cmld_static module<a class="headerlink" href="#module-VeraGridEngine.Templates.Rms.load_characteristics.cmld_static" title="Link to this heading"></a></h2>
+<p>Static voltage/frequency load branch of the PSS/E CMLD model.</p>
+<dl class="py class">
+<dt class="sig sig-object py" id="VeraGridEngine.Templates.Rms.load_characteristics.cmld_static.CmldStaticLoadParameters">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">VeraGridEngine.Templates.Rms.load_characteristics.cmld_static.</span></span><span class="sig-name descname"><span class="pre">CmldStaticLoadParameters</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">active_power_pu</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">static_power_factor</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">motor_a_fraction</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">motor_b_fraction</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">motor_c_fraction</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">motor_d_fraction</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">electronic_fraction</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">p1_exponent</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">p1_coefficient</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">p2_exponent</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">p2_coefficient</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">p_frequency_coefficient</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">q1_exponent</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">q1_coefficient</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">q2_exponent</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">q2_coefficient</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">q_frequency_coefficient</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">initial_voltage_pu</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">1.0</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../../_modules/VeraGridEngine/Templates/Rms/load_characteristics/cmld_static.html#CmldStaticLoadParameters"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#VeraGridEngine.Templates.Rms.load_characteristics.cmld_static.CmldStaticLoadParameters" title="Link to this definition"></a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">object</span></code></p>
+<p>Store the source static-load fraction and voltage/frequency coefficients.</p>
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.Templates.Rms.load_characteristics.cmld_static.CmldStaticLoadParameters.active_power_pu">
+<span class="sig-name descname"><span class="pre">active_power_pu</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">float</span></span><a class="headerlink" href="#VeraGridEngine.Templates.Rms.load_characteristics.cmld_static.CmldStaticLoadParameters.active_power_pu" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.Templates.Rms.load_characteristics.cmld_static.CmldStaticLoadParameters.electronic_fraction">
+<span class="sig-name descname"><span class="pre">electronic_fraction</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">float</span></span><a class="headerlink" href="#VeraGridEngine.Templates.Rms.load_characteristics.cmld_static.CmldStaticLoadParameters.electronic_fraction" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.Templates.Rms.load_characteristics.cmld_static.CmldStaticLoadParameters.initial_voltage_pu">
+<span class="sig-name descname"><span class="pre">initial_voltage_pu</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">float</span></span><a class="headerlink" href="#VeraGridEngine.Templates.Rms.load_characteristics.cmld_static.CmldStaticLoadParameters.initial_voltage_pu" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.Templates.Rms.load_characteristics.cmld_static.CmldStaticLoadParameters.motor_a_fraction">
+<span class="sig-name descname"><span class="pre">motor_a_fraction</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">float</span></span><a class="headerlink" href="#VeraGridEngine.Templates.Rms.load_characteristics.cmld_static.CmldStaticLoadParameters.motor_a_fraction" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.Templates.Rms.load_characteristics.cmld_static.CmldStaticLoadParameters.motor_b_fraction">
+<span class="sig-name descname"><span class="pre">motor_b_fraction</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">float</span></span><a class="headerlink" href="#VeraGridEngine.Templates.Rms.load_characteristics.cmld_static.CmldStaticLoadParameters.motor_b_fraction" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.Templates.Rms.load_characteristics.cmld_static.CmldStaticLoadParameters.motor_c_fraction">
+<span class="sig-name descname"><span class="pre">motor_c_fraction</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">float</span></span><a class="headerlink" href="#VeraGridEngine.Templates.Rms.load_characteristics.cmld_static.CmldStaticLoadParameters.motor_c_fraction" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.Templates.Rms.load_characteristics.cmld_static.CmldStaticLoadParameters.motor_d_fraction">
+<span class="sig-name descname"><span class="pre">motor_d_fraction</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">float</span></span><a class="headerlink" href="#VeraGridEngine.Templates.Rms.load_characteristics.cmld_static.CmldStaticLoadParameters.motor_d_fraction" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.Templates.Rms.load_characteristics.cmld_static.CmldStaticLoadParameters.p1_coefficient">
+<span class="sig-name descname"><span class="pre">p1_coefficient</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">float</span></span><a class="headerlink" href="#VeraGridEngine.Templates.Rms.load_characteristics.cmld_static.CmldStaticLoadParameters.p1_coefficient" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.Templates.Rms.load_characteristics.cmld_static.CmldStaticLoadParameters.p1_exponent">
+<span class="sig-name descname"><span class="pre">p1_exponent</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">float</span></span><a class="headerlink" href="#VeraGridEngine.Templates.Rms.load_characteristics.cmld_static.CmldStaticLoadParameters.p1_exponent" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.Templates.Rms.load_characteristics.cmld_static.CmldStaticLoadParameters.p2_coefficient">
+<span class="sig-name descname"><span class="pre">p2_coefficient</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">float</span></span><a class="headerlink" href="#VeraGridEngine.Templates.Rms.load_characteristics.cmld_static.CmldStaticLoadParameters.p2_coefficient" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.Templates.Rms.load_characteristics.cmld_static.CmldStaticLoadParameters.p2_exponent">
+<span class="sig-name descname"><span class="pre">p2_exponent</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">float</span></span><a class="headerlink" href="#VeraGridEngine.Templates.Rms.load_characteristics.cmld_static.CmldStaticLoadParameters.p2_exponent" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.Templates.Rms.load_characteristics.cmld_static.CmldStaticLoadParameters.p_frequency_coefficient">
+<span class="sig-name descname"><span class="pre">p_frequency_coefficient</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">float</span></span><a class="headerlink" href="#VeraGridEngine.Templates.Rms.load_characteristics.cmld_static.CmldStaticLoadParameters.p_frequency_coefficient" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.Templates.Rms.load_characteristics.cmld_static.CmldStaticLoadParameters.q1_coefficient">
+<span class="sig-name descname"><span class="pre">q1_coefficient</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">float</span></span><a class="headerlink" href="#VeraGridEngine.Templates.Rms.load_characteristics.cmld_static.CmldStaticLoadParameters.q1_coefficient" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.Templates.Rms.load_characteristics.cmld_static.CmldStaticLoadParameters.q1_exponent">
+<span class="sig-name descname"><span class="pre">q1_exponent</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">float</span></span><a class="headerlink" href="#VeraGridEngine.Templates.Rms.load_characteristics.cmld_static.CmldStaticLoadParameters.q1_exponent" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.Templates.Rms.load_characteristics.cmld_static.CmldStaticLoadParameters.q2_coefficient">
+<span class="sig-name descname"><span class="pre">q2_coefficient</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">float</span></span><a class="headerlink" href="#VeraGridEngine.Templates.Rms.load_characteristics.cmld_static.CmldStaticLoadParameters.q2_coefficient" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.Templates.Rms.load_characteristics.cmld_static.CmldStaticLoadParameters.q2_exponent">
+<span class="sig-name descname"><span class="pre">q2_exponent</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">float</span></span><a class="headerlink" href="#VeraGridEngine.Templates.Rms.load_characteristics.cmld_static.CmldStaticLoadParameters.q2_exponent" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.Templates.Rms.load_characteristics.cmld_static.CmldStaticLoadParameters.q_frequency_coefficient">
+<span class="sig-name descname"><span class="pre">q_frequency_coefficient</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">float</span></span><a class="headerlink" href="#VeraGridEngine.Templates.Rms.load_characteristics.cmld_static.CmldStaticLoadParameters.q_frequency_coefficient" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.Templates.Rms.load_characteristics.cmld_static.CmldStaticLoadParameters.static_power_factor">
+<span class="sig-name descname"><span class="pre">static_power_factor</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">float</span></span><a class="headerlink" href="#VeraGridEngine.Templates.Rms.load_characteristics.cmld_static.CmldStaticLoadParameters.static_power_factor" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="VeraGridEngine.Templates.Rms.load_characteristics.cmld_static.build_cmld_static_load_component">
+<span class="sig-prename descclassname"><span class="pre">VeraGridEngine.Templates.Rms.load_characteristics.cmld_static.</span></span><span class="sig-name descname"><span class="pre">build_cmld_static_load_component</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">vf</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="VeraGridEngine.Devices.Dynamic.html#VeraGridEngine.Devices.Dynamic.var_factory.VarFactory" title="VeraGridEngine.Devices.Dynamic.var_factory.VarFactory"><span class="pre">VarFactory</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">name</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">parameters</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="#VeraGridEngine.Templates.Rms.load_characteristics.cmld_static.CmldStaticLoadParameters" title="VeraGridEngine.Templates.Rms.load_characteristics.cmld_static.CmldStaticLoadParameters"><span class="pre">CmldStaticLoadParameters</span></a></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="VeraGridEngine.Devices.Dynamic.html#VeraGridEngine.Devices.Dynamic.rms_template.RmsModelTemplate" title="VeraGridEngine.Devices.Dynamic.rms_template.RmsModelTemplate"><span class="pre">RmsModelTemplate</span></a></span></span><a class="reference internal" href="../../../_modules/VeraGridEngine/Templates/Rms/load_characteristics/cmld_static.html#build_cmld_static_load_component"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#VeraGridEngine.Templates.Rms.load_characteristics.cmld_static.build_cmld_static_load_component" title="Link to this definition"></a></dt>
+<dd><p>Build CMLD’s static load power law with live voltage and frequency inputs.</p>
+<p>PSS/E assigns the static branch the remainder of the five source fractions.
+If those fractions exceed one, the model normalizes the dynamic fractions
+and has no static branch.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>vf</strong> – Variable factory owning the component equations.</p></li>
+<li><p><strong>name</strong> – Unique instance name.</p></li>
+<li><p><strong>parameters</strong> – Solved load point and source static-load constants.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>Generic component with inputs (Vm, frequency deviation) and outputs (P, Q).</p>
+</dd>
+<dt class="field-odd">Raises<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>ValueError</strong> – The source coefficients or solved operating point are invalid.</p>
+</dd>
+</dl>
+</dd></dl>
+
+</section>
+<section id="module-VeraGridEngine.Templates.Rms.load_characteristics.load1_rms_template">
+<span id="veragridengine-templates-rms-load-characteristics-load1-rms-template-module"></span><h2>VeraGridEngine.Templates.Rms.load_characteristics.load1_rms_template module<a class="headerlink" href="#module-VeraGridEngine.Templates.Rms.load_characteristics.load1_rms_template" title="Link to this heading"></a></h2>
+<dl class="py function">
+<dt class="sig sig-object py" id="VeraGridEngine.Templates.Rms.load_characteristics.load1_rms_template.get_load1_rms_template">
+<span class="sig-prename descclassname"><span class="pre">VeraGridEngine.Templates.Rms.load_characteristics.load1_rms_template.</span></span><span class="sig-name descname"><span class="pre">get_load1_rms_template</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">var_factory</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="VeraGridEngine.Devices.Dynamic.html#VeraGridEngine.Devices.Dynamic.var_factory.VarFactory" title="VeraGridEngine.Devices.Dynamic.var_factory.VarFactory"><span class="pre">VarFactory</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">name</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'Load</span> <span class="pre">rms</span> <span class="pre">template'</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="VeraGridEngine.Devices.Dynamic.html#VeraGridEngine.Devices.Dynamic.rms_template.RmsModelTemplate" title="VeraGridEngine.Devices.Dynamic.rms_template.RmsModelTemplate"><span class="pre">RmsModelTemplate</span></a></span></span><a class="reference internal" href="../../../_modules/VeraGridEngine/Templates/Rms/load_characteristics/load1_rms_template.html#get_load1_rms_template"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#VeraGridEngine.Templates.Rms.load_characteristics.load1_rms_template.get_load1_rms_template" title="Link to this definition"></a></dt>
+<dd><p>Get the RMS template model of the Load
+:return: RmsModelTemplate</p>
+</dd></dl>
+
+</section>
+<section id="module-VeraGridEngine.Templates.Rms.load_characteristics.load2_rms_template">
+<span id="veragridengine-templates-rms-load-characteristics-load2-rms-template-module"></span><h2>VeraGridEngine.Templates.Rms.load_characteristics.load2_rms_template module<a class="headerlink" href="#module-VeraGridEngine.Templates.Rms.load_characteristics.load2_rms_template" title="Link to this heading"></a></h2>
+<dl class="py function">
+<dt class="sig sig-object py" id="VeraGridEngine.Templates.Rms.load_characteristics.load2_rms_template.get_load2_rms_template">
+<span class="sig-prename descclassname"><span class="pre">VeraGridEngine.Templates.Rms.load_characteristics.load2_rms_template.</span></span><span class="sig-name descname"><span class="pre">get_load2_rms_template</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">var_factory</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="VeraGridEngine.Devices.Dynamic.html#VeraGridEngine.Devices.Dynamic.var_factory.VarFactory" title="VeraGridEngine.Devices.Dynamic.var_factory.VarFactory"><span class="pre">VarFactory</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">name</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'Load</span> <span class="pre">rms</span> <span class="pre">template'</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="VeraGridEngine.Devices.Dynamic.html#VeraGridEngine.Devices.Dynamic.rms_template.RmsModelTemplate" title="VeraGridEngine.Devices.Dynamic.rms_template.RmsModelTemplate"><span class="pre">RmsModelTemplate</span></a></span></span><a class="reference internal" href="../../../_modules/VeraGridEngine/Templates/Rms/load_characteristics/load2_rms_template.html#get_load2_rms_template"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#VeraGridEngine.Templates.Rms.load_characteristics.load2_rms_template.get_load2_rms_template" title="Link to this definition"></a></dt>
+<dd><p>Get the RMS template model of the Load
+:return: RmsModelTemplate</p>
+</dd></dl>
+
+</section>
+<section id="module-VeraGridEngine.Templates.Rms.load_characteristics.load_composite">
+<span id="veragridengine-templates-rms-load-characteristics-load-composite-module"></span><h2>VeraGridEngine.Templates.Rms.load_characteristics.load_composite module<a class="headerlink" href="#module-VeraGridEngine.Templates.Rms.load_characteristics.load_composite" title="Link to this heading"></a></h2>
+<p>Equation-backed CGMES composite-load model.</p>
+<dl class="py function">
+<dt class="sig sig-object py" id="VeraGridEngine.Templates.Rms.load_characteristics.load_composite.build_load_composite_template">
+<span class="sig-prename descclassname"><span class="pre">VeraGridEngine.Templates.Rms.load_characteristics.load_composite.</span></span><span class="sig-name descname"><span class="pre">build_load_composite_template</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">vfactory</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="VeraGridEngine.Devices.Dynamic.html#VeraGridEngine.Devices.Dynamic.var_factory.VarFactory" title="VeraGridEngine.Devices.Dynamic.var_factory.VarFactory"><span class="pre">VarFactory</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">name</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">nominal_frequency</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="VeraGridEngine.Devices.Dynamic.html#VeraGridEngine.Devices.Dynamic.rms_template.RmsModelTemplate" title="VeraGridEngine.Devices.Dynamic.rms_template.RmsModelTemplate"><span class="pre">RmsModelTemplate</span></a></span></span><a class="reference internal" href="../../../_modules/VeraGridEngine/Templates/Rms/load_characteristics/load_composite.html#build_load_composite_template"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#VeraGridEngine.Templates.Rms.load_characteristics.load_composite.build_load_composite_template" title="Link to this definition"></a></dt>
+<dd><p>Build the sourced CGMES composite-load P and Q equations.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>vfactory</strong> – Factory that allocates this template’s symbols.</p></li>
+<li><p><strong>name</strong> – Optional unique runtime model name.</p></li>
+<li><p><strong>nominal_frequency</strong> – System frequency in Hz for the model’s f0 parameter.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>RMS load model with solved P0/Q0 and bus-voltage bindings.</p>
+</dd>
+</dl>
+</dd></dl>
+
+</section>
+<section id="module-VeraGridEngine.Templates.Rms.load_characteristics.load_dynamic_tap_template">
+<span id="veragridengine-templates-rms-load-characteristics-load-dynamic-tap-template-module"></span><h2>VeraGridEngine.Templates.Rms.load_characteristics.load_dynamic_tap_template module<a class="headerlink" href="#module-VeraGridEngine.Templates.Rms.load_characteristics.load_dynamic_tap_template" title="Link to this heading"></a></h2>
+<dl class="py function">
+<dt class="sig sig-object py" id="VeraGridEngine.Templates.Rms.load_characteristics.load_dynamic_tap_template.DynamicTapLoadBuild">
+<span class="sig-prename descclassname"><span class="pre">VeraGridEngine.Templates.Rms.load_characteristics.load_dynamic_tap_template.</span></span><span class="sig-name descname"><span class="pre">DynamicTapLoadBuild</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">vfactory</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="VeraGridEngine.Devices.Dynamic.html#VeraGridEngine.Devices.Dynamic.var_factory.VarFactory" title="VeraGridEngine.Devices.Dynamic.var_factory.VarFactory"><span class="pre">VarFactory</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">name</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">''</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">Pl0</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">1.0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">Ql0</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0.1</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="VeraGridEngine.Devices.Dynamic.html#VeraGridEngine.Devices.Dynamic.rms_template.RmsModelTemplate" title="VeraGridEngine.Devices.Dynamic.rms_template.RmsModelTemplate"><span class="pre">RmsModelTemplate</span></a></span></span><a class="reference internal" href="../../../_modules/VeraGridEngine/Templates/Rms/load_characteristics/load_dynamic_tap_template.html#DynamicTapLoadBuild"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#VeraGridEngine.Templates.Rms.load_characteristics.load_dynamic_tap_template.DynamicTapLoadBuild" title="Link to this definition"></a></dt>
+<dd><p>Builds an RMS model template for a dynamic tap-changing load with PI voltage control.</p>
+<p>This load model represents a load equipped with an on-load tap changer (OLTC) or similar
+voltage regulation device. A PI controller adjusts the effective voltage ratio (m) to
+maintain the load voltage within desired bounds.</p>
+<p>The model includes:
+- State equation for tap position/ratio (m) controlled by PI regulator
+- Algebraic equations for active and reactive power with exponential voltage dependency
+- Power equations: P = P0*(V/m)^alpha_p, Q = Q0*(V/m)^alpha_q</p>
+<dl class="simple">
+<dt>The PI controller adjusts m based on voltage deviation from reference:</dt><dd><p>dm/dt = -Kd*m + Ki*(V/m - 1 + Kd/Ki*V0)</p>
+</dd>
+<dt>Args:</dt><dd><p>vfactory: VarFactory instance for creating variables
+name (str): Name of the load model
+Pl0 (float): Initial active power at nominal voltage (pu)
+Ql0 (float): Initial reactive power at nominal voltage (pu)</p>
+</dd>
+<dt>Returns:</dt><dd><p>RmsModelTemplate: Configured RMS model template for dynamic tap load simulation</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="VeraGridEngine.Templates.Rms.load_characteristics.load_dynamic_tap_template.DynamicTapLoadRmsTemplate">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">VeraGridEngine.Templates.Rms.load_characteristics.load_dynamic_tap_template.</span></span><span class="sig-name descname"><span class="pre">DynamicTapLoadRmsTemplate</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">vf</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../../_modules/VeraGridEngine/Templates/Rms/load_characteristics/load_dynamic_tap_template.html#DynamicTapLoadRmsTemplate"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#VeraGridEngine.Templates.Rms.load_characteristics.load_dynamic_tap_template.DynamicTapLoadRmsTemplate" title="Link to this definition"></a></dt>
+<dd><p>Bases: <a class="reference internal" href="VeraGridEngine.Templates.html#VeraGridEngine.Templates.template_types.TemplateDefinition" title="VeraGridEngine.Templates.template_types.TemplateDefinition"><code class="xref py py-class docutils literal notranslate"><span class="pre">TemplateDefinition</span></code></a></p>
+<dl class="py method">
+<dt class="sig sig-object py" id="VeraGridEngine.Templates.Rms.load_characteristics.load_dynamic_tap_template.DynamicTapLoadRmsTemplate.eval">
+<span class="sig-name descname"><span class="pre">eval</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="VeraGridEngine.Devices.Dynamic.html#VeraGridEngine.Devices.Dynamic.rms_template.RmsModelTemplate" title="VeraGridEngine.Devices.Dynamic.rms_template.RmsModelTemplate"><span class="pre">RmsModelTemplate</span></a></span></span><a class="reference internal" href="../../../_modules/VeraGridEngine/Templates/Rms/load_characteristics/load_dynamic_tap_template.html#DynamicTapLoadRmsTemplate.eval"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#VeraGridEngine.Templates.Rms.load_characteristics.load_dynamic_tap_template.DynamicTapLoadRmsTemplate.eval" title="Link to this definition"></a></dt>
+<dd><p>Materialize the concrete template represented by this builder.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Concrete template object.</p>
+</dd>
+</dl>
+</dd></dl>
+
+</dd></dl>
+
+</section>
+<section id="module-VeraGridEngine.Templates.Rms.load_characteristics.load_exponential_template">
+<span id="veragridengine-templates-rms-load-characteristics-load-exponential-template-module"></span><h2>VeraGridEngine.Templates.Rms.load_characteristics.load_exponential_template module<a class="headerlink" href="#module-VeraGridEngine.Templates.Rms.load_characteristics.load_exponential_template" title="Link to this heading"></a></h2>
+<dl class="py function">
+<dt class="sig sig-object py" id="VeraGridEngine.Templates.Rms.load_characteristics.load_exponential_template.ExponentialLoadBuild">
+<span class="sig-prename descclassname"><span class="pre">VeraGridEngine.Templates.Rms.load_characteristics.load_exponential_template.</span></span><span class="sig-name descname"><span class="pre">ExponentialLoadBuild</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">vfactory</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="VeraGridEngine.Devices.Dynamic.html#VeraGridEngine.Devices.Dynamic.var_factory.VarFactory" title="VeraGridEngine.Devices.Dynamic.var_factory.VarFactory"><span class="pre">VarFactory</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">name</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">'Exponential</span> <span class="pre">load</span> <span class="pre">RMS</span> <span class="pre">template'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">Pl0</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">1.0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">Ql0</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">0.1</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="VeraGridEngine.Devices.Dynamic.html#VeraGridEngine.Devices.Dynamic.rms_template.RmsModelTemplate" title="VeraGridEngine.Devices.Dynamic.rms_template.RmsModelTemplate"><span class="pre">RmsModelTemplate</span></a></span></span><a class="reference internal" href="../../../_modules/VeraGridEngine/Templates/Rms/load_characteristics/load_exponential_template.html#ExponentialLoadBuild"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#VeraGridEngine.Templates.Rms.load_characteristics.load_exponential_template.ExponentialLoadBuild" title="Link to this definition"></a></dt>
+<dd><p>Builds an RMS model template for an exponential load.</p>
+<p>Exponential load model represents load power consumption as an exponential function
+of voltage magnitude. The power varies with voltage raised to an exponent.</p>
+<dl class="simple">
+<dt>The power equations are:</dt><dd><p>P = P0 * (V/V0)^a
+Q = Q0 * (V/V0)^b</p>
+</dd>
+<dt>Where:</dt><dd><ul class="simple">
+<li><p>a is the active power voltage exponent (default 5.0 for constant impedance-like behavior)</p></li>
+<li><p>b is the reactive power voltage exponent (default 5.0 for constant impedance-like behavior)</p></li>
+</ul>
+</dd>
+</dl>
+<p>This model is useful for representing loads where power consumption is highly
+sensitive to voltage changes, such as heating loads or certain electronic devices.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>vfactory</strong> – Factory that owns the model’s symbolic variables.</p></li>
+<li><p><strong>name</strong> – Name assigned to the generated RMS model template.</p></li>
+<li><p><strong>Pl0</strong> – Initial active power at nominal voltage in per unit.</p></li>
+<li><p><strong>Ql0</strong> – Initial reactive power at nominal voltage in per unit.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>Configured exponential-load RMS model template.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="VeraGridEngine.Templates.Rms.load_characteristics.load_exponential_template.ExponentialLoadRmsTemplate">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">VeraGridEngine.Templates.Rms.load_characteristics.load_exponential_template.</span></span><span class="sig-name descname"><span class="pre">ExponentialLoadRmsTemplate</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">vf</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../../_modules/VeraGridEngine/Templates/Rms/load_characteristics/load_exponential_template.html#ExponentialLoadRmsTemplate"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#VeraGridEngine.Templates.Rms.load_characteristics.load_exponential_template.ExponentialLoadRmsTemplate" title="Link to this definition"></a></dt>
+<dd><p>Bases: <a class="reference internal" href="VeraGridEngine.Templates.html#VeraGridEngine.Templates.template_types.TemplateDefinition" title="VeraGridEngine.Templates.template_types.TemplateDefinition"><code class="xref py py-class docutils literal notranslate"><span class="pre">TemplateDefinition</span></code></a></p>
+<dl class="py method">
+<dt class="sig sig-object py" id="VeraGridEngine.Templates.Rms.load_characteristics.load_exponential_template.ExponentialLoadRmsTemplate.eval">
+<span class="sig-name descname"><span class="pre">eval</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="VeraGridEngine.Devices.Dynamic.html#VeraGridEngine.Devices.Dynamic.rms_template.RmsModelTemplate" title="VeraGridEngine.Devices.Dynamic.rms_template.RmsModelTemplate"><span class="pre">RmsModelTemplate</span></a></span></span><a class="reference internal" href="../../../_modules/VeraGridEngine/Templates/Rms/load_characteristics/load_exponential_template.html#ExponentialLoadRmsTemplate.eval"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#VeraGridEngine.Templates.Rms.load_characteristics.load_exponential_template.ExponentialLoadRmsTemplate.eval" title="Link to this definition"></a></dt>
+<dd><p>Materialize the concrete template represented by this builder.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Concrete template object.</p>
+</dd>
+</dl>
+</dd></dl>
+
+</dd></dl>
+
+</section>
+<section id="module-VeraGridEngine.Templates.Rms.load_characteristics.load_frequency_dependent">
+<span id="veragridengine-templates-rms-load-characteristics-load-frequency-dependent-module"></span><h2>VeraGridEngine.Templates.Rms.load_characteristics.load_frequency_dependent module<a class="headerlink" href="#module-VeraGridEngine.Templates.Rms.load_characteristics.load_frequency_dependent" title="Link to this heading"></a></h2>
+<dl class="py function">
+<dt class="sig sig-object py" id="VeraGridEngine.Templates.Rms.load_characteristics.load_frequency_dependent.FrequencyLoadBuild">
+<span class="sig-prename descclassname"><span class="pre">VeraGridEngine.Templates.Rms.load_characteristics.load_frequency_dependent.</span></span><span class="sig-name descname"><span class="pre">FrequencyLoadBuild</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">vfactory</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="VeraGridEngine.Devices.Dynamic.html#VeraGridEngine.Devices.Dynamic.var_factory.VarFactory" title="VeraGridEngine.Devices.Dynamic.var_factory.VarFactory"><span class="pre">VarFactory</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">name</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">'Frequency-dependent</span> <span class="pre">load</span> <span class="pre">RMS</span> <span class="pre">template'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">Pl0</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">1.0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">Ql0</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">0.1</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="VeraGridEngine.Devices.Dynamic.html#VeraGridEngine.Devices.Dynamic.rms_template.RmsModelTemplate" title="VeraGridEngine.Devices.Dynamic.rms_template.RmsModelTemplate"><span class="pre">RmsModelTemplate</span></a></span></span><a class="reference internal" href="../../../_modules/VeraGridEngine/Templates/Rms/load_characteristics/load_frequency_dependent.html#FrequencyLoadBuild"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#VeraGridEngine.Templates.Rms.load_characteristics.load_frequency_dependent.FrequencyLoadBuild" title="Link to this definition"></a></dt>
+<dd><p>Build a voltage- and frequency-dependent RMS load model.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>vfactory</strong> – Factory that owns the model’s symbolic variables.</p></li>
+<li><p><strong>name</strong> – Name assigned to the generated RMS model template.</p></li>
+<li><p><strong>Pl0</strong> – Initial active power at nominal voltage in per unit.</p></li>
+<li><p><strong>Ql0</strong> – Initial reactive power at nominal voltage in per unit.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>Configured frequency-dependent load RMS model template.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="VeraGridEngine.Templates.Rms.load_characteristics.load_frequency_dependent.FrequencyLoadRmsTemplate">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">VeraGridEngine.Templates.Rms.load_characteristics.load_frequency_dependent.</span></span><span class="sig-name descname"><span class="pre">FrequencyLoadRmsTemplate</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">vf</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../../_modules/VeraGridEngine/Templates/Rms/load_characteristics/load_frequency_dependent.html#FrequencyLoadRmsTemplate"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#VeraGridEngine.Templates.Rms.load_characteristics.load_frequency_dependent.FrequencyLoadRmsTemplate" title="Link to this definition"></a></dt>
+<dd><p>Bases: <a class="reference internal" href="VeraGridEngine.Templates.html#VeraGridEngine.Templates.template_types.TemplateDefinition" title="VeraGridEngine.Templates.template_types.TemplateDefinition"><code class="xref py py-class docutils literal notranslate"><span class="pre">TemplateDefinition</span></code></a></p>
+<dl class="py method">
+<dt class="sig sig-object py" id="VeraGridEngine.Templates.Rms.load_characteristics.load_frequency_dependent.FrequencyLoadRmsTemplate.eval">
+<span class="sig-name descname"><span class="pre">eval</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="VeraGridEngine.Devices.Dynamic.html#VeraGridEngine.Devices.Dynamic.rms_template.RmsModelTemplate" title="VeraGridEngine.Devices.Dynamic.rms_template.RmsModelTemplate"><span class="pre">RmsModelTemplate</span></a></span></span><a class="reference internal" href="../../../_modules/VeraGridEngine/Templates/Rms/load_characteristics/load_frequency_dependent.html#FrequencyLoadRmsTemplate.eval"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#VeraGridEngine.Templates.Rms.load_characteristics.load_frequency_dependent.FrequencyLoadRmsTemplate.eval" title="Link to this definition"></a></dt>
+<dd><p>Materialize the concrete template represented by this builder.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Concrete template object.</p>
+</dd>
+</dl>
+</dd></dl>
+
+</dd></dl>
+
+</section>
+<section id="module-VeraGridEngine.Templates.Rms.load_characteristics.load_generic_non_linear">
+<span id="veragridengine-templates-rms-load-characteristics-load-generic-non-linear-module"></span><h2>VeraGridEngine.Templates.Rms.load_characteristics.load_generic_non_linear module<a class="headerlink" href="#module-VeraGridEngine.Templates.Rms.load_characteristics.load_generic_non_linear" title="Link to this heading"></a></h2>
+<p>CGMES generic non-linear load template implementations.</p>
+<dl class="py function">
+<dt class="sig sig-object py" id="VeraGridEngine.Templates.Rms.load_characteristics.load_generic_non_linear.build_load_generic_non_linear_template">
+<span class="sig-prename descclassname"><span class="pre">VeraGridEngine.Templates.Rms.load_characteristics.load_generic_non_linear.</span></span><span class="sig-name descname"><span class="pre">build_load_generic_non_linear_template</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">vfactory</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="VeraGridEngine.Devices.Dynamic.html#VeraGridEngine.Devices.Dynamic.var_factory.VarFactory" title="VeraGridEngine.Devices.Dynamic.var_factory.VarFactory"><span class="pre">VarFactory</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">name</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">model_kind</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="VeraGridEngine.IO.cim.cgmes.dynamics.html#VeraGridEngine.IO.cim.cgmes.dynamics.schema.GenericNonLinearLoadModelKind" title="VeraGridEngine.IO.cim.cgmes.dynamics.schema.GenericNonLinearLoadModelKind"><span class="pre">GenericNonLinearLoadModelKind</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">tp_value</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">1.0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">tq_value</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">1.0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">initial_voltage</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">1.0</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="VeraGridEngine.Devices.Dynamic.html#VeraGridEngine.Devices.Dynamic.rms_template.RmsModelTemplate" title="VeraGridEngine.Devices.Dynamic.rms_template.RmsModelTemplate"><span class="pre">RmsModelTemplate</span></a></span></span><a class="reference internal" href="../../../_modules/VeraGridEngine/Templates/Rms/load_characteristics/load_generic_non_linear.html#build_load_generic_non_linear_template"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#VeraGridEngine.Templates.Rms.load_characteristics.load_generic_non_linear.build_load_generic_non_linear_template" title="Link to this definition"></a></dt>
+<dd><p>Build the selected CGMES generic nonlinear load equations.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>vfactory</strong> – Factory used to allocate the equation and parameter symbols.</p></li>
+<li><p><strong>name</strong> – Optional unique runtime model name.</p></li>
+<li><p><strong>model_kind</strong> – Parsed CGMES model-kind enumeration.</p></li>
+<li><p><strong>tp_value</strong> – Construction value selecting active recovery topology.</p></li>
+<li><p><strong>tq_value</strong> – Construction value selecting reactive recovery topology.</p></li>
+<li><p><strong>initial_voltage</strong> – Solved steady-state voltage magnitude used as V0.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>Equation-backed recovery/adaptive model.</p>
+</dd>
+<dt class="field-odd">Raises<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>TypeError</strong> – The mandatory CGMES model kind is absent or unsupported.</p></li>
+<li><p><strong>ValueError</strong> – Recovery times are negative or non-finite.</p></li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
+
+</section>
+<section id="module-VeraGridEngine.Templates.Rms.load_characteristics.load_motor_template">
+<span id="veragridengine-templates-rms-load-characteristics-load-motor-template-module"></span><h2>VeraGridEngine.Templates.Rms.load_characteristics.load_motor_template module<a class="headerlink" href="#module-VeraGridEngine.Templates.Rms.load_characteristics.load_motor_template" title="Link to this heading"></a></h2>
+<dl class="py function">
+<dt class="sig sig-object py" id="VeraGridEngine.Templates.Rms.load_characteristics.load_motor_template.MotorLoadBuild">
+<span class="sig-prename descclassname"><span class="pre">VeraGridEngine.Templates.Rms.load_characteristics.load_motor_template.</span></span><span class="sig-name descname"><span class="pre">MotorLoadBuild</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">vfactory</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="VeraGridEngine.Devices.Dynamic.html#VeraGridEngine.Devices.Dynamic.var_factory.VarFactory" title="VeraGridEngine.Devices.Dynamic.var_factory.VarFactory"><span class="pre">VarFactory</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">name</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">'Motor</span> <span class="pre">load</span> <span class="pre">RMS</span> <span class="pre">template'</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="VeraGridEngine.Devices.Dynamic.html#VeraGridEngine.Devices.Dynamic.rms_template.RmsModelTemplate" title="VeraGridEngine.Devices.Dynamic.rms_template.RmsModelTemplate"><span class="pre">RmsModelTemplate</span></a></span></span><a class="reference internal" href="../../../_modules/VeraGridEngine/Templates/Rms/load_characteristics/load_motor_template.html#MotorLoadBuild"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#VeraGridEngine.Templates.Rms.load_characteristics.load_motor_template.MotorLoadBuild" title="Link to this definition"></a></dt>
+<dd><p>Build a detailed induction-motor RMS load model.</p>
+<p>The model represents transient and subtransient electrical dynamics,
+rotor-speed mechanics, and dq-frame current, voltage, and power equations.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>vfactory</strong> – Factory that owns the model’s symbolic variables.</p></li>
+<li><p><strong>name</strong> – Name assigned to the generated RMS model template.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>Configured induction-motor load RMS model template.</p>
+</dd>
+</dl>
+</dd></dl>
+
+</section>
+<section id="module-VeraGridEngine.Templates.Rms.load_characteristics.load_phasor_current_rms_template">
+<span id="veragridengine-templates-rms-load-characteristics-load-phasor-current-rms-template-module"></span><h2>VeraGridEngine.Templates.Rms.load_characteristics.load_phasor_current_rms_template module<a class="headerlink" href="#module-VeraGridEngine.Templates.Rms.load_characteristics.load_phasor_current_rms_template" title="Link to this heading"></a></h2>
+<dl class="py function">
+<dt class="sig sig-object py" id="VeraGridEngine.Templates.Rms.load_characteristics.load_phasor_current_rms_template.get_load_phasor_current_rms_template">
+<span class="sig-prename descclassname"><span class="pre">VeraGridEngine.Templates.Rms.load_characteristics.load_phasor_current_rms_template.</span></span><span class="sig-name descname"><span class="pre">get_load_phasor_current_rms_template</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">vfactory</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="VeraGridEngine.Devices.Dynamic.html#VeraGridEngine.Devices.Dynamic.var_factory.VarFactory" title="VeraGridEngine.Devices.Dynamic.var_factory.VarFactory"><span class="pre">VarFactory</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">name</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">'Load</span> <span class="pre">phasor</span> <span class="pre">current</span> <span class="pre">RMS</span> <span class="pre">template'</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="VeraGridEngine.Devices.Dynamic.html#VeraGridEngine.Devices.Dynamic.rms_template.RmsModelTemplate" title="VeraGridEngine.Devices.Dynamic.rms_template.RmsModelTemplate"><span class="pre">RmsModelTemplate</span></a></span></span><a class="reference internal" href="../../../_modules/VeraGridEngine/Templates/Rms/load_characteristics/load_phasor_current_rms_template.html#get_load_phasor_current_rms_template"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#VeraGridEngine.Templates.Rms.load_characteristics.load_phasor_current_rms_template.get_load_phasor_current_rms_template" title="Link to this definition"></a></dt>
+<dd><p>Get the RMS template model of the load in current-balance phasor coordinates.</p>
+<p>This model behaves as a constant-power load (not a current source):
+- P = Pl0
+- Q = Ql0
+- I = conj(S / V), with S = P + jQ and V = Vr + jVi</p>
+<p>Sign convention follows the rest of the RMS templates:
+load consumption is represented with negative injections (Pl0 &lt; 0, Ql0 &lt; 0).</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>vfactory</strong> – Variable factory for creating variables</p></li>
+<li><p><strong>name</strong> – Name of the template</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>RmsModelTemplate with voltage-dependent load current model</p>
+</dd>
+</dl>
+</dd></dl>
+
+</section>
+<section id="module-VeraGridEngine.Templates.Rms.load_characteristics.load_phasor_rms_template">
+<span id="veragridengine-templates-rms-load-characteristics-load-phasor-rms-template-module"></span><h2>VeraGridEngine.Templates.Rms.load_characteristics.load_phasor_rms_template module<a class="headerlink" href="#module-VeraGridEngine.Templates.Rms.load_characteristics.load_phasor_rms_template" title="Link to this heading"></a></h2>
+<dl class="py function">
+<dt class="sig sig-object py" id="VeraGridEngine.Templates.Rms.load_characteristics.load_phasor_rms_template.get_load_phasor_rms_template">
+<span class="sig-prename descclassname"><span class="pre">VeraGridEngine.Templates.Rms.load_characteristics.load_phasor_rms_template.</span></span><span class="sig-name descname"><span class="pre">get_load_phasor_rms_template</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">vfactory</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="VeraGridEngine.Devices.Dynamic.html#VeraGridEngine.Devices.Dynamic.var_factory.VarFactory" title="VeraGridEngine.Devices.Dynamic.var_factory.VarFactory"><span class="pre">VarFactory</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">name</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'Load</span> <span class="pre">phasor</span> <span class="pre">rms</span> <span class="pre">template'</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="VeraGridEngine.Devices.Dynamic.html#VeraGridEngine.Devices.Dynamic.rms_template.RmsModelTemplate" title="VeraGridEngine.Devices.Dynamic.rms_template.RmsModelTemplate"><span class="pre">RmsModelTemplate</span></a></span></span><a class="reference internal" href="../../../_modules/VeraGridEngine/Templates/Rms/load_characteristics/load_phasor_rms_template.html#get_load_phasor_rms_template"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#VeraGridEngine.Templates.Rms.load_characteristics.load_phasor_rms_template.get_load_phasor_rms_template" title="Link to this definition"></a></dt>
+<dd><p>Get the RMS template model of the Load using phasor coordinates (Vr, Vi)
+:return: RmsModelTemplate</p>
+</dd></dl>
+
+</section>
+<section id="module-VeraGridEngine.Templates.Rms.load_characteristics.load_rms_template">
+<span id="veragridengine-templates-rms-load-characteristics-load-rms-template-module"></span><h2>VeraGridEngine.Templates.Rms.load_characteristics.load_rms_template module<a class="headerlink" href="#module-VeraGridEngine.Templates.Rms.load_characteristics.load_rms_template" title="Link to this heading"></a></h2>
+<dl class="py class">
+<dt class="sig sig-object py" id="VeraGridEngine.Templates.Rms.load_characteristics.load_rms_template.LoadRmsTemplate">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">VeraGridEngine.Templates.Rms.load_characteristics.load_rms_template.</span></span><span class="sig-name descname"><span class="pre">LoadRmsTemplate</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">vf</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="VeraGridEngine.Devices.Dynamic.html#VeraGridEngine.Devices.Dynamic.var_factory.VarFactory" title="VeraGridEngine.Devices.Dynamic.var_factory.VarFactory"><span class="pre">VarFactory</span></a></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../../_modules/VeraGridEngine/Templates/Rms/load_characteristics/load_rms_template.html#LoadRmsTemplate"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#VeraGridEngine.Templates.Rms.load_characteristics.load_rms_template.LoadRmsTemplate" title="Link to this definition"></a></dt>
+<dd><p>Bases: <a class="reference internal" href="VeraGridEngine.Templates.html#VeraGridEngine.Templates.template_types.TemplateDefinition" title="VeraGridEngine.Templates.template_types.TemplateDefinition"><code class="xref py py-class docutils literal notranslate"><span class="pre">TemplateDefinition</span></code></a></p>
+<p>Definition of the editable RMS constant-power load.</p>
+<dl class="py method">
+<dt class="sig sig-object py" id="VeraGridEngine.Templates.Rms.load_characteristics.load_rms_template.LoadRmsTemplate.eval">
+<span class="sig-name descname"><span class="pre">eval</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="VeraGridEngine.Devices.Dynamic.html#VeraGridEngine.Devices.Dynamic.rms_template.RmsModelTemplate" title="VeraGridEngine.Devices.Dynamic.rms_template.RmsModelTemplate"><span class="pre">RmsModelTemplate</span></a></span></span><a class="reference internal" href="../../../_modules/VeraGridEngine/Templates/Rms/load_characteristics/load_rms_template.html#LoadRmsTemplate.eval"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#VeraGridEngine.Templates.Rms.load_characteristics.load_rms_template.LoadRmsTemplate.eval" title="Link to this definition"></a></dt>
+<dd><p>Build the RMS load with optional user-provided initial powers.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Constructed RMS load template.</p>
+</dd>
+</dl>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="VeraGridEngine.Templates.Rms.load_characteristics.load_rms_template.get_voltage_dependent_power_rms_template">
+<span class="sig-prename descclassname"><span class="pre">VeraGridEngine.Templates.Rms.load_characteristics.load_rms_template.</span></span><span class="sig-name descname"><span class="pre">get_voltage_dependent_power_rms_template</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">vfactory</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="VeraGridEngine.Devices.Dynamic.html#VeraGridEngine.Devices.Dynamic.var_factory.VarFactory" title="VeraGridEngine.Devices.Dynamic.var_factory.VarFactory"><span class="pre">VarFactory</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">voltage_model</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="VeraGridEngine.html#VeraGridEngine.enumerations.VoltageDependentPowerModel" title="VeraGridEngine.enumerations.VoltageDependentPowerModel"><span class="pre">VoltageDependentPowerModel</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">name</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">'Voltage-dependent</span> <span class="pre">power</span> <span class="pre">RMS</span> <span class="pre">template'</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="VeraGridEngine.Devices.Dynamic.html#VeraGridEngine.Devices.Dynamic.rms_template.RmsModelTemplate" title="VeraGridEngine.Devices.Dynamic.rms_template.RmsModelTemplate"><span class="pre">RmsModelTemplate</span></a></span></span><a class="reference internal" href="../../../_modules/VeraGridEngine/Templates/Rms/load_characteristics/load_rms_template.html#get_voltage_dependent_power_rms_template"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#VeraGridEngine.Templates.Rms.load_characteristics.load_rms_template.get_voltage_dependent_power_rms_template" title="Link to this definition"></a></dt>
+<dd><p>Build a static injection initialized from its load-flow power.</p>
+<p>Retaining <code class="docutils literal notranslate"><span class="pre">P0</span></code>, <code class="docutils literal notranslate"><span class="pre">Q0</span></code> and <code class="docutils literal notranslate"><span class="pre">V0</span></code> reproduces either a voltage-aligned
+constant-current source, where terminal power scales with <code class="docutils literal notranslate"><span class="pre">Vm/V0</span></code>, or a
+constant shunt admittance, where it scales with <code class="docutils literal notranslate"><span class="pre">(Vm/V0)^2</span></code>.  The model
+therefore remains completely determined by the exported DGS operating
+point and does not require PowerFactory at run time.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>vfactory</strong> – Variable factory owned by the imported circuit.</p></li>
+<li><p><strong>voltage_model</strong> – Physical voltage dependency to reproduce.</p></li>
+<li><p><strong>name</strong> – Human-readable model name shown in the dynamic editor.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>RMS template implementing the selected initialized power law.</p>
+</dd>
+</dl>
+</dd></dl>
+
+</section>
+<section id="module-VeraGridEngine.Templates.Rms.load_characteristics.load_static">
+<span id="veragridengine-templates-rms-load-characteristics-load-static-module"></span><h2>VeraGridEngine.Templates.Rms.load_characteristics.load_static module<a class="headerlink" href="#module-VeraGridEngine.Templates.Rms.load_characteristics.load_static" title="Link to this heading"></a></h2>
+<p>Executable CGMES static-load models.</p>
+<dl class="py function">
+<dt class="sig sig-object py" id="VeraGridEngine.Templates.Rms.load_characteristics.load_static.build_load_static_template">
+<span class="sig-prename descclassname"><span class="pre">VeraGridEngine.Templates.Rms.load_characteristics.load_static.</span></span><span class="sig-name descname"><span class="pre">build_load_static_template</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">vfactory</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="VeraGridEngine.Devices.Dynamic.html#VeraGridEngine.Devices.Dynamic.var_factory.VarFactory" title="VeraGridEngine.Devices.Dynamic.var_factory.VarFactory"><span class="pre">VarFactory</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">name</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">model_kind</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="VeraGridEngine.IO.cim.cgmes.dynamics.html#VeraGridEngine.IO.cim.cgmes.dynamics.schema.StaticLoadModelKind" title="VeraGridEngine.IO.cim.cgmes.dynamics.schema.StaticLoadModelKind"><span class="pre">StaticLoadModelKind</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="VeraGridEngine.Devices.Dynamic.html#VeraGridEngine.Devices.Dynamic.rms_template.RmsModelTemplate" title="VeraGridEngine.Devices.Dynamic.rms_template.RmsModelTemplate"><span class="pre">RmsModelTemplate</span></a></span></span><a class="reference internal" href="../../../_modules/VeraGridEngine/Templates/Rms/load_characteristics/load_static.html#build_load_static_template"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#VeraGridEngine.Templates.Rms.load_characteristics.load_static.build_load_static_template" title="Link to this definition"></a></dt>
+<dd><p>Build the selected CGMES static-load voltage/frequency equations.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>vfactory</strong> – Factory that owns this template’s symbols.</p></li>
+<li><p><strong>name</strong> – Optional unique runtime model name.</p></li>
+<li><p><strong>model_kind</strong> – CGMES ZIP/exponential/constant-impedance variant.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>RMS load model with P/Q network ports and RDF parameter events.</p>
+</dd>
+</dl>
+</dd></dl>
+
+</section>
+<section id="module-VeraGridEngine.Templates.Rms.load_characteristics.load_zip_template">
+<span id="veragridengine-templates-rms-load-characteristics-load-zip-template-module"></span><h2>VeraGridEngine.Templates.Rms.load_characteristics.load_zip_template module<a class="headerlink" href="#module-VeraGridEngine.Templates.Rms.load_characteristics.load_zip_template" title="Link to this heading"></a></h2>
+<dl class="py function">
+<dt class="sig sig-object py" id="VeraGridEngine.Templates.Rms.load_characteristics.load_zip_template.ZIPLoadBuild">
+<span class="sig-prename descclassname"><span class="pre">VeraGridEngine.Templates.Rms.load_characteristics.load_zip_template.</span></span><span class="sig-name descname"><span class="pre">ZIPLoadBuild</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">vfactory</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="VeraGridEngine.Devices.Dynamic.html#VeraGridEngine.Devices.Dynamic.var_factory.VarFactory" title="VeraGridEngine.Devices.Dynamic.var_factory.VarFactory"><span class="pre">VarFactory</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">name</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">'ZIP</span> <span class="pre">model'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">Pl0</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">1.0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">Ql0</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0.1</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="VeraGridEngine.Devices.Dynamic.html#VeraGridEngine.Devices.Dynamic.rms_template.RmsModelTemplate" title="VeraGridEngine.Devices.Dynamic.rms_template.RmsModelTemplate"><span class="pre">RmsModelTemplate</span></a></span></span><a class="reference internal" href="../../../_modules/VeraGridEngine/Templates/Rms/load_characteristics/load_zip_template.html#ZIPLoadBuild"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#VeraGridEngine.Templates.Rms.load_characteristics.load_zip_template.ZIPLoadBuild" title="Link to this definition"></a></dt>
+<dd><p>Builds an RMS model template for a ZIP load.</p>
+<p>ZIP load model represents load power consumption as a combination of constant impedance (Z),
+constant current (I), and constant power (P) components. The active and reactive power
+are calculated as quadratic functions of voltage magnitude.</p>
+<dl class="simple">
+<dt>The power equations are:</dt><dd><p>P = P0 * (a1*(V/V0)^2 + a2*(V/V0) + a3)
+Q = Q0 * (a4*(V/V0)^2 + a5*(V/V0) + a6)</p>
+</dd>
+</dl>
+<p>Where coefficients must sum to 1.0 for both active (a1+a2+a3) and reactive (a4+a5+a6) power.</p>
+<dl class="simple">
+<dt>Args:</dt><dd><p>vfactory: VarFactory instance for creating variables
+name (str): Name of the load model
+Pl0 (float): Initial active power at nominal voltage (pu)
+Ql0 (float): Initial reactive power at nominal voltage (pu)</p>
+</dd>
+<dt>Returns:</dt><dd><p>RmsModelTemplate: Configured RMS model template for ZIP load simulation</p>
+</dd>
+<dt>Raises:</dt><dd><p>ValueError: If ZIP coefficients do not sum to 1.0 within tolerance</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="VeraGridEngine.Templates.Rms.load_characteristics.load_zip_template.ZipLoadRmsTemplate">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">VeraGridEngine.Templates.Rms.load_characteristics.load_zip_template.</span></span><span class="sig-name descname"><span class="pre">ZipLoadRmsTemplate</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">vf</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../../_modules/VeraGridEngine/Templates/Rms/load_characteristics/load_zip_template.html#ZipLoadRmsTemplate"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#VeraGridEngine.Templates.Rms.load_characteristics.load_zip_template.ZipLoadRmsTemplate" title="Link to this definition"></a></dt>
+<dd><p>Bases: <a class="reference internal" href="VeraGridEngine.Templates.html#VeraGridEngine.Templates.template_types.TemplateDefinition" title="VeraGridEngine.Templates.template_types.TemplateDefinition"><code class="xref py py-class docutils literal notranslate"><span class="pre">TemplateDefinition</span></code></a></p>
+<dl class="py method">
+<dt class="sig sig-object py" id="VeraGridEngine.Templates.Rms.load_characteristics.load_zip_template.ZipLoadRmsTemplate.eval">
+<span class="sig-name descname"><span class="pre">eval</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="VeraGridEngine.Devices.Dynamic.html#VeraGridEngine.Devices.Dynamic.rms_template.RmsModelTemplate" title="VeraGridEngine.Devices.Dynamic.rms_template.RmsModelTemplate"><span class="pre">RmsModelTemplate</span></a></span></span><a class="reference internal" href="../../../_modules/VeraGridEngine/Templates/Rms/load_characteristics/load_zip_template.html#ZipLoadRmsTemplate.eval"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#VeraGridEngine.Templates.Rms.load_characteristics.load_zip_template.ZipLoadRmsTemplate.eval" title="Link to this definition"></a></dt>
+<dd><p>Materialize the concrete template represented by this builder.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Concrete template object.</p>
+</dd>
+</dl>
+</dd></dl>
+
+</dd></dl>
+
+</section>
+<section id="module-VeraGridEngine.Templates.Rms.load_characteristics.pv_load_template">
+<span id="veragridengine-templates-rms-load-characteristics-pv-load-template-module"></span><h2>VeraGridEngine.Templates.Rms.load_characteristics.pv_load_template module<a class="headerlink" href="#module-VeraGridEngine.Templates.Rms.load_characteristics.pv_load_template" title="Link to this heading"></a></h2>
+<dl class="py function">
+<dt class="sig sig-object py" id="VeraGridEngine.Templates.Rms.load_characteristics.pv_load_template.PVLoadBuild">
+<span class="sig-prename descclassname"><span class="pre">VeraGridEngine.Templates.Rms.load_characteristics.pv_load_template.</span></span><span class="sig-name descname"><span class="pre">PVLoadBuild</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">vfactory</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="VeraGridEngine.Devices.Dynamic.html#VeraGridEngine.Devices.Dynamic.var_factory.VarFactory" title="VeraGridEngine.Devices.Dynamic.var_factory.VarFactory"><span class="pre">VarFactory</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">name</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">'PV</span> <span class="pre">load</span> <span class="pre">RMS</span> <span class="pre">template'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">Pg0_val</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">Vg0_val</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">1.0</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="VeraGridEngine.Devices.Dynamic.html#VeraGridEngine.Devices.Dynamic.rms_template.RmsModelTemplate" title="VeraGridEngine.Devices.Dynamic.rms_template.RmsModelTemplate"><span class="pre">RmsModelTemplate</span></a></span></span><a class="reference internal" href="../../../_modules/VeraGridEngine/Templates/Rms/load_characteristics/pv_load_template.html#PVLoadBuild"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#VeraGridEngine.Templates.Rms.load_characteristics.pv_load_template.PVLoadBuild" title="Link to this definition"></a></dt>
+<dd><p>Builds an RMS model template for a PV load with reactive power limits.</p>
+<p>The PV load model represents a load/generator with constant active power (P)
+and reactive power limited between Qmin and Qmax. When reactive power is within
+limits, the voltage is held at the reference value V0. When reactive power hits
+a limit, the voltage is allowed to vary.</p>
+<dl class="simple">
+<dt>Equations:</dt><dd><p>P = Pg0 (constant active power)
+Qh = Qg
+Qg = Qmax_G   if Qh &gt;= Qmax_G
+Vh = Vg0      if Qmax_G &lt; Qh &lt; Qmin_G
+Qg = Qmin_G   if Qh &lt;= Qmin_G</p>
+</dd>
+</dl>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>vfactory</strong> – Factory that owns the model’s symbolic variables.</p></li>
+<li><p><strong>name</strong> – Name assigned to the generated RMS model template.</p></li>
+<li><p><strong>Pg0_val</strong> – Optional initial active power in per unit; otherwise use the solved power-flow value.</p></li>
+<li><p><strong>Vg0_val</strong> – Initial voltage reference in per unit.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>Configured PV-load RMS model template.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="VeraGridEngine.Templates.Rms.load_characteristics.pv_load_template.PvLoadRmsTemplate">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">VeraGridEngine.Templates.Rms.load_characteristics.pv_load_template.</span></span><span class="sig-name descname"><span class="pre">PvLoadRmsTemplate</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">vf</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../../_modules/VeraGridEngine/Templates/Rms/load_characteristics/pv_load_template.html#PvLoadRmsTemplate"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#VeraGridEngine.Templates.Rms.load_characteristics.pv_load_template.PvLoadRmsTemplate" title="Link to this definition"></a></dt>
+<dd><p>Bases: <a class="reference internal" href="VeraGridEngine.Templates.html#VeraGridEngine.Templates.template_types.TemplateDefinition" title="VeraGridEngine.Templates.template_types.TemplateDefinition"><code class="xref py py-class docutils literal notranslate"><span class="pre">TemplateDefinition</span></code></a></p>
+<dl class="py method">
+<dt class="sig sig-object py" id="VeraGridEngine.Templates.Rms.load_characteristics.pv_load_template.PvLoadRmsTemplate.eval">
+<span class="sig-name descname"><span class="pre">eval</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="VeraGridEngine.Devices.Dynamic.html#VeraGridEngine.Devices.Dynamic.rms_template.RmsModelTemplate" title="VeraGridEngine.Devices.Dynamic.rms_template.RmsModelTemplate"><span class="pre">RmsModelTemplate</span></a></span></span><a class="reference internal" href="../../../_modules/VeraGridEngine/Templates/Rms/load_characteristics/pv_load_template.html#PvLoadRmsTemplate.eval"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#VeraGridEngine.Templates.Rms.load_characteristics.pv_load_template.PvLoadRmsTemplate.eval" title="Link to this definition"></a></dt>
+<dd><p>Materialize the concrete template represented by this builder.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Concrete template object.</p>
+</dd>
+</dl>
+</dd></dl>
+
+</dd></dl>
+
+</section>
+<section id="module-VeraGridEngine.Templates.Rms.load_characteristics">
+<span id="module-contents"></span><h2>Module contents<a class="headerlink" href="#module-VeraGridEngine.Templates.Rms.load_characteristics" title="Link to this heading"></a></h2>
+<p>International-standard turbine-governor RMS models.</p>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="VeraGridEngine.Templates.Rms.line.html" class="btn btn-neutral float-left" title="VeraGridEngine.Templates.Rms.line package" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="VeraGridEngine.Templates.Rms.power_system_stabilizers.html" class="btn btn-neutral float-right" title="VeraGridEngine.Templates.Rms.power_system_stabilizers package" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2025, Santiago Peñate Vera et. al..</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

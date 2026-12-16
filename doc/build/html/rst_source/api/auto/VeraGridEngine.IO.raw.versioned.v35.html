@@ -6,16 +6,16 @@
   <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>VeraGridEngine.IO.raw.versioned.v35 package &mdash; VeraGrid 7.0.0 documentation</title>
+  <title>VeraGridEngine.IO.raw.versioned.v35 package &mdash; VeraGrid 7.0.3 documentation</title>
       <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=b86133f3" />
       <link rel="stylesheet" type="text/css" href="../../../_static/css/theme.css?v=9edc463e" />
       <link rel="stylesheet" type="text/css" href="../../../_static/graphviz.css?v=4ae1632d" />
-      <link rel="stylesheet" type="text/css" href="../../../_static/style.css?v=ba3a54df" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/style.css?v=551622eb" />
 
   
       <script src="../../../_static/jquery.js?v=5d32c60e"></script>
       <script src="../../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
-      <script src="../../../_static/documentation_options.js?v=efe5be6f"></script>
+      <script src="../../../_static/documentation_options.js?v=d81d3405"></script>
       <script src="../../../_static/doctools.js?v=fd6eb6e6"></script>
       <script src="../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../../_static/js/theme.js"></script>
@@ -35,6 +35,7 @@
           
           <a href="../../../index.html" class="icon icon-home">
             VeraGrid
+              <img src="../../../_static/veragrid-logo.svg" class="logo" alt="Logo"/>
           </a>
 <div role="search">
   <form id="rtd-search-form" class="wy-form" action="../../../search.html" method="get">
@@ -59,6 +60,7 @@
 <li class="toctree-l1"><a class="reference internal" href="../../../md_source/grid_reduction.html">👾 Grid Reduction</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../md_source/procedural_grid.html">🕸️ Procedural Grid Expansion</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../md_source/power_flow.html">🔥 Power flow</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/harmonics.html">🌊 Three-phase harmonics</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../md_source/linear_analysis.html">📏 Linear analysis</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../md_source/optimal_power_flow.html">🏁 Optimal power flow</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../md_source/sddp.html">💧🔋 Stochastic Dual Dynamic Programming (SDDP)</a></li>
@@ -101,7 +103,6 @@
 <li class="toctree-l3"><a class="reference internal" href="VeraGridEngine.html#module-VeraGridEngine.basic_structures">VeraGridEngine.basic_structures module</a></li>
 <li class="toctree-l3"><a class="reference internal" href="VeraGridEngine.html#module-VeraGridEngine.data_logger">VeraGridEngine.data_logger module</a></li>
 <li class="toctree-l3"><a class="reference internal" href="VeraGridEngine.html#module-VeraGridEngine.enumerations">VeraGridEngine.enumerations module</a></li>
-<li class="toctree-l3"><a class="reference internal" href="VeraGridEngine.html#veragridengine-setup-module">VeraGridEngine.setup module</a></li>
 <li class="toctree-l3"><a class="reference internal" href="VeraGridEngine.html#module-VeraGridEngine">Module contents</a></li>
 </ul>
 </li>
@@ -218,7 +219,7 @@
 </section>
 <section id="module-VeraGridEngine.IO.raw.versioned.v35.con_">
 <span id="veragridengine-io-raw-versioned-v35-con-module"></span><h2>VeraGridEngine.IO.raw.versioned.v35.con_ module<a class="headerlink" href="#module-VeraGridEngine.IO.raw.versioned.v35.con_" title="Link to this heading"></a></h2>
-<p>CheatSheets 35.2 section 1.4; ReleaseNotes 35.2 pages 9-11 add switched-shunt controls and extended isolation.</p>
+<p>Version 35 supports switched-shunt controls and extended isolation.</p>
 <dl class="py class">
 <dt class="sig sig-object py" id="VeraGridEngine.IO.raw.versioned.v35.con_.RawConV35">
 <span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">VeraGridEngine.IO.raw.versioned.v35.con_.</span></span><span class="sig-name descname"><span class="pre">RawConV35</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">source</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">'&lt;con&gt;'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">bus_mode</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="VeraGridEngine.IO.raw.html#VeraGridEngine.IO.raw.psse_auxiliary.BusInputMode" title="VeraGridEngine.IO.raw.psse_auxiliary.BusInputMode"><span class="pre">BusInputMode</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">BusInputMode.NUMBERS</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../../_modules/VeraGridEngine/IO/raw/versioned/v35/con_.html#RawConV35"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#VeraGridEngine.IO.raw.versioned.v35.con_.RawConV35" title="Link to this definition"></a></dt>
@@ -229,7 +230,7 @@
 </section>
 <section id="module-VeraGridEngine.IO.raw.versioned.v35.dyr">
 <span id="veragridengine-io-raw-versioned-v35-dyr-module"></span><h2>VeraGridEngine.IO.raw.versioned.v35.dyr module<a class="headerlink" href="#module-VeraGridEngine.IO.raw.versioned.v35.dyr" title="Link to this heading"></a></h2>
-<p>POM 35.2 section 16.1.1; ReleaseNotes 35.0 section 7.4 adds USRSWS2 and retains USRSWS. Model aliases are never rewritten.</p>
+<p>Version 35 supports USRSWS and USRSWS2. Model aliases are never rewritten.</p>
 <dl class="py class">
 <dt class="sig sig-object py" id="VeraGridEngine.IO.raw.versioned.v35.dyr.RawDyrV35">
 <span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">VeraGridEngine.IO.raw.versioned.v35.dyr.</span></span><span class="sig-name descname"><span class="pre">RawDyrV35</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">source</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">'&lt;dyr&gt;'</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../../_modules/VeraGridEngine/IO/raw/versioned/v35/dyr.html#RawDyrV35"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#VeraGridEngine.IO.raw.versioned.v35.dyr.RawDyrV35" title="Link to this definition"></a></dt>
@@ -375,7 +376,7 @@ That header is not interpreted as this direct built-in assignment.</p>
 </section>
 <section id="module-VeraGridEngine.IO.raw.versioned.v35.gcp">
 <span id="veragridengine-io-raw-versioned-v35-gcp-module"></span><h2>VeraGridEngine.IO.raw.versioned.v35.gcp module<a class="headerlink" href="#module-VeraGridEngine.IO.raw.versioned.v35.gcp" title="Link to this heading"></a></h2>
-<p>PSS/E 35 capability format; POM 33 §11.21.1 / DataFormats 35 §7 / 36 §10.</p>
+<p>PSS/E 35 capability format.</p>
 <dl class="py class">
 <dt class="sig sig-object py" id="VeraGridEngine.IO.raw.versioned.v35.gcp.RawGcpV35">
 <span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">VeraGridEngine.IO.raw.versioned.v35.gcp.</span></span><span class="sig-name descname"><span class="pre">RawGcpV35</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">source</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">'&lt;gcp&gt;'</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../../_modules/VeraGridEngine/IO/raw/versioned/v35/gcp.html#RawGcpV35"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#VeraGridEngine.IO.raw.versioned.v35.gcp.RawGcpV35" title="Link to this definition"></a></dt>
@@ -545,9 +546,9 @@ That header is not interpreted as this direct built-in assignment.</p>
 </section>
 <section id="module-VeraGridEngine.IO.raw.versioned.v35.loc">
 <span id="veragridengine-io-raw-versioned-v35-loc-module"></span><h2>VeraGridEngine.IO.raw.versioned.v35.loc module<a class="headerlink" href="#module-VeraGridEngine.IO.raw.versioned.v35.loc" title="Link to this heading"></a></h2>
-<p>PSS/E 35 LOC interpretation: GUI 33 §3.6.8 / DataFormats 36 §17.</p>
+<p>PSS/E 35 LOC interpretation.</p>
 <p>The older GUI layout permits optional endpoints; 36 specifies both endpoints.
-GUI 35 documents bus locations; the branch layout inherits GUI 33 and needs
+Version 35 supports bus locations; the branch layout inherits version 33 and needs
 verification against native 35 exports.</p>
 <dl class="py class">
 <dt class="sig sig-object py" id="VeraGridEngine.IO.raw.versioned.v35.loc.RawLocV35">
@@ -559,7 +560,7 @@ verification against native 35 exports.</p>
 </section>
 <section id="module-VeraGridEngine.IO.raw.versioned.v35.mon">
 <span id="veragridengine-io-raw-versioned-v35-mon-module"></span><h2>VeraGridEngine.IO.raw.versioned.v35.mon module<a class="headerlink" href="#module-VeraGridEngine.IO.raw.versioned.v35.mon" title="Link to this heading"></a></h2>
-<p>CheatSheets 35.2 section 1.3; ReleaseNotes 35.2 pages 10-11 explicitly add ranges, extra KV filters and TIE alias.</p>
+<p>Version 35 supports ranges, extra KV filters and the TIE alias.</p>
 <dl class="py class">
 <dt class="sig sig-object py" id="VeraGridEngine.IO.raw.versioned.v35.mon.RawMonV35">
 <span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">VeraGridEngine.IO.raw.versioned.v35.mon.</span></span><span class="sig-name descname"><span class="pre">RawMonV35</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">source</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">'&lt;mon&gt;'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">bus_mode</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="VeraGridEngine.IO.raw.html#VeraGridEngine.IO.raw.psse_auxiliary.BusInputMode" title="VeraGridEngine.IO.raw.psse_auxiliary.BusInputMode"><span class="pre">BusInputMode</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">BusInputMode.NUMBERS</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../../_modules/VeraGridEngine/IO/raw/versioned/v35/mon.html#RawMonV35"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#VeraGridEngine.IO.raw.versioned.v35.mon.RawMonV35" title="Link to this definition"></a></dt>
@@ -643,7 +644,7 @@ verification against native 35 exports.</p>
 </section>
 <section id="module-VeraGridEngine.IO.raw.versioned.v35.rop">
 <span id="veragridengine-io-raw-versioned-v35-rop-module"></span><h2>VeraGridEngine.IO.raw.versioned.v35.rop module<a class="headerlink" href="#module-VeraGridEngine.IO.raw.versioned.v35.rop" title="Link to this heading"></a></h2>
-<p>PSS/E 35 OPF layout: POM 33 §14.9 / DataFormats OPF chapters.</p>
+<p>PSS/E 35 OPF layout.</p>
 <p>33/34: BCOST,CTYP,STATUS,CTBL; 35/36: BCOST,STATUS,CTYP,CTBL.</p>
 <dl class="py class">
 <dt class="sig sig-object py" id="VeraGridEngine.IO.raw.versioned.v35.rop.RawRopV35">
@@ -655,7 +656,7 @@ verification against native 35 exports.</p>
 </section>
 <section id="module-VeraGridEngine.IO.raw.versioned.v35.seq">
 <span id="veragridengine-io-raw-versioned-v35-seq-module"></span><h2>VeraGridEngine.IO.raw.versioned.v35.seq module<a class="headerlink" href="#module-VeraGridEngine.IO.raw.versioned.v35.seq" title="Link to this heading"></a></h2>
-<p>PSS/E 35 SEQ layout: POM 33 §5.5.1 / DataFormats sequence chapters.</p>
+<p>PSS/E 35 SEQ layout.</p>
 <p>35 profile targets 35.2; converter sections differ from earlier minor releases.</p>
 <dl class="py class">
 <dt class="sig sig-object py" id="VeraGridEngine.IO.raw.versioned.v35.seq.RawSeqV35">
@@ -667,7 +668,7 @@ verification against native 35 exports.</p>
 </section>
 <section id="module-VeraGridEngine.IO.raw.versioned.v35.sub">
 <span id="veragridengine-io-raw-versioned-v35-sub-module"></span><h2>VeraGridEngine.IO.raw.versioned.v35.sub module<a class="headerlink" href="#module-VeraGridEngine.IO.raw.versioned.v35.sub" title="Link to this heading"></a></h2>
-<p>CheatSheets 35.2 section 1.2: 32-character labels. ReleaseNotes 35.2 page 11 adds bus mode directives.</p>
+<p>Version 35 supports 32-character labels and bus mode directives.</p>
 <dl class="py class">
 <dt class="sig sig-object py" id="VeraGridEngine.IO.raw.versioned.v35.sub.RawSubV35">
 <span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">VeraGridEngine.IO.raw.versioned.v35.sub.</span></span><span class="sig-name descname"><span class="pre">RawSubV35</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">source</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">'&lt;sub&gt;'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">bus_mode</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="VeraGridEngine.IO.raw.html#VeraGridEngine.IO.raw.psse_auxiliary.BusInputMode" title="VeraGridEngine.IO.raw.psse_auxiliary.BusInputMode"><span class="pre">BusInputMode</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">BusInputMode.NUMBERS</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../../_modules/VeraGridEngine/IO/raw/versioned/v35/sub.html#RawSubV35"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#VeraGridEngine.IO.raw.versioned.v35.sub.RawSubV35" title="Link to this definition"></a></dt>

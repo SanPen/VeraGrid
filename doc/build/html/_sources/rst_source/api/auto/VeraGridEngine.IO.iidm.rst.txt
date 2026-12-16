@@ -20,10 +20,26 @@ VeraGridEngine.IO.iidm.iidm\_parser module
    :show-inheritance:
    :undoc-members:
 
-VeraGridEngine.IO.iidm.iidm\_parser\_pypowsybl module
------------------------------------------------------
+VeraGridEngine.IO.iidm.iidm\_to\_veragrid module
+------------------------------------------------
 
-.. automodule:: VeraGridEngine.IO.iidm.iidm_parser_pypowsybl
+.. automodule:: VeraGridEngine.IO.iidm.iidm_to_veragrid
+   :members:
+   :show-inheritance:
+   :undoc-members:
+
+VeraGridEngine.IO.iidm.iidm\_writer module
+------------------------------------------
+
+.. automodule:: VeraGridEngine.IO.iidm.iidm_writer
+   :members:
+   :show-inheritance:
+   :undoc-members:
+
+VeraGridEngine.IO.iidm.veragrid\_to\_iidm module
+------------------------------------------------
+
+.. automodule:: VeraGridEngine.IO.iidm.veragrid_to_iidm
    :members:
    :show-inheritance:
    :undoc-members:

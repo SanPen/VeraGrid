@@ -1,0 +1,211 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>📥 Importing data &mdash; VeraGrid 7.0.3 documentation</title>
+      <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="../_static/graphviz.css?v=4ae1632d" />
+      <link rel="stylesheet" type="text/css" href="../_static/style.css?v=551622eb" />
+
+  
+      <script src="../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../_static/documentation_options.js?v=d81d3405"></script>
+      <script src="../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="📤 Exporting data" href="export.html" />
+    <link rel="prev" title="💾 File loading and saving" href="file_operations.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../index.html" class="icon icon-home">
+            VeraGrid
+              <img src="../_static/veragrid-logo.svg" class="logo" alt="Logo"/>
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="installation.html">💽 Installation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="user_interface.html">📊 User interface</a></li>
+<li class="toctree-l1"><a class="reference internal" href="veragrid_scripting_guide.html">📑 VeraGrid scripting guide</a></li>
+<li class="toctree-l1"><a class="reference internal" href="grid_analysis.html">🔎 Grid analysis</a></li>
+<li class="toctree-l1"><a class="reference internal" href="structure.html">🌁 Structure of VeraGrid</a></li>
+<li class="toctree-l1"><a class="reference internal" href="modelling.html">📐 Grid Modelling</a></li>
+<li class="toctree-l1"><a class="reference internal" href="device_relationships.html">🌟 Device Relationship Graph</a></li>
+<li class="toctree-l1"><a class="reference internal" href="model_debugging.html">🪲 Model debugging</a></li>
+<li class="toctree-l1"><a class="reference internal" href="file_operations.html">💾 File loading and saving</a></li>
+<li class="toctree-l1 current"><a class="current reference internal" href="#">📥 Importing data</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="#grid-formats">Grid formats</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#cgmes">CGMES</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#pss-e">PSS/e</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#powerfactory-dgs">PowerFactory DGS</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#eurostag-plexos-and-opendss">Eurostag, PLEXOS and OpenDSS</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#veragrid-formats">VeraGrid formats</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#data-catalogues-and-dynamic-models">Data, catalogues and dynamic models</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="export.html">📤 Exporting data</a></li>
+<li class="toctree-l1"><a class="reference internal" href="topology.html">🌵 Topology</a></li>
+<li class="toctree-l1"><a class="reference internal" href="clustering.html">🎳 Clustering</a></li>
+<li class="toctree-l1"><a class="reference internal" href="grid_reduction.html">👾 Grid Reduction</a></li>
+<li class="toctree-l1"><a class="reference internal" href="procedural_grid.html">🕸️ Procedural Grid Expansion</a></li>
+<li class="toctree-l1"><a class="reference internal" href="power_flow.html">🔥 Power flow</a></li>
+<li class="toctree-l1"><a class="reference internal" href="harmonics.html">🌊 Three-phase harmonics</a></li>
+<li class="toctree-l1"><a class="reference internal" href="linear_analysis.html">📏 Linear analysis</a></li>
+<li class="toctree-l1"><a class="reference internal" href="optimal_power_flow.html">🏁 Optimal power flow</a></li>
+<li class="toctree-l1"><a class="reference internal" href="sddp.html">💧🔋 Stochastic Dual Dynamic Programming (SDDP)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="short_circuit.html">⚡ Short-Circuit</a></li>
+<li class="toctree-l1"><a class="reference internal" href="protection_coordination.html">🛡️ Protection Coordination</a></li>
+<li class="toctree-l1"><a class="reference internal" href="protection_sequence.html">⚡ Protection Operation Sequences</a></li>
+<li class="toctree-l1"><a class="reference internal" href="stochastic_power_flow.html">🎲 Stochastic power flow</a></li>
+<li class="toctree-l1"><a class="reference internal" href="continuation_power_flow.html">➿ Continuation power flow</a></li>
+<li class="toctree-l1"><a class="reference internal" href="sigma_analysis.html">🌘 Sigma analysis</a></li>
+<li class="toctree-l1"><a class="reference internal" href="solar_wizard.html">☀️ Solar power wizard</a></li>
+<li class="toctree-l1"><a class="reference internal" href="contingency_analysis.html">💥 Contingency analysis</a></li>
+<li class="toctree-l1"><a class="reference internal" href="investment_optimization.html">🏦 Investment optimization</a></li>
+<li class="toctree-l1"><a class="reference internal" href="cascading.html">🎢 Cascading</a></li>
+<li class="toctree-l1"><a class="reference internal" href="net_transfer_capacity.html">🚢 Net transfer capacity optimization</a></li>
+<li class="toctree-l1"><a class="reference internal" href="nodal_hosting_capacity.html">🏭 Nodal hosting capacity</a></li>
+<li class="toctree-l1"><a class="reference internal" href="reliability.html">🚧 Reliability</a></li>
+<li class="toctree-l1"><a class="reference internal" href="state_estimation.html">🌀 State estimation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="dynamic_simulations.html">🧲 Dynamic simulations</a></li>
+<li class="toctree-l1"><a class="reference internal" href="fmu.html">🔌 Functional Mock-up Units (FMUs)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="development.html">💻 Development</a></li>
+<li class="toctree-l1"><a class="reference internal" href="plugins.html">🧩 Plugins</a></li>
+<li class="toctree-l1"><a class="reference internal" href="license.html">📜 License</a></li>
+<li class="toctree-l1"><a class="reference internal" href="data_models.html">Data Models</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../rst_source/api/auto/modules.html">VeraGridEngine</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../index.html">VeraGrid</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../index.html" class="icon icon-home" aria-label="Home"></a></li>
+      <li class="breadcrumb-item active">📥 Importing data</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="../_sources/md_source/import.md.txt" rel="nofollow"> View page source</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section class="tex2jax_ignore mathjax_ignore" id="importing-data">
+<h1>📥 Importing data<a class="headerlink" href="#importing-data" title="Link to this heading"></a></h1>
+<p>Open <strong>File → Import</strong> and choose a page in the tree. Select the input file, review the page’s options, and choose <strong>Import</strong>. Importing a grid can replace the current circuit; where offered, select <strong>Merge into current circuit instead of replacing it</strong> to add it to the open model. Review the import log for conversion issues.</p>
+<p><img alt="VeraGrid import window with the CGMES page selected" src="../_images/import-window.png" /></p>
+<section id="grid-formats">
+<h2>Grid formats<a class="headerlink" href="#grid-formats" title="Link to this heading"></a></h2>
+<p>The tree provides <strong>CGMES</strong>, <strong>UCTE</strong>, <strong>CIM</strong>, <strong>PSS/e (RAW / RAWX)</strong>, <strong>PowerFactory (DGS)</strong>, <strong>MATPOWER</strong>, <strong>IIDM (PowSyBl)</strong>, <strong>Pandapower</strong>, <strong>Power Grid Models</strong>, <strong>PyPSA</strong>, <strong>OpenDSS</strong>, <strong>Eurostag</strong>, <strong>DPX</strong>, <strong>ANAREDE PWF</strong>, <strong>GE PSLF EPC</strong>, and <strong>PLEXOS</strong>. Most pages provide a file selector and an import button; some also offer merging. Select the page matching the source, rather than relying on a filename extension alone. Pandapower and PyPSA imports require their respective optional Python packages.</p>
+<section id="cgmes">
+<h3>CGMES<a class="headerlink" href="#cgmes" title="Link to this heading"></a></h3>
+<ul class="simple">
+<li><p><strong>Add files</strong> adds XML or ZIP input files; <strong>Clear</strong> empties the selection. Use multiple files when the model is split across profiles or contains a boundary set.</p></li>
+<li><p><strong>CGMES Version</strong> selects the source schema version.</p></li>
+<li><p><strong>Topology Mode</strong> selects automatic detection, connectivity-node topology, or topological-node topology.</p></li>
+<li><p><strong>Recovery Mode</strong> selects strict, automatic, or recovery handling when reading the data.</p></li>
+<li><p><strong>Map areas like RAW</strong> maps geographical regions to VeraGrid areas and subregions to zones.</p></li>
+<li><p><strong>Try mapping DC network to HVDC line devices</strong> attempts to represent DC equipment as simplified HVDC lines.</p></li>
+<li><p><strong>Create one busbar section per connectivity node</strong> adds a busbar section for each connectivity node.</p></li>
+<li><p><strong>View</strong> reads the selected files into the CGMES explorer for inspection; <strong>Import</strong> converts the model into VeraGrid.</p></li>
+</ul>
+</section>
+<section id="pss-e">
+<h3>PSS/e<a class="headerlink" href="#pss-e" title="Link to this heading"></a></h3>
+<p>Choose the RAW or RAWX grid file and, when needed, the accompanying <strong>CON</strong> contingency and <strong>DYR</strong> dynamic-data files. <strong>Use short branch names</strong> uses shorter bus and circuit identifiers. <strong>Adjust taps to integer positions</strong> adjusts transformer taps to discrete positions. <strong>Flatten virtual taps</strong> aligns transformer nominal voltages with their buses to emulate PSS/e handling.</p>
+</section>
+<section id="powerfactory-dgs">
+<h3>PowerFactory DGS<a class="headerlink" href="#powerfactory-dgs" title="Link to this heading"></a></h3>
+<p>Choose the DGS file. <strong>Use VSC model for controllable injections</strong> uses VSC representations for applicable injections. <strong>Use dynamic information</strong> enables available dynamic data; select <strong>RMS</strong> or <strong>EMT</strong> as the dynamic simulation mode when enabled.</p>
+</section>
+<section id="eurostag-plexos-and-opendss">
+<h3>Eurostag, PLEXOS and OpenDSS<a class="headerlink" href="#eurostag-plexos-and-opendss" title="Link to this heading"></a></h3>
+<ul class="simple">
+<li><p><strong>Eurostag</strong> requires both the network <code class="docutils literal notranslate"><span class="pre">.ech</span></code> file and the dynamic-data <code class="docutils literal notranslate"><span class="pre">.dta</span></code> file.</p></li>
+<li><p><strong>PLEXOS</strong> accepts an XML, ZIP or Excel project and an optional results folder. If supplied, the folder must contain the interval generator and node-load CSV files.</p></li>
+<li><p><strong>OpenDSS</strong> uses the master file and its referenced files; keep the referenced files available at their expected paths.</p></li>
+</ul>
+</section>
+</section>
+<section id="veragrid-formats">
+<h2>VeraGrid formats<a class="headerlink" href="#veragrid-formats" title="Link to this heading"></a></h2>
+<p>Choose <strong>JSON (ejson3)</strong>, <strong>VeraGrid Differential</strong>, <strong>VeraGrid Project</strong>, <strong>HDF5 (gch5)</strong>, <strong>Microsoft Excel</strong>, or <strong>SQLite</strong>, select the corresponding file, and import it. A differential file describes changes rather than an independent full grid; use it with its intended base model.</p>
+</section>
+<section id="data-catalogues-and-dynamic-models">
+<h2>Data, catalogues and dynamic models<a class="headerlink" href="#data-catalogues-and-dynamic-models" title="Link to this heading"></a></h2>
+<ul class="simple">
+<li><p><strong>Bus Coordinates</strong> loads a file and matches entries by <strong>Name</strong> or <strong>Code</strong>. Choose the target and the coordinate fields to assign: x, y, latitude and longitude. The option to update associated buses also propagates latitude and longitude. Use <strong>Match</strong> to inspect associations before <strong>Import</strong>.</p></li>
+<li><p><strong>Contingencies</strong> imports contingency definitions and groups from JSON.</p></li>
+<li><p><strong>Component Catalogue</strong> imports a custom equipment catalogue from Excel.</p></li>
+<li><p><strong>Symbolic Blocks</strong>, <strong>FMU Model</strong>, and <strong>IEEE / CIGRE DLL</strong> import reusable dynamic model resources. See <a class="reference internal" href="dynamic_editor.html#importing-dynamic-models-from-other-sources"><span class="std std-ref">Importing dynamic models</span></a> for the corresponding workflow.</p></li>
+</ul>
+<p>For format compatibility and Python examples, see <a class="reference internal" href="file_operations.html"><span class="std std-doc">File loading and saving</span></a>.</p>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="file_operations.html" class="btn btn-neutral float-left" title="💾 File loading and saving" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="export.html" class="btn btn-neutral float-right" title="📤 Exporting data" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2025, Santiago Peñate Vera et. al..</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

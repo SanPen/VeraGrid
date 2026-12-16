@@ -1,0 +1,790 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../../../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VeraGridEngine.IO.dgs.devices.base package &mdash; VeraGrid 7.0.3 documentation</title>
+      <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/graphviz.css?v=4ae1632d" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/style.css?v=551622eb" />
+
+  
+      <script src="../../../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../../../_static/documentation_options.js?v=d81d3405"></script>
+      <script src="../../../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../../../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../../../genindex.html" />
+    <link rel="search" title="Search" href="../../../search.html" />
+    <link rel="next" title="VeraGridEngine.IO.dgs.devices.branches package" href="VeraGridEngine.IO.dgs.devices.branches.html" />
+    <link rel="prev" title="VeraGridEngine.IO.dgs.devices package" href="VeraGridEngine.IO.dgs.devices.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../../../index.html" class="icon icon-home">
+            VeraGrid
+              <img src="../../../_static/veragrid-logo.svg" class="logo" alt="Logo"/>
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../../../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/installation.html">💽 Installation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/user_interface.html">📊 User interface</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/veragrid_scripting_guide.html">📑 VeraGrid scripting guide</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/grid_analysis.html">🔎 Grid analysis</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/structure.html">🌁 Structure of VeraGrid</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/modelling.html">📐 Grid Modelling</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/device_relationships.html">🌟 Device Relationship Graph</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/model_debugging.html">🪲 Model debugging</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/file_operations.html">💾 File loading and saving</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/topology.html">🌵 Topology</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/clustering.html">🎳 Clustering</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/grid_reduction.html">👾 Grid Reduction</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/procedural_grid.html">🕸️ Procedural Grid Expansion</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/power_flow.html">🔥 Power flow</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/harmonics.html">🌊 Three-phase harmonics</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/linear_analysis.html">📏 Linear analysis</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/optimal_power_flow.html">🏁 Optimal power flow</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/sddp.html">💧🔋 Stochastic Dual Dynamic Programming (SDDP)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/short_circuit.html">⚡ Short-Circuit</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/protection_coordination.html">🛡️ Protection Coordination</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/protection_sequence.html">⚡ Protection Operation Sequences</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/stochastic_power_flow.html">🎲 Stochastic power flow</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/continuation_power_flow.html">➿ Continuation power flow</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/sigma_analysis.html">🌘 Sigma analysis</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/solar_wizard.html">☀️ Solar power wizard</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/contingency_analysis.html">💥 Contingency analysis</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/investment_optimization.html">🏦 Investment optimization</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/cascading.html">🎢 Cascading</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/net_transfer_capacity.html">🚢 Net transfer capacity optimization</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/nodal_hosting_capacity.html">🏭 Nodal hosting capacity</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/reliability.html">🚧 Reliability</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/state_estimation.html">🌀 State estimation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/dynamic_simulations.html">🧲 Dynamic simulations</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/fmu.html">🔌 Functional Mock-up Units (FMUs)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/development.html">💻 Development</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/plugins.html">🧩 Plugins</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/license.html">📜 License</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/data_models.html">Data Models</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="modules.html">VeraGridEngine</a><ul class="current">
+<li class="toctree-l2 current"><a class="reference internal" href="VeraGridEngine.html">VeraGridEngine package</a><ul class="current">
+<li class="toctree-l3 current"><a class="reference internal" href="VeraGridEngine.html#subpackages">Subpackages</a><ul class="current">
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.Compilers.html">VeraGridEngine.Compilers package</a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.DataStructures.html">VeraGridEngine.DataStructures package</a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.Devices.html">VeraGridEngine.Devices package</a></li>
+<li class="toctree-l4 current"><a class="reference internal" href="VeraGridEngine.IO.html">VeraGridEngine.IO package</a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.Simulations.html">VeraGridEngine.Simulations package</a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.Templates.html">VeraGridEngine.Templates package</a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.Topology.html">VeraGridEngine.Topology package</a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.Utils.html">VeraGridEngine.Utils package</a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.data.html">VeraGridEngine.data package</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="VeraGridEngine.html#submodules">Submodules</a></li>
+<li class="toctree-l3"><a class="reference internal" href="VeraGridEngine.html#module-VeraGridEngine.api">VeraGridEngine.api module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="VeraGridEngine.html#module-VeraGridEngine.basic_structures">VeraGridEngine.basic_structures module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="VeraGridEngine.html#module-VeraGridEngine.data_logger">VeraGridEngine.data_logger module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="VeraGridEngine.html#module-VeraGridEngine.enumerations">VeraGridEngine.enumerations module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="VeraGridEngine.html#module-VeraGridEngine">Module contents</a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../../index.html">VeraGrid</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../../../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="modules.html">VeraGridEngine</a></li>
+          <li class="breadcrumb-item"><a href="VeraGridEngine.html">VeraGridEngine package</a></li>
+          <li class="breadcrumb-item"><a href="VeraGridEngine.IO.html">VeraGridEngine.IO package</a></li>
+          <li class="breadcrumb-item"><a href="VeraGridEngine.IO.dgs.html">VeraGridEngine.IO.dgs package</a></li>
+          <li class="breadcrumb-item"><a href="VeraGridEngine.IO.dgs.devices.html">VeraGridEngine.IO.dgs.devices package</a></li>
+      <li class="breadcrumb-item active">VeraGridEngine.IO.dgs.devices.base package</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="../../../_sources/rst_source/api/auto/VeraGridEngine.IO.dgs.devices.base.rst.txt" rel="nofollow"> View page source</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="veragridengine-io-dgs-devices-base-package">
+<h1>VeraGridEngine.IO.dgs.devices.base package<a class="headerlink" href="#veragridengine-io-dgs-devices-base-package" title="Link to this heading"></a></h1>
+<section id="submodules">
+<h2>Submodules<a class="headerlink" href="#submodules" title="Link to this heading"></a></h2>
+</section>
+<section id="module-VeraGridEngine.IO.dgs.devices.base.dgscablecorematerial">
+<span id="veragridengine-io-dgs-devices-base-dgscablecorematerial-module"></span><h2>VeraGridEngine.IO.dgs.devices.base.dgscablecorematerial module<a class="headerlink" href="#module-VeraGridEngine.IO.dgs.devices.base.dgscablecorematerial" title="Link to this heading"></a></h2>
+<dl class="py class">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.dgs.devices.base.dgscablecorematerial.DgsCableCoreMaterial">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">VeraGridEngine.IO.dgs.devices.base.dgscablecorematerial.</span></span><span class="sig-name descname"><span class="pre">DgsCableCoreMaterial</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="o"><span class="pre">*</span></span><span class="n"><span class="pre">values</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../../_modules/VeraGridEngine/IO/dgs/devices/base/dgscablecorematerial.html#DgsCableCoreMaterial"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#VeraGridEngine.IO.dgs.devices.base.dgscablecorematerial.DgsCableCoreMaterial" title="Link to this definition"></a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">IntEnum</span></code></p>
+<p>Core material codes verified against the installed native tutorial.</p>
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.dgs.devices.base.dgscablecorematerial.DgsCableCoreMaterial.Aluminium">
+<span class="sig-name descname"><span class="pre">Aluminium</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">2</span></span><a class="headerlink" href="#VeraGridEngine.IO.dgs.devices.base.dgscablecorematerial.DgsCableCoreMaterial.Aluminium" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.dgs.devices.base.dgscablecorematerial.DgsCableCoreMaterial.Copper">
+<span class="sig-name descname"><span class="pre">Copper</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">1</span></span><a class="headerlink" href="#VeraGridEngine.IO.dgs.devices.base.dgscablecorematerial.DgsCableCoreMaterial.Copper" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+</dd></dl>
+
+</section>
+<section id="module-VeraGridEngine.IO.dgs.devices.base.dgscablecoreshape">
+<span id="veragridengine-io-dgs-devices-base-dgscablecoreshape-module"></span><h2>VeraGridEngine.IO.dgs.devices.base.dgscablecoreshape module<a class="headerlink" href="#module-VeraGridEngine.IO.dgs.devices.base.dgscablecoreshape" title="Link to this heading"></a></h2>
+<dl class="py class">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.dgs.devices.base.dgscablecoreshape.DgsCableCoreShape">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">VeraGridEngine.IO.dgs.devices.base.dgscablecoreshape.</span></span><span class="sig-name descname"><span class="pre">DgsCableCoreShape</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="o"><span class="pre">*</span></span><span class="n"><span class="pre">values</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../../_modules/VeraGridEngine/IO/dgs/devices/base/dgscablecoreshape.html#DgsCableCoreShape"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#VeraGridEngine.IO.dgs.devices.base.dgscablecoreshape.DgsCableCoreShape" title="Link to this definition"></a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">str</span></code>, <code class="xref py py-class docutils literal notranslate"><span class="pre">Enum</span></code></p>
+<p>Cable core shape observed in the validated native tutorial.</p>
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.dgs.devices.base.dgscablecoreshape.DgsCableCoreShape.Compact">
+<span class="sig-name descname"><span class="pre">Compact</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">'cmp'</span></span><a class="headerlink" href="#VeraGridEngine.IO.dgs.devices.base.dgscablecoreshape.DgsCableCoreShape.Compact" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+</dd></dl>
+
+</section>
+<section id="module-VeraGridEngine.IO.dgs.devices.base.dgscableinputmode">
+<span id="veragridengine-io-dgs-devices-base-dgscableinputmode-module"></span><h2>VeraGridEngine.IO.dgs.devices.base.dgscableinputmode module<a class="headerlink" href="#module-VeraGridEngine.IO.dgs.devices.base.dgscableinputmode" title="Link to this heading"></a></h2>
+<dl class="py class">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.dgs.devices.base.dgscableinputmode.DgsCableInputMode">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">VeraGridEngine.IO.dgs.devices.base.dgscableinputmode.</span></span><span class="sig-name descname"><span class="pre">DgsCableInputMode</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="o"><span class="pre">*</span></span><span class="n"><span class="pre">values</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../../_modules/VeraGridEngine/IO/dgs/devices/base/dgscableinputmode.html#DgsCableInputMode"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#VeraGridEngine.IO.dgs.devices.base.dgscableinputmode.DgsCableInputMode" title="Link to this definition"></a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">IntEnum</span></code></p>
+<p>Cable input mode observed in the validated native tutorial.</p>
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.dgs.devices.base.dgscableinputmode.DgsCableInputMode.ObservedCompactMode">
+<span class="sig-name descname"><span class="pre">ObservedCompactMode</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">1</span></span><a class="headerlink" href="#VeraGridEngine.IO.dgs.devices.base.dgscableinputmode.DgsCableInputMode.ObservedCompactMode" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+</dd></dl>
+
+</section>
+<section id="module-VeraGridEngine.IO.dgs.devices.base.dgscablesheathmaterial">
+<span id="veragridengine-io-dgs-devices-base-dgscablesheathmaterial-module"></span><h2>VeraGridEngine.IO.dgs.devices.base.dgscablesheathmaterial module<a class="headerlink" href="#module-VeraGridEngine.IO.dgs.devices.base.dgscablesheathmaterial" title="Link to this heading"></a></h2>
+<dl class="py class">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.dgs.devices.base.dgscablesheathmaterial.DgsCableSheathMaterial">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">VeraGridEngine.IO.dgs.devices.base.dgscablesheathmaterial.</span></span><span class="sig-name descname"><span class="pre">DgsCableSheathMaterial</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="o"><span class="pre">*</span></span><span class="n"><span class="pre">values</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../../_modules/VeraGridEngine/IO/dgs/devices/base/dgscablesheathmaterial.html#DgsCableSheathMaterial"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#VeraGridEngine.IO.dgs.devices.base.dgscablesheathmaterial.DgsCableSheathMaterial" title="Link to this definition"></a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">IntEnum</span></code></p>
+<p>Sheath material codes observed in the installed native tutorial.</p>
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.dgs.devices.base.dgscablesheathmaterial.DgsCableSheathMaterial.Aluminium">
+<span class="sig-name descname"><span class="pre">Aluminium</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">5</span></span><a class="headerlink" href="#VeraGridEngine.IO.dgs.devices.base.dgscablesheathmaterial.DgsCableSheathMaterial.Aluminium" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.dgs.devices.base.dgscablesheathmaterial.DgsCableSheathMaterial.Copper">
+<span class="sig-name descname"><span class="pre">Copper</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">6</span></span><a class="headerlink" href="#VeraGridEngine.IO.dgs.devices.base.dgscablesheathmaterial.DgsCableSheathMaterial.Copper" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+</dd></dl>
+
+</section>
+<section id="module-VeraGridEngine.IO.dgs.devices.base.dgsdslinterface">
+<span id="veragridengine-io-dgs-devices-base-dgsdslinterface-module"></span><h2>VeraGridEngine.IO.dgs.devices.base.dgsdslinterface module<a class="headerlink" href="#module-VeraGridEngine.IO.dgs.devices.base.dgsdslinterface" title="Link to this heading"></a></h2>
+<dl class="py class">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.dgs.devices.base.dgsdslinterface.DgsDslInterface">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">VeraGridEngine.IO.dgs.devices.base.dgsdslinterface.</span></span><span class="sig-name descname"><span class="pre">DgsDslInterface</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">declared</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">List</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">]</span></span></span></em>, <em class="sig-param"><span class="n"><span class="pre">additional</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">List</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">]</span></span></span></em>, <em class="sig-param"><span class="n"><span class="pre">lower</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">List</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">]</span></span></span></em>, <em class="sig-param"><span class="n"><span class="pre">upper</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">List</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">]</span></span></span></em>, <em class="sig-param"><span class="n"><span class="pre">compiled</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">List</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">]</span></span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../../_modules/VeraGridEngine/IO/dgs/devices/base/dgsdslinterface.html#DgsDslInterface"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#VeraGridEngine.IO.dgs.devices.base.dgsdslinterface.DgsDslInterface" title="Link to this definition"></a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">object</span></code></p>
+<p>Parameter contract of one DSL Model Type, built from its declared lists only.</p>
+<p>PowerFactory 2025 User Manual, Chapter 30:
+- a DSL Model lists its parameters as the Block Reference parameters, the Additional Parameters, the lower</p>
+<blockquote>
+<div><p>limitation and the upper limitation parameters, in that order (section 30.6.1.2, pages 797-798);</p>
+</div></blockquote>
+<ul class="simple">
+<li><p>a Block Reference binds the declared parameters and limitation parameters of its type by position, with the
+same number (section 30.6.1.2, page 799);</p></li>
+<li><p>parameters named <a href="#id1"><span class="problematic" id="id2">array_</span></a>, <a href="#id3"><span class="problematic" id="id4">oarray_</span></a>, <a href="#id5"><span class="problematic" id="id6">matrix_</span></a> or <a href="#id7"><span class="problematic" id="id8">omatrix_</span></a> are characteristics, not scalar values (section 30.3,
+pages 765-766; section 30.4.5, page 775).</p></li>
+</ul>
+<p>The compiled list (cParams) is kept only to report a recompiled definition; it never decides a binding.</p>
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.dgs.devices.base.dgsdslinterface.DgsDslInterface.additional_parameters">
+<span class="sig-name descname"><span class="pre">additional_parameters</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">tuple</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="p"><span class="pre">...</span></span><span class="p"><span class="pre">]</span></span></span><a class="headerlink" href="#VeraGridEngine.IO.dgs.devices.base.dgsdslinterface.DgsDslInterface.additional_parameters" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.dgs.devices.base.dgsdslinterface.DgsDslInterface.arrays">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">arrays</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">frozenset</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">]</span></span></span><a class="headerlink" href="#VeraGridEngine.IO.dgs.devices.base.dgsdslinterface.DgsDslInterface.arrays" title="Link to this definition"></a></dt>
+<dd><p>Characteristic parameters, resolved by name and never part of a value vector.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Names with a documented characteristic prefix.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.dgs.devices.base.dgsdslinterface.DgsDslInterface.compiled_parameters">
+<span class="sig-name descname"><span class="pre">compiled_parameters</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">tuple</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="p"><span class="pre">...</span></span><span class="p"><span class="pre">]</span></span></span><a class="headerlink" href="#VeraGridEngine.IO.dgs.devices.base.dgsdslinterface.DgsDslInterface.compiled_parameters" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.dgs.devices.base.dgsdslinterface.DgsDslInterface.declared_parameters">
+<span class="sig-name descname"><span class="pre">declared_parameters</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">tuple</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="p"><span class="pre">...</span></span><span class="p"><span class="pre">]</span></span></span><a class="headerlink" href="#VeraGridEngine.IO.dgs.devices.base.dgsdslinterface.DgsDslInterface.declared_parameters" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.dgs.devices.base.dgsdslinterface.DgsDslInterface.lower_limit_parameters">
+<span class="sig-name descname"><span class="pre">lower_limit_parameters</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">tuple</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="p"><span class="pre">...</span></span><span class="p"><span class="pre">]</span></span></span><a class="headerlink" href="#VeraGridEngine.IO.dgs.devices.base.dgsdslinterface.DgsDslInterface.lower_limit_parameters" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.dgs.devices.base.dgsdslinterface.DgsDslInterface.parameters">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">parameters</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">tuple</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="p"><span class="pre">...</span></span><span class="p"><span class="pre">]</span></span></span><a class="headerlink" href="#VeraGridEngine.IO.dgs.devices.base.dgsdslinterface.DgsDslInterface.parameters" title="Link to this definition"></a></dt>
+<dd><p>Every parameter name of the type, in the documented DSL Model order, each name once.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Declared, additional, lower limitation and upper limitation parameters.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.dgs.devices.base.dgsdslinterface.DgsDslInterface.problems">
+<span class="sig-name descname"><span class="pre">problems</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">tuple</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="p"><span class="pre">...</span></span><span class="p"><span class="pre">]</span></span></span><a class="headerlink" href="#VeraGridEngine.IO.dgs.devices.base.dgsdslinterface.DgsDslInterface.problems" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.dgs.devices.base.dgsdslinterface.DgsDslInterface.scalars">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">scalars</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">frozenset</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">]</span></span></span><a class="headerlink" href="#VeraGridEngine.IO.dgs.devices.base.dgsdslinterface.DgsDslInterface.scalars" title="Link to this definition"></a></dt>
+<dd><p>Scalar parameters that an instance of this type must name with a value.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Every parameter except the characteristics.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.dgs.devices.base.dgsdslinterface.DgsDslInterface.upper_limit_parameters">
+<span class="sig-name descname"><span class="pre">upper_limit_parameters</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">tuple</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="p"><span class="pre">...</span></span><span class="p"><span class="pre">]</span></span></span><a class="headerlink" href="#VeraGridEngine.IO.dgs.devices.base.dgsdslinterface.DgsDslInterface.upper_limit_parameters" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+</dd></dl>
+
+</section>
+<section id="module-VeraGridEngine.IO.dgs.devices.base.dgselement">
+<span id="veragridengine-io-dgs-devices-base-dgselement-module"></span><h2>VeraGridEngine.IO.dgs.devices.base.dgselement module<a class="headerlink" href="#module-VeraGridEngine.IO.dgs.devices.base.dgselement" title="Link to this heading"></a></h2>
+<dl class="py class">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.dgs.devices.base.dgselement.DGSElement">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">VeraGridEngine.IO.dgs.devices.base.dgselement.</span></span><span class="sig-name descname"><span class="pre">DGSElement</span></span><a class="reference internal" href="../../../_modules/VeraGridEngine/IO/dgs/devices/base/dgselement.html#DGSElement"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#VeraGridEngine.IO.dgs.devices.base.dgselement.DGSElement" title="Link to this definition"></a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">object</span></code></p>
+<p>Base class</p>
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.dgs.devices.base.dgselement.DGSElement.element_type">
+<span class="sig-name descname"><span class="pre">element_type</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">str</span></span><a class="headerlink" href="#VeraGridEngine.IO.dgs.devices.base.dgselement.DGSElement.element_type" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.dgs.devices.base.dgselement.DGSElement.indexed_aggregate_names">
+<span class="sig-name descname"><span class="pre">indexed_aggregate_names</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference internal" href="VeraGridEngine.IO.dgs.devices.commands.html#VeraGridEngine.IO.dgs.devices.commands.comcntreport.ComCntreport.set" title="VeraGridEngine.IO.dgs.devices.commands.comcntreport.ComCntreport.set"><span class="pre">set</span></a><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">]</span></span></span><a class="headerlink" href="#VeraGridEngine.IO.dgs.devices.base.dgselement.DGSElement.indexed_aggregate_names" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.dgs.devices.base.dgselement.DGSElement.parse_line">
+<span class="property"><span class="k"><span class="pre">classmethod</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">parse_line</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">line</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">header_map</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">dict</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">int</span><span class="p"><span class="pre">]</span></span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="#VeraGridEngine.IO.dgs.devices.base.dgselement.DGSElement" title="VeraGridEngine.IO.dgs.devices.base.dgselement.DGSElement"><span class="pre">DGSElement</span></a></span></span><a class="reference internal" href="../../../_modules/VeraGridEngine/IO/dgs/devices/base/dgselement.html#DGSElement.parse_line"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#VeraGridEngine.IO.dgs.devices.base.dgselement.DGSElement.parse_line" title="Link to this definition"></a></dt>
+<dd><p>Parse a DGS data line using a header-derived column map.</p>
+<section id="parameters">
+<h3>Parameters<a class="headerlink" href="#parameters" title="Link to this heading"></a></h3>
+<dl class="simple">
+<dt>line<span class="classifier">str</span></dt><dd><p>Raw data line from DGS</p>
+</dd>
+<dt>header_map<span class="classifier">dict[str, int]</span></dt><dd><p>Mapping {property_name -&gt; column_index}
+derived from the $$ header line</p>
+</dd>
+</dl>
+</section>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.dgs.devices.base.dgselement.DGSElement.properties">
+<span class="sig-name descname"><span class="pre">properties</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">Dict</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><a class="reference internal" href="#VeraGridEngine.IO.dgs.devices.base.dgsproperty.DgsProperty" title="VeraGridEngine.IO.dgs.devices.base.dgsproperty.DgsProperty"><span class="pre">DgsProperty</span></a><span class="p"><span class="pre">]</span></span></span><a class="headerlink" href="#VeraGridEngine.IO.dgs.devices.base.dgselement.DGSElement.properties" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.dgs.devices.base.dgselement.DGSElement.properties_list">
+<span class="sig-name descname"><span class="pre">properties_list</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">List</span><span class="p"><span class="pre">[</span></span><a class="reference internal" href="#VeraGridEngine.IO.dgs.devices.base.dgsproperty.DgsProperty" title="VeraGridEngine.IO.dgs.devices.base.dgsproperty.DgsProperty"><span class="pre">DgsProperty</span></a><span class="p"><span class="pre">]</span></span></span><a class="headerlink" href="#VeraGridEngine.IO.dgs.devices.base.dgselement.DGSElement.properties_list" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.dgs.devices.base.dgselement.DGSElement.to_dgs_line">
+<span class="sig-name descname"><span class="pre">to_dgs_line</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">str</span></span></span><a class="reference internal" href="../../../_modules/VeraGridEngine/IO/dgs/devices/base/dgselement.html#DGSElement.to_dgs_line"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#VeraGridEngine.IO.dgs.devices.base.dgselement.DGSElement.to_dgs_line" title="Link to this definition"></a></dt>
+<dd><p>Create DGS line
+:return:</p>
+</dd></dl>
+
+</dd></dl>
+
+</section>
+<section id="module-VeraGridEngine.IO.dgs.devices.base.dgsexactoptionalproperty">
+<span id="veragridengine-io-dgs-devices-base-dgsexactoptionalproperty-module"></span><h2>VeraGridEngine.IO.dgs.devices.base.dgsexactoptionalproperty module<a class="headerlink" href="#module-VeraGridEngine.IO.dgs.devices.base.dgsexactoptionalproperty" title="Link to this heading"></a></h2>
+<dl class="py class">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.dgs.devices.base.dgsexactoptionalproperty.DgsExactOptionalProperty">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">VeraGridEngine.IO.dgs.devices.base.dgsexactoptionalproperty.</span></span><span class="sig-name descname"><span class="pre">DgsExactOptionalProperty</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">name</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">dgs_type</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">description</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">py_name</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">optional</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">bool</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">False</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../../_modules/VeraGridEngine/IO/dgs/devices/base/dgsexactoptionalproperty.html#DgsExactOptionalProperty"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#VeraGridEngine.IO.dgs.devices.base.dgsexactoptionalproperty.DgsExactOptionalProperty" title="Link to this definition"></a></dt>
+<dd><p>Bases: <a class="reference internal" href="#VeraGridEngine.IO.dgs.devices.base.dgsproperty.DgsProperty" title="VeraGridEngine.IO.dgs.devices.base.dgsproperty.DgsProperty"><code class="xref py py-class docutils literal notranslate"><span class="pre">DgsProperty</span></code></a></p>
+<p>Preserve absent fields separately from present empty text.</p>
+<dl class="py method">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.dgs.devices.base.dgsexactoptionalproperty.DgsExactOptionalProperty.format">
+<span class="sig-name descname"><span class="pre">format</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">value</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">int</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">bool</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">float</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">str</span></span></span><a class="reference internal" href="../../../_modules/VeraGridEngine/IO/dgs/devices/base/dgsexactoptionalproperty.html#DgsExactOptionalProperty.format"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#VeraGridEngine.IO.dgs.devices.base.dgsexactoptionalproperty.DgsExactOptionalProperty.format" title="Link to this definition"></a></dt>
+<dd><p>Write a missing value using the DGS placeholder.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>value</strong> – Field value.</p>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>Serialized cell.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.dgs.devices.base.dgsexactoptionalproperty.DgsExactOptionalProperty.parse">
+<span class="sig-name descname"><span class="pre">parse</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">raw</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">int</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">bool</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">float</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span></span><a class="reference internal" href="../../../_modules/VeraGridEngine/IO/dgs/devices/base/dgsexactoptionalproperty.html#DgsExactOptionalProperty.parse"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#VeraGridEngine.IO.dgs.devices.base.dgsexactoptionalproperty.DgsExactOptionalProperty.parse" title="Link to this definition"></a></dt>
+<dd><p>Parse an optional field while retaining the source text exactly.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>raw</strong> – DGS cell content.</p>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>Parsed value or None when absent.</p>
+</dd>
+</dl>
+</dd></dl>
+
+</dd></dl>
+
+</section>
+<section id="module-VeraGridEngine.IO.dgs.devices.base.dgsoption">
+<span id="veragridengine-io-dgs-devices-base-dgsoption-module"></span><h2>VeraGridEngine.IO.dgs.devices.base.dgsoption module<a class="headerlink" href="#module-VeraGridEngine.IO.dgs.devices.base.dgsoption" title="Link to this heading"></a></h2>
+<dl class="py class">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.dgs.devices.base.dgsoption.DgsOption">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">VeraGridEngine.IO.dgs.devices.base.dgsoption.</span></span><span class="sig-name descname"><span class="pre">DgsOption</span></span><a class="reference internal" href="../../../_modules/VeraGridEngine/IO/dgs/devices/base/dgsoption.html#DgsOption"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#VeraGridEngine.IO.dgs.devices.base.dgsoption.DgsOption" title="Link to this definition"></a></dt>
+<dd><p>Bases: <a class="reference internal" href="#VeraGridEngine.IO.dgs.devices.base.dgselement.DGSElement" title="VeraGridEngine.IO.dgs.devices.base.dgselement.DGSElement"><code class="xref py py-class docutils literal notranslate"><span class="pre">DGSElement</span></code></a></p>
+<p>Base for PowerFactory equipment display and entry options.</p>
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.dgs.devices.base.dgsoption.DgsOption.indexed_aggregate_names">
+<span class="sig-name descname"><span class="pre">indexed_aggregate_names</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference internal" href="VeraGridEngine.IO.dgs.devices.commands.html#VeraGridEngine.IO.dgs.devices.commands.comcntreport.ComCntreport.set" title="VeraGridEngine.IO.dgs.devices.commands.comcntreport.ComCntreport.set"><span class="pre">set</span></a><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">]</span></span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">{}</span></span><a class="headerlink" href="#VeraGridEngine.IO.dgs.devices.base.dgsoption.DgsOption.indexed_aggregate_names" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.dgs.devices.base.dgsoption.DgsOption.pfd_field_kinds">
+<span class="sig-name descname"><span class="pre">pfd_field_kinds</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">List</span><span class="p"><span class="pre">[</span></span><span class="pre">Tuple</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">int</span><span class="p"><span class="pre">]</span></span><span class="p"><span class="pre">]</span></span></span><a class="headerlink" href="#VeraGridEngine.IO.dgs.devices.base.dgsoption.DgsOption.pfd_field_kinds" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.dgs.devices.base.dgsoption.DgsOption.properties">
+<span class="sig-name descname"><span class="pre">properties</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">Dict</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><a class="reference internal" href="#VeraGridEngine.IO.dgs.devices.base.dgsproperty.DgsProperty" title="VeraGridEngine.IO.dgs.devices.base.dgsproperty.DgsProperty"><span class="pre">DgsProperty</span></a><span class="p"><span class="pre">]</span></span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">{}</span></span><a class="headerlink" href="#VeraGridEngine.IO.dgs.devices.base.dgsoption.DgsOption.properties" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.dgs.devices.base.dgsoption.DgsOption.properties_list">
+<span class="sig-name descname"><span class="pre">properties_list</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">List</span><span class="p"><span class="pre">[</span></span><a class="reference internal" href="#VeraGridEngine.IO.dgs.devices.base.dgsproperty.DgsProperty" title="VeraGridEngine.IO.dgs.devices.base.dgsproperty.DgsProperty"><span class="pre">DgsProperty</span></a><span class="p"><span class="pre">]</span></span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">[]</span></span><a class="headerlink" href="#VeraGridEngine.IO.dgs.devices.base.dgsoption.DgsOption.properties_list" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.dgs.devices.base.dgsoption.DgsOption.raw_pfd_payload">
+<span class="sig-name descname"><span class="pre">raw_pfd_payload</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">bytes</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><a class="headerlink" href="#VeraGridEngine.IO.dgs.devices.base.dgsoption.DgsOption.raw_pfd_payload" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+</dd></dl>
+
+</section>
+<section id="module-VeraGridEngine.IO.dgs.devices.base.dgsproperty">
+<span id="veragridengine-io-dgs-devices-base-dgsproperty-module"></span><h2>VeraGridEngine.IO.dgs.devices.base.dgsproperty module<a class="headerlink" href="#module-VeraGridEngine.IO.dgs.devices.base.dgsproperty" title="Link to this heading"></a></h2>
+<dl class="py class">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.dgs.devices.base.dgsproperty.DgsProperty">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">VeraGridEngine.IO.dgs.devices.base.dgsproperty.</span></span><span class="sig-name descname"><span class="pre">DgsProperty</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">name</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">dgs_type</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">description</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">py_name</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">optional</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">bool</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">False</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../../_modules/VeraGridEngine/IO/dgs/devices/base/dgsproperty.html#DgsProperty"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#VeraGridEngine.IO.dgs.devices.base.dgsproperty.DgsProperty" title="Link to this definition"></a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">object</span></code></p>
+<p>Dgs Property</p>
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.dgs.devices.base.dgsproperty.DgsProperty.default_value">
+<span class="sig-name descname"><span class="pre">default_value</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">int</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">bool</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">float</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><a class="headerlink" href="#VeraGridEngine.IO.dgs.devices.base.dgsproperty.DgsProperty.default_value" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.dgs.devices.base.dgsproperty.DgsProperty.description">
+<span class="sig-name descname"><span class="pre">description</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">str</span></span><a class="headerlink" href="#VeraGridEngine.IO.dgs.devices.base.dgsproperty.DgsProperty.description" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.dgs.devices.base.dgsproperty.DgsProperty.dgs_type">
+<span class="sig-name descname"><span class="pre">dgs_type</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">str</span></span><a class="headerlink" href="#VeraGridEngine.IO.dgs.devices.base.dgsproperty.DgsProperty.dgs_type" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.dgs.devices.base.dgsproperty.DgsProperty.format">
+<span class="sig-name descname"><span class="pre">format</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">value</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">int</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">bool</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">float</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">str</span></span></span><a class="reference internal" href="../../../_modules/VeraGridEngine/IO/dgs/devices/base/dgsproperty.html#DgsProperty.format"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#VeraGridEngine.IO.dgs.devices.base.dgsproperty.DgsProperty.format" title="Link to this definition"></a></dt>
+<dd><dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>value</strong></p>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.dgs.devices.base.dgsproperty.DgsProperty.name">
+<span class="sig-name descname"><span class="pre">name</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">str</span></span><a class="headerlink" href="#VeraGridEngine.IO.dgs.devices.base.dgsproperty.DgsProperty.name" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.dgs.devices.base.dgsproperty.DgsProperty.optional">
+<span class="sig-name descname"><span class="pre">optional</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">bool</span></span><a class="headerlink" href="#VeraGridEngine.IO.dgs.devices.base.dgsproperty.DgsProperty.optional" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.dgs.devices.base.dgsproperty.DgsProperty.parse">
+<span class="sig-name descname"><span class="pre">parse</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">raw</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">int</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">bool</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">float</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span></span><a class="reference internal" href="../../../_modules/VeraGridEngine/IO/dgs/devices/base/dgsproperty.html#DgsProperty.parse"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#VeraGridEngine.IO.dgs.devices.base.dgsproperty.DgsProperty.parse" title="Link to this definition"></a></dt>
+<dd><dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>raw</strong> – incoming value</p>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.dgs.devices.base.dgsproperty.DgsProperty.py_name">
+<span class="sig-name descname"><span class="pre">py_name</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">str</span></span><a class="headerlink" href="#VeraGridEngine.IO.dgs.devices.base.dgsproperty.DgsProperty.py_name" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.dgs.devices.base.dgsproperty.DgsProperty.py_type">
+<span class="sig-name descname"><span class="pre">py_type</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference internal" href="VeraGridEngine.IO.cim.cgmes.cgmes_v2_4_15.devices.html#VeraGridEngine.IO.cim.cgmes.cgmes_v2_4_15.devices.control_area.ControlArea.type" title="VeraGridEngine.IO.cim.cgmes.cgmes_v2_4_15.devices.control_area.ControlArea.type"><span class="pre">type</span></a></span><a class="headerlink" href="#VeraGridEngine.IO.dgs.devices.base.dgsproperty.DgsProperty.py_type" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+</dd></dl>
+
+</section>
+<section id="module-VeraGridEngine.IO.dgs.devices.base.dgsshuntconnection">
+<span id="veragridengine-io-dgs-devices-base-dgsshuntconnection-module"></span><h2>VeraGridEngine.IO.dgs.devices.base.dgsshuntconnection module<a class="headerlink" href="#module-VeraGridEngine.IO.dgs.devices.base.dgsshuntconnection" title="Link to this heading"></a></h2>
+<dl class="py class">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.dgs.devices.base.dgsshuntconnection.DgsShuntConnection">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">VeraGridEngine.IO.dgs.devices.base.dgsshuntconnection.</span></span><span class="sig-name descname"><span class="pre">DgsShuntConnection</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="o"><span class="pre">*</span></span><span class="n"><span class="pre">values</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../../_modules/VeraGridEngine/IO/dgs/devices/base/dgsshuntconnection.html#DgsShuntConnection"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#VeraGridEngine.IO.dgs.devices.base.dgsshuntconnection.DgsShuntConnection" title="Link to this definition"></a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">IntEnum</span></code></p>
+<p>Connection codes verified against native PowerFactory exports.</p>
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.dgs.devices.base.dgsshuntconnection.DgsShuntConnection.ThreePhaseDelta">
+<span class="sig-name descname"><span class="pre">ThreePhaseDelta</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">0</span></span><a class="headerlink" href="#VeraGridEngine.IO.dgs.devices.base.dgsshuntconnection.DgsShuntConnection.ThreePhaseDelta" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.dgs.devices.base.dgsshuntconnection.DgsShuntConnection.ThreePhaseNeutralStar">
+<span class="sig-name descname"><span class="pre">ThreePhaseNeutralStar</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">2</span></span><a class="headerlink" href="#VeraGridEngine.IO.dgs.devices.base.dgsshuntconnection.DgsShuntConnection.ThreePhaseNeutralStar" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.dgs.devices.base.dgsshuntconnection.DgsShuntConnection.ThreePhaseStar">
+<span class="sig-name descname"><span class="pre">ThreePhaseStar</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">1</span></span><a class="headerlink" href="#VeraGridEngine.IO.dgs.devices.base.dgsshuntconnection.DgsShuntConnection.ThreePhaseStar" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+</dd></dl>
+
+</section>
+<section id="module-VeraGridEngine.IO.dgs.devices.base.dgsshuntneutral">
+<span id="veragridengine-io-dgs-devices-base-dgsshuntneutral-module"></span><h2>VeraGridEngine.IO.dgs.devices.base.dgsshuntneutral module<a class="headerlink" href="#module-VeraGridEngine.IO.dgs.devices.base.dgsshuntneutral" title="Link to this heading"></a></h2>
+<dl class="py class">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.dgs.devices.base.dgsshuntneutral.DgsShuntNeutral">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">VeraGridEngine.IO.dgs.devices.base.dgsshuntneutral.</span></span><span class="sig-name descname"><span class="pre">DgsShuntNeutral</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="o"><span class="pre">*</span></span><span class="n"><span class="pre">values</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../../_modules/VeraGridEngine/IO/dgs/devices/base/dgsshuntneutral.html#DgsShuntNeutral"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#VeraGridEngine.IO.dgs.devices.base.dgsshuntneutral.DgsShuntNeutral" title="Link to this definition"></a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">IntEnum</span></code></p>
+<p>Native star-point connection codes.</p>
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.dgs.devices.base.dgsshuntneutral.DgsShuntNeutral.Grounded">
+<span class="sig-name descname"><span class="pre">Grounded</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">0</span></span><a class="headerlink" href="#VeraGridEngine.IO.dgs.devices.base.dgsshuntneutral.DgsShuntNeutral.Grounded" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.dgs.devices.base.dgsshuntneutral.DgsShuntNeutral.Neutral">
+<span class="sig-name descname"><span class="pre">Neutral</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">1</span></span><a class="headerlink" href="#VeraGridEngine.IO.dgs.devices.base.dgsshuntneutral.DgsShuntNeutral.Neutral" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+</dd></dl>
+
+</section>
+<section id="module-VeraGridEngine.IO.dgs.devices.base.dgssubsetfield">
+<span id="veragridengine-io-dgs-devices-base-dgssubsetfield-module"></span><h2>VeraGridEngine.IO.dgs.devices.base.dgssubsetfield module<a class="headerlink" href="#module-VeraGridEngine.IO.dgs.devices.base.dgssubsetfield" title="Link to this heading"></a></h2>
+<dl class="py class">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.dgs.devices.base.dgssubsetfield.DgsSubsetField">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">VeraGridEngine.IO.dgs.devices.base.dgssubsetfield.</span></span><span class="sig-name descname"><span class="pre">DgsSubsetField</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">name</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">kind</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="#VeraGridEngine.IO.dgs.devices.base.dgssubsetfieldkind.DgsSubsetFieldKind" title="VeraGridEngine.IO.dgs.devices.base.dgssubsetfieldkind.DgsSubsetFieldKind"><span class="pre">DgsSubsetFieldKind</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">value</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">float</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">bytes</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../../_modules/VeraGridEngine/IO/dgs/devices/base/dgssubsetfield.html#DgsSubsetField"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#VeraGridEngine.IO.dgs.devices.base.dgssubsetfield.DgsSubsetField" title="Link to this definition"></a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">object</span></code></p>
+<p>One named value decoded from a PFD subset row.</p>
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.dgs.devices.base.dgssubsetfield.DgsSubsetField.kind">
+<span class="sig-name descname"><span class="pre">kind</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference internal" href="#VeraGridEngine.IO.dgs.devices.base.dgssubsetfieldkind.DgsSubsetFieldKind" title="VeraGridEngine.IO.dgs.devices.base.dgssubsetfieldkind.DgsSubsetFieldKind"><span class="pre">DgsSubsetFieldKind</span></a></span><a class="headerlink" href="#VeraGridEngine.IO.dgs.devices.base.dgssubsetfield.DgsSubsetField.kind" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.dgs.devices.base.dgssubsetfield.DgsSubsetField.name">
+<span class="sig-name descname"><span class="pre">name</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">str</span></span><a class="headerlink" href="#VeraGridEngine.IO.dgs.devices.base.dgssubsetfield.DgsSubsetField.name" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.dgs.devices.base.dgssubsetfield.DgsSubsetField.value">
+<span class="sig-name descname"><span class="pre">value</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">int</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">float</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">bytes</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><a class="headerlink" href="#VeraGridEngine.IO.dgs.devices.base.dgssubsetfield.DgsSubsetField.value" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+</dd></dl>
+
+</section>
+<section id="module-VeraGridEngine.IO.dgs.devices.base.dgssubsetfieldkind">
+<span id="veragridengine-io-dgs-devices-base-dgssubsetfieldkind-module"></span><h2>VeraGridEngine.IO.dgs.devices.base.dgssubsetfieldkind module<a class="headerlink" href="#module-VeraGridEngine.IO.dgs.devices.base.dgssubsetfieldkind" title="Link to this heading"></a></h2>
+<dl class="py class">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.dgs.devices.base.dgssubsetfieldkind.DgsSubsetFieldKind">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">VeraGridEngine.IO.dgs.devices.base.dgssubsetfieldkind.</span></span><span class="sig-name descname"><span class="pre">DgsSubsetFieldKind</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="o"><span class="pre">*</span></span><span class="n"><span class="pre">values</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../../_modules/VeraGridEngine/IO/dgs/devices/base/dgssubsetfieldkind.html#DgsSubsetFieldKind"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#VeraGridEngine.IO.dgs.devices.base.dgssubsetfieldkind.DgsSubsetFieldKind" title="Link to this definition"></a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">Enum</span></code></p>
+<p>Identify the serialized value type in a PFD subset row.</p>
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.dgs.devices.base.dgssubsetfieldkind.DgsSubsetFieldKind.FixedText">
+<span class="sig-name descname"><span class="pre">FixedText</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">'a'</span></span><a class="headerlink" href="#VeraGridEngine.IO.dgs.devices.base.dgssubsetfieldkind.DgsSubsetFieldKind.FixedText" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.dgs.devices.base.dgssubsetfieldkind.DgsSubsetFieldKind.Float32">
+<span class="sig-name descname"><span class="pre">Float32</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">'r'</span></span><a class="headerlink" href="#VeraGridEngine.IO.dgs.devices.base.dgssubsetfieldkind.DgsSubsetFieldKind.Float32" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.dgs.devices.base.dgssubsetfieldkind.DgsSubsetFieldKind.Float64">
+<span class="sig-name descname"><span class="pre">Float64</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">'d'</span></span><a class="headerlink" href="#VeraGridEngine.IO.dgs.devices.base.dgssubsetfieldkind.DgsSubsetFieldKind.Float64" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.dgs.devices.base.dgssubsetfieldkind.DgsSubsetFieldKind.Int32">
+<span class="sig-name descname"><span class="pre">Int32</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">'i'</span></span><a class="headerlink" href="#VeraGridEngine.IO.dgs.devices.base.dgssubsetfieldkind.DgsSubsetFieldKind.Int32" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.dgs.devices.base.dgssubsetfieldkind.DgsSubsetFieldKind.ObjectReference">
+<span class="sig-name descname"><span class="pre">ObjectReference</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">'p'</span></span><a class="headerlink" href="#VeraGridEngine.IO.dgs.devices.base.dgssubsetfieldkind.DgsSubsetFieldKind.ObjectReference" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.dgs.devices.base.dgssubsetfieldkind.DgsSubsetFieldKind.StringStorage">
+<span class="sig-name descname"><span class="pre">StringStorage</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">'s'</span></span><a class="headerlink" href="#VeraGridEngine.IO.dgs.devices.base.dgssubsetfieldkind.DgsSubsetFieldKind.StringStorage" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+</dd></dl>
+
+</section>
+<section id="module-VeraGridEngine.IO.dgs.devices.base.dgssubsetrow">
+<span id="veragridengine-io-dgs-devices-base-dgssubsetrow-module"></span><h2>VeraGridEngine.IO.dgs.devices.base.dgssubsetrow module<a class="headerlink" href="#module-VeraGridEngine.IO.dgs.devices.base.dgssubsetrow" title="Link to this heading"></a></h2>
+<dl class="py class">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.dgs.devices.base.dgssubsetrow.DgsSubsetRow">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">VeraGridEngine.IO.dgs.devices.base.dgssubsetrow.</span></span><span class="sig-name descname"><span class="pre">DgsSubsetRow</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">object_id</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">class_name</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">fields</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">List</span><span class="p"><span class="pre">[</span></span><a class="reference internal" href="#VeraGridEngine.IO.dgs.devices.base.dgssubsetfield.DgsSubsetField" title="VeraGridEngine.IO.dgs.devices.base.dgssubsetfield.DgsSubsetField"><span class="pre">DgsSubsetField</span></a><span class="p"><span class="pre">]</span></span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../../_modules/VeraGridEngine/IO/dgs/devices/base/dgssubsetrow.html#DgsSubsetRow"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#VeraGridEngine.IO.dgs.devices.base.dgssubsetrow.DgsSubsetRow" title="Link to this definition"></a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">object</span></code></p>
+<p>One object’s named values within a PFD subset.</p>
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.dgs.devices.base.dgssubsetrow.DgsSubsetRow.class_name">
+<span class="sig-name descname"><span class="pre">class_name</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">str</span></span><a class="headerlink" href="#VeraGridEngine.IO.dgs.devices.base.dgssubsetrow.DgsSubsetRow.class_name" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.dgs.devices.base.dgssubsetrow.DgsSubsetRow.fields">
+<span class="sig-name descname"><span class="pre">fields</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">List</span><span class="p"><span class="pre">[</span></span><a class="reference internal" href="#VeraGridEngine.IO.dgs.devices.base.dgssubsetfield.DgsSubsetField" title="VeraGridEngine.IO.dgs.devices.base.dgssubsetfield.DgsSubsetField"><span class="pre">DgsSubsetField</span></a><span class="p"><span class="pre">]</span></span></span><a class="headerlink" href="#VeraGridEngine.IO.dgs.devices.base.dgssubsetrow.DgsSubsetRow.fields" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.dgs.devices.base.dgssubsetrow.DgsSubsetRow.object_id">
+<span class="sig-name descname"><span class="pre">object_id</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><a class="headerlink" href="#VeraGridEngine.IO.dgs.devices.base.dgssubsetrow.DgsSubsetRow.object_id" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+</dd></dl>
+
+</section>
+<section id="module-VeraGridEngine.IO.dgs.devices.base.dgswildcardproperty">
+<span id="veragridengine-io-dgs-devices-base-dgswildcardproperty-module"></span><h2>VeraGridEngine.IO.dgs.devices.base.dgswildcardproperty module<a class="headerlink" href="#module-VeraGridEngine.IO.dgs.devices.base.dgswildcardproperty" title="Link to this heading"></a></h2>
+<dl class="py class">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.dgs.devices.base.dgswildcardproperty.DgsWildcardProperty">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">VeraGridEngine.IO.dgs.devices.base.dgswildcardproperty.</span></span><span class="sig-name descname"><span class="pre">DgsWildcardProperty</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">name</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">dgs_type</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">description</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">py_name</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">optional</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">bool</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">False</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../../_modules/VeraGridEngine/IO/dgs/devices/base/dgswildcardproperty.html#DgsWildcardProperty"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#VeraGridEngine.IO.dgs.devices.base.dgswildcardproperty.DgsWildcardProperty" title="Link to this definition"></a></dt>
+<dd><p>Bases: <a class="reference internal" href="#VeraGridEngine.IO.dgs.devices.base.dgsproperty.DgsProperty" title="VeraGridEngine.IO.dgs.devices.base.dgsproperty.DgsProperty"><code class="xref py py-class docutils literal notranslate"><span class="pre">DgsProperty</span></code></a></p>
+<p>Keep the literal wildcard used in PowerFactory filters.</p>
+<dl class="py method">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.dgs.devices.base.dgswildcardproperty.DgsWildcardProperty.parse">
+<span class="sig-name descname"><span class="pre">parse</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">raw</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span></span><a class="reference internal" href="../../../_modules/VeraGridEngine/IO/dgs/devices/base/dgswildcardproperty.html#DgsWildcardProperty.parse"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#VeraGridEngine.IO.dgs.devices.base.dgswildcardproperty.DgsWildcardProperty.parse" title="Link to this definition"></a></dt>
+<dd><p>Parse a filter, retaining the wildcard as a value.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>raw</strong> – DGS cell content.</p>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>Exact filter text, or None when the column is absent.</p>
+</dd>
+</dl>
+</dd></dl>
+
+</dd></dl>
+
+</section>
+<section id="module-VeraGridEngine.IO.dgs.devices.base.powerfactorygeneratortechnology">
+<span id="veragridengine-io-dgs-devices-base-powerfactorygeneratortechnology-module"></span><h2>VeraGridEngine.IO.dgs.devices.base.powerfactorygeneratortechnology module<a class="headerlink" href="#module-VeraGridEngine.IO.dgs.devices.base.powerfactorygeneratortechnology" title="Link to this heading"></a></h2>
+<dl class="py class">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.dgs.devices.base.powerfactorygeneratortechnology.PowerFactoryGeneratorTechnology">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">VeraGridEngine.IO.dgs.devices.base.powerfactorygeneratortechnology.</span></span><span class="sig-name descname"><span class="pre">PowerFactoryGeneratorTechnology</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="o"><span class="pre">*</span></span><span class="n"><span class="pre">values</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../../_modules/VeraGridEngine/IO/dgs/devices/base/powerfactorygeneratortechnology.html#PowerFactoryGeneratorTechnology"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#VeraGridEngine.IO.dgs.devices.base.powerfactorygeneratortechnology.PowerFactoryGeneratorTechnology" title="Link to this definition"></a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">IntEnum</span></code></p>
+<p>Native ElmGenstat technology selector, in PowerFactory’s declared order.</p>
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.dgs.devices.base.powerfactorygeneratortechnology.PowerFactoryGeneratorTechnology.SinglePhaseEarth">
+<span class="sig-name descname"><span class="pre">SinglePhaseEarth</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">2</span></span><a class="headerlink" href="#VeraGridEngine.IO.dgs.devices.base.powerfactorygeneratortechnology.PowerFactoryGeneratorTechnology.SinglePhaseEarth" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.dgs.devices.base.powerfactorygeneratortechnology.PowerFactoryGeneratorTechnology.SinglePhaseNeutral">
+<span class="sig-name descname"><span class="pre">SinglePhaseNeutral</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">3</span></span><a class="headerlink" href="#VeraGridEngine.IO.dgs.devices.base.powerfactorygeneratortechnology.PowerFactoryGeneratorTechnology.SinglePhaseNeutral" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.dgs.devices.base.powerfactorygeneratortechnology.PowerFactoryGeneratorTechnology.SinglePhasePhase">
+<span class="sig-name descname"><span class="pre">SinglePhasePhase</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">4</span></span><a class="headerlink" href="#VeraGridEngine.IO.dgs.devices.base.powerfactorygeneratortechnology.PowerFactoryGeneratorTechnology.SinglePhasePhase" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.dgs.devices.base.powerfactorygeneratortechnology.PowerFactoryGeneratorTechnology.ThreePhase">
+<span class="sig-name descname"><span class="pre">ThreePhase</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">0</span></span><a class="headerlink" href="#VeraGridEngine.IO.dgs.devices.base.powerfactorygeneratortechnology.PowerFactoryGeneratorTechnology.ThreePhase" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.dgs.devices.base.powerfactorygeneratortechnology.PowerFactoryGeneratorTechnology.ThreePhaseEarth">
+<span class="sig-name descname"><span class="pre">ThreePhaseEarth</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">1</span></span><a class="headerlink" href="#VeraGridEngine.IO.dgs.devices.base.powerfactorygeneratortechnology.PowerFactoryGeneratorTechnology.ThreePhaseEarth" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+</dd></dl>
+
+</section>
+<section id="module-VeraGridEngine.IO.dgs.devices.base.powerfactorylineinstallationtype">
+<span id="veragridengine-io-dgs-devices-base-powerfactorylineinstallationtype-module"></span><h2>VeraGridEngine.IO.dgs.devices.base.powerfactorylineinstallationtype module<a class="headerlink" href="#module-VeraGridEngine.IO.dgs.devices.base.powerfactorylineinstallationtype" title="Link to this heading"></a></h2>
+<dl class="py class">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.dgs.devices.base.powerfactorylineinstallationtype.PowerFactoryLineInstallationType">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">VeraGridEngine.IO.dgs.devices.base.powerfactorylineinstallationtype.</span></span><span class="sig-name descname"><span class="pre">PowerFactoryLineInstallationType</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="o"><span class="pre">*</span></span><span class="n"><span class="pre">values</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../../_modules/VeraGridEngine/IO/dgs/devices/base/powerfactorylineinstallationtype.html#PowerFactoryLineInstallationType"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#VeraGridEngine.IO.dgs.devices.base.powerfactorylineinstallationtype.PowerFactoryLineInstallationType" title="Link to this definition"></a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">Enum</span></code></p>
+<p>Classify the physical installation declared by a DGS line type.</p>
+<p>PowerFactory has used both the legacy <code class="docutils literal notranslate"><span class="pre">aohl_</span></code> text field and the newer
+<code class="docutils literal notranslate"><span class="pre">cohl_</span></code> integer field for the same cable-versus-overhead distinction.
+<code class="docutils literal notranslate"><span class="pre">Unknown</span></code> and <code class="docutils literal notranslate"><span class="pre">Conflict</span></code> preserve source uncertainty instead of
+replacing it with a parser default.</p>
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.dgs.devices.base.powerfactorylineinstallationtype.PowerFactoryLineInstallationType.Cable">
+<span class="sig-name descname"><span class="pre">Cable</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">'cable'</span></span><a class="headerlink" href="#VeraGridEngine.IO.dgs.devices.base.powerfactorylineinstallationtype.PowerFactoryLineInstallationType.Cable" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.dgs.devices.base.powerfactorylineinstallationtype.PowerFactoryLineInstallationType.Conflict">
+<span class="sig-name descname"><span class="pre">Conflict</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">'conflict'</span></span><a class="headerlink" href="#VeraGridEngine.IO.dgs.devices.base.powerfactorylineinstallationtype.PowerFactoryLineInstallationType.Conflict" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.dgs.devices.base.powerfactorylineinstallationtype.PowerFactoryLineInstallationType.Overhead">
+<span class="sig-name descname"><span class="pre">Overhead</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">'overhead'</span></span><a class="headerlink" href="#VeraGridEngine.IO.dgs.devices.base.powerfactorylineinstallationtype.PowerFactoryLineInstallationType.Overhead" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.dgs.devices.base.powerfactorylineinstallationtype.PowerFactoryLineInstallationType.Unknown">
+<span class="sig-name descname"><span class="pre">Unknown</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">'unknown'</span></span><a class="headerlink" href="#VeraGridEngine.IO.dgs.devices.base.powerfactorylineinstallationtype.PowerFactoryLineInstallationType.Unknown" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+</dd></dl>
+
+</section>
+<section id="module-VeraGridEngine.IO.dgs.devices.base.powerfactoryvsctype">
+<span id="veragridengine-io-dgs-devices-base-powerfactoryvsctype-module"></span><h2>VeraGridEngine.IO.dgs.devices.base.powerfactoryvsctype module<a class="headerlink" href="#module-VeraGridEngine.IO.dgs.devices.base.powerfactoryvsctype" title="Link to this heading"></a></h2>
+<dl class="py class">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.dgs.devices.base.powerfactoryvsctype.PowerFactoryVscType">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">VeraGridEngine.IO.dgs.devices.base.powerfactoryvsctype.</span></span><span class="sig-name descname"><span class="pre">PowerFactoryVscType</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="o"><span class="pre">*</span></span><span class="n"><span class="pre">values</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../../_modules/VeraGridEngine/IO/dgs/devices/base/powerfactoryvsctype.html#PowerFactoryVscType"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#VeraGridEngine.IO.dgs.devices.base.powerfactoryvsctype.PowerFactoryVscType" title="Link to this definition"></a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">IntEnum</span></code></p>
+<p>Identify the native PowerFactory PWM-converter topology.</p>
+<p>The numeric members are the declarative <code class="docutils literal notranslate"><span class="pre">vsctype</span></code> values exported by
+<code class="docutils literal notranslate"><span class="pre">ElmVsc</span></code> and <code class="docutils literal notranslate"><span class="pre">ElmVscmono</span></code>.</p>
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.dgs.devices.base.powerfactoryvsctype.PowerFactoryVscType.FullBridgeMmc">
+<span class="sig-name descname"><span class="pre">FullBridgeMmc</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">2</span></span><a class="headerlink" href="#VeraGridEngine.IO.dgs.devices.base.powerfactoryvsctype.PowerFactoryVscType.FullBridgeMmc" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.dgs.devices.base.powerfactoryvsctype.PowerFactoryVscType.HalfBridgeMmc">
+<span class="sig-name descname"><span class="pre">HalfBridgeMmc</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">1</span></span><a class="headerlink" href="#VeraGridEngine.IO.dgs.devices.base.powerfactoryvsctype.PowerFactoryVscType.HalfBridgeMmc" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.IO.dgs.devices.base.powerfactoryvsctype.PowerFactoryVscType.TwoLevel">
+<span class="sig-name descname"><span class="pre">TwoLevel</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">0</span></span><a class="headerlink" href="#VeraGridEngine.IO.dgs.devices.base.powerfactoryvsctype.PowerFactoryVscType.TwoLevel" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+</dd></dl>
+
+</section>
+<section id="module-VeraGridEngine.IO.dgs.devices.base">
+<span id="module-contents"></span><h2>Module contents<a class="headerlink" href="#module-VeraGridEngine.IO.dgs.devices.base" title="Link to this heading"></a></h2>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="VeraGridEngine.IO.dgs.devices.html" class="btn btn-neutral float-left" title="VeraGridEngine.IO.dgs.devices package" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="VeraGridEngine.IO.dgs.devices.branches.html" class="btn btn-neutral float-right" title="VeraGridEngine.IO.dgs.devices.branches package" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2025, Santiago Peñate Vera et. al..</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

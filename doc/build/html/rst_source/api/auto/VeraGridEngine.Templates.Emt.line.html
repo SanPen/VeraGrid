@@ -1,0 +1,808 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../../../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VeraGridEngine.Templates.Emt.line package &mdash; VeraGrid 7.0.3 documentation</title>
+      <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/graphviz.css?v=4ae1632d" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/style.css?v=551622eb" />
+
+  
+      <script src="../../../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../../../_static/documentation_options.js?v=d81d3405"></script>
+      <script src="../../../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../../../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../../../genindex.html" />
+    <link rel="search" title="Search" href="../../../search.html" />
+    <link rel="next" title="VeraGridEngine.Templates.Emt.load_characteristics package" href="VeraGridEngine.Templates.Emt.load_characteristics.html" />
+    <link rel="prev" title="VeraGridEngine.Templates.Emt.induction_machines package" href="VeraGridEngine.Templates.Emt.induction_machines.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../../../index.html" class="icon icon-home">
+            VeraGrid
+              <img src="../../../_static/veragrid-logo.svg" class="logo" alt="Logo"/>
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../../../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/installation.html">💽 Installation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/user_interface.html">📊 User interface</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/veragrid_scripting_guide.html">📑 VeraGrid scripting guide</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/grid_analysis.html">🔎 Grid analysis</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/structure.html">🌁 Structure of VeraGrid</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/modelling.html">📐 Grid Modelling</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/device_relationships.html">🌟 Device Relationship Graph</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/model_debugging.html">🪲 Model debugging</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/file_operations.html">💾 File loading and saving</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/topology.html">🌵 Topology</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/clustering.html">🎳 Clustering</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/grid_reduction.html">👾 Grid Reduction</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/procedural_grid.html">🕸️ Procedural Grid Expansion</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/power_flow.html">🔥 Power flow</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/harmonics.html">🌊 Three-phase harmonics</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/linear_analysis.html">📏 Linear analysis</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/optimal_power_flow.html">🏁 Optimal power flow</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/sddp.html">💧🔋 Stochastic Dual Dynamic Programming (SDDP)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/short_circuit.html">⚡ Short-Circuit</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/protection_coordination.html">🛡️ Protection Coordination</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/protection_sequence.html">⚡ Protection Operation Sequences</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/stochastic_power_flow.html">🎲 Stochastic power flow</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/continuation_power_flow.html">➿ Continuation power flow</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/sigma_analysis.html">🌘 Sigma analysis</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/solar_wizard.html">☀️ Solar power wizard</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/contingency_analysis.html">💥 Contingency analysis</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/investment_optimization.html">🏦 Investment optimization</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/cascading.html">🎢 Cascading</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/net_transfer_capacity.html">🚢 Net transfer capacity optimization</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/nodal_hosting_capacity.html">🏭 Nodal hosting capacity</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/reliability.html">🚧 Reliability</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/state_estimation.html">🌀 State estimation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/dynamic_simulations.html">🧲 Dynamic simulations</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/fmu.html">🔌 Functional Mock-up Units (FMUs)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/development.html">💻 Development</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/plugins.html">🧩 Plugins</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/license.html">📜 License</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/data_models.html">Data Models</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="modules.html">VeraGridEngine</a><ul class="current">
+<li class="toctree-l2 current"><a class="reference internal" href="VeraGridEngine.html">VeraGridEngine package</a><ul class="current">
+<li class="toctree-l3 current"><a class="reference internal" href="VeraGridEngine.html#subpackages">Subpackages</a><ul class="current">
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.Compilers.html">VeraGridEngine.Compilers package</a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.DataStructures.html">VeraGridEngine.DataStructures package</a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.Devices.html">VeraGridEngine.Devices package</a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.html">VeraGridEngine.IO package</a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.Simulations.html">VeraGridEngine.Simulations package</a></li>
+<li class="toctree-l4 current"><a class="reference internal" href="VeraGridEngine.Templates.html">VeraGridEngine.Templates package</a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.Topology.html">VeraGridEngine.Topology package</a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.Utils.html">VeraGridEngine.Utils package</a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.data.html">VeraGridEngine.data package</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="VeraGridEngine.html#submodules">Submodules</a></li>
+<li class="toctree-l3"><a class="reference internal" href="VeraGridEngine.html#module-VeraGridEngine.api">VeraGridEngine.api module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="VeraGridEngine.html#module-VeraGridEngine.basic_structures">VeraGridEngine.basic_structures module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="VeraGridEngine.html#module-VeraGridEngine.data_logger">VeraGridEngine.data_logger module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="VeraGridEngine.html#module-VeraGridEngine.enumerations">VeraGridEngine.enumerations module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="VeraGridEngine.html#module-VeraGridEngine">Module contents</a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../../index.html">VeraGrid</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../../../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="modules.html">VeraGridEngine</a></li>
+          <li class="breadcrumb-item"><a href="VeraGridEngine.html">VeraGridEngine package</a></li>
+          <li class="breadcrumb-item"><a href="VeraGridEngine.Templates.html">VeraGridEngine.Templates package</a></li>
+          <li class="breadcrumb-item"><a href="VeraGridEngine.Templates.Emt.html">VeraGridEngine.Templates.Emt package</a></li>
+      <li class="breadcrumb-item active">VeraGridEngine.Templates.Emt.line package</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="../../../_sources/rst_source/api/auto/VeraGridEngine.Templates.Emt.line.rst.txt" rel="nofollow"> View page source</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="veragridengine-templates-emt-line-package">
+<h1>VeraGridEngine.Templates.Emt.line package<a class="headerlink" href="#veragridengine-templates-emt-line-package" title="Link to this heading"></a></h1>
+<section id="submodules">
+<h2>Submodules<a class="headerlink" href="#submodules" title="Link to this heading"></a></h2>
+</section>
+<section id="module-VeraGridEngine.Templates.Emt.line.bergeron_line_emt_template">
+<span id="veragridengine-templates-emt-line-bergeron-line-emt-template-module"></span><h2>VeraGridEngine.Templates.Emt.line.bergeron_line_emt_template module<a class="headerlink" href="#module-VeraGridEngine.Templates.Emt.line.bergeron_line_emt_template" title="Link to this heading"></a></h2>
+<dl class="py class">
+<dt class="sig sig-object py" id="VeraGridEngine.Templates.Emt.line.bergeron_line_emt_template.BergeronHistoryRuntime">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">VeraGridEngine.Templates.Emt.line.bergeron_line_emt_template.</span></span><span class="sig-name descname"><span class="pre">BergeronHistoryRuntime</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">line</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Any</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">line_block</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="VeraGridEngine.Utils.Symbolic.html#VeraGridEngine.Utils.Symbolic.block.Block" title="VeraGridEngine.Utils.Symbolic.block.Block"><span class="pre">Block</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">h</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">sbase</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">fbase</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../../_modules/VeraGridEngine/Templates/Emt/line/bergeron_line_emt_template.html#BergeronHistoryRuntime"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#VeraGridEngine.Templates.Emt.line.bergeron_line_emt_template.BergeronHistoryRuntime" title="Link to this definition"></a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">object</span></code></p>
+<p>Runtime companion for a Bergeron line in reduced active-phase space.</p>
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.Templates.Emt.line.bergeron_line_emt_template.BergeronHistoryRuntime.Gc_red">
+<span class="sig-name descname"><span class="pre">Gc_red</span></span><a class="headerlink" href="#VeraGridEngine.Templates.Emt.line.bergeron_line_emt_template.BergeronHistoryRuntime.Gc_red" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.Templates.Emt.line.bergeron_line_emt_template.BergeronHistoryRuntime.H_red">
+<span class="sig-name descname"><span class="pre">H_red</span></span><a class="headerlink" href="#VeraGridEngine.Templates.Emt.line.bergeron_line_emt_template.BergeronHistoryRuntime.H_red" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.Templates.Emt.line.bergeron_line_emt_template.BergeronHistoryRuntime.Ih_f">
+<span class="sig-name descname"><span class="pre">Ih_f</span></span><a class="headerlink" href="#VeraGridEngine.Templates.Emt.line.bergeron_line_emt_template.BergeronHistoryRuntime.Ih_f" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.Templates.Emt.line.bergeron_line_emt_template.BergeronHistoryRuntime.Ih_t">
+<span class="sig-name descname"><span class="pre">Ih_t</span></span><a class="headerlink" href="#VeraGridEngine.Templates.Emt.line.bergeron_line_emt_template.BergeronHistoryRuntime.Ih_t" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.Templates.Emt.line.bergeron_line_emt_template.BergeronHistoryRuntime.active_ph">
+<span class="sig-name descname"><span class="pre">active_ph</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">List</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">]</span></span></span><a class="headerlink" href="#VeraGridEngine.Templates.Emt.line.bergeron_line_emt_template.BergeronHistoryRuntime.active_ph" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="VeraGridEngine.Templates.Emt.line.bergeron_line_emt_template.BergeronHistoryRuntime.bind_terminals">
+<span class="sig-name descname"><span class="pre">bind_terminals</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">v_f_vars</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">List</span><span class="p"><span class="pre">[</span></span><span class="pre">Any</span><span class="p"><span class="pre">]</span></span></span></em>, <em class="sig-param"><span class="n"><span class="pre">v_t_vars</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">List</span><span class="p"><span class="pre">[</span></span><span class="pre">Any</span><span class="p"><span class="pre">]</span></span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">None</span></span></span><a class="reference internal" href="../../../_modules/VeraGridEngine/Templates/Emt/line/bergeron_line_emt_template.html#BergeronHistoryRuntime.bind_terminals"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#VeraGridEngine.Templates.Emt.line.bergeron_line_emt_template.BergeronHistoryRuntime.bind_terminals" title="Link to this definition"></a></dt>
+<dd><p>Bind the bus terminal voltage variables for the active phases only.</p>
+<p>Every active line phase must be present in both terminal bus models.
+Missing voltages are treated as a topology/model consistency error.</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.Templates.Emt.line.bergeron_line_emt_template.BergeronHistoryRuntime.block">
+<span class="sig-name descname"><span class="pre">block</span></span><a class="headerlink" href="#VeraGridEngine.Templates.Emt.line.bergeron_line_emt_template.BergeronHistoryRuntime.block" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.Templates.Emt.line.bergeron_line_emt_template.BergeronHistoryRuntime.buf_if">
+<span class="sig-name descname"><span class="pre">buf_if</span></span><a class="headerlink" href="#VeraGridEngine.Templates.Emt.line.bergeron_line_emt_template.BergeronHistoryRuntime.buf_if" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.Templates.Emt.line.bergeron_line_emt_template.BergeronHistoryRuntime.buf_it">
+<span class="sig-name descname"><span class="pre">buf_it</span></span><a class="headerlink" href="#VeraGridEngine.Templates.Emt.line.bergeron_line_emt_template.BergeronHistoryRuntime.buf_it" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.Templates.Emt.line.bergeron_line_emt_template.BergeronHistoryRuntime.buf_vf">
+<span class="sig-name descname"><span class="pre">buf_vf</span></span><a class="headerlink" href="#VeraGridEngine.Templates.Emt.line.bergeron_line_emt_template.BergeronHistoryRuntime.buf_vf" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.Templates.Emt.line.bergeron_line_emt_template.BergeronHistoryRuntime.buf_vt">
+<span class="sig-name descname"><span class="pre">buf_vt</span></span><a class="headerlink" href="#VeraGridEngine.Templates.Emt.line.bergeron_line_emt_template.BergeronHistoryRuntime.buf_vt" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.Templates.Emt.line.bergeron_line_emt_template.BergeronHistoryRuntime.current_from_modes">
+<span class="sig-name descname"><span class="pre">current_from_modes</span></span><a class="headerlink" href="#VeraGridEngine.Templates.Emt.line.bergeron_line_emt_template.BergeronHistoryRuntime.current_from_modes" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.Templates.Emt.line.bergeron_line_emt_template.BergeronHistoryRuntime.current_to_modes">
+<span class="sig-name descname"><span class="pre">current_to_modes</span></span><a class="headerlink" href="#VeraGridEngine.Templates.Emt.line.bergeron_line_emt_template.BergeronHistoryRuntime.current_to_modes" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.Templates.Emt.line.bergeron_line_emt_template.BergeronHistoryRuntime.delay_fractions">
+<span class="sig-name descname"><span class="pre">delay_fractions</span></span><a class="headerlink" href="#VeraGridEngine.Templates.Emt.line.bergeron_line_emt_template.BergeronHistoryRuntime.delay_fractions" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.Templates.Emt.line.bergeron_line_emt_template.BergeronHistoryRuntime.delay_steps">
+<span class="sig-name descname"><span class="pre">delay_steps</span></span><a class="headerlink" href="#VeraGridEngine.Templates.Emt.line.bergeron_line_emt_template.BergeronHistoryRuntime.delay_steps" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="VeraGridEngine.Templates.Emt.line.bergeron_line_emt_template.BergeronHistoryRuntime.get_nodal_injections">
+<span class="sig-name descname"><span class="pre">get_nodal_injections</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">Tuple</span><span class="p"><span class="pre">[</span></span><span class="pre">List</span><span class="p"><span class="pre">[</span></span><span class="pre">Any</span><span class="p"><span class="pre">]</span></span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">List</span><span class="p"><span class="pre">[</span></span><span class="pre">Any</span><span class="p"><span class="pre">]</span></span><span class="p"><span class="pre">]</span></span></span></span><a class="reference internal" href="../../../_modules/VeraGridEngine/Templates/Emt/line/bergeron_line_emt_template.html#BergeronHistoryRuntime.get_nodal_injections"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#VeraGridEngine.Templates.Emt.line.bergeron_line_emt_template.BergeronHistoryRuntime.get_nodal_injections" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="VeraGridEngine.Templates.Emt.line.bergeron_line_emt_template.BergeronHistoryRuntime.get_terminal_admittance">
+<span class="sig-name descname"><span class="pre">get_terminal_admittance</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">frequency_hz</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">ndarray</span></span></span><a class="reference internal" href="../../../_modules/VeraGridEngine/Templates/Emt/line/bergeron_line_emt_template.html#BergeronHistoryRuntime.get_terminal_admittance"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#VeraGridEngine.Templates.Emt.line.bergeron_line_emt_template.BergeronHistoryRuntime.get_terminal_admittance" title="Link to this definition"></a></dt>
+<dd><p>Return the complex two-port Y of the implemented discrete recurrence.</p>
+<p>Port order is from active phases, then to active phases. Currents enter
+the line at both ends. Includes modal delay interpolation and losses;
+this describes the runtime, not an independent physical reference.</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.Templates.Emt.line.bergeron_line_emt_template.BergeronHistoryRuntime.h">
+<span class="sig-name descname"><span class="pre">h</span></span><a class="headerlink" href="#VeraGridEngine.Templates.Emt.line.bergeron_line_emt_template.BergeronHistoryRuntime.h" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.Templates.Emt.line.bergeron_line_emt_template.BergeronHistoryRuntime.hist_Ih_f">
+<span class="sig-name descname"><span class="pre">hist_Ih_f</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">List</span><span class="p"><span class="pre">[</span></span><span class="pre">ndarray</span><span class="p"><span class="pre">]</span></span></span><a class="headerlink" href="#VeraGridEngine.Templates.Emt.line.bergeron_line_emt_template.BergeronHistoryRuntime.hist_Ih_f" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.Templates.Emt.line.bergeron_line_emt_template.BergeronHistoryRuntime.hist_Ih_f_next">
+<span class="sig-name descname"><span class="pre">hist_Ih_f_next</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">List</span><span class="p"><span class="pre">[</span></span><span class="pre">ndarray</span><span class="p"><span class="pre">]</span></span></span><a class="headerlink" href="#VeraGridEngine.Templates.Emt.line.bergeron_line_emt_template.BergeronHistoryRuntime.hist_Ih_f_next" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.Templates.Emt.line.bergeron_line_emt_template.BergeronHistoryRuntime.hist_Ih_t">
+<span class="sig-name descname"><span class="pre">hist_Ih_t</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">List</span><span class="p"><span class="pre">[</span></span><span class="pre">ndarray</span><span class="p"><span class="pre">]</span></span></span><a class="headerlink" href="#VeraGridEngine.Templates.Emt.line.bergeron_line_emt_template.BergeronHistoryRuntime.hist_Ih_t" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.Templates.Emt.line.bergeron_line_emt_template.BergeronHistoryRuntime.hist_Ih_t_next">
+<span class="sig-name descname"><span class="pre">hist_Ih_t_next</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">List</span><span class="p"><span class="pre">[</span></span><span class="pre">ndarray</span><span class="p"><span class="pre">]</span></span></span><a class="headerlink" href="#VeraGridEngine.Templates.Emt.line.bergeron_line_emt_template.BergeronHistoryRuntime.hist_Ih_t_next" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.Templates.Emt.line.bergeron_line_emt_template.BergeronHistoryRuntime.hist_if">
+<span class="sig-name descname"><span class="pre">hist_if</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">List</span><span class="p"><span class="pre">[</span></span><span class="pre">ndarray</span><span class="p"><span class="pre">]</span></span></span><a class="headerlink" href="#VeraGridEngine.Templates.Emt.line.bergeron_line_emt_template.BergeronHistoryRuntime.hist_if" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.Templates.Emt.line.bergeron_line_emt_template.BergeronHistoryRuntime.hist_it">
+<span class="sig-name descname"><span class="pre">hist_it</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">List</span><span class="p"><span class="pre">[</span></span><span class="pre">ndarray</span><span class="p"><span class="pre">]</span></span></span><a class="headerlink" href="#VeraGridEngine.Templates.Emt.line.bergeron_line_emt_template.BergeronHistoryRuntime.hist_it" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.Templates.Emt.line.bergeron_line_emt_template.BergeronHistoryRuntime.idx_p_hf">
+<span class="sig-name descname"><span class="pre">idx_p_hf</span></span><a class="headerlink" href="#VeraGridEngine.Templates.Emt.line.bergeron_line_emt_template.BergeronHistoryRuntime.idx_p_hf" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.Templates.Emt.line.bergeron_line_emt_template.BergeronHistoryRuntime.idx_p_ht">
+<span class="sig-name descname"><span class="pre">idx_p_ht</span></span><a class="headerlink" href="#VeraGridEngine.Templates.Emt.line.bergeron_line_emt_template.BergeronHistoryRuntime.idx_p_ht" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.Templates.Emt.line.bergeron_line_emt_template.BergeronHistoryRuntime.idx_vf">
+<span class="sig-name descname"><span class="pre">idx_vf</span></span><a class="headerlink" href="#VeraGridEngine.Templates.Emt.line.bergeron_line_emt_template.BergeronHistoryRuntime.idx_vf" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.Templates.Emt.line.bergeron_line_emt_template.BergeronHistoryRuntime.idx_vt">
+<span class="sig-name descname"><span class="pre">idx_vt</span></span><a class="headerlink" href="#VeraGridEngine.Templates.Emt.line.bergeron_line_emt_template.BergeronHistoryRuntime.idx_vt" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="VeraGridEngine.Templates.Emt.line.bergeron_line_emt_template.BergeronHistoryRuntime.initialize_buffers_from_initial_point">
+<span class="sig-name descname"><span class="pre">initialize_buffers_from_initial_point</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">v_f0_red</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">ndarray</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">v_t0_red</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">ndarray</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">i_f0_red</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">ndarray</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">i_t0_red</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">ndarray</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">None</span></span></span><a class="reference internal" href="../../../_modules/VeraGridEngine/Templates/Emt/line/bergeron_line_emt_template.html#BergeronHistoryRuntime.initialize_buffers_from_initial_point"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#VeraGridEngine.Templates.Emt.line.bergeron_line_emt_template.BergeronHistoryRuntime.initialize_buffers_from_initial_point" title="Link to this definition"></a></dt>
+<dd><p>Fill all delay buffers with the initial steady-state point.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="VeraGridEngine.Templates.Emt.line.bergeron_line_emt_template.BergeronHistoryRuntime.initialize_buffers_from_phasors">
+<span class="sig-name descname"><span class="pre">initialize_buffers_from_phasors</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">v_f</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">ndarray</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">v_t</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">ndarray</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">i_f</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">ndarray</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">i_t</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">ndarray</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">frequency_hz</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">None</span></span></span><a class="reference internal" href="../../../_modules/VeraGridEngine/Templates/Emt/line/bergeron_line_emt_template.html#BergeronHistoryRuntime.initialize_buffers_from_phasors"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#VeraGridEngine.Templates.Emt.line.bergeron_line_emt_template.BergeronHistoryRuntime.initialize_buffers_from_phasors" title="Link to this definition"></a></dt>
+<dd><p>Fill the delay ring with a periodic waveform in the EMT sine convention.</p>
+<p>Slot zero holds t=0. Slots 1..n_delay hold samples from
+-n_delay*h through -h, as read by update_history at startup.
+Phasors are RMS values on the system three-phase current base.</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.Templates.Emt.line.bergeron_line_emt_template.BergeronHistoryRuntime.line">
+<span class="sig-name descname"><span class="pre">line</span></span><a class="headerlink" href="#VeraGridEngine.Templates.Emt.line.bergeron_line_emt_template.BergeronHistoryRuntime.line" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.Templates.Emt.line.bergeron_line_emt_template.BergeronHistoryRuntime.m">
+<span class="sig-name descname"><span class="pre">m</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">int</span></span><a class="headerlink" href="#VeraGridEngine.Templates.Emt.line.bergeron_line_emt_template.BergeronHistoryRuntime.m" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.Templates.Emt.line.bergeron_line_emt_template.BergeronHistoryRuntime.modal_delays">
+<span class="sig-name descname"><span class="pre">modal_delays</span></span><a class="headerlink" href="#VeraGridEngine.Templates.Emt.line.bergeron_line_emt_template.BergeronHistoryRuntime.modal_delays" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.Templates.Emt.line.bergeron_line_emt_template.BergeronHistoryRuntime.n_delay">
+<span class="sig-name descname"><span class="pre">n_delay</span></span><a class="headerlink" href="#VeraGridEngine.Templates.Emt.line.bergeron_line_emt_template.BergeronHistoryRuntime.n_delay" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.Templates.Emt.line.bergeron_line_emt_template.BergeronHistoryRuntime.ph_labels">
+<span class="sig-name descname"><span class="pre">ph_labels</span></span><a class="headerlink" href="#VeraGridEngine.Templates.Emt.line.bergeron_line_emt_template.BergeronHistoryRuntime.ph_labels" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.Templates.Emt.line.bergeron_line_emt_template.BergeronHistoryRuntime.ph_mask">
+<span class="sig-name descname"><span class="pre">ph_mask</span></span><a class="headerlink" href="#VeraGridEngine.Templates.Emt.line.bergeron_line_emt_template.BergeronHistoryRuntime.ph_mask" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.Templates.Emt.line.bergeron_line_emt_template.BergeronHistoryRuntime.phase_idx">
+<span class="sig-name descname"><span class="pre">phase_idx</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">List</span><span class="p"><span class="pre">[</span></span><span class="pre">int</span><span class="p"><span class="pre">]</span></span></span><a class="headerlink" href="#VeraGridEngine.Templates.Emt.line.bergeron_line_emt_template.BergeronHistoryRuntime.phase_idx" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="VeraGridEngine.Templates.Emt.line.bergeron_line_emt_template.BergeronHistoryRuntime.setup_indices">
+<span class="sig-name descname"><span class="pre">setup_indices</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">uid2idx_vars</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">dict</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">uid2idx_event_params</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">dict</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">params_offset</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">0</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">None</span></span></span><a class="reference internal" href="../../../_modules/VeraGridEngine/Templates/Emt/line/bergeron_line_emt_template.html#BergeronHistoryRuntime.setup_indices"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#VeraGridEngine.Templates.Emt.line.bergeron_line_emt_template.BergeronHistoryRuntime.setup_indices" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="VeraGridEngine.Templates.Emt.line.bergeron_line_emt_template.BergeronHistoryRuntime.update_history">
+<span class="sig-name descname"><span class="pre">update_history</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">step_counter</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">x_prev</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">ndarray</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">full_params</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">ndarray</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">None</span></span></span><a class="reference internal" href="../../../_modules/VeraGridEngine/Templates/Emt/line/bergeron_line_emt_template.html#BergeronHistoryRuntime.update_history"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#VeraGridEngine.Templates.Emt.line.bergeron_line_emt_template.BergeronHistoryRuntime.update_history" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.Templates.Emt.line.bergeron_line_emt_template.BergeronHistoryRuntime.v_f_vars">
+<span class="sig-name descname"><span class="pre">v_f_vars</span></span><a class="headerlink" href="#VeraGridEngine.Templates.Emt.line.bergeron_line_emt_template.BergeronHistoryRuntime.v_f_vars" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.Templates.Emt.line.bergeron_line_emt_template.BergeronHistoryRuntime.v_t_vars">
+<span class="sig-name descname"><span class="pre">v_t_vars</span></span><a class="headerlink" href="#VeraGridEngine.Templates.Emt.line.bergeron_line_emt_template.BergeronHistoryRuntime.v_t_vars" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="VeraGridEngine.Templates.Emt.line.bergeron_line_emt_template.BergeronLineEmtTemplate">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">VeraGridEngine.Templates.Emt.line.bergeron_line_emt_template.</span></span><span class="sig-name descname"><span class="pre">BergeronLineEmtTemplate</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">vf</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../../_modules/VeraGridEngine/Templates/Emt/line/bergeron_line_emt_template.html#BergeronLineEmtTemplate"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#VeraGridEngine.Templates.Emt.line.bergeron_line_emt_template.BergeronLineEmtTemplate" title="Link to this definition"></a></dt>
+<dd><p>Bases: <a class="reference internal" href="VeraGridEngine.Templates.html#VeraGridEngine.Templates.template_types.TemplateDefinition" title="VeraGridEngine.Templates.template_types.TemplateDefinition"><code class="xref py py-class docutils literal notranslate"><span class="pre">TemplateDefinition</span></code></a></p>
+<dl class="py method">
+<dt class="sig sig-object py" id="VeraGridEngine.Templates.Emt.line.bergeron_line_emt_template.BergeronLineEmtTemplate.eval">
+<span class="sig-name descname"><span class="pre">eval</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="VeraGridEngine.Devices.Dynamic.html#VeraGridEngine.Devices.Dynamic.emt_template.EmtModelTemplate" title="VeraGridEngine.Devices.Dynamic.emt_template.EmtModelTemplate"><span class="pre">EmtModelTemplate</span></a></span></span><a class="reference internal" href="../../../_modules/VeraGridEngine/Templates/Emt/line/bergeron_line_emt_template.html#BergeronLineEmtTemplate.eval"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#VeraGridEngine.Templates.Emt.line.bergeron_line_emt_template.BergeronLineEmtTemplate.eval" title="Link to this definition"></a></dt>
+<dd><p>Materialize the concrete template represented by this builder.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Concrete template object.</p>
+</dd>
+</dl>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="VeraGridEngine.Templates.Emt.line.bergeron_line_emt_template.get_bergeron_line_emt_template">
+<span class="sig-prename descclassname"><span class="pre">VeraGridEngine.Templates.Emt.line.bergeron_line_emt_template.</span></span><span class="sig-name descname"><span class="pre">get_bergeron_line_emt_template</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">vf</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="VeraGridEngine.Devices.Dynamic.html#VeraGridEngine.Devices.Dynamic.var_factory.VarFactory" title="VeraGridEngine.Devices.Dynamic.var_factory.VarFactory"><span class="pre">VarFactory</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">phN</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">bool</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">phA</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">bool</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">True</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">phB</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">bool</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">True</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">phC</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">bool</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">True</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">name</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">'Bergeron'</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="VeraGridEngine.Devices.Dynamic.html#VeraGridEngine.Devices.Dynamic.emt_template.EmtModelTemplate" title="VeraGridEngine.Devices.Dynamic.emt_template.EmtModelTemplate"><span class="pre">EmtModelTemplate</span></a></span></span><a class="reference internal" href="../../../_modules/VeraGridEngine/Templates/Emt/line/bergeron_line_emt_template.html#get_bergeron_line_emt_template"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#VeraGridEngine.Templates.Emt.line.bergeron_line_emt_template.get_bergeron_line_emt_template" title="Link to this definition"></a></dt>
+<dd><p>Create the symbolic EMT template for a Bergeron line.</p>
+<p>Only active phases in NABC are represented.
+The history terms are modeled as runtime-updated event parameters.
+:param vf: EMT variable factory.
+:param phN: Bool. True if the line has neutral, else False.
+:param phA: Bool. True if the line has phase A, else False.
+:param phB: Bool. True if the line has phase B, else False.
+:param phC: Bool. True if the line has phase C, else False.
+:param name: Symbolic model name.
+:return: EMT bergeron-line model template.</p>
+</dd></dl>
+
+</section>
+<section id="module-VeraGridEngine.Templates.Emt.line.bergeron_line_symbolic_runtime">
+<span id="veragridengine-templates-emt-line-bergeron-line-symbolic-runtime-module"></span><h2>VeraGridEngine.Templates.Emt.line.bergeron_line_symbolic_runtime module<a class="headerlink" href="#module-VeraGridEngine.Templates.Emt.line.bergeron_line_symbolic_runtime" title="Link to this heading"></a></h2>
+<dl class="py class">
+<dt class="sig sig-object py" id="VeraGridEngine.Templates.Emt.line.bergeron_line_symbolic_runtime.BergeronHistorySymbolicRuntime">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">VeraGridEngine.Templates.Emt.line.bergeron_line_symbolic_runtime.</span></span><span class="sig-name descname"><span class="pre">BergeronHistorySymbolicRuntime</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">line</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Any</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">line_block</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Any</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">h</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">sbase</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">fbase</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../../_modules/VeraGridEngine/Templates/Emt/line/bergeron_line_symbolic_runtime.html#BergeronHistorySymbolicRuntime"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#VeraGridEngine.Templates.Emt.line.bergeron_line_symbolic_runtime.BergeronHistorySymbolicRuntime" title="Link to this definition"></a></dt>
+<dd><p>Bases: <a class="reference internal" href="#VeraGridEngine.Templates.Emt.line.bergeron_line_emt_template.BergeronHistoryRuntime" title="VeraGridEngine.Templates.Emt.line.bergeron_line_emt_template.BergeronHistoryRuntime"><code class="xref py py-class docutils literal notranslate"><span class="pre">BergeronHistoryRuntime</span></code></a></p>
+<p>Symbolic helper for Bergeron history runtime.</p>
+<p>This class reuses the existing numerical setup (phase reduction, Gc/H matrices,
+indexing) and exposes symbolic-friendly builders for:</p>
+<ul class="simple">
+<li><p>branch nodal injections</p></li>
+<li><p>history recursion update expressions</p></li>
+</ul>
+<dl class="py method">
+<dt class="sig sig-object py" id="VeraGridEngine.Templates.Emt.line.bergeron_line_symbolic_runtime.BergeronHistorySymbolicRuntime.bind_symbolic_state">
+<span class="sig-name descname"><span class="pre">bind_symbolic_state</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">v_f_tau</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">List</span><span class="p"><span class="pre">[</span></span><span class="pre">Any</span><span class="p"><span class="pre">]</span></span></span></em>, <em class="sig-param"><span class="n"><span class="pre">v_t_tau</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">List</span><span class="p"><span class="pre">[</span></span><span class="pre">Any</span><span class="p"><span class="pre">]</span></span></span></em>, <em class="sig-param"><span class="n"><span class="pre">i_f_tau</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">List</span><span class="p"><span class="pre">[</span></span><span class="pre">Any</span><span class="p"><span class="pre">]</span></span></span></em>, <em class="sig-param"><span class="n"><span class="pre">i_t_tau</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">List</span><span class="p"><span class="pre">[</span></span><span class="pre">Any</span><span class="p"><span class="pre">]</span></span></span></em>, <em class="sig-param"><span class="n"><span class="pre">ih_f</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">List</span><span class="p"><span class="pre">[</span></span><span class="pre">Any</span><span class="p"><span class="pre">]</span></span></span></em>, <em class="sig-param"><span class="n"><span class="pre">ih_t</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">List</span><span class="p"><span class="pre">[</span></span><span class="pre">Any</span><span class="p"><span class="pre">]</span></span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">None</span></span></span><a class="reference internal" href="../../../_modules/VeraGridEngine/Templates/Emt/line/bergeron_line_symbolic_runtime.html#BergeronHistorySymbolicRuntime.bind_symbolic_state"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#VeraGridEngine.Templates.Emt.line.bergeron_line_symbolic_runtime.BergeronHistorySymbolicRuntime.bind_symbolic_state" title="Link to this definition"></a></dt>
+<dd><p>Bind reduced-phase symbolic vectors used by symbolic update/injection builders.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>v_f_tau</strong> – Delayed from-side voltages in reduced active-phase ordering.</p></li>
+<li><p><strong>v_t_tau</strong> – Delayed to-side voltages in reduced active-phase ordering.</p></li>
+<li><p><strong>i_f_tau</strong> – Delayed from-side currents in reduced active-phase ordering.</p></li>
+<li><p><strong>i_t_tau</strong> – Delayed to-side currents in reduced active-phase ordering.</p></li>
+<li><p><strong>ih_f</strong> – Current from-side Bergeron history terms in reduced active-phase ordering.</p></li>
+<li><p><strong>ih_t</strong> – Current to-side Bergeron history terms in reduced active-phase ordering.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>None.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="VeraGridEngine.Templates.Emt.line.bergeron_line_symbolic_runtime.BergeronHistorySymbolicRuntime.get_symbolic_injections">
+<span class="sig-name descname"><span class="pre">get_symbolic_injections</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">v_f_vars</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">List</span><span class="p"><span class="pre">[</span></span><span class="pre">Any</span><span class="p"><span class="pre">]</span></span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">v_t_vars</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">List</span><span class="p"><span class="pre">[</span></span><span class="pre">Any</span><span class="p"><span class="pre">]</span></span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">ih_f_vars</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">List</span><span class="p"><span class="pre">[</span></span><span class="pre">Any</span><span class="p"><span class="pre">]</span></span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">ih_t_vars</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">List</span><span class="p"><span class="pre">[</span></span><span class="pre">Any</span><span class="p"><span class="pre">]</span></span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">Tuple</span><span class="p"><span class="pre">[</span></span><span class="pre">List</span><span class="p"><span class="pre">[</span></span><span class="pre">Any</span><span class="p"><span class="pre">]</span></span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">List</span><span class="p"><span class="pre">[</span></span><span class="pre">Any</span><span class="p"><span class="pre">]</span></span><span class="p"><span class="pre">]</span></span></span></span><a class="reference internal" href="../../../_modules/VeraGridEngine/Templates/Emt/line/bergeron_line_symbolic_runtime.html#BergeronHistorySymbolicRuntime.get_symbolic_injections"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#VeraGridEngine.Templates.Emt.line.bergeron_line_symbolic_runtime.BergeronHistorySymbolicRuntime.get_symbolic_injections" title="Link to this definition"></a></dt>
+<dd><p>Build Bergeron nodal current injections in full NABC shape.</p>
+<dl class="simple">
+<dt>Equations per active phase k:</dt><dd><p>i_f[k] = sum_j Gc[k, j] * v_f[j] + Ih_f[k]
+i_t[k] = sum_j Gc[k, j] * v_t[j] + Ih_t[k]</p>
+</dd>
+</dl>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>v_f_vars</strong> – Active-phase from-side voltages (reduced ordering).</p></li>
+<li><p><strong>v_t_vars</strong> – Active-phase to-side voltages (reduced ordering).</p></li>
+<li><p><strong>ih_f_vars</strong> – Active-phase from-side history terms (reduced ordering).</p></li>
+<li><p><strong>ih_t_vars</strong> – Active-phase to-side history terms (reduced ordering).</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>Two lists (i_f_full, i_t_full) in full NABC layout using None on missing phases.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="VeraGridEngine.Templates.Emt.line.bergeron_line_symbolic_runtime.BergeronHistorySymbolicRuntime.get_symbolic_update">
+<span class="sig-name descname"><span class="pre">get_symbolic_update</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">v_f_tau</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">List</span><span class="p"><span class="pre">[</span></span><span class="pre">Any</span><span class="p"><span class="pre">]</span></span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">v_t_tau</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">List</span><span class="p"><span class="pre">[</span></span><span class="pre">Any</span><span class="p"><span class="pre">]</span></span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">i_f_tau</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">List</span><span class="p"><span class="pre">[</span></span><span class="pre">Any</span><span class="p"><span class="pre">]</span></span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">i_t_tau</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">List</span><span class="p"><span class="pre">[</span></span><span class="pre">Any</span><span class="p"><span class="pre">]</span></span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">Tuple</span><span class="p"><span class="pre">[</span></span><span class="pre">List</span><span class="p"><span class="pre">[</span></span><span class="pre">Any</span><span class="p"><span class="pre">]</span></span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">List</span><span class="p"><span class="pre">[</span></span><span class="pre">Any</span><span class="p"><span class="pre">]</span></span><span class="p"><span class="pre">]</span></span></span></span><a class="reference internal" href="../../../_modules/VeraGridEngine/Templates/Emt/line/bergeron_line_symbolic_runtime.html#BergeronHistorySymbolicRuntime.get_symbolic_update"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#VeraGridEngine.Templates.Emt.line.bergeron_line_symbolic_runtime.BergeronHistorySymbolicRuntime.get_symbolic_update" title="Link to this definition"></a></dt>
+<dd><p>Build symbolic expressions for next Bergeron history terms.</p>
+<p>This mirrors the existing numerical update in <code class="docutils literal notranslate"><span class="pre">update_history</span></code> but accepts
+symbolic variables/expressions at delayed time tau:</p>
+<blockquote>
+<div><p>X_f = -Gc * v_t(t-tau) - i_t(t-tau)
+Y_f = -Gc * v_f(t-tau) - i_f(t-tau)
+X_t = -Gc * v_f(t-tau) - i_f(t-tau)
+Y_t = -Gc * v_t(t-tau) - i_t(t-tau)</p>
+<p>Ih_f_next = 0.5 * ((I + H) * X_f + (I - H) * Y_f)
+Ih_t_next = 0.5 * ((I + H) * X_t + (I - H) * Y_t)</p>
+</div></blockquote>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>v_f_tau</strong> – Reduced delayed from-side voltages.</p></li>
+<li><p><strong>v_t_tau</strong> – Reduced delayed to-side voltages.</p></li>
+<li><p><strong>i_f_tau</strong> – Reduced delayed from-side currents.</p></li>
+<li><p><strong>i_t_tau</strong> – Reduced delayed to-side currents.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>(Ih_f_next, Ih_t_next) reduced-phase symbolic expressions.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.Templates.Emt.line.bergeron_line_symbolic_runtime.BergeronHistorySymbolicRuntime.sym_i_f_tau">
+<span class="sig-name descname"><span class="pre">sym_i_f_tau</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">List</span><span class="p"><span class="pre">[</span></span><span class="pre">Any</span><span class="p"><span class="pre">]</span></span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><a class="headerlink" href="#VeraGridEngine.Templates.Emt.line.bergeron_line_symbolic_runtime.BergeronHistorySymbolicRuntime.sym_i_f_tau" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.Templates.Emt.line.bergeron_line_symbolic_runtime.BergeronHistorySymbolicRuntime.sym_i_t_tau">
+<span class="sig-name descname"><span class="pre">sym_i_t_tau</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">List</span><span class="p"><span class="pre">[</span></span><span class="pre">Any</span><span class="p"><span class="pre">]</span></span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><a class="headerlink" href="#VeraGridEngine.Templates.Emt.line.bergeron_line_symbolic_runtime.BergeronHistorySymbolicRuntime.sym_i_t_tau" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.Templates.Emt.line.bergeron_line_symbolic_runtime.BergeronHistorySymbolicRuntime.sym_ih_f">
+<span class="sig-name descname"><span class="pre">sym_ih_f</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">List</span><span class="p"><span class="pre">[</span></span><span class="pre">Any</span><span class="p"><span class="pre">]</span></span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><a class="headerlink" href="#VeraGridEngine.Templates.Emt.line.bergeron_line_symbolic_runtime.BergeronHistorySymbolicRuntime.sym_ih_f" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.Templates.Emt.line.bergeron_line_symbolic_runtime.BergeronHistorySymbolicRuntime.sym_ih_t">
+<span class="sig-name descname"><span class="pre">sym_ih_t</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">List</span><span class="p"><span class="pre">[</span></span><span class="pre">Any</span><span class="p"><span class="pre">]</span></span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><a class="headerlink" href="#VeraGridEngine.Templates.Emt.line.bergeron_line_symbolic_runtime.BergeronHistorySymbolicRuntime.sym_ih_t" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.Templates.Emt.line.bergeron_line_symbolic_runtime.BergeronHistorySymbolicRuntime.sym_v_f_tau">
+<span class="sig-name descname"><span class="pre">sym_v_f_tau</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">List</span><span class="p"><span class="pre">[</span></span><span class="pre">Any</span><span class="p"><span class="pre">]</span></span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><a class="headerlink" href="#VeraGridEngine.Templates.Emt.line.bergeron_line_symbolic_runtime.BergeronHistorySymbolicRuntime.sym_v_f_tau" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.Templates.Emt.line.bergeron_line_symbolic_runtime.BergeronHistorySymbolicRuntime.sym_v_t_tau">
+<span class="sig-name descname"><span class="pre">sym_v_t_tau</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">List</span><span class="p"><span class="pre">[</span></span><span class="pre">Any</span><span class="p"><span class="pre">]</span></span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><a class="headerlink" href="#VeraGridEngine.Templates.Emt.line.bergeron_line_symbolic_runtime.BergeronHistorySymbolicRuntime.sym_v_t_tau" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+</dd></dl>
+
+</section>
+<section id="module-VeraGridEngine.Templates.Emt.line.constant_parameter_line_emt_template">
+<span id="veragridengine-templates-emt-line-constant-parameter-line-emt-template-module"></span><h2>VeraGridEngine.Templates.Emt.line.constant_parameter_line_emt_template module<a class="headerlink" href="#module-VeraGridEngine.Templates.Emt.line.constant_parameter_line_emt_template" title="Link to this heading"></a></h2>
+<p>Colib constant-parameter travelling-wave line EMT template.</p>
+<dl class="py function">
+<dt class="sig sig-object py" id="VeraGridEngine.Templates.Emt.line.constant_parameter_line_emt_template.get_constant_parameter_line_emt_template">
+<span class="sig-prename descclassname"><span class="pre">VeraGridEngine.Templates.Emt.line.constant_parameter_line_emt_template.</span></span><span class="sig-name descname"><span class="pre">get_constant_parameter_line_emt_template</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">vf</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="VeraGridEngine.Devices.Dynamic.html#VeraGridEngine.Devices.Dynamic.var_factory.VarFactory" title="VeraGridEngine.Devices.Dynamic.var_factory.VarFactory"><span class="pre">VarFactory</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">name</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">'Constant-parameter</span> <span class="pre">line'</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="VeraGridEngine.Devices.Dynamic.html#VeraGridEngine.Devices.Dynamic.emt_template.EmtModelTemplate" title="VeraGridEngine.Devices.Dynamic.emt_template.EmtModelTemplate"><span class="pre">EmtModelTemplate</span></a></span></span><a class="reference internal" href="../../../_modules/VeraGridEngine/Templates/Emt/line/constant_parameter_line_emt_template.html#get_constant_parameter_line_emt_template"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#VeraGridEngine.Templates.Emt.line.constant_parameter_line_emt_template.get_constant_parameter_line_emt_template" title="Link to this definition"></a></dt>
+<dd><p>Build the Colib Bergeron constant-parameter three-phase line.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>vf</strong> – Variable factory used to allocate symbolic variables.</p></li>
+<li><p><strong>name</strong> – Unique template instance name.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>EMT Bergeron line with travel-time history channels.</p>
+</dd>
+</dl>
+</dd></dl>
+
+</section>
+<section id="module-VeraGridEngine.Templates.Emt.line.frequency_dependent_line_emt_template">
+<span id="veragridengine-templates-emt-line-frequency-dependent-line-emt-template-module"></span><h2>VeraGridEngine.Templates.Emt.line.frequency_dependent_line_emt_template module<a class="headerlink" href="#module-VeraGridEngine.Templates.Emt.line.frequency_dependent_line_emt_template" title="Link to this heading"></a></h2>
+<p>Colib frequency-dependent Martí line EMT template.</p>
+<dl class="py function">
+<dt class="sig sig-object py" id="VeraGridEngine.Templates.Emt.line.frequency_dependent_line_emt_template.get_frequency_dependent_line_emt_template">
+<span class="sig-prename descclassname"><span class="pre">VeraGridEngine.Templates.Emt.line.frequency_dependent_line_emt_template.</span></span><span class="sig-name descname"><span class="pre">get_frequency_dependent_line_emt_template</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">vf</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="VeraGridEngine.Devices.Dynamic.html#VeraGridEngine.Devices.Dynamic.var_factory.VarFactory" title="VeraGridEngine.Devices.Dynamic.var_factory.VarFactory"><span class="pre">VarFactory</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">name</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">'Frequency-dependent</span> <span class="pre">line'</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="VeraGridEngine.Devices.Dynamic.html#VeraGridEngine.Devices.Dynamic.emt_template.EmtModelTemplate" title="VeraGridEngine.Devices.Dynamic.emt_template.EmtModelTemplate"><span class="pre">EmtModelTemplate</span></a></span></span><a class="reference internal" href="../../../_modules/VeraGridEngine/Templates/Emt/line/frequency_dependent_line_emt_template.html#get_frequency_dependent_line_emt_template"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#VeraGridEngine.Templates.Emt.line.frequency_dependent_line_emt_template.get_frequency_dependent_line_emt_template" title="Link to this definition"></a></dt>
+<dd><p>Build the Colib frequency-dependent three-phase Martí line.</p>
+<p>The companion JMARTI runtime consumes the modal frequency samples and
+updates the retained Norton history terms for the fitted line response.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>vf</strong> – Variable factory used to allocate symbolic variables.</p></li>
+<li><p><strong>name</strong> – Unique template instance name.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>EMT frequency-dependent Martí line template.</p>
+</dd>
+</dl>
+</dd></dl>
+
+</section>
+<section id="module-VeraGridEngine.Templates.Emt.line.jmarti_line_emt_template">
+<span id="veragridengine-templates-emt-line-jmarti-line-emt-template-module"></span><h2>VeraGridEngine.Templates.Emt.line.jmarti_line_emt_template module<a class="headerlink" href="#module-VeraGridEngine.Templates.Emt.line.jmarti_line_emt_template" title="Link to this heading"></a></h2>
+<dl class="py class">
+<dt class="sig sig-object py" id="VeraGridEngine.Templates.Emt.line.jmarti_line_emt_template.JmartiLineEmtTemplate">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">VeraGridEngine.Templates.Emt.line.jmarti_line_emt_template.</span></span><span class="sig-name descname"><span class="pre">JmartiLineEmtTemplate</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">vf</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../../_modules/VeraGridEngine/Templates/Emt/line/jmarti_line_emt_template.html#JmartiLineEmtTemplate"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#VeraGridEngine.Templates.Emt.line.jmarti_line_emt_template.JmartiLineEmtTemplate" title="Link to this definition"></a></dt>
+<dd><p>Bases: <a class="reference internal" href="VeraGridEngine.Templates.html#VeraGridEngine.Templates.template_types.TemplateDefinition" title="VeraGridEngine.Templates.template_types.TemplateDefinition"><code class="xref py py-class docutils literal notranslate"><span class="pre">TemplateDefinition</span></code></a></p>
+<dl class="py method">
+<dt class="sig sig-object py" id="VeraGridEngine.Templates.Emt.line.jmarti_line_emt_template.JmartiLineEmtTemplate.eval">
+<span class="sig-name descname"><span class="pre">eval</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="VeraGridEngine.Devices.Dynamic.html#VeraGridEngine.Devices.Dynamic.emt_template.EmtModelTemplate" title="VeraGridEngine.Devices.Dynamic.emt_template.EmtModelTemplate"><span class="pre">EmtModelTemplate</span></a></span></span><a class="reference internal" href="../../../_modules/VeraGridEngine/Templates/Emt/line/jmarti_line_emt_template.html#JmartiLineEmtTemplate.eval"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#VeraGridEngine.Templates.Emt.line.jmarti_line_emt_template.JmartiLineEmtTemplate.eval" title="Link to this definition"></a></dt>
+<dd><p>Materialize the concrete template represented by this builder.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Concrete template object.</p>
+</dd>
+</dl>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="VeraGridEngine.Templates.Emt.line.jmarti_line_emt_template.get_jmarti_line_emt_template">
+<span class="sig-prename descclassname"><span class="pre">VeraGridEngine.Templates.Emt.line.jmarti_line_emt_template.</span></span><span class="sig-name descname"><span class="pre">get_jmarti_line_emt_template</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">vf</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="VeraGridEngine.Devices.Dynamic.html#VeraGridEngine.Devices.Dynamic.var_factory.VarFactory" title="VeraGridEngine.Devices.Dynamic.var_factory.VarFactory"><span class="pre">VarFactory</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">phN</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">bool</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">phA</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">bool</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">True</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">phB</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">bool</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">True</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">phC</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">bool</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">True</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">name</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">'J_Marti'</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="VeraGridEngine.Devices.Dynamic.html#VeraGridEngine.Devices.Dynamic.emt_template.EmtModelTemplate" title="VeraGridEngine.Devices.Dynamic.emt_template.EmtModelTemplate"><span class="pre">EmtModelTemplate</span></a></span></span><a class="reference internal" href="../../../_modules/VeraGridEngine/Templates/Emt/line/jmarti_line_emt_template.html#get_jmarti_line_emt_template"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#VeraGridEngine.Templates.Emt.line.jmarti_line_emt_template.get_jmarti_line_emt_template" title="Link to this definition"></a></dt>
+<dd><p>Create the symbolic EMT template shell for a JMARTI line.</p>
+<p>The active JMARTI runtime computes the effective Norton injections and writes
+them into retained history parameters, exactly like the Bergeron workflow.
+The symbolic template therefore only exposes terminal voltages and the
+phase-domain history current parameters used by the runtime companion.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>vf</strong> – EMT variable factory.</p></li>
+<li><p><strong>phN</strong> – True if the line has neutral, else False.</p></li>
+<li><p><strong>phA</strong> – True if phase A is active, else False.</p></li>
+<li><p><strong>phB</strong> – True if phase B is active, else False.</p></li>
+<li><p><strong>phC</strong> – True if phase C is active, else False.</p></li>
+<li><p><strong>name</strong> – Symbolic model name.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>EMT JMARTI line template.</p>
+</dd>
+</dl>
+</dd></dl>
+
+</section>
+<section id="module-VeraGridEngine.Templates.Emt.line.line_matrix_conversion">
+<span id="veragridengine-templates-emt-line-line-matrix-conversion-module"></span><h2>VeraGridEngine.Templates.Emt.line.line_matrix_conversion module<a class="headerlink" href="#module-VeraGridEngine.Templates.Emt.line.line_matrix_conversion" title="Link to this heading"></a></h2>
+<p>Helpers to convert stored branch matrices into EMT line matrices.</p>
+<dl class="py function">
+<dt class="sig sig-object py" id="VeraGridEngine.Templates.Emt.line.line_matrix_conversion.build_overhead_line_per_length_shunt_matrix_from_stored_admittances">
+<span class="sig-prename descclassname"><span class="pre">VeraGridEngine.Templates.Emt.line.line_matrix_conversion.</span></span><span class="sig-name descname"><span class="pre">build_overhead_line_per_length_shunt_matrix_from_stored_admittances</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">line</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Any</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">sbase_mva</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">ndarray</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span></span><a class="reference internal" href="../../../_modules/VeraGridEngine/Templates/Emt/line/line_matrix_conversion.html#build_overhead_line_per_length_shunt_matrix_from_stored_admittances"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#VeraGridEngine.Templates.Emt.line.line_matrix_conversion.build_overhead_line_per_length_shunt_matrix_from_stored_admittances" title="Link to this definition"></a></dt>
+<dd><p>Recover the overhead-line shunt matrix in physical <code class="docutils literal notranslate"><span class="pre">S/km</span></code> from <code class="docutils literal notranslate"><span class="pre">line.ysh</span></code>.</p>
+<p>Overhead-line templates store <code class="docutils literal notranslate"><span class="pre">template.y_nabc</span></code> in <code class="docutils literal notranslate"><span class="pre">S/km</span></code>. The persisted
+line object converts that matrix to total per-unit shunt admittance using an
+additional <code class="docutils literal notranslate"><span class="pre">1e6</span></code> factor. Bergeron still needs the original per-length physical
+representation, so this helper reverses that exact storage convention.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>line</strong> – Line-like branch device.</p></li>
+<li><p><strong>sbase_mva</strong> – System base power in MVA.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>Shunt admittance matrix in physical <code class="docutils literal notranslate"><span class="pre">S/km</span></code> or <code class="docutils literal notranslate"><span class="pre">None</span></code>.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="VeraGridEngine.Templates.Emt.line.line_matrix_conversion.build_physical_line_matrices_from_stored_admittances">
+<span class="sig-prename descclassname"><span class="pre">VeraGridEngine.Templates.Emt.line.line_matrix_conversion.</span></span><span class="sig-name descname"><span class="pre">build_physical_line_matrices_from_stored_admittances</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">line</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Any</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">sbase_mva</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">Tuple</span><span class="p"><span class="pre">[</span></span><span class="pre">ndarray</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">ndarray</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span><span class="p"><span class="pre">]</span></span></span></span><a class="reference internal" href="../../../_modules/VeraGridEngine/Templates/Emt/line/line_matrix_conversion.html#build_physical_line_matrices_from_stored_admittances"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#VeraGridEngine.Templates.Emt.line.line_matrix_conversion.build_physical_line_matrices_from_stored_admittances" title="Link to this definition"></a></dt>
+<dd><p>Reconstruct physical total-line <code class="docutils literal notranslate"><span class="pre">Z</span></code> and <code class="docutils literal notranslate"><span class="pre">Y</span></code> matrices from stored branch data.</p>
+<p>The saved line object keeps <code class="docutils literal notranslate"><span class="pre">line.ys</span></code> as the total per-unit series admittance
+matrix and <code class="docutils literal notranslate"><span class="pre">line.ysh</span></code> as the total per-unit shunt admittance matrix. Static
+EMT pi-line mapping needs the corresponding physical total-line impedance and
+shunt-admittance matrices. This helper performs that inverse conversion so EMT
+builders can consume persisted matrices instead of recomputing the original line
+template Carson data.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>line</strong> – Line-like branch device.</p></li>
+<li><p><strong>sbase_mva</strong> – System base power in MVA.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>Tuple <code class="docutils literal notranslate"><span class="pre">(z_phys_total,</span> <span class="pre">y_phys_total)</span></code> in physical units, or
+<code class="docutils literal notranslate"><span class="pre">(None,</span> <span class="pre">None)</span></code> when the stored matrices are unavailable.</p>
+</dd>
+</dl>
+</dd></dl>
+
+</section>
+<section id="module-VeraGridEngine.Templates.Emt.line.pi_line_emt_template">
+<span id="veragridengine-templates-emt-line-pi-line-emt-template-module"></span><h2>VeraGridEngine.Templates.Emt.line.pi_line_emt_template module<a class="headerlink" href="#module-VeraGridEngine.Templates.Emt.line.pi_line_emt_template" title="Link to this heading"></a></h2>
+<dl class="py class">
+<dt class="sig sig-object py" id="VeraGridEngine.Templates.Emt.line.pi_line_emt_template.PiLineEmtTemplate">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">VeraGridEngine.Templates.Emt.line.pi_line_emt_template.</span></span><span class="sig-name descname"><span class="pre">PiLineEmtTemplate</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">vf</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../../_modules/VeraGridEngine/Templates/Emt/line/pi_line_emt_template.html#PiLineEmtTemplate"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#VeraGridEngine.Templates.Emt.line.pi_line_emt_template.PiLineEmtTemplate" title="Link to this definition"></a></dt>
+<dd><p>Bases: <a class="reference internal" href="VeraGridEngine.Templates.html#VeraGridEngine.Templates.template_types.TemplateDefinition" title="VeraGridEngine.Templates.template_types.TemplateDefinition"><code class="xref py py-class docutils literal notranslate"><span class="pre">TemplateDefinition</span></code></a></p>
+<dl class="py method">
+<dt class="sig sig-object py" id="VeraGridEngine.Templates.Emt.line.pi_line_emt_template.PiLineEmtTemplate.eval">
+<span class="sig-name descname"><span class="pre">eval</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="VeraGridEngine.Devices.Dynamic.html#VeraGridEngine.Devices.Dynamic.emt_template.EmtModelTemplate" title="VeraGridEngine.Devices.Dynamic.emt_template.EmtModelTemplate"><span class="pre">EmtModelTemplate</span></a></span></span><a class="reference internal" href="../../../_modules/VeraGridEngine/Templates/Emt/line/pi_line_emt_template.html#PiLineEmtTemplate.eval"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#VeraGridEngine.Templates.Emt.line.pi_line_emt_template.PiLineEmtTemplate.eval" title="Link to this definition"></a></dt>
+<dd><p>Materialize the concrete template represented by this builder.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Concrete template object.</p>
+</dd>
+</dl>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="VeraGridEngine.Templates.Emt.line.pi_line_emt_template.get_pi_line_emt_template">
+<span class="sig-prename descclassname"><span class="pre">VeraGridEngine.Templates.Emt.line.pi_line_emt_template.</span></span><span class="sig-name descname"><span class="pre">get_pi_line_emt_template</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">vf</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="VeraGridEngine.Devices.Dynamic.html#VeraGridEngine.Devices.Dynamic.var_factory.VarFactory" title="VeraGridEngine.Devices.Dynamic.var_factory.VarFactory"><span class="pre">VarFactory</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">phN</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">bool</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">phA</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">bool</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">True</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">phB</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">bool</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">True</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">phC</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">bool</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">True</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">name</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">'Pi'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">numerical_damping_conductance</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">0.0</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="VeraGridEngine.Devices.Dynamic.html#VeraGridEngine.Devices.Dynamic.emt_template.EmtModelTemplate" title="VeraGridEngine.Devices.Dynamic.emt_template.EmtModelTemplate"><span class="pre">EmtModelTemplate</span></a></span></span><a class="reference internal" href="../../../_modules/VeraGridEngine/Templates/Emt/line/pi_line_emt_template.html#get_pi_line_emt_template"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#VeraGridEngine.Templates.Emt.line.pi_line_emt_template.get_pi_line_emt_template" title="Link to this definition"></a></dt>
+<dd><p>Build the EMT pi-line template with explicit API-mapped parameters.</p>
+<p>The line connection defines which phases are physically present, while the
+EMT initializer later injects the electrical <code class="docutils literal notranslate"><span class="pre">R</span></code>, <code class="docutils literal notranslate"><span class="pre">Linv</span></code>, <code class="docutils literal notranslate"><span class="pre">C</span></code> and physical <code class="docutils literal notranslate"><span class="pre">G</span></code>
+values through the block <code class="docutils literal notranslate"><span class="pre">api_obj_mapping</span></code> using the full 4x4 NABC enum
+contract.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>vf</strong> – EMT variable factory.</p></li>
+<li><p><strong>phN</strong> – Bool. True if the line has neutral, else False.</p></li>
+<li><p><strong>phA</strong> – Bool. True if the line has phase A, else False.</p></li>
+<li><p><strong>phB</strong> – Bool. True if the line has phase B, else False.</p></li>
+<li><p><strong>phC</strong> – Bool. True if the line has phase C, else False.</p></li>
+<li><p><strong>name</strong> – Symbolic model name.</p></li>
+<li><p><strong>numerical_damping_conductance</strong> – Optional terminal shunt conductance
+used for numerical damping. Defaults to zero so the EMT line and
+power-flow line have the same physical shunt.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>EMT pi-line model template.</p>
+</dd>
+<dt class="field-odd">Raises<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>ValueError</strong> – If the line has no active phases.</p>
+</dd>
+</dl>
+</dd></dl>
+
+</section>
+<section id="module-VeraGridEngine.Templates.Emt.line.series_impedance_emt_template">
+<span id="veragridengine-templates-emt-line-series-impedance-emt-template-module"></span><h2>VeraGridEngine.Templates.Emt.line.series_impedance_emt_template module<a class="headerlink" href="#module-VeraGridEngine.Templates.Emt.line.series_impedance_emt_template" title="Link to this heading"></a></h2>
+<p>Two-terminal per-phase series R-L, C or R-L-C EMT network of a series element.</p>
+<dl class="py function">
+<dt class="sig sig-object py" id="VeraGridEngine.Templates.Emt.line.series_impedance_emt_template.get_series_impedance_emt_template">
+<span class="sig-prename descclassname"><span class="pre">VeraGridEngine.Templates.Emt.line.series_impedance_emt_template.</span></span><span class="sig-name descname"><span class="pre">get_series_impedance_emt_template</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">vf</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="VeraGridEngine.Devices.Dynamic.html#VeraGridEngine.Devices.Dynamic.var_factory.VarFactory" title="VeraGridEngine.Devices.Dynamic.var_factory.VarFactory"><span class="pre">VarFactory</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">resistance_pu</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">inductance_pu</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">capacitance_pu</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">name</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="VeraGridEngine.Devices.Dynamic.html#VeraGridEngine.Devices.Dynamic.emt_template.EmtModelTemplate" title="VeraGridEngine.Devices.Dynamic.emt_template.EmtModelTemplate"><span class="pre">EmtModelTemplate</span></a></span></span><a class="reference internal" href="../../../_modules/VeraGridEngine/Templates/Emt/line/series_impedance_emt_template.html#get_series_impedance_emt_template"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#VeraGridEngine.Templates.Emt.line.series_impedance_emt_template.get_series_impedance_emt_template" title="Link to this definition"></a></dt>
+<dd><p>Build the per-phase series R-L-C network between the two terminals of a series element.</p>
+<p>Each phase carries the branch voltage <code class="docutils literal notranslate"><span class="pre">v</span> <span class="pre">=</span> <span class="pre">vf</span> <span class="pre">-</span> <span class="pre">vt</span></code> across the series
+path <code class="docutils literal notranslate"><span class="pre">v</span> <span class="pre">=</span> <span class="pre">R</span> <span class="pre">i</span> <span class="pre">+</span> <span class="pre">L</span> <span class="pre">di/dt</span> <span class="pre">+</span> <span class="pre">vC</span></code> of <code class="xref py py-func docutils literal notranslate"><span class="pre">add_series_impedance_branch()</span></code>,
+the same law and periodic PF start as the constant-impedance load. The
+terminal currents are <code class="docutils literal notranslate"><span class="pre">if</span> <span class="pre">=</span> <span class="pre">i</span></code> and <code class="docutils literal notranslate"><span class="pre">it</span> <span class="pre">=</span> <span class="pre">-i</span></code>. The terminal voltage
+derivatives are seeded by the EMT problem from the PF phasors, so the
+branch derivative <code class="docutils literal notranslate"><span class="pre">d_vf</span> <span class="pre">-</span> <span class="pre">d_vt</span></code> fixes the start phasor of <code class="docutils literal notranslate"><span class="pre">i</span></code>.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>vf</strong> – EMT variable factory.</p></li>
+<li><p><strong>resistance_pu</strong> – Resistance in pu, or <code class="docutils literal notranslate"><span class="pre">None</span></code> without resistor.</p></li>
+<li><p><strong>inductance_pu</strong> – Inductance in pu/(rad/s), or <code class="docutils literal notranslate"><span class="pre">None</span></code> without inductor.</p></li>
+<li><p><strong>capacitance_pu</strong> – Capacitance in pu*s, or <code class="docutils literal notranslate"><span class="pre">None</span></code> without capacitor.</p></li>
+<li><p><strong>name</strong> – Symbolic block name.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>EMT template of the series network.</p>
+</dd>
+<dt class="field-odd">Raises<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>ValueError</strong> – If no element is given.</p>
+</dd>
+</dl>
+</dd></dl>
+
+</section>
+<section id="module-VeraGridEngine.Templates.Emt.line.ulm_line_emt_template">
+<span id="veragridengine-templates-emt-line-ulm-line-emt-template-module"></span><h2>VeraGridEngine.Templates.Emt.line.ulm_line_emt_template module<a class="headerlink" href="#module-VeraGridEngine.Templates.Emt.line.ulm_line_emt_template" title="Link to this heading"></a></h2>
+<p>Symbolic terminal layout for the phase-domain ULM EMT companion.</p>
+<dl class="py function">
+<dt class="sig sig-object py" id="VeraGridEngine.Templates.Emt.line.ulm_line_emt_template.get_ulm_line_emt_template">
+<span class="sig-prename descclassname"><span class="pre">VeraGridEngine.Templates.Emt.line.ulm_line_emt_template.</span></span><span class="sig-name descname"><span class="pre">get_ulm_line_emt_template</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">vf</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="VeraGridEngine.Devices.Dynamic.html#VeraGridEngine.Devices.Dynamic.var_factory.VarFactory" title="VeraGridEngine.Devices.Dynamic.var_factory.VarFactory"><span class="pre">VarFactory</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">phN</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">bool</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">phA</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">bool</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">True</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">phB</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">bool</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">True</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">phC</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">bool</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">True</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">name</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">'ULM</span> <span class="pre">line'</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="VeraGridEngine.Devices.Dynamic.html#VeraGridEngine.Devices.Dynamic.emt_template.EmtModelTemplate" title="VeraGridEngine.Devices.Dynamic.emt_template.EmtModelTemplate"><span class="pre">EmtModelTemplate</span></a></span></span><a class="reference internal" href="../../../_modules/VeraGridEngine/Templates/Emt/line/ulm_line_emt_template.html#get_ulm_line_emt_template"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#VeraGridEngine.Templates.Emt.line.ulm_line_emt_template.get_ulm_line_emt_template" title="Link to this definition"></a></dt>
+<dd><p>Define the terminal variables and retained Norton history sources of a ULM line.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>vf</strong> – Variable factory that owns the symbolic variables.</p></li>
+<li><p><strong>phN</strong> – Include the neutral conductor.</p></li>
+<li><p><strong>phA</strong> – Include phase A.</p></li>
+<li><p><strong>phB</strong> – Include phase B.</p></li>
+<li><p><strong>phC</strong> – Include phase C.</p></li>
+<li><p><strong>name</strong> – Display name of the template.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>Symbolic shell; no fit or history state is attached to it.</p>
+</dd>
+</dl>
+</dd></dl>
+
+</section>
+<section id="module-VeraGridEngine.Templates.Emt.line">
+<span id="module-contents"></span><h2>Module contents<a class="headerlink" href="#module-VeraGridEngine.Templates.Emt.line" title="Link to this heading"></a></h2>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="VeraGridEngine.Templates.Emt.induction_machines.html" class="btn btn-neutral float-left" title="VeraGridEngine.Templates.Emt.induction_machines package" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="VeraGridEngine.Templates.Emt.load_characteristics.html" class="btn btn-neutral float-right" title="VeraGridEngine.Templates.Emt.load_characteristics package" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2025, Santiago Peñate Vera et. al..</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

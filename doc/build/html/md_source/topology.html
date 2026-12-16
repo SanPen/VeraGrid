@@ -6,16 +6,16 @@
   <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>🌵 Topology &mdash; VeraGrid 7.0.0 documentation</title>
+  <title>🌵 Topology &mdash; VeraGrid 7.0.3 documentation</title>
       <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=b86133f3" />
       <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=9edc463e" />
       <link rel="stylesheet" type="text/css" href="../_static/graphviz.css?v=4ae1632d" />
-      <link rel="stylesheet" type="text/css" href="../_static/style.css?v=ba3a54df" />
+      <link rel="stylesheet" type="text/css" href="../_static/style.css?v=551622eb" />
 
   
       <script src="../_static/jquery.js?v=5d32c60e"></script>
       <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
-      <script src="../_static/documentation_options.js?v=efe5be6f"></script>
+      <script src="../_static/documentation_options.js?v=d81d3405"></script>
       <script src="../_static/doctools.js?v=fd6eb6e6"></script>
       <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../_static/js/theme.js"></script>
@@ -35,6 +35,7 @@
           
           <a href="../index.html" class="icon icon-home">
             VeraGrid
+              <img src="../_static/veragrid-logo.svg" class="logo" alt="Logo"/>
           </a>
 <div role="search">
   <form id="rtd-search-form" class="wy-form" action="../search.html" method="get">
@@ -229,36 +230,36 @@ use their declared impedance, which is not advised.</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">VeraGridEngine</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">vg</span>
 
 <span class="c1"># 1. Create a 4-bus circuit with a reducible zero-impedance switch (0-1)</span>
-<span class="n">grid</span> <span class="o">=</span> <span class="n">vg</span><span class="o">.</span><span class="n">MultiCircuit</span><span class="p">(</span><span class="n">name</span><span class="o">=</span><span class="s2">"TopologyDemo"</span><span class="p">)</span>
-<span class="n">b0</span> <span class="o">=</span> <span class="n">vg</span><span class="o">.</span><span class="n">Bus</span><span class="p">(</span><span class="s2">"Bus 0"</span><span class="p">,</span> <span class="n">Vnom</span><span class="o">=</span><span class="mf">20.0</span><span class="p">)</span>
+<span class="n">grid</span> <span class="o">=</span> <span class="n">vg</span><span class="o">.</span><span class="n">MultiCircuit</span><span class="p">(</span><span class="n">name</span><span class="o">=</span><span class="s2">&quot;TopologyDemo&quot;</span><span class="p">)</span>
+<span class="n">b0</span> <span class="o">=</span> <span class="n">vg</span><span class="o">.</span><span class="n">Bus</span><span class="p">(</span><span class="s2">&quot;Bus 0&quot;</span><span class="p">,</span> <span class="n">Vnom</span><span class="o">=</span><span class="mf">20.0</span><span class="p">)</span>
 <span class="n">b0</span><span class="o">.</span><span class="n">is_slack</span> <span class="o">=</span> <span class="kc">True</span>
-<span class="n">b1</span> <span class="o">=</span> <span class="n">vg</span><span class="o">.</span><span class="n">Bus</span><span class="p">(</span><span class="s2">"Bus 1"</span><span class="p">,</span> <span class="n">Vnom</span><span class="o">=</span><span class="mf">20.0</span><span class="p">)</span>
-<span class="n">b2</span> <span class="o">=</span> <span class="n">vg</span><span class="o">.</span><span class="n">Bus</span><span class="p">(</span><span class="s2">"Bus 2"</span><span class="p">,</span> <span class="n">Vnom</span><span class="o">=</span><span class="mf">20.0</span><span class="p">)</span>
-<span class="n">b3</span> <span class="o">=</span> <span class="n">vg</span><span class="o">.</span><span class="n">Bus</span><span class="p">(</span><span class="s2">"Bus 3"</span><span class="p">,</span> <span class="n">Vnom</span><span class="o">=</span><span class="mf">20.0</span><span class="p">)</span>
+<span class="n">b1</span> <span class="o">=</span> <span class="n">vg</span><span class="o">.</span><span class="n">Bus</span><span class="p">(</span><span class="s2">&quot;Bus 1&quot;</span><span class="p">,</span> <span class="n">Vnom</span><span class="o">=</span><span class="mf">20.0</span><span class="p">)</span>
+<span class="n">b2</span> <span class="o">=</span> <span class="n">vg</span><span class="o">.</span><span class="n">Bus</span><span class="p">(</span><span class="s2">&quot;Bus 2&quot;</span><span class="p">,</span> <span class="n">Vnom</span><span class="o">=</span><span class="mf">20.0</span><span class="p">)</span>
+<span class="n">b3</span> <span class="o">=</span> <span class="n">vg</span><span class="o">.</span><span class="n">Bus</span><span class="p">(</span><span class="s2">&quot;Bus 3&quot;</span><span class="p">,</span> <span class="n">Vnom</span><span class="o">=</span><span class="mf">20.0</span><span class="p">)</span>
 <span class="k">for</span> <span class="n">b</span> <span class="ow">in</span> <span class="p">(</span><span class="n">b0</span><span class="p">,</span> <span class="n">b1</span><span class="p">,</span> <span class="n">b2</span><span class="p">,</span> <span class="n">b3</span><span class="p">):</span>
     <span class="n">grid</span><span class="o">.</span><span class="n">add_bus</span><span class="p">(</span><span class="n">b</span><span class="p">)</span>
 
-<span class="n">grid</span><span class="o">.</span><span class="n">add_generator</span><span class="p">(</span><span class="n">b0</span><span class="p">,</span> <span class="n">vg</span><span class="o">.</span><span class="n">Generator</span><span class="p">(</span><span class="s2">"Slack"</span><span class="p">,</span> <span class="n">vset</span><span class="o">=</span><span class="mf">1.0</span><span class="p">))</span>
-<span class="n">grid</span><span class="o">.</span><span class="n">add_load</span><span class="p">(</span><span class="n">b2</span><span class="p">,</span> <span class="n">vg</span><span class="o">.</span><span class="n">Load</span><span class="p">(</span><span class="s2">"Load 2"</span><span class="p">,</span> <span class="n">P</span><span class="o">=</span><span class="mf">10.0</span><span class="p">,</span> <span class="n">Q</span><span class="o">=</span><span class="mf">3.0</span><span class="p">))</span>
-<span class="n">grid</span><span class="o">.</span><span class="n">add_load</span><span class="p">(</span><span class="n">b3</span><span class="p">,</span> <span class="n">vg</span><span class="o">.</span><span class="n">Load</span><span class="p">(</span><span class="s2">"Load 3"</span><span class="p">,</span> <span class="n">P</span><span class="o">=</span><span class="mf">15.0</span><span class="p">,</span> <span class="n">Q</span><span class="o">=</span><span class="mf">5.0</span><span class="p">))</span>
+<span class="n">grid</span><span class="o">.</span><span class="n">add_generator</span><span class="p">(</span><span class="n">b0</span><span class="p">,</span> <span class="n">vg</span><span class="o">.</span><span class="n">Generator</span><span class="p">(</span><span class="s2">&quot;Slack&quot;</span><span class="p">,</span> <span class="n">vset</span><span class="o">=</span><span class="mf">1.0</span><span class="p">))</span>
+<span class="n">grid</span><span class="o">.</span><span class="n">add_load</span><span class="p">(</span><span class="n">b2</span><span class="p">,</span> <span class="n">vg</span><span class="o">.</span><span class="n">Load</span><span class="p">(</span><span class="s2">&quot;Load 2&quot;</span><span class="p">,</span> <span class="n">P</span><span class="o">=</span><span class="mf">10.0</span><span class="p">,</span> <span class="n">Q</span><span class="o">=</span><span class="mf">3.0</span><span class="p">))</span>
+<span class="n">grid</span><span class="o">.</span><span class="n">add_load</span><span class="p">(</span><span class="n">b3</span><span class="p">,</span> <span class="n">vg</span><span class="o">.</span><span class="n">Load</span><span class="p">(</span><span class="s2">&quot;Load 3&quot;</span><span class="p">,</span> <span class="n">P</span><span class="o">=</span><span class="mf">15.0</span><span class="p">,</span> <span class="n">Q</span><span class="o">=</span><span class="mf">5.0</span><span class="p">))</span>
 
 <span class="c1"># Reducible zero-impedance branch between Bus 0 and Bus 1</span>
-<span class="n">sw</span> <span class="o">=</span> <span class="n">vg</span><span class="o">.</span><span class="n">Switch</span><span class="p">(</span><span class="n">b0</span><span class="p">,</span> <span class="n">b1</span><span class="p">,</span> <span class="n">name</span><span class="o">=</span><span class="s2">"Closed Switch 0-1"</span><span class="p">,</span> <span class="n">active</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<span class="n">sw</span> <span class="o">=</span> <span class="n">vg</span><span class="o">.</span><span class="n">Switch</span><span class="p">(</span><span class="n">b0</span><span class="p">,</span> <span class="n">b1</span><span class="p">,</span> <span class="n">name</span><span class="o">=</span><span class="s2">&quot;Closed Switch 0-1&quot;</span><span class="p">,</span> <span class="n">active</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
 <span class="n">sw</span><span class="o">.</span><span class="n">reducible</span> <span class="o">=</span> <span class="kc">True</span>
 <span class="n">grid</span><span class="o">.</span><span class="n">add_switch</span><span class="p">(</span><span class="n">sw</span><span class="p">)</span>
 
 <span class="c1"># Non-reducible active lines</span>
-<span class="n">grid</span><span class="o">.</span><span class="n">add_line</span><span class="p">(</span><span class="n">vg</span><span class="o">.</span><span class="n">Line</span><span class="p">(</span><span class="n">b0</span><span class="p">,</span> <span class="n">b2</span><span class="p">,</span> <span class="n">name</span><span class="o">=</span><span class="s2">"Line 0-2"</span><span class="p">,</span> <span class="n">r</span><span class="o">=</span><span class="mf">0.01</span><span class="p">,</span> <span class="n">x</span><span class="o">=</span><span class="mf">0.05</span><span class="p">))</span>
-<span class="n">grid</span><span class="o">.</span><span class="n">add_line</span><span class="p">(</span><span class="n">vg</span><span class="o">.</span><span class="n">Line</span><span class="p">(</span><span class="n">b1</span><span class="p">,</span> <span class="n">b3</span><span class="p">,</span> <span class="n">name</span><span class="o">=</span><span class="s2">"Line 1-3"</span><span class="p">,</span> <span class="n">r</span><span class="o">=</span><span class="mf">0.01</span><span class="p">,</span> <span class="n">x</span><span class="o">=</span><span class="mf">0.01</span><span class="p">))</span>
+<span class="n">grid</span><span class="o">.</span><span class="n">add_line</span><span class="p">(</span><span class="n">vg</span><span class="o">.</span><span class="n">Line</span><span class="p">(</span><span class="n">b0</span><span class="p">,</span> <span class="n">b2</span><span class="p">,</span> <span class="n">name</span><span class="o">=</span><span class="s2">&quot;Line 0-2&quot;</span><span class="p">,</span> <span class="n">r</span><span class="o">=</span><span class="mf">0.01</span><span class="p">,</span> <span class="n">x</span><span class="o">=</span><span class="mf">0.05</span><span class="p">))</span>
+<span class="n">grid</span><span class="o">.</span><span class="n">add_line</span><span class="p">(</span><span class="n">vg</span><span class="o">.</span><span class="n">Line</span><span class="p">(</span><span class="n">b1</span><span class="p">,</span> <span class="n">b3</span><span class="p">,</span> <span class="n">name</span><span class="o">=</span><span class="s2">&quot;Line 1-3&quot;</span><span class="p">,</span> <span class="n">r</span><span class="o">=</span><span class="mf">0.01</span><span class="p">,</span> <span class="n">x</span><span class="o">=</span><span class="mf">0.01</span><span class="p">))</span>
 
 <span class="c1"># 2. Compile NumericalCircuit snapshot (MultiCircuit remains untouched)</span>
 <span class="n">nc</span> <span class="o">=</span> <span class="n">vg</span><span class="o">.</span><span class="n">compile_numerical_circuit_at</span><span class="p">(</span><span class="n">circuit</span><span class="o">=</span><span class="n">grid</span><span class="p">,</span> <span class="n">t_idx</span><span class="o">=</span><span class="kc">None</span><span class="p">)</span>
 <span class="n">islands</span> <span class="o">=</span> <span class="n">nc</span><span class="o">.</span><span class="n">split_into_islands</span><span class="p">()</span>
-<span class="nb">print</span><span class="p">(</span><span class="s2">"Simulatable islands:"</span><span class="p">,</span> <span class="nb">len</span><span class="p">(</span><span class="n">islands</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Simulatable islands:&quot;</span><span class="p">,</span> <span class="nb">len</span><span class="p">(</span><span class="n">islands</span><span class="p">))</span>
 
 <span class="c1"># 3. Run power flow; results are automatically reassembled for all 4 buses</span>
 <span class="n">res</span> <span class="o">=</span> <span class="n">vg</span><span class="o">.</span><span class="n">power_flow</span><span class="p">(</span><span class="n">grid</span><span class="p">)</span>
-<span class="nb">print</span><span class="p">(</span><span class="s2">"Converged:"</span><span class="p">,</span> <span class="n">res</span><span class="o">.</span><span class="n">converged</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Converged:&quot;</span><span class="p">,</span> <span class="n">res</span><span class="o">.</span><span class="n">converged</span><span class="p">)</span>
 <span class="nb">print</span><span class="p">(</span><span class="n">res</span><span class="o">.</span><span class="n">get_bus_df</span><span class="p">())</span>
 </pre></div>
 </div>
@@ -911,7 +912,7 @@ active:<span class="w"> </span>array<span class="w"> </span>of<span class="w"> <
 <span class="w">        </span><span class="nv">island_idx</span><span class="w"> </span><span class="o">+=</span><span class="w"> </span><span class="m">1</span>
 
 <span class="w">        </span><span class="c1"># reset the current island</span>
-<span class="w">        </span><span class="c1"># no need to re-allocate "current_island" since it is going to be overwritten</span>
+<span class="w">        </span><span class="c1"># no need to re-allocate &quot;current_island&quot; since it is going to be overwritten</span>
 <span class="w">        </span><span class="nv">node_count</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="m">0</span>
 <span class="w">    </span>end-if
 end-for

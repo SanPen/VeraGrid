@@ -752,6 +752,8 @@ class SettingsWindow(QtWidgets.QWidget):
                 enum_values=[
                     RmsInitializationMethod.Explicit,
                     RmsInitializationMethod.PseudoTransient,
+                    RmsInitializationMethod.ConsistentNewton,
+                    RmsInitializationMethod.Auto,
                 ],
                 translate=self.tr,
             )

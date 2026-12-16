@@ -310,3 +310,49 @@ def test_catalogue_retains_dynamic_library_category_paths(
 
     dialog.close()
     application.processEvents()
+
+
+def test_transformer_catalogue_distinguishes_frequency(qt_app: QtWidgets.QApplication) -> None:
+    """Show frequency and allow a 50 Hz type alongside its 60 Hz counterpart.
+
+    :param qt_app: Shared Qt application.
+    :return: None.
+    """
+    circuit: MultiCircuit = MultiCircuit()
+    dialog: CatalogueElementsSelectionDialogue = CatalogueElementsSelectionDialogue(None, circuit)
+    actions: list[CatalogueAction] = dialog.build_catalogue_categories()['Transformer types']
+    action: CatalogueAction = actions[0]
+    transformer: vg.TransformerType = copy.deepcopy(action.args[0])
+    transformer.frequency = 60.0
+    circuit.add_transformer_type(transformer)
+    assert action.description_text == '50 Hz'
+    assert f'Transformer types|{action.unique_key}' not in dialog.get_existing_keys()
+    transformer.frequency = 50.0
+    assert f'Transformer types|{action.unique_key}' in dialog.get_existing_keys()
+    dialog.close()
+    qt_app.processEvents()
+
+
+def test_overhead_catalogue_action_roundtrip(qt_app: QtWidgets.QApplication, tmp_path: Path) -> None:
+    """Add the tower with its conductors and preserve their links through save and load.
+
+    :param qt_app: Shared Qt application.
+    :param tmp_path: Temporary project directory.
+    :return: None.
+    """
+    circuit: MultiCircuit = MultiCircuit()
+    dialog: CatalogueElementsSelectionDialogue = CatalogueElementsSelectionDialogue(None, circuit)
+    actions: list[CatalogueAction] = dialog.build_catalogue_categories()['Overhead line types']
+    actions[0].execute(circuit)
+    assert len(circuit.overhead_line_types) == 1
+    assert len(circuit.wire_types) == 2
+    assert f'Overhead line types|{actions[0].unique_key}' in dialog.get_existing_keys()
+    filename: str = str(tmp_path / 'tower.veragrid')
+    vg.save_file(grid=circuit, filename=filename)
+    loaded: MultiCircuit = vg.open_file(filename)
+    assert len(loaded.overhead_line_types) == 1
+    assert len(loaded.wire_types) == 2
+    assert all(relationship.wire in loaded.wire_types
+               for relationship in loaded.overhead_line_types[0].wires_in_tower.data)
+    dialog.close()
+    qt_app.processEvents()

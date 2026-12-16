@@ -3,7 +3,7 @@
 # file, You can obtain one at https://mozilla.org/MPL/2.0/.
 # SPDX-License-Identifier: MPL-2.0
 
-import os
+import sys
 from pathlib import Path
 from sphinx.cmd.build import build_main
 
@@ -17,11 +17,10 @@ builder = 'html'
 status = build_main(
     [
         '-b', builder,  # Specify the builder
-        '-E',  # Rebuild the Sphinx environment after API stub regeneration.
         '-d', str(build_dir / builder / 'doctrees'),  # Directory for doctrees (you can change this)
+        *sys.argv[1:],  # Sphinx options, including -E for a full rebuild.
         confdir,
         str(build_dir / builder),  # Output directory for generated documentation
-        confdir,
     ]
 )
 
@@ -30,3 +29,4 @@ if status != 0:
     print(f"Documentation build failed with status code {status}")
 else:
     print("Documentation build successful")
+sys.exit(status)

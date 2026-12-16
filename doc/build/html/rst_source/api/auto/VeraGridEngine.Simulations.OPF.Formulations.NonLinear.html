@@ -1,0 +1,1302 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../../../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VeraGridEngine.Simulations.OPF.Formulations.NonLinear package &mdash; VeraGrid 7.0.3 documentation</title>
+      <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/graphviz.css?v=4ae1632d" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/style.css?v=551622eb" />
+
+  
+      <script src="../../../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../../../_static/documentation_options.js?v=d81d3405"></script>
+      <script src="../../../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../../../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../../../genindex.html" />
+    <link rel="search" title="Search" href="../../../search.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../../../index.html" class="icon icon-home">
+            VeraGrid
+              <img src="../../../_static/veragrid-logo.svg" class="logo" alt="Logo"/>
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../../../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/installation.html">💽 Installation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/user_interface.html">📊 User interface</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/veragrid_scripting_guide.html">📑 VeraGrid scripting guide</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/grid_analysis.html">🔎 Grid analysis</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/structure.html">🌁 Structure of VeraGrid</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/modelling.html">📐 Grid Modelling</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/device_relationships.html">🌟 Device Relationship Graph</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/model_debugging.html">🪲 Model debugging</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/file_operations.html">💾 File loading and saving</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/topology.html">🌵 Topology</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/clustering.html">🎳 Clustering</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/grid_reduction.html">👾 Grid Reduction</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/procedural_grid.html">🕸️ Procedural Grid Expansion</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/power_flow.html">🔥 Power flow</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/harmonics.html">🌊 Three-phase harmonics</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/linear_analysis.html">📏 Linear analysis</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/optimal_power_flow.html">🏁 Optimal power flow</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/sddp.html">💧🔋 Stochastic Dual Dynamic Programming (SDDP)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/short_circuit.html">⚡ Short-Circuit</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/protection_coordination.html">🛡️ Protection Coordination</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/protection_sequence.html">⚡ Protection Operation Sequences</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/stochastic_power_flow.html">🎲 Stochastic power flow</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/continuation_power_flow.html">➿ Continuation power flow</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/sigma_analysis.html">🌘 Sigma analysis</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/solar_wizard.html">☀️ Solar power wizard</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/contingency_analysis.html">💥 Contingency analysis</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/investment_optimization.html">🏦 Investment optimization</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/cascading.html">🎢 Cascading</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/net_transfer_capacity.html">🚢 Net transfer capacity optimization</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/nodal_hosting_capacity.html">🏭 Nodal hosting capacity</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/reliability.html">🚧 Reliability</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/state_estimation.html">🌀 State estimation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/dynamic_simulations.html">🧲 Dynamic simulations</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/fmu.html">🔌 Functional Mock-up Units (FMUs)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/development.html">💻 Development</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/plugins.html">🧩 Plugins</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/license.html">📜 License</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/data_models.html">Data Models</a></li>
+<li class="toctree-l1"><a class="reference internal" href="modules.html">VeraGridEngine</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../../index.html">VeraGrid</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../../../index.html" class="icon icon-home" aria-label="Home"></a></li>
+      <li class="breadcrumb-item active">VeraGridEngine.Simulations.OPF.Formulations.NonLinear package</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="../../../_sources/rst_source/api/auto/VeraGridEngine.Simulations.OPF.Formulations.NonLinear.rst.txt" rel="nofollow"> View page source</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="veragridengine-simulations-opf-formulations-nonlinear-package">
+<h1>VeraGridEngine.Simulations.OPF.Formulations.NonLinear package<a class="headerlink" href="#veragridengine-simulations-opf-formulations-nonlinear-package" title="Link to this heading"></a></h1>
+<section id="submodules">
+<h2>Submodules<a class="headerlink" href="#submodules" title="Link to this heading"></a></h2>
+</section>
+<section id="module-VeraGridEngine.Simulations.OPF.Formulations.NonLinear.ac_opf_problem">
+<span id="veragridengine-simulations-opf-formulations-nonlinear-ac-opf-problem-module"></span><h2>VeraGridEngine.Simulations.OPF.Formulations.NonLinear.ac_opf_problem module<a class="headerlink" href="#module-VeraGridEngine.Simulations.OPF.Formulations.NonLinear.ac_opf_problem" title="Link to this heading"></a></h2>
+<dl class="py class">
+<dt class="sig sig-object py" id="VeraGridEngine.Simulations.OPF.Formulations.NonLinear.ac_opf_problem.NonLinearOptimalPfProblem">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">VeraGridEngine.Simulations.OPF.Formulations.NonLinear.ac_opf_problem.</span></span><span class="sig-name descname"><span class="pre">NonLinearOptimalPfProblem</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">nc</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="VeraGridEngine.DataStructures.html#VeraGridEngine.DataStructures.numerical_circuit.NumericalCircuit" title="VeraGridEngine.DataStructures.numerical_circuit.NumericalCircuit"><span class="pre">NumericalCircuit</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">options</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="VeraGridEngine.Simulations.OPF.html#VeraGridEngine.Simulations.OPF.opf_options.OptimalPowerFlowOptions" title="VeraGridEngine.Simulations.OPF.opf_options.OptimalPowerFlowOptions"><span class="pre">OptimalPowerFlowOptions</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">logger</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="VeraGridEngine.html#VeraGridEngine.basic_structures.Logger" title="VeraGridEngine.basic_structures.Logger"><span class="pre">Logger</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">pf_init</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">bool</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">True</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">Sbus_pf</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">NDArray</span><span class="p"><span class="pre">[</span></span><span class="pre">complex128</span><span class="p"><span class="pre">]</span></span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">voltage_pf</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">NDArray</span><span class="p"><span class="pre">[</span></span><span class="pre">complex128</span><span class="p"><span class="pre">]</span></span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">optimize_nodal_capacity</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">bool</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">nodal_capacity_sign</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">1.0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">capacity_nodes_idx</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">NDArray</span><span class="p"><span class="pre">[</span></span><span class="pre">int64</span><span class="p"><span class="pre">]</span></span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../../_modules/VeraGridEngine/Simulations/OPF/Formulations/NonLinear/ac_opf_problem.html#NonLinearOptimalPfProblem"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#VeraGridEngine.Simulations.OPF.Formulations.NonLinear.ac_opf_problem.NonLinearOptimalPfProblem" title="Link to this definition"></a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">object</span></code></p>
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.Simulations.OPF.Formulations.NonLinear.ac_opf_problem.NonLinearOptimalPfProblem.Cdispgen">
+<span class="sig-name descname"><span class="pre">Cdispgen</span></span><a class="headerlink" href="#VeraGridEngine.Simulations.OPF.Formulations.NonLinear.ac_opf_problem.NonLinearOptimalPfProblem.Cdispgen" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.Simulations.OPF.Formulations.NonLinear.ac_opf_problem.NonLinearOptimalPfProblem.Cdispgen_sh">
+<span class="sig-name descname"><span class="pre">Cdispgen_sh</span></span><a class="headerlink" href="#VeraGridEngine.Simulations.OPF.Formulations.NonLinear.ac_opf_problem.NonLinearOptimalPfProblem.Cdispgen_sh" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.Simulations.OPF.Formulations.NonLinear.ac_opf_problem.NonLinearOptimalPfProblem.Cdispgen_sh_t">
+<span class="sig-name descname"><span class="pre">Cdispgen_sh_t</span></span><a class="headerlink" href="#VeraGridEngine.Simulations.OPF.Formulations.NonLinear.ac_opf_problem.NonLinearOptimalPfProblem.Cdispgen_sh_t" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.Simulations.OPF.Formulations.NonLinear.ac_opf_problem.NonLinearOptimalPfProblem.Cdispgen_t">
+<span class="sig-name descname"><span class="pre">Cdispgen_t</span></span><a class="headerlink" href="#VeraGridEngine.Simulations.OPF.Formulations.NonLinear.ac_opf_problem.NonLinearOptimalPfProblem.Cdispgen_t" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.Simulations.OPF.Formulations.NonLinear.ac_opf_problem.NonLinearOptimalPfProblem.Cfmon">
+<span class="sig-name descname"><span class="pre">Cfmon</span></span><a class="headerlink" href="#VeraGridEngine.Simulations.OPF.Formulations.NonLinear.ac_opf_problem.NonLinearOptimalPfProblem.Cfmon" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.Simulations.OPF.Formulations.NonLinear.ac_opf_problem.NonLinearOptimalPfProblem.Cfmon_t">
+<span class="sig-name descname"><span class="pre">Cfmon_t</span></span><a class="headerlink" href="#VeraGridEngine.Simulations.OPF.Formulations.NonLinear.ac_opf_problem.NonLinearOptimalPfProblem.Cfmon_t" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.Simulations.OPF.Formulations.NonLinear.ac_opf_problem.NonLinearOptimalPfProblem.Ctmon">
+<span class="sig-name descname"><span class="pre">Ctmon</span></span><a class="headerlink" href="#VeraGridEngine.Simulations.OPF.Formulations.NonLinear.ac_opf_problem.NonLinearOptimalPfProblem.Ctmon" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.Simulations.OPF.Formulations.NonLinear.ac_opf_problem.NonLinearOptimalPfProblem.Ctmon_t">
+<span class="sig-name descname"><span class="pre">Ctmon_t</span></span><a class="headerlink" href="#VeraGridEngine.Simulations.OPF.Formulations.NonLinear.ac_opf_problem.NonLinearOptimalPfProblem.Ctmon_t" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.Simulations.OPF.Formulations.NonLinear.ac_opf_problem.NonLinearOptimalPfProblem.F_vsc">
+<span class="sig-name descname"><span class="pre">F_vsc</span></span><a class="headerlink" href="#VeraGridEngine.Simulations.OPF.Formulations.NonLinear.ac_opf_problem.NonLinearOptimalPfProblem.F_vsc" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.Simulations.OPF.Formulations.NonLinear.ac_opf_problem.NonLinearOptimalPfProblem.Inom">
+<span class="sig-name descname"><span class="pre">Inom</span></span><a class="headerlink" href="#VeraGridEngine.Simulations.OPF.Formulations.NonLinear.ac_opf_problem.NonLinearOptimalPfProblem.Inom" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.Simulations.OPF.Formulations.NonLinear.ac_opf_problem.NonLinearOptimalPfProblem.It_vsc">
+<span class="sig-name descname"><span class="pre">It_vsc</span></span><a class="headerlink" href="#VeraGridEngine.Simulations.OPF.Formulations.NonLinear.ac_opf_problem.NonLinearOptimalPfProblem.It_vsc" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.Simulations.OPF.Formulations.NonLinear.ac_opf_problem.NonLinearOptimalPfProblem.NV">
+<span class="sig-name descname"><span class="pre">NV</span></span><a class="headerlink" href="#VeraGridEngine.Simulations.OPF.Formulations.NonLinear.ac_opf_problem.NonLinearOptimalPfProblem.NV" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.Simulations.OPF.Formulations.NonLinear.ac_opf_problem.NonLinearOptimalPfProblem.P_hvdc_max">
+<span class="sig-name descname"><span class="pre">P_hvdc_max</span></span><a class="headerlink" href="#VeraGridEngine.Simulations.OPF.Formulations.NonLinear.ac_opf_problem.NonLinearOptimalPfProblem.P_hvdc_max" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.Simulations.OPF.Formulations.NonLinear.ac_opf_problem.NonLinearOptimalPfProblem.Pf_nondisp">
+<span class="sig-name descname"><span class="pre">Pf_nondisp</span></span><a class="headerlink" href="#VeraGridEngine.Simulations.OPF.Formulations.NonLinear.ac_opf_problem.NonLinearOptimalPfProblem.Pf_nondisp" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.Simulations.OPF.Formulations.NonLinear.ac_opf_problem.NonLinearOptimalPfProblem.Pf_vsc">
+<span class="sig-name descname"><span class="pre">Pf_vsc</span></span><a class="headerlink" href="#VeraGridEngine.Simulations.OPF.Formulations.NonLinear.ac_opf_problem.NonLinearOptimalPfProblem.Pf_vsc" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.Simulations.OPF.Formulations.NonLinear.ac_opf_problem.NonLinearOptimalPfProblem.Pfdc">
+<span class="sig-name descname"><span class="pre">Pfdc</span></span><a class="headerlink" href="#VeraGridEngine.Simulations.OPF.Formulations.NonLinear.ac_opf_problem.NonLinearOptimalPfProblem.Pfdc" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.Simulations.OPF.Formulations.NonLinear.ac_opf_problem.NonLinearOptimalPfProblem.Pg">
+<span class="sig-name descname"><span class="pre">Pg</span></span><a class="headerlink" href="#VeraGridEngine.Simulations.OPF.Formulations.NonLinear.ac_opf_problem.NonLinearOptimalPfProblem.Pg" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.Simulations.OPF.Formulations.NonLinear.ac_opf_problem.NonLinearOptimalPfProblem.Pg_case0">
+<span class="sig-name descname"><span class="pre">Pg_case0</span></span><a class="headerlink" href="#VeraGridEngine.Simulations.OPF.Formulations.NonLinear.ac_opf_problem.NonLinearOptimalPfProblem.Pg_case0" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.Simulations.OPF.Formulations.NonLinear.ac_opf_problem.NonLinearOptimalPfProblem.Pg_max">
+<span class="sig-name descname"><span class="pre">Pg_max</span></span><a class="headerlink" href="#VeraGridEngine.Simulations.OPF.Formulations.NonLinear.ac_opf_problem.NonLinearOptimalPfProblem.Pg_max" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.Simulations.OPF.Formulations.NonLinear.ac_opf_problem.NonLinearOptimalPfProblem.Pg_min">
+<span class="sig-name descname"><span class="pre">Pg_min</span></span><a class="headerlink" href="#VeraGridEngine.Simulations.OPF.Formulations.NonLinear.ac_opf_problem.NonLinearOptimalPfProblem.Pg_min" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.Simulations.OPF.Formulations.NonLinear.ac_opf_problem.NonLinearOptimalPfProblem.Pt_vsc">
+<span class="sig-name descname"><span class="pre">Pt_vsc</span></span><a class="headerlink" href="#VeraGridEngine.Simulations.OPF.Formulations.NonLinear.ac_opf_problem.NonLinearOptimalPfProblem.Pt_vsc" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.Simulations.OPF.Formulations.NonLinear.ac_opf_problem.NonLinearOptimalPfProblem.Qg">
+<span class="sig-name descname"><span class="pre">Qg</span></span><a class="headerlink" href="#VeraGridEngine.Simulations.OPF.Formulations.NonLinear.ac_opf_problem.NonLinearOptimalPfProblem.Qg" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.Simulations.OPF.Formulations.NonLinear.ac_opf_problem.NonLinearOptimalPfProblem.Qg_case0">
+<span class="sig-name descname"><span class="pre">Qg_case0</span></span><a class="headerlink" href="#VeraGridEngine.Simulations.OPF.Formulations.NonLinear.ac_opf_problem.NonLinearOptimalPfProblem.Qg_case0" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.Simulations.OPF.Formulations.NonLinear.ac_opf_problem.NonLinearOptimalPfProblem.Qg_max">
+<span class="sig-name descname"><span class="pre">Qg_max</span></span><a class="headerlink" href="#VeraGridEngine.Simulations.OPF.Formulations.NonLinear.ac_opf_problem.NonLinearOptimalPfProblem.Qg_max" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.Simulations.OPF.Formulations.NonLinear.ac_opf_problem.NonLinearOptimalPfProblem.Qg_min">
+<span class="sig-name descname"><span class="pre">Qg_min</span></span><a class="headerlink" href="#VeraGridEngine.Simulations.OPF.Formulations.NonLinear.ac_opf_problem.NonLinearOptimalPfProblem.Qg_min" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.Simulations.OPF.Formulations.NonLinear.ac_opf_problem.NonLinearOptimalPfProblem.Qsh_max">
+<span class="sig-name descname"><span class="pre">Qsh_max</span></span><a class="headerlink" href="#VeraGridEngine.Simulations.OPF.Formulations.NonLinear.ac_opf_problem.NonLinearOptimalPfProblem.Qsh_max" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.Simulations.OPF.Formulations.NonLinear.ac_opf_problem.NonLinearOptimalPfProblem.Qsh_min">
+<span class="sig-name descname"><span class="pre">Qsh_min</span></span><a class="headerlink" href="#VeraGridEngine.Simulations.OPF.Formulations.NonLinear.ac_opf_problem.NonLinearOptimalPfProblem.Qsh_min" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.Simulations.OPF.Formulations.NonLinear.ac_opf_problem.NonLinearOptimalPfProblem.Qt_vsc">
+<span class="sig-name descname"><span class="pre">Qt_vsc</span></span><a class="headerlink" href="#VeraGridEngine.Simulations.OPF.Formulations.NonLinear.ac_opf_problem.NonLinearOptimalPfProblem.Qt_vsc" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.Simulations.OPF.Formulations.NonLinear.ac_opf_problem.NonLinearOptimalPfProblem.R">
+<span class="sig-name descname"><span class="pre">R</span></span><a class="headerlink" href="#VeraGridEngine.Simulations.OPF.Formulations.NonLinear.ac_opf_problem.NonLinearOptimalPfProblem.R" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.Simulations.OPF.Formulations.NonLinear.ac_opf_problem.NonLinearOptimalPfProblem.Sbase">
+<span class="sig-name descname"><span class="pre">Sbase</span></span><a class="headerlink" href="#VeraGridEngine.Simulations.OPF.Formulations.NonLinear.ac_opf_problem.NonLinearOptimalPfProblem.Sbase" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.Simulations.OPF.Formulations.NonLinear.ac_opf_problem.NonLinearOptimalPfProblem.Scalc">
+<span class="sig-name descname"><span class="pre">Scalc</span></span><a class="headerlink" href="#VeraGridEngine.Simulations.OPF.Formulations.NonLinear.ac_opf_problem.NonLinearOptimalPfProblem.Scalc" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.Simulations.OPF.Formulations.NonLinear.ac_opf_problem.NonLinearOptimalPfProblem.Sd">
+<span class="sig-name descname"><span class="pre">Sd</span></span><a class="headerlink" href="#VeraGridEngine.Simulations.OPF.Formulations.NonLinear.ac_opf_problem.NonLinearOptimalPfProblem.Sd" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.Simulations.OPF.Formulations.NonLinear.ac_opf_problem.NonLinearOptimalPfProblem.Sf">
+<span class="sig-name descname"><span class="pre">Sf</span></span><a class="headerlink" href="#VeraGridEngine.Simulations.OPF.Formulations.NonLinear.ac_opf_problem.NonLinearOptimalPfProblem.Sf" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.Simulations.OPF.Formulations.NonLinear.ac_opf_problem.NonLinearOptimalPfProblem.Sf2">
+<span class="sig-name descname"><span class="pre">Sf2</span></span><a class="headerlink" href="#VeraGridEngine.Simulations.OPF.Formulations.NonLinear.ac_opf_problem.NonLinearOptimalPfProblem.Sf2" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.Simulations.OPF.Formulations.NonLinear.ac_opf_problem.NonLinearOptimalPfProblem.Sg_undis">
+<span class="sig-name descname"><span class="pre">Sg_undis</span></span><a class="headerlink" href="#VeraGridEngine.Simulations.OPF.Formulations.NonLinear.ac_opf_problem.NonLinearOptimalPfProblem.Sg_undis" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.Simulations.OPF.Formulations.NonLinear.ac_opf_problem.NonLinearOptimalPfProblem.St">
+<span class="sig-name descname"><span class="pre">St</span></span><a class="headerlink" href="#VeraGridEngine.Simulations.OPF.Formulations.NonLinear.ac_opf_problem.NonLinearOptimalPfProblem.St" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.Simulations.OPF.Formulations.NonLinear.ac_opf_problem.NonLinearOptimalPfProblem.St2">
+<span class="sig-name descname"><span class="pre">St2</span></span><a class="headerlink" href="#VeraGridEngine.Simulations.OPF.Formulations.NonLinear.ac_opf_problem.NonLinearOptimalPfProblem.St2" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.Simulations.OPF.Formulations.NonLinear.ac_opf_problem.NonLinearOptimalPfProblem.T_vsc">
+<span class="sig-name descname"><span class="pre">T_vsc</span></span><a class="headerlink" href="#VeraGridEngine.Simulations.OPF.Formulations.NonLinear.ac_opf_problem.NonLinearOptimalPfProblem.T_vsc" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.Simulations.OPF.Formulations.NonLinear.ac_opf_problem.NonLinearOptimalPfProblem.V">
+<span class="sig-name descname"><span class="pre">V</span></span><a class="headerlink" href="#VeraGridEngine.Simulations.OPF.Formulations.NonLinear.ac_opf_problem.NonLinearOptimalPfProblem.V" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.Simulations.OPF.Formulations.NonLinear.ac_opf_problem.NonLinearOptimalPfProblem.Va">
+<span class="sig-name descname"><span class="pre">Va</span></span><a class="headerlink" href="#VeraGridEngine.Simulations.OPF.Formulations.NonLinear.ac_opf_problem.NonLinearOptimalPfProblem.Va" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.Simulations.OPF.Formulations.NonLinear.ac_opf_problem.NonLinearOptimalPfProblem.Va_max">
+<span class="sig-name descname"><span class="pre">Va_max</span></span><a class="headerlink" href="#VeraGridEngine.Simulations.OPF.Formulations.NonLinear.ac_opf_problem.NonLinearOptimalPfProblem.Va_max" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.Simulations.OPF.Formulations.NonLinear.ac_opf_problem.NonLinearOptimalPfProblem.Va_min">
+<span class="sig-name descname"><span class="pre">Va_min</span></span><a class="headerlink" href="#VeraGridEngine.Simulations.OPF.Formulations.NonLinear.ac_opf_problem.NonLinearOptimalPfProblem.Va_min" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.Simulations.OPF.Formulations.NonLinear.ac_opf_problem.NonLinearOptimalPfProblem.Vm">
+<span class="sig-name descname"><span class="pre">Vm</span></span><a class="headerlink" href="#VeraGridEngine.Simulations.OPF.Formulations.NonLinear.ac_opf_problem.NonLinearOptimalPfProblem.Vm" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.Simulations.OPF.Formulations.NonLinear.ac_opf_problem.NonLinearOptimalPfProblem.Vm_max">
+<span class="sig-name descname"><span class="pre">Vm_max</span></span><a class="headerlink" href="#VeraGridEngine.Simulations.OPF.Formulations.NonLinear.ac_opf_problem.NonLinearOptimalPfProblem.Vm_max" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.Simulations.OPF.Formulations.NonLinear.ac_opf_problem.NonLinearOptimalPfProblem.Vm_min">
+<span class="sig-name descname"><span class="pre">Vm_min</span></span><a class="headerlink" href="#VeraGridEngine.Simulations.OPF.Formulations.NonLinear.ac_opf_problem.NonLinearOptimalPfProblem.Vm_min" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.Simulations.OPF.Formulations.NonLinear.ac_opf_problem.NonLinearOptimalPfProblem.X">
+<span class="sig-name descname"><span class="pre">X</span></span><a class="headerlink" href="#VeraGridEngine.Simulations.OPF.Formulations.NonLinear.ac_opf_problem.NonLinearOptimalPfProblem.X" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.Simulations.OPF.Formulations.NonLinear.ac_opf_problem.NonLinearOptimalPfProblem.Ybus_cols">
+<span class="sig-name descname"><span class="pre">Ybus_cols</span></span><a class="headerlink" href="#VeraGridEngine.Simulations.OPF.Formulations.NonLinear.ac_opf_problem.NonLinearOptimalPfProblem.Ybus_cols" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.Simulations.OPF.Formulations.NonLinear.ac_opf_problem.NonLinearOptimalPfProblem.Ybus_diag_pos">
+<span class="sig-name descname"><span class="pre">Ybus_diag_pos</span></span><a class="headerlink" href="#VeraGridEngine.Simulations.OPF.Formulations.NonLinear.ac_opf_problem.NonLinearOptimalPfProblem.Ybus_diag_pos" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.Simulations.OPF.Formulations.NonLinear.ac_opf_problem.NonLinearOptimalPfProblem.Ybus_indices">
+<span class="sig-name descname"><span class="pre">Ybus_indices</span></span><a class="headerlink" href="#VeraGridEngine.Simulations.OPF.Formulations.NonLinear.ac_opf_problem.NonLinearOptimalPfProblem.Ybus_indices" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.Simulations.OPF.Formulations.NonLinear.ac_opf_problem.NonLinearOptimalPfProblem.Ybus_indptr">
+<span class="sig-name descname"><span class="pre">Ybus_indptr</span></span><a class="headerlink" href="#VeraGridEngine.Simulations.OPF.Formulations.NonLinear.ac_opf_problem.NonLinearOptimalPfProblem.Ybus_indptr" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.Simulations.OPF.Formulations.NonLinear.ac_opf_problem.NonLinearOptimalPfProblem.ac_bus_idx">
+<span class="sig-name descname"><span class="pre">ac_bus_idx</span></span><a class="headerlink" href="#VeraGridEngine.Simulations.OPF.Formulations.NonLinear.ac_opf_problem.NonLinearOptimalPfProblem.ac_bus_idx" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.Simulations.OPF.Formulations.NonLinear.ac_opf_problem.NonLinearOptimalPfProblem.admittances">
+<span class="sig-name descname"><span class="pre">admittances</span></span><a class="headerlink" href="#VeraGridEngine.Simulations.OPF.Formulations.NonLinear.ac_opf_problem.NonLinearOptimalPfProblem.admittances" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.Simulations.OPF.Formulations.NonLinear.ac_opf_problem.NonLinearOptimalPfProblem.allSf">
+<span class="sig-name descname"><span class="pre">allSf</span></span><a class="headerlink" href="#VeraGridEngine.Simulations.OPF.Formulations.NonLinear.ac_opf_problem.NonLinearOptimalPfProblem.allSf" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.Simulations.OPF.Formulations.NonLinear.ac_opf_problem.NonLinearOptimalPfProblem.allSt">
+<span class="sig-name descname"><span class="pre">allSt</span></span><a class="headerlink" href="#VeraGridEngine.Simulations.OPF.Formulations.NonLinear.ac_opf_problem.NonLinearOptimalPfProblem.allSt" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.Simulations.OPF.Formulations.NonLinear.ac_opf_problem.NonLinearOptimalPfProblem.all_tap_m">
+<span class="sig-name descname"><span class="pre">all_tap_m</span></span><a class="headerlink" href="#VeraGridEngine.Simulations.OPF.Formulations.NonLinear.ac_opf_problem.NonLinearOptimalPfProblem.all_tap_m" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.Simulations.OPF.Formulations.NonLinear.ac_opf_problem.NonLinearOptimalPfProblem.all_tap_tau">
+<span class="sig-name descname"><span class="pre">all_tap_tau</span></span><a class="headerlink" href="#VeraGridEngine.Simulations.OPF.Formulations.NonLinear.ac_opf_problem.NonLinearOptimalPfProblem.all_tap_tau" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.Simulations.OPF.Formulations.NonLinear.ac_opf_problem.NonLinearOptimalPfProblem.alpha_lcc">
+<span class="sig-name descname"><span class="pre">alpha_lcc</span></span><a class="headerlink" href="#VeraGridEngine.Simulations.OPF.Formulations.NonLinear.ac_opf_problem.NonLinearOptimalPfProblem.alpha_lcc" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="VeraGridEngine.Simulations.OPF.Formulations.NonLinear.ac_opf_problem.NonLinearOptimalPfProblem.analyze_branch_controls">
+<span class="sig-name descname"><span class="pre">analyze_branch_controls</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">None</span></span></span><a class="reference internal" href="../../../_modules/VeraGridEngine/Simulations/OPF/Formulations/NonLinear/ac_opf_problem.html#NonLinearOptimalPfProblem.analyze_branch_controls"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#VeraGridEngine.Simulations.OPF.Formulations.NonLinear.ac_opf_problem.NonLinearOptimalPfProblem.analyze_branch_controls" title="Link to this definition"></a></dt>
+<dd><p>Analyze the control branches and compute the indices
+:return: None</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.Simulations.OPF.Formulations.NonLinear.ac_opf_problem.NonLinearOptimalPfProblem.br_idx">
+<span class="sig-name descname"><span class="pre">br_idx</span></span><a class="headerlink" href="#VeraGridEngine.Simulations.OPF.Formulations.NonLinear.ac_opf_problem.NonLinearOptimalPfProblem.br_idx" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.Simulations.OPF.Formulations.NonLinear.ac_opf_problem.NonLinearOptimalPfProblem.br_mon_idx">
+<span class="sig-name descname"><span class="pre">br_mon_idx</span></span><a class="headerlink" href="#VeraGridEngine.Simulations.OPF.Formulations.NonLinear.ac_opf_problem.NonLinearOptimalPfProblem.br_mon_idx" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.Simulations.OPF.Formulations.NonLinear.ac_opf_problem.NonLinearOptimalPfProblem.c0">
+<span class="sig-name descname"><span class="pre">c0</span></span><a class="headerlink" href="#VeraGridEngine.Simulations.OPF.Formulations.NonLinear.ac_opf_problem.NonLinearOptimalPfProblem.c0" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.Simulations.OPF.Formulations.NonLinear.ac_opf_problem.NonLinearOptimalPfProblem.c0n">
+<span class="sig-name descname"><span class="pre">c0n</span></span><a class="headerlink" href="#VeraGridEngine.Simulations.OPF.Formulations.NonLinear.ac_opf_problem.NonLinearOptimalPfProblem.c0n" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.Simulations.OPF.Formulations.NonLinear.ac_opf_problem.NonLinearOptimalPfProblem.c1">
+<span class="sig-name descname"><span class="pre">c1</span></span><a class="headerlink" href="#VeraGridEngine.Simulations.OPF.Formulations.NonLinear.ac_opf_problem.NonLinearOptimalPfProblem.c1" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.Simulations.OPF.Formulations.NonLinear.ac_opf_problem.NonLinearOptimalPfProblem.c1n">
+<span class="sig-name descname"><span class="pre">c1n</span></span><a class="headerlink" href="#VeraGridEngine.Simulations.OPF.Formulations.NonLinear.ac_opf_problem.NonLinearOptimalPfProblem.c1n" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.Simulations.OPF.Formulations.NonLinear.ac_opf_problem.NonLinearOptimalPfProblem.c2">
+<span class="sig-name descname"><span class="pre">c2</span></span><a class="headerlink" href="#VeraGridEngine.Simulations.OPF.Formulations.NonLinear.ac_opf_problem.NonLinearOptimalPfProblem.c2" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.Simulations.OPF.Formulations.NonLinear.ac_opf_problem.NonLinearOptimalPfProblem.c2n">
+<span class="sig-name descname"><span class="pre">c2n</span></span><a class="headerlink" href="#VeraGridEngine.Simulations.OPF.Formulations.NonLinear.ac_opf_problem.NonLinearOptimalPfProblem.c2n" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.Simulations.OPF.Formulations.NonLinear.ac_opf_problem.NonLinearOptimalPfProblem.c_s">
+<span class="sig-name descname"><span class="pre">c_s</span></span><a class="headerlink" href="#VeraGridEngine.Simulations.OPF.Formulations.NonLinear.ac_opf_problem.NonLinearOptimalPfProblem.c_s" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.Simulations.OPF.Formulations.NonLinear.ac_opf_problem.NonLinearOptimalPfProblem.c_v">
+<span class="sig-name descname"><span class="pre">c_v</span></span><a class="headerlink" href="#VeraGridEngine.Simulations.OPF.Formulations.NonLinear.ac_opf_problem.NonLinearOptimalPfProblem.c_v" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.Simulations.OPF.Formulations.NonLinear.ac_opf_problem.NonLinearOptimalPfProblem.c_vsc">
+<span class="sig-name descname"><span class="pre">c_vsc</span></span><a class="headerlink" href="#VeraGridEngine.Simulations.OPF.Formulations.NonLinear.ac_opf_problem.NonLinearOptimalPfProblem.c_vsc" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.Simulations.OPF.Formulations.NonLinear.ac_opf_problem.NonLinearOptimalPfProblem.capacity_nodes_idx">
+<span class="sig-name descname"><span class="pre">capacity_nodes_idx</span></span><a class="headerlink" href="#VeraGridEngine.Simulations.OPF.Formulations.NonLinear.ac_opf_problem.NonLinearOptimalPfProblem.capacity_nodes_idx" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="VeraGridEngine.Simulations.OPF.Formulations.NonLinear.ac_opf_problem.NonLinearOptimalPfProblem.compute_branch_power_derivatives">
+<span class="sig-name descname"><span class="pre">compute_branch_power_derivatives</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">Tuple</span><span class="p"><span class="pre">[</span></span><a class="reference internal" href="VeraGridEngine.Utils.Sparse.html#VeraGridEngine.Utils.Sparse.csc_numba.Csc" title="VeraGridEngine.Utils.Sparse.csc_numba.Csc"><span class="pre">Csc</span></a><span class="p"><span class="pre">,</span></span><span class="w"> </span><a class="reference internal" href="VeraGridEngine.Utils.Sparse.html#VeraGridEngine.Utils.Sparse.csc_numba.Csc" title="VeraGridEngine.Utils.Sparse.csc_numba.Csc"><span class="pre">Csc</span></a><span class="p"><span class="pre">,</span></span><span class="w"> </span><a class="reference internal" href="VeraGridEngine.Utils.Sparse.html#VeraGridEngine.Utils.Sparse.csc_numba.Csc" title="VeraGridEngine.Utils.Sparse.csc_numba.Csc"><span class="pre">Csc</span></a><span class="p"><span class="pre">,</span></span><span class="w"> </span><a class="reference internal" href="VeraGridEngine.Utils.Sparse.html#VeraGridEngine.Utils.Sparse.csc_numba.Csc" title="VeraGridEngine.Utils.Sparse.csc_numba.Csc"><span class="pre">Csc</span></a><span class="p"><span class="pre">,</span></span><span class="w"> </span><a class="reference internal" href="VeraGridEngine.Utils.Sparse.html#VeraGridEngine.Utils.Sparse.csc_numba.Csc" title="VeraGridEngine.Utils.Sparse.csc_numba.Csc"><span class="pre">Csc</span></a><span class="p"><span class="pre">,</span></span><span class="w"> </span><a class="reference internal" href="VeraGridEngine.Utils.Sparse.html#VeraGridEngine.Utils.Sparse.csc_numba.Csc" title="VeraGridEngine.Utils.Sparse.csc_numba.Csc"><span class="pre">Csc</span></a><span class="p"><span class="pre">]</span></span></span></span><a class="reference internal" href="../../../_modules/VeraGridEngine/Simulations/OPF/Formulations/NonLinear/ac_opf_problem.html#NonLinearOptimalPfProblem.compute_branch_power_derivatives"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#VeraGridEngine.Simulations.OPF.Formulations.NonLinear.ac_opf_problem.NonLinearOptimalPfProblem.compute_branch_power_derivatives" title="Link to this definition"></a></dt>
+<dd><p>Compute first power derivatives with respect to the tap variables.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Tuple of <code class="docutils literal notranslate"><span class="pre">[dSbusdm,</span> <span class="pre">dSfdm,</span> <span class="pre">dStdm,</span> <span class="pre">dSbusdt,</span> <span class="pre">dSfdtau,</span> <span class="pre">dStdtau]</span></code> as <code class="docutils literal notranslate"><span class="pre">Csc</span></code> matrices.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="VeraGridEngine.Simulations.OPF.Formulations.NonLinear.ac_opf_problem.NonLinearOptimalPfProblem.compute_branch_power_second_derivatives">
+<span class="sig-name descname"><span class="pre">compute_branch_power_second_derivatives</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">lam</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">NDArray</span><span class="p"><span class="pre">[</span></span><span class="pre">float64</span><span class="p"><span class="pre">]</span></span></span></em>, <em class="sig-param"><span class="n"><span class="pre">mu</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">NDArray</span><span class="p"><span class="pre">[</span></span><span class="pre">float64</span><span class="p"><span class="pre">]</span></span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">Tuple</span><span class="p"><span class="pre">[</span></span><a class="reference internal" href="VeraGridEngine.Utils.Sparse.html#VeraGridEngine.Utils.Sparse.csc_numba.Csc" title="VeraGridEngine.Utils.Sparse.csc_numba.Csc"><span class="pre">Csc</span></a><span class="p"><span class="pre">,</span></span><span class="w"> </span><a class="reference internal" href="VeraGridEngine.Utils.Sparse.html#VeraGridEngine.Utils.Sparse.csc_numba.Csc" title="VeraGridEngine.Utils.Sparse.csc_numba.Csc"><span class="pre">Csc</span></a><span class="p"><span class="pre">,</span></span><span class="w"> </span><a class="reference internal" href="VeraGridEngine.Utils.Sparse.html#VeraGridEngine.Utils.Sparse.csc_numba.Csc" title="VeraGridEngine.Utils.Sparse.csc_numba.Csc"><span class="pre">Csc</span></a><span class="p"><span class="pre">,</span></span><span class="w"> </span><a class="reference internal" href="VeraGridEngine.Utils.Sparse.html#VeraGridEngine.Utils.Sparse.csc_numba.Csc" title="VeraGridEngine.Utils.Sparse.csc_numba.Csc"><span class="pre">Csc</span></a><span class="p"><span class="pre">,</span></span><span class="w"> </span><a class="reference internal" href="VeraGridEngine.Utils.Sparse.html#VeraGridEngine.Utils.Sparse.csc_numba.Csc" title="VeraGridEngine.Utils.Sparse.csc_numba.Csc"><span class="pre">Csc</span></a><span class="p"><span class="pre">,</span></span><span class="w"> </span><a class="reference internal" href="VeraGridEngine.Utils.Sparse.html#VeraGridEngine.Utils.Sparse.csc_numba.Csc" title="VeraGridEngine.Utils.Sparse.csc_numba.Csc"><span class="pre">Csc</span></a><span class="p"><span class="pre">,</span></span><span class="w"> </span><a class="reference internal" href="VeraGridEngine.Utils.Sparse.html#VeraGridEngine.Utils.Sparse.csc_numba.Csc" title="VeraGridEngine.Utils.Sparse.csc_numba.Csc"><span class="pre">Csc</span></a><span class="p"><span class="pre">,</span></span><span class="w"> </span><a class="reference internal" href="VeraGridEngine.Utils.Sparse.html#VeraGridEngine.Utils.Sparse.csc_numba.Csc" title="VeraGridEngine.Utils.Sparse.csc_numba.Csc"><span class="pre">Csc</span></a><span class="p"><span class="pre">,</span></span><span class="w"> </span><a class="reference internal" href="VeraGridEngine.Utils.Sparse.html#VeraGridEngine.Utils.Sparse.csc_numba.Csc" title="VeraGridEngine.Utils.Sparse.csc_numba.Csc"><span class="pre">Csc</span></a><span class="p"><span class="pre">,</span></span><span class="w"> </span><a class="reference internal" href="VeraGridEngine.Utils.Sparse.html#VeraGridEngine.Utils.Sparse.csc_numba.Csc" title="VeraGridEngine.Utils.Sparse.csc_numba.Csc"><span class="pre">Csc</span></a><span class="p"><span class="pre">,</span></span><span class="w"> </span><a class="reference internal" href="VeraGridEngine.Utils.Sparse.html#VeraGridEngine.Utils.Sparse.csc_numba.Csc" title="VeraGridEngine.Utils.Sparse.csc_numba.Csc"><span class="pre">Csc</span></a><span class="p"><span class="pre">,</span></span><span class="w"> </span><a class="reference internal" href="VeraGridEngine.Utils.Sparse.html#VeraGridEngine.Utils.Sparse.csc_numba.Csc" title="VeraGridEngine.Utils.Sparse.csc_numba.Csc"><span class="pre">Csc</span></a><span class="p"><span class="pre">,</span></span><span class="w"> </span><a class="reference internal" href="VeraGridEngine.Utils.Sparse.html#VeraGridEngine.Utils.Sparse.csc_numba.Csc" title="VeraGridEngine.Utils.Sparse.csc_numba.Csc"><span class="pre">Csc</span></a><span class="p"><span class="pre">,</span></span><span class="w"> </span><a class="reference internal" href="VeraGridEngine.Utils.Sparse.html#VeraGridEngine.Utils.Sparse.csc_numba.Csc" title="VeraGridEngine.Utils.Sparse.csc_numba.Csc"><span class="pre">Csc</span></a><span class="p"><span class="pre">,</span></span><span class="w"> </span><a class="reference internal" href="VeraGridEngine.Utils.Sparse.html#VeraGridEngine.Utils.Sparse.csc_numba.Csc" title="VeraGridEngine.Utils.Sparse.csc_numba.Csc"><span class="pre">Csc</span></a><span class="p"><span class="pre">,</span></span><span class="w"> </span><a class="reference internal" href="VeraGridEngine.Utils.Sparse.html#VeraGridEngine.Utils.Sparse.csc_numba.Csc" title="VeraGridEngine.Utils.Sparse.csc_numba.Csc"><span class="pre">Csc</span></a><span class="p"><span class="pre">,</span></span><span class="w"> </span><a class="reference internal" href="VeraGridEngine.Utils.Sparse.html#VeraGridEngine.Utils.Sparse.csc_numba.Csc" title="VeraGridEngine.Utils.Sparse.csc_numba.Csc"><span class="pre">Csc</span></a><span class="p"><span class="pre">,</span></span><span class="w"> </span><a class="reference internal" href="VeraGridEngine.Utils.Sparse.html#VeraGridEngine.Utils.Sparse.csc_numba.Csc" title="VeraGridEngine.Utils.Sparse.csc_numba.Csc"><span class="pre">Csc</span></a><span class="p"><span class="pre">,</span></span><span class="w"> </span><a class="reference internal" href="VeraGridEngine.Utils.Sparse.html#VeraGridEngine.Utils.Sparse.csc_numba.Csc" title="VeraGridEngine.Utils.Sparse.csc_numba.Csc"><span class="pre">Csc</span></a><span class="p"><span class="pre">,</span></span><span class="w"> </span><a class="reference internal" href="VeraGridEngine.Utils.Sparse.html#VeraGridEngine.Utils.Sparse.csc_numba.Csc" title="VeraGridEngine.Utils.Sparse.csc_numba.Csc"><span class="pre">Csc</span></a><span class="p"><span class="pre">,</span></span><span class="w"> </span><a class="reference internal" href="VeraGridEngine.Utils.Sparse.html#VeraGridEngine.Utils.Sparse.csc_numba.Csc" title="VeraGridEngine.Utils.Sparse.csc_numba.Csc"><span class="pre">Csc</span></a><span class="p"><span class="pre">]</span></span></span></span><a class="reference internal" href="../../../_modules/VeraGridEngine/Simulations/OPF/Formulations/NonLinear/ac_opf_problem.html#NonLinearOptimalPfProblem.compute_branch_power_second_derivatives"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#VeraGridEngine.Simulations.OPF.Formulations.NonLinear.ac_opf_problem.NonLinearOptimalPfProblem.compute_branch_power_second_derivatives" title="Link to this definition"></a></dt>
+<dd><p>Compute power second derivatives with respect to tap variables.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>lam</strong> – Lambda multiplier vector.</p></li>
+<li><p><strong>mu</strong> – Mu multiplier vector.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>Power second derivatives with respect to tap variables as <code class="docutils literal notranslate"><span class="pre">Csc</span></code> matrices.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.Simulations.OPF.Formulations.NonLinear.ac_opf_problem.NonLinearOptimalPfProblem.dc_bus_idx">
+<span class="sig-name descname"><span class="pre">dc_bus_idx</span></span><a class="headerlink" href="#VeraGridEngine.Simulations.OPF.Formulations.NonLinear.ac_opf_problem.NonLinearOptimalPfProblem.dc_bus_idx" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.Simulations.OPF.Formulations.NonLinear.ac_opf_problem.NonLinearOptimalPfProblem.f_disp_hvdc">
+<span class="sig-name descname"><span class="pre">f_disp_hvdc</span></span><a class="headerlink" href="#VeraGridEngine.Simulations.OPF.Formulations.NonLinear.ac_opf_problem.NonLinearOptimalPfProblem.f_disp_hvdc" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.Simulations.OPF.Formulations.NonLinear.ac_opf_problem.NonLinearOptimalPfProblem.f_nd_hvdc">
+<span class="sig-name descname"><span class="pre">f_nd_hvdc</span></span><a class="headerlink" href="#VeraGridEngine.Simulations.OPF.Formulations.NonLinear.ac_opf_problem.NonLinearOptimalPfProblem.f_nd_hvdc" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.Simulations.OPF.Formulations.NonLinear.ac_opf_problem.NonLinearOptimalPfProblem.from_idx">
+<span class="sig-name descname"><span class="pre">from_idx</span></span><a class="headerlink" href="#VeraGridEngine.Simulations.OPF.Formulations.NonLinear.ac_opf_problem.NonLinearOptimalPfProblem.from_idx" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.Simulations.OPF.Formulations.NonLinear.ac_opf_problem.NonLinearOptimalPfProblem.gen_bus_idx">
+<span class="sig-name descname"><span class="pre">gen_bus_idx</span></span><a class="headerlink" href="#VeraGridEngine.Simulations.OPF.Formulations.NonLinear.ac_opf_problem.NonLinearOptimalPfProblem.gen_bus_idx" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.Simulations.OPF.Formulations.NonLinear.ac_opf_problem.NonLinearOptimalPfProblem.gen_disp_idx">
+<span class="sig-name descname"><span class="pre">gen_disp_idx</span></span><a class="headerlink" href="#VeraGridEngine.Simulations.OPF.Formulations.NonLinear.ac_opf_problem.NonLinearOptimalPfProblem.gen_disp_idx" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.Simulations.OPF.Formulations.NonLinear.ac_opf_problem.NonLinearOptimalPfProblem.gen_disp_idx_sh">
+<span class="sig-name descname"><span class="pre">gen_disp_idx_sh</span></span><a class="headerlink" href="#VeraGridEngine.Simulations.OPF.Formulations.NonLinear.ac_opf_problem.NonLinearOptimalPfProblem.gen_disp_idx_sh" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.Simulations.OPF.Formulations.NonLinear.ac_opf_problem.NonLinearOptimalPfProblem.gen_nondisp_idx">
+<span class="sig-name descname"><span class="pre">gen_nondisp_idx</span></span><a class="headerlink" href="#VeraGridEngine.Simulations.OPF.Formulations.NonLinear.ac_opf_problem.NonLinearOptimalPfProblem.gen_nondisp_idx" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="VeraGridEngine.Simulations.OPF.Formulations.NonLinear.ac_opf_problem.NonLinearOptimalPfProblem.get_jacobians_and_hessians">
+<span class="sig-name descname"><span class="pre">get_jacobians_and_hessians</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">mu</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">NDArray</span><span class="p"><span class="pre">[</span></span><span class="pre">float64</span><span class="p"><span class="pre">]</span></span></span></em>, <em class="sig-param"><span class="n"><span class="pre">lam</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">NDArray</span><span class="p"><span class="pre">[</span></span><span class="pre">float64</span><span class="p"><span class="pre">]</span></span></span></em>, <em class="sig-param"><span class="n"><span class="pre">compute_hessians</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">bool</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">Tuple</span><span class="p"><span class="pre">[</span></span><span class="pre">NDArray</span><span class="p"><span class="pre">[</span></span><span class="pre">float64</span><span class="p"><span class="pre">]</span></span><span class="p"><span class="pre">,</span></span><span class="w"> </span><a class="reference internal" href="VeraGridEngine.Utils.Sparse.html#VeraGridEngine.Utils.Sparse.csc_numba.Csc" title="VeraGridEngine.Utils.Sparse.csc_numba.Csc"><span class="pre">Csc</span></a><span class="p"><span class="pre">,</span></span><span class="w"> </span><a class="reference internal" href="VeraGridEngine.Utils.Sparse.html#VeraGridEngine.Utils.Sparse.csc_numba.Csc" title="VeraGridEngine.Utils.Sparse.csc_numba.Csc"><span class="pre">Csc</span></a><span class="p"><span class="pre">,</span></span><span class="w"> </span><a class="reference internal" href="VeraGridEngine.Utils.Sparse.html#VeraGridEngine.Utils.Sparse.csc_numba.Csc" title="VeraGridEngine.Utils.Sparse.csc_numba.Csc"><span class="pre">Csc</span></a><span class="p"><span class="pre">,</span></span><span class="w"> </span><a class="reference internal" href="VeraGridEngine.Utils.Sparse.html#VeraGridEngine.Utils.Sparse.csc_numba.Csc" title="VeraGridEngine.Utils.Sparse.csc_numba.Csc"><span class="pre">Csc</span></a><span class="p"><span class="pre">,</span></span><span class="w"> </span><a class="reference internal" href="VeraGridEngine.Utils.Sparse.html#VeraGridEngine.Utils.Sparse.csc_numba.Csc" title="VeraGridEngine.Utils.Sparse.csc_numba.Csc"><span class="pre">Csc</span></a><span class="p"><span class="pre">]</span></span></span></span><a class="reference internal" href="../../../_modules/VeraGridEngine/Simulations/OPF/Formulations/NonLinear/ac_opf_problem.html#NonLinearOptimalPfProblem.get_jacobians_and_hessians"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#VeraGridEngine.Simulations.OPF.Formulations.NonLinear.ac_opf_problem.NonLinearOptimalPfProblem.get_jacobians_and_hessians" title="Link to this definition"></a></dt>
+<dd><dl class="simple">
+<dt>TODO: we should split this function into functions outside the class, that should make it more manageable</dt><dd><p>one for each of these: fx, Gx, Hx, fxx, Gxx, Hxx, and leave this function just to call them</p>
+</dd>
+</dl>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>mu</strong></p></li>
+<li><p><strong>lam</strong></p></li>
+<li><p><strong>compute_hessians</strong></p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>fx, Gx, Hx, fxx, Gxx, Hxx</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="VeraGridEngine.Simulations.OPF.Formulations.NonLinear.ac_opf_problem.NonLinearOptimalPfProblem.get_solution">
+<span class="sig-name descname"><span class="pre">get_solution</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">ips_results</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="VeraGridEngine.Simulations.OPF.NumericalMethods.html#VeraGridEngine.Simulations.OPF.NumericalMethods.newton_raphson_ips_fx.IpsSolution" title="VeraGridEngine.Simulations.OPF.NumericalMethods.newton_raphson_ips_fx.IpsSolution"><span class="pre">IpsSolution</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">verbose</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">plot_error</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">bool</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">False</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../../_modules/VeraGridEngine/Simulations/OPF/Formulations/NonLinear/ac_opf_problem.html#NonLinearOptimalPfProblem.get_solution"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#VeraGridEngine.Simulations.OPF.Formulations.NonLinear.ac_opf_problem.NonLinearOptimalPfProblem.get_solution" title="Link to this definition"></a></dt>
+<dd><dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>ips_results</strong></p></li>
+<li><p><strong>verbose</strong></p></li>
+<li><p><strong>plot_error</strong></p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.Simulations.OPF.Formulations.NonLinear.ac_opf_problem.NonLinearOptimalPfProblem.has_exponential_load">
+<span class="sig-name descname"><span class="pre">has_exponential_load</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">bool</span></span><a class="headerlink" href="#VeraGridEngine.Simulations.OPF.Formulations.NonLinear.ac_opf_problem.NonLinearOptimalPfProblem.has_exponential_load" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.Simulations.OPF.Formulations.NonLinear.ac_opf_problem.NonLinearOptimalPfProblem.has_load_current">
+<span class="sig-name descname"><span class="pre">has_load_current</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">bool</span></span><a class="headerlink" href="#VeraGridEngine.Simulations.OPF.Formulations.NonLinear.ac_opf_problem.NonLinearOptimalPfProblem.has_load_current" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.Simulations.OPF.Formulations.NonLinear.ac_opf_problem.NonLinearOptimalPfProblem.hvdc_disp_idx">
+<span class="sig-name descname"><span class="pre">hvdc_disp_idx</span></span><a class="headerlink" href="#VeraGridEngine.Simulations.OPF.Formulations.NonLinear.ac_opf_problem.NonLinearOptimalPfProblem.hvdc_disp_idx" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.Simulations.OPF.Formulations.NonLinear.ac_opf_problem.NonLinearOptimalPfProblem.hvdc_nondisp_idx">
+<span class="sig-name descname"><span class="pre">hvdc_nondisp_idx</span></span><a class="headerlink" href="#VeraGridEngine.Simulations.OPF.Formulations.NonLinear.ac_opf_problem.NonLinearOptimalPfProblem.hvdc_nondisp_idx" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.Simulations.OPF.Formulations.NonLinear.ac_opf_problem.NonLinearOptimalPfProblem.id_Vm_max0">
+<span class="sig-name descname"><span class="pre">id_Vm_max0</span></span><a class="headerlink" href="#VeraGridEngine.Simulations.OPF.Formulations.NonLinear.ac_opf_problem.NonLinearOptimalPfProblem.id_Vm_max0" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.Simulations.OPF.Formulations.NonLinear.ac_opf_problem.NonLinearOptimalPfProblem.id_Vm_min0">
+<span class="sig-name descname"><span class="pre">id_Vm_min0</span></span><a class="headerlink" href="#VeraGridEngine.Simulations.OPF.Formulations.NonLinear.ac_opf_problem.NonLinearOptimalPfProblem.id_Vm_min0" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.Simulations.OPF.Formulations.NonLinear.ac_opf_problem.NonLinearOptimalPfProblem.id_sh">
+<span class="sig-name descname"><span class="pre">id_sh</span></span><a class="headerlink" href="#VeraGridEngine.Simulations.OPF.Formulations.NonLinear.ac_opf_problem.NonLinearOptimalPfProblem.id_sh" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.Simulations.OPF.Formulations.NonLinear.ac_opf_problem.NonLinearOptimalPfProblem.ind_gens">
+<span class="sig-name descname"><span class="pre">ind_gens</span></span><a class="headerlink" href="#VeraGridEngine.Simulations.OPF.Formulations.NonLinear.ac_opf_problem.NonLinearOptimalPfProblem.ind_gens" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.Simulations.OPF.Formulations.NonLinear.ac_opf_problem.NonLinearOptimalPfProblem.indices">
+<span class="sig-name descname"><span class="pre">indices</span></span><a class="headerlink" href="#VeraGridEngine.Simulations.OPF.Formulations.NonLinear.ac_opf_problem.NonLinearOptimalPfProblem.indices" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.Simulations.OPF.Formulations.NonLinear.ac_opf_problem.NonLinearOptimalPfProblem.k_m">
+<span class="sig-name descname"><span class="pre">k_m</span></span><a class="headerlink" href="#VeraGridEngine.Simulations.OPF.Formulations.NonLinear.ac_opf_problem.NonLinearOptimalPfProblem.k_m" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.Simulations.OPF.Formulations.NonLinear.ac_opf_problem.NonLinearOptimalPfProblem.k_mtau">
+<span class="sig-name descname"><span class="pre">k_mtau</span></span><a class="headerlink" href="#VeraGridEngine.Simulations.OPF.Formulations.NonLinear.ac_opf_problem.NonLinearOptimalPfProblem.k_mtau" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.Simulations.OPF.Formulations.NonLinear.ac_opf_problem.NonLinearOptimalPfProblem.k_tau">
+<span class="sig-name descname"><span class="pre">k_tau</span></span><a class="headerlink" href="#VeraGridEngine.Simulations.OPF.Formulations.NonLinear.ac_opf_problem.NonLinearOptimalPfProblem.k_tau" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.Simulations.OPF.Formulations.NonLinear.ac_opf_problem.NonLinearOptimalPfProblem.lcc_F">
+<span class="sig-name descname"><span class="pre">lcc_F</span></span><a class="headerlink" href="#VeraGridEngine.Simulations.OPF.Formulations.NonLinear.ac_opf_problem.NonLinearOptimalPfProblem.lcc_F" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.Simulations.OPF.Formulations.NonLinear.ac_opf_problem.NonLinearOptimalPfProblem.lcc_T">
+<span class="sig-name descname"><span class="pre">lcc_T</span></span><a class="headerlink" href="#VeraGridEngine.Simulations.OPF.Formulations.NonLinear.ac_opf_problem.NonLinearOptimalPfProblem.lcc_T" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.Simulations.OPF.Formulations.NonLinear.ac_opf_problem.NonLinearOptimalPfProblem.lcc_ang_max">
+<span class="sig-name descname"><span class="pre">lcc_ang_max</span></span><a class="headerlink" href="#VeraGridEngine.Simulations.OPF.Formulations.NonLinear.ac_opf_problem.NonLinearOptimalPfProblem.lcc_ang_max" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.Simulations.OPF.Formulations.NonLinear.ac_opf_problem.NonLinearOptimalPfProblem.lcc_ang_min">
+<span class="sig-name descname"><span class="pre">lcc_ang_min</span></span><a class="headerlink" href="#VeraGridEngine.Simulations.OPF.Formulations.NonLinear.ac_opf_problem.NonLinearOptimalPfProblem.lcc_ang_min" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.Simulations.OPF.Formulations.NonLinear.ac_opf_problem.NonLinearOptimalPfProblem.lcc_d">
+<span class="sig-name descname"><span class="pre">lcc_d</span></span><a class="headerlink" href="#VeraGridEngine.Simulations.OPF.Formulations.NonLinear.ac_opf_problem.NonLinearOptimalPfProblem.lcc_d" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.Simulations.OPF.Formulations.NonLinear.ac_opf_problem.NonLinearOptimalPfProblem.lcc_idx">
+<span class="sig-name descname"><span class="pre">lcc_idx</span></span><a class="headerlink" href="#VeraGridEngine.Simulations.OPF.Formulations.NonLinear.ac_opf_problem.NonLinearOptimalPfProblem.lcc_idx" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.Simulations.OPF.Formulations.NonLinear.ac_opf_problem.NonLinearOptimalPfProblem.lcc_is_rect">
+<span class="sig-name descname"><span class="pre">lcc_is_rect</span></span><a class="headerlink" href="#VeraGridEngine.Simulations.OPF.Formulations.NonLinear.ac_opf_problem.NonLinearOptimalPfProblem.lcc_is_rect" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.Simulations.OPF.Formulations.NonLinear.ac_opf_problem.NonLinearOptimalPfProblem.lcc_kloss">
+<span class="sig-name descname"><span class="pre">lcc_kloss</span></span><a class="headerlink" href="#VeraGridEngine.Simulations.OPF.Formulations.NonLinear.ac_opf_problem.NonLinearOptimalPfProblem.lcc_kloss" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.Simulations.OPF.Formulations.NonLinear.ac_opf_problem.NonLinearOptimalPfProblem.lcc_kq">
+<span class="sig-name descname"><span class="pre">lcc_kq</span></span><a class="headerlink" href="#VeraGridEngine.Simulations.OPF.Formulations.NonLinear.ac_opf_problem.NonLinearOptimalPfProblem.lcc_kq" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.Simulations.OPF.Formulations.NonLinear.ac_opf_problem.NonLinearOptimalPfProblem.lcc_kr">
+<span class="sig-name descname"><span class="pre">lcc_kr</span></span><a class="headerlink" href="#VeraGridEngine.Simulations.OPF.Formulations.NonLinear.ac_opf_problem.NonLinearOptimalPfProblem.lcc_kr" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.Simulations.OPF.Formulations.NonLinear.ac_opf_problem.NonLinearOptimalPfProblem.lcc_ku">
+<span class="sig-name descname"><span class="pre">lcc_ku</span></span><a class="headerlink" href="#VeraGridEngine.Simulations.OPF.Formulations.NonLinear.ac_opf_problem.NonLinearOptimalPfProblem.lcc_ku" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.Simulations.OPF.Formulations.NonLinear.ac_opf_problem.NonLinearOptimalPfProblem.lcc_kx">
+<span class="sig-name descname"><span class="pre">lcc_kx</span></span><a class="headerlink" href="#VeraGridEngine.Simulations.OPF.Formulations.NonLinear.ac_opf_problem.NonLinearOptimalPfProblem.lcc_kx" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.Simulations.OPF.Formulations.NonLinear.ac_opf_problem.NonLinearOptimalPfProblem.lcc_mu_max">
+<span class="sig-name descname"><span class="pre">lcc_mu_max</span></span><a class="headerlink" href="#VeraGridEngine.Simulations.OPF.Formulations.NonLinear.ac_opf_problem.NonLinearOptimalPfProblem.lcc_mu_max" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.Simulations.OPF.Formulations.NonLinear.ac_opf_problem.NonLinearOptimalPfProblem.lcc_mu_min">
+<span class="sig-name descname"><span class="pre">lcc_mu_min</span></span><a class="headerlink" href="#VeraGridEngine.Simulations.OPF.Formulations.NonLinear.ac_opf_problem.NonLinearOptimalPfProblem.lcc_mu_min" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.Simulations.OPF.Formulations.NonLinear.ac_opf_problem.NonLinearOptimalPfProblem.load_current_pu">
+<span class="sig-name descname"><span class="pre">load_current_pu</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">NDArray</span><span class="p"><span class="pre">[</span></span><span class="pre">complex128</span><span class="p"><span class="pre">]</span></span></span><a class="headerlink" href="#VeraGridEngine.Simulations.OPF.Formulations.NonLinear.ac_opf_problem.NonLinearOptimalPfProblem.load_current_pu" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.Simulations.OPF.Formulations.NonLinear.ac_opf_problem.NonLinearOptimalPfProblem.logger">
+<span class="sig-name descname"><span class="pre">logger</span></span><a class="headerlink" href="#VeraGridEngine.Simulations.OPF.Formulations.NonLinear.ac_opf_problem.NonLinearOptimalPfProblem.logger" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.Simulations.OPF.Formulations.NonLinear.ac_opf_problem.NonLinearOptimalPfProblem.mu_lcc">
+<span class="sig-name descname"><span class="pre">mu_lcc</span></span><a class="headerlink" href="#VeraGridEngine.Simulations.OPF.Formulations.NonLinear.ac_opf_problem.NonLinearOptimalPfProblem.mu_lcc" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.Simulations.OPF.Formulations.NonLinear.ac_opf_problem.NonLinearOptimalPfProblem.n_br_mon">
+<span class="sig-name descname"><span class="pre">n_br_mon</span></span><a class="headerlink" href="#VeraGridEngine.Simulations.OPF.Formulations.NonLinear.ac_opf_problem.NonLinearOptimalPfProblem.n_br_mon" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.Simulations.OPF.Formulations.NonLinear.ac_opf_problem.NonLinearOptimalPfProblem.n_dc_bus">
+<span class="sig-name descname"><span class="pre">n_dc_bus</span></span><a class="headerlink" href="#VeraGridEngine.Simulations.OPF.Formulations.NonLinear.ac_opf_problem.NonLinearOptimalPfProblem.n_dc_bus" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.Simulations.OPF.Formulations.NonLinear.ac_opf_problem.NonLinearOptimalPfProblem.n_disp_hvdc">
+<span class="sig-name descname"><span class="pre">n_disp_hvdc</span></span><a class="headerlink" href="#VeraGridEngine.Simulations.OPF.Formulations.NonLinear.ac_opf_problem.NonLinearOptimalPfProblem.n_disp_hvdc" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.Simulations.OPF.Formulations.NonLinear.ac_opf_problem.NonLinearOptimalPfProblem.n_gen_disp">
+<span class="sig-name descname"><span class="pre">n_gen_disp</span></span><a class="headerlink" href="#VeraGridEngine.Simulations.OPF.Formulations.NonLinear.ac_opf_problem.NonLinearOptimalPfProblem.n_gen_disp" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.Simulations.OPF.Formulations.NonLinear.ac_opf_problem.NonLinearOptimalPfProblem.n_gen_disp_sh">
+<span class="sig-name descname"><span class="pre">n_gen_disp_sh</span></span><a class="headerlink" href="#VeraGridEngine.Simulations.OPF.Formulations.NonLinear.ac_opf_problem.NonLinearOptimalPfProblem.n_gen_disp_sh" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.Simulations.OPF.Formulations.NonLinear.ac_opf_problem.NonLinearOptimalPfProblem.n_lcc">
+<span class="sig-name descname"><span class="pre">n_lcc</span></span><a class="headerlink" href="#VeraGridEngine.Simulations.OPF.Formulations.NonLinear.ac_opf_problem.NonLinearOptimalPfProblem.n_lcc" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.Simulations.OPF.Formulations.NonLinear.ac_opf_problem.NonLinearOptimalPfProblem.n_return_bus">
+<span class="sig-name descname"><span class="pre">n_return_bus</span></span><a class="headerlink" href="#VeraGridEngine.Simulations.OPF.Formulations.NonLinear.ac_opf_problem.NonLinearOptimalPfProblem.n_return_bus" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.Simulations.OPF.Formulations.NonLinear.ac_opf_problem.NonLinearOptimalPfProblem.n_sl_vsc">
+<span class="sig-name descname"><span class="pre">n_sl_vsc</span></span><a class="headerlink" href="#VeraGridEngine.Simulations.OPF.Formulations.NonLinear.ac_opf_problem.NonLinearOptimalPfProblem.n_sl_vsc" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.Simulations.OPF.Formulations.NonLinear.ac_opf_problem.NonLinearOptimalPfProblem.n_slack">
+<span class="sig-name descname"><span class="pre">n_slack</span></span><a class="headerlink" href="#VeraGridEngine.Simulations.OPF.Formulations.NonLinear.ac_opf_problem.NonLinearOptimalPfProblem.n_slack" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.Simulations.OPF.Formulations.NonLinear.ac_opf_problem.NonLinearOptimalPfProblem.n_vsc_lim">
+<span class="sig-name descname"><span class="pre">n_vsc_lim</span></span><a class="headerlink" href="#VeraGridEngine.Simulations.OPF.Formulations.NonLinear.ac_opf_problem.NonLinearOptimalPfProblem.n_vsc_lim" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.Simulations.OPF.Formulations.NonLinear.ac_opf_problem.NonLinearOptimalPfProblem.n_vsc_vars">
+<span class="sig-name descname"><span class="pre">n_vsc_vars</span></span><a class="headerlink" href="#VeraGridEngine.Simulations.OPF.Formulations.NonLinear.ac_opf_problem.NonLinearOptimalPfProblem.n_vsc_vars" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.Simulations.OPF.Formulations.NonLinear.ac_opf_problem.NonLinearOptimalPfProblem.nbr">
+<span class="sig-name descname"><span class="pre">nbr</span></span><a class="headerlink" href="#VeraGridEngine.Simulations.OPF.Formulations.NonLinear.ac_opf_problem.NonLinearOptimalPfProblem.nbr" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.Simulations.OPF.Formulations.NonLinear.ac_opf_problem.NonLinearOptimalPfProblem.nbus">
+<span class="sig-name descname"><span class="pre">nbus</span></span><a class="headerlink" href="#VeraGridEngine.Simulations.OPF.Formulations.NonLinear.ac_opf_problem.NonLinearOptimalPfProblem.nbus" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.Simulations.OPF.Formulations.NonLinear.ac_opf_problem.NonLinearOptimalPfProblem.nc">
+<span class="sig-name descname"><span class="pre">nc</span></span><a class="headerlink" href="#VeraGridEngine.Simulations.OPF.Formulations.NonLinear.ac_opf_problem.NonLinearOptimalPfProblem.nc" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.Simulations.OPF.Formulations.NonLinear.ac_opf_problem.NonLinearOptimalPfProblem.neq">
+<span class="sig-name descname"><span class="pre">neq</span></span><a class="headerlink" href="#VeraGridEngine.Simulations.OPF.Formulations.NonLinear.ac_opf_problem.NonLinearOptimalPfProblem.neq" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.Simulations.OPF.Formulations.NonLinear.ac_opf_problem.NonLinearOptimalPfProblem.ngen">
+<span class="sig-name descname"><span class="pre">ngen</span></span><a class="headerlink" href="#VeraGridEngine.Simulations.OPF.Formulations.NonLinear.ac_opf_problem.NonLinearOptimalPfProblem.ngen" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.Simulations.OPF.Formulations.NonLinear.ac_opf_problem.NonLinearOptimalPfProblem.nineq">
+<span class="sig-name descname"><span class="pre">nineq</span></span><a class="headerlink" href="#VeraGridEngine.Simulations.OPF.Formulations.NonLinear.ac_opf_problem.NonLinearOptimalPfProblem.nineq" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.Simulations.OPF.Formulations.NonLinear.ac_opf_problem.NonLinearOptimalPfProblem.nodal_capacity_sign">
+<span class="sig-name descname"><span class="pre">nodal_capacity_sign</span></span><a class="headerlink" href="#VeraGridEngine.Simulations.OPF.Formulations.NonLinear.ac_opf_problem.NonLinearOptimalPfProblem.nodal_capacity_sign" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.Simulations.OPF.Formulations.NonLinear.ac_opf_problem.NonLinearOptimalPfProblem.npq">
+<span class="sig-name descname"><span class="pre">npq</span></span><a class="headerlink" href="#VeraGridEngine.Simulations.OPF.Formulations.NonLinear.ac_opf_problem.NonLinearOptimalPfProblem.npq" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.Simulations.OPF.Formulations.NonLinear.ac_opf_problem.NonLinearOptimalPfProblem.npv">
+<span class="sig-name descname"><span class="pre">npv</span></span><a class="headerlink" href="#VeraGridEngine.Simulations.OPF.Formulations.NonLinear.ac_opf_problem.NonLinearOptimalPfProblem.npv" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.Simulations.OPF.Formulations.NonLinear.ac_opf_problem.NonLinearOptimalPfProblem.nsh">
+<span class="sig-name descname"><span class="pre">nsh</span></span><a class="headerlink" href="#VeraGridEngine.Simulations.OPF.Formulations.NonLinear.ac_opf_problem.NonLinearOptimalPfProblem.nsh" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.Simulations.OPF.Formulations.NonLinear.ac_opf_problem.NonLinearOptimalPfProblem.nsl">
+<span class="sig-name descname"><span class="pre">nsl</span></span><a class="headerlink" href="#VeraGridEngine.Simulations.OPF.Formulations.NonLinear.ac_opf_problem.NonLinearOptimalPfProblem.nsl" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.Simulations.OPF.Formulations.NonLinear.ac_opf_problem.NonLinearOptimalPfProblem.nslcap">
+<span class="sig-name descname"><span class="pre">nslcap</span></span><a class="headerlink" href="#VeraGridEngine.Simulations.OPF.Formulations.NonLinear.ac_opf_problem.NonLinearOptimalPfProblem.nslcap" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.Simulations.OPF.Formulations.NonLinear.ac_opf_problem.NonLinearOptimalPfProblem.ntapm">
+<span class="sig-name descname"><span class="pre">ntapm</span></span><a class="headerlink" href="#VeraGridEngine.Simulations.OPF.Formulations.NonLinear.ac_opf_problem.NonLinearOptimalPfProblem.ntapm" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.Simulations.OPF.Formulations.NonLinear.ac_opf_problem.NonLinearOptimalPfProblem.ntapt">
+<span class="sig-name descname"><span class="pre">ntapt</span></span><a class="headerlink" href="#VeraGridEngine.Simulations.OPF.Formulations.NonLinear.ac_opf_problem.NonLinearOptimalPfProblem.ntapt" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.Simulations.OPF.Formulations.NonLinear.ac_opf_problem.NonLinearOptimalPfProblem.nvsc">
+<span class="sig-name descname"><span class="pre">nvsc</span></span><a class="headerlink" href="#VeraGridEngine.Simulations.OPF.Formulations.NonLinear.ac_opf_problem.NonLinearOptimalPfProblem.nvsc" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.Simulations.OPF.Formulations.NonLinear.ac_opf_problem.NonLinearOptimalPfProblem.objective_scale">
+<span class="sig-name descname"><span class="pre">objective_scale</span></span><a class="headerlink" href="#VeraGridEngine.Simulations.OPF.Formulations.NonLinear.ac_opf_problem.NonLinearOptimalPfProblem.objective_scale" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.Simulations.OPF.Formulations.NonLinear.ac_opf_problem.NonLinearOptimalPfProblem.optimize_nodal_capacity">
+<span class="sig-name descname"><span class="pre">optimize_nodal_capacity</span></span><a class="headerlink" href="#VeraGridEngine.Simulations.OPF.Formulations.NonLinear.ac_opf_problem.NonLinearOptimalPfProblem.optimize_nodal_capacity" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.Simulations.OPF.Formulations.NonLinear.ac_opf_problem.NonLinearOptimalPfProblem.options">
+<span class="sig-name descname"><span class="pre">options</span></span><a class="headerlink" href="#VeraGridEngine.Simulations.OPF.Formulations.NonLinear.ac_opf_problem.NonLinearOptimalPfProblem.options" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.Simulations.OPF.Formulations.NonLinear.ac_opf_problem.NonLinearOptimalPfProblem.pf">
+<span class="sig-name descname"><span class="pre">pf</span></span><a class="headerlink" href="#VeraGridEngine.Simulations.OPF.Formulations.NonLinear.ac_opf_problem.NonLinearOptimalPfProblem.pf" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.Simulations.OPF.Formulations.NonLinear.ac_opf_problem.NonLinearOptimalPfProblem.pq">
+<span class="sig-name descname"><span class="pre">pq</span></span><a class="headerlink" href="#VeraGridEngine.Simulations.OPF.Formulations.NonLinear.ac_opf_problem.NonLinearOptimalPfProblem.pq" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.Simulations.OPF.Formulations.NonLinear.ac_opf_problem.NonLinearOptimalPfProblem.pv">
+<span class="sig-name descname"><span class="pre">pv</span></span><a class="headerlink" href="#VeraGridEngine.Simulations.OPF.Formulations.NonLinear.ac_opf_problem.NonLinearOptimalPfProblem.pv" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.Simulations.OPF.Formulations.NonLinear.ac_opf_problem.NonLinearOptimalPfProblem.rates">
+<span class="sig-name descname"><span class="pre">rates</span></span><a class="headerlink" href="#VeraGridEngine.Simulations.OPF.Formulations.NonLinear.ac_opf_problem.NonLinearOptimalPfProblem.rates" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.Simulations.OPF.Formulations.NonLinear.ac_opf_problem.NonLinearOptimalPfProblem.rates2">
+<span class="sig-name descname"><span class="pre">rates2</span></span><a class="headerlink" href="#VeraGridEngine.Simulations.OPF.Formulations.NonLinear.ac_opf_problem.NonLinearOptimalPfProblem.rates2" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.Simulations.OPF.Formulations.NonLinear.ac_opf_problem.NonLinearOptimalPfProblem.results">
+<span class="sig-name descname"><span class="pre">results</span></span><a class="headerlink" href="#VeraGridEngine.Simulations.OPF.Formulations.NonLinear.ac_opf_problem.NonLinearOptimalPfProblem.results" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.Simulations.OPF.Formulations.NonLinear.ac_opf_problem.NonLinearOptimalPfProblem.return_bus_idx">
+<span class="sig-name descname"><span class="pre">return_bus_idx</span></span><a class="headerlink" href="#VeraGridEngine.Simulations.OPF.Formulations.NonLinear.ac_opf_problem.NonLinearOptimalPfProblem.return_bus_idx" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.Simulations.OPF.Formulations.NonLinear.ac_opf_problem.NonLinearOptimalPfProblem.sh_bus_idx">
+<span class="sig-name descname"><span class="pre">sh_bus_idx</span></span><a class="headerlink" href="#VeraGridEngine.Simulations.OPF.Formulations.NonLinear.ac_opf_problem.NonLinearOptimalPfProblem.sh_bus_idx" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.Simulations.OPF.Formulations.NonLinear.ac_opf_problem.NonLinearOptimalPfProblem.sl_sf">
+<span class="sig-name descname"><span class="pre">sl_sf</span></span><a class="headerlink" href="#VeraGridEngine.Simulations.OPF.Formulations.NonLinear.ac_opf_problem.NonLinearOptimalPfProblem.sl_sf" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.Simulations.OPF.Formulations.NonLinear.ac_opf_problem.NonLinearOptimalPfProblem.sl_st">
+<span class="sig-name descname"><span class="pre">sl_st</span></span><a class="headerlink" href="#VeraGridEngine.Simulations.OPF.Formulations.NonLinear.ac_opf_problem.NonLinearOptimalPfProblem.sl_st" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.Simulations.OPF.Formulations.NonLinear.ac_opf_problem.NonLinearOptimalPfProblem.sl_vmax">
+<span class="sig-name descname"><span class="pre">sl_vmax</span></span><a class="headerlink" href="#VeraGridEngine.Simulations.OPF.Formulations.NonLinear.ac_opf_problem.NonLinearOptimalPfProblem.sl_vmax" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.Simulations.OPF.Formulations.NonLinear.ac_opf_problem.NonLinearOptimalPfProblem.sl_vmin">
+<span class="sig-name descname"><span class="pre">sl_vmin</span></span><a class="headerlink" href="#VeraGridEngine.Simulations.OPF.Formulations.NonLinear.ac_opf_problem.NonLinearOptimalPfProblem.sl_vmin" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.Simulations.OPF.Formulations.NonLinear.ac_opf_problem.NonLinearOptimalPfProblem.sl_vsc">
+<span class="sig-name descname"><span class="pre">sl_vsc</span></span><a class="headerlink" href="#VeraGridEngine.Simulations.OPF.Formulations.NonLinear.ac_opf_problem.NonLinearOptimalPfProblem.sl_vsc" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.Simulations.OPF.Formulations.NonLinear.ac_opf_problem.NonLinearOptimalPfProblem.slack">
+<span class="sig-name descname"><span class="pre">slack</span></span><a class="headerlink" href="#VeraGridEngine.Simulations.OPF.Formulations.NonLinear.ac_opf_problem.NonLinearOptimalPfProblem.slack" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.Simulations.OPF.Formulations.NonLinear.ac_opf_problem.NonLinearOptimalPfProblem.slackgens">
+<span class="sig-name descname"><span class="pre">slackgens</span></span><a class="headerlink" href="#VeraGridEngine.Simulations.OPF.Formulations.NonLinear.ac_opf_problem.NonLinearOptimalPfProblem.slackgens" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.Simulations.OPF.Formulations.NonLinear.ac_opf_problem.NonLinearOptimalPfProblem.slcap">
+<span class="sig-name descname"><span class="pre">slcap</span></span><a class="headerlink" href="#VeraGridEngine.Simulations.OPF.Formulations.NonLinear.ac_opf_problem.NonLinearOptimalPfProblem.slcap" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.Simulations.OPF.Formulations.NonLinear.ac_opf_problem.NonLinearOptimalPfProblem.slcap0">
+<span class="sig-name descname"><span class="pre">slcap0</span></span><a class="headerlink" href="#VeraGridEngine.Simulations.OPF.Formulations.NonLinear.ac_opf_problem.NonLinearOptimalPfProblem.slcap0" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.Simulations.OPF.Formulations.NonLinear.ac_opf_problem.NonLinearOptimalPfProblem.t_disp_hvdc">
+<span class="sig-name descname"><span class="pre">t_disp_hvdc</span></span><a class="headerlink" href="#VeraGridEngine.Simulations.OPF.Formulations.NonLinear.ac_opf_problem.NonLinearOptimalPfProblem.t_disp_hvdc" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.Simulations.OPF.Formulations.NonLinear.ac_opf_problem.NonLinearOptimalPfProblem.t_nd_hvdc">
+<span class="sig-name descname"><span class="pre">t_nd_hvdc</span></span><a class="headerlink" href="#VeraGridEngine.Simulations.OPF.Formulations.NonLinear.ac_opf_problem.NonLinearOptimalPfProblem.t_nd_hvdc" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.Simulations.OPF.Formulations.NonLinear.ac_opf_problem.NonLinearOptimalPfProblem.tanmax">
+<span class="sig-name descname"><span class="pre">tanmax</span></span><a class="headerlink" href="#VeraGridEngine.Simulations.OPF.Formulations.NonLinear.ac_opf_problem.NonLinearOptimalPfProblem.tanmax" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.Simulations.OPF.Formulations.NonLinear.ac_opf_problem.NonLinearOptimalPfProblem.tap_m">
+<span class="sig-name descname"><span class="pre">tap_m</span></span><a class="headerlink" href="#VeraGridEngine.Simulations.OPF.Formulations.NonLinear.ac_opf_problem.NonLinearOptimalPfProblem.tap_m" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.Simulations.OPF.Formulations.NonLinear.ac_opf_problem.NonLinearOptimalPfProblem.tap_tau">
+<span class="sig-name descname"><span class="pre">tap_tau</span></span><a class="headerlink" href="#VeraGridEngine.Simulations.OPF.Formulations.NonLinear.ac_opf_problem.NonLinearOptimalPfProblem.tap_tau" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.Simulations.OPF.Formulations.NonLinear.ac_opf_problem.NonLinearOptimalPfProblem.tapm_max">
+<span class="sig-name descname"><span class="pre">tapm_max</span></span><a class="headerlink" href="#VeraGridEngine.Simulations.OPF.Formulations.NonLinear.ac_opf_problem.NonLinearOptimalPfProblem.tapm_max" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.Simulations.OPF.Formulations.NonLinear.ac_opf_problem.NonLinearOptimalPfProblem.tapm_min">
+<span class="sig-name descname"><span class="pre">tapm_min</span></span><a class="headerlink" href="#VeraGridEngine.Simulations.OPF.Formulations.NonLinear.ac_opf_problem.NonLinearOptimalPfProblem.tapm_min" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.Simulations.OPF.Formulations.NonLinear.ac_opf_problem.NonLinearOptimalPfProblem.tapt_max">
+<span class="sig-name descname"><span class="pre">tapt_max</span></span><a class="headerlink" href="#VeraGridEngine.Simulations.OPF.Formulations.NonLinear.ac_opf_problem.NonLinearOptimalPfProblem.tapt_max" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.Simulations.OPF.Formulations.NonLinear.ac_opf_problem.NonLinearOptimalPfProblem.tapt_min">
+<span class="sig-name descname"><span class="pre">tapt_min</span></span><a class="headerlink" href="#VeraGridEngine.Simulations.OPF.Formulations.NonLinear.ac_opf_problem.NonLinearOptimalPfProblem.tapt_min" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.Simulations.OPF.Formulations.NonLinear.ac_opf_problem.NonLinearOptimalPfProblem.to_idx">
+<span class="sig-name descname"><span class="pre">to_idx</span></span><a class="headerlink" href="#VeraGridEngine.Simulations.OPF.Formulations.NonLinear.ac_opf_problem.NonLinearOptimalPfProblem.to_idx" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="VeraGridEngine.Simulations.OPF.Formulations.NonLinear.ac_opf_problem.NonLinearOptimalPfProblem.update">
+<span class="sig-name descname"><span class="pre">update</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">x</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">NDArray</span><span class="p"><span class="pre">[</span></span><span class="pre">float64</span><span class="p"><span class="pre">]</span></span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">Tuple</span><span class="p"><span class="pre">[</span></span><span class="pre">NDArray</span><span class="p"><span class="pre">[</span></span><span class="pre">float64</span><span class="p"><span class="pre">]</span></span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">NDArray</span><span class="p"><span class="pre">[</span></span><span class="pre">float64</span><span class="p"><span class="pre">]</span></span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">NDArray</span><span class="p"><span class="pre">[</span></span><span class="pre">float64</span><span class="p"><span class="pre">]</span></span><span class="p"><span class="pre">]</span></span></span></span><a class="reference internal" href="../../../_modules/VeraGridEngine/Simulations/OPF/Formulations/NonLinear/ac_opf_problem.html#NonLinearOptimalPfProblem.update"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#VeraGridEngine.Simulations.OPF.Formulations.NonLinear.ac_opf_problem.NonLinearOptimalPfProblem.update" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="VeraGridEngine.Simulations.OPF.Formulations.NonLinear.ac_opf_problem.NonLinearOptimalPfProblem.var2x">
+<span class="sig-name descname"><span class="pre">var2x</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">NDArray</span><span class="p"><span class="pre">[</span></span><span class="pre">float64</span><span class="p"><span class="pre">]</span></span></span></span><a class="reference internal" href="../../../_modules/VeraGridEngine/Simulations/OPF/Formulations/NonLinear/ac_opf_problem.html#NonLinearOptimalPfProblem.var2x"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#VeraGridEngine.Simulations.OPF.Formulations.NonLinear.ac_opf_problem.NonLinearOptimalPfProblem.var2x" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.Simulations.OPF.Formulations.NonLinear.ac_opf_problem.NonLinearOptimalPfProblem.vsc_alpha1">
+<span class="sig-name descname"><span class="pre">vsc_alpha1</span></span><a class="headerlink" href="#VeraGridEngine.Simulations.OPF.Formulations.NonLinear.ac_opf_problem.NonLinearOptimalPfProblem.vsc_alpha1" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.Simulations.OPF.Formulations.NonLinear.ac_opf_problem.NonLinearOptimalPfProblem.vsc_alpha2">
+<span class="sig-name descname"><span class="pre">vsc_alpha2</span></span><a class="headerlink" href="#VeraGridEngine.Simulations.OPF.Formulations.NonLinear.ac_opf_problem.NonLinearOptimalPfProblem.vsc_alpha2" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.Simulations.OPF.Formulations.NonLinear.ac_opf_problem.NonLinearOptimalPfProblem.vsc_alpha3">
+<span class="sig-name descname"><span class="pre">vsc_alpha3</span></span><a class="headerlink" href="#VeraGridEngine.Simulations.OPF.Formulations.NonLinear.ac_opf_problem.NonLinearOptimalPfProblem.vsc_alpha3" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.Simulations.OPF.Formulations.NonLinear.ac_opf_problem.NonLinearOptimalPfProblem.vsc_idx">
+<span class="sig-name descname"><span class="pre">vsc_idx</span></span><a class="headerlink" href="#VeraGridEngine.Simulations.OPF.Formulations.NonLinear.ac_opf_problem.NonLinearOptimalPfProblem.vsc_idx" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.Simulations.OPF.Formulations.NonLinear.ac_opf_problem.NonLinearOptimalPfProblem.vsc_lim_idx">
+<span class="sig-name descname"><span class="pre">vsc_lim_idx</span></span><a class="headerlink" href="#VeraGridEngine.Simulations.OPF.Formulations.NonLinear.ac_opf_problem.NonLinearOptimalPfProblem.vsc_lim_idx" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.Simulations.OPF.Formulations.NonLinear.ac_opf_problem.NonLinearOptimalPfProblem.vsc_only_idx">
+<span class="sig-name descname"><span class="pre">vsc_only_idx</span></span><a class="headerlink" href="#VeraGridEngine.Simulations.OPF.Formulations.NonLinear.ac_opf_problem.NonLinearOptimalPfProblem.vsc_only_idx" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.Simulations.OPF.Formulations.NonLinear.ac_opf_problem.NonLinearOptimalPfProblem.vsc_rate_pu">
+<span class="sig-name descname"><span class="pre">vsc_rate_pu</span></span><a class="headerlink" href="#VeraGridEngine.Simulations.OPF.Formulations.NonLinear.ac_opf_problem.NonLinearOptimalPfProblem.vsc_rate_pu" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.Simulations.OPF.Formulations.NonLinear.ac_opf_problem.NonLinearOptimalPfProblem.x0">
+<span class="sig-name descname"><span class="pre">x0</span></span><a class="headerlink" href="#VeraGridEngine.Simulations.OPF.Formulations.NonLinear.ac_opf_problem.NonLinearOptimalPfProblem.x0" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="VeraGridEngine.Simulations.OPF.Formulations.NonLinear.ac_opf_problem.NonLinearOptimalPfProblem.x2var">
+<span class="sig-name descname"><span class="pre">x2var</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">x</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">NDArray</span><span class="p"><span class="pre">[</span></span><span class="pre">float64</span><span class="p"><span class="pre">]</span></span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../../_modules/VeraGridEngine/Simulations/OPF/Formulations/NonLinear/ac_opf_problem.html#NonLinearOptimalPfProblem.x2var"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#VeraGridEngine.Simulations.OPF.Formulations.NonLinear.ac_opf_problem.NonLinearOptimalPfProblem.x2var" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="VeraGridEngine.Simulations.OPF.Formulations.NonLinear.ac_opf_problem.NonlinearOPFResults">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">VeraGridEngine.Simulations.OPF.Formulations.NonLinear.ac_opf_problem.</span></span><span class="sig-name descname"><span class="pre">NonlinearOPFResults</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">Va</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">NDArray</span><span class="p"><span class="pre">[</span></span><span class="pre">float64</span><span class="p"><span class="pre">]</span></span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">Vm</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">NDArray</span><span class="p"><span class="pre">[</span></span><span class="pre">float64</span><span class="p"><span class="pre">]</span></span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">S</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">NDArray</span><span class="p"><span class="pre">[</span></span><span class="pre">complex128</span><span class="p"><span class="pre">]</span></span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">Sf</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">NDArray</span><span class="p"><span class="pre">[</span></span><span class="pre">complex128</span><span class="p"><span class="pre">]</span></span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">St</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">NDArray</span><span class="p"><span class="pre">[</span></span><span class="pre">complex128</span><span class="p"><span class="pre">]</span></span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">loading</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">NDArray</span><span class="p"><span class="pre">[</span></span><span class="pre">float64</span><span class="p"><span class="pre">]</span></span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">Pg</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">NDArray</span><span class="p"><span class="pre">[</span></span><span class="pre">float64</span><span class="p"><span class="pre">]</span></span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">Qg</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">NDArray</span><span class="p"><span class="pre">[</span></span><span class="pre">float64</span><span class="p"><span class="pre">]</span></span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">Qsh</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">NDArray</span><span class="p"><span class="pre">[</span></span><span class="pre">float64</span><span class="p"><span class="pre">]</span></span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">Pcost</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">NDArray</span><span class="p"><span class="pre">[</span></span><span class="pre">float64</span><span class="p"><span class="pre">]</span></span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">load_power</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">NDArray</span><span class="p"><span class="pre">[</span></span><span class="pre">float64</span><span class="p"><span class="pre">]</span></span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">tap_module</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">NDArray</span><span class="p"><span class="pre">[</span></span><span class="pre">float64</span><span class="p"><span class="pre">]</span></span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">tap_phase</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">NDArray</span><span class="p"><span class="pre">[</span></span><span class="pre">float64</span><span class="p"><span class="pre">]</span></span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">hvdc_Pf</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">NDArray</span><span class="p"><span class="pre">[</span></span><span class="pre">float64</span><span class="p"><span class="pre">]</span></span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">hvdc_loading</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">NDArray</span><span class="p"><span class="pre">[</span></span><span class="pre">float64</span><span class="p"><span class="pre">]</span></span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">vsc_Pt</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">NDArray</span><span class="p"><span class="pre">[</span></span><span class="pre">float64</span><span class="p"><span class="pre">]</span></span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">vsc_Qt</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">NDArray</span><span class="p"><span class="pre">[</span></span><span class="pre">float64</span><span class="p"><span class="pre">]</span></span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">vsc_Pf</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">NDArray</span><span class="p"><span class="pre">[</span></span><span class="pre">float64</span><span class="p"><span class="pre">]</span></span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">vsc_It</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">NDArray</span><span class="p"><span class="pre">[</span></span><span class="pre">float64</span><span class="p"><span class="pre">]</span></span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">vsc_loading</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">NDArray</span><span class="p"><span class="pre">[</span></span><span class="pre">float64</span><span class="p"><span class="pre">]</span></span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">lam_p</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">NDArray</span><span class="p"><span class="pre">[</span></span><span class="pre">float64</span><span class="p"><span class="pre">]</span></span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">lam_q</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">NDArray</span><span class="p"><span class="pre">[</span></span><span class="pre">float64</span><span class="p"><span class="pre">]</span></span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">sl_sf</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">NDArray</span><span class="p"><span class="pre">[</span></span><span class="pre">float64</span><span class="p"><span class="pre">]</span></span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">sl_st</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">NDArray</span><span class="p"><span class="pre">[</span></span><span class="pre">float64</span><span class="p"><span class="pre">]</span></span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">sl_vmax</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">NDArray</span><span class="p"><span class="pre">[</span></span><span class="pre">float64</span><span class="p"><span class="pre">]</span></span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">sl_vmin</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">NDArray</span><span class="p"><span class="pre">[</span></span><span class="pre">float64</span><span class="p"><span class="pre">]</span></span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">nodal_capacity</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">NDArray</span><span class="p"><span class="pre">[</span></span><span class="pre">float64</span><span class="p"><span class="pre">]</span></span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">error</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">converged</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">bool</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">iterations</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">voltage</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">NDArray</span><span class="p"><span class="pre">[</span></span><span class="pre">complex128</span><span class="p"><span class="pre">]</span></span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../../_modules/VeraGridEngine/Simulations/OPF/Formulations/NonLinear/ac_opf_problem.html#NonlinearOPFResults"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#VeraGridEngine.Simulations.OPF.Formulations.NonLinear.ac_opf_problem.NonlinearOPFResults" title="Link to this definition"></a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">object</span></code></p>
+<p>Numerical non linear OPF results</p>
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.Simulations.OPF.Formulations.NonLinear.ac_opf_problem.NonlinearOPFResults.Pcost">
+<span class="sig-name descname"><span class="pre">Pcost</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">NDArray</span><span class="p"><span class="pre">[</span></span><span class="pre">float64</span><span class="p"><span class="pre">]</span></span></span><a class="headerlink" href="#VeraGridEngine.Simulations.OPF.Formulations.NonLinear.ac_opf_problem.NonlinearOPFResults.Pcost" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.Simulations.OPF.Formulations.NonLinear.ac_opf_problem.NonlinearOPFResults.Pg">
+<span class="sig-name descname"><span class="pre">Pg</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">NDArray</span><span class="p"><span class="pre">[</span></span><span class="pre">float64</span><span class="p"><span class="pre">]</span></span></span><a class="headerlink" href="#VeraGridEngine.Simulations.OPF.Formulations.NonLinear.ac_opf_problem.NonlinearOPFResults.Pg" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.Simulations.OPF.Formulations.NonLinear.ac_opf_problem.NonlinearOPFResults.Qg">
+<span class="sig-name descname"><span class="pre">Qg</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">NDArray</span><span class="p"><span class="pre">[</span></span><span class="pre">float64</span><span class="p"><span class="pre">]</span></span></span><a class="headerlink" href="#VeraGridEngine.Simulations.OPF.Formulations.NonLinear.ac_opf_problem.NonlinearOPFResults.Qg" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.Simulations.OPF.Formulations.NonLinear.ac_opf_problem.NonlinearOPFResults.Qsh">
+<span class="sig-name descname"><span class="pre">Qsh</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">NDArray</span><span class="p"><span class="pre">[</span></span><span class="pre">float64</span><span class="p"><span class="pre">]</span></span></span><a class="headerlink" href="#VeraGridEngine.Simulations.OPF.Formulations.NonLinear.ac_opf_problem.NonlinearOPFResults.Qsh" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.Simulations.OPF.Formulations.NonLinear.ac_opf_problem.NonlinearOPFResults.S">
+<span class="sig-name descname"><span class="pre">S</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">NDArray</span><span class="p"><span class="pre">[</span></span><span class="pre">complex128</span><span class="p"><span class="pre">]</span></span></span><a class="headerlink" href="#VeraGridEngine.Simulations.OPF.Formulations.NonLinear.ac_opf_problem.NonlinearOPFResults.S" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.Simulations.OPF.Formulations.NonLinear.ac_opf_problem.NonlinearOPFResults.Sf">
+<span class="sig-name descname"><span class="pre">Sf</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">NDArray</span><span class="p"><span class="pre">[</span></span><span class="pre">complex128</span><span class="p"><span class="pre">]</span></span></span><a class="headerlink" href="#VeraGridEngine.Simulations.OPF.Formulations.NonLinear.ac_opf_problem.NonlinearOPFResults.Sf" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.Simulations.OPF.Formulations.NonLinear.ac_opf_problem.NonlinearOPFResults.St">
+<span class="sig-name descname"><span class="pre">St</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">NDArray</span><span class="p"><span class="pre">[</span></span><span class="pre">complex128</span><span class="p"><span class="pre">]</span></span></span><a class="headerlink" href="#VeraGridEngine.Simulations.OPF.Formulations.NonLinear.ac_opf_problem.NonlinearOPFResults.St" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="VeraGridEngine.Simulations.OPF.Formulations.NonLinear.ac_opf_problem.NonlinearOPFResults.V">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">V</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">NDArray</span><span class="p"><span class="pre">[</span></span><span class="pre">complex128</span><span class="p"><span class="pre">]</span></span></span><a class="headerlink" href="#VeraGridEngine.Simulations.OPF.Formulations.NonLinear.ac_opf_problem.NonlinearOPFResults.V" title="Link to this definition"></a></dt>
+<dd><p>Complex voltage
+:return: CxVec</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.Simulations.OPF.Formulations.NonLinear.ac_opf_problem.NonlinearOPFResults.Va">
+<span class="sig-name descname"><span class="pre">Va</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">NDArray</span><span class="p"><span class="pre">[</span></span><span class="pre">float64</span><span class="p"><span class="pre">]</span></span></span><a class="headerlink" href="#VeraGridEngine.Simulations.OPF.Formulations.NonLinear.ac_opf_problem.NonlinearOPFResults.Va" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.Simulations.OPF.Formulations.NonLinear.ac_opf_problem.NonlinearOPFResults.Vm">
+<span class="sig-name descname"><span class="pre">Vm</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">NDArray</span><span class="p"><span class="pre">[</span></span><span class="pre">float64</span><span class="p"><span class="pre">]</span></span></span><a class="headerlink" href="#VeraGridEngine.Simulations.OPF.Formulations.NonLinear.ac_opf_problem.NonlinearOPFResults.Vm" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.Simulations.OPF.Formulations.NonLinear.ac_opf_problem.NonlinearOPFResults.converged">
+<span class="sig-name descname"><span class="pre">converged</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">bool</span></span><a class="headerlink" href="#VeraGridEngine.Simulations.OPF.Formulations.NonLinear.ac_opf_problem.NonlinearOPFResults.converged" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.Simulations.OPF.Formulations.NonLinear.ac_opf_problem.NonlinearOPFResults.error">
+<span class="sig-name descname"><span class="pre">error</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">float</span></span><a class="headerlink" href="#VeraGridEngine.Simulations.OPF.Formulations.NonLinear.ac_opf_problem.NonlinearOPFResults.error" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.Simulations.OPF.Formulations.NonLinear.ac_opf_problem.NonlinearOPFResults.hvdc_Pf">
+<span class="sig-name descname"><span class="pre">hvdc_Pf</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">NDArray</span><span class="p"><span class="pre">[</span></span><span class="pre">float64</span><span class="p"><span class="pre">]</span></span></span><a class="headerlink" href="#VeraGridEngine.Simulations.OPF.Formulations.NonLinear.ac_opf_problem.NonlinearOPFResults.hvdc_Pf" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.Simulations.OPF.Formulations.NonLinear.ac_opf_problem.NonlinearOPFResults.hvdc_loading">
+<span class="sig-name descname"><span class="pre">hvdc_loading</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">NDArray</span><span class="p"><span class="pre">[</span></span><span class="pre">float64</span><span class="p"><span class="pre">]</span></span></span><a class="headerlink" href="#VeraGridEngine.Simulations.OPF.Formulations.NonLinear.ac_opf_problem.NonlinearOPFResults.hvdc_loading" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="VeraGridEngine.Simulations.OPF.Formulations.NonLinear.ac_opf_problem.NonlinearOPFResults.initialize">
+<span class="sig-name descname"><span class="pre">initialize</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">nbus</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">nbr</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">nil</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">nsh</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">ng</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">nhvdc</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">ncap</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">nvsc</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">0</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../../_modules/VeraGridEngine/Simulations/OPF/Formulations/NonLinear/ac_opf_problem.html#NonlinearOPFResults.initialize"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#VeraGridEngine.Simulations.OPF.Formulations.NonLinear.ac_opf_problem.NonlinearOPFResults.initialize" title="Link to this definition"></a></dt>
+<dd><p>Initialize the arrays
+:param nbus: number of buses
+:param nbr: number of branches
+:param nsh: number of controllable shunt elements
+:param ng: number of generators
+:param nhvdc: number of HVDCs
+:param ncap: number of nodal capacity nodes
+:param nvsc: number of VSCs</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.Simulations.OPF.Formulations.NonLinear.ac_opf_problem.NonlinearOPFResults.iterations">
+<span class="sig-name descname"><span class="pre">iterations</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">int</span></span><a class="headerlink" href="#VeraGridEngine.Simulations.OPF.Formulations.NonLinear.ac_opf_problem.NonlinearOPFResults.iterations" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.Simulations.OPF.Formulations.NonLinear.ac_opf_problem.NonlinearOPFResults.lam_p">
+<span class="sig-name descname"><span class="pre">lam_p</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">NDArray</span><span class="p"><span class="pre">[</span></span><span class="pre">float64</span><span class="p"><span class="pre">]</span></span></span><a class="headerlink" href="#VeraGridEngine.Simulations.OPF.Formulations.NonLinear.ac_opf_problem.NonlinearOPFResults.lam_p" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.Simulations.OPF.Formulations.NonLinear.ac_opf_problem.NonlinearOPFResults.lam_q">
+<span class="sig-name descname"><span class="pre">lam_q</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">NDArray</span><span class="p"><span class="pre">[</span></span><span class="pre">float64</span><span class="p"><span class="pre">]</span></span></span><a class="headerlink" href="#VeraGridEngine.Simulations.OPF.Formulations.NonLinear.ac_opf_problem.NonlinearOPFResults.lam_q" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.Simulations.OPF.Formulations.NonLinear.ac_opf_problem.NonlinearOPFResults.load_power">
+<span class="sig-name descname"><span class="pre">load_power</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">NDArray</span><span class="p"><span class="pre">[</span></span><span class="pre">float64</span><span class="p"><span class="pre">]</span></span></span><a class="headerlink" href="#VeraGridEngine.Simulations.OPF.Formulations.NonLinear.ac_opf_problem.NonlinearOPFResults.load_power" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.Simulations.OPF.Formulations.NonLinear.ac_opf_problem.NonlinearOPFResults.loading">
+<span class="sig-name descname"><span class="pre">loading</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">NDArray</span><span class="p"><span class="pre">[</span></span><span class="pre">float64</span><span class="p"><span class="pre">]</span></span></span><a class="headerlink" href="#VeraGridEngine.Simulations.OPF.Formulations.NonLinear.ac_opf_problem.NonlinearOPFResults.loading" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="VeraGridEngine.Simulations.OPF.Formulations.NonLinear.ac_opf_problem.NonlinearOPFResults.merge">
+<span class="sig-name descname"><span class="pre">merge</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">other</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="#VeraGridEngine.Simulations.OPF.Formulations.NonLinear.ac_opf_problem.NonlinearOPFResults" title="VeraGridEngine.Simulations.OPF.Formulations.NonLinear.ac_opf_problem.NonlinearOPFResults"><span class="pre">NonlinearOPFResults</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">bus_idx</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">NDArray</span><span class="p"><span class="pre">[</span></span><span class="pre">int64</span><span class="p"><span class="pre">]</span></span></span></em>, <em class="sig-param"><span class="n"><span class="pre">br_idx</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">NDArray</span><span class="p"><span class="pre">[</span></span><span class="pre">int64</span><span class="p"><span class="pre">]</span></span></span></em>, <em class="sig-param"><span class="n"><span class="pre">il_idx</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">NDArray</span><span class="p"><span class="pre">[</span></span><span class="pre">int64</span><span class="p"><span class="pre">]</span></span></span></em>, <em class="sig-param"><span class="n"><span class="pre">gen_idx</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">NDArray</span><span class="p"><span class="pre">[</span></span><span class="pre">int64</span><span class="p"><span class="pre">]</span></span></span></em>, <em class="sig-param"><span class="n"><span class="pre">hvdc_idx</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">NDArray</span><span class="p"><span class="pre">[</span></span><span class="pre">int64</span><span class="p"><span class="pre">]</span></span></span></em>, <em class="sig-param"><span class="n"><span class="pre">ncap_idx</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">NDArray</span><span class="p"><span class="pre">[</span></span><span class="pre">int64</span><span class="p"><span class="pre">]</span></span></span></em>, <em class="sig-param"><span class="n"><span class="pre">contshunt_idx</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">NDArray</span><span class="p"><span class="pre">[</span></span><span class="pre">int64</span><span class="p"><span class="pre">]</span></span></span></em>, <em class="sig-param"><span class="n"><span class="pre">acopf_mode</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">vsc_idx</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">NDArray</span><span class="p"><span class="pre">[</span></span><span class="pre">int64</span><span class="p"><span class="pre">]</span></span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../../_modules/VeraGridEngine/Simulations/OPF/Formulations/NonLinear/ac_opf_problem.html#NonlinearOPFResults.merge"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#VeraGridEngine.Simulations.OPF.Formulations.NonLinear.ac_opf_problem.NonlinearOPFResults.merge" title="Link to this definition"></a></dt>
+<dd><dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>other</strong></p></li>
+<li><p><strong>bus_idx</strong></p></li>
+<li><p><strong>br_idx</strong></p></li>
+<li><p><strong>il_idx</strong></p></li>
+<li><p><strong>gen_idx</strong></p></li>
+<li><p><strong>hvdc_idx</strong></p></li>
+<li><p><strong>ncap_idx</strong></p></li>
+<li><p><strong>contshunt_idx</strong></p></li>
+<li><p><strong>acopf_mode</strong></p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.Simulations.OPF.Formulations.NonLinear.ac_opf_problem.NonlinearOPFResults.nodal_capacity">
+<span class="sig-name descname"><span class="pre">nodal_capacity</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">NDArray</span><span class="p"><span class="pre">[</span></span><span class="pre">float64</span><span class="p"><span class="pre">]</span></span></span><a class="headerlink" href="#VeraGridEngine.Simulations.OPF.Formulations.NonLinear.ac_opf_problem.NonlinearOPFResults.nodal_capacity" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.Simulations.OPF.Formulations.NonLinear.ac_opf_problem.NonlinearOPFResults.sl_sf">
+<span class="sig-name descname"><span class="pre">sl_sf</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">NDArray</span><span class="p"><span class="pre">[</span></span><span class="pre">float64</span><span class="p"><span class="pre">]</span></span></span><a class="headerlink" href="#VeraGridEngine.Simulations.OPF.Formulations.NonLinear.ac_opf_problem.NonlinearOPFResults.sl_sf" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.Simulations.OPF.Formulations.NonLinear.ac_opf_problem.NonlinearOPFResults.sl_st">
+<span class="sig-name descname"><span class="pre">sl_st</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">NDArray</span><span class="p"><span class="pre">[</span></span><span class="pre">float64</span><span class="p"><span class="pre">]</span></span></span><a class="headerlink" href="#VeraGridEngine.Simulations.OPF.Formulations.NonLinear.ac_opf_problem.NonlinearOPFResults.sl_st" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.Simulations.OPF.Formulations.NonLinear.ac_opf_problem.NonlinearOPFResults.sl_vmax">
+<span class="sig-name descname"><span class="pre">sl_vmax</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">NDArray</span><span class="p"><span class="pre">[</span></span><span class="pre">float64</span><span class="p"><span class="pre">]</span></span></span><a class="headerlink" href="#VeraGridEngine.Simulations.OPF.Formulations.NonLinear.ac_opf_problem.NonlinearOPFResults.sl_vmax" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.Simulations.OPF.Formulations.NonLinear.ac_opf_problem.NonlinearOPFResults.sl_vmin">
+<span class="sig-name descname"><span class="pre">sl_vmin</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">NDArray</span><span class="p"><span class="pre">[</span></span><span class="pre">float64</span><span class="p"><span class="pre">]</span></span></span><a class="headerlink" href="#VeraGridEngine.Simulations.OPF.Formulations.NonLinear.ac_opf_problem.NonlinearOPFResults.sl_vmin" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.Simulations.OPF.Formulations.NonLinear.ac_opf_problem.NonlinearOPFResults.tap_module">
+<span class="sig-name descname"><span class="pre">tap_module</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">NDArray</span><span class="p"><span class="pre">[</span></span><span class="pre">float64</span><span class="p"><span class="pre">]</span></span></span><a class="headerlink" href="#VeraGridEngine.Simulations.OPF.Formulations.NonLinear.ac_opf_problem.NonlinearOPFResults.tap_module" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.Simulations.OPF.Formulations.NonLinear.ac_opf_problem.NonlinearOPFResults.tap_phase">
+<span class="sig-name descname"><span class="pre">tap_phase</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">NDArray</span><span class="p"><span class="pre">[</span></span><span class="pre">float64</span><span class="p"><span class="pre">]</span></span></span><a class="headerlink" href="#VeraGridEngine.Simulations.OPF.Formulations.NonLinear.ac_opf_problem.NonlinearOPFResults.tap_phase" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.Simulations.OPF.Formulations.NonLinear.ac_opf_problem.NonlinearOPFResults.voltage">
+<span class="sig-name descname"><span class="pre">voltage</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">NDArray</span><span class="p"><span class="pre">[</span></span><span class="pre">complex128</span><span class="p"><span class="pre">]</span></span></span><a class="headerlink" href="#VeraGridEngine.Simulations.OPF.Formulations.NonLinear.ac_opf_problem.NonlinearOPFResults.voltage" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.Simulations.OPF.Formulations.NonLinear.ac_opf_problem.NonlinearOPFResults.vsc_It">
+<span class="sig-name descname"><span class="pre">vsc_It</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">NDArray</span><span class="p"><span class="pre">[</span></span><span class="pre">float64</span><span class="p"><span class="pre">]</span></span></span><a class="headerlink" href="#VeraGridEngine.Simulations.OPF.Formulations.NonLinear.ac_opf_problem.NonlinearOPFResults.vsc_It" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.Simulations.OPF.Formulations.NonLinear.ac_opf_problem.NonlinearOPFResults.vsc_Pf">
+<span class="sig-name descname"><span class="pre">vsc_Pf</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">NDArray</span><span class="p"><span class="pre">[</span></span><span class="pre">float64</span><span class="p"><span class="pre">]</span></span></span><a class="headerlink" href="#VeraGridEngine.Simulations.OPF.Formulations.NonLinear.ac_opf_problem.NonlinearOPFResults.vsc_Pf" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.Simulations.OPF.Formulations.NonLinear.ac_opf_problem.NonlinearOPFResults.vsc_Pt">
+<span class="sig-name descname"><span class="pre">vsc_Pt</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">NDArray</span><span class="p"><span class="pre">[</span></span><span class="pre">float64</span><span class="p"><span class="pre">]</span></span></span><a class="headerlink" href="#VeraGridEngine.Simulations.OPF.Formulations.NonLinear.ac_opf_problem.NonlinearOPFResults.vsc_Pt" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.Simulations.OPF.Formulations.NonLinear.ac_opf_problem.NonlinearOPFResults.vsc_Qt">
+<span class="sig-name descname"><span class="pre">vsc_Qt</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">NDArray</span><span class="p"><span class="pre">[</span></span><span class="pre">float64</span><span class="p"><span class="pre">]</span></span></span><a class="headerlink" href="#VeraGridEngine.Simulations.OPF.Formulations.NonLinear.ac_opf_problem.NonlinearOPFResults.vsc_Qt" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VeraGridEngine.Simulations.OPF.Formulations.NonLinear.ac_opf_problem.NonlinearOPFResults.vsc_loading">
+<span class="sig-name descname"><span class="pre">vsc_loading</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">NDArray</span><span class="p"><span class="pre">[</span></span><span class="pre">float64</span><span class="p"><span class="pre">]</span></span></span><a class="headerlink" href="#VeraGridEngine.Simulations.OPF.Formulations.NonLinear.ac_opf_problem.NonlinearOPFResults.vsc_loading" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+</dd></dl>
+
+</section>
+<section id="module-VeraGridEngine.Simulations.OPF.Formulations.NonLinear">
+<span id="module-contents"></span><h2>Module contents<a class="headerlink" href="#module-VeraGridEngine.Simulations.OPF.Formulations.NonLinear" title="Link to this heading"></a></h2>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2025, Santiago Peñate Vera et. al..</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

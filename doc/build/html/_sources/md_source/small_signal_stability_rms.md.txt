@@ -1,5 +1,14 @@
 # 🔍 Small-Signal Stability Analysis
 
+## Settings
+
+Open **Settings** and select the corresponding page:
+
+**RMS Small-Signal**
+
+![RMS Small-Signal settings](figures/settings/vg-setting-rms-small-signal.png)
+
+
 RMS Small-Signal stability analysis linearizes the RMS dynamic model around one operating point and computes the corresponding eigenvalues and modal information.
 
 Before running the RMS Small-Signal assessment, a power-flow solution must exist because the RMS model is initialized from that operating point.

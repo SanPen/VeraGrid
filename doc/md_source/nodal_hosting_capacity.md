@@ -1,10 +1,19 @@
 # 🏭 Nodal hosting capacity
 
+## Settings
+
+Open **Settings** and select the corresponding page:
+
+**Nodal Hosting Capacity**
+
+![Nodal Hosting Capacity settings](figures/settings/vg-setting-nodal-hosting-capacity.png)
+
+
 The hosting capacity on VeraGrid is just a modification that lives in the respective
 linear and non-linear optimal power flow routines.
 
-![](figures/settings-opf.png)
-![](figures/settings-nhc.png)
+![OPF general settings](figures/settings/vg-setting-opf-general.png)
+
 
 ---
 
@@ -50,8 +59,8 @@ Before running a nodal hosting capacity study, verify:
 
 #### Step 2 — Path A: Running via the VeraGrid GUI
 1. **Load Your Grid**: Open a `.veragrid` model with branch ratings and generator/load limits configured.
-2. **Configure OPF Settings (`settings-opf.png`)**: Select the linear or non-linear OPF formulation (`ACOPFstd` for full AC constraints) and solver tolerances.
-3. **Configure Nodal Hosting Capacity Settings (`settings-nhc.png`)**: Enable `optimize_nodal_capacity`, select the candidate buses (`capacity_nodes_idx`), and choose the hosting direction (`nodal_capacity_sign > 0` for generation, `< 0` for load).
+2. **Configure OPF Settings (**Settings → Optimal Power Flow**)**: Select the linear or non-linear OPF formulation (`ACOPFstd` for full AC constraints) and solver tolerances.
+3. **Configure Nodal Hosting Capacity Settings (**Settings → Nodal Hosting Capacity**)**: Enable `optimize_nodal_capacity`, select the candidate buses (`capacity_nodes_idx`), and choose the hosting direction (`nodal_capacity_sign > 0` for generation, `< 0` for load).
 4. **Run OPF & Inspect Results**: Execute the OPF study and inspect `NodalCapacityTimeSeriesResults` (`capacity_nodes_idx` and `nodal_capacity`).
 
 #### Step 3 — Path B: End-to-End Python API Workflow

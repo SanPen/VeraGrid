@@ -32,6 +32,9 @@ from VeraGridEngine.Devices.Diagrams.map_location import MapLocation
 from VeraGrid.Gui.Diagrams.MapWidget.Tiles.vector_tile_renderer import MapLayer
 from VeraGrid.Gui.Diagrams.PowerInfrastructure.power_infrastructure import PowerFeature, PowerLayer
 from VeraGrid.Gui.Diagrams.PowerInfrastructure.power_to_circuit import power_features_to_circuit, ConnectionAggressiveness
+from VeraGrid.Gui.Diagrams.PowerInfrastructure.power_grid_assembly import assemble_osm_transmission
+from VeraGrid.Gui.Diagrams.PowerInfrastructure.power_circuit_enrichment import active_topology
+from VeraGrid.Gui.Diagrams.PowerInfrastructure.power_import_worker import PowerImportWorker
 from VeraGrid.Gui.Diagrams.PowerInfrastructure.island_repair_dialog import IslandRepairDialog
 from VeraGrid.Gui.Diagrams.PowerInfrastructure.power_import_dialog import PowerImportDialog, PowerAreaSelector
 from VeraGrid.Gui.Diagrams.diagram_colouring import DiagramColouring
@@ -967,6 +970,30 @@ def _cancel_initial_power_area() -> None:
     QtTest.QTest.keyClick(selector, QtCore.Qt.Key.Key_Escape)
 
 
+def _accept_osm_import_error_log() -> None:
+    """Verify that an import failure is displayed in a log dialogue.
+
+    :return: None.
+    """
+    dialog: QtWidgets.QWidget | None = QtWidgets.QApplication.activeModalWidget()
+    assert isinstance(dialog, LogsDialogue)
+    assert dialog.logger.has_errors()
+    dialog.accept()
+
+
+def _dismiss_unexpected_import_log() -> None:
+    """Close and print any unexpected import failure during the GUI scenario.
+
+    :return: None.
+    """
+    dialog: QtWidgets.QWidget | None = QtWidgets.QApplication.activeModalWidget()
+    if isinstance(dialog, LogsDialogue):
+        print([(entry.msg, entry.value) for entry in dialog.logger.entries], flush=True)
+        dialog.accept()
+    else:
+        pass
+
+
 def _scenario_imported_power_map() -> None:
     """Draw an imported circuit and its reduced line geometry on the map.
 
@@ -994,6 +1021,8 @@ def _scenario_imported_power_map() -> None:
     assert dialog.ui.zoom_spinBox.value() == 17
     assert dialog.ui.snap_distance_spinBox.value() == 50
     assert dialog.ui.aggressiveness_comboBox.currentData() == ConnectionAggressiveness.Conservative
+    assert dialog.ui.assemble_check.isChecked() and dialog.ui.minimum_voltage.value() == 60.0
+    assert dialog.ui.maximum_gap.value() == 5.0
     QtCore.QTimer.singleShot(0, _accept_power_import_dialog)
     assert dialog.exec() == QtWidgets.QDialog.DialogCode.Accepted
     assert dialog.ui.zoom_spinBox.value() == 14
@@ -1128,6 +1157,53 @@ def _scenario_imported_power_map() -> None:
     assert other_editor.graphics_manager.query(existing_generator) is not None
     assert other_diagram.query_point(mapped_station).label_offset_x == 12.0
     assert editor.diagram.query_point(mapped_station) is station_location
+    editor._power_import_circuit = circuit
+    QtCore.QTimer.singleShot(0, _accept_osm_import_error_log)
+    editor.fail_osm_power_import('Tile download failed')
+    assert any('Tile download failed' in entry.value for entry in editor._power_import_log.entries)
+    gui.stop_all_threads()
+    app.processEvents()
+
+
+def _scenario_assembled_power_import() -> None:
+    """Transfer an assembled 20 kV network through the map import path.
+
+    :return: None.
+    """
+    app: QtWidgets.QApplication = QtWidgets.QApplication.instance() or QtWidgets.QApplication(sys.argv)
+    gui: VeraGridMainGUI = VeraGridMainGUI()
+    grid: vge.MultiCircuit = vge.MultiCircuit()
+    diagram: MapDiagram = MapDiagram(name='Map', tile_source=gui.diagrams_tab.tile_sources[0].tile_set_name)
+    grid.add_diagram(diagram)
+    gui.circuit = grid
+    gui.diagrams_tab.create_circuit_stored_diagrams()
+    editor: GridMapWidget = gui.diagrams_tab.diagram_widgets_list[0]
+    features: list[PowerFeature] = [
+        PowerFeature(PowerLayer.Line, 1, 'LineString', [[1.0, 2.0], [1.01, 2.0]],
+                     dict(osm_id=1, voltage=20.0), 12, 1, 1),
+        PowerFeature(PowerLayer.Line, 2, 'LineString', [[1.011, 2.0], [1.02, 2.0]],
+                     dict(osm_id=2, voltage=20.0), 12, 1, 1),
+    ]
+    imported, logger = assemble_osm_transmission(features, 11.0, 0.2, 50.0, endpoint_snap_m=0.0)
+    editor._power_import_circuit = grid
+    editor._power_import_diagram = editor.diagram
+    editor._power_import_worker = PowerImportWorker(0, 0, 1, 1, 12, '/tmp', 0, assemble=True)
+    QtCore.QTimer.singleShot(0, _dismiss_unexpected_import_log)
+    editor.finish_osm_power_import(imported, logger)
+    roots = active_topology(grid, False, False)
+    assert len(grid.lines) == 3 and all(line.active for line in grid.lines)
+    assert len({roots[bus.idtag] for bus in grid.buses}) == 1
+    assert len(grid.overhead_line_types) == 1 and len(grid.wire_types) == 1
+    assert all(line.template is grid.overhead_line_types[0] for line in grid.lines)
+    grid.add_bus(vge.Bus(name='Existing isolated bus', Vnom=20.0))
+    repeated, repeated_log = assemble_osm_transmission(features, 11.0, 0.2, 50.0, endpoint_snap_m=0.0)
+    editor._power_import_circuit = grid
+    editor._power_import_diagram = editor.diagram
+    editor._power_import_worker = PowerImportWorker(0, 0, 1, 1, 12, '/tmp', 0, assemble=True)
+    QtCore.QTimer.singleShot(0, _accept_osm_import_error_log)
+    editor.finish_osm_power_import(repeated, repeated_log)
+    assert any('active electrical islands' in entry.value for entry in editor._power_import_log.entries)
+    assert len(grid.lines) == 3
     gui.stop_all_threads()
     app.processEvents()
 
@@ -1408,6 +1484,8 @@ def main() -> None:
         _scenario_designer_action_roundtrip(tmp_path)
     elif scenario == "imported_power_map":
         _scenario_imported_power_map()
+    elif scenario == "assembled_power_import":
+        _scenario_assembled_power_import()
     elif scenario == "merge_zero_voltage":
         _scenario_merge_zero_voltage()
     elif scenario == "map_voltage_colouring":

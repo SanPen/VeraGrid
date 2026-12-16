@@ -20,14 +20,6 @@ VeraGridEngine.Utils.Sparse.convert\_to\_matrix\_market module
    :show-inheritance:
    :undoc-members:
 
-VeraGridEngine.Utils.Sparse.csc module
---------------------------------------
-
-.. automodule:: VeraGridEngine.Utils.Sparse.csc
-   :members:
-   :show-inheritance:
-   :undoc-members:
-
 VeraGridEngine.Utils.Sparse.csc2 module
 ---------------------------------------
 

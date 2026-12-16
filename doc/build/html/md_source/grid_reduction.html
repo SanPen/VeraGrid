@@ -6,16 +6,16 @@
   <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>👾 Grid Reduction &mdash; VeraGrid 7.0.0 documentation</title>
+  <title>👾 Grid Reduction &mdash; VeraGrid 7.0.3 documentation</title>
       <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=b86133f3" />
       <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=9edc463e" />
       <link rel="stylesheet" type="text/css" href="../_static/graphviz.css?v=4ae1632d" />
-      <link rel="stylesheet" type="text/css" href="../_static/style.css?v=ba3a54df" />
+      <link rel="stylesheet" type="text/css" href="../_static/style.css?v=551622eb" />
 
   
       <script src="../_static/jquery.js?v=5d32c60e"></script>
       <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
-      <script src="../_static/documentation_options.js?v=efe5be6f"></script>
+      <script src="../_static/documentation_options.js?v=d81d3405"></script>
       <script src="../_static/doctools.js?v=fd6eb6e6"></script>
       <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../_static/js/theme.js"></script>
@@ -35,6 +35,7 @@
           
           <a href="../index.html" class="icon icon-home">
             VeraGrid
+              <img src="../_static/veragrid-logo.svg" class="logo" alt="Logo"/>
           </a>
 <div role="search">
   <form id="rtd-search-form" class="wy-form" action="../search.html" method="get">
@@ -54,9 +55,12 @@
 <li class="toctree-l1"><a class="reference internal" href="device_relationships.html">🌟 Device Relationship Graph</a></li>
 <li class="toctree-l1"><a class="reference internal" href="model_debugging.html">🪲 Model debugging</a></li>
 <li class="toctree-l1"><a class="reference internal" href="file_operations.html">💾 File loading and saving</a></li>
+<li class="toctree-l1"><a class="reference internal" href="import.html">Importing data</a></li>
+<li class="toctree-l1"><a class="reference internal" href="export.html">Exporting data</a></li>
 <li class="toctree-l1"><a class="reference internal" href="topology.html">🌵 Topology</a></li>
 <li class="toctree-l1"><a class="reference internal" href="clustering.html">🎳 Clustering</a></li>
 <li class="toctree-l1 current"><a class="current reference internal" href="#">👾 Grid Reduction</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="#settings">Settings</a></li>
 <li class="toctree-l2"><a class="reference internal" href="#zero-to-hero-guide-grid-reduction">0. Zero-to-Hero Guide: Grid Reduction</a><ul>
 <li class="toctree-l3"><a class="reference internal" href="#conceptual-mathematical-foundations">0.1 Conceptual &amp; Mathematical Foundations</a><ul>
 <li class="toctree-l4"><a class="reference internal" href="#level-1-why-planning-style-grid-reduction-matters">Level 1 — Why Planning-Style Grid Reduction Matters</a></li>
@@ -139,6 +143,13 @@
              
   <section class="tex2jax_ignore mathjax_ignore" id="grid-reduction">
 <h1>👾 Grid Reduction<a class="headerlink" href="#grid-reduction" title="Link to this heading"></a></h1>
+<section id="settings">
+<h2>Settings<a class="headerlink" href="#settings" title="Link to this heading"></a></h2>
+<p>Open <strong>Settings</strong> and select the corresponding page:</p>
+<p><strong>Grid Reduction</strong></p>
+<p><img alt="Grid Reduction settings" src="../_images/vg-setting-grid-reduction.png" /></p>
+<p><strong>Branch Rating</strong></p>
+<p><img alt="Branch Rating settings" src="../_images/vg-setting-branch-rating.png" /></p>
 <p>VeraGrid has the ability to perform planning-style grid reductions.</p>
 <p>A) From the schematic:</p>
 <ol class="arabic simple">
@@ -156,6 +167,7 @@ By accepting, the grid will be reduced according to the theory developed by [1].
 You can expect that the reduced grid flows behave roughly like the original grid.</p>
 <p>Changing the injections, or further topological changes will alter the equivalent behavior.</p>
 <p>This action cannot be undone.</p>
+</section>
 <hr class="docutils" />
 <section id="zero-to-hero-guide-grid-reduction">
 <h2>0. Zero-to-Hero Guide: Grid Reduction<a class="headerlink" href="#zero-to-hero-guide-grid-reduction" title="Link to this heading"></a></h2>
@@ -235,7 +247,7 @@ S_{\text{eq}} = V_b \odot I_{\text{eq}}^*"/></p>
 <span class="kn">import</span><span class="w"> </span><span class="nn">VeraGridEngine</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">vg</span>
 
 <span class="c1"># 1. Load grid and solve base-case power flow</span>
-<span class="n">grid</span> <span class="o">=</span> <span class="n">vg</span><span class="o">.</span><span class="n">open_file</span><span class="p">(</span><span class="s2">"case118.m"</span><span class="p">)</span>
+<span class="n">grid</span> <span class="o">=</span> <span class="n">vg</span><span class="o">.</span><span class="n">open_file</span><span class="p">(</span><span class="s2">&quot;case118.m&quot;</span><span class="p">)</span>
 <span class="n">pf_res</span> <span class="o">=</span> <span class="n">vg</span><span class="o">.</span><span class="n">power_flow</span><span class="p">(</span><span class="n">grid</span><span class="o">=</span><span class="n">grid</span><span class="p">)</span>
 
 <span class="c1"># 2. Define 0-based indices of external buses E to eliminate</span>
@@ -271,7 +283,7 @@ S_{\text{eq}} = V_b \odot I_{\text{eq}}^*"/></p>
 
 <span class="c1"># 6. Verify reduced network power flow</span>
 <span class="n">pf_ds</span> <span class="o">=</span> <span class="n">vg</span><span class="o">.</span><span class="n">power_flow</span><span class="p">(</span><span class="n">grid</span><span class="o">=</span><span class="n">grid_di_shi</span><span class="p">)</span>
-<span class="nb">print</span><span class="p">(</span><span class="s2">"Di-Shi converged:"</span><span class="p">,</span> <span class="n">pf_ds</span><span class="o">.</span><span class="n">converged</span><span class="p">,</span> <span class="s2">"| Buses remaining:"</span><span class="p">,</span> <span class="nb">len</span><span class="p">(</span><span class="n">grid_di_shi</span><span class="o">.</span><span class="n">buses</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Di-Shi converged:&quot;</span><span class="p">,</span> <span class="n">pf_ds</span><span class="o">.</span><span class="n">converged</span><span class="p">,</span> <span class="s2">&quot;| Buses remaining:&quot;</span><span class="p">,</span> <span class="nb">len</span><span class="p">(</span><span class="n">grid_di_shi</span><span class="o">.</span><span class="n">buses</span><span class="p">))</span>
 </pre></div>
 </div>
 </section>
@@ -309,7 +321,7 @@ S_{\text{eq}} = V_b \odot I_{\text{eq}}^*"/></p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
 <span class="kn">import</span><span class="w"> </span><span class="nn">VeraGridEngine</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">vg</span>
 
-<span class="n">grid</span> <span class="o">=</span> <span class="n">vg</span><span class="o">.</span><span class="n">open_file</span><span class="p">(</span><span class="s1">'case118.m'</span><span class="p">)</span>
+<span class="n">grid</span> <span class="o">=</span> <span class="n">vg</span><span class="o">.</span><span class="n">open_file</span><span class="p">(</span><span class="s1">&#39;case118.m&#39;</span><span class="p">)</span>
 
 <span class="n">pf_res</span> <span class="o">=</span> <span class="n">vg</span><span class="o">.</span><span class="n">power_flow</span><span class="p">(</span><span class="n">grid</span><span class="o">=</span><span class="n">grid</span><span class="p">)</span>
 
@@ -484,7 +496,7 @@ and does not account for transformer taps, shunts and other modifications.</p>
 <span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.Topology.GridReduction.ptdf_grid_reduction</span><span class="w"> </span><span class="kn">import</span> <span class="n">ptdf_reduction</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.Topology.GridReduction.ward_equivalents</span><span class="w"> </span><span class="kn">import</span> <span class="n">ward_standard_reduction</span>
 
-<span class="n">fname</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="s1">'..'</span><span class="p">,</span> <span class="s1">'..'</span><span class="p">,</span> <span class="s1">'tests'</span><span class="p">,</span> <span class="s1">'data'</span><span class="p">,</span> <span class="s1">'grids'</span><span class="p">,</span> <span class="s1">'Matpower'</span><span class="p">,</span> <span class="s1">'case118.m'</span><span class="p">)</span>
+<span class="n">fname</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="s1">&#39;..&#39;</span><span class="p">,</span> <span class="s1">&#39;..&#39;</span><span class="p">,</span> <span class="s1">&#39;tests&#39;</span><span class="p">,</span> <span class="s1">&#39;data&#39;</span><span class="p">,</span> <span class="s1">&#39;grids&#39;</span><span class="p">,</span> <span class="s1">&#39;Matpower&#39;</span><span class="p">,</span> <span class="s1">&#39;case118.m&#39;</span><span class="p">)</span>
 
 <span class="n">grid</span> <span class="o">=</span> <span class="n">vg</span><span class="o">.</span><span class="n">open_file</span><span class="p">(</span><span class="n">fname</span><span class="p">)</span>
 
@@ -531,7 +543,7 @@ and does not account for transformer taps, shunts and other modifications.</p>
                 <span class="n">logger</span><span class="o">=</span><span class="n">vg</span><span class="o">.</span><span class="n">Logger</span><span class="p">()</span>
             <span class="p">)</span>
         <span class="k">else</span><span class="p">:</span>
-            <span class="k">raise</span> <span class="ne">Exception</span><span class="p">(</span><span class="s2">"Method not found :("</span><span class="p">)</span>
+            <span class="k">raise</span> <span class="ne">Exception</span><span class="p">(</span><span class="s2">&quot;Method not found :(&quot;</span><span class="p">)</span>
 
         <span class="c1"># run a power flow after</span>
         <span class="n">pf_res2</span> <span class="o">=</span> <span class="n">vg</span><span class="o">.</span><span class="n">power_flow</span><span class="p">(</span><span class="n">grid</span><span class="o">=</span><span class="n">grid2</span><span class="p">,</span> <span class="n">options</span><span class="o">=</span><span class="n">pf_opt</span><span class="p">)</span>
@@ -544,22 +556,22 @@ and does not account for transformer taps, shunts and other modifications.</p>
 
             <span class="k">if</span> <span class="n">Sf_pre</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
                 <span class="n">flow_d2</span><span class="p">[</span><span class="n">br</span><span class="o">.</span><span class="n">idtag</span><span class="p">]</span> <span class="o">=</span> <span class="p">{</span>
-                    <span class="s2">"name"</span><span class="p">:</span> <span class="n">br</span><span class="o">.</span><span class="n">name</span><span class="p">,</span>
-                    <span class="s2">"Pf pre"</span><span class="p">:</span> <span class="n">Sf_pre</span><span class="o">.</span><span class="n">real</span><span class="p">,</span>
-                    <span class="s2">"Pf post"</span><span class="p">:</span> <span class="n">pf_res2</span><span class="o">.</span><span class="n">Sf</span><span class="p">[</span><span class="n">k</span><span class="p">]</span><span class="o">.</span><span class="n">real</span><span class="p">,</span>
-                    <span class="s2">"Pf err"</span><span class="p">:</span> <span class="nb">abs</span><span class="p">(</span><span class="n">Sf_pre</span><span class="o">.</span><span class="n">real</span> <span class="o">-</span> <span class="n">pf_res2</span><span class="o">.</span><span class="n">Sf</span><span class="p">[</span><span class="n">k</span><span class="p">]</span><span class="o">.</span><span class="n">real</span><span class="p">),</span>
-                    <span class="s2">"Pf err %"</span><span class="p">:</span> <span class="nb">abs</span><span class="p">(</span><span class="n">Sf_pre</span><span class="o">.</span><span class="n">real</span> <span class="o">-</span> <span class="n">pf_res2</span><span class="o">.</span><span class="n">Sf</span><span class="p">[</span><span class="n">k</span><span class="p">]</span><span class="o">.</span><span class="n">real</span><span class="p">)</span> <span class="o">/</span> <span class="n">Sf_pre</span><span class="o">.</span><span class="n">real</span><span class="p">,</span>
-                    <span class="s2">"Qf pre"</span><span class="p">:</span> <span class="n">Sf_pre</span><span class="o">.</span><span class="n">imag</span><span class="p">,</span>
-                    <span class="s2">"Qf post"</span><span class="p">:</span> <span class="n">pf_res2</span><span class="o">.</span><span class="n">Sf</span><span class="p">[</span><span class="n">k</span><span class="p">]</span><span class="o">.</span><span class="n">imag</span><span class="p">,</span>
-                    <span class="s2">"Qf err"</span><span class="p">:</span> <span class="nb">abs</span><span class="p">(</span><span class="n">Sf_pre</span><span class="o">.</span><span class="n">imag</span> <span class="o">-</span> <span class="n">pf_res2</span><span class="o">.</span><span class="n">Sf</span><span class="p">[</span><span class="n">k</span><span class="p">]</span><span class="o">.</span><span class="n">imag</span><span class="p">),</span>
+                    <span class="s2">&quot;name&quot;</span><span class="p">:</span> <span class="n">br</span><span class="o">.</span><span class="n">name</span><span class="p">,</span>
+                    <span class="s2">&quot;Pf pre&quot;</span><span class="p">:</span> <span class="n">Sf_pre</span><span class="o">.</span><span class="n">real</span><span class="p">,</span>
+                    <span class="s2">&quot;Pf post&quot;</span><span class="p">:</span> <span class="n">pf_res2</span><span class="o">.</span><span class="n">Sf</span><span class="p">[</span><span class="n">k</span><span class="p">]</span><span class="o">.</span><span class="n">real</span><span class="p">,</span>
+                    <span class="s2">&quot;Pf err&quot;</span><span class="p">:</span> <span class="nb">abs</span><span class="p">(</span><span class="n">Sf_pre</span><span class="o">.</span><span class="n">real</span> <span class="o">-</span> <span class="n">pf_res2</span><span class="o">.</span><span class="n">Sf</span><span class="p">[</span><span class="n">k</span><span class="p">]</span><span class="o">.</span><span class="n">real</span><span class="p">),</span>
+                    <span class="s2">&quot;Pf err %&quot;</span><span class="p">:</span> <span class="nb">abs</span><span class="p">(</span><span class="n">Sf_pre</span><span class="o">.</span><span class="n">real</span> <span class="o">-</span> <span class="n">pf_res2</span><span class="o">.</span><span class="n">Sf</span><span class="p">[</span><span class="n">k</span><span class="p">]</span><span class="o">.</span><span class="n">real</span><span class="p">)</span> <span class="o">/</span> <span class="n">Sf_pre</span><span class="o">.</span><span class="n">real</span><span class="p">,</span>
+                    <span class="s2">&quot;Qf pre&quot;</span><span class="p">:</span> <span class="n">Sf_pre</span><span class="o">.</span><span class="n">imag</span><span class="p">,</span>
+                    <span class="s2">&quot;Qf post&quot;</span><span class="p">:</span> <span class="n">pf_res2</span><span class="o">.</span><span class="n">Sf</span><span class="p">[</span><span class="n">k</span><span class="p">]</span><span class="o">.</span><span class="n">imag</span><span class="p">,</span>
+                    <span class="s2">&quot;Qf err&quot;</span><span class="p">:</span> <span class="nb">abs</span><span class="p">(</span><span class="n">Sf_pre</span><span class="o">.</span><span class="n">imag</span> <span class="o">-</span> <span class="n">pf_res2</span><span class="o">.</span><span class="n">Sf</span><span class="p">[</span><span class="n">k</span><span class="p">]</span><span class="o">.</span><span class="n">imag</span><span class="p">),</span>
                 <span class="p">}</span>
 
         <span class="n">df_flow_comp</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">(</span><span class="n">data</span><span class="o">=</span><span class="n">flow_d2</span><span class="p">)</span><span class="o">.</span><span class="n">transpose</span><span class="p">()</span>
 
         <span class="nb">print</span><span class="p">()</span>
         <span class="nb">print</span><span class="p">(</span><span class="n">pf_method</span><span class="o">.</span><span class="n">value</span><span class="p">,</span> <span class="n">method</span><span class="o">.</span><span class="n">value</span><span class="p">)</span>
-        <span class="nb">print</span><span class="p">(</span><span class="s2">"Mean error:"</span><span class="p">,</span> <span class="n">df_flow_comp</span><span class="p">[</span><span class="s2">"Pf err"</span><span class="p">]</span><span class="o">.</span><span class="n">mean</span><span class="p">(),</span> <span class="s1">'+-'</span><span class="p">,</span> <span class="n">df_flow_comp</span><span class="p">[</span><span class="s2">"Pf err"</span><span class="p">]</span><span class="o">.</span><span class="n">std</span><span class="p">())</span>
-        <span class="nb">print</span><span class="p">(</span><span class="s2">"Mean error %:"</span><span class="p">,</span> <span class="n">df_flow_comp</span><span class="p">[</span><span class="s2">"Pf err %"</span><span class="p">]</span><span class="o">.</span><span class="n">mean</span><span class="p">(),</span> <span class="s1">'+-'</span><span class="p">,</span> <span class="n">df_flow_comp</span><span class="p">[</span><span class="s2">"Pf err %"</span><span class="p">]</span><span class="o">.</span><span class="n">std</span><span class="p">())</span>
+        <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Mean error:&quot;</span><span class="p">,</span> <span class="n">df_flow_comp</span><span class="p">[</span><span class="s2">&quot;Pf err&quot;</span><span class="p">]</span><span class="o">.</span><span class="n">mean</span><span class="p">(),</span> <span class="s1">&#39;+-&#39;</span><span class="p">,</span> <span class="n">df_flow_comp</span><span class="p">[</span><span class="s2">&quot;Pf err&quot;</span><span class="p">]</span><span class="o">.</span><span class="n">std</span><span class="p">())</span>
+        <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Mean error %:&quot;</span><span class="p">,</span> <span class="n">df_flow_comp</span><span class="p">[</span><span class="s2">&quot;Pf err %&quot;</span><span class="p">]</span><span class="o">.</span><span class="n">mean</span><span class="p">(),</span> <span class="s1">&#39;+-&#39;</span><span class="p">,</span> <span class="n">df_flow_comp</span><span class="p">[</span><span class="s2">&quot;Pf err %&quot;</span><span class="p">]</span><span class="o">.</span><span class="n">std</span><span class="p">())</span>
 </pre></div>
 </div>
 </section>

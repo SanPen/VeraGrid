@@ -15,18 +15,19 @@ from PySide6.QtGui import (QBrush, QColor, QConicalGradient, QCursor,
     QFont, QFontDatabase, QGradient, QIcon,
     QImage, QKeySequence, QLinearGradient, QPainter,
     QPalette, QPixmap, QRadialGradient, QTransform)
-from PySide6.QtWidgets import (QApplication, QComboBox, QDialog, QFrame,
-    QGridLayout, QLabel, QPushButton, QSizePolicy,
-    QSpacerItem, QSpinBox, QVBoxLayout, QWidget)
+from PySide6.QtWidgets import (QApplication, QCheckBox, QComboBox, QDialog,
+    QDoubleSpinBox, QFrame, QGridLayout, QLabel,
+    QPushButton, QSizePolicy, QSpacerItem, QSpinBox,
+    QVBoxLayout, QWidget)
 from VeraGrid.Gui.Icons.icons_rc import *
 
 class Ui_PowerImportDialog(object):
     def setupUi(self, PowerImportDialog):
         if not PowerImportDialog.objectName():
             PowerImportDialog.setObjectName(u"PowerImportDialog")
-        PowerImportDialog.resize(560, 340)
-        PowerImportDialog.setMinimumSize(QSize(560, 340))
-        PowerImportDialog.setMaximumSize(QSize(560, 340))
+        PowerImportDialog.resize(560, 440)
+        PowerImportDialog.setMinimumSize(QSize(560, 440))
+        PowerImportDialog.setMaximumSize(QSize(560, 440))
         self.verticalLayout = QVBoxLayout(PowerImportDialog)
         self.verticalLayout.setObjectName(u"verticalLayout")
         self.verticalLayout.setContentsMargins(4, 4, 4, 4)
@@ -102,9 +103,40 @@ class Ui_PowerImportDialog(object):
 
         self.gridLayout.addWidget(self.snap_distance_spinBox, 5, 5, 1, 1)
 
+        self.assemble_check = QCheckBox(self.settings_frame)
+        self.assemble_check.setObjectName(u"assemble_check")
+        self.assemble_check.setChecked(True)
+
+        self.gridLayout.addWidget(self.assemble_check, 6, 0, 1, 6)
+
+        self.minimum_voltage_label = QLabel(self.settings_frame)
+        self.minimum_voltage_label.setObjectName(u"minimum_voltage_label")
+
+        self.gridLayout.addWidget(self.minimum_voltage_label, 7, 0, 1, 3)
+
+        self.minimum_voltage = QDoubleSpinBox(self.settings_frame)
+        self.minimum_voltage.setObjectName(u"minimum_voltage")
+        self.minimum_voltage.setMinimum(0.100000000000000)
+        self.minimum_voltage.setMaximum(1000.000000000000000)
+        self.minimum_voltage.setValue(60.000000000000000)
+
+        self.gridLayout.addWidget(self.minimum_voltage, 7, 5, 1, 1)
+
+        self.maximum_gap_label = QLabel(self.settings_frame)
+        self.maximum_gap_label.setObjectName(u"maximum_gap_label")
+
+        self.gridLayout.addWidget(self.maximum_gap_label, 8, 0, 1, 3)
+
+        self.maximum_gap = QDoubleSpinBox(self.settings_frame)
+        self.maximum_gap.setObjectName(u"maximum_gap")
+        self.maximum_gap.setMaximum(100.000000000000000)
+        self.maximum_gap.setValue(5.000000000000000)
+
+        self.gridLayout.addWidget(self.maximum_gap, 8, 5, 1, 1)
+
         self.verticalSpacer = QSpacerItem(20, 40, QSizePolicy.Policy.Minimum, QSizePolicy.Policy.Expanding)
 
-        self.gridLayout.addItem(self.verticalSpacer, 6, 2, 1, 1)
+        self.gridLayout.addItem(self.verticalSpacer, 9, 2, 1, 1)
 
         self.accept_button = QPushButton(self.settings_frame)
         self.accept_button.setObjectName(u"accept_button")
@@ -112,7 +144,7 @@ class Ui_PowerImportDialog(object):
         icon1.addFile(u":/Icons/icons/accept.png", QSize(), QIcon.Mode.Normal, QIcon.State.Off)
         self.accept_button.setIcon(icon1)
 
-        self.gridLayout.addWidget(self.accept_button, 7, 5, 1, 1)
+        self.gridLayout.addWidget(self.accept_button, 10, 5, 1, 1)
 
 
         self.verticalLayout.addWidget(self.settings_frame)
@@ -122,11 +154,16 @@ class Ui_PowerImportDialog(object):
         self.waypoint_label.setBuddy(self.waypoint_skip_spinBox)
         self.aggressiveness_label.setBuddy(self.aggressiveness_comboBox)
         self.snap_label.setBuddy(self.snap_distance_spinBox)
+        self.minimum_voltage_label.setBuddy(self.minimum_voltage)
+        self.maximum_gap_label.setBuddy(self.maximum_gap)
 #endif // QT_CONFIG(shortcut)
         QWidget.setTabOrder(self.zoom_spinBox, self.waypoint_skip_spinBox)
         QWidget.setTabOrder(self.waypoint_skip_spinBox, self.aggressiveness_comboBox)
         QWidget.setTabOrder(self.aggressiveness_comboBox, self.snap_distance_spinBox)
-        QWidget.setTabOrder(self.snap_distance_spinBox, self.accept_button)
+        QWidget.setTabOrder(self.snap_distance_spinBox, self.assemble_check)
+        QWidget.setTabOrder(self.assemble_check, self.minimum_voltage)
+        QWidget.setTabOrder(self.minimum_voltage, self.maximum_gap)
+        QWidget.setTabOrder(self.maximum_gap, self.accept_button)
 
         self.retranslateUi(PowerImportDialog)
         self.accept_button.clicked.connect(PowerImportDialog.accept)
@@ -165,5 +202,13 @@ class Ui_PowerImportDialog(object):
         self.snap_distance_spinBox.setToolTip(QCoreApplication.translate("PowerImportDialog", u"Maximum distance for the selected connection policy. Set to zero to disable proximity matching.", None))
 #endif // QT_CONFIG(tooltip)
         self.snap_distance_spinBox.setSuffix(QCoreApplication.translate("PowerImportDialog", u" m", None))
+#if QT_CONFIG(tooltip)
+        self.assemble_check.setToolTip(QCoreApplication.translate("PowerImportDialog", u"Keep the largest transmission component, infer nearby connections and estimate electrical parameters. Mapped plants need review; demand is not included.", None))
+#endif // QT_CONFIG(tooltip)
+        self.assemble_check.setText(QCoreApplication.translate("PowerImportDialog", u"Assemble a connected transmission grid", None))
+        self.minimum_voltage_label.setText(QCoreApplication.translate("PowerImportDialog", u"Minimum line voltage:", None))
+        self.minimum_voltage.setSuffix(QCoreApplication.translate("PowerImportDialog", u" kV", None))
+        self.maximum_gap_label.setText(QCoreApplication.translate("PowerImportDialog", u"Maximum inferred connection:", None))
+        self.maximum_gap.setSuffix(QCoreApplication.translate("PowerImportDialog", u" km", None))
         self.accept_button.setText(QCoreApplication.translate("PowerImportDialog", u"Accept", None))
     # retranslateUi

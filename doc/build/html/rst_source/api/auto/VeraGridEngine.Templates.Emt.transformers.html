@@ -1,0 +1,466 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../../../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VeraGridEngine.Templates.Emt.transformers package &mdash; VeraGrid 7.0.3 documentation</title>
+      <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/graphviz.css?v=4ae1632d" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/style.css?v=551622eb" />
+
+  
+      <script src="../../../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../../../_static/documentation_options.js?v=d81d3405"></script>
+      <script src="../../../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../../../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../../../genindex.html" />
+    <link rel="search" title="Search" href="../../../search.html" />
+    <link rel="next" title="VeraGridEngine.Templates.Functions package" href="VeraGridEngine.Templates.Functions.html" />
+    <link rel="prev" title="VeraGridEngine.Templates.Emt.synchronous_machines package" href="VeraGridEngine.Templates.Emt.synchronous_machines.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../../../index.html" class="icon icon-home">
+            VeraGrid
+              <img src="../../../_static/veragrid-logo.svg" class="logo" alt="Logo"/>
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../../../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/installation.html">💽 Installation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/user_interface.html">📊 User interface</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/veragrid_scripting_guide.html">📑 VeraGrid scripting guide</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/grid_analysis.html">🔎 Grid analysis</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/structure.html">🌁 Structure of VeraGrid</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/modelling.html">📐 Grid Modelling</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/device_relationships.html">🌟 Device Relationship Graph</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/model_debugging.html">🪲 Model debugging</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/file_operations.html">💾 File loading and saving</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/topology.html">🌵 Topology</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/clustering.html">🎳 Clustering</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/grid_reduction.html">👾 Grid Reduction</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/procedural_grid.html">🕸️ Procedural Grid Expansion</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/power_flow.html">🔥 Power flow</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/harmonics.html">🌊 Three-phase harmonics</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/linear_analysis.html">📏 Linear analysis</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/optimal_power_flow.html">🏁 Optimal power flow</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/sddp.html">💧🔋 Stochastic Dual Dynamic Programming (SDDP)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/short_circuit.html">⚡ Short-Circuit</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/protection_coordination.html">🛡️ Protection Coordination</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/protection_sequence.html">⚡ Protection Operation Sequences</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/stochastic_power_flow.html">🎲 Stochastic power flow</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/continuation_power_flow.html">➿ Continuation power flow</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/sigma_analysis.html">🌘 Sigma analysis</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/solar_wizard.html">☀️ Solar power wizard</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/contingency_analysis.html">💥 Contingency analysis</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/investment_optimization.html">🏦 Investment optimization</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/cascading.html">🎢 Cascading</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/net_transfer_capacity.html">🚢 Net transfer capacity optimization</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/nodal_hosting_capacity.html">🏭 Nodal hosting capacity</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/reliability.html">🚧 Reliability</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/state_estimation.html">🌀 State estimation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/dynamic_simulations.html">🧲 Dynamic simulations</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/fmu.html">🔌 Functional Mock-up Units (FMUs)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/development.html">💻 Development</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/plugins.html">🧩 Plugins</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/license.html">📜 License</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/data_models.html">Data Models</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="modules.html">VeraGridEngine</a><ul class="current">
+<li class="toctree-l2 current"><a class="reference internal" href="VeraGridEngine.html">VeraGridEngine package</a><ul class="current">
+<li class="toctree-l3 current"><a class="reference internal" href="VeraGridEngine.html#subpackages">Subpackages</a><ul class="current">
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.Compilers.html">VeraGridEngine.Compilers package</a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.DataStructures.html">VeraGridEngine.DataStructures package</a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.Devices.html">VeraGridEngine.Devices package</a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.html">VeraGridEngine.IO package</a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.Simulations.html">VeraGridEngine.Simulations package</a></li>
+<li class="toctree-l4 current"><a class="reference internal" href="VeraGridEngine.Templates.html">VeraGridEngine.Templates package</a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.Topology.html">VeraGridEngine.Topology package</a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.Utils.html">VeraGridEngine.Utils package</a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.data.html">VeraGridEngine.data package</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="VeraGridEngine.html#submodules">Submodules</a></li>
+<li class="toctree-l3"><a class="reference internal" href="VeraGridEngine.html#module-VeraGridEngine.api">VeraGridEngine.api module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="VeraGridEngine.html#module-VeraGridEngine.basic_structures">VeraGridEngine.basic_structures module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="VeraGridEngine.html#module-VeraGridEngine.data_logger">VeraGridEngine.data_logger module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="VeraGridEngine.html#module-VeraGridEngine.enumerations">VeraGridEngine.enumerations module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="VeraGridEngine.html#module-VeraGridEngine">Module contents</a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../../index.html">VeraGrid</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../../../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="modules.html">VeraGridEngine</a></li>
+          <li class="breadcrumb-item"><a href="VeraGridEngine.html">VeraGridEngine package</a></li>
+          <li class="breadcrumb-item"><a href="VeraGridEngine.Templates.html">VeraGridEngine.Templates package</a></li>
+          <li class="breadcrumb-item"><a href="VeraGridEngine.Templates.Emt.html">VeraGridEngine.Templates.Emt package</a></li>
+      <li class="breadcrumb-item active">VeraGridEngine.Templates.Emt.transformers package</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="../../../_sources/rst_source/api/auto/VeraGridEngine.Templates.Emt.transformers.rst.txt" rel="nofollow"> View page source</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="veragridengine-templates-emt-transformers-package">
+<h1>VeraGridEngine.Templates.Emt.transformers package<a class="headerlink" href="#veragridengine-templates-emt-transformers-package" title="Link to this heading"></a></h1>
+<section id="submodules">
+<h2>Submodules<a class="headerlink" href="#submodules" title="Link to this heading"></a></h2>
+</section>
+<section id="module-VeraGridEngine.Templates.Emt.transformers.transformer_emt_template">
+<span id="veragridengine-templates-emt-transformers-transformer-emt-template-module"></span><h2>VeraGridEngine.Templates.Emt.transformers.transformer_emt_template module<a class="headerlink" href="#module-VeraGridEngine.Templates.Emt.transformers.transformer_emt_template" title="Link to this heading"></a></h2>
+<dl class="py class">
+<dt class="sig sig-object py" id="VeraGridEngine.Templates.Emt.transformers.transformer_emt_template.TransformerEmtTemplate">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">VeraGridEngine.Templates.Emt.transformers.transformer_emt_template.</span></span><span class="sig-name descname"><span class="pre">TransformerEmtTemplate</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">vf</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../../_modules/VeraGridEngine/Templates/Emt/transformers/transformer_emt_template.html#TransformerEmtTemplate"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#VeraGridEngine.Templates.Emt.transformers.transformer_emt_template.TransformerEmtTemplate" title="Link to this definition"></a></dt>
+<dd><p>Bases: <a class="reference internal" href="VeraGridEngine.Templates.html#VeraGridEngine.Templates.template_types.TemplateDefinition" title="VeraGridEngine.Templates.template_types.TemplateDefinition"><code class="xref py py-class docutils literal notranslate"><span class="pre">TemplateDefinition</span></code></a></p>
+<dl class="py method">
+<dt class="sig sig-object py" id="VeraGridEngine.Templates.Emt.transformers.transformer_emt_template.TransformerEmtTemplate.eval">
+<span class="sig-name descname"><span class="pre">eval</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="VeraGridEngine.Devices.Dynamic.html#VeraGridEngine.Devices.Dynamic.emt_template.EmtModelTemplate" title="VeraGridEngine.Devices.Dynamic.emt_template.EmtModelTemplate"><span class="pre">EmtModelTemplate</span></a></span></span><a class="reference internal" href="../../../_modules/VeraGridEngine/Templates/Emt/transformers/transformer_emt_template.html#TransformerEmtTemplate.eval"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#VeraGridEngine.Templates.Emt.transformers.transformer_emt_template.TransformerEmtTemplate.eval" title="Link to this definition"></a></dt>
+<dd><p>Materialize the concrete template represented by this builder.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Concrete template object.</p>
+</dd>
+</dl>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="VeraGridEngine.Templates.Emt.transformers.transformer_emt_template.attach_transformer_editor_diagram">
+<span class="sig-prename descclassname"><span class="pre">VeraGridEngine.Templates.Emt.transformers.transformer_emt_template.</span></span><span class="sig-name descname"><span class="pre">attach_transformer_editor_diagram</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">root_block</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="VeraGridEngine.Utils.Symbolic.html#VeraGridEngine.Utils.Symbolic.block.Block" title="VeraGridEngine.Utils.Symbolic.block.Block"><span class="pre">Block</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">input_vars</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">List</span><span class="p"><span class="pre">[</span></span><a class="reference internal" href="VeraGridEngine.Utils.Symbolic.html#VeraGridEngine.Utils.Symbolic.symbolic.Var" title="VeraGridEngine.Utils.Symbolic.symbolic.Var"><span class="pre">Var</span></a><span class="p"><span class="pre">]</span></span></span></em>, <em class="sig-param"><span class="n"><span class="pre">output_vars</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">List</span><span class="p"><span class="pre">[</span></span><a class="reference internal" href="VeraGridEngine.Utils.Symbolic.html#VeraGridEngine.Utils.Symbolic.symbolic.Var" title="VeraGridEngine.Utils.Symbolic.symbolic.Var"><span class="pre">Var</span></a><span class="p"><span class="pre">]</span></span></span></em>, <em class="sig-param"><span class="n"><span class="pre">grounding_pairs</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">List</span><span class="p"><span class="pre">[</span></span><span class="pre">Tuple</span><span class="p"><span class="pre">[</span></span><a class="reference internal" href="VeraGridEngine.Utils.Symbolic.html#VeraGridEngine.Utils.Symbolic.symbolic.Var" title="VeraGridEngine.Utils.Symbolic.symbolic.Var"><span class="pre">Var</span></a><span class="p"><span class="pre">,</span></span><span class="w"> </span><a class="reference internal" href="VeraGridEngine.Utils.Symbolic.html#VeraGridEngine.Utils.Symbolic.block.Block" title="VeraGridEngine.Utils.Symbolic.block.Block"><span class="pre">Block</span></a><span class="p"><span class="pre">]</span></span><span class="p"><span class="pre">]</span></span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">None</span></span></span><a class="reference internal" href="../../../_modules/VeraGridEngine/Templates/Emt/transformers/transformer_emt_template.html#attach_transformer_editor_diagram"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#VeraGridEngine.Templates.Emt.transformers.transformer_emt_template.attach_transformer_editor_diagram" title="Link to this definition"></a></dt>
+<dd><p>Attach one persisted minimal editor diagram for an EMT transformer block.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>root_block</strong> – Transformer root block.</p></li>
+<li><p><strong>input_vars</strong> – Public input variables.</p></li>
+<li><p><strong>output_vars</strong> – Public output variables.</p></li>
+<li><p><strong>grounding_pairs</strong> – Pairs <code class="docutils literal notranslate"><span class="pre">(neutral_input_var,</span> <span class="pre">grounding_link_block)</span></code>.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>None.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="VeraGridEngine.Templates.Emt.transformers.transformer_emt_template.get_series_transformer_emt_template">
+<span class="sig-prename descclassname"><span class="pre">VeraGridEngine.Templates.Emt.transformers.transformer_emt_template.</span></span><span class="sig-name descname"><span class="pre">get_series_transformer_emt_template</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">vf</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="VeraGridEngine.Devices.Dynamic.html#VeraGridEngine.Devices.Dynamic.var_factory.VarFactory" title="VeraGridEngine.Devices.Dynamic.var_factory.VarFactory"><span class="pre">VarFactory</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">name</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">'series_transformer_emt_template'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">r</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">x</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">tap_module</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="VeraGridEngine.Devices.Dynamic.html#VeraGridEngine.Devices.Dynamic.emt_template.EmtModelTemplate" title="VeraGridEngine.Devices.Dynamic.emt_template.EmtModelTemplate"><span class="pre">EmtModelTemplate</span></a></span></span><a class="reference internal" href="../../../_modules/VeraGridEngine/Templates/Emt/transformers/transformer_emt_template.html#get_series_transformer_emt_template"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#VeraGridEngine.Templates.Emt.transformers.transformer_emt_template.get_series_transformer_emt_template" title="Link to this definition"></a></dt>
+<dd><p>Build a three-wire series R/X transformer on the standard pu base.</p>
+<p>This model is intended for transformers, such as those in the balanced
+Kundur case, whose static representation contains only series R/X and a
+fixed tap. Currents use the conventional three-phase current base. The
+state is the from-terminal current, so the static R/X impedance is referred
+to that current by the squared tap in the equations. Stored R/X stay unchanged.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>vf</strong> – Factory owning the symbolic variables and constants.</p></li>
+<li><p><strong>name</strong> – Model and block name.</p></li>
+<li><p><strong>r</strong> – Static series resistance in p.u.; None uses device mapping.</p></li>
+<li><p><strong>x</strong> – Static series reactance in p.u.; None uses device mapping.</p></li>
+<li><p><strong>tap_module</strong> – Fixed magnitude tap; None uses device mapping.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>Three-wire series transformer with from-terminal current states.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="VeraGridEngine.Templates.Emt.transformers.transformer_emt_template.get_transformer_emt_template">
+<span class="sig-prename descclassname"><span class="pre">VeraGridEngine.Templates.Emt.transformers.transformer_emt_template.</span></span><span class="sig-name descname"><span class="pre">get_transformer_emt_template</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">vf</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="VeraGridEngine.Devices.Dynamic.html#VeraGridEngine.Devices.Dynamic.var_factory.VarFactory" title="VeraGridEngine.Devices.Dynamic.var_factory.VarFactory"><span class="pre">VarFactory</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">conn_f</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="VeraGridEngine.html#VeraGridEngine.enumerations.WindingType" title="VeraGridEngine.enumerations.WindingType"><span class="pre">WindingType</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">conn_t</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="VeraGridEngine.html#VeraGridEngine.enumerations.WindingType" title="VeraGridEngine.enumerations.WindingType"><span class="pre">WindingType</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">name</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">'transformer_emt_template'</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="VeraGridEngine.Devices.Dynamic.html#VeraGridEngine.Devices.Dynamic.emt_template.EmtModelTemplate" title="VeraGridEngine.Devices.Dynamic.emt_template.EmtModelTemplate"><span class="pre">EmtModelTemplate</span></a></span></span><a class="reference internal" href="../../../_modules/VeraGridEngine/Templates/Emt/transformers/transformer_emt_template.html#get_transformer_emt_template"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#VeraGridEngine.Templates.Emt.transformers.transformer_emt_template.get_transformer_emt_template" title="Link to this definition"></a></dt>
+<dd><p>Build a linear two-winding transformer EMT template using coupled winding currents
+as state variables.</p>
+<p>The winding model retains its mutual inductance. Core-loss conductance is
+split equally on a common primary-referred basis between the two terminals;
+the secondary conductance is scaled by the square of the voltage ratio.
+Winding-current initialization subtracts the respective loss currents from
+the PF terminal currents.</p>
+<p>Assumptions:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">l1</span></code>, <code class="docutils literal notranslate"><span class="pre">l2</span></code>, and <code class="docutils literal notranslate"><span class="pre">m12</span></code> already represent the physical transformer model in the
+chosen winding coordinates.</p></li>
+<li><p>branch currents are positive when leaving the connected bus.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">if_act</span></code> and <code class="docutils literal notranslate"><span class="pre">it_act</span></code> are externally initialized by the EMT framework from the
+power-flow solution through <code class="docutils literal notranslate"><span class="pre">external_mapping</span></code>.</p></li>
+</ul>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>vf</strong> – EMT variable factory.</p></li>
+<li><p><strong>conn_f</strong> – Optional from-side winding connection.</p></li>
+<li><p><strong>conn_t</strong> – Optional to-side winding connection.</p></li>
+<li><p><strong>name</strong> – Symbolic model name.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>EMT transformer model template.</p>
+</dd>
+</dl>
+</dd></dl>
+
+</section>
+<section id="module-VeraGridEngine.Templates.Emt.transformers.xfmr_emt_multilinear_template">
+<span id="veragridengine-templates-emt-transformers-xfmr-emt-multilinear-template-module"></span><h2>VeraGridEngine.Templates.Emt.transformers.xfmr_emt_multilinear_template module<a class="headerlink" href="#module-VeraGridEngine.Templates.Emt.transformers.xfmr_emt_multilinear_template" title="Link to this heading"></a></h2>
+<dl class="py function">
+<dt class="sig sig-object py" id="VeraGridEngine.Templates.Emt.transformers.xfmr_emt_multilinear_template.get_xfmr_emt_template_multilinear">
+<span class="sig-prename descclassname"><span class="pre">VeraGridEngine.Templates.Emt.transformers.xfmr_emt_multilinear_template.</span></span><span class="sig-name descname"><span class="pre">get_xfmr_emt_template_multilinear</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">vf</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="VeraGridEngine.Devices.Dynamic.html#VeraGridEngine.Devices.Dynamic.var_factory.VarFactory" title="VeraGridEngine.Devices.Dynamic.var_factory.VarFactory"><span class="pre">VarFactory</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">name</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">'xfmr_emt_template_ml'</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="VeraGridEngine.Devices.Dynamic.html#VeraGridEngine.Devices.Dynamic.emt_template.EmtModelTemplate" title="VeraGridEngine.Devices.Dynamic.emt_template.EmtModelTemplate"><span class="pre">EmtModelTemplate</span></a></span></span><a class="reference internal" href="../../../_modules/VeraGridEngine/Templates/Emt/transformers/xfmr_emt_multilinear_template.html#get_xfmr_emt_template_multilinear"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#VeraGridEngine.Templates.Emt.transformers.xfmr_emt_multilinear_template.get_xfmr_emt_template_multilinear" title="Link to this definition"></a></dt>
+<dd><p>Build the EMT DAE template of a basic ATP-like transformer model.</p>
+<section id="multilinear-variant-notes">
+<h3>Multilinear variant notes<a class="headerlink" href="#multilinear-variant-notes" title="Link to this heading"></a></h3>
+<p>This function mirrors <code class="docutils literal notranslate"><span class="pre">get_xfmr_emt_template</span></code> structure/order/comments and
+keeps the same physics. The only intended reformulation is:</p>
+<ul class="simple">
+<li><p>squared terms are represented with auxiliary variables, and</p></li>
+<li><p>nonlinear constitutive equations are written in multiplied form.</p></li>
+</ul>
+</section>
+</dd></dl>
+
+</section>
+<section id="module-VeraGridEngine.Templates.Emt.transformers.xfmr_emt_template">
+<span id="veragridengine-templates-emt-transformers-xfmr-emt-template-module"></span><h2>VeraGridEngine.Templates.Emt.transformers.xfmr_emt_template module<a class="headerlink" href="#module-VeraGridEngine.Templates.Emt.transformers.xfmr_emt_template" title="Link to this heading"></a></h2>
+<dl class="py class">
+<dt class="sig sig-object py" id="VeraGridEngine.Templates.Emt.transformers.xfmr_emt_template.XfmrEmtTemplate">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">VeraGridEngine.Templates.Emt.transformers.xfmr_emt_template.</span></span><span class="sig-name descname"><span class="pre">XfmrEmtTemplate</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">vf</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../../_modules/VeraGridEngine/Templates/Emt/transformers/xfmr_emt_template.html#XfmrEmtTemplate"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#VeraGridEngine.Templates.Emt.transformers.xfmr_emt_template.XfmrEmtTemplate" title="Link to this definition"></a></dt>
+<dd><p>Bases: <a class="reference internal" href="VeraGridEngine.Templates.html#VeraGridEngine.Templates.template_types.TemplateDefinition" title="VeraGridEngine.Templates.template_types.TemplateDefinition"><code class="xref py py-class docutils literal notranslate"><span class="pre">TemplateDefinition</span></code></a></p>
+<dl class="py method">
+<dt class="sig sig-object py" id="VeraGridEngine.Templates.Emt.transformers.xfmr_emt_template.XfmrEmtTemplate.eval">
+<span class="sig-name descname"><span class="pre">eval</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="VeraGridEngine.Devices.Dynamic.html#VeraGridEngine.Devices.Dynamic.emt_template.EmtModelTemplate" title="VeraGridEngine.Devices.Dynamic.emt_template.EmtModelTemplate"><span class="pre">EmtModelTemplate</span></a></span></span><a class="reference internal" href="../../../_modules/VeraGridEngine/Templates/Emt/transformers/xfmr_emt_template.html#XfmrEmtTemplate.eval"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#VeraGridEngine.Templates.Emt.transformers.xfmr_emt_template.XfmrEmtTemplate.eval" title="Link to this definition"></a></dt>
+<dd><p>Materialize the concrete template represented by this builder.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Concrete template object.</p>
+</dd>
+</dl>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="VeraGridEngine.Templates.Emt.transformers.xfmr_emt_template.get_xfmr_emt_template">
+<span class="sig-prename descclassname"><span class="pre">VeraGridEngine.Templates.Emt.transformers.xfmr_emt_template.</span></span><span class="sig-name descname"><span class="pre">get_xfmr_emt_template</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">vf</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="VeraGridEngine.Devices.Dynamic.html#VeraGridEngine.Devices.Dynamic.var_factory.VarFactory" title="VeraGridEngine.Devices.Dynamic.var_factory.VarFactory"><span class="pre">VarFactory</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">conn_f</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="VeraGridEngine.html#VeraGridEngine.enumerations.WindingType" title="VeraGridEngine.enumerations.WindingType"><span class="pre">WindingType</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">conn_t</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="VeraGridEngine.html#VeraGridEngine.enumerations.WindingType" title="VeraGridEngine.enumerations.WindingType"><span class="pre">WindingType</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">name</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">'xfmr_emt_template'</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="VeraGridEngine.Devices.Dynamic.html#VeraGridEngine.Devices.Dynamic.emt_template.EmtModelTemplate" title="VeraGridEngine.Devices.Dynamic.emt_template.EmtModelTemplate"><span class="pre">EmtModelTemplate</span></a></span></span><a class="reference internal" href="../../../_modules/VeraGridEngine/Templates/Emt/transformers/xfmr_emt_template.html#get_xfmr_emt_template"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#VeraGridEngine.Templates.Emt.transformers.xfmr_emt_template.get_xfmr_emt_template" title="Link to this definition"></a></dt>
+<dd><p>Build the EMT DAE template of a basic ATP-like transformer model.</p>
+<section id="overview">
+<h3>Overview<a class="headerlink" href="#overview" title="Link to this heading"></a></h3>
+<p>This transformer model is organized as:</p>
+<ol class="arabic simple">
+<li><p>one series leakage branch between the two transformer terminals,</p></li>
+<li><p>one magnetizing/core branch referred to the from side only,</p></li>
+<li><p>one linear core-loss branch referred to the from side only,</p></li>
+<li><p>optional terminal shunt capacitances represented through charge states.</p></li>
+</ol>
+<p>The model is intentionally kept close to the classical robust transformer
+equivalent used in EMT-type formulations:</p>
+<ul class="simple">
+<li><p>the leakage path couples the from and to terminals,</p></li>
+<li><p>the core is excited from the from-side winding voltage only,</p></li>
+<li><p>the core current is injected only on the from side.</p></li>
+</ul>
+<p>This avoids the algebraic/numerical issues caused by splitting the magnetic
+branch symmetrically between both sides.</p>
+</section>
+<section id="parameter-ownership">
+<h3>Parameter ownership<a class="headerlink" href="#parameter-ownership" title="Link to this heading"></a></h3>
+<p>This template follows the requested VeraGrid architecture:</p>
+<ul class="simple">
+<li><p>api_obj_mapping:
+only parameters that come from the static transformer object or are passed
+almost directly by the EMT assembler.</p></li>
+<li><p>event_dict:
+parameters of the dynamic transformer model that are not explicit static
+data and can be overridden through set_parameter_in_model().</p></li>
+<li><p>init_eqs:
+initialization equations of internal algebraic and state variables.</p></li>
+<li><p>diff_init_eqs:
+initialization equations of internal derivatives.</p></li>
+</ul>
+</section>
+<section id="static-mapped-parameters">
+<h3>Static mapped parameters<a class="headerlink" href="#static-mapped-parameters" title="Link to this heading"></a></h3>
+<p>Expected from the EMT assembler through api_obj_mapping:</p>
+<ul class="simple">
+<li><p>omega_base</p></li>
+<li><p>transformer_rated_power_mva</p></li>
+<li><p>transformer_open_circuit_current_pct</p></li>
+<li><p>transformer_open_circuit_loss_kw</p></li>
+<li><p>transformer_short_circuit_voltage_pct</p></li>
+<li><p>transformer_short_circuit_loss_kw</p></li>
+<li><p>tap_module</p></li>
+<li><p>transformer_from_connection_**</p></li>
+<li><p>transformer_to_connection_**</p></li>
+</ul>
+</section>
+<section id="dynamic-local-parameters">
+<h3>Dynamic local parameters<a class="headerlink" href="#dynamic-local-parameters" title="Link to this heading"></a></h3>
+<p>Local model parameters stored in event_dict:</p>
+<ul class="simple">
+<li><p>xfmr_core_topology_code</p></li>
+<li><p>xfmr_yoke_area_rel</p></li>
+<li><p>xfmr_yoke_length_rel</p></li>
+<li><p>xfmr_outer_leg_area_rel</p></li>
+<li><p>xfmr_outer_leg_length_rel</p></li>
+<li><p>xfmr_c_term</p></li>
+<li><p>xfmr_use_linear_core</p></li>
+<li><p>xfmr_use_piecewise_core</p></li>
+<li><p>xfmr_core_knee_flux_mult</p></li>
+<li><p>xfmr_core_knee_current_mult</p></li>
+<li><p>xfmr_piecewise_flux_1/2</p></li>
+<li><p>xfmr_piecewise_current_1/2</p></li>
+<li><p>xfmr_use_fixed_initial_flux</p></li>
+<li><p>xfmr_initial_flux_a/b/c</p></li>
+<li><p>xfmr_sc_resistance_pct</p></li>
+<li><p>xfmr_core_linear_l_pu</p></li>
+<li><p>xfmr_core_a_prime</p></li>
+<li><p>xfmr_core_b_prime</p></li>
+</ul>
+</section>
+<section id="core-modelling">
+<h3>Core modelling<a class="headerlink" href="#core-modelling" title="Link to this heading"></a></h3>
+<p>The magnetic branch is referred only to the from side:</p>
+<ul class="simple">
+<li><p>v_core_w = v_f_w</p></li>
+<li><p>i_core is injected only at the from terminal</p></li>
+</ul>
+<p>This is more robust and closer to the classical transformer equivalent than
+the previous symmetric split of the core branch between both terminals.</p>
+</section>
+<section id="capacitive-path">
+<h3>Capacitive path<a class="headerlink" href="#capacitive-path" title="Link to this heading"></a></h3>
+<p>Terminal capacitances are represented through:</p>
+<ul class="simple">
+<li><p>state charges q_f and q_t</p></li>
+<li><p>algebraic currents i_cap_f and i_cap_t</p></li>
+<li><p>q = C v</p></li>
+<li><p>dq/dt = i_cap</p></li>
+</ul>
+<p>If xfmr_c_term = 0, these states collapse consistently to zero.</p>
+</section>
+<section id="sign-convention">
+<h3>Sign convention<a class="headerlink" href="#sign-convention" title="Link to this heading"></a></h3>
+<p>Exported branch currents follow the VeraGrid branch convention:
+current is positive when it leaves the bus.</p>
+<dl class="field-list simple">
+<dt class="field-odd">param vf<span class="colon">:</span></dt>
+<dd class="field-odd"><p>EMT variable factory.</p>
+</dd>
+<dt class="field-even">param conn_f<span class="colon">:</span></dt>
+<dd class="field-even"><p>Optional from-side winding connection.</p>
+</dd>
+<dt class="field-odd">param conn_t<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Optional to-side winding connection.</p>
+</dd>
+<dt class="field-even">param name<span class="colon">:</span></dt>
+<dd class="field-even"><p>Symbolic model name.</p>
+</dd>
+<dt class="field-odd">return<span class="colon">:</span></dt>
+<dd class="field-odd"><p>EMT transformer template.</p>
+</dd>
+</dl>
+</section>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="VeraGridEngine.Templates.Emt.transformers.xfmr_emt_template.project_currents">
+<span class="sig-prename descclassname"><span class="pre">VeraGridEngine.Templates.Emt.transformers.xfmr_emt_template.</span></span><span class="sig-name descname"><span class="pre">project_currents</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">coeffs</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">list</span><span class="p"><span class="pre">[</span></span><span class="pre">list</span><span class="p"><span class="pre">[</span></span><a class="reference internal" href="VeraGridEngine.Utils.Symbolic.html#VeraGridEngine.Utils.Symbolic.symbolic.Expr" title="VeraGridEngine.Utils.Symbolic.symbolic.Expr"><span class="pre">Expr</span></a><span class="p"><span class="pre">]</span></span><span class="p"><span class="pre">]</span></span></span></em>, <em class="sig-param"><span class="n"><span class="pre">currents</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">list</span><span class="p"><span class="pre">[</span></span><a class="reference internal" href="VeraGridEngine.Utils.Symbolic.html#VeraGridEngine.Utils.Symbolic.symbolic.Expr" title="VeraGridEngine.Utils.Symbolic.symbolic.Expr"><span class="pre">Expr</span></a><span class="p"><span class="pre">]</span></span></span></em>, <em class="sig-param"><span class="n"><span class="pre">c0</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="VeraGridEngine.Utils.Symbolic.html#VeraGridEngine.Utils.Symbolic.symbolic.Expr" title="VeraGridEngine.Utils.Symbolic.symbolic.Expr"><span class="pre">Expr</span></a></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">list</span><span class="p"><span class="pre">[</span></span><a class="reference internal" href="VeraGridEngine.Utils.Symbolic.html#VeraGridEngine.Utils.Symbolic.symbolic.Expr" title="VeraGridEngine.Utils.Symbolic.symbolic.Expr"><span class="pre">Expr</span></a><span class="p"><span class="pre">]</span></span></span></span><a class="reference internal" href="../../../_modules/VeraGridEngine/Templates/Emt/transformers/xfmr_emt_template.html#project_currents"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#VeraGridEngine.Templates.Emt.transformers.xfmr_emt_template.project_currents" title="Link to this definition"></a></dt>
+<dd><p>Project winding-frame currents to terminal-frame currents.</p>
+<p>The voltage transformation used in the template is:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">v_w</span> <span class="o">=</span> <span class="n">C</span><span class="o">^</span><span class="n">T</span> <span class="n">v_terminal</span>
+</pre></div>
+</div>
+<p>and thus the consistent current back-projection is:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">i_terminal</span> <span class="o">=</span> <span class="n">C</span> <span class="n">i_w</span>
+</pre></div>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>coeffs</strong> – Connection matrix as symbolic expressions.</p></li>
+<li><p><strong>currents</strong> – Winding-frame currents.</p></li>
+<li><p><strong>c0</strong> – Zero-like symbolic constant.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>Terminal-frame current expressions.</p>
+</dd>
+</dl>
+</dd></dl>
+
+</section>
+<section id="module-VeraGridEngine.Templates.Emt.transformers">
+<span id="module-contents"></span><h2>Module contents<a class="headerlink" href="#module-VeraGridEngine.Templates.Emt.transformers" title="Link to this heading"></a></h2>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="VeraGridEngine.Templates.Emt.synchronous_machines.html" class="btn btn-neutral float-left" title="VeraGridEngine.Templates.Emt.synchronous_machines package" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="VeraGridEngine.Templates.Functions.html" class="btn btn-neutral float-right" title="VeraGridEngine.Templates.Functions package" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2025, Santiago Peñate Vera et. al..</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

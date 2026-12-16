@@ -1,7 +1,24 @@
 #  🏁 Optimal power flow
 
+## Settings
 
-![](figures/settings-opf.png)
+Open **Settings** and select the corresponding page:
+
+**OPF General**
+
+![OPF General settings](figures/settings/vg-setting-opf-general.png)
+
+**OPF Linear**
+
+![OPF Linear settings](figures/settings/vg-setting-opf-linear.png)
+
+**OPF Nonlinear**
+
+![OPF Nonlinear settings](figures/settings/vg-setting-opf-nonlinear.png)
+
+
+
+
 
 Solver
     Optimal power flow solver to use

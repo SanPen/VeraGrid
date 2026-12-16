@@ -15,6 +15,7 @@ from VeraGridEngine.Devices.Substation.substation import Substation
 from VeraGridEngine.Devices.Substation.voltage_level import VoltageLevel
 from VeraGridEngine.Devices.multi_circuit import MultiCircuit
 from VeraGridEngine.enumerations import DeviceType
+from VeraGrid.Gui.Diagrams.PowerInfrastructure.power_circuit_enrichment import active_topology
 
 
 def osm_source_id(device: EditableDevice) -> str:
@@ -59,6 +60,39 @@ class PowerImportPlan:
         """
         self.existing[source.idtag] = target
         self.skipped.add(source.idtag)
+
+
+def validate_assembled_power_import(imported: MultiCircuit, target: MultiCircuit, plan: PowerImportPlan) -> None:
+    """Reject an assembled import if the resulting project would have multiple active islands.
+
+    :param imported: Reconciled assembled circuit.
+    :param target: Existing project, which is not modified.
+    :param plan: Reconciliation plan describing reused devices.
+    :return: None.
+    :raises ValueError: If the proposed merge would leave multiple electrical islands.
+    """
+    topology = active_topology(target, False, False)
+    eligible: set[str] = {bus.idtag for bus in target.buses if bus.active}
+    for bus in imported.buses:
+        if bus.idtag not in plan.skipped and bus.active:
+            eligible.add(bus.idtag)
+            topology[bus.idtag]
+        else:
+            pass
+    for group in (imported.get_lines(), imported.get_transformers2w()):
+        for branch in group:
+            if (branch.idtag not in plan.skipped and branch.active and branch.bus_from is not None
+                    and branch.bus_to is not None and branch.bus_from.idtag in eligible
+                    and branch.bus_to.idtag in eligible):
+                topology.union(branch.bus_from.idtag, branch.bus_to.idtag)
+            else:
+                pass
+    components: int = len({topology[bus_id] for bus_id in eligible})
+    if components != 1:
+        raise ValueError(f'The existing project and imported grid would contain {components} active electrical islands. '
+                         'Import into a new empty project or connect the existing network first; existing data was not changed.')
+    else:
+        pass
 
 
 def resolve_import_bus(plan: PowerImportPlan, bus: Bus) -> Bus:

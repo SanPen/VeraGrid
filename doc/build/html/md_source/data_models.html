@@ -6,16 +6,16 @@
   <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Data Models &mdash; VeraGrid 7.0.0 documentation</title>
+  <title>Data Models &mdash; VeraGrid 7.0.3 documentation</title>
       <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=b86133f3" />
       <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=9edc463e" />
       <link rel="stylesheet" type="text/css" href="../_static/graphviz.css?v=4ae1632d" />
-      <link rel="stylesheet" type="text/css" href="../_static/style.css?v=ba3a54df" />
+      <link rel="stylesheet" type="text/css" href="../_static/style.css?v=551622eb" />
 
   
       <script src="../_static/jquery.js?v=5d32c60e"></script>
       <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
-      <script src="../_static/documentation_options.js?v=efe5be6f"></script>
+      <script src="../_static/documentation_options.js?v=d81d3405"></script>
       <script src="../_static/doctools.js?v=fd6eb6e6"></script>
       <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../_static/js/theme.js"></script>
@@ -35,6 +35,7 @@
           
           <a href="../index.html" class="icon icon-home">
             VeraGrid
+              <img src="../_static/veragrid-logo.svg" class="logo" alt="Logo"/>
           </a>
 <div role="search">
   <form id="rtd-search-form" class="wy-form" action="../search.html" method="get">
@@ -89,7 +90,6 @@
 <li class="toctree-l3"><a class="reference internal" href="#area">Area</a></li>
 <li class="toctree-l3"><a class="reference internal" href="#battery">Battery</a></li>
 <li class="toctree-l3"><a class="reference internal" href="#biddingzone">BiddingZone</a></li>
-<li class="toctree-l3"><a class="reference internal" href="#boundaryequivalent">BoundaryEquivalent</a></li>
 <li class="toctree-l3"><a class="reference internal" href="#branchgroup">BranchGroup</a></li>
 <li class="toctree-l3"><a class="reference internal" href="#bus">Bus</a></li>
 <li class="toctree-l3"><a class="reference internal" href="#busbar">BusBar</a></li>
@@ -2419,591 +2419,6 @@
 <td><p>False</p></td>
 <td><p></p></td>
 <td><p>Color to paint the element in the map diagram</p></td>
-<td><p>False</p></td>
-<td><p></p></td>
-</tr>
-</tbody>
-</table>
-</section>
-<section id="boundaryequivalent">
-<h3>BoundaryEquivalent<a class="headerlink" href="#boundaryequivalent" title="Link to this heading"></a></h3>
-<table class="docutils align-default">
-<thead>
-<tr class="row-odd"><th class="head"><p>name</p></th>
-<th class="head"><p>class_type</p></th>
-<th class="head"><p>unit</p></th>
-<th class="head"><p>mandatory</p></th>
-<th class="head"><p>max_chars</p></th>
-<th class="head"><p>descriptions</p></th>
-<th class="head"><p>has_profile</p></th>
-<th class="head"><p>comment</p></th>
-</tr>
-</thead>
-<tbody>
-<tr class="row-even"><td><p>idtag</p></td>
-<td><p>str</p></td>
-<td><p></p></td>
-<td><p>False</p></td>
-<td><p></p></td>
-<td><p>Unique ID</p></td>
-<td><p>False</p></td>
-<td><p></p></td>
-</tr>
-<tr class="row-odd"><td><p>name</p></td>
-<td><p>str</p></td>
-<td><p></p></td>
-<td><p>False</p></td>
-<td><p></p></td>
-<td><p>Name of the device.</p></td>
-<td><p>False</p></td>
-<td><p></p></td>
-</tr>
-<tr class="row-even"><td><p>code</p></td>
-<td><p>str</p></td>
-<td><p></p></td>
-<td><p>False</p></td>
-<td><p></p></td>
-<td><p>Secondary ID</p></td>
-<td><p>False</p></td>
-<td><p></p></td>
-</tr>
-<tr class="row-odd"><td><p>rdfid</p></td>
-<td><p>str</p></td>
-<td><p></p></td>
-<td><p>False</p></td>
-<td><p></p></td>
-<td><p>RDF ID for further compatibility</p></td>
-<td><p>False</p></td>
-<td><p></p></td>
-</tr>
-<tr class="row-even"><td><p>action</p></td>
-<td><p>enum ActionType</p></td>
-<td><p></p></td>
-<td><p>False</p></td>
-<td><p></p></td>
-<td><p>Object action to perform. Only used for model merging.</p></td>
-<td><p>False</p></td>
-<td><p></p></td>
-</tr>
-<tr class="row-odd"><td><p>selected_to_merge</p></td>
-<td><p>bool</p></td>
-<td><p></p></td>
-<td><p>False</p></td>
-<td><p></p></td>
-<td><p>Whether this object should be applied during diff merge.</p></td>
-<td><p>False</p></td>
-<td><p></p></td>
-</tr>
-<tr class="row-even"><td><p>comment</p></td>
-<td><p>str</p></td>
-<td><p></p></td>
-<td><p>False</p></td>
-<td><p></p></td>
-<td><p>User comment</p></td>
-<td><p>False</p></td>
-<td><p></p></td>
-</tr>
-<tr class="row-odd"><td><p>diff_changes</p></td>
-<td><p>MergeInformation</p></td>
-<td><p></p></td>
-<td><p>False</p></td>
-<td><p></p></td>
-<td><p></p></td>
-<td><p>False</p></td>
-<td><p></p></td>
-</tr>
-<tr class="row-even"><td><p>modelling_authority</p></td>
-<td><p>Modelling Authority</p></td>
-<td><p></p></td>
-<td><p>False</p></td>
-<td><p></p></td>
-<td><p>Modelling authority of this asset</p></td>
-<td><p>False</p></td>
-<td><p></p></td>
-</tr>
-<tr class="row-odd"><td><p>commissioned_date</p></td>
-<td><p>int</p></td>
-<td><p></p></td>
-<td><p>False</p></td>
-<td><p></p></td>
-<td><p>Commissioned date of the asset</p></td>
-<td><p>False</p></td>
-<td><p></p></td>
-</tr>
-<tr class="row-even"><td><p>decommissioned_date</p></td>
-<td><p>int</p></td>
-<td><p></p></td>
-<td><p>False</p></td>
-<td><p></p></td>
-<td><p>Decommissioned date of the asset</p></td>
-<td><p>False</p></td>
-<td><p></p></td>
-</tr>
-<tr class="row-odd"><td><p>build_status</p></td>
-<td><p>enum BuildStatus</p></td>
-<td><p></p></td>
-<td><p>False</p></td>
-<td><p></p></td>
-<td><p>Device build status. Used in expansion planning.</p></td>
-<td><p>False</p></td>
-<td><p></p></td>
-</tr>
-<tr class="row-even"><td><p>owners</p></td>
-<td><p>AssociationsList</p></td>
-<td><p>p.u.</p></td>
-<td><p>False</p></td>
-<td><p></p></td>
-<td><p>Owners associations to injections</p></td>
-<td><p>False</p></td>
-<td><p></p></td>
-</tr>
-<tr class="row-odd"><td><p>rms_model</p></td>
-<td><p>DaeBlock</p></td>
-<td><p></p></td>
-<td><p>False</p></td>
-<td><p></p></td>
-<td><p>RMS dynamic model</p></td>
-<td><p>False</p></td>
-<td><p></p></td>
-</tr>
-<tr class="row-even"><td><p>emt_model</p></td>
-<td><p>DaeBlock</p></td>
-<td><p></p></td>
-<td><p>False</p></td>
-<td><p></p></td>
-<td><p>EMT dynamic model</p></td>
-<td><p>False</p></td>
-<td><p></p></td>
-</tr>
-<tr class="row-odd"><td><p>rms_template</p></td>
-<td><p>RMS template</p></td>
-<td><p></p></td>
-<td><p>False</p></td>
-<td><p></p></td>
-<td><p>Native RMS template used. Assigning it clears rms_fmu_template.</p></td>
-<td><p>False</p></td>
-<td><p></p></td>
-</tr>
-<tr class="row-even"><td><p>emt_template</p></td>
-<td><p>EMT template</p></td>
-<td><p></p></td>
-<td><p>False</p></td>
-<td><p></p></td>
-<td><p>Native EMT template used. Assigning it clears emt_fmu_template.</p></td>
-<td><p>False</p></td>
-<td><p></p></td>
-</tr>
-<tr class="row-odd"><td><p>rms_fmu_template</p></td>
-<td><p>FMU template</p></td>
-<td><p></p></td>
-<td><p>False</p></td>
-<td><p></p></td>
-<td><p>RMS FMU template used only by RMS simulations. Assigning it clears rms_template.</p></td>
-<td><p>False</p></td>
-<td><p></p></td>
-</tr>
-<tr class="row-even"><td><p>emt_fmu_template</p></td>
-<td><p>FMU template</p></td>
-<td><p></p></td>
-<td><p>False</p></td>
-<td><p></p></td>
-<td><p>EMT FMU template used only by EMT simulations. Assigning it clears emt_template.</p></td>
-<td><p>False</p></td>
-<td><p></p></td>
-</tr>
-<tr class="row-odd"><td><p>rms_fmu_import_config</p></td>
-<td><p>str</p></td>
-<td><p></p></td>
-<td><p>False</p></td>
-<td><p></p></td>
-<td><p>Serialized FMU Co-Simulation RMS configuration</p></td>
-<td><p>False</p></td>
-<td><p></p></td>
-</tr>
-<tr class="row-even"><td><p>emt_fmu_import_config</p></td>
-<td><p>str</p></td>
-<td><p></p></td>
-<td><p>False</p></td>
-<td><p></p></td>
-<td><p>Serialized FMU Co-Simulation EMT configuration</p></td>
-<td><p>False</p></td>
-<td><p></p></td>
-</tr>
-<tr class="row-odd"><td><p>rms_fmu_me_import_config</p></td>
-<td><p>str</p></td>
-<td><p></p></td>
-<td><p>False</p></td>
-<td><p></p></td>
-<td><p>Serialized FMU Model Exchange RMS configuration</p></td>
-<td><p>False</p></td>
-<td><p></p></td>
-</tr>
-<tr class="row-even"><td><p>emt_fmu_me_import_config</p></td>
-<td><p>str</p></td>
-<td><p></p></td>
-<td><p>False</p></td>
-<td><p></p></td>
-<td><p>Serialized FMU Model Exchange EMT configuration</p></td>
-<td><p>False</p></td>
-<td><p></p></td>
-</tr>
-<tr class="row-odd"><td><p>harmonic_spectrum</p></td>
-<td><p>Harmonic spectrum</p></td>
-<td><p></p></td>
-<td><p>False</p></td>
-<td><p></p></td>
-<td><p>Harmonic current spectrum associated with this injection.</p></td>
-<td><p>False</p></td>
-<td><p></p></td>
-</tr>
-<tr class="row-even"><td><p>bus</p></td>
-<td><p>Bus</p></td>
-<td><p></p></td>
-<td><p>False</p></td>
-<td><p></p></td>
-<td><p>Connection bus</p></td>
-<td><p>False</p></td>
-<td><p></p></td>
-</tr>
-<tr class="row-odd"><td><p>active</p></td>
-<td><p>bool</p></td>
-<td><p></p></td>
-<td><p>False</p></td>
-<td><p></p></td>
-<td><p>Is the load active?</p></td>
-<td><p>True</p></td>
-<td><p></p></td>
-</tr>
-<tr class="row-even"><td><p>color</p></td>
-<td><p>str</p></td>
-<td><p></p></td>
-<td><p>False</p></td>
-<td><p></p></td>
-<td><p>Color to paint the element in the map diagram</p></td>
-<td><p>False</p></td>
-<td><p></p></td>
-</tr>
-<tr class="row-odd"><td><p>mttf</p></td>
-<td><p>float</p></td>
-<td><p>h</p></td>
-<td><p>False</p></td>
-<td><p></p></td>
-<td><p>Mean time to failure</p></td>
-<td><p>False</p></td>
-<td><p></p></td>
-</tr>
-<tr class="row-even"><td><p>mttr</p></td>
-<td><p>float</p></td>
-<td><p>h</p></td>
-<td><p>False</p></td>
-<td><p></p></td>
-<td><p>Mean time to recovery</p></td>
-<td><p>False</p></td>
-<td><p></p></td>
-</tr>
-<tr class="row-odd"><td><p>capex</p></td>
-<td><p>float</p></td>
-<td><p>e/MW</p></td>
-<td><p>False</p></td>
-<td><p></p></td>
-<td><p>Cost of investment. Used in expansion planning.</p></td>
-<td><p>False</p></td>
-<td><p></p></td>
-</tr>
-<tr class="row-even"><td><p>opex</p></td>
-<td><p>float</p></td>
-<td><p>e/MWh</p></td>
-<td><p>False</p></td>
-<td><p></p></td>
-<td><p>Cost of operation. Used in expansion planning.</p></td>
-<td><p>False</p></td>
-<td><p></p></td>
-</tr>
-<tr class="row-odd"><td><p>Cost</p></td>
-<td><p>float</p></td>
-<td><p>e/MWh</p></td>
-<td><p>False</p></td>
-<td><p></p></td>
-<td><p>Cost of not served energy. Used in OPF.</p></td>
-<td><p>True</p></td>
-<td><p></p></td>
-</tr>
-<tr class="row-even"><td><p>facility</p></td>
-<td><p>Facility</p></td>
-<td><p></p></td>
-<td><p>False</p></td>
-<td><p></p></td>
-<td><p>Facility where this is located</p></td>
-<td><p>False</p></td>
-<td><p></p></td>
-</tr>
-<tr class="row-odd"><td><p>use_facility_control</p></td>
-<td><p>bool</p></td>
-<td><p></p></td>
-<td><p>False</p></td>
-<td><p></p></td>
-<td><p>Use global facility control instead of the generator one</p></td>
-<td><p>False</p></td>
-<td><p></p></td>
-</tr>
-<tr class="row-even"><td><p>technologies</p></td>
-<td><p>AssociationsList</p></td>
-<td><p>p.u.</p></td>
-<td><p>False</p></td>
-<td><p></p></td>
-<td><p>Technologies associations to injections</p></td>
-<td><p>False</p></td>
-<td><p></p></td>
-</tr>
-<tr class="row-odd"><td><p>ancillary_services</p></td>
-<td><p>AssociationsList</p></td>
-<td><p>Currency/MWh</p></td>
-<td><p>False</p></td>
-<td><p></p></td>
-<td><p>Ancillary service associations and reserve offer prices</p></td>
-<td><p>False</p></td>
-<td><p></p></td>
-</tr>
-<tr class="row-even"><td><p>market_unit</p></td>
-<td><p>Market unit</p></td>
-<td><p></p></td>
-<td><p>False</p></td>
-<td><p></p></td>
-<td><p>Market unit associated to this device</p></td>
-<td><p>False</p></td>
-<td><p></p></td>
-</tr>
-<tr class="row-odd"><td><p>scalable</p></td>
-<td><p>bool</p></td>
-<td><p></p></td>
-<td><p>False</p></td>
-<td><p></p></td>
-<td><p>Is the injection scalable? (only for data compatibility)</p></td>
-<td><p>False</p></td>
-<td><p></p></td>
-</tr>
-<tr class="row-even"><td><p>shift_key</p></td>
-<td><p>float</p></td>
-<td><p></p></td>
-<td><p>False</p></td>
-<td><p></p></td>
-<td><p>Shift key for net transfer capacity</p></td>
-<td><p>True</p></td>
-<td><p></p></td>
-</tr>
-<tr class="row-odd"><td><p>longitude</p></td>
-<td><p>float</p></td>
-<td><p>deg</p></td>
-<td><p>False</p></td>
-<td><p></p></td>
-<td><p>longitude of the injection.</p></td>
-<td><p>False</p></td>
-<td><p></p></td>
-</tr>
-<tr class="row-even"><td><p>latitude</p></td>
-<td><p>float</p></td>
-<td><p>deg</p></td>
-<td><p>False</p></td>
-<td><p></p></td>
-<td><p>latitude of the injection.</p></td>
-<td><p>False</p></td>
-<td><p></p></td>
-</tr>
-<tr class="row-odd"><td><p>use_kw</p></td>
-<td><p>bool</p></td>
-<td><p></p></td>
-<td><p>False</p></td>
-<td><p></p></td>
-<td><p>Consider the injections in kW and kVAr?</p></td>
-<td><p>False</p></td>
-<td><p></p></td>
-</tr>
-<tr class="row-even"><td><p>conn</p></td>
-<td><p>enum ShuntConnectionType</p></td>
-<td><p></p></td>
-<td><p>False</p></td>
-<td><p></p></td>
-<td><p>Connection type for 3-phase studies</p></td>
-<td><p>False</p></td>
-<td><p></p></td>
-</tr>
-<tr class="row-odd"><td><p>phN</p></td>
-<td><p>bool</p></td>
-<td><p></p></td>
-<td><p>False</p></td>
-<td><p></p></td>
-<td><p>Is the neutral connected? Active grounded-star loads and shunts ground the bus neutral when enabled.</p></td>
-<td><p>False</p></td>
-<td><p></p></td>
-</tr>
-<tr class="row-even"><td><p>phA</p></td>
-<td><p>bool</p></td>
-<td><p></p></td>
-<td><p>False</p></td>
-<td><p></p></td>
-<td><p>Is phase A connected?</p></td>
-<td><p>False</p></td>
-<td><p></p></td>
-</tr>
-<tr class="row-odd"><td><p>phB</p></td>
-<td><p>bool</p></td>
-<td><p></p></td>
-<td><p>False</p></td>
-<td><p></p></td>
-<td><p>Is phase B connected?</p></td>
-<td><p>False</p></td>
-<td><p></p></td>
-</tr>
-<tr class="row-even"><td><p>phC</p></td>
-<td><p>bool</p></td>
-<td><p></p></td>
-<td><p>False</p></td>
-<td><p></p></td>
-<td><p>Is phase C connected?</p></td>
-<td><p>False</p></td>
-<td><p></p></td>
-</tr>
-<tr class="row-odd"><td><p>bus_pos</p></td>
-<td><p>int</p></td>
-<td><p></p></td>
-<td><p>False</p></td>
-<td><p></p></td>
-<td><p>Aid to locate devices on a busbar</p></td>
-<td><p>False</p></td>
-<td><p></p></td>
-</tr>
-<tr class="row-even"><td><p>P</p></td>
-<td><p>float</p></td>
-<td><p>MW</p></td>
-<td><p>False</p></td>
-<td><p></p></td>
-<td><p>Active power</p></td>
-<td><p>True</p></td>
-<td><p></p></td>
-</tr>
-<tr class="row-odd"><td><p>Pa</p></td>
-<td><p>float</p></td>
-<td><p>MW</p></td>
-<td><p>False</p></td>
-<td><p></p></td>
-<td><p>Phase A active power</p></td>
-<td><p>True</p></td>
-<td><p></p></td>
-</tr>
-<tr class="row-even"><td><p>Pb</p></td>
-<td><p>float</p></td>
-<td><p>MW</p></td>
-<td><p>False</p></td>
-<td><p></p></td>
-<td><p>Phase B active power</p></td>
-<td><p>True</p></td>
-<td><p></p></td>
-</tr>
-<tr class="row-odd"><td><p>Pc</p></td>
-<td><p>float</p></td>
-<td><p>MW</p></td>
-<td><p>False</p></td>
-<td><p></p></td>
-<td><p>Phase C active power</p></td>
-<td><p>True</p></td>
-<td><p></p></td>
-</tr>
-<tr class="row-even"><td><p>Q</p></td>
-<td><p>float</p></td>
-<td><p>MVAr</p></td>
-<td><p>False</p></td>
-<td><p></p></td>
-<td><p>Reactive power</p></td>
-<td><p>True</p></td>
-<td><p></p></td>
-</tr>
-<tr class="row-odd"><td><p>Qa</p></td>
-<td><p>float</p></td>
-<td><p>MVAr</p></td>
-<td><p>False</p></td>
-<td><p></p></td>
-<td><p>Phase A reactive power</p></td>
-<td><p>True</p></td>
-<td><p></p></td>
-</tr>
-<tr class="row-even"><td><p>Qb</p></td>
-<td><p>float</p></td>
-<td><p>MVAr</p></td>
-<td><p>False</p></td>
-<td><p></p></td>
-<td><p>Phase B reactive power</p></td>
-<td><p>True</p></td>
-<td><p></p></td>
-</tr>
-<tr class="row-odd"><td><p>Qc</p></td>
-<td><p>float</p></td>
-<td><p>MVAr</p></td>
-<td><p>False</p></td>
-<td><p></p></td>
-<td><p>Phase C reactive power</p></td>
-<td><p>True</p></td>
-<td><p></p></td>
-</tr>
-<tr class="row-even"><td><p>G</p></td>
-<td><p>float</p></td>
-<td><p>MW</p></td>
-<td><p>False</p></td>
-<td><p></p></td>
-<td><p>Equivalent shunt conductance in MW at V=1.0 p.u.</p></td>
-<td><p>False</p></td>
-<td><p></p></td>
-</tr>
-<tr class="row-odd"><td><p>B</p></td>
-<td><p>float</p></td>
-<td><p>MVAr</p></td>
-<td><p>False</p></td>
-<td><p></p></td>
-<td><p>Equivalent shunt susceptance in MVAr at V=1.0 p.u.</p></td>
-<td><p>False</p></td>
-<td><p></p></td>
-</tr>
-<tr class="row-even"><td><p>r</p></td>
-<td><p>float</p></td>
-<td><p>Ohm</p></td>
-<td><p>False</p></td>
-<td><p></p></td>
-<td><p>Boundary branch series resistance in Ohm</p></td>
-<td><p>False</p></td>
-<td><p></p></td>
-</tr>
-<tr class="row-odd"><td><p>x</p></td>
-<td><p>float</p></td>
-<td><p>Ohm</p></td>
-<td><p>False</p></td>
-<td><p></p></td>
-<td><p>Boundary branch series reactance in Ohm</p></td>
-<td><p>False</p></td>
-<td><p></p></td>
-</tr>
-<tr class="row-even"><td><p>g</p></td>
-<td><p>float</p></td>
-<td><p>S</p></td>
-<td><p>False</p></td>
-<td><p></p></td>
-<td><p>Boundary branch shunt conductance in S</p></td>
-<td><p>False</p></td>
-<td><p></p></td>
-</tr>
-<tr class="row-odd"><td><p>b</p></td>
-<td><p>float</p></td>
-<td><p>S</p></td>
-<td><p>False</p></td>
-<td><p></p></td>
-<td><p>Boundary branch shunt susceptance in S</p></td>
-<td><p>False</p></td>
-<td><p></p></td>
-</tr>
-<tr class="row-even"><td><p>pairing_key</p></td>
-<td><p>str</p></td>
-<td><p></p></td>
-<td><p>False</p></td>
-<td><p></p></td>
-<td><p>Boundary pairing key (e.g. IIDM pairingKey)</p></td>
 <td><p>False</p></td>
 <td><p></p></td>
 </tr>
@@ -7534,6 +6949,51 @@
 <td><p>True</p></td>
 <td><p></p></td>
 </tr>
+<tr class="row-even"><td><p>r</p></td>
+<td><p>float</p></td>
+<td><p>p.u.</p></td>
+<td><p>False</p></td>
+<td><p></p></td>
+<td><p>Equivalent series resistance in p.u.</p></td>
+<td><p>False</p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-odd"><td><p>x</p></td>
+<td><p>float</p></td>
+<td><p>p.u.</p></td>
+<td><p>False</p></td>
+<td><p></p></td>
+<td><p>Equivalent series reactance in p.u.</p></td>
+<td><p>False</p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-even"><td><p>g</p></td>
+<td><p>float</p></td>
+<td><p>p.u.</p></td>
+<td><p>False</p></td>
+<td><p></p></td>
+<td><p>Equivalent shunt conductance in p.u.</p></td>
+<td><p>False</p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-odd"><td><p>b</p></td>
+<td><p>float</p></td>
+<td><p>p.u.</p></td>
+<td><p>False</p></td>
+<td><p></p></td>
+<td><p>Equivalent shunt susceptance in p.u.</p></td>
+<td><p>False</p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-even"><td><p>pairing_key</p></td>
+<td><p>str</p></td>
+<td><p></p></td>
+<td><p>False</p></td>
+<td><p></p></td>
+<td><p>Boundary pairing key (e.g. IIDM pairingKey)</p></td>
+<td><p>False</p></td>
+<td><p></p></td>
+</tr>
 </tbody>
 </table>
 </section>
@@ -9101,7 +8561,7 @@
 <td><p></p></td>
 </tr>
 <tr class="row-odd"><td><p>breaker</p></td>
-<td><p>Switch</p></td>
+<td><p>Branch</p></td>
 <td><p></p></td>
 <td><p>False</p></td>
 <td><p></p></td>
@@ -12727,7 +12187,34 @@
 <td><p>False</p></td>
 <td><p></p></td>
 </tr>
-<tr class="row-even"><td><p>R</p></td>
+<tr class="row-even"><td><p>earth_return_r</p></td>
+<td><p>float</p></td>
+<td><p>p.u.</p></td>
+<td><p>False</p></td>
+<td><p></p></td>
+<td><p>Earth-return resistance contribution at base frequency, for harmonic frequency correction.</p></td>
+<td><p>False</p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-odd"><td><p>earth_return_x</p></td>
+<td><p>float</p></td>
+<td><p>p.u.</p></td>
+<td><p>False</p></td>
+<td><p></p></td>
+<td><p>Earth-return reactance contribution at base frequency, for harmonic frequency correction.</p></td>
+<td><p>False</p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-even"><td><p>earth_resistivity</p></td>
+<td><p>float</p></td>
+<td><p>ohm m</p></td>
+<td><p>False</p></td>
+<td><p></p></td>
+<td><p>Earth resistivity used for harmonic frequency correction.</p></td>
+<td><p>False</p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-odd"><td><p>R</p></td>
 <td><p>float</p></td>
 <td><p>p.u.</p></td>
 <td><p>False</p></td>
@@ -12736,7 +12223,7 @@
 <td><p>False</p></td>
 <td><p></p></td>
 </tr>
-<tr class="row-odd"><td><p>X</p></td>
+<tr class="row-even"><td><p>X</p></td>
 <td><p>float</p></td>
 <td><p>p.u.</p></td>
 <td><p>False</p></td>
@@ -12745,7 +12232,7 @@
 <td><p>False</p></td>
 <td><p></p></td>
 </tr>
-<tr class="row-even"><td><p>angle_min</p></td>
+<tr class="row-odd"><td><p>angle_min</p></td>
 <td><p>float</p></td>
 <td><p>rad</p></td>
 <td><p>False</p></td>
@@ -12754,7 +12241,7 @@
 <td><p>False</p></td>
 <td><p></p></td>
 </tr>
-<tr class="row-odd"><td><p>angle_max</p></td>
+<tr class="row-even"><td><p>angle_max</p></td>
 <td><p>float</p></td>
 <td><p>rad</p></td>
 <td><p>False</p></td>
@@ -12763,7 +12250,7 @@
 <td><p>False</p></td>
 <td><p></p></td>
 </tr>
-<tr class="row-even"><td><p>B</p></td>
+<tr class="row-odd"><td><p>B</p></td>
 <td><p>float</p></td>
 <td><p>p.u.</p></td>
 <td><p>False</p></td>
@@ -12772,7 +12259,7 @@
 <td><p>False</p></td>
 <td><p></p></td>
 </tr>
-<tr class="row-odd"><td><p>G</p></td>
+<tr class="row-even"><td><p>G</p></td>
 <td><p>float</p></td>
 <td><p>p.u.</p></td>
 <td><p>False</p></td>
@@ -12781,7 +12268,7 @@
 <td><p>False</p></td>
 <td><p></p></td>
 </tr>
-<tr class="row-even"><td><p>R0</p></td>
+<tr class="row-odd"><td><p>R0</p></td>
 <td><p>float</p></td>
 <td><p>p.u.</p></td>
 <td><p>False</p></td>
@@ -12790,7 +12277,7 @@
 <td><p>False</p></td>
 <td><p></p></td>
 </tr>
-<tr class="row-odd"><td><p>X0</p></td>
+<tr class="row-even"><td><p>X0</p></td>
 <td><p>float</p></td>
 <td><p>p.u.</p></td>
 <td><p>False</p></td>
@@ -12799,7 +12286,7 @@
 <td><p>False</p></td>
 <td><p></p></td>
 </tr>
-<tr class="row-even"><td><p>B0</p></td>
+<tr class="row-odd"><td><p>B0</p></td>
 <td><p>float</p></td>
 <td><p>p.u.</p></td>
 <td><p>False</p></td>
@@ -12808,7 +12295,7 @@
 <td><p>False</p></td>
 <td><p></p></td>
 </tr>
-<tr class="row-odd"><td><p>G0</p></td>
+<tr class="row-even"><td><p>G0</p></td>
 <td><p>float</p></td>
 <td><p>p.u.</p></td>
 <td><p>False</p></td>
@@ -12817,7 +12304,7 @@
 <td><p>False</p></td>
 <td><p></p></td>
 </tr>
-<tr class="row-even"><td><p>R2</p></td>
+<tr class="row-odd"><td><p>R2</p></td>
 <td><p>float</p></td>
 <td><p>p.u.</p></td>
 <td><p>False</p></td>
@@ -12826,7 +12313,7 @@
 <td><p>False</p></td>
 <td><p></p></td>
 </tr>
-<tr class="row-odd"><td><p>X2</p></td>
+<tr class="row-even"><td><p>X2</p></td>
 <td><p>float</p></td>
 <td><p>p.u.</p></td>
 <td><p>False</p></td>
@@ -12835,7 +12322,7 @@
 <td><p>False</p></td>
 <td><p></p></td>
 </tr>
-<tr class="row-even"><td><p>B2</p></td>
+<tr class="row-odd"><td><p>B2</p></td>
 <td><p>float</p></td>
 <td><p>p.u.</p></td>
 <td><p>False</p></td>
@@ -12844,7 +12331,7 @@
 <td><p>False</p></td>
 <td><p></p></td>
 </tr>
-<tr class="row-odd"><td><p>G2</p></td>
+<tr class="row-even"><td><p>G2</p></td>
 <td><p>float</p></td>
 <td><p>p.u.</p></td>
 <td><p>False</p></td>
@@ -12853,7 +12340,7 @@
 <td><p>False</p></td>
 <td><p></p></td>
 </tr>
-<tr class="row-even"><td><p>ys</p></td>
+<tr class="row-odd"><td><p>ys</p></td>
 <td><p>Admittance Matrix</p></td>
 <td><p>p.u.</p></td>
 <td><p>False</p></td>
@@ -12862,7 +12349,7 @@
 <td><p>False</p></td>
 <td><p></p></td>
 </tr>
-<tr class="row-odd"><td><p>ysh</p></td>
+<tr class="row-even"><td><p>ysh</p></td>
 <td><p>Admittance Matrix</p></td>
 <td><p>p.u.</p></td>
 <td><p>False</p></td>
@@ -12871,7 +12358,7 @@
 <td><p>False</p></td>
 <td><p></p></td>
 </tr>
-<tr class="row-even"><td><p>tolerance</p></td>
+<tr class="row-odd"><td><p>tolerance</p></td>
 <td><p>float</p></td>
 <td><p>%</p></td>
 <td><p>False</p></td>
@@ -12880,7 +12367,7 @@
 <td><p>False</p></td>
 <td><p></p></td>
 </tr>
-<tr class="row-odd"><td><p>circuit_idx</p></td>
+<tr class="row-even"><td><p>circuit_idx</p></td>
 <td><p>int</p></td>
 <td><p></p></td>
 <td><p>False</p></td>
@@ -12889,7 +12376,7 @@
 <td><p>False</p></td>
 <td><p></p></td>
 </tr>
-<tr class="row-even"><td><p>length</p></td>
+<tr class="row-odd"><td><p>length</p></td>
 <td><p>float</p></td>
 <td><p>km</p></td>
 <td><p>False</p></td>
@@ -12898,7 +12385,7 @@
 <td><p>False</p></td>
 <td><p></p></td>
 </tr>
-<tr class="row-odd"><td><p>coupling_group</p></td>
+<tr class="row-even"><td><p>coupling_group</p></td>
 <td><p>str</p></td>
 <td><p></p></td>
 <td><p>False</p></td>
@@ -12907,7 +12394,7 @@
 <td><p>False</p></td>
 <td><p></p></td>
 </tr>
-<tr class="row-even"><td><p>coupling_reversed</p></td>
+<tr class="row-odd"><td><p>coupling_reversed</p></td>
 <td><p>bool</p></td>
 <td><p></p></td>
 <td><p>False</p></td>
@@ -12916,7 +12403,7 @@
 <td><p>False</p></td>
 <td><p></p></td>
 </tr>
-<tr class="row-odd"><td><p>template</p></td>
+<tr class="row-even"><td><p>template</p></td>
 <td><p>Any line template</p></td>
 <td><p></p></td>
 <td><p>False</p></td>
@@ -12925,7 +12412,7 @@
 <td><p>False</p></td>
 <td><p></p></td>
 </tr>
-<tr class="row-even"><td><p>locations</p></td>
+<tr class="row-odd"><td><p>locations</p></td>
 <td><p>Line locations</p></td>
 <td><p></p></td>
 <td><p>False</p></td>
@@ -12934,7 +12421,7 @@
 <td><p>False</p></td>
 <td><p></p></td>
 </tr>
-<tr class="row-odd"><td><p>possible_tower_types</p></td>
+<tr class="row-even"><td><p>possible_tower_types</p></td>
 <td><p>AssociationsList</p></td>
 <td><p></p></td>
 <td><p>False</p></td>
@@ -12943,7 +12430,7 @@
 <td><p>False</p></td>
 <td><p></p></td>
 </tr>
-<tr class="row-even"><td><p>possible_underground_line_types</p></td>
+<tr class="row-odd"><td><p>possible_underground_line_types</p></td>
 <td><p>AssociationsList</p></td>
 <td><p></p></td>
 <td><p>False</p></td>
@@ -12952,7 +12439,7 @@
 <td><p>False</p></td>
 <td><p></p></td>
 </tr>
-<tr class="row-odd"><td><p>possible_sequence_line_types</p></td>
+<tr class="row-even"><td><p>possible_sequence_line_types</p></td>
 <td><p>AssociationsList</p></td>
 <td><p></p></td>
 <td><p>False</p></td>
@@ -14483,7 +13970,7 @@
 <td><p></p></td>
 </tr>
 <tr class="row-odd"><td><p>breaker</p></td>
-<td><p>Switch</p></td>
+<td><p>Branch</p></td>
 <td><p></p></td>
 <td><p>False</p></td>
 <td><p></p></td>
@@ -17318,7 +16805,7 @@
 <td><p></p></td>
 </tr>
 <tr class="row-odd"><td><p>breaker</p></td>
-<td><p>Switch</p></td>
+<td><p>Branch</p></td>
 <td><p></p></td>
 <td><p>False</p></td>
 <td><p></p></td>
@@ -21229,6 +20716,132 @@
 <td><p>False</p></td>
 <td><p></p></td>
 <td><p>Tolerance expected for the impedance values % is expected for transformers0% for lines.</p></td>
+<td><p>False</p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-odd"><td><p>layout</p></td>
+<td><p>enum SeriesLayout</p></td>
+<td><p></p></td>
+<td><p>False</p></td>
+<td><p></p></td>
+<td><p>Series element layout, like PowerFactory ElmSind (R-L) and ElmScap ©. None uses R/X; any other layout materializes R/X at the grid fBase and Sbase on the from-bus Vnom base.</p></td>
+<td><p>False</p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-even"><td><p>layout_input</p></td>
+<td><p>enum SeriesLayoutInput</p></td>
+<td><p></p></td>
+<td><p>False</p></td>
+<td><p></p></td>
+<td><p>Layout sizing: Physical (R, L, C) or Rated (reactor Sn, uk, Pcu; capacitor Q at Ur).</p></td>
+<td><p>False</p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-odd"><td><p>layout_R_ohm</p></td>
+<td><p>float</p></td>
+<td><p>Ohm</p></td>
+<td><p>False</p></td>
+<td><p></p></td>
+<td><p>Physical: series resistance of the reactor. A negative value is taken as zero.</p></td>
+<td><p>False</p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-even"><td><p>layout_L_mH</p></td>
+<td><p>float</p></td>
+<td><p>mH</p></td>
+<td><p>False</p></td>
+<td><p></p></td>
+<td><p>Physical: series inductance. A non-positive value means no inductor.</p></td>
+<td><p>False</p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-odd"><td><p>layout_C_uF</p></td>
+<td><p>float</p></td>
+<td><p>uF</p></td>
+<td><p>False</p></td>
+<td><p></p></td>
+<td><p>Physical: series capacitance. A non-positive value means no capacitor.</p></td>
+<td><p>False</p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-even"><td><p>rated_Sn</p></td>
+<td><p>float</p></td>
+<td><p>MVA</p></td>
+<td><p>False</p></td>
+<td><p></p></td>
+<td><p>Rated: reactor rated power (ElmSind Sn). A non-positive value means no reactor.</p></td>
+<td><p>False</p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-odd"><td><p>rated_uk</p></td>
+<td><p>float</p></td>
+<td><p>%</p></td>
+<td><p>False</p></td>
+<td><p></p></td>
+<td><p>Rated: reactor short-circuit voltage (ElmSind uk). A non-positive value means no reactor.</p></td>
+<td><p>False</p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-even"><td><p>rated_Pcu</p></td>
+<td><p>float</p></td>
+<td><p>kW</p></td>
+<td><p>False</p></td>
+<td><p></p></td>
+<td><p>Rated: reactor copper losses at rated current (ElmSind Pcu).</p></td>
+<td><p>False</p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-odd"><td><p>rated_Q</p></td>
+<td><p>float</p></td>
+<td><p>MVAr</p></td>
+<td><p>False</p></td>
+<td><p></p></td>
+<td><p>Rated: capacitor reactive power at Ur (ElmScap Qcap). A non-positive value means no capacitor.</p></td>
+<td><p>False</p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-even"><td><p>rated_Ur</p></td>
+<td><p>float</p></td>
+<td><p>kV</p></td>
+<td><p>False</p></td>
+<td><p></p></td>
+<td><p>Rated: rated voltage of the reactor and capacitor ratings.</p></td>
+<td><p>False</p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-odd"><td><p>layout_R</p></td>
+<td><p>float</p></td>
+<td><p>p.u.</p></td>
+<td><p>False</p></td>
+<td><p></p></td>
+<td><p>Total resistance materialized from the layout on Sbase and the from-bus Vnom.</p></td>
+<td><p>False</p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-even"><td><p>layout_X</p></td>
+<td><p>float</p></td>
+<td><p>p.u.</p></td>
+<td><p>False</p></td>
+<td><p></p></td>
+<td><p>Total reactance at fBase materialized from the layout on Sbase and the from-bus Vnom.</p></td>
+<td><p>False</p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-odd"><td><p>layout_XC</p></td>
+<td><p>float</p></td>
+<td><p>p.u.</p></td>
+<td><p>False</p></td>
+<td><p></p></td>
+<td><p>Capacitor reactance at fBase materialized with layout_X; the inductor reactance is layout_X + layout_XC. EMT splits L and C with it.</p></td>
+<td><p>False</p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-even"><td><p>emt_equivalent</p></td>
+<td><p>enum EmtImpedanceEquivalent</p></td>
+<td><p></p></td>
+<td><p>False</p></td>
+<td><p></p></td>
+<td><p>EMT model source. Template uses the assigned EMT template. Constant Z derives the per-phase series network from the layout, or R-L (X&gt;0) / R-C (X&lt;0) from R/X without layout, at every EMT run.</p></td>
 <td><p>False</p></td>
 <td><p></p></td>
 </tr>
@@ -26560,7 +26173,16 @@
 <td><p>False</p></td>
 <td><p></p></td>
 </tr>
-<tr class="row-even"><td><p>capex</p></td>
+<tr class="row-even"><td><p>frequency</p></td>
+<td><p>float</p></td>
+<td><p>Hz</p></td>
+<td><p>False</p></td>
+<td><p></p></td>
+<td><p>Rated frequency</p></td>
+<td><p>False</p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-odd"><td><p>capex</p></td>
 <td><p>float</p></td>
 <td><p>currency</p></td>
 <td><p>False</p></td>
@@ -26569,7 +26191,7 @@
 <td><p>False</p></td>
 <td><p></p></td>
 </tr>
-<tr class="row-odd"><td><p>opex</p></td>
+<tr class="row-even"><td><p>opex</p></td>
 <td><p>float</p></td>
 <td><p>currency/MWh</p></td>
 <td><p>False</p></td>
@@ -26578,7 +26200,7 @@
 <td><p>False</p></td>
 <td><p></p></td>
 </tr>
-<tr class="row-even"><td><p>tc_type</p></td>
+<tr class="row-odd"><td><p>tc_type</p></td>
 <td><p>enum TapChangerTypes</p></td>
 <td><p></p></td>
 <td><p>False</p></td>
@@ -26587,7 +26209,7 @@
 <td><p>False</p></td>
 <td><p></p></td>
 </tr>
-<tr class="row-odd"><td><p>total_positions</p></td>
+<tr class="row-even"><td><p>total_positions</p></td>
 <td><p>int</p></td>
 <td><p></p></td>
 <td><p>False</p></td>
@@ -26596,7 +26218,7 @@
 <td><p>False</p></td>
 <td><p></p></td>
 </tr>
-<tr class="row-even"><td><p>dV</p></td>
+<tr class="row-odd"><td><p>dV</p></td>
 <td><p>float</p></td>
 <td><p>p.u.</p></td>
 <td><p>False</p></td>
@@ -26605,7 +26227,7 @@
 <td><p>False</p></td>
 <td><p></p></td>
 </tr>
-<tr class="row-odd"><td><p>neutral_position</p></td>
+<tr class="row-even"><td><p>neutral_position</p></td>
 <td><p>int</p></td>
 <td><p></p></td>
 <td><p>False</p></td>
@@ -26614,7 +26236,7 @@
 <td><p>False</p></td>
 <td><p></p></td>
 </tr>
-<tr class="row-even"><td><p>asymmetry_angle</p></td>
+<tr class="row-odd"><td><p>asymmetry_angle</p></td>
 <td><p>float</p></td>
 <td><p>deg</p></td>
 <td><p>False</p></td>
@@ -26623,7 +26245,7 @@
 <td><p>False</p></td>
 <td><p></p></td>
 </tr>
-<tr class="row-odd"><td><p>conn_hv</p></td>
+<tr class="row-even"><td><p>conn_hv</p></td>
 <td><p>enum WindingType</p></td>
 <td><p></p></td>
 <td><p>False</p></td>
@@ -26632,7 +26254,7 @@
 <td><p>False</p></td>
 <td><p></p></td>
 </tr>
-<tr class="row-even"><td><p>conn_lv</p></td>
+<tr class="row-odd"><td><p>conn_lv</p></td>
 <td><p>enum WindingType</p></td>
 <td><p></p></td>
 <td><p>False</p></td>
@@ -26641,7 +26263,7 @@
 <td><p>False</p></td>
 <td><p></p></td>
 </tr>
-<tr class="row-odd"><td><p>vector_group_number</p></td>
+<tr class="row-even"><td><p>vector_group_number</p></td>
 <td><p>int</p></td>
 <td><p></p></td>
 <td><p>False</p></td>
@@ -26650,7 +26272,7 @@
 <td><p>False</p></td>
 <td><p></p></td>
 </tr>
-<tr class="row-even"><td><p>tap_module_min</p></td>
+<tr class="row-odd"><td><p>tap_module_min</p></td>
 <td><p>float</p></td>
 <td><p>p.u.</p></td>
 <td><p>False</p></td>
@@ -26659,7 +26281,7 @@
 <td><p>False</p></td>
 <td><p></p></td>
 </tr>
-<tr class="row-odd"><td><p>tap_module_max</p></td>
+<tr class="row-even"><td><p>tap_module_max</p></td>
 <td><p>float</p></td>
 <td><p>p.u.</p></td>
 <td><p>False</p></td>
@@ -26668,7 +26290,7 @@
 <td><p>False</p></td>
 <td><p></p></td>
 </tr>
-<tr class="row-even"><td><p>tap_phase_min</p></td>
+<tr class="row-odd"><td><p>tap_phase_min</p></td>
 <td><p>float</p></td>
 <td><p>rad</p></td>
 <td><p>False</p></td>
@@ -26677,7 +26299,7 @@
 <td><p>False</p></td>
 <td><p></p></td>
 </tr>
-<tr class="row-odd"><td><p>tap_phase_max</p></td>
+<tr class="row-even"><td><p>tap_phase_max</p></td>
 <td><p>float</p></td>
 <td><p>rad</p></td>
 <td><p>False</p></td>
@@ -169013,7 +168635,7 @@
 <td class="text-right"><p>65536</p></td>
 <td><p>DY</p></td>
 <td><p></p></td>
-<td><p></p></td>
+<td><p>NaN</p></td>
 <td><p></p></td>
 <td><p></p></td>
 </tr>
@@ -169024,7 +168646,7 @@
 <td class="text-right"><p>65536</p></td>
 <td><p>DY</p></td>
 <td><p></p></td>
-<td><p></p></td>
+<td><p>NaN</p></td>
 <td><p></p></td>
 <td><p></p></td>
 </tr>
@@ -169035,7 +168657,7 @@
 <td class="text-right"><p>65536</p></td>
 <td><p>DY</p></td>
 <td><p></p></td>
-<td><p></p></td>
+<td><p>NaN</p></td>
 <td><p></p></td>
 <td><p></p></td>
 </tr>
@@ -169046,7 +168668,7 @@
 <td class="text-right"><p>65536</p></td>
 <td><p>DY</p></td>
 <td><p></p></td>
-<td><p></p></td>
+<td><p>NaN</p></td>
 <td><p></p></td>
 <td><p></p></td>
 </tr>
@@ -169057,7 +168679,7 @@
 <td class="text-right"><p>65536</p></td>
 <td><p>DY</p></td>
 <td><p></p></td>
-<td><p></p></td>
+<td><p>NaN</p></td>
 <td><p></p></td>
 <td><p></p></td>
 </tr>
@@ -169068,7 +168690,7 @@
 <td class="text-right"><p>65536</p></td>
 <td><p>DY</p></td>
 <td><p></p></td>
-<td><p></p></td>
+<td><p>NaN</p></td>
 <td><p></p></td>
 <td><p></p></td>
 </tr>
@@ -169079,7 +168701,7 @@
 <td class="text-right"><p>65536</p></td>
 <td><p>DY</p></td>
 <td><p></p></td>
-<td><p></p></td>
+<td><p>NaN</p></td>
 <td><p></p></td>
 <td><p></p></td>
 </tr>
@@ -172539,7 +172161,7 @@
 <td class="text-right"><p>65536</p></td>
 <td><p>DY</p></td>
 <td><p></p></td>
-<td><p></p></td>
+<td><p>NaN</p></td>
 <td><p></p></td>
 <td><p></p></td>
 </tr>
@@ -172550,7 +172172,7 @@
 <td class="text-right"><p>65536</p></td>
 <td><p>DY</p></td>
 <td><p></p></td>
-<td><p></p></td>
+<td><p>NaN</p></td>
 <td><p></p></td>
 <td><p></p></td>
 </tr>
@@ -172561,7 +172183,7 @@
 <td class="text-right"><p>65536</p></td>
 <td><p>DY</p></td>
 <td><p></p></td>
-<td><p></p></td>
+<td><p>NaN</p></td>
 <td><p></p></td>
 <td><p></p></td>
 </tr>
@@ -172572,7 +172194,7 @@
 <td class="text-right"><p>65536</p></td>
 <td><p>DY</p></td>
 <td><p></p></td>
-<td><p></p></td>
+<td><p>NaN</p></td>
 <td><p></p></td>
 <td><p></p></td>
 </tr>
@@ -172583,7 +172205,7 @@
 <td class="text-right"><p>65536</p></td>
 <td><p>DY</p></td>
 <td><p></p></td>
-<td><p></p></td>
+<td><p>NaN</p></td>
 <td><p></p></td>
 <td><p></p></td>
 </tr>
@@ -172594,7 +172216,7 @@
 <td class="text-right"><p>65536</p></td>
 <td><p>DY</p></td>
 <td><p></p></td>
-<td><p></p></td>
+<td><p>NaN</p></td>
 <td><p></p></td>
 <td><p></p></td>
 </tr>
@@ -172605,7 +172227,7 @@
 <td class="text-right"><p>65536</p></td>
 <td><p>DY</p></td>
 <td><p></p></td>
-<td><p></p></td>
+<td><p>NaN</p></td>
 <td><p></p></td>
 <td><p></p></td>
 </tr>
@@ -172616,7 +172238,7 @@
 <td class="text-right"><p>65536</p></td>
 <td><p>DY</p></td>
 <td><p></p></td>
-<td><p></p></td>
+<td><p>NaN</p></td>
 <td><p></p></td>
 <td><p></p></td>
 </tr>
@@ -172627,7 +172249,7 @@
 <td class="text-right"><p>65536</p></td>
 <td><p>DY</p></td>
 <td><p></p></td>
-<td><p></p></td>
+<td><p>NaN</p></td>
 <td><p></p></td>
 <td><p></p></td>
 </tr>
@@ -172669,7 +172291,7 @@
 <td class="text-right"><p>65536</p></td>
 <td><p>DY</p></td>
 <td><p></p></td>
-<td><p></p></td>
+<td><p>NaN</p></td>
 <td><p></p></td>
 <td><p></p></td>
 </tr>
@@ -172680,7 +172302,7 @@
 <td class="text-right"><p>65536</p></td>
 <td><p>DY</p></td>
 <td><p></p></td>
-<td><p></p></td>
+<td><p>NaN</p></td>
 <td><p></p></td>
 <td><p></p></td>
 </tr>
@@ -172691,7 +172313,7 @@
 <td class="text-right"><p>65536</p></td>
 <td><p>DY</p></td>
 <td><p></p></td>
-<td><p></p></td>
+<td><p>NaN</p></td>
 <td><p></p></td>
 <td><p></p></td>
 </tr>
@@ -172702,7 +172324,7 @@
 <td class="text-right"><p>65536</p></td>
 <td><p>DY</p></td>
 <td><p></p></td>
-<td><p></p></td>
+<td><p>NaN</p></td>
 <td><p></p></td>
 <td><p></p></td>
 </tr>
@@ -172713,7 +172335,7 @@
 <td class="text-right"><p>65536</p></td>
 <td><p>DY</p></td>
 <td><p></p></td>
-<td><p></p></td>
+<td><p>NaN</p></td>
 <td><p></p></td>
 <td><p></p></td>
 </tr>
@@ -172724,7 +172346,7 @@
 <td class="text-right"><p>65536</p></td>
 <td><p>DY</p></td>
 <td><p></p></td>
-<td><p></p></td>
+<td><p>NaN</p></td>
 <td><p></p></td>
 <td><p></p></td>
 </tr>
@@ -172735,7 +172357,7 @@
 <td class="text-right"><p>65536</p></td>
 <td><p>DY</p></td>
 <td><p></p></td>
-<td><p></p></td>
+<td><p>NaN</p></td>
 <td><p></p></td>
 <td><p></p></td>
 </tr>
@@ -172746,7 +172368,7 @@
 <td class="text-right"><p>65536</p></td>
 <td><p>DY</p></td>
 <td><p></p></td>
-<td><p></p></td>
+<td><p>NaN</p></td>
 <td><p></p></td>
 <td><p></p></td>
 </tr>
@@ -172757,7 +172379,7 @@
 <td class="text-right"><p>65536</p></td>
 <td><p>DY</p></td>
 <td><p></p></td>
-<td><p></p></td>
+<td><p>NaN</p></td>
 <td><p></p></td>
 <td><p></p></td>
 </tr>
@@ -172768,7 +172390,7 @@
 <td class="text-right"><p>65536</p></td>
 <td><p>DY</p></td>
 <td><p></p></td>
-<td><p></p></td>
+<td><p>NaN</p></td>
 <td><p></p></td>
 <td><p></p></td>
 </tr>
@@ -172779,7 +172401,7 @@
 <td class="text-right"><p>65536</p></td>
 <td><p>DY</p></td>
 <td><p></p></td>
-<td><p></p></td>
+<td><p>NaN</p></td>
 <td><p></p></td>
 <td><p></p></td>
 </tr>
@@ -172790,7 +172412,7 @@
 <td class="text-right"><p>65536</p></td>
 <td><p>DY</p></td>
 <td><p></p></td>
-<td><p></p></td>
+<td><p>NaN</p></td>
 <td><p></p></td>
 <td><p></p></td>
 </tr>
@@ -172801,7 +172423,7 @@
 <td class="text-right"><p>65536</p></td>
 <td><p>DY</p></td>
 <td><p></p></td>
-<td><p></p></td>
+<td><p>NaN</p></td>
 <td><p></p></td>
 <td><p></p></td>
 </tr>
@@ -172812,7 +172434,7 @@
 <td class="text-right"><p>65536</p></td>
 <td><p>DY</p></td>
 <td><p></p></td>
-<td><p></p></td>
+<td><p>NaN</p></td>
 <td><p></p></td>
 <td><p></p></td>
 </tr>
@@ -172823,7 +172445,7 @@
 <td class="text-right"><p>65536</p></td>
 <td><p>DY</p></td>
 <td><p></p></td>
-<td><p></p></td>
+<td><p>NaN</p></td>
 <td><p></p></td>
 <td><p></p></td>
 </tr>
@@ -172834,7 +172456,7 @@
 <td class="text-right"><p>65536</p></td>
 <td><p>DY</p></td>
 <td><p></p></td>
-<td><p></p></td>
+<td><p>NaN</p></td>
 <td><p></p></td>
 <td><p></p></td>
 </tr>
@@ -172845,7 +172467,7 @@
 <td class="text-right"><p>65536</p></td>
 <td><p>DY</p></td>
 <td><p></p></td>
-<td><p></p></td>
+<td><p>NaN</p></td>
 <td><p></p></td>
 <td><p></p></td>
 </tr>
@@ -172856,7 +172478,7 @@
 <td class="text-right"><p>65536</p></td>
 <td><p>DY</p></td>
 <td><p></p></td>
-<td><p></p></td>
+<td><p>NaN</p></td>
 <td><p></p></td>
 <td><p></p></td>
 </tr>
@@ -172867,7 +172489,7 @@
 <td class="text-right"><p>65536</p></td>
 <td><p>DY</p></td>
 <td><p></p></td>
-<td><p></p></td>
+<td><p>NaN</p></td>
 <td><p></p></td>
 <td><p></p></td>
 </tr>
@@ -172878,7 +172500,7 @@
 <td class="text-right"><p>65536</p></td>
 <td><p>DY</p></td>
 <td><p></p></td>
-<td><p></p></td>
+<td><p>NaN</p></td>
 <td><p></p></td>
 <td><p></p></td>
 </tr>
@@ -172889,7 +172511,7 @@
 <td class="text-right"><p>65536</p></td>
 <td><p>DY</p></td>
 <td><p></p></td>
-<td><p></p></td>
+<td><p>NaN</p></td>
 <td><p></p></td>
 <td><p></p></td>
 </tr>
@@ -172900,7 +172522,7 @@
 <td class="text-right"><p>65536</p></td>
 <td><p>DY</p></td>
 <td><p></p></td>
-<td><p></p></td>
+<td><p>NaN</p></td>
 <td><p></p></td>
 <td><p></p></td>
 </tr>
@@ -172911,7 +172533,7 @@
 <td class="text-right"><p>65536</p></td>
 <td><p>DY</p></td>
 <td><p></p></td>
-<td><p></p></td>
+<td><p>NaN</p></td>
 <td><p></p></td>
 <td><p></p></td>
 </tr>
@@ -172922,7 +172544,7 @@
 <td class="text-right"><p>65536</p></td>
 <td><p>DY</p></td>
 <td><p></p></td>
-<td><p></p></td>
+<td><p>NaN</p></td>
 <td><p></p></td>
 <td><p></p></td>
 </tr>
@@ -172933,7 +172555,7 @@
 <td class="text-right"><p>65536</p></td>
 <td><p>DY</p></td>
 <td><p></p></td>
-<td><p></p></td>
+<td><p>NaN</p></td>
 <td><p></p></td>
 <td><p></p></td>
 </tr>
@@ -173704,7 +173326,7 @@
 <td class="text-right"><p>65536</p></td>
 <td><p>DY</p></td>
 <td><p></p></td>
-<td><p></p></td>
+<td><p>NaN</p></td>
 <td><p></p></td>
 <td><p></p></td>
 </tr>
@@ -173715,7 +173337,7 @@
 <td class="text-right"><p>65536</p></td>
 <td><p>DY</p></td>
 <td><p></p></td>
-<td><p></p></td>
+<td><p>NaN</p></td>
 <td><p></p></td>
 <td><p></p></td>
 </tr>
@@ -173726,7 +173348,7 @@
 <td class="text-right"><p>65536</p></td>
 <td><p>DY</p></td>
 <td><p></p></td>
-<td><p></p></td>
+<td><p>NaN</p></td>
 <td><p></p></td>
 <td><p></p></td>
 </tr>
@@ -173737,7 +173359,7 @@
 <td class="text-right"><p>65536</p></td>
 <td><p>DY</p></td>
 <td><p></p></td>
-<td><p></p></td>
+<td><p>NaN</p></td>
 <td><p></p></td>
 <td><p></p></td>
 </tr>
@@ -173748,7 +173370,7 @@
 <td class="text-right"><p>65536</p></td>
 <td><p>DY</p></td>
 <td><p></p></td>
-<td><p></p></td>
+<td><p>NaN</p></td>
 <td><p></p></td>
 <td><p></p></td>
 </tr>
@@ -173759,7 +173381,7 @@
 <td class="text-right"><p>65536</p></td>
 <td><p>DY</p></td>
 <td><p></p></td>
-<td><p></p></td>
+<td><p>NaN</p></td>
 <td><p></p></td>
 <td><p></p></td>
 </tr>
@@ -173770,7 +173392,7 @@
 <td class="text-right"><p>65536</p></td>
 <td><p>DY</p></td>
 <td><p></p></td>
-<td><p></p></td>
+<td><p>NaN</p></td>
 <td><p></p></td>
 <td><p></p></td>
 </tr>
@@ -173781,7 +173403,7 @@
 <td class="text-right"><p>65536</p></td>
 <td><p>DY</p></td>
 <td><p></p></td>
-<td><p></p></td>
+<td><p>NaN</p></td>
 <td><p></p></td>
 <td><p></p></td>
 </tr>
@@ -173792,7 +173414,7 @@
 <td class="text-right"><p>65536</p></td>
 <td><p>DY</p></td>
 <td><p></p></td>
-<td><p></p></td>
+<td><p>NaN</p></td>
 <td><p></p></td>
 <td><p></p></td>
 </tr>
@@ -173803,7 +173425,7 @@
 <td class="text-right"><p>65536</p></td>
 <td><p>DY</p></td>
 <td><p></p></td>
-<td><p></p></td>
+<td><p>NaN</p></td>
 <td><p></p></td>
 <td><p></p></td>
 </tr>
@@ -173814,7 +173436,7 @@
 <td class="text-right"><p>65536</p></td>
 <td><p>DY</p></td>
 <td><p></p></td>
-<td><p></p></td>
+<td><p>NaN</p></td>
 <td><p></p></td>
 <td><p></p></td>
 </tr>
@@ -173836,7 +173458,7 @@
 <td class="text-right"><p>65536</p></td>
 <td><p>DY</p></td>
 <td><p></p></td>
-<td><p></p></td>
+<td><p>NaN</p></td>
 <td><p></p></td>
 <td><p></p></td>
 </tr>
@@ -173867,7 +173489,7 @@
 <td class="text-right"><p>65536</p></td>
 <td><p>DY</p></td>
 <td><p></p></td>
-<td><p></p></td>
+<td><p>NaN</p></td>
 <td><p></p></td>
 <td><p></p></td>
 </tr>
@@ -173878,7 +173500,7 @@
 <td class="text-right"><p>65536</p></td>
 <td><p>DY</p></td>
 <td><p></p></td>
-<td><p></p></td>
+<td><p>NaN</p></td>
 <td><p></p></td>
 <td><p></p></td>
 </tr>
@@ -173889,7 +173511,7 @@
 <td class="text-right"><p>65536</p></td>
 <td><p>DY</p></td>
 <td><p></p></td>
-<td><p></p></td>
+<td><p>NaN</p></td>
 <td><p></p></td>
 <td><p></p></td>
 </tr>
@@ -173900,7 +173522,7 @@
 <td class="text-right"><p>65536</p></td>
 <td><p>DY</p></td>
 <td><p></p></td>
-<td><p></p></td>
+<td><p>NaN</p></td>
 <td><p></p></td>
 <td><p></p></td>
 </tr>
@@ -173911,7 +173533,7 @@
 <td class="text-right"><p>65536</p></td>
 <td><p>DY</p></td>
 <td><p></p></td>
-<td><p></p></td>
+<td><p>NaN</p></td>
 <td><p></p></td>
 <td><p></p></td>
 </tr>
@@ -173922,7 +173544,7 @@
 <td class="text-right"><p>65536</p></td>
 <td><p>DY</p></td>
 <td><p></p></td>
-<td><p></p></td>
+<td><p>NaN</p></td>
 <td><p></p></td>
 <td><p></p></td>
 </tr>
@@ -173933,7 +173555,7 @@
 <td class="text-right"><p>65536</p></td>
 <td><p>DY</p></td>
 <td><p></p></td>
-<td><p></p></td>
+<td><p>NaN</p></td>
 <td><p></p></td>
 <td><p></p></td>
 </tr>
@@ -175847,7 +175469,7 @@
 <td class="text-right"><p>65536</p></td>
 <td><p>DY</p></td>
 <td><p></p></td>
-<td><p></p></td>
+<td><p>NaN</p></td>
 <td><p></p></td>
 <td><p></p></td>
 </tr>
@@ -175858,7 +175480,7 @@
 <td class="text-right"><p>65536</p></td>
 <td><p>DY</p></td>
 <td><p></p></td>
-<td><p></p></td>
+<td><p>NaN</p></td>
 <td><p></p></td>
 <td><p></p></td>
 </tr>
@@ -175869,7 +175491,7 @@
 <td class="text-right"><p>65536</p></td>
 <td><p>DY</p></td>
 <td><p></p></td>
-<td><p></p></td>
+<td><p>NaN</p></td>
 <td><p></p></td>
 <td><p></p></td>
 </tr>
@@ -175880,7 +175502,7 @@
 <td class="text-right"><p>65536</p></td>
 <td><p>DY</p></td>
 <td><p></p></td>
-<td><p></p></td>
+<td><p>NaN</p></td>
 <td><p></p></td>
 <td><p></p></td>
 </tr>
@@ -175891,7 +175513,7 @@
 <td class="text-right"><p>65536</p></td>
 <td><p>DY</p></td>
 <td><p></p></td>
-<td><p></p></td>
+<td><p>NaN</p></td>
 <td><p></p></td>
 <td><p></p></td>
 </tr>
@@ -175902,7 +175524,7 @@
 <td class="text-right"><p>65536</p></td>
 <td><p>DY</p></td>
 <td><p></p></td>
-<td><p></p></td>
+<td><p>NaN</p></td>
 <td><p></p></td>
 <td><p></p></td>
 </tr>
@@ -175913,7 +175535,7 @@
 <td class="text-right"><p>65536</p></td>
 <td><p>DY</p></td>
 <td><p></p></td>
-<td><p></p></td>
+<td><p>NaN</p></td>
 <td><p></p></td>
 <td><p></p></td>
 </tr>
@@ -175924,7 +175546,7 @@
 <td class="text-right"><p>65536</p></td>
 <td><p>DY</p></td>
 <td><p></p></td>
-<td><p></p></td>
+<td><p>NaN</p></td>
 <td><p></p></td>
 <td><p></p></td>
 </tr>
@@ -175935,7 +175557,7 @@
 <td class="text-right"><p>65536</p></td>
 <td><p>DY</p></td>
 <td><p></p></td>
-<td><p></p></td>
+<td><p>NaN</p></td>
 <td><p></p></td>
 <td><p></p></td>
 </tr>
@@ -175946,7 +175568,7 @@
 <td class="text-right"><p>65536</p></td>
 <td><p>DY</p></td>
 <td><p></p></td>
-<td><p></p></td>
+<td><p>NaN</p></td>
 <td><p></p></td>
 <td><p></p></td>
 </tr>
@@ -175957,7 +175579,7 @@
 <td class="text-right"><p>65536</p></td>
 <td><p>DY</p></td>
 <td><p></p></td>
-<td><p></p></td>
+<td><p>NaN</p></td>
 <td><p></p></td>
 <td><p></p></td>
 </tr>
@@ -175968,7 +175590,7 @@
 <td class="text-right"><p>65536</p></td>
 <td><p>DY</p></td>
 <td><p></p></td>
-<td><p></p></td>
+<td><p>NaN</p></td>
 <td><p></p></td>
 <td><p></p></td>
 </tr>
@@ -175979,7 +175601,7 @@
 <td class="text-right"><p>65536</p></td>
 <td><p>DY</p></td>
 <td><p></p></td>
-<td><p></p></td>
+<td><p>NaN</p></td>
 <td><p></p></td>
 <td><p></p></td>
 </tr>
@@ -176001,7 +175623,7 @@
 <td class="text-right"><p>65536</p></td>
 <td><p>DY</p></td>
 <td><p></p></td>
-<td><p></p></td>
+<td><p>NaN</p></td>
 <td><p></p></td>
 <td><p></p></td>
 </tr>

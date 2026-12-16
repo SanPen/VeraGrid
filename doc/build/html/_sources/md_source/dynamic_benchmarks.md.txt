@@ -19,6 +19,7 @@ and an explicit description of the comparison scope.
 
 | Reference software | VeraGrid study | Main comparison |
 |---|---|---|
+| OpenDSS | RMS time domain | Classical generator response to a temporary three-phase fault |
 | ANDES | RMS time domain | Common physical-state trajectories, with and without an event |
 | ANDES | RMS small signal | State matrix, eigenvalues, and participation factors from a common operating point |
 | DIgSILENT PowerFactory | RMS time domain | Responses of an interconnected system containing standard dynamic models |
@@ -523,3 +524,26 @@ $8.13\times10^{-5}$ pu.
 
 *Warm-run medians for the focused five-second WECC 240 study. VeraGrid is
 faster during integration, while Julia has the shorter complete workflow.*
+
+## OpenDSS comparison: classical generator RMS response
+
+OpenDSS input: {download}`rms_generator/master.dss <../../benchmarks/opendss_comparison/data/feature_benchmarks/rms_generator/master.dss>`. The repository contains the {download}`case runner <../../benchmarks/opendss_comparison/data/feature_benchmarks/rms_generator/run.py>`, {download}`shared comparison code <../../benchmarks/opendss_comparison/feature_benchmarks.py>` and {download}`comparison table <../../benchmarks/opendss_comparison/data/feature_benchmarks/rms_generator/rms_comparison.csv>`. Run the case from the repository root with:
+
+```bash
+.venv/bin/python benchmarks/opendss_comparison/data/feature_benchmarks/rms_generator/run.py
+```
+
+The runner expects the neighboring `OpenDSS-C/OpenDSSC` build; it needs the repository layout and installed VeraGrid dependencies. To use another executable, run the full suite with `.venv/bin/python benchmarks/opendss_comparison/benchmark.py --opendss /path/to/OpenDSSC`. `compared` means values were produced, not that an accuracy threshold passed.
+
+The `rms_generator` case compares a 5 MVA, 60 Hz classical generator during a balanced 5 Ω fault applied at 0.1 s and cleared at 0.2 s. The native importer creates its constant-PQ power-flow model and GENCLS RMS parameters. The benchmark constructs the fault events explicitly and represents the ideal source with a fixed-rotor machine. OpenDSS uses predictor-corrector steps and VeraGrid uses implicit trapezoidal steps, both 5 ms.
+
+| Maximum absolute difference | Value |
+| --- | ---: |
+| Generator terminal voltage | 0.000287 pu |
+| Generator active power | 0.222 MW |
+| Rotor angle | 0.574° |
+| Frequency | 0.0282 Hz |
+
+![Classical generator RMS comparison](figures/opendss_benchmarks/rms_comparison.png)
+
+The full time traces and reference input are in `benchmarks/opendss_comparison/data/feature_benchmarks/rms_generator/`. This case is a comparison, not a validation of all dynamic models. OpenDSS script events, custom dynamic models, unbalanced generators and non-constant-PQ generator models are not imported.

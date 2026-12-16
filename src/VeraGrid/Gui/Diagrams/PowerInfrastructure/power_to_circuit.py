@@ -71,8 +71,15 @@ def feature_number(feature: PowerFeature, field: str) -> float:
     :return: Finite positive value, or zero when unavailable.
     """
     value: Any = feature.properties.get(field, None)
-    if isinstance(value, (int, float)) and not isinstance(value, bool) and math.isfinite(value) and value > 0:
-        return float(value)
+    if isinstance(value, (int, float, str)) and not isinstance(value, bool):
+        try:
+            number: float = float(value)
+            if math.isfinite(number) and number > 0.0:
+                return number
+            else:
+                return 0.0
+        except ValueError:
+            return 0.0
     else:
         return 0.0
 
@@ -843,21 +850,64 @@ def power_features_to_circuit(features: list[PowerFeature], name: str = 'OpenInf
             pass
     support_count: int = sum(1 for feature in features if feature.layer in (PowerLayer.Tower, PowerLayer.PortalWay))
     if support_count:
-        builder.logger.add_warning('Tower and portal features are available from extraction but are not attached to lines',
+        builder.logger.add_warning('Tower and portal features are not attached as equipment; inferred tower junctions require review',
                                    value=support_count)
     else:
         pass
+    # Display tiles do not carry OSM node identities, so coordinate matches are candidates only.
+    towers: set[tuple[float, float]] = set()
     for feature in features:
-        if feature.layer == PowerLayer.Line and feature.geometry_type == 'LineString':
-            builder.add_line(feature, feature.coordinates)
-        elif feature.layer == PowerLayer.Line and feature.geometry_type == 'MultiLineString':
-            for part in feature.coordinates:
-                builder.add_line(feature, part)
+        if feature.layer == PowerLayer.Tower and feature.geometry_type == 'Point' and len(feature.coordinates) >= 2:
+            towers.add((round(feature.coordinates[0], 7), round(feature.coordinates[1], 7)))
+        else:
+            pass
+    parts: list[tuple[PowerFeature, list[list[float]]]] = list()
+    tower_lines: dict[tuple[tuple[float, float], float], set[str]] = dict()
+    tower_endpoints: set[tuple[tuple[float, float], float]] = set()
+    for feature in features:
+        if feature.layer == PowerLayer.Line and feature.geometry_type in ('LineString', 'MultiLineString'):
+            geometries: list[list[list[float]]] = ([feature.coordinates] if feature.geometry_type == 'LineString'
+                                                   else feature.coordinates)
+            for part in geometries:
+                parts.append((feature, part))
+                voltage: float = feature_number(feature, 'voltage')
+                code: str = feature_code(feature)
+                frequency: Any = feature.properties.get('frequency', None)
+                if code and voltage > 0.0 and (frequency is None or feature_number(feature, 'frequency') > 0.0):
+                    for point in part:
+                        key: tuple[float, float] = (round(point[0], 7), round(point[1], 7))
+                        if key in towers:
+                            tower_lines.setdefault((key, voltage), set()).add(code)
+                            if point is part[0] or point is part[-1]:
+                                tower_endpoints.add((key, voltage))
+                            else:
+                                pass
+                        else:
+                            pass
+                else:
+                    pass
         elif feature.layer == PowerLayer.Line:
             builder.logger.add_warning('Skipped line with unsupported geometry', device=feature_code(feature),
                                        value=feature.geometry_type)
         else:
             pass
+    for feature, part in parts:
+        start: int = 0
+        voltage = feature_number(feature, 'voltage')
+        frequency = feature.properties.get('frequency', None)
+        for index in range(1, len(part) - 1):
+            key = (round(part[index][0], 7), round(part[index][1], 7))
+            if (feature_code(feature) and voltage > 0.0
+                    and (frequency is None or feature_number(feature, 'frequency') > 0.0)
+                    and (key, voltage) in tower_endpoints
+                    and len(tower_lines.get((key, voltage), set())) > 1):
+                builder.add_line(feature, part[start:index + 1])
+                start = index
+                builder.logger.add_warning('Split line at shared tower; inferred connection requires review',
+                                           device=feature_code(feature))
+            else:
+                pass
+        builder.add_line(feature, part[start:])
     # Preserve otherwise isolated substations in the circuit and map.
     sites_with_buses: set[str] = set(key[0] for key in builder.buses)
     for site in builder.sites:

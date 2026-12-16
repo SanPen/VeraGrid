@@ -1,0 +1,872 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../../../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VeraGridEngine.Templates.Emt.converters package &mdash; VeraGrid 7.0.3 documentation</title>
+      <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/graphviz.css?v=4ae1632d" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/style.css?v=551622eb" />
+
+  
+      <script src="../../../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../../../_static/documentation_options.js?v=d81d3405"></script>
+      <script src="../../../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../../../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../../../genindex.html" />
+    <link rel="search" title="Search" href="../../../search.html" />
+    <link rel="next" title="VeraGridEngine.Templates.Emt.dc_line package" href="VeraGridEngine.Templates.Emt.dc_line.html" />
+    <link rel="prev" title="VeraGridEngine.Templates.Emt.common package" href="VeraGridEngine.Templates.Emt.common.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../../../index.html" class="icon icon-home">
+            VeraGrid
+              <img src="../../../_static/veragrid-logo.svg" class="logo" alt="Logo"/>
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../../../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/installation.html">💽 Installation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/user_interface.html">📊 User interface</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/veragrid_scripting_guide.html">📑 VeraGrid scripting guide</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/grid_analysis.html">🔎 Grid analysis</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/structure.html">🌁 Structure of VeraGrid</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/modelling.html">📐 Grid Modelling</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/device_relationships.html">🌟 Device Relationship Graph</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/model_debugging.html">🪲 Model debugging</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/file_operations.html">💾 File loading and saving</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/topology.html">🌵 Topology</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/clustering.html">🎳 Clustering</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/grid_reduction.html">👾 Grid Reduction</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/procedural_grid.html">🕸️ Procedural Grid Expansion</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/power_flow.html">🔥 Power flow</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/harmonics.html">🌊 Three-phase harmonics</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/linear_analysis.html">📏 Linear analysis</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/optimal_power_flow.html">🏁 Optimal power flow</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/sddp.html">💧🔋 Stochastic Dual Dynamic Programming (SDDP)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/short_circuit.html">⚡ Short-Circuit</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/protection_coordination.html">🛡️ Protection Coordination</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/protection_sequence.html">⚡ Protection Operation Sequences</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/stochastic_power_flow.html">🎲 Stochastic power flow</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/continuation_power_flow.html">➿ Continuation power flow</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/sigma_analysis.html">🌘 Sigma analysis</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/solar_wizard.html">☀️ Solar power wizard</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/contingency_analysis.html">💥 Contingency analysis</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/investment_optimization.html">🏦 Investment optimization</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/cascading.html">🎢 Cascading</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/net_transfer_capacity.html">🚢 Net transfer capacity optimization</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/nodal_hosting_capacity.html">🏭 Nodal hosting capacity</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/reliability.html">🚧 Reliability</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/state_estimation.html">🌀 State estimation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/dynamic_simulations.html">🧲 Dynamic simulations</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/fmu.html">🔌 Functional Mock-up Units (FMUs)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/development.html">💻 Development</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/plugins.html">🧩 Plugins</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/license.html">📜 License</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/data_models.html">Data Models</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="modules.html">VeraGridEngine</a><ul class="current">
+<li class="toctree-l2 current"><a class="reference internal" href="VeraGridEngine.html">VeraGridEngine package</a><ul class="current">
+<li class="toctree-l3 current"><a class="reference internal" href="VeraGridEngine.html#subpackages">Subpackages</a><ul class="current">
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.Compilers.html">VeraGridEngine.Compilers package</a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.DataStructures.html">VeraGridEngine.DataStructures package</a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.Devices.html">VeraGridEngine.Devices package</a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.IO.html">VeraGridEngine.IO package</a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.Simulations.html">VeraGridEngine.Simulations package</a></li>
+<li class="toctree-l4 current"><a class="reference internal" href="VeraGridEngine.Templates.html">VeraGridEngine.Templates package</a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.Topology.html">VeraGridEngine.Topology package</a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.Utils.html">VeraGridEngine.Utils package</a></li>
+<li class="toctree-l4"><a class="reference internal" href="VeraGridEngine.data.html">VeraGridEngine.data package</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="VeraGridEngine.html#submodules">Submodules</a></li>
+<li class="toctree-l3"><a class="reference internal" href="VeraGridEngine.html#module-VeraGridEngine.api">VeraGridEngine.api module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="VeraGridEngine.html#module-VeraGridEngine.basic_structures">VeraGridEngine.basic_structures module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="VeraGridEngine.html#module-VeraGridEngine.data_logger">VeraGridEngine.data_logger module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="VeraGridEngine.html#module-VeraGridEngine.enumerations">VeraGridEngine.enumerations module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="VeraGridEngine.html#module-VeraGridEngine">Module contents</a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../../index.html">VeraGrid</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../../../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="modules.html">VeraGridEngine</a></li>
+          <li class="breadcrumb-item"><a href="VeraGridEngine.html">VeraGridEngine package</a></li>
+          <li class="breadcrumb-item"><a href="VeraGridEngine.Templates.html">VeraGridEngine.Templates package</a></li>
+          <li class="breadcrumb-item"><a href="VeraGridEngine.Templates.Emt.html">VeraGridEngine.Templates.Emt package</a></li>
+      <li class="breadcrumb-item active">VeraGridEngine.Templates.Emt.converters package</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="../../../_sources/rst_source/api/auto/VeraGridEngine.Templates.Emt.converters.rst.txt" rel="nofollow"> View page source</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="veragridengine-templates-emt-converters-package">
+<h1>VeraGridEngine.Templates.Emt.converters package<a class="headerlink" href="#veragridengine-templates-emt-converters-package" title="Link to this heading"></a></h1>
+<section id="submodules">
+<h2>Submodules<a class="headerlink" href="#submodules" title="Link to this heading"></a></h2>
+</section>
+<section id="module-VeraGridEngine.Templates.Emt.converters.bridge_2level_3ph_emt_multilinear_template">
+<span id="veragridengine-templates-emt-converters-bridge-2level-3ph-emt-multilinear-template-module"></span><h2>VeraGridEngine.Templates.Emt.converters.bridge_2level_3ph_emt_multilinear_template module<a class="headerlink" href="#module-VeraGridEngine.Templates.Emt.converters.bridge_2level_3ph_emt_multilinear_template" title="Link to this heading"></a></h2>
+<dl class="py function">
+<dt class="sig sig-object py" id="VeraGridEngine.Templates.Emt.converters.bridge_2level_3ph_emt_multilinear_template.get_bridge_2level_3ph_emt_multilinear_template">
+<span class="sig-prename descclassname"><span class="pre">VeraGridEngine.Templates.Emt.converters.bridge_2level_3ph_emt_multilinear_template.</span></span><span class="sig-name descname"><span class="pre">get_bridge_2level_3ph_emt_multilinear_template</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">vf</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="VeraGridEngine.Devices.Dynamic.html#VeraGridEngine.Devices.Dynamic.var_factory.VarFactory" title="VeraGridEngine.Devices.Dynamic.var_factory.VarFactory"><span class="pre">VarFactory</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">name</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">'bridge_2level_3ph_emt_ml'</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="VeraGridEngine.Devices.Dynamic.html#VeraGridEngine.Devices.Dynamic.emt_template.EmtModelTemplate" title="VeraGridEngine.Devices.Dynamic.emt_template.EmtModelTemplate"><span class="pre">EmtModelTemplate</span></a></span></span><a class="reference internal" href="../../../_modules/VeraGridEngine/Templates/Emt/converters/bridge_2level_3ph_emt_multilinear_template.html#get_bridge_2level_3ph_emt_multilinear_template"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#VeraGridEngine.Templates.Emt.converters.bridge_2level_3ph_emt_multilinear_template.get_bridge_2level_3ph_emt_multilinear_template" title="Link to this definition"></a></dt>
+<dd><p>Build one switched 2-level bridge EMT template with explicit trig states.</p>
+<p>This is a first-step multilinear bridge variant for the switched-converter path:</p>
+<ul class="simple">
+<li><p>keeps the procedural PWM logic unchanged,</p></li>
+<li><p>keeps the electrical equations/layout unchanged,</p></li>
+<li><p>replaces direct trig usage around <code class="docutils literal notranslate"><span class="pre">theta_pll</span></code> with explicit dynamic
+<code class="docutils literal notranslate"><span class="pre">u_cos/u_sin</span></code> states and +/-120 identities.</p></li>
+</ul>
+</dd></dl>
+
+</section>
+<section id="module-VeraGridEngine.Templates.Emt.converters.bridge_2level_3ph_emt_soft_pwm_compatible_template">
+<span id="veragridengine-templates-emt-converters-bridge-2level-3ph-emt-soft-pwm-compatible-template-module"></span><h2>VeraGridEngine.Templates.Emt.converters.bridge_2level_3ph_emt_soft_pwm_compatible_template module<a class="headerlink" href="#module-VeraGridEngine.Templates.Emt.converters.bridge_2level_3ph_emt_soft_pwm_compatible_template" title="Link to this heading"></a></h2>
+<dl class="py function">
+<dt class="sig sig-object py" id="VeraGridEngine.Templates.Emt.converters.bridge_2level_3ph_emt_soft_pwm_compatible_template.get_bridge_2level_3ph_emt_soft_pwm_compatible_template">
+<span class="sig-prename descclassname"><span class="pre">VeraGridEngine.Templates.Emt.converters.bridge_2level_3ph_emt_soft_pwm_compatible_template.</span></span><span class="sig-name descname"><span class="pre">get_bridge_2level_3ph_emt_soft_pwm_compatible_template</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">vf</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="VeraGridEngine.Devices.Dynamic.html#VeraGridEngine.Devices.Dynamic.var_factory.VarFactory" title="VeraGridEngine.Devices.Dynamic.var_factory.VarFactory"><span class="pre">VarFactory</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">name</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">'bridge_2level_3ph_emt_soft_pwm'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">lamda</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="VeraGridEngine.Utils.Symbolic.html#VeraGridEngine.Utils.Symbolic.symbolic.Expr" title="VeraGridEngine.Utils.Symbolic.symbolic.Expr"><span class="pre">Expr</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">float</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">int</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">1e-06</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">gate_tau</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="VeraGridEngine.Utils.Symbolic.html#VeraGridEngine.Utils.Symbolic.symbolic.Expr" title="VeraGridEngine.Utils.Symbolic.symbolic.Expr"><span class="pre">Expr</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">float</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">int</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">1e-05</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="VeraGridEngine.Devices.Dynamic.html#VeraGridEngine.Devices.Dynamic.emt_template.EmtModelTemplate" title="VeraGridEngine.Devices.Dynamic.emt_template.EmtModelTemplate"><span class="pre">EmtModelTemplate</span></a></span></span><a class="reference internal" href="../../../_modules/VeraGridEngine/Templates/Emt/converters/bridge_2level_3ph_emt_soft_pwm_compatible_template.html#get_bridge_2level_3ph_emt_soft_pwm_compatible_template"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#VeraGridEngine.Templates.Emt.converters.bridge_2level_3ph_emt_soft_pwm_compatible_template.get_bridge_2level_3ph_emt_soft_pwm_compatible_template" title="Link to this definition"></a></dt>
+<dd><p>Build an ideal two-level bridge using smooth soft-sign carrier PWM.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>vf</strong> – Shared EMT variable factory.</p></li>
+<li><p><strong>name</strong> – Symbolic model name.</p></li>
+<li><p><strong>lamda</strong> – Soft-sign regularization parameter.</p></li>
+<li><p><strong>gate_tau</strong> – First-order gate smoothing time constant.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>Soft-sign bridge template with the production bridge input arity.</p>
+</dd>
+</dl>
+</dd></dl>
+
+</section>
+<section id="module-VeraGridEngine.Templates.Emt.converters.bridge_2level_3ph_emt_soft_pwm_template">
+<span id="veragridengine-templates-emt-converters-bridge-2level-3ph-emt-soft-pwm-template-module"></span><h2>VeraGridEngine.Templates.Emt.converters.bridge_2level_3ph_emt_soft_pwm_template module<a class="headerlink" href="#module-VeraGridEngine.Templates.Emt.converters.bridge_2level_3ph_emt_soft_pwm_template" title="Link to this heading"></a></h2>
+<dl class="py function">
+<dt class="sig sig-object py" id="VeraGridEngine.Templates.Emt.converters.bridge_2level_3ph_emt_soft_pwm_template.get_bridge_2level_3ph_emt_soft_pwm_template">
+<span class="sig-prename descclassname"><span class="pre">VeraGridEngine.Templates.Emt.converters.bridge_2level_3ph_emt_soft_pwm_template.</span></span><span class="sig-name descname"><span class="pre">get_bridge_2level_3ph_emt_soft_pwm_template</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">vf</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="VeraGridEngine.Devices.Dynamic.html#VeraGridEngine.Devices.Dynamic.var_factory.VarFactory" title="VeraGridEngine.Devices.Dynamic.var_factory.VarFactory"><span class="pre">VarFactory</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">name</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">'bridge_2level_3ph_emt_soft_pwm'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">lamda</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="VeraGridEngine.Utils.Symbolic.html#VeraGridEngine.Utils.Symbolic.symbolic.Expr" title="VeraGridEngine.Utils.Symbolic.symbolic.Expr"><span class="pre">Expr</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">float</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">int</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">1e-06</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">gate_tau</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="VeraGridEngine.Utils.Symbolic.html#VeraGridEngine.Utils.Symbolic.symbolic.Expr" title="VeraGridEngine.Utils.Symbolic.symbolic.Expr"><span class="pre">Expr</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">float</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">int</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">1e-05</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="VeraGridEngine.Devices.Dynamic.html#VeraGridEngine.Devices.Dynamic.emt_template.EmtModelTemplate" title="VeraGridEngine.Devices.Dynamic.emt_template.EmtModelTemplate"><span class="pre">EmtModelTemplate</span></a></span></span><a class="reference internal" href="../../../_modules/VeraGridEngine/Templates/Emt/converters/bridge_2level_3ph_emt_soft_pwm_template.html#get_bridge_2level_3ph_emt_soft_pwm_template"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#VeraGridEngine.Templates.Emt.converters.bridge_2level_3ph_emt_soft_pwm_template.get_bridge_2level_3ph_emt_soft_pwm_template" title="Link to this definition"></a></dt>
+<dd><p>Build an ideal two-level bridge using smooth soft-sign carrier PWM.</p>
+</dd></dl>
+
+</section>
+<section id="module-VeraGridEngine.Templates.Emt.converters.bridge_2level_3ph_emt_template">
+<span id="veragridengine-templates-emt-converters-bridge-2level-3ph-emt-template-module"></span><h2>VeraGridEngine.Templates.Emt.converters.bridge_2level_3ph_emt_template module<a class="headerlink" href="#module-VeraGridEngine.Templates.Emt.converters.bridge_2level_3ph_emt_template" title="Link to this heading"></a></h2>
+<dl class="py function">
+<dt class="sig sig-object py" id="VeraGridEngine.Templates.Emt.converters.bridge_2level_3ph_emt_template.get_bridge_2level_3ph_emt_template">
+<span class="sig-prename descclassname"><span class="pre">VeraGridEngine.Templates.Emt.converters.bridge_2level_3ph_emt_template.</span></span><span class="sig-name descname"><span class="pre">get_bridge_2level_3ph_emt_template</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">vf</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="VeraGridEngine.Devices.Dynamic.html#VeraGridEngine.Devices.Dynamic.var_factory.VarFactory" title="VeraGridEngine.Devices.Dynamic.var_factory.VarFactory"><span class="pre">VarFactory</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">name</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">'bridge_2level_3ph_emt'</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="VeraGridEngine.Devices.Dynamic.html#VeraGridEngine.Devices.Dynamic.emt_template.EmtModelTemplate" title="VeraGridEngine.Devices.Dynamic.emt_template.EmtModelTemplate"><span class="pre">EmtModelTemplate</span></a></span></span><a class="reference internal" href="../../../_modules/VeraGridEngine/Templates/Emt/converters/bridge_2level_3ph_emt_template.html#get_bridge_2level_3ph_emt_template"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#VeraGridEngine.Templates.Emt.converters.bridge_2level_3ph_emt_template.get_bridge_2level_3ph_emt_template" title="Link to this definition"></a></dt>
+<dd><p>Build one standalone ideal 2-level three-phase bridge EMT template.</p>
+<p>The bridge is driven by dq0 voltage references and uses a regular-sampled
+three-phase PWM logic implemented in the procedural layer. The symbolic DAE
+only sees the held gate states and the resulting converter phase voltages.</p>
+<p>The DC side is represented by one positive rail and one internal negative rail
+derived from the external DC-link voltage. This keeps the bridge standalone and
+directly testable before integrating it inside a full converter template.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>vf</strong> – Shared EMT variable factory.</p></li>
+<li><p><strong>name</strong> – Symbolic model name.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>Standalone EMT bridge template.</p>
+</dd>
+</dl>
+</dd></dl>
+
+</section>
+<section id="module-VeraGridEngine.Templates.Emt.converters.bridge_filter_2level_3ph_emt_multilinear_template">
+<span id="veragridengine-templates-emt-converters-bridge-filter-2level-3ph-emt-multilinear-template-module"></span><h2>VeraGridEngine.Templates.Emt.converters.bridge_filter_2level_3ph_emt_multilinear_template module<a class="headerlink" href="#module-VeraGridEngine.Templates.Emt.converters.bridge_filter_2level_3ph_emt_multilinear_template" title="Link to this heading"></a></h2>
+<dl class="py function">
+<dt class="sig sig-object py" id="VeraGridEngine.Templates.Emt.converters.bridge_filter_2level_3ph_emt_multilinear_template.get_bridge_filter_2level_3ph_emt_multilinear_template">
+<span class="sig-prename descclassname"><span class="pre">VeraGridEngine.Templates.Emt.converters.bridge_filter_2level_3ph_emt_multilinear_template.</span></span><span class="sig-name descname"><span class="pre">get_bridge_filter_2level_3ph_emt_multilinear_template</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">vf</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="VeraGridEngine.Devices.Dynamic.html#VeraGridEngine.Devices.Dynamic.var_factory.VarFactory" title="VeraGridEngine.Devices.Dynamic.var_factory.VarFactory"><span class="pre">VarFactory</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">name</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">'bridge_filter_2level_3ph_emt_ml'</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="VeraGridEngine.Devices.Dynamic.html#VeraGridEngine.Devices.Dynamic.emt_template.EmtModelTemplate" title="VeraGridEngine.Devices.Dynamic.emt_template.EmtModelTemplate"><span class="pre">EmtModelTemplate</span></a></span></span><a class="reference internal" href="../../../_modules/VeraGridEngine/Templates/Emt/converters/bridge_filter_2level_3ph_emt_multilinear_template.html#get_bridge_filter_2level_3ph_emt_multilinear_template"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#VeraGridEngine.Templates.Emt.converters.bridge_filter_2level_3ph_emt_multilinear_template.get_bridge_filter_2level_3ph_emt_multilinear_template" title="Link to this definition"></a></dt>
+<dd><p>Build a standalone 2-level bridge with a three-phase RL AC filter.</p>
+<p>The bridge itself is the validated standalone block with procedural PWM. On
+top of that, this template adds one per-phase RL filter so we can validate
+the electrical interaction between switched converter voltages and an AC-side
+network before reintegrating everything into a full VSC template.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>vf</strong> – Shared EMT variable factory.</p></li>
+<li><p><strong>name</strong> – Symbolic model name.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>Standalone bridge + filter EMT template.</p>
+</dd>
+</dl>
+</dd></dl>
+
+</section>
+<section id="module-VeraGridEngine.Templates.Emt.converters.bridge_filter_2level_3ph_emt_template">
+<span id="veragridengine-templates-emt-converters-bridge-filter-2level-3ph-emt-template-module"></span><h2>VeraGridEngine.Templates.Emt.converters.bridge_filter_2level_3ph_emt_template module<a class="headerlink" href="#module-VeraGridEngine.Templates.Emt.converters.bridge_filter_2level_3ph_emt_template" title="Link to this heading"></a></h2>
+<dl class="py function">
+<dt class="sig sig-object py" id="VeraGridEngine.Templates.Emt.converters.bridge_filter_2level_3ph_emt_template.get_bridge_filter_2level_3ph_emt_template">
+<span class="sig-prename descclassname"><span class="pre">VeraGridEngine.Templates.Emt.converters.bridge_filter_2level_3ph_emt_template.</span></span><span class="sig-name descname"><span class="pre">get_bridge_filter_2level_3ph_emt_template</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">vf</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="VeraGridEngine.Devices.Dynamic.html#VeraGridEngine.Devices.Dynamic.var_factory.VarFactory" title="VeraGridEngine.Devices.Dynamic.var_factory.VarFactory"><span class="pre">VarFactory</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">name</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">'bridge_filter_2level_3ph_emt'</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="VeraGridEngine.Devices.Dynamic.html#VeraGridEngine.Devices.Dynamic.emt_template.EmtModelTemplate" title="VeraGridEngine.Devices.Dynamic.emt_template.EmtModelTemplate"><span class="pre">EmtModelTemplate</span></a></span></span><a class="reference internal" href="../../../_modules/VeraGridEngine/Templates/Emt/converters/bridge_filter_2level_3ph_emt_template.html#get_bridge_filter_2level_3ph_emt_template"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#VeraGridEngine.Templates.Emt.converters.bridge_filter_2level_3ph_emt_template.get_bridge_filter_2level_3ph_emt_template" title="Link to this definition"></a></dt>
+<dd><p>Build a standalone 2-level bridge with a three-phase RL AC filter.</p>
+<p>The bridge itself is the validated standalone block with procedural PWM. On
+top of that, this template adds one per-phase RL filter so we can validate
+the electrical interaction between switched converter voltages and an AC-side
+network before reintegrating everything into a full VSC template.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>vf</strong> – Shared EMT variable factory.</p></li>
+<li><p><strong>name</strong> – Symbolic model name.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>Standalone bridge + filter EMT template.</p>
+</dd>
+</dl>
+</dd></dl>
+
+</section>
+<section id="module-VeraGridEngine.Templates.Emt.converters.bridge_filter_2level_3ph_soft_emt_template">
+<span id="veragridengine-templates-emt-converters-bridge-filter-2level-3ph-soft-emt-template-module"></span><h2>VeraGridEngine.Templates.Emt.converters.bridge_filter_2level_3ph_soft_emt_template module<a class="headerlink" href="#module-VeraGridEngine.Templates.Emt.converters.bridge_filter_2level_3ph_soft_emt_template" title="Link to this heading"></a></h2>
+<dl class="py function">
+<dt class="sig sig-object py" id="VeraGridEngine.Templates.Emt.converters.bridge_filter_2level_3ph_soft_emt_template.get_bridge_filter_2level_3ph_soft_emt_template">
+<span class="sig-prename descclassname"><span class="pre">VeraGridEngine.Templates.Emt.converters.bridge_filter_2level_3ph_soft_emt_template.</span></span><span class="sig-name descname"><span class="pre">get_bridge_filter_2level_3ph_soft_emt_template</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">vf</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="VeraGridEngine.Devices.Dynamic.html#VeraGridEngine.Devices.Dynamic.var_factory.VarFactory" title="VeraGridEngine.Devices.Dynamic.var_factory.VarFactory"><span class="pre">VarFactory</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">name</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">'bridge_filter_2level_3ph_soft_emt'</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="VeraGridEngine.Devices.Dynamic.html#VeraGridEngine.Devices.Dynamic.emt_template.EmtModelTemplate" title="VeraGridEngine.Devices.Dynamic.emt_template.EmtModelTemplate"><span class="pre">EmtModelTemplate</span></a></span></span><a class="reference internal" href="../../../_modules/VeraGridEngine/Templates/Emt/converters/bridge_filter_2level_3ph_soft_emt_template.html#get_bridge_filter_2level_3ph_soft_emt_template"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#VeraGridEngine.Templates.Emt.converters.bridge_filter_2level_3ph_soft_emt_template.get_bridge_filter_2level_3ph_soft_emt_template" title="Link to this definition"></a></dt>
+<dd><p>Build a standalone soft-sign 2-level bridge with a three-phase RL AC filter.</p>
+<p>The bridge itself is the validated standalone block with procedural PWM. On
+top of that, this template adds one per-phase RL filter so we can validate
+the electrical interaction between switched converter voltages and an AC-side
+network before reintegrating everything into a full VSC template.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>vf</strong> – Shared EMT variable factory.</p></li>
+<li><p><strong>name</strong> – Symbolic model name.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>Standalone bridge + filter EMT template.</p>
+</dd>
+</dl>
+</dd></dl>
+
+</section>
+<section id="module-VeraGridEngine.Templates.Emt.converters.bridge_filter_control_2level_3ph_emt_multilinear_template">
+<span id="veragridengine-templates-emt-converters-bridge-filter-control-2level-3ph-emt-multilinear-template-module"></span><h2>VeraGridEngine.Templates.Emt.converters.bridge_filter_control_2level_3ph_emt_multilinear_template module<a class="headerlink" href="#module-VeraGridEngine.Templates.Emt.converters.bridge_filter_control_2level_3ph_emt_multilinear_template" title="Link to this heading"></a></h2>
+<dl class="py function">
+<dt class="sig sig-object py" id="VeraGridEngine.Templates.Emt.converters.bridge_filter_control_2level_3ph_emt_multilinear_template.get_bridge_filter_control_2level_3ph_emt_multilinear_template">
+<span class="sig-prename descclassname"><span class="pre">VeraGridEngine.Templates.Emt.converters.bridge_filter_control_2level_3ph_emt_multilinear_template.</span></span><span class="sig-name descname"><span class="pre">get_bridge_filter_control_2level_3ph_emt_multilinear_template</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">vf</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="VeraGridEngine.Devices.Dynamic.html#VeraGridEngine.Devices.Dynamic.var_factory.VarFactory" title="VeraGridEngine.Devices.Dynamic.var_factory.VarFactory"><span class="pre">VarFactory</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">name</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">'bridge_filter_control_2level_3ph_emt_ml'</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="VeraGridEngine.Devices.Dynamic.html#VeraGridEngine.Devices.Dynamic.emt_template.EmtModelTemplate" title="VeraGridEngine.Devices.Dynamic.emt_template.EmtModelTemplate"><span class="pre">EmtModelTemplate</span></a></span></span><a class="reference internal" href="../../../_modules/VeraGridEngine/Templates/Emt/converters/bridge_filter_control_2level_3ph_emt_multilinear_template.html#get_bridge_filter_control_2level_3ph_emt_multilinear_template"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#VeraGridEngine.Templates.Emt.converters.bridge_filter_control_2level_3ph_emt_multilinear_template.get_bridge_filter_control_2level_3ph_emt_multilinear_template" title="Link to this definition"></a></dt>
+<dd><p>Build one standalone bridge + filter + control EMT template.</p>
+<p>The template reuses the validated standalone bridge + filter plant and adds
+one PLL plus one dq0 current controller. This is the next incremental step
+before reintegrating the switched plant into the full VSC model.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>vf</strong> – Shared EMT variable factory.</p></li>
+<li><p><strong>name</strong> – Symbolic model name.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>Standalone bridge + filter + control EMT template.</p>
+</dd>
+</dl>
+</dd></dl>
+
+</section>
+<section id="module-VeraGridEngine.Templates.Emt.converters.bridge_filter_control_2level_3ph_emt_template">
+<span id="veragridengine-templates-emt-converters-bridge-filter-control-2level-3ph-emt-template-module"></span><h2>VeraGridEngine.Templates.Emt.converters.bridge_filter_control_2level_3ph_emt_template module<a class="headerlink" href="#module-VeraGridEngine.Templates.Emt.converters.bridge_filter_control_2level_3ph_emt_template" title="Link to this heading"></a></h2>
+<dl class="py function">
+<dt class="sig sig-object py" id="VeraGridEngine.Templates.Emt.converters.bridge_filter_control_2level_3ph_emt_template.get_bridge_filter_control_2level_3ph_emt_template">
+<span class="sig-prename descclassname"><span class="pre">VeraGridEngine.Templates.Emt.converters.bridge_filter_control_2level_3ph_emt_template.</span></span><span class="sig-name descname"><span class="pre">get_bridge_filter_control_2level_3ph_emt_template</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">vf</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="VeraGridEngine.Devices.Dynamic.html#VeraGridEngine.Devices.Dynamic.var_factory.VarFactory" title="VeraGridEngine.Devices.Dynamic.var_factory.VarFactory"><span class="pre">VarFactory</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">name</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">'bridge_filter_control_2level_3ph_emt'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">current_from_power_scale</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">0.6666666666666666</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="VeraGridEngine.Devices.Dynamic.html#VeraGridEngine.Devices.Dynamic.emt_template.EmtModelTemplate" title="VeraGridEngine.Devices.Dynamic.emt_template.EmtModelTemplate"><span class="pre">EmtModelTemplate</span></a></span></span><a class="reference internal" href="../../../_modules/VeraGridEngine/Templates/Emt/converters/bridge_filter_control_2level_3ph_emt_template.html#get_bridge_filter_control_2level_3ph_emt_template"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#VeraGridEngine.Templates.Emt.converters.bridge_filter_control_2level_3ph_emt_template.get_bridge_filter_control_2level_3ph_emt_template" title="Link to this definition"></a></dt>
+<dd><p>Build one standalone bridge + filter + control EMT template.</p>
+<p>The template reuses the validated standalone bridge + filter plant and adds
+one PLL plus one dq0 current controller. This is the next incremental step
+before reintegrating the switched plant into the full VSC model.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>vf</strong> – Shared EMT variable factory.</p></li>
+<li><p><strong>name</strong> – Symbolic model name.</p></li>
+<li><p><strong>current_from_power_scale</strong> – Coefficient converting system-base power to dq current.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>Standalone bridge + filter + control EMT template.</p>
+</dd>
+</dl>
+</dd></dl>
+
+</section>
+<section id="module-VeraGridEngine.Templates.Emt.converters.bridge_filter_control_2level_3ph_soft_emt_template">
+<span id="veragridengine-templates-emt-converters-bridge-filter-control-2level-3ph-soft-emt-template-module"></span><h2>VeraGridEngine.Templates.Emt.converters.bridge_filter_control_2level_3ph_soft_emt_template module<a class="headerlink" href="#module-VeraGridEngine.Templates.Emt.converters.bridge_filter_control_2level_3ph_soft_emt_template" title="Link to this heading"></a></h2>
+<dl class="py function">
+<dt class="sig sig-object py" id="VeraGridEngine.Templates.Emt.converters.bridge_filter_control_2level_3ph_soft_emt_template.get_bridge_filter_control_2level_3ph_soft_emt_template">
+<span class="sig-prename descclassname"><span class="pre">VeraGridEngine.Templates.Emt.converters.bridge_filter_control_2level_3ph_soft_emt_template.</span></span><span class="sig-name descname"><span class="pre">get_bridge_filter_control_2level_3ph_soft_emt_template</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">vf</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="VeraGridEngine.Devices.Dynamic.html#VeraGridEngine.Devices.Dynamic.var_factory.VarFactory" title="VeraGridEngine.Devices.Dynamic.var_factory.VarFactory"><span class="pre">VarFactory</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">name</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">'bridge_filter_control_2level_3ph_soft_emt'</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="VeraGridEngine.Devices.Dynamic.html#VeraGridEngine.Devices.Dynamic.emt_template.EmtModelTemplate" title="VeraGridEngine.Devices.Dynamic.emt_template.EmtModelTemplate"><span class="pre">EmtModelTemplate</span></a></span></span><a class="reference internal" href="../../../_modules/VeraGridEngine/Templates/Emt/converters/bridge_filter_control_2level_3ph_soft_emt_template.html#get_bridge_filter_control_2level_3ph_soft_emt_template"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#VeraGridEngine.Templates.Emt.converters.bridge_filter_control_2level_3ph_soft_emt_template.get_bridge_filter_control_2level_3ph_soft_emt_template" title="Link to this definition"></a></dt>
+<dd><p>Build one standalone soft-sign bridge + filter + control EMT template.</p>
+<p>The template reuses the validated standalone bridge + filter plant and adds
+one PLL plus one dq0 current controller. This is the next incremental step
+before reintegrating the switched plant into the full VSC model.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>vf</strong> – Shared EMT variable factory.</p></li>
+<li><p><strong>name</strong> – Symbolic model name.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>Standalone bridge + filter + control EMT template.</p>
+</dd>
+</dl>
+</dd></dl>
+
+</section>
+<section id="module-VeraGridEngine.Templates.Emt.converters.converter_emt_multilinear_template">
+<span id="veragridengine-templates-emt-converters-converter-emt-multilinear-template-module"></span><h2>VeraGridEngine.Templates.Emt.converters.converter_emt_multilinear_template module<a class="headerlink" href="#module-VeraGridEngine.Templates.Emt.converters.converter_emt_multilinear_template" title="Link to this heading"></a></h2>
+<dl class="py function">
+<dt class="sig sig-object py" id="VeraGridEngine.Templates.Emt.converters.converter_emt_multilinear_template.get_emt_ideal_converter_multilinear">
+<span class="sig-prename descclassname"><span class="pre">VeraGridEngine.Templates.Emt.converters.converter_emt_multilinear_template.</span></span><span class="sig-name descname"><span class="pre">get_emt_ideal_converter_multilinear</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">vf</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="VeraGridEngine.Devices.Dynamic.html#VeraGridEngine.Devices.Dynamic.var_factory.VarFactory" title="VeraGridEngine.Devices.Dynamic.var_factory.VarFactory"><span class="pre">VarFactory</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">name</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">'ideal_converter_emt_ml'</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="VeraGridEngine.Devices.Dynamic.html#VeraGridEngine.Devices.Dynamic.emt_template.EmtModelTemplate" title="VeraGridEngine.Devices.Dynamic.emt_template.EmtModelTemplate"><span class="pre">EmtModelTemplate</span></a></span></span><a class="reference internal" href="../../../_modules/VeraGridEngine/Templates/Emt/converters/converter_emt_multilinear_template.html#get_emt_ideal_converter_multilinear"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#VeraGridEngine.Templates.Emt.converters.converter_emt_multilinear_template.get_emt_ideal_converter_multilinear" title="Link to this definition"></a></dt>
+<dd><p>Build one averaged EMT converter model using trig-transform states.</p>
+<p>This variant keeps the exact averaged converter equations from
+<code class="docutils literal notranslate"><span class="pre">get_emt_ideal_converter</span></code> and only replaces direct <code class="docutils literal notranslate"><span class="pre">sin(theta)</span></code> and
+<code class="docutils literal notranslate"><span class="pre">cos(theta)</span></code> occurrences with <code class="docutils literal notranslate"><span class="pre">symbolic_ml.trig_transform</span></code> variables.</p>
+</dd></dl>
+
+</section>
+<section id="module-VeraGridEngine.Templates.Emt.converters.converter_emt_template">
+<span id="veragridengine-templates-emt-converters-converter-emt-template-module"></span><h2>VeraGridEngine.Templates.Emt.converters.converter_emt_template module<a class="headerlink" href="#module-VeraGridEngine.Templates.Emt.converters.converter_emt_template" title="Link to this heading"></a></h2>
+<dl class="py function">
+<dt class="sig sig-object py" id="VeraGridEngine.Templates.Emt.converters.converter_emt_template.build_pseudo_emt_converter_inner_loop_block">
+<span class="sig-prename descclassname"><span class="pre">VeraGridEngine.Templates.Emt.converters.converter_emt_template.</span></span><span class="sig-name descname"><span class="pre">build_pseudo_emt_converter_inner_loop_block</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">vf</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="VeraGridEngine.Devices.Dynamic.html#VeraGridEngine.Devices.Dynamic.var_factory.VarFactory" title="VeraGridEngine.Devices.Dynamic.var_factory.VarFactory"><span class="pre">VarFactory</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">name</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="VeraGridEngine.Utils.Symbolic.html#VeraGridEngine.Utils.Symbolic.block.Block" title="VeraGridEngine.Utils.Symbolic.block.Block"><span class="pre">Block</span></a></span></span><a class="reference internal" href="../../../_modules/VeraGridEngine/Templates/Emt/converters/converter_emt_template.html#build_pseudo_emt_converter_inner_loop_block"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#VeraGridEngine.Templates.Emt.converters.converter_emt_template.build_pseudo_emt_converter_inner_loop_block" title="Link to this definition"></a></dt>
+<dd><p>Inner dq0 current controller and modulation-limited voltage command generation.</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="VeraGridEngine.Templates.Emt.converters.converter_emt_template.build_pseudo_emt_converter_outer_loop_block">
+<span class="sig-prename descclassname"><span class="pre">VeraGridEngine.Templates.Emt.converters.converter_emt_template.</span></span><span class="sig-name descname"><span class="pre">build_pseudo_emt_converter_outer_loop_block</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">vf</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="VeraGridEngine.Devices.Dynamic.html#VeraGridEngine.Devices.Dynamic.var_factory.VarFactory" title="VeraGridEngine.Devices.Dynamic.var_factory.VarFactory"><span class="pre">VarFactory</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">name</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="VeraGridEngine.Utils.Symbolic.html#VeraGridEngine.Utils.Symbolic.block.Block" title="VeraGridEngine.Utils.Symbolic.block.Block"><span class="pre">Block</span></a></span></span><a class="reference internal" href="../../../_modules/VeraGridEngine/Templates/Emt/converters/converter_emt_template.html#build_pseudo_emt_converter_outer_loop_block"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#VeraGridEngine.Templates.Emt.converters.converter_emt_template.build_pseudo_emt_converter_outer_loop_block" title="Link to this definition"></a></dt>
+<dd><p>Outer control hierarchy: measurements, DC-voltage loop, Q loop, and current limits.</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="VeraGridEngine.Templates.Emt.converters.converter_emt_template.build_pseudo_emt_converter_pll_block">
+<span class="sig-prename descclassname"><span class="pre">VeraGridEngine.Templates.Emt.converters.converter_emt_template.</span></span><span class="sig-name descname"><span class="pre">build_pseudo_emt_converter_pll_block</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">vf</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="VeraGridEngine.Devices.Dynamic.html#VeraGridEngine.Devices.Dynamic.var_factory.VarFactory" title="VeraGridEngine.Devices.Dynamic.var_factory.VarFactory"><span class="pre">VarFactory</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">name</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="VeraGridEngine.Utils.Symbolic.html#VeraGridEngine.Utils.Symbolic.block.Block" title="VeraGridEngine.Utils.Symbolic.block.Block"><span class="pre">Block</span></a></span></span><a class="reference internal" href="../../../_modules/VeraGridEngine/Templates/Emt/converters/converter_emt_template.html#build_pseudo_emt_converter_pll_block"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#VeraGridEngine.Templates.Emt.converters.converter_emt_template.build_pseudo_emt_converter_pll_block" title="Link to this definition"></a></dt>
+<dd><p>SRF-PLL aligned with the q-axis voltage error convention used by the converter.</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="VeraGridEngine.Templates.Emt.converters.converter_emt_template.build_pseudo_emt_converter_transformer_block">
+<span class="sig-prename descclassname"><span class="pre">VeraGridEngine.Templates.Emt.converters.converter_emt_template.</span></span><span class="sig-name descname"><span class="pre">build_pseudo_emt_converter_transformer_block</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">vf</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="VeraGridEngine.Devices.Dynamic.html#VeraGridEngine.Devices.Dynamic.var_factory.VarFactory" title="VeraGridEngine.Devices.Dynamic.var_factory.VarFactory"><span class="pre">VarFactory</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">name</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="VeraGridEngine.Utils.Symbolic.html#VeraGridEngine.Utils.Symbolic.block.Block" title="VeraGridEngine.Utils.Symbolic.block.Block"><span class="pre">Block</span></a></span></span><a class="reference internal" href="../../../_modules/VeraGridEngine/Templates/Emt/converters/converter_emt_template.html#build_pseudo_emt_converter_transformer_block"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#VeraGridEngine.Templates.Emt.converters.converter_emt_template.build_pseudo_emt_converter_transformer_block" title="Link to this definition"></a></dt>
+<dd><p>AC-side interface branch with dq0 current dynamics and abc coupling.</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="VeraGridEngine.Templates.Emt.converters.converter_emt_template.build_pseudo_emt_converter_vsc_block">
+<span class="sig-prename descclassname"><span class="pre">VeraGridEngine.Templates.Emt.converters.converter_emt_template.</span></span><span class="sig-name descname"><span class="pre">build_pseudo_emt_converter_vsc_block</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">vf</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="VeraGridEngine.Devices.Dynamic.html#VeraGridEngine.Devices.Dynamic.var_factory.VarFactory" title="VeraGridEngine.Devices.Dynamic.var_factory.VarFactory"><span class="pre">VarFactory</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">name</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="VeraGridEngine.Utils.Symbolic.html#VeraGridEngine.Utils.Symbolic.block.Block" title="VeraGridEngine.Utils.Symbolic.block.Block"><span class="pre">Block</span></a></span></span><a class="reference internal" href="../../../_modules/VeraGridEngine/Templates/Emt/converters/converter_emt_template.html#build_pseudo_emt_converter_vsc_block"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#VeraGridEngine.Templates.Emt.converters.converter_emt_template.build_pseudo_emt_converter_vsc_block" title="Link to this definition"></a></dt>
+<dd><p>VSC electrical/DC block with converter parameters and power/loss equations.</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="VeraGridEngine.Templates.Emt.converters.converter_emt_template.converter_control_type_code">
+<span class="sig-prename descclassname"><span class="pre">VeraGridEngine.Templates.Emt.converters.converter_emt_template.</span></span><span class="sig-name descname"><span class="pre">converter_control_type_code</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">control</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="VeraGridEngine.html#VeraGridEngine.enumerations.ConverterControlType" title="VeraGridEngine.enumerations.ConverterControlType"><span class="pre">ConverterControlType</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">int</span></span></span><a class="reference internal" href="../../../_modules/VeraGridEngine/Templates/Emt/converters/converter_emt_template.html#converter_control_type_code"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#VeraGridEngine.Templates.Emt.converters.converter_emt_template.converter_control_type_code" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="VeraGridEngine.Templates.Emt.converters.converter_emt_template.get_emt_ideal_converter">
+<span class="sig-prename descclassname"><span class="pre">VeraGridEngine.Templates.Emt.converters.converter_emt_template.</span></span><span class="sig-name descname"><span class="pre">get_emt_ideal_converter</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">vf</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="VeraGridEngine.Devices.Dynamic.html#VeraGridEngine.Devices.Dynamic.var_factory.VarFactory" title="VeraGridEngine.Devices.Dynamic.var_factory.VarFactory"><span class="pre">VarFactory</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">name</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">'ideal_converter_emt'</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="VeraGridEngine.Devices.Dynamic.html#VeraGridEngine.Devices.Dynamic.emt_template.EmtModelTemplate" title="VeraGridEngine.Devices.Dynamic.emt_template.EmtModelTemplate"><span class="pre">EmtModelTemplate</span></a></span></span><a class="reference internal" href="../../../_modules/VeraGridEngine/Templates/Emt/converters/converter_emt_template.html#get_emt_ideal_converter"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#VeraGridEngine.Templates.Emt.converters.converter_emt_template.get_emt_ideal_converter" title="Link to this definition"></a></dt>
+<dd><blockquote>
+<div><p>Build an idealized averaged EMT converter model current injection type with DC power balance.</p>
+<p>It does not represent:
+switching,
+PLL,
+inner current loop,
+L filter,
+DC capacitor,
+Current or voltage dependent losses
+Transformer
+Snubbers or filters</p>
+<p>AC voltages use the phase voltage base Vbase_LL/sqrt(3), and currents
+use Sbase/(sqrt(3)*Vbase_LL). Consequently, instantaneous three-phase
+power is sum(v_phase*i_phase)/3 on the total system power base.</p>
+<p>The AC-side current reference is synthesized from fundamental-frequency P/Q
+commands in a synchronized rotating frame. This is a better physical approximation of a grid-following
+converter than an instantaneous constant-power current source.</p>
+<p><code class="docutils literal notranslate"><span class="pre">P_ref</span></code>, <code class="docutils literal notranslate"><span class="pre">Q_ref</span></code> and <code class="docutils literal notranslate"><span class="pre">P_loss</span></code> are interpreted in system-base units
+(MW / MVAr on <code class="docutils literal notranslate"><span class="pre">sbase</span></code>), because that is the convention used by the EMT
+initialization layer when it maps power-flow values into external references.</p>
+</div></blockquote>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>vf</strong> – Variable factory for creating symbolic variables</p></li>
+<li><p><strong>name</strong> – Name for the converter model
+:return: EmtModelTemplate with the converter block</p></li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="VeraGridEngine.Templates.Emt.converters.converter_emt_template.get_full_pseudo_emt_converter">
+<span class="sig-prename descclassname"><span class="pre">VeraGridEngine.Templates.Emt.converters.converter_emt_template.</span></span><span class="sig-name descname"><span class="pre">get_full_pseudo_emt_converter</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">vf</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="VeraGridEngine.Devices.Dynamic.html#VeraGridEngine.Devices.Dynamic.var_factory.VarFactory" title="VeraGridEngine.Devices.Dynamic.var_factory.VarFactory"><span class="pre">VarFactory</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">name</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">'pseudo_converter_emt'</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="VeraGridEngine.Devices.Dynamic.html#VeraGridEngine.Devices.Dynamic.emt_template.EmtModelTemplate" title="VeraGridEngine.Devices.Dynamic.emt_template.EmtModelTemplate"><span class="pre">EmtModelTemplate</span></a></span></span><a class="reference internal" href="../../../_modules/VeraGridEngine/Templates/Emt/converters/converter_emt_template.html#get_full_pseudo_emt_converter"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#VeraGridEngine.Templates.Emt.converters.converter_emt_template.get_full_pseudo_emt_converter" title="Link to this definition"></a></dt>
+<dd><p>Assemble the pseudo-EMT converter from meaningful electrical and control sub-blocks.</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="VeraGridEngine.Templates.Emt.converters.converter_emt_template.resolve_converter_control_reference_exprs">
+<span class="sig-prename descclassname"><span class="pre">VeraGridEngine.Templates.Emt.converters.converter_emt_template.</span></span><span class="sig-name descname"><span class="pre">resolve_converter_control_reference_exprs</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">control1</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="VeraGridEngine.Utils.Symbolic.html#VeraGridEngine.Utils.Symbolic.symbolic.Var" title="VeraGridEngine.Utils.Symbolic.symbolic.Var"><span class="pre">Var</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">control2</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="VeraGridEngine.Utils.Symbolic.html#VeraGridEngine.Utils.Symbolic.symbolic.Var" title="VeraGridEngine.Utils.Symbolic.symbolic.Var"><span class="pre">Var</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">control1_val</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="VeraGridEngine.Utils.Symbolic.html#VeraGridEngine.Utils.Symbolic.symbolic.Var" title="VeraGridEngine.Utils.Symbolic.symbolic.Var"><span class="pre">Var</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">control2_val</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="VeraGridEngine.Utils.Symbolic.html#VeraGridEngine.Utils.Symbolic.symbolic.Var" title="VeraGridEngine.Utils.Symbolic.symbolic.Var"><span class="pre">Var</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">p0</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="VeraGridEngine.Utils.Symbolic.html#VeraGridEngine.Utils.Symbolic.symbolic.Var" title="VeraGridEngine.Utils.Symbolic.symbolic.Var"><span class="pre">Var</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">vdc_nom</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="VeraGridEngine.Utils.Symbolic.html#VeraGridEngine.Utils.Symbolic.symbolic.Var" title="VeraGridEngine.Utils.Symbolic.symbolic.Var"><span class="pre">Var</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">sbase</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="VeraGridEngine.Utils.Symbolic.html#VeraGridEngine.Utils.Symbolic.symbolic.Var" title="VeraGridEngine.Utils.Symbolic.symbolic.Var"><span class="pre">Var</span></a></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">Tuple</span><span class="p"><span class="pre">[</span></span><a class="reference internal" href="VeraGridEngine.Utils.Symbolic.html#VeraGridEngine.Utils.Symbolic.symbolic.Expr" title="VeraGridEngine.Utils.Symbolic.symbolic.Expr"><span class="pre">Expr</span></a><span class="p"><span class="pre">,</span></span><span class="w"> </span><a class="reference internal" href="VeraGridEngine.Utils.Symbolic.html#VeraGridEngine.Utils.Symbolic.symbolic.Expr" title="VeraGridEngine.Utils.Symbolic.symbolic.Expr"><span class="pre">Expr</span></a><span class="p"><span class="pre">,</span></span><span class="w"> </span><a class="reference internal" href="VeraGridEngine.Utils.Symbolic.html#VeraGridEngine.Utils.Symbolic.symbolic.Expr" title="VeraGridEngine.Utils.Symbolic.symbolic.Expr"><span class="pre">Expr</span></a><span class="p"><span class="pre">,</span></span><span class="w"> </span><a class="reference internal" href="VeraGridEngine.Utils.Symbolic.html#VeraGridEngine.Utils.Symbolic.symbolic.Expr" title="VeraGridEngine.Utils.Symbolic.symbolic.Expr"><span class="pre">Expr</span></a><span class="p"><span class="pre">,</span></span><span class="w"> </span><a class="reference internal" href="VeraGridEngine.Utils.Symbolic.html#VeraGridEngine.Utils.Symbolic.symbolic.Expr" title="VeraGridEngine.Utils.Symbolic.symbolic.Expr"><span class="pre">Expr</span></a><span class="p"><span class="pre">,</span></span><span class="w"> </span><a class="reference internal" href="VeraGridEngine.Utils.Symbolic.html#VeraGridEngine.Utils.Symbolic.symbolic.Expr" title="VeraGridEngine.Utils.Symbolic.symbolic.Expr"><span class="pre">Expr</span></a><span class="p"><span class="pre">]</span></span></span></span><a class="reference internal" href="../../../_modules/VeraGridEngine/Templates/Emt/converters/converter_emt_template.html#resolve_converter_control_reference_exprs"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#VeraGridEngine.Templates.Emt.converters.converter_emt_template.resolve_converter_control_reference_exprs" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+</section>
+<section id="module-VeraGridEngine.Templates.Emt.converters.converter_emt_template_pq_inverse_test">
+<span id="veragridengine-templates-emt-converters-converter-emt-template-pq-inverse-test-module"></span><h2>VeraGridEngine.Templates.Emt.converters.converter_emt_template_pq_inverse_test module<a class="headerlink" href="#module-VeraGridEngine.Templates.Emt.converters.converter_emt_template_pq_inverse_test" title="Link to this heading"></a></h2>
+<dl class="py function">
+<dt class="sig sig-object py" id="VeraGridEngine.Templates.Emt.converters.converter_emt_template_pq_inverse_test.get_emt_ideal_converter">
+<span class="sig-prename descclassname"><span class="pre">VeraGridEngine.Templates.Emt.converters.converter_emt_template_pq_inverse_test.</span></span><span class="sig-name descname"><span class="pre">get_emt_ideal_converter</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">vf</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="VeraGridEngine.Devices.Dynamic.html#VeraGridEngine.Devices.Dynamic.var_factory.VarFactory" title="VeraGridEngine.Devices.Dynamic.var_factory.VarFactory"><span class="pre">VarFactory</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">name</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">'ideal_converter_emt'</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="VeraGridEngine.Devices.Dynamic.html#VeraGridEngine.Devices.Dynamic.emt_template.EmtModelTemplate" title="VeraGridEngine.Devices.Dynamic.emt_template.EmtModelTemplate"><span class="pre">EmtModelTemplate</span></a></span></span><a class="reference internal" href="../../../_modules/VeraGridEngine/Templates/Emt/converters/converter_emt_template_pq_inverse_test.html#get_emt_ideal_converter"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#VeraGridEngine.Templates.Emt.converters.converter_emt_template_pq_inverse_test.get_emt_ideal_converter" title="Link to this definition"></a></dt>
+<dd><blockquote>
+<div><p>Build an idealized averaged EMT converter model current injection type with DC power balance.</p>
+<p>It does not represent:
+switching,
+PLL,
+inner current loop,
+L filter,
+DC capacitor,
+Current or voltage dependent losses
+Transformer
+Snubbers or filters</p>
+<p>The AC-side current reference is synthesized from fundamental-frequency P/Q
+commands in a synchronized rotating frame. This is a better physical approximation of a grid-following
+converter than an instantaneous constant-power current source.</p>
+<p><code class="docutils literal notranslate"><span class="pre">P_ref</span></code>, <code class="docutils literal notranslate"><span class="pre">Q_ref</span></code> and <code class="docutils literal notranslate"><span class="pre">P_loss</span></code> are interpreted in system-base units
+(MW / MVAr on <code class="docutils literal notranslate"><span class="pre">sbase</span></code>), because that is the convention used by the EMT
+initialization layer when it maps power-flow values into external references.</p>
+</div></blockquote>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>vf</strong> – Variable factory for creating symbolic variables</p></li>
+<li><p><strong>name</strong> – Name for the converter model
+:return: EmtModelTemplate with the converter block</p></li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="VeraGridEngine.Templates.Emt.converters.converter_emt_template_pq_inverse_test.get_full_pseudo_emt_converter">
+<span class="sig-prename descclassname"><span class="pre">VeraGridEngine.Templates.Emt.converters.converter_emt_template_pq_inverse_test.</span></span><span class="sig-name descname"><span class="pre">get_full_pseudo_emt_converter</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">vf</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="VeraGridEngine.Devices.Dynamic.html#VeraGridEngine.Devices.Dynamic.var_factory.VarFactory" title="VeraGridEngine.Devices.Dynamic.var_factory.VarFactory"><span class="pre">VarFactory</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">name</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">'pseudo_converter_emt'</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="VeraGridEngine.Devices.Dynamic.html#VeraGridEngine.Devices.Dynamic.emt_template.EmtModelTemplate" title="VeraGridEngine.Devices.Dynamic.emt_template.EmtModelTemplate"><span class="pre">EmtModelTemplate</span></a></span></span><a class="reference internal" href="../../../_modules/VeraGridEngine/Templates/Emt/converters/converter_emt_template_pq_inverse_test.html#get_full_pseudo_emt_converter"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#VeraGridEngine.Templates.Emt.converters.converter_emt_template_pq_inverse_test.get_full_pseudo_emt_converter" title="Link to this definition"></a></dt>
+<dd><p>Assemble the pseudo-EMT converter from meaningful electrical and control sub-blocks.</p>
+</dd></dl>
+
+</section>
+<section id="module-VeraGridEngine.Templates.Emt.converters.converter_soft_switched_emt_template">
+<span id="veragridengine-templates-emt-converters-converter-soft-switched-emt-template-module"></span><h2>VeraGridEngine.Templates.Emt.converters.converter_soft_switched_emt_template module<a class="headerlink" href="#module-VeraGridEngine.Templates.Emt.converters.converter_soft_switched_emt_template" title="Link to this heading"></a></h2>
+<dl class="py function">
+<dt class="sig sig-object py" id="VeraGridEngine.Templates.Emt.converters.converter_soft_switched_emt_template.get_soft_switched_emt_converter">
+<span class="sig-prename descclassname"><span class="pre">VeraGridEngine.Templates.Emt.converters.converter_soft_switched_emt_template.</span></span><span class="sig-name descname"><span class="pre">get_soft_switched_emt_converter</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">vf</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="VeraGridEngine.Devices.Dynamic.html#VeraGridEngine.Devices.Dynamic.var_factory.VarFactory" title="VeraGridEngine.Devices.Dynamic.var_factory.VarFactory"><span class="pre">VarFactory</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">name</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">'switched_converter_emt'</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="VeraGridEngine.Devices.Dynamic.html#VeraGridEngine.Devices.Dynamic.emt_template.EmtModelTemplate" title="VeraGridEngine.Devices.Dynamic.emt_template.EmtModelTemplate"><span class="pre">EmtModelTemplate</span></a></span></span><a class="reference internal" href="../../../_modules/VeraGridEngine/Templates/Emt/converters/converter_soft_switched_emt_template.html#get_soft_switched_emt_converter"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#VeraGridEngine.Templates.Emt.converters.converter_soft_switched_emt_template.get_soft_switched_emt_converter" title="Link to this definition"></a></dt>
+<dd><p>Assemble a hybrid soft-sign switched EMT converter with the same external interface as the averaged converter.</p>
+<p>The switched converter is rebuilt incrementally around the validated
+<code class="docutils literal notranslate"><span class="pre">bridge</span> <span class="pre">+</span> <span class="pre">filter</span> <span class="pre">+</span> <span class="pre">control</span></code> plant. The startup remains averaged until the
+exact <code class="docutils literal notranslate"><span class="pre">t_enable_sw</span></code> handover time, and from that point on the bridge/filter
+plant is seen electrically by the rest of the converter.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>vf</strong> – Shared EMT variable factory.</p></li>
+<li><p><strong>name</strong> – Symbolic model name.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>Switched EMT converter template.</p>
+</dd>
+</dl>
+</dd></dl>
+
+</section>
+<section id="module-VeraGridEngine.Templates.Emt.converters.converter_switched_emt_multilinear_template">
+<span id="veragridengine-templates-emt-converters-converter-switched-emt-multilinear-template-module"></span><h2>VeraGridEngine.Templates.Emt.converters.converter_switched_emt_multilinear_template module<a class="headerlink" href="#module-VeraGridEngine.Templates.Emt.converters.converter_switched_emt_multilinear_template" title="Link to this heading"></a></h2>
+<dl class="py function">
+<dt class="sig sig-object py" id="VeraGridEngine.Templates.Emt.converters.converter_switched_emt_multilinear_template.get_switched_emt_converter_multilinear">
+<span class="sig-prename descclassname"><span class="pre">VeraGridEngine.Templates.Emt.converters.converter_switched_emt_multilinear_template.</span></span><span class="sig-name descname"><span class="pre">get_switched_emt_converter_multilinear</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">vf</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="VeraGridEngine.Devices.Dynamic.html#VeraGridEngine.Devices.Dynamic.var_factory.VarFactory" title="VeraGridEngine.Devices.Dynamic.var_factory.VarFactory"><span class="pre">VarFactory</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">name</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">'switched_converter_emt_ml'</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="VeraGridEngine.Devices.Dynamic.html#VeraGridEngine.Devices.Dynamic.emt_template.EmtModelTemplate" title="VeraGridEngine.Devices.Dynamic.emt_template.EmtModelTemplate"><span class="pre">EmtModelTemplate</span></a></span></span><a class="reference internal" href="../../../_modules/VeraGridEngine/Templates/Emt/converters/converter_switched_emt_multilinear_template.html#get_switched_emt_converter_multilinear"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#VeraGridEngine.Templates.Emt.converters.converter_switched_emt_multilinear_template.get_switched_emt_converter_multilinear" title="Link to this definition"></a></dt>
+<dd><p>Build switched converter with ML bridge/filter/control chain, without modifying base template files.</p>
+</dd></dl>
+
+</section>
+<section id="module-VeraGridEngine.Templates.Emt.converters.converter_switched_emt_template">
+<span id="veragridengine-templates-emt-converters-converter-switched-emt-template-module"></span><h2>VeraGridEngine.Templates.Emt.converters.converter_switched_emt_template module<a class="headerlink" href="#module-VeraGridEngine.Templates.Emt.converters.converter_switched_emt_template" title="Link to this heading"></a></h2>
+<dl class="py function">
+<dt class="sig sig-object py" id="VeraGridEngine.Templates.Emt.converters.converter_switched_emt_template.get_switched_emt_converter">
+<span class="sig-prename descclassname"><span class="pre">VeraGridEngine.Templates.Emt.converters.converter_switched_emt_template.</span></span><span class="sig-name descname"><span class="pre">get_switched_emt_converter</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">vf</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="VeraGridEngine.Devices.Dynamic.html#VeraGridEngine.Devices.Dynamic.var_factory.VarFactory" title="VeraGridEngine.Devices.Dynamic.var_factory.VarFactory"><span class="pre">VarFactory</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">name</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">'switched_converter_emt'</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="VeraGridEngine.Devices.Dynamic.html#VeraGridEngine.Devices.Dynamic.emt_template.EmtModelTemplate" title="VeraGridEngine.Devices.Dynamic.emt_template.EmtModelTemplate"><span class="pre">EmtModelTemplate</span></a></span></span><a class="reference internal" href="../../../_modules/VeraGridEngine/Templates/Emt/converters/converter_switched_emt_template.html#get_switched_emt_converter"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#VeraGridEngine.Templates.Emt.converters.converter_switched_emt_template.get_switched_emt_converter" title="Link to this definition"></a></dt>
+<dd><p>Assemble a hybrid switched EMT converter with the same external interface as the averaged converter.</p>
+<p>The switched converter is rebuilt incrementally around the validated
+<code class="docutils literal notranslate"><span class="pre">bridge</span> <span class="pre">+</span> <span class="pre">filter</span> <span class="pre">+</span> <span class="pre">control</span></code> plant. The startup remains averaged until the
+exact <code class="docutils literal notranslate"><span class="pre">t_enable_sw</span></code> handover time, and from that point on the bridge/filter
+plant is seen electrically by the rest of the converter.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>vf</strong> – Shared EMT variable factory.</p></li>
+<li><p><strong>name</strong> – Symbolic model name.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>Switched EMT converter template.</p>
+</dd>
+</dl>
+</dd></dl>
+
+</section>
+<section id="module-VeraGridEngine.Templates.Emt.converters.emt_gfm_converter">
+<span id="veragridengine-templates-emt-converters-emt-gfm-converter-module"></span><h2>VeraGridEngine.Templates.Emt.converters.emt_gfm_converter module<a class="headerlink" href="#module-VeraGridEngine.Templates.Emt.converters.emt_gfm_converter" title="Link to this heading"></a></h2>
+<dl class="py function">
+<dt class="sig sig-object py" id="VeraGridEngine.Templates.Emt.converters.emt_gfm_converter.build_emt_gfm_aggregated_model">
+<span class="sig-prename descclassname"><span class="pre">VeraGridEngine.Templates.Emt.converters.emt_gfm_converter.</span></span><span class="sig-name descname"><span class="pre">build_emt_gfm_aggregated_model</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">vf</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">name</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">'gfm_agg_emt'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">control1</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="VeraGridEngine.html#VeraGridEngine.enumerations.ConverterControlType" title="VeraGridEngine.enumerations.ConverterControlType"><span class="pre">ConverterControlType</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">P_ac</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">control2</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="VeraGridEngine.html#VeraGridEngine.enumerations.ConverterControlType" title="VeraGridEngine.enumerations.ConverterControlType"><span class="pre">ConverterControlType</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">Q_ac</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="VeraGridEngine.Utils.Symbolic.html#VeraGridEngine.Utils.Symbolic.block.Block" title="VeraGridEngine.Utils.Symbolic.block.Block"><span class="pre">Block</span></a></span></span><a class="reference internal" href="../../../_modules/VeraGridEngine/Templates/Emt/converters/emt_gfm_converter.html#build_emt_gfm_aggregated_model"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#VeraGridEngine.Templates.Emt.converters.emt_gfm_converter.build_emt_gfm_aggregated_model" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="VeraGridEngine.Templates.Emt.converters.emt_gfm_converter.inverse_park_currents_block">
+<span class="sig-prename descclassname"><span class="pre">VeraGridEngine.Templates.Emt.converters.emt_gfm_converter.</span></span><span class="sig-name descname"><span class="pre">inverse_park_currents_block</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">vf</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">i_d</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">i_q</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">theta</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">name</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../../_modules/VeraGridEngine/Templates/Emt/converters/emt_gfm_converter.html#inverse_park_currents_block"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#VeraGridEngine.Templates.Emt.converters.emt_gfm_converter.inverse_park_currents_block" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="VeraGridEngine.Templates.Emt.converters.emt_gfm_converter.park_transform_block">
+<span class="sig-prename descclassname"><span class="pre">VeraGridEngine.Templates.Emt.converters.emt_gfm_converter.</span></span><span class="sig-name descname"><span class="pre">park_transform_block</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">vf</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">v_abc</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">theta</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">name</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../../_modules/VeraGridEngine/Templates/Emt/converters/emt_gfm_converter.html#park_transform_block"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#VeraGridEngine.Templates.Emt.converters.emt_gfm_converter.park_transform_block" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+</section>
+<section id="module-VeraGridEngine.Templates.Emt.converters.emt_gfm_park_model">
+<span id="veragridengine-templates-emt-converters-emt-gfm-park-model-module"></span><h2>VeraGridEngine.Templates.Emt.converters.emt_gfm_park_model module<a class="headerlink" href="#module-VeraGridEngine.Templates.Emt.converters.emt_gfm_park_model" title="Link to this heading"></a></h2>
+<dl class="py function">
+<dt class="sig sig-object py" id="VeraGridEngine.Templates.Emt.converters.emt_gfm_park_model.build_vsc_gfm_emt_park">
+<span class="sig-prename descclassname"><span class="pre">VeraGridEngine.Templates.Emt.converters.emt_gfm_park_model.</span></span><span class="sig-name descname"><span class="pre">build_vsc_gfm_emt_park</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">vfactory</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">name</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">'gfm_emt'</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../../_modules/VeraGridEngine/Templates/Emt/converters/emt_gfm_park_model.html#build_vsc_gfm_emt_park"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#VeraGridEngine.Templates.Emt.converters.emt_gfm_park_model.build_vsc_gfm_emt_park" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="VeraGridEngine.Templates.Emt.converters.emt_gfm_park_model.inverse_park_currents_block">
+<span class="sig-prename descclassname"><span class="pre">VeraGridEngine.Templates.Emt.converters.emt_gfm_park_model.</span></span><span class="sig-name descname"><span class="pre">inverse_park_currents_block</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">vfactory</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">i_d</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">i_q</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">theta</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../../_modules/VeraGridEngine/Templates/Emt/converters/emt_gfm_park_model.html#inverse_park_currents_block"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#VeraGridEngine.Templates.Emt.converters.emt_gfm_park_model.inverse_park_currents_block" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="VeraGridEngine.Templates.Emt.converters.emt_gfm_park_model.park_transform_block">
+<span class="sig-prename descclassname"><span class="pre">VeraGridEngine.Templates.Emt.converters.emt_gfm_park_model.</span></span><span class="sig-name descname"><span class="pre">park_transform_block</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">vfactory</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">v_abc</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">theta</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">name</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">''</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../../_modules/VeraGridEngine/Templates/Emt/converters/emt_gfm_park_model.html#park_transform_block"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#VeraGridEngine.Templates.Emt.converters.emt_gfm_park_model.park_transform_block" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+</section>
+<section id="module-VeraGridEngine.Templates.Emt.converters.emt_gfm_upc">
+<span id="veragridengine-templates-emt-converters-emt-gfm-upc-module"></span><h2>VeraGridEngine.Templates.Emt.converters.emt_gfm_upc module<a class="headerlink" href="#module-VeraGridEngine.Templates.Emt.converters.emt_gfm_upc" title="Link to this heading"></a></h2>
+<p>Detailed averaged EMT GFM VSC based on the Colib UPC control structure.</p>
+<p>The model contains an LCL filter, active/reactive-power droops, voltage and
+current PI loops, and balanced phase-domain Park/inverse-Park interfaces.</p>
+<dl class="py function">
+<dt class="sig sig-object py" id="VeraGridEngine.Templates.Emt.converters.emt_gfm_upc.build_emt_gfm_aggregated_model">
+<span class="sig-prename descclassname"><span class="pre">VeraGridEngine.Templates.Emt.converters.emt_gfm_upc.</span></span><span class="sig-name descname"><span class="pre">build_emt_gfm_aggregated_model</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">vf</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">name</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">'gfm_agg_emt'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">control1</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="VeraGridEngine.html#VeraGridEngine.enumerations.ConverterControlType" title="VeraGridEngine.enumerations.ConverterControlType"><span class="pre">ConverterControlType</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">P_ac</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">control2</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="VeraGridEngine.html#VeraGridEngine.enumerations.ConverterControlType" title="VeraGridEngine.enumerations.ConverterControlType"><span class="pre">ConverterControlType</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">Q_ac</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="VeraGridEngine.Utils.Symbolic.html#VeraGridEngine.Utils.Symbolic.block.Block" title="VeraGridEngine.Utils.Symbolic.block.Block"><span class="pre">Block</span></a></span></span><a class="reference internal" href="../../../_modules/VeraGridEngine/Templates/Emt/converters/emt_gfm_upc.html#build_emt_gfm_aggregated_model"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#VeraGridEngine.Templates.Emt.converters.emt_gfm_upc.build_emt_gfm_aggregated_model" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="VeraGridEngine.Templates.Emt.converters.emt_gfm_upc.inverse_park_currents_block">
+<span class="sig-prename descclassname"><span class="pre">VeraGridEngine.Templates.Emt.converters.emt_gfm_upc.</span></span><span class="sig-name descname"><span class="pre">inverse_park_currents_block</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">vf</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">i_d</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">i_q</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">theta</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">name</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../../_modules/VeraGridEngine/Templates/Emt/converters/emt_gfm_upc.html#inverse_park_currents_block"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#VeraGridEngine.Templates.Emt.converters.emt_gfm_upc.inverse_park_currents_block" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="VeraGridEngine.Templates.Emt.converters.emt_gfm_upc.inverse_park_values_block">
+<span class="sig-prename descclassname"><span class="pre">VeraGridEngine.Templates.Emt.converters.emt_gfm_upc.</span></span><span class="sig-name descname"><span class="pre">inverse_park_values_block</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">vf</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">x_d</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">x_q</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">theta</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">name</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../../_modules/VeraGridEngine/Templates/Emt/converters/emt_gfm_upc.html#inverse_park_values_block"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#VeraGridEngine.Templates.Emt.converters.emt_gfm_upc.inverse_park_values_block" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="VeraGridEngine.Templates.Emt.converters.emt_gfm_upc.park_transform_block">
+<span class="sig-prename descclassname"><span class="pre">VeraGridEngine.Templates.Emt.converters.emt_gfm_upc.</span></span><span class="sig-name descname"><span class="pre">park_transform_block</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">vf</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">v_abc</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">theta</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">name</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../../_modules/VeraGridEngine/Templates/Emt/converters/emt_gfm_upc.html#park_transform_block"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#VeraGridEngine.Templates.Emt.converters.emt_gfm_upc.park_transform_block" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+</section>
+<section id="module-VeraGridEngine.Templates.Emt.converters.statcom_gfl_emt_template">
+<span id="veragridengine-templates-emt-converters-statcom-gfl-emt-template-module"></span><h2>VeraGridEngine.Templates.Emt.converters.statcom_gfl_emt_template module<a class="headerlink" href="#module-VeraGridEngine.Templates.Emt.converters.statcom_gfl_emt_template" title="Link to this heading"></a></h2>
+<p>Colib grid-following EMT STATCOM template.</p>
+<dl class="py function">
+<dt class="sig sig-object py" id="VeraGridEngine.Templates.Emt.converters.statcom_gfl_emt_template.get_statcom_gfl_emt_template">
+<span class="sig-prename descclassname"><span class="pre">VeraGridEngine.Templates.Emt.converters.statcom_gfl_emt_template.</span></span><span class="sig-name descname"><span class="pre">get_statcom_gfl_emt_template</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">vf</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="VeraGridEngine.Devices.Dynamic.html#VeraGridEngine.Devices.Dynamic.var_factory.VarFactory" title="VeraGridEngine.Devices.Dynamic.var_factory.VarFactory"><span class="pre">VarFactory</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">name</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">'STATCOM_GFL'</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="VeraGridEngine.Devices.Dynamic.html#VeraGridEngine.Devices.Dynamic.emt_template.EmtModelTemplate" title="VeraGridEngine.Devices.Dynamic.emt_template.EmtModelTemplate"><span class="pre">EmtModelTemplate</span></a></span></span><a class="reference internal" href="../../../_modules/VeraGridEngine/Templates/Emt/converters/statcom_gfl_emt_template.html#get_statcom_gfl_emt_template"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#VeraGridEngine.Templates.Emt.converters.statcom_gfl_emt_template.get_statcom_gfl_emt_template" title="Link to this definition"></a></dt>
+<dd><p>Build the Colib EMT STATCOM from the native GFL converter core.</p>
+<p>The shared realization supplies the balanced two-level VSC, PLL, filter,
+inner current control, and DC-link capacitor required by Colib. STATCOM
+operation selects the DC-voltage/AC-voltage control pair at configuration
+time rather than redefining the electrical converter equations.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>vf</strong> – Variable factory used to allocate symbolic variables.</p></li>
+<li><p><strong>name</strong> – Unique template instance name.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>Native EMT grid-following STATCOM template.</p>
+</dd>
+</dl>
+</dd></dl>
+
+</section>
+<section id="module-VeraGridEngine.Templates.Emt.converters.upc_gfl_emt_template">
+<span id="veragridengine-templates-emt-converters-upc-gfl-emt-template-module"></span><h2>VeraGridEngine.Templates.Emt.converters.upc_gfl_emt_template module<a class="headerlink" href="#module-VeraGridEngine.Templates.Emt.converters.upc_gfl_emt_template" title="Link to this heading"></a></h2>
+<p>Colib UPC EMT grid-following VSC template.</p>
+<dl class="py function">
+<dt class="sig sig-object py" id="VeraGridEngine.Templates.Emt.converters.upc_gfl_emt_template.get_upc_gfl_emt_template">
+<span class="sig-prename descclassname"><span class="pre">VeraGridEngine.Templates.Emt.converters.upc_gfl_emt_template.</span></span><span class="sig-name descname"><span class="pre">get_upc_gfl_emt_template</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">vf</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="VeraGridEngine.Devices.Dynamic.html#VeraGridEngine.Devices.Dynamic.var_factory.VarFactory" title="VeraGridEngine.Devices.Dynamic.var_factory.VarFactory"><span class="pre">VarFactory</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">name</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">'UPC</span> <span class="pre">EMT</span> <span class="pre">GFL</span> <span class="pre">VSC'</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="VeraGridEngine.Devices.Dynamic.html#VeraGridEngine.Devices.Dynamic.emt_template.EmtModelTemplate" title="VeraGridEngine.Devices.Dynamic.emt_template.EmtModelTemplate"><span class="pre">EmtModelTemplate</span></a></span></span><a class="reference internal" href="../../../_modules/VeraGridEngine/Templates/Emt/converters/upc_gfl_emt_template.html#get_upc_gfl_emt_template"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#VeraGridEngine.Templates.Emt.converters.upc_gfl_emt_template.get_upc_gfl_emt_template" title="Link to this definition"></a></dt>
+<dd><p>Build the UPC balanced EMT grid-following VSC.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>vf</strong> – Variable factory used to allocate symbolic variables.</p></li>
+<li><p><strong>name</strong> – Unique template instance name.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>EMT grid-following VSC with active/reactive power controls.</p>
+</dd>
+</dl>
+</dd></dl>
+
+</section>
+<section id="module-VeraGridEngine.Templates.Emt.converters.upc_point_to_point_hvdc_emt_template">
+<span id="veragridengine-templates-emt-converters-upc-point-to-point-hvdc-emt-template-module"></span><h2>VeraGridEngine.Templates.Emt.converters.upc_point_to_point_hvdc_emt_template module<a class="headerlink" href="#module-VeraGridEngine.Templates.Emt.converters.upc_point_to_point_hvdc_emt_template" title="Link to this heading"></a></h2>
+<p>Colib UPC point-to-point EMT HVDC assembly.</p>
+<dl class="py function">
+<dt class="sig sig-object py" id="VeraGridEngine.Templates.Emt.converters.upc_point_to_point_hvdc_emt_template.get_upc_point_to_point_hvdc_emt_template">
+<span class="sig-prename descclassname"><span class="pre">VeraGridEngine.Templates.Emt.converters.upc_point_to_point_hvdc_emt_template.</span></span><span class="sig-name descname"><span class="pre">get_upc_point_to_point_hvdc_emt_template</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">vf</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="VeraGridEngine.Devices.Dynamic.html#VeraGridEngine.Devices.Dynamic.var_factory.VarFactory" title="VeraGridEngine.Devices.Dynamic.var_factory.VarFactory"><span class="pre">VarFactory</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">name</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">'UPC_P2P_HVDC'</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="VeraGridEngine.Devices.Dynamic.html#VeraGridEngine.Devices.Dynamic.emt_template.EmtModelTemplate" title="VeraGridEngine.Devices.Dynamic.emt_template.EmtModelTemplate"><span class="pre">EmtModelTemplate</span></a></span></span><a class="reference internal" href="../../../_modules/VeraGridEngine/Templates/Emt/converters/upc_point_to_point_hvdc_emt_template.html#get_upc_point_to_point_hvdc_emt_template"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#VeraGridEngine.Templates.Emt.converters.upc_point_to_point_hvdc_emt_template.get_upc_point_to_point_hvdc_emt_template" title="Link to this definition"></a></dt>
+<dd><p>Build the Colib UPC GFM–DC-line–GFL EMT composition.</p>
+<p>The stations and DC corridor remain independent children so the EMT
+assembler can bind each to its own AC and DC terminals. This preserves the
+Colib topology without forcing a private terminal naming convention.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>vf</strong> – Variable factory used to allocate symbolic variables.</p></li>
+<li><p><strong>name</strong> – Unique point-to-point assembly name.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>Composite EMT template containing both stations and DC corridor.</p>
+</dd>
+</dl>
+</dd></dl>
+
+</section>
+<section id="module-VeraGridEngine.Templates.Emt.converters.vsc_emt_upc">
+<span id="veragridengine-templates-emt-converters-vsc-emt-upc-module"></span><h2>VeraGridEngine.Templates.Emt.converters.vsc_emt_upc module<a class="headerlink" href="#module-VeraGridEngine.Templates.Emt.converters.vsc_emt_upc" title="Link to this heading"></a></h2>
+<p>UPC-style grid-forming VSC EMT template.</p>
+<p>This entry point is intentionally separated from <code class="docutils literal notranslate"><span class="pre">vsc_gfm_emt</span></code> so the UPC
+model can evolve independently from the simpler droop EMT model. The first EMT
+version keeps the same averaged voltage-source-behind-RL formulation used by
+<code class="docutils literal notranslate"><span class="pre">get_gfm_emt_template</span></code>; the explicit LCL filter is represented by EMT network
+elements in the validation grid, matching the two-line RMS setup.</p>
+<dl class="py function">
+<dt class="sig sig-object py" id="VeraGridEngine.Templates.Emt.converters.vsc_emt_upc.get_vsc_emt_upc_template">
+<span class="sig-prename descclassname"><span class="pre">VeraGridEngine.Templates.Emt.converters.vsc_emt_upc.</span></span><span class="sig-name descname"><span class="pre">get_vsc_emt_upc_template</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">vf</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="VeraGridEngine.Devices.Dynamic.html#VeraGridEngine.Devices.Dynamic.var_factory.VarFactory" title="VeraGridEngine.Devices.Dynamic.var_factory.VarFactory"><span class="pre">VarFactory</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">name</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">'VSC_EMT_UPC'</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="VeraGridEngine.Devices.Dynamic.html#VeraGridEngine.Devices.Dynamic.emt_template.EmtModelTemplate" title="VeraGridEngine.Devices.Dynamic.emt_template.EmtModelTemplate"><span class="pre">EmtModelTemplate</span></a></span></span><a class="reference internal" href="../../../_modules/VeraGridEngine/Templates/Emt/converters/vsc_emt_upc.html#get_vsc_emt_upc_template"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#VeraGridEngine.Templates.Emt.converters.vsc_emt_upc.get_vsc_emt_upc_template" title="Link to this definition"></a></dt>
+<dd><p>Build the UPC grid-forming VSC EMT model.</p>
+<p>The model exposes the same EMT external mapping as the existing GFM VSC:
+three AC phase currents, one DC current, positive-sequence PF initialization
+references, and droop/event parameters. The static filter should be modeled
+explicitly with EMT lines/shunts outside the converter.</p>
+</dd></dl>
+
+</section>
+<section id="module-VeraGridEngine.Templates.Emt.converters.vsc_gfl_emt">
+<span id="veragridengine-templates-emt-converters-vsc-gfl-emt-module"></span><h2>VeraGridEngine.Templates.Emt.converters.vsc_gfl_emt module<a class="headerlink" href="#module-VeraGridEngine.Templates.Emt.converters.vsc_gfl_emt" title="Link to this heading"></a></h2>
+<dl class="py function">
+<dt class="sig sig-object py" id="VeraGridEngine.Templates.Emt.converters.vsc_gfl_emt.VscGflEmtBuild">
+<span class="sig-prename descclassname"><span class="pre">VeraGridEngine.Templates.Emt.converters.vsc_gfl_emt.</span></span><span class="sig-name descname"><span class="pre">VscGflEmtBuild</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">vfactory</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="VeraGridEngine.Devices.Dynamic.html#VeraGridEngine.Devices.Dynamic.var_factory.VarFactory" title="VeraGridEngine.Devices.Dynamic.var_factory.VarFactory"><span class="pre">VarFactory</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">name</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">''</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">control1</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="VeraGridEngine.html#VeraGridEngine.enumerations.ConverterControlType" title="VeraGridEngine.enumerations.ConverterControlType"><span class="pre">ConverterControlType</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">P_ac</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">control2</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="VeraGridEngine.html#VeraGridEngine.enumerations.ConverterControlType" title="VeraGridEngine.enumerations.ConverterControlType"><span class="pre">ConverterControlType</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">Q_ac</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">frozen_voltage_source</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">bool</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">False</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="VeraGridEngine.Devices.Dynamic.html#VeraGridEngine.Devices.Dynamic.emt_template.EmtModelTemplate" title="VeraGridEngine.Devices.Dynamic.emt_template.EmtModelTemplate"><span class="pre">EmtModelTemplate</span></a></span></span><a class="reference internal" href="../../../_modules/VeraGridEngine/Templates/Emt/converters/vsc_gfl_emt.html#VscGflEmtBuild"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#VeraGridEngine.Templates.Emt.converters.vsc_gfl_emt.VscGflEmtBuild" title="Link to this definition"></a></dt>
+<dd><p>VSC GFL (Grid Following) EMT model
+with from side the DC bus and to side the AC bus</p>
+<dl class="simple">
+<dt>Args:</dt><dd><p>name: Model name
+control1: First control mode (Pac or Pdc)
+control2: Second control mode (Qac or Vm_ac)</p>
+</dd>
+<dt>Supported control combinations:</dt><dd><ul class="simple">
+<li><p>Pac + Qac: Active and reactive power control</p></li>
+<li><p>Pac + Vm_ac: Active power and AC voltage control</p></li>
+<li><p>Pdc + Qac: DC power and reactive power control</p></li>
+<li><p>Pdc + Vm_ac: DC power and AC voltage control</p></li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="VeraGridEngine.Templates.Emt.converters.vsc_gfl_emt.build_gfl_converter_model_emt">
+<span class="sig-prename descclassname"><span class="pre">VeraGridEngine.Templates.Emt.converters.vsc_gfl_emt.</span></span><span class="sig-name descname"><span class="pre">build_gfl_converter_model_emt</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">vfactory</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="VeraGridEngine.Devices.Dynamic.html#VeraGridEngine.Devices.Dynamic.var_factory.VarFactory" title="VeraGridEngine.Devices.Dynamic.var_factory.VarFactory"><span class="pre">VarFactory</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">inputs</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">control1</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="VeraGridEngine.html#VeraGridEngine.enumerations.ConverterControlType" title="VeraGridEngine.enumerations.ConverterControlType"><span class="pre">ConverterControlType</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">P_ac</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">control2</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="VeraGridEngine.html#VeraGridEngine.enumerations.ConverterControlType" title="VeraGridEngine.enumerations.ConverterControlType"><span class="pre">ConverterControlType</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">Q_ac</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">multilinear</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">bool</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">frozen_voltage_source</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">bool</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">False</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../../_modules/VeraGridEngine/Templates/Emt/converters/vsc_gfl_emt.html#build_gfl_converter_model_emt"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#VeraGridEngine.Templates.Emt.converters.vsc_gfl_emt.build_gfl_converter_model_emt" title="Link to this definition"></a></dt>
+<dd><p>Build power control loop model for Grid Following Converter for EMT simulation.
+Supports multiple control modes via ConverterControlType.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>vfactory</strong> – Variable factory used to construct the symbolic model.</p></li>
+<li><p><strong>inputs</strong> – Converter voltages, currents, references, and initial power values.</p></li>
+<li><p><strong>control1</strong> – First control mode, typically related to active power or DC voltage.</p></li>
+<li><p><strong>control2</strong> – Second control mode, typically related to reactive power or AC voltage.</p></li>
+<li><p><strong>multilinear</strong> – Whether to use multilinearized Park transforms.</p></li>
+<li><p><strong>frozen_voltage_source</strong> – Whether to keep the converter voltage source fixed.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>Converter block together with its active and reactive power measurements.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="VeraGridEngine.Templates.Emt.converters.vsc_gfl_emt.inverse_park_transform_block">
+<span class="sig-prename descclassname"><span class="pre">VeraGridEngine.Templates.Emt.converters.vsc_gfl_emt.</span></span><span class="sig-name descname"><span class="pre">inverse_park_transform_block</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">vfactory</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="VeraGridEngine.Devices.Dynamic.html#VeraGridEngine.Devices.Dynamic.var_factory.VarFactory" title="VeraGridEngine.Devices.Dynamic.var_factory.VarFactory"><span class="pre">VarFactory</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">v_dq</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">list</span><span class="p"><span class="pre">[</span></span><a class="reference internal" href="VeraGridEngine.Utils.Symbolic.html#VeraGridEngine.Utils.Symbolic.symbolic.Var" title="VeraGridEngine.Utils.Symbolic.symbolic.Var"><span class="pre">Var</span></a><span class="p"><span class="pre">]</span></span></span></em>, <em class="sig-param"><span class="n"><span class="pre">theta</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="VeraGridEngine.Utils.Symbolic.html#VeraGridEngine.Utils.Symbolic.symbolic.Var" title="VeraGridEngine.Utils.Symbolic.symbolic.Var"><span class="pre">Var</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">aux_vars</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">multilinear</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">bool</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">name</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">''</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../../_modules/VeraGridEngine/Templates/Emt/converters/vsc_gfl_emt.html#inverse_park_transform_block"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#VeraGridEngine.Templates.Emt.converters.vsc_gfl_emt.inverse_park_transform_block" title="Link to this definition"></a></dt>
+<dd><p>Create a symbolic inverse Park transform (dq → abc) block for voltages.</p>
+<p>v_dq = [v_d_c, v_q_c]
+theta : grid angle (from PLL)
+multilinear : if True, use u_cos/u_sin auxiliary variables (for multilinearization)</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="VeraGridEngine.Templates.Emt.converters.vsc_gfl_emt.park_transform_block">
+<span class="sig-prename descclassname"><span class="pre">VeraGridEngine.Templates.Emt.converters.vsc_gfl_emt.</span></span><span class="sig-name descname"><span class="pre">park_transform_block</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">vfactory</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="VeraGridEngine.Devices.Dynamic.html#VeraGridEngine.Devices.Dynamic.var_factory.VarFactory" title="VeraGridEngine.Devices.Dynamic.var_factory.VarFactory"><span class="pre">VarFactory</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">v_abc</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">list</span><span class="p"><span class="pre">[</span></span><a class="reference internal" href="VeraGridEngine.Utils.Symbolic.html#VeraGridEngine.Utils.Symbolic.symbolic.Var" title="VeraGridEngine.Utils.Symbolic.symbolic.Var"><span class="pre">Var</span></a><span class="p"><span class="pre">]</span></span></span></em>, <em class="sig-param"><span class="n"><span class="pre">theta</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="VeraGridEngine.Utils.Symbolic.html#VeraGridEngine.Utils.Symbolic.symbolic.Var" title="VeraGridEngine.Utils.Symbolic.symbolic.Var"><span class="pre">Var</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">multilinear</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">bool</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">aux_vars</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">name</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">''</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../../_modules/VeraGridEngine/Templates/Emt/converters/vsc_gfl_emt.html#park_transform_block"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#VeraGridEngine.Templates.Emt.converters.vsc_gfl_emt.park_transform_block" title="Link to this definition"></a></dt>
+<dd><p>Create a symbolic Park transform (abc → dq) block for voltages and currents.</p>
+<p>i_abc = [i_a, i_b, i_c]
+v_abc = [v_a, v_b, v_c]
+theta : grid angle (from PLL)</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="VeraGridEngine.Templates.Emt.converters.vsc_gfl_emt.pll_transform">
+<span class="sig-prename descclassname"><span class="pre">VeraGridEngine.Templates.Emt.converters.vsc_gfl_emt.</span></span><span class="sig-name descname"><span class="pre">pll_transform</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">vfactory</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="VeraGridEngine.Devices.Dynamic.html#VeraGridEngine.Devices.Dynamic.var_factory.VarFactory" title="VeraGridEngine.Devices.Dynamic.var_factory.VarFactory"><span class="pre">VarFactory</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">v_abc</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">multilinear</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">bool</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">name</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">''</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../../_modules/VeraGridEngine/Templates/Emt/converters/vsc_gfl_emt.html#pll_transform"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#VeraGridEngine.Templates.Emt.converters.vsc_gfl_emt.pll_transform" title="Link to this definition"></a></dt>
+<dd><p>EMT PLL using instantaneous three-phase voltages.</p>
+</dd></dl>
+
+</section>
+<section id="module-VeraGridEngine.Templates.Emt.converters.vsc_gfm_emt">
+<span id="veragridengine-templates-emt-converters-vsc-gfm-emt-module"></span><h2>VeraGridEngine.Templates.Emt.converters.vsc_gfm_emt module<a class="headerlink" href="#module-VeraGridEngine.Templates.Emt.converters.vsc_gfm_emt" title="Link to this heading"></a></h2>
+<dl class="py function">
+<dt class="sig sig-object py" id="VeraGridEngine.Templates.Emt.converters.vsc_gfm_emt.get_gfm_emt_template">
+<span class="sig-prename descclassname"><span class="pre">VeraGridEngine.Templates.Emt.converters.vsc_gfm_emt.</span></span><span class="sig-name descname"><span class="pre">get_gfm_emt_template</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">vf</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="VeraGridEngine.Devices.Dynamic.html#VeraGridEngine.Devices.Dynamic.var_factory.VarFactory" title="VeraGridEngine.Devices.Dynamic.var_factory.VarFactory"><span class="pre">VarFactory</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">name</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">'VSC_GridForming'</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="VeraGridEngine.Devices.Dynamic.html#VeraGridEngine.Devices.Dynamic.emt_template.EmtModelTemplate" title="VeraGridEngine.Devices.Dynamic.emt_template.EmtModelTemplate"><span class="pre">EmtModelTemplate</span></a></span></span><a class="reference internal" href="../../../_modules/VeraGridEngine/Templates/Emt/converters/vsc_gfm_emt.html#get_gfm_emt_template"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#VeraGridEngine.Templates.Emt.converters.vsc_gfm_emt.get_gfm_emt_template" title="Link to this definition"></a></dt>
+<dd><p>Build a three-phase EMT grid-forming VSC.</p>
+<p>The converter is represented as a balanced internal source behind a
+series RL. The grid-forming behaviour comes from two simple droops:</p>
+<ul class="simple">
+<li><p>P-f droop: <code class="docutils literal notranslate"><span class="pre">d_omega/dt</span> <span class="pre">=</span> <span class="pre">(omega_setpoint</span> <span class="pre">-</span> <span class="pre">omega)</span> <span class="pre">/</span> <span class="pre">tau_omega</span></code> with
+<code class="docutils literal notranslate"><span class="pre">omega_setpoint</span> <span class="pre">=</span> <span class="pre">omega_ref</span> <span class="pre">-</span> <span class="pre">Kdp</span> <span class="pre">*</span> <span class="pre">(Pe</span> <span class="pre">-</span> <span class="pre">P_ref)</span></code>.</p></li>
+<li><p>Q-V droop: <code class="docutils literal notranslate"><span class="pre">d_Epk/dt</span> <span class="pre">=</span> <span class="pre">(Epk_setpoint</span> <span class="pre">-</span> <span class="pre">Epk)</span> <span class="pre">/</span> <span class="pre">tau_v</span></code> with
+<code class="docutils literal notranslate"><span class="pre">Epk_setpoint</span> <span class="pre">=</span> <span class="pre">V_ref</span> <span class="pre">-</span> <span class="pre">Kdq</span> <span class="pre">*</span> <span class="pre">(Qe</span> <span class="pre">-</span> <span class="pre">Q_ref)</span></code>.</p></li>
+</ul>
+<p>The DC side is modelled as a stiff voltage input. The PF / EMT bridge
+populates the positive-sequence references <code class="docutils literal notranslate"><span class="pre">Vpk</span></code>, <code class="docutils literal notranslate"><span class="pre">phi_v</span></code>, <code class="docutils literal notranslate"><span class="pre">Ipk</span></code>
+and <code class="docutils literal notranslate"><span class="pre">phi</span></code> (via <code class="docutils literal notranslate"><span class="pre">_set_vsc_pf_positive_sequence</span></code>). Every initial
+value of the EMT problem is derived analytically from those four PF
+quantities so the model starts exactly on the steady-state sinusoidal
+trajectory and stays there until a disturbance arrives.</p>
+<p>Convention of the PF references:</p>
+<ul>
+<li><p><code class="docutils literal notranslate"><span class="pre">Vpk</span></code> :   peak per-phase voltage in pu  (<code class="docutils literal notranslate"><span class="pre">sqrt(2)</span> <span class="pre">*</span> <span class="pre">|V1|</span></code>).</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">phi_v</span></code>: phasor angle of the positive-sequence voltage.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">Ipk</span></code> :   peak per-phase current in pu  (<code class="docutils literal notranslate"><span class="pre">sqrt(2)</span> <span class="pre">*</span> <span class="pre">|I1|</span></code>).</p></li>
+<li><dl>
+<dt><code class="docutils literal notranslate"><span class="pre">phi</span></code><span class="classifier"><code class="docutils literal notranslate"><span class="pre">phi_I</span> <span class="pre">-</span> <span class="pre">phi_V</span></code> with <code class="docutils literal notranslate"><span class="pre">I</span> <span class="pre">=</span> <span class="pre">conj(S</span> <span class="pre">/</span> <span class="pre">V)</span></code> so <code class="docutils literal notranslate"><span class="pre">I</span></code> is</span></dt><dd><p>in the VSC branch convention “current from bus into the
+converter”. For generation, <code class="docutils literal notranslate"><span class="pre">phi</span></code> is close to <code class="docutils literal notranslate"><span class="pre">pi</span></code>.</p>
+</dd>
+</dl>
+</li>
+</ul>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>vf</strong> – EMT variable factory.</p></li>
+<li><p><strong>name</strong> – Symbolic block name suffix.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>Configured EMT template.</p>
+</dd>
+</dl>
+</dd></dl>
+
+</section>
+<section id="module-VeraGridEngine.Templates.Emt.converters.vsc_gfm_upc_emt">
+<span id="veragridengine-templates-emt-converters-vsc-gfm-upc-emt-module"></span><h2>VeraGridEngine.Templates.Emt.converters.vsc_gfm_upc_emt module<a class="headerlink" href="#module-VeraGridEngine.Templates.Emt.converters.vsc_gfm_upc_emt" title="Link to this heading"></a></h2>
+<p>UPC-style grid-forming VSC EMT controller with external electrical filter.</p>
+<p>This template deliberately does not contain the converter-side or grid-side
+filter differential equations. Those electrical equations must be represented by
+regular EMT network elements (lines/shunts) between the converter, filter, and
+grid buses. The converter itself is a controlled Norton voltage source at the
+converter AC bus.</p>
+<dl class="py function">
+<dt class="sig sig-object py" id="VeraGridEngine.Templates.Emt.converters.vsc_gfm_upc_emt.get_vsc_gfm_upc_emt_template">
+<span class="sig-prename descclassname"><span class="pre">VeraGridEngine.Templates.Emt.converters.vsc_gfm_upc_emt.</span></span><span class="sig-name descname"><span class="pre">get_vsc_gfm_upc_emt_template</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">vf</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="VeraGridEngine.Devices.Dynamic.html#VeraGridEngine.Devices.Dynamic.var_factory.VarFactory" title="VeraGridEngine.Devices.Dynamic.var_factory.VarFactory"><span class="pre">VarFactory</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">name</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">'GFM_UPC_EMT'</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="VeraGridEngine.Devices.Dynamic.html#VeraGridEngine.Devices.Dynamic.emt_template.EmtModelTemplate" title="VeraGridEngine.Devices.Dynamic.emt_template.EmtModelTemplate"><span class="pre">EmtModelTemplate</span></a></span></span><a class="reference internal" href="../../../_modules/VeraGridEngine/Templates/Emt/converters/vsc_gfm_upc_emt.html#get_vsc_gfm_upc_emt_template"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#VeraGridEngine.Templates.Emt.converters.vsc_gfm_upc_emt.get_vsc_gfm_upc_emt_template" title="Link to this definition"></a></dt>
+<dd><p>Build an EMT GFM controller that leaves filter equations to EMT lines.</p>
+</dd></dl>
+
+</section>
+<section id="module-VeraGridEngine.Templates.Emt.converters">
+<span id="module-contents"></span><h2>Module contents<a class="headerlink" href="#module-VeraGridEngine.Templates.Emt.converters" title="Link to this heading"></a></h2>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="VeraGridEngine.Templates.Emt.common.html" class="btn btn-neutral float-left" title="VeraGridEngine.Templates.Emt.common package" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="VeraGridEngine.Templates.Emt.dc_line.html" class="btn btn-neutral float-right" title="VeraGridEngine.Templates.Emt.dc_line package" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2025, Santiago Peñate Vera et. al..</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

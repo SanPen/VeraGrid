@@ -1,5 +1,14 @@
 # 🧬 EMT Small-Signal stability: Floquet analysis
 
+## Settings
+
+Open **Settings** and select the corresponding page:
+
+**EMT Small-Signal**
+
+![EMT Small-Signal settings](figures/settings/vg-setting-emt-small-signal.png)
+
+
 EMT Small-Signal stability analysis studies whether small perturbations grow or decay around a **periodic steady-state trajectory**. VeraGrid performs this assessment with Floquet theory.
 
 This distinction is fundamental. In RMS Small-Signal analysis, the operating point is normally a constant equilibrium in phasor or rotating-frame variables. In phase-domain EMT simulation, a healthy AC steady state is not constant: the instantaneous voltages, currents, fluxes, and many controller signals repeat in time. The object being linearized is therefore a closed periodic orbit, also called a limit cycle, rather than one fixed point.

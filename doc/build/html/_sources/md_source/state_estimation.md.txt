@@ -1,5 +1,14 @@
 # 🌀 State estimation
 
+## Settings
+
+Open **Settings** and select the corresponding page:
+
+**State Estimation**
+
+![State Estimation settings](figures/settings/vg-setting-state-estimation.png)
+
+
 State estimation in VeraGrid reconstructs the electrical state of the network from measurements instead of assuming
 that all bus injections and branch conditions are perfectly known.
 

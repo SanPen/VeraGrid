@@ -6,16 +6,16 @@
   <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>🧪 Dynamic simulation benchmarks &mdash; VeraGrid 7.0.0 documentation</title>
+  <title>🧪 Dynamic simulation benchmarks &mdash; VeraGrid 7.0.3 documentation</title>
       <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=b86133f3" />
       <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=9edc463e" />
       <link rel="stylesheet" type="text/css" href="../_static/graphviz.css?v=4ae1632d" />
-      <link rel="stylesheet" type="text/css" href="../_static/style.css?v=ba3a54df" />
+      <link rel="stylesheet" type="text/css" href="../_static/style.css?v=551622eb" />
 
   
       <script src="../_static/jquery.js?v=5d32c60e"></script>
       <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
-      <script src="../_static/documentation_options.js?v=efe5be6f"></script>
+      <script src="../_static/documentation_options.js?v=d81d3405"></script>
       <script src="../_static/doctools.js?v=fd6eb6e6"></script>
       <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../_static/js/theme.js"></script>
@@ -35,6 +35,7 @@
           
           <a href="../index.html" class="icon icon-home">
             VeraGrid
+              <img src="../_static/veragrid-logo.svg" class="logo" alt="Logo"/>
           </a>
 <div role="search">
   <form id="rtd-search-form" class="wy-form" action="../search.html" method="get">
@@ -88,6 +89,7 @@
 <li class="toctree-l4"><a class="reference internal" href="#powerfactory-comparison">2. PowerFactory comparison</a></li>
 <li class="toctree-l4"><a class="reference internal" href="#stamp-comparison">3. STAMP comparison</a></li>
 <li class="toctree-l4"><a class="reference internal" href="#powersimulationsdynamics-jl-comparison">4. PowerSimulationsDynamics.jl comparison</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#opendss-comparison-classical-generator-rms-response">OpenDSS comparison: classical generator RMS response</a></li>
 </ul>
 </li>
 </ul>
@@ -155,35 +157,39 @@ and an explicit description of the comparison scope.</p>
 </tr>
 </thead>
 <tbody>
-<tr class="row-even"><td><p>ANDES</p></td>
+<tr class="row-even"><td><p>OpenDSS</p></td>
+<td><p>RMS time domain</p></td>
+<td><p>Classical generator response to a temporary three-phase fault</p></td>
+</tr>
+<tr class="row-odd"><td><p>ANDES</p></td>
 <td><p>RMS time domain</p></td>
 <td><p>Common physical-state trajectories, with and without an event</p></td>
 </tr>
-<tr class="row-odd"><td><p>ANDES</p></td>
+<tr class="row-even"><td><p>ANDES</p></td>
 <td><p>RMS small signal</p></td>
 <td><p>State matrix, eigenvalues, and participation factors from a common operating point</p></td>
 </tr>
-<tr class="row-even"><td><p>DIgSILENT PowerFactory</p></td>
+<tr class="row-odd"><td><p>DIgSILENT PowerFactory</p></td>
 <td><p>RMS time domain</p></td>
 <td><p>Responses of an interconnected system containing standard dynamic models</p></td>
 </tr>
-<tr class="row-odd"><td><p>STAMP</p></td>
+<tr class="row-even"><td><p>STAMP</p></td>
 <td><p>RMS time domain</p></td>
 <td><p>SG1 speed response to a load-conductance step</p></td>
 </tr>
-<tr class="row-even"><td><p>STAMP</p></td>
+<tr class="row-odd"><td><p>STAMP</p></td>
 <td><p>RMS small signal</p></td>
 <td><p>Eigenvalues of an equivalent WSCC dynamic model</p></td>
 </tr>
-<tr class="row-odd"><td><p>STAMP</p></td>
+<tr class="row-even"><td><p>STAMP</p></td>
 <td><p>EMT Floquet</p></td>
 <td><p>Rightmost continuous-time exponents derived from Floquet multipliers</p></td>
 </tr>
-<tr class="row-even"><td><p>PowerSimulationsDynamics.jl</p></td>
+<tr class="row-odd"><td><p>PowerSimulationsDynamics.jl</p></td>
 <td><p>RMS time domain</p></td>
 <td><p>Event trajectories and timing for four benchmark networks</p></td>
 </tr>
-<tr class="row-odd"><td><p>PowerSimulationsDynamics.jl</p></td>
+<tr class="row-even"><td><p>PowerSimulationsDynamics.jl</p></td>
 <td><p>RMS small signal</p></td>
 <td><p>Matched modal spectra for four benchmark networks</p></td>
 </tr>
@@ -946,6 +952,38 @@ is 2.45 times faster. The corresponding complete times are 25.56 [24.93,
 <p><em>Warm-run medians for the focused five-second WECC 240 study. VeraGrid is
 faster during integration, while Julia has the shorter complete workflow.</em></p>
 </section>
+</section>
+<section id="opendss-comparison-classical-generator-rms-response">
+<h2>OpenDSS comparison: classical generator RMS response<a class="headerlink" href="#opendss-comparison-classical-generator-rms-response" title="Link to this heading"></a></h2>
+<p>OpenDSS input: <a class="reference download internal" download="" href="../_downloads/617aee2ae97e66c6046d76fd6d58150c/master.dss"><code class="xref download docutils literal notranslate"><span class="pre">rms_generator/master.dss</span></code></a>. The repository contains the <a class="reference download internal" download="" href="../_downloads/b7a290febe3aeb646d819f763ab877f6/run.py"><code class="xref download docutils literal notranslate"><span class="pre">case</span> <span class="pre">runner</span></code></a>, <a class="reference download internal" download="" href="../_downloads/65a73bb9974ac1a233ae180af5366a44/feature_benchmarks.py"><code class="xref download docutils literal notranslate"><span class="pre">shared</span> <span class="pre">comparison</span> <span class="pre">code</span></code></a> and <a class="reference download internal" download="" href="../_downloads/4f42bf0552ae561be812f6127a6b3b1f/rms_comparison.csv"><code class="xref download docutils literal notranslate"><span class="pre">comparison</span> <span class="pre">table</span></code></a>. Run the case from the repository root with:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>.venv/bin/python<span class="w"> </span>benchmarks/opendss_comparison/data/feature_benchmarks/rms_generator/run.py
+</pre></div>
+</div>
+<p>The runner expects the neighboring <code class="docutils literal notranslate"><span class="pre">OpenDSS-C/OpenDSSC</span></code> build; it needs the repository layout and installed VeraGrid dependencies. To use another executable, run the full suite with <code class="docutils literal notranslate"><span class="pre">.venv/bin/python</span> <span class="pre">benchmarks/opendss_comparison/benchmark.py</span> <span class="pre">--opendss</span> <span class="pre">/path/to/OpenDSSC</span></code>. <code class="docutils literal notranslate"><span class="pre">compared</span></code> means values were produced, not that an accuracy threshold passed.</p>
+<p>The <code class="docutils literal notranslate"><span class="pre">rms_generator</span></code> case compares a 5 MVA, 60 Hz classical generator during a balanced 5 Ω fault applied at 0.1 s and cleared at 0.2 s. The native importer creates its constant-PQ power-flow model and GENCLS RMS parameters. The benchmark constructs the fault events explicitly and represents the ideal source with a fixed-rotor machine. OpenDSS uses predictor-corrector steps and VeraGrid uses implicit trapezoidal steps, both 5 ms.</p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Maximum absolute difference</p></th>
+<th class="head text-right"><p>Value</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Generator terminal voltage</p></td>
+<td class="text-right"><p>0.000287 pu</p></td>
+</tr>
+<tr class="row-odd"><td><p>Generator active power</p></td>
+<td class="text-right"><p>0.222 MW</p></td>
+</tr>
+<tr class="row-even"><td><p>Rotor angle</p></td>
+<td class="text-right"><p>0.574°</p></td>
+</tr>
+<tr class="row-odd"><td><p>Frequency</p></td>
+<td class="text-right"><p>0.0282 Hz</p></td>
+</tr>
+</tbody>
+</table>
+<p><img alt="Classical generator RMS comparison" src="../_images/rms_comparison.png" /></p>
+<p>The full time traces and reference input are in <code class="docutils literal notranslate"><span class="pre">benchmarks/opendss_comparison/data/feature_benchmarks/rms_generator/</span></code>. This case is a comparison, not a validation of all dynamic models. OpenDSS script events, custom dynamic models, unbalanced generators and non-constant-PQ generator models are not imported.</p>
 </section>
 </section>
 

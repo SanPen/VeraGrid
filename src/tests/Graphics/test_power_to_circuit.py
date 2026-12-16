@@ -19,6 +19,8 @@ from VeraGrid.Gui.Diagrams.PowerInfrastructure.power_circuit_enrichment import a
 from VeraGrid.Gui.Diagrams.PowerInfrastructure.power_area import filter_power_area
 from VeraGrid.Gui.Diagrams.PowerInfrastructure.power_import_reconcile import reconcile_power_import
 from VeraGridEngine.Devices.Branches.sequence_line_type import SequenceLineType
+from VeraGridEngine.Devices.Branches.overhead_line_type import OverheadLineType
+from VeraGridEngine.Devices.Branches.wire import Wire
 from VeraGridEngine.Devices.Substation.bus import Bus
 from VeraGridEngine.Devices.Diagrams.map_diagram import MapDiagram
 from VeraGridEngine.Devices.multi_circuit import MultiCircuit
@@ -41,6 +43,78 @@ def make_power_feature(layer: PowerLayer, geometry_type: str, coordinates: list[
     return PowerFeature(layer, 1, geometry_type, coordinates, properties, 12, 2000, 1500)
 
 
+def test_shared_tower_tap_survives_save(tmp_path: Path) -> None:
+    """Split a mapped through-line at a shared tower and preserve the tap.
+
+    :param tmp_path: Temporary directory for the exported circuit.
+    :return: None.
+    """
+    features: list[PowerFeature] = [
+        make_power_feature(PowerLayer.Tower, 'Point', [1.0, 1.0], dict(osm_id=1)),
+        make_power_feature(PowerLayer.Line, 'LineString', [[0.0, 1.0], [1.0, 1.0], [2.0, 1.0]],
+                           dict(osm_id=2, voltage=110.0)),
+        make_power_feature(PowerLayer.Line, 'LineString', [[1.0, 1.0], [1.0, 2.0]],
+                           dict(osm_id=3, voltage=110.0)),
+    ]
+    circuit: MultiCircuit
+    logger: Logger
+    circuit, logger = power_features_to_circuit(features, waypoint_skip_percent=100.0, endpoint_snap_m=0.0)
+    assert len(circuit.lines) == 3
+    tap: Bus = circuit.lines[0].bus_to
+    assert circuit.lines[1].bus_from is tap and circuit.lines[2].bus_from is tap
+    assert any('Split line at shared tower' in entry.msg for entry in logger.entries)
+    path: Path = tmp_path / 'tap.veragrid'
+    assert not FileSave(circuit, str(path)).save().has_errors()
+    restored: MultiCircuit = FileOpen(str(path)).open()
+    assert len(restored.lines) == 3
+    assert restored.lines[0].bus_to is restored.lines[1].bus_from is restored.lines[2].bus_from
+    features.pop(0)
+    without_tower, _ = power_features_to_circuit(features, endpoint_snap_m=0.0)
+    assert len(without_tower.lines) == 2
+    crossing: list[PowerFeature] = [
+        make_power_feature(PowerLayer.Tower, 'Point', [1.0, 1.0], dict(osm_id=1)),
+        features[0],
+        make_power_feature(PowerLayer.Line, 'LineString', [[1.0, 0.0], [1.0, 1.0], [1.0, 2.0]],
+                           dict(osm_id=3, voltage=110.0)),
+    ]
+    without_endpoint, _ = power_features_to_circuit(crossing, endpoint_snap_m=0.0)
+    assert len(without_endpoint.lines) == 2
+
+
+def test_saved_tower_catalogue_enriches_osm_line(tmp_path: Path) -> None:
+    """Recompute a saved tower and use it to parameterize an imported line.
+
+    :param tmp_path: Temporary directory for the catalogue.
+    :return: None.
+    """
+    catalogue: MultiCircuit = MultiCircuit(fbase=60.0)
+    wire: Wire = Wire(name='conductor', diameter=22.9, gmr=10.0, r=0.09, max_current=0.679)
+    catalogue.add_wire(wire)
+    tower: OverheadLineType = OverheadLineType(name='230 kV', Vnom=230.0, frequency=60.0)
+    for phase in range(3):
+        tower.add_wire_relationship(wire, float(phase * 4), 20.0, phase + 1)
+    catalogue.add_overhead_line(tower)
+    path: Path = tmp_path / 'catalogue.veragrid'
+    assert not FileSave(catalogue, str(path)).save().has_errors()
+    restored: MultiCircuit = FileOpen(str(path)).open()
+    feature: PowerFeature = make_power_feature(PowerLayer.Line, 'LineString', [[0.0, 0.0], [0.1, 0.0]],
+                                               dict(osm_id=11, voltage=230.0, circuits=1))
+    imported, logger = power_features_to_circuit([feature])
+    apply_power_line_catalogue(imported, restored, logger)
+    assert imported.lines[0].R > 0.0 and imported.lines[0].X > 0.0 and imported.lines[0].rate > 0.0
+    assert not imported.lines[0].active
+    cable: PowerFeature = make_power_feature(PowerLayer.Line, 'LineString', [[0.0, 0.0], [0.1, 0.0]],
+                                             dict(osm_id=12, voltage=230.0, circuits=1, type='cable'))
+    cable_import, cable_log = power_features_to_circuit([cable])
+    apply_power_line_catalogue(cable_import, restored, cable_log)
+    assert cable_import.lines[0].template is None and cable_import.lines[0].R == 0.0
+    restored.fBase = 50.0
+    mismatch, logger = power_features_to_circuit([feature])
+    apply_power_line_catalogue(mismatch, restored, logger)
+    assert mismatch.lines[0].R == 0.0
+    assert any('frequency differs' in entry.msg for entry in logger.entries)
+
+
 @pytest.mark.parametrize('skip_percent,expected_points', ((0.0, 5), (50.0, 4), (100.0, 2)))
 def test_imported_power_map_preserves_selected_waypoints(
         tmp_path: Path, skip_percent: float, expected_points: int) -> None:
@@ -60,7 +134,7 @@ def test_imported_power_map_preserves_selected_waypoints(
                            dict(osm_id=10, name='West station', voltage=220.0)),
         make_power_feature(PowerLayer.Substation, 'Polygon', footprint, dict(osm_id=10, name='West station')),
         make_power_feature(PowerLayer.PlantPoint, 'Point', [-2.9, 40.1],
-                           dict(osm_id=20, name='Power plant', output=120.0)),
+                           dict(osm_id=20, name='Power plant', output='120.0')),
         make_power_feature(PowerLayer.Plant, 'Polygon', footprint, dict(osm_id=20, output=120.0)),
         make_power_feature(PowerLayer.Line, 'LineString', points,
                            dict(osm_id=30, name='West line', voltage=220.0, circuits=2)),
@@ -253,7 +327,7 @@ def test_switch_and_compensator_import_preserves_unknowns(tmp_path: Path) -> Non
     assert not controlled.active and controlled.Bmin == 0.0 and controlled.Bmax == 0.0
     assert shunt.bus is controlled.bus and shunt.bus.Vnom == 110.0
     assert any('unsupported type' in entry.msg for entry in logger.entries)
-    assert any('not attached to lines' in entry.msg for entry in logger.entries)
+    assert any('not attached as equipment' in entry.msg for entry in logger.entries)
     path: Path = tmp_path / 'equipment.veragrid'
     assert not FileSave(circuit, str(path)).save().has_errors()
     restored: MultiCircuit = FileOpen(str(path)).open()

@@ -10,7 +10,7 @@
       <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=b86133f3" />
       <link rel="stylesheet" type="text/css" href="../../../_static/css/theme.css?v=9edc463e" />
       <link rel="stylesheet" type="text/css" href="../../../_static/graphviz.css?v=4ae1632d" />
-      <link rel="stylesheet" type="text/css" href="../../../_static/style.css?v=551622eb" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/style.css?v=bf3fee60" />
 
   
       <script src="../../../_static/jquery.js?v=5d32c60e"></script>
@@ -55,8 +55,8 @@
 <li class="toctree-l1"><a class="reference internal" href="../../../md_source/device_relationships.html">🌟 Device Relationship Graph</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../md_source/model_debugging.html">🪲 Model debugging</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../md_source/file_operations.html">💾 File loading and saving</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../../md_source/import.html">Importing data</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../../md_source/export.html">Exporting data</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/import.html">📥 Importing data</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/export.html">📤 Exporting data</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../md_source/topology.html">🌵 Topology</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../md_source/clustering.html">🎳 Clustering</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../md_source/grid_reduction.html">👾 Grid Reduction</a></li>
@@ -12651,10 +12651,11 @@ An independently supplied bridge uses unity supply. This distinction must
 remain live during faults even when voltage sensing uses a compensator.</p>
 <p>A zero crowbar-to-field resistance ratio enables bidirectional field current.
 With a positive ratio, positive current uses the controlled bridge, while
-nonpositive current selects the reverse-discharge voltage minus the ratio
-times the air-gap field-current equivalent. This discharge path bypasses
-regulator voltage limits. Current is the field-current equivalent, not a
-stator d-axis current.</p>
+negative current introduces a reverse-discharge voltage equal to minus the
+ratio times the air-gap field-current equivalent. The field receives the
+greater of this discharge voltage and the bridge output. The discharge path
+bypasses regulator voltage limits. Current is the field-current equivalent,
+not a stator d-axis current.</p>
 <p>The seven inputs are field current, overexcitation voltage, stabilizing
 voltage, voltage reference, sensed voltage, underexcitation voltage and
 terminal-voltage magnitude. The output is field voltage; all voltages and

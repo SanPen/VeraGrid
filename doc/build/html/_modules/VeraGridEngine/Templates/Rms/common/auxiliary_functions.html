@@ -5,16 +5,16 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>VeraGridEngine.Templates.Rms.common.auxiliary_functions &mdash; VeraGrid 7.0.2 documentation</title>
+  <title>VeraGridEngine.Templates.Rms.common.auxiliary_functions &mdash; VeraGrid 7.0.3 documentation</title>
       <link rel="stylesheet" type="text/css" href="../../../../../_static/pygments.css?v=b86133f3" />
       <link rel="stylesheet" type="text/css" href="../../../../../_static/css/theme.css?v=9edc463e" />
       <link rel="stylesheet" type="text/css" href="../../../../../_static/graphviz.css?v=4ae1632d" />
-      <link rel="stylesheet" type="text/css" href="../../../../../_static/style.css?v=ba3a54df" />
+      <link rel="stylesheet" type="text/css" href="../../../../../_static/style.css?v=bf3fee60" />
 
   
       <script src="../../../../../_static/jquery.js?v=5d32c60e"></script>
       <script src="../../../../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
-      <script src="../../../../../_static/documentation_options.js?v=7c65b01c"></script>
+      <script src="../../../../../_static/documentation_options.js?v=d81d3405"></script>
       <script src="../../../../../_static/doctools.js?v=fd6eb6e6"></script>
       <script src="../../../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../../../../_static/js/theme.js"></script>
@@ -32,6 +32,7 @@
           
           <a href="../../../../../index.html" class="icon icon-home">
             VeraGrid
+              <img src="../../../../../_static/veragrid-logo.svg" class="logo" alt="Logo"/>
           </a>
 <div role="search">
   <form id="rtd-search-form" class="wy-form" action="../../../../../search.html" method="get">
@@ -51,6 +52,8 @@
 <li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/device_relationships.html">🌟 Device Relationship Graph</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/model_debugging.html">🪲 Model debugging</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/file_operations.html">💾 File loading and saving</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/import.html">📥 Importing data</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/export.html">📤 Exporting data</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/topology.html">🌵 Topology</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/clustering.html">🎳 Clustering</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/grid_reduction.html">👾 Grid Reduction</a></li>
@@ -140,6 +143,7 @@
 <span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.Templates.Functions.limits_and_nonlinearities.saturation.typ_76__lim_const</span><span class="w"> </span><span class="kn">import</span> <span class="n">build_typ_76__lim_const_template</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.Templates.Functions.mathematical_functions.gain.typ_169__multiply_k</span><span class="w"> </span><span class="kn">import</span> <span class="n">build_typ_169__multiply_k_template</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.Templates.Functions.mathematical_functions.gain.typ_179__multiply_k</span><span class="w"> </span><span class="kn">import</span> <span class="n">build_typ_179__multiply_k_template</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.Templates.Rms.synchronous_machines.genrou_exc_gov_rms_template</span><span class="w"> </span><span class="kn">import</span> <span class="n">anti_windup_state_derivative</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.Utils.Symbolic.block</span><span class="w"> </span><span class="kn">import</span> <span class="n">Block</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.Utils.Symbolic.symbolic</span><span class="w"> </span><span class="kn">import</span> <span class="n">CmpOp</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.Utils.Symbolic.symbolic</span><span class="w"> </span><span class="kn">import</span> <span class="n">Comparison</span>
@@ -751,7 +755,7 @@
     <span class="n">eps</span><span class="p">:</span> <span class="n">Const</span> <span class="o">=</span> <span class="n">vf</span><span class="o">.</span><span class="n">add_const</span><span class="p">(</span><span class="n">value</span><span class="o">=</span><span class="mf">1.0e-9</span><span class="p">)</span>
     <span class="n">one</span><span class="p">:</span> <span class="n">Const</span> <span class="o">=</span> <span class="n">vf</span><span class="o">.</span><span class="n">add_const</span><span class="p">(</span><span class="n">value</span><span class="o">=</span><span class="mf">1.0</span><span class="p">)</span>
     <span class="n">speed_error_expr</span><span class="p">:</span> <span class="n">Expr</span> <span class="o">=</span> <span class="n">omega</span> <span class="o">-</span> <span class="n">one</span>
-    <span class="n">command_expr</span><span class="p">:</span> <span class="n">Expr</span> <span class="o">=</span> <span class="n">sym</span><span class="o">.</span><span class="n">hard_sat</span><span class="p">(</span><span class="n">pref</span> <span class="o">-</span> <span class="n">speed_error</span> <span class="o">/</span> <span class="n">sym</span><span class="o">.</span><span class="n">max</span><span class="p">(</span><span class="n">r</span><span class="p">,</span> <span class="n">eps</span><span class="p">),</span> <span class="n">vmin</span><span class="p">,</span> <span class="n">vmax</span><span class="p">)</span>
+    <span class="n">command_expr</span><span class="p">:</span> <span class="n">Expr</span> <span class="o">=</span> <span class="n">pref</span> <span class="o">-</span> <span class="n">speed_error</span> <span class="o">/</span> <span class="n">sym</span><span class="o">.</span><span class="n">max</span><span class="p">(</span><span class="n">r</span><span class="p">,</span> <span class="n">eps</span><span class="p">)</span>
     <span class="n">lead_fraction</span><span class="p">:</span> <span class="n">Expr</span> <span class="o">=</span> <span class="n">t2</span> <span class="o">/</span> <span class="n">sym</span><span class="o">.</span><span class="n">max</span><span class="p">(</span><span class="n">t3</span><span class="p">,</span> <span class="n">eps</span><span class="p">)</span>
     <span class="n">pm_expr</span><span class="p">:</span> <span class="n">Expr</span> <span class="o">=</span> <span class="n">lead_fraction</span> <span class="o">*</span> <span class="n">valve</span> <span class="o">+</span> <span class="p">(</span><span class="n">one</span> <span class="o">-</span> <span class="n">lead_fraction</span><span class="p">)</span> <span class="o">*</span> <span class="n">lag</span> <span class="o">-</span> <span class="n">dt</span> <span class="o">*</span> <span class="n">speed_error</span>
     <span class="n">templ</span><span class="o">.</span><span class="n">block</span> <span class="o">=</span> <span class="n">Block</span><span class="p">(</span>
@@ -761,7 +765,7 @@
             <span class="n">vf</span><span class="o">.</span><span class="n">add_diff_var</span><span class="p">(</span><span class="n">name</span><span class="o">=</span><span class="sa">f</span><span class="s2">&quot;d_</span><span class="si">{</span><span class="n">lag</span><span class="o">.</span><span class="n">name</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">,</span> <span class="n">base_var</span><span class="o">=</span><span class="n">lag</span><span class="p">),</span>
         <span class="p">],</span>
         <span class="n">state_eqs</span><span class="o">=</span><span class="p">[</span>
-            <span class="p">(</span><span class="n">command</span> <span class="o">-</span> <span class="n">valve</span><span class="p">)</span> <span class="o">/</span> <span class="n">sym</span><span class="o">.</span><span class="n">max</span><span class="p">(</span><span class="n">t1</span><span class="p">,</span> <span class="n">eps</span><span class="p">),</span>
+            <span class="n">anti_windup_state_derivative</span><span class="p">(</span><span class="n">valve</span><span class="p">,</span> <span class="p">(</span><span class="n">command</span> <span class="o">-</span> <span class="n">valve</span><span class="p">)</span> <span class="o">/</span> <span class="n">sym</span><span class="o">.</span><span class="n">max</span><span class="p">(</span><span class="n">t1</span><span class="p">,</span> <span class="n">eps</span><span class="p">),</span> <span class="n">vmin</span><span class="p">,</span> <span class="n">vmax</span><span class="p">),</span>
             <span class="p">(</span><span class="n">valve</span> <span class="o">-</span> <span class="n">lag</span><span class="p">)</span> <span class="o">/</span> <span class="n">sym</span><span class="o">.</span><span class="n">max</span><span class="p">(</span><span class="n">t3</span><span class="p">,</span> <span class="n">eps</span><span class="p">),</span>
         <span class="p">],</span>
         <span class="n">algebraic_vars</span><span class="o">=</span><span class="p">[</span><span class="n">speed_error</span><span class="p">,</span> <span class="n">command</span><span class="p">,</span> <span class="n">pm</span><span class="p">],</span>

@@ -5,16 +5,16 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>VeraGridEngine.Templates.Rms.renewable_controls.repca1_reactive_plant &mdash; VeraGrid 7.0.0 documentation</title>
+  <title>VeraGridEngine.Templates.Rms.renewable_controls.repca1_reactive_plant &mdash; VeraGrid 7.0.3 documentation</title>
       <link rel="stylesheet" type="text/css" href="../../../../../_static/pygments.css?v=b86133f3" />
       <link rel="stylesheet" type="text/css" href="../../../../../_static/css/theme.css?v=9edc463e" />
       <link rel="stylesheet" type="text/css" href="../../../../../_static/graphviz.css?v=4ae1632d" />
-      <link rel="stylesheet" type="text/css" href="../../../../../_static/style.css?v=ba3a54df" />
+      <link rel="stylesheet" type="text/css" href="../../../../../_static/style.css?v=bf3fee60" />
 
   
       <script src="../../../../../_static/jquery.js?v=5d32c60e"></script>
       <script src="../../../../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
-      <script src="../../../../../_static/documentation_options.js?v=efe5be6f"></script>
+      <script src="../../../../../_static/documentation_options.js?v=d81d3405"></script>
       <script src="../../../../../_static/doctools.js?v=fd6eb6e6"></script>
       <script src="../../../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../../../../_static/js/theme.js"></script>
@@ -32,6 +32,7 @@
           
           <a href="../../../../../index.html" class="icon icon-home">
             VeraGrid
+              <img src="../../../../../_static/veragrid-logo.svg" class="logo" alt="Logo"/>
           </a>
 <div role="search">
   <form id="rtd-search-form" class="wy-form" action="../../../../../search.html" method="get">
@@ -51,6 +52,8 @@
 <li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/device_relationships.html">🌟 Device Relationship Graph</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/model_debugging.html">🪲 Model debugging</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/file_operations.html">💾 File loading and saving</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/import.html">📥 Importing data</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/export.html">📤 Exporting data</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/topology.html">🌵 Topology</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/clustering.html">🎳 Clustering</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/grid_reduction.html">👾 Grid Reduction</a></li>
@@ -63,7 +66,6 @@
 <li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/short_circuit.html">⚡ Short-Circuit</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/protection_coordination.html">🛡️ Protection Coordination</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/protection_sequence.html">⚡ Protection Operation Sequences</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/opendss_benchmarks.html">OpenDSS harmonic and protection benchmarks</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/stochastic_power_flow.html">🎲 Stochastic power flow</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/continuation_power_flow.html">➿ Continuation power flow</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/sigma_analysis.html">🌘 Sigma analysis</a></li>
@@ -316,7 +318,13 @@
     <span class="p">)</span>
     <span class="c1"># Freeze state s2 below Vfrz while retaining its initialized Q command.</span>
     <span class="n">hold</span><span class="p">:</span> <span class="n">Expr</span> <span class="o">=</span> <span class="n">Const</span><span class="p">(</span><span class="mf">1.</span><span class="p">)</span> <span class="o">-</span> <span class="n">sym</span><span class="o">.</span><span class="n">heaviside</span><span class="p">(</span><span class="n">vfrz</span> <span class="o">-</span> <span class="n">monitored_voltage</span><span class="p">)</span>
-    <span class="n">control</span><span class="o">.</span><span class="n">differential</span><span class="p">(</span><span class="n">pi_memory</span><span class="p">,</span> <span class="n">hold</span> <span class="o">*</span> <span class="n">ki</span> <span class="o">*</span> <span class="n">error</span><span class="p">,</span> <span class="n">measured_q</span><span class="p">,</span> <span class="n">qmin</span><span class="p">,</span> <span class="n">qmax</span><span class="p">)</span>
+    <span class="n">lower</span><span class="p">:</span> <span class="n">Expr</span> <span class="o">=</span> <span class="n">qmin</span> <span class="o">-</span> <span class="n">kp</span> <span class="o">*</span> <span class="n">error</span>
+    <span class="n">upper</span><span class="p">:</span> <span class="n">Expr</span> <span class="o">=</span> <span class="n">qmax</span> <span class="o">-</span> <span class="n">kp</span> <span class="o">*</span> <span class="n">error</span>
+    <span class="c1"># A voltage freeze also prevents projection onto a newly moved output limit.</span>
+    <span class="n">lower</span> <span class="o">=</span> <span class="n">hold</span> <span class="o">*</span> <span class="n">lower</span> <span class="o">+</span> <span class="p">(</span><span class="n">Const</span><span class="p">(</span><span class="mf">1.</span><span class="p">)</span> <span class="o">-</span> <span class="n">hold</span><span class="p">)</span> <span class="o">*</span> <span class="n">sym</span><span class="o">.</span><span class="n">min</span><span class="p">(</span><span class="n">lower</span><span class="p">,</span> <span class="n">pi_memory</span><span class="p">)</span>
+    <span class="n">upper</span> <span class="o">=</span> <span class="n">hold</span> <span class="o">*</span> <span class="n">upper</span> <span class="o">+</span> <span class="p">(</span><span class="n">Const</span><span class="p">(</span><span class="mf">1.</span><span class="p">)</span> <span class="o">-</span> <span class="n">hold</span><span class="p">)</span> <span class="o">*</span> <span class="n">sym</span><span class="o">.</span><span class="n">max</span><span class="p">(</span><span class="n">upper</span><span class="p">,</span> <span class="n">pi_memory</span><span class="p">)</span>
+    <span class="n">control</span><span class="o">.</span><span class="n">differential</span><span class="p">(</span><span class="n">pi_memory</span><span class="p">,</span> <span class="n">hold</span> <span class="o">*</span> <span class="n">ki</span> <span class="o">*</span> <span class="n">error</span><span class="p">,</span> <span class="n">measured_q</span><span class="p">,</span>
+                         <span class="n">lower</span><span class="p">,</span> <span class="n">upper</span><span class="p">)</span>
     <span class="n">qext</span><span class="p">:</span> <span class="n">Var</span> <span class="o">=</span> <span class="n">control</span><span class="o">.</span><span class="n">lead_lag</span><span class="p">(</span><span class="s1">&#39;PlantQextPu&#39;</span><span class="p">,</span> <span class="n">q_command</span><span class="p">,</span> <span class="n">tft</span><span class="p">,</span> <span class="n">tfv</span><span class="p">,</span>
                                   <span class="n">selected</span><span class="o">.</span><span class="n">tft</span><span class="p">,</span> <span class="n">selected</span><span class="o">.</span><span class="n">tfv</span><span class="p">,</span> <span class="n">measured_q</span><span class="p">)</span>
     <span class="k">return</span> <span class="n">control</span><span class="o">.</span><span class="n">finish</span><span class="p">((</span><span class="n">qext</span><span class="p">,),</span> <span class="s1">&#39;REPCA1 Q or local compensated-voltage plant control&#39;</span><span class="p">)</span></div>

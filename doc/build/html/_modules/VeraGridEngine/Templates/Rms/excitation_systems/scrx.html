@@ -5,16 +5,16 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>VeraGridEngine.Templates.Rms.excitation_systems.scrx &mdash; VeraGrid 7.0.2 documentation</title>
+  <title>VeraGridEngine.Templates.Rms.excitation_systems.scrx &mdash; VeraGrid 7.0.3 documentation</title>
       <link rel="stylesheet" type="text/css" href="../../../../../_static/pygments.css?v=b86133f3" />
       <link rel="stylesheet" type="text/css" href="../../../../../_static/css/theme.css?v=9edc463e" />
       <link rel="stylesheet" type="text/css" href="../../../../../_static/graphviz.css?v=4ae1632d" />
-      <link rel="stylesheet" type="text/css" href="../../../../../_static/style.css?v=ba3a54df" />
+      <link rel="stylesheet" type="text/css" href="../../../../../_static/style.css?v=bf3fee60" />
 
   
       <script src="../../../../../_static/jquery.js?v=5d32c60e"></script>
       <script src="../../../../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
-      <script src="../../../../../_static/documentation_options.js?v=7c65b01c"></script>
+      <script src="../../../../../_static/documentation_options.js?v=d81d3405"></script>
       <script src="../../../../../_static/doctools.js?v=fd6eb6e6"></script>
       <script src="../../../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../../../../_static/js/theme.js"></script>
@@ -32,6 +32,7 @@
           
           <a href="../../../../../index.html" class="icon icon-home">
             VeraGrid
+              <img src="../../../../../_static/veragrid-logo.svg" class="logo" alt="Logo"/>
           </a>
 <div role="search">
   <form id="rtd-search-form" class="wy-form" action="../../../../../search.html" method="get">
@@ -51,6 +52,8 @@
 <li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/device_relationships.html">🌟 Device Relationship Graph</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/model_debugging.html">🪲 Model debugging</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/file_operations.html">💾 File loading and saving</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/import.html">📥 Importing data</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/export.html">📤 Exporting data</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/topology.html">🌵 Topology</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/clustering.html">🎳 Clustering</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/grid_reduction.html">👾 Grid Reduction</a></li>
@@ -146,10 +149,11 @@
 
 <span class="sd">    A zero crowbar-to-field resistance ratio enables bidirectional field current.</span>
 <span class="sd">    With a positive ratio, positive current uses the controlled bridge, while</span>
-<span class="sd">    nonpositive current selects the reverse-discharge voltage minus the ratio</span>
-<span class="sd">    times the air-gap field-current equivalent. This discharge path bypasses</span>
-<span class="sd">    regulator voltage limits. Current is the field-current equivalent, not a</span>
-<span class="sd">    stator d-axis current.</span>
+<span class="sd">    negative current introduces a reverse-discharge voltage equal to minus the</span>
+<span class="sd">    ratio times the air-gap field-current equivalent. The field receives the</span>
+<span class="sd">    greater of this discharge voltage and the bridge output. The discharge path</span>
+<span class="sd">    bypasses regulator voltage limits. Current is the field-current equivalent,</span>
+<span class="sd">    not a stator d-axis current.</span>
 
 <span class="sd">    The seven inputs are field current, overexcitation voltage, stabilizing</span>
 <span class="sd">    voltage, voltage reference, sensed voltage, underexcitation voltage and</span>
@@ -282,10 +286,11 @@
     <span class="c1"># Keep terminal supply and reverse-current discharge live rather than</span>
     <span class="c1"># replacing either signal by its operating-point parameter alias.</span>
     <span class="n">supply_voltage</span><span class="p">:</span> <span class="n">Expr</span> <span class="o">=</span> <span class="n">avr_CSwitch</span> <span class="o">+</span> <span class="p">(</span><span class="n">sym</span><span class="o">.</span><span class="n">Const</span><span class="p">(</span><span class="mf">1.0</span><span class="p">)</span><span class="o">-</span><span class="n">avr_CSwitch</span><span class="p">)</span><span class="o">*</span><span class="n">avr_UtPu</span>
-    <span class="n">bidirectional</span><span class="p">:</span> <span class="n">Expr</span> <span class="o">=</span> <span class="n">sym</span><span class="o">.</span><span class="n">Const</span><span class="p">(</span><span class="mf">1.0</span><span class="p">)</span><span class="o">-</span><span class="n">sym</span><span class="o">.</span><span class="n">heaviside</span><span class="p">(</span><span class="n">avr_RcToRfd</span><span class="p">)</span>
-    <span class="n">bridge_selected</span><span class="p">:</span> <span class="n">Expr</span> <span class="o">=</span> <span class="n">bidirectional</span><span class="o">+</span><span class="p">(</span><span class="n">sym</span><span class="o">.</span><span class="n">Const</span><span class="p">(</span><span class="mf">1.0</span><span class="p">)</span><span class="o">-</span><span class="n">bidirectional</span><span class="p">)</span><span class="o">*</span><span class="n">sym</span><span class="o">.</span><span class="n">heaviside</span><span class="p">(</span><span class="n">avr_IRotorPu</span><span class="p">)</span>
-    <span class="n">algebraic_equations</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">avr_EfdPu</span><span class="o">-</span><span class="p">(</span><span class="n">bridge_selected</span><span class="o">*</span><span class="n">supply_voltage</span><span class="o">*</span><span class="n">avr_switch1_y</span>
-        <span class="o">-</span><span class="p">(</span><span class="n">sym</span><span class="o">.</span><span class="n">Const</span><span class="p">(</span><span class="mf">1.0</span><span class="p">)</span><span class="o">-</span><span class="n">bridge_selected</span><span class="p">)</span><span class="o">*</span><span class="n">avr_RcToRfd</span><span class="o">*</span><span class="n">avr_IRotorPu</span><span class="p">))</span>
+    <span class="n">bridge_voltage</span><span class="p">:</span> <span class="n">Expr</span> <span class="o">=</span> <span class="n">supply_voltage</span> <span class="o">*</span> <span class="n">avr_switch1_y</span>
+    <span class="n">discharge_voltage</span><span class="p">:</span> <span class="n">Expr</span> <span class="o">=</span> <span class="o">-</span><span class="n">avr_RcToRfd</span> <span class="o">*</span> <span class="n">avr_IRotorPu</span>
+    <span class="n">discharge_active</span><span class="p">:</span> <span class="n">Expr</span> <span class="o">=</span> <span class="n">sym</span><span class="o">.</span><span class="n">heaviside</span><span class="p">(</span><span class="n">discharge_voltage</span><span class="p">)</span>
+    <span class="n">algebraic_equations</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">avr_EfdPu</span> <span class="o">-</span> <span class="p">(</span><span class="n">bridge_voltage</span> <span class="o">+</span> <span class="n">discharge_active</span> <span class="o">*</span>
+        <span class="p">(</span><span class="n">sym</span><span class="o">.</span><span class="n">max</span><span class="p">(</span><span class="n">bridge_voltage</span><span class="p">,</span> <span class="n">discharge_voltage</span><span class="p">)</span> <span class="o">-</span> <span class="n">bridge_voltage</span><span class="p">)))</span>
     <span class="n">algebraic_equations</span><span class="o">.</span><span class="n">append</span><span class="p">((</span><span class="n">avr_transferFunction_x_1</span> <span class="o">-</span> <span class="p">(</span><span class="n">avr_transferFunction_x_scaled_1</span> <span class="o">/</span> <span class="n">avr_transferFunction_a_end</span><span class="p">)))</span>
     <span class="n">algebraic_equations</span><span class="o">.</span><span class="n">append</span><span class="p">((</span><span class="n">avr_transferFunction_y</span> <span class="o">-</span> <span class="p">(((</span><span class="n">avr_transferFunction_bb_2</span> <span class="o">-</span> <span class="p">(</span><span class="n">avr_transferFunction_d</span> <span class="o">*</span> <span class="n">avr_transferFunction_a_2</span><span class="p">))</span> <span class="o">*</span> <span class="n">avr_transferFunction_x_1</span><span class="p">)</span> <span class="o">+</span> <span class="p">(</span><span class="n">avr_transferFunction_d</span> <span class="o">*</span> <span class="n">avr_sum1_y</span><span class="p">))))</span>
     <span class="n">algebraic_equations</span><span class="o">.</span><span class="n">append</span><span class="p">((</span><span class="n">avr_limitedFirstOrder_Gk_y</span> <span class="o">-</span> <span class="p">(</span><span class="n">avr_limitedFirstOrder_Gk_k</span> <span class="o">*</span> <span class="n">avr_transferFunction_y</span><span class="p">)))</span>

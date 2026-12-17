@@ -5,16 +5,16 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>VeraGridEngine.IO.raw.raw_to_veragrid &mdash; VeraGrid 7.0.2 documentation</title>
+  <title>VeraGridEngine.IO.raw.raw_to_veragrid &mdash; VeraGrid 7.0.3 documentation</title>
       <link rel="stylesheet" type="text/css" href="../../../../_static/pygments.css?v=b86133f3" />
       <link rel="stylesheet" type="text/css" href="../../../../_static/css/theme.css?v=9edc463e" />
       <link rel="stylesheet" type="text/css" href="../../../../_static/graphviz.css?v=4ae1632d" />
-      <link rel="stylesheet" type="text/css" href="../../../../_static/style.css?v=ba3a54df" />
+      <link rel="stylesheet" type="text/css" href="../../../../_static/style.css?v=bf3fee60" />
 
   
       <script src="../../../../_static/jquery.js?v=5d32c60e"></script>
       <script src="../../../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
-      <script src="../../../../_static/documentation_options.js?v=7c65b01c"></script>
+      <script src="../../../../_static/documentation_options.js?v=d81d3405"></script>
       <script src="../../../../_static/doctools.js?v=fd6eb6e6"></script>
       <script src="../../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../../../_static/js/theme.js"></script>
@@ -32,6 +32,7 @@
           
           <a href="../../../../index.html" class="icon icon-home">
             VeraGrid
+              <img src="../../../../_static/veragrid-logo.svg" class="logo" alt="Logo"/>
           </a>
 <div role="search">
   <form id="rtd-search-form" class="wy-form" action="../../../../search.html" method="get">
@@ -51,6 +52,8 @@
 <li class="toctree-l1"><a class="reference internal" href="../../../../md_source/device_relationships.html">🌟 Device Relationship Graph</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../../md_source/model_debugging.html">🪲 Model debugging</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../../md_source/file_operations.html">💾 File loading and saving</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/import.html">📥 Importing data</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/export.html">📤 Exporting data</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../../md_source/topology.html">🌵 Topology</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../../md_source/clustering.html">🎳 Clustering</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../../md_source/grid_reduction.html">👾 Grid Reduction</a></li>
@@ -1873,7 +1876,6 @@
     <span class="c1"># scan for missing zones or areas (yes, PSSe is so crappy that can reference areas that do not exist)</span>
     <span class="n">missing_areas</span> <span class="o">=</span> <span class="kc">False</span>
     <span class="n">missing_zones</span> <span class="o">=</span> <span class="kc">False</span>
-    <span class="n">slack_buses</span><span class="p">:</span> <span class="n">List</span><span class="p">[</span><span class="nb">int</span><span class="p">]</span> <span class="o">=</span> <span class="nb">list</span><span class="p">()</span>
     <span class="k">for</span> <span class="n">psse_bus</span> <span class="ow">in</span> <span class="n">psse_circuit</span><span class="o">.</span><span class="n">buses</span><span class="p">:</span>
 
         <span class="c1"># replace area idx by area name if available</span>
@@ -1884,11 +1886,6 @@
         <span class="k">if</span> <span class="nb">abs</span><span class="p">(</span><span class="n">psse_bus</span><span class="o">.</span><span class="n">ZONE</span><span class="p">)</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">zones_dict</span><span class="o">.</span><span class="n">keys</span><span class="p">():</span>
             <span class="n">zones_dict</span><span class="p">[</span><span class="nb">abs</span><span class="p">(</span><span class="n">psse_bus</span><span class="o">.</span><span class="n">ZONE</span><span class="p">)]</span> <span class="o">=</span> <span class="n">dev</span><span class="o">.</span><span class="n">Zone</span><span class="p">(</span><span class="n">name</span><span class="o">=</span><span class="s1">&#39;Z&#39;</span> <span class="o">+</span> <span class="nb">str</span><span class="p">(</span><span class="nb">abs</span><span class="p">(</span><span class="n">psse_bus</span><span class="o">.</span><span class="n">ZONE</span><span class="p">)))</span>
             <span class="n">missing_zones</span> <span class="o">=</span> <span class="kc">True</span>
-
-        <span class="k">if</span> <span class="nb">int</span><span class="p">(</span><span class="n">psse_bus</span><span class="o">.</span><span class="n">IDE</span><span class="p">)</span> <span class="o">==</span> <span class="mi">3</span><span class="p">:</span>
-            <span class="n">slack_buses</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">psse_bus</span><span class="o">.</span><span class="n">I</span><span class="p">)</span>
-        <span class="k">else</span><span class="p">:</span>
-            <span class="n">slack_buses</span> <span class="o">=</span> <span class="n">slack_buses</span>
 
     <span class="k">if</span> <span class="n">missing_areas</span><span class="p">:</span>
         <span class="n">circuit</span><span class="o">.</span><span class="n">areas</span> <span class="o">=</span> <span class="p">[</span><span class="n">v</span> <span class="k">for</span> <span class="n">k</span><span class="p">,</span> <span class="n">v</span> <span class="ow">in</span> <span class="n">area_dict</span><span class="o">.</span><span class="n">items</span><span class="p">()]</span>
@@ -1938,10 +1935,18 @@
         <span class="n">logger</span><span class="o">=</span><span class="n">logger</span>
     <span class="p">)</span>
 
-    <span class="c1"># check that the area slack buses actually make sense</span>
+    <span class="c1"># Area interchange control can use a generator bus or no assigned bus.</span>
     <span class="k">for</span> <span class="n">area</span> <span class="ow">in</span> <span class="n">psse_circuit</span><span class="o">.</span><span class="n">areas</span><span class="p">:</span>
-        <span class="k">if</span> <span class="n">area</span><span class="o">.</span><span class="n">ISW</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">slack_buses</span><span class="p">:</span>
-            <span class="n">logger</span><span class="o">.</span><span class="n">add_error</span><span class="p">(</span><span class="s1">&#39;The area slack bus is not marked as slack&#39;</span><span class="p">,</span> <span class="nb">str</span><span class="p">(</span><span class="n">area</span><span class="o">.</span><span class="n">ISW</span><span class="p">))</span>
+        <span class="k">if</span> <span class="n">area</span><span class="o">.</span><span class="n">ISW</span> <span class="o">!=</span> <span class="mi">0</span><span class="p">:</span>
+            <span class="n">area_bus</span><span class="p">:</span> <span class="n">RawBusLike</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="n">raw_bus_by_number</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">area</span><span class="o">.</span><span class="n">ISW</span><span class="p">,</span> <span class="kc">None</span><span class="p">)</span>
+            <span class="k">if</span> <span class="n">area_bus</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+                <span class="n">logger</span><span class="o">.</span><span class="n">add_error</span><span class="p">(</span><span class="s1">&#39;Area interchange bus does not exist&#39;</span><span class="p">,</span> <span class="nb">str</span><span class="p">(</span><span class="n">area</span><span class="o">.</span><span class="n">ISW</span><span class="p">))</span>
+            <span class="k">elif</span> <span class="nb">int</span><span class="p">(</span><span class="n">area_bus</span><span class="o">.</span><span class="n">IDE</span><span class="p">)</span> <span class="ow">not</span> <span class="ow">in</span> <span class="p">(</span><span class="mi">2</span><span class="p">,</span> <span class="mi">3</span><span class="p">)</span> <span class="ow">or</span> <span class="nb">abs</span><span class="p">(</span><span class="n">area_bus</span><span class="o">.</span><span class="n">AREA</span><span class="p">)</span> <span class="o">!=</span> <span class="n">area</span><span class="o">.</span><span class="n">I</span><span class="p">:</span>
+                <span class="n">logger</span><span class="o">.</span><span class="n">add_error</span><span class="p">(</span><span class="s1">&#39;Area interchange bus must be a generator bus in its area&#39;</span><span class="p">,</span> <span class="nb">str</span><span class="p">(</span><span class="n">area</span><span class="o">.</span><span class="n">ISW</span><span class="p">))</span>
+            <span class="k">else</span><span class="p">:</span>
+                <span class="k">pass</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="k">pass</span>
 
     <span class="c1"># Go through loads</span>
     <span class="k">for</span> <span class="n">psse_load</span> <span class="ow">in</span> <span class="n">psse_circuit</span><span class="o">.</span><span class="n">loads</span><span class="p">:</span>

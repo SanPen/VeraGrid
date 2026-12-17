@@ -10,7 +10,7 @@
       <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=b86133f3" />
       <link rel="stylesheet" type="text/css" href="../../../_static/css/theme.css?v=9edc463e" />
       <link rel="stylesheet" type="text/css" href="../../../_static/graphviz.css?v=4ae1632d" />
-      <link rel="stylesheet" type="text/css" href="../../../_static/style.css?v=551622eb" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/style.css?v=bf3fee60" />
 
   
       <script src="../../../_static/jquery.js?v=5d32c60e"></script>
@@ -55,8 +55,8 @@
 <li class="toctree-l1"><a class="reference internal" href="../../../md_source/device_relationships.html">🌟 Device Relationship Graph</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../md_source/model_debugging.html">🪲 Model debugging</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../md_source/file_operations.html">💾 File loading and saving</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../../md_source/import.html">Importing data</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../../md_source/export.html">Exporting data</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/import.html">📥 Importing data</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../md_source/export.html">📤 Exporting data</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../md_source/topology.html">🌵 Topology</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../md_source/clustering.html">🎳 Clustering</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../md_source/grid_reduction.html">👾 Grid Reduction</a></li>
@@ -1032,15 +1032,15 @@ of proportional error rate and tracked integral rate, clipped to the load
 closing/opening slew limits. The load power reference is a fixed construction
 coefficient; its derivative is exactly zero. Positive measurement time is
 required for enabled load control, so its error derivative is explicit even
-when the measured fuel changes rapidly. When enabled, the acceleration
-limiter uses the previous accepted selected command and the trial interval
-supplied by two additional host inputs.</p>
+when the measured fuel changes rapidly. The acceleration limiter is enabled
+when both its gain and setpoint are positive. It uses the previous accepted
+selected command and the trial interval supplied by two additional host inputs.</p>
 <p>Valve travel velocity is clipped before integration. Independent position
 stops block outward travel and permit immediate inward recovery. Fuel flow
-is either valve stroke or stroke times absolute speed. Turbine gain applies
+is either valve stroke or stroke times deadband-adjusted absolute speed. Turbine gain applies
 after subtracting no-load fuel, followed by the turbine lead/lag. Positive
-damping subtracts speed-deviation power; negative damping instead scales the
-measured fuel by absolute speed raised to that negative exponent.</p>
+damping subtracts deadband-adjusted speed-deviation power; negative damping
+instead scales measured fuel by adjusted speed raised to that exponent.</p>
 <p>Inputs, in order, are absolute speed, electrical power, speed/load reference,
 and supervisory power setpoint. Outputs are
 mechanical power, valve stroke and selected fuel demand. All powers use the

@@ -193,6 +193,6 @@ h1, h2, h3, h4, h5, h6, legend, .rst-content h1, .rst-content h2,
 .rst-content code, .rst-content tt { background: #164653; border-color: #37616d; color: #b6ffda; }
 .rst-content div[class^="highlight"], .rst-content .highlight { background: #f8f8f8; }
 .rst-content .highlight pre { color: #202020; }
-.rst-content img.math { filter: invert(1); }
+.rst-content img.math, .rst-content .math img { filter: invert(1); }
 .btn, .btn-neutral { background: #164653 !important; color: #f5fdff !important; border-color: #37616d; }
 .btn:hover, .btn-neutral:hover { background: #236174 !important; }

@@ -5,16 +5,16 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>numpy &mdash; VeraGrid 6.5.13 documentation</title>
+  <title>numpy &mdash; VeraGrid 7.0.3 documentation</title>
       <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=b86133f3" />
       <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=9edc463e" />
       <link rel="stylesheet" type="text/css" href="../_static/graphviz.css?v=4ae1632d" />
-      <link rel="stylesheet" type="text/css" href="../_static/style.css?v=ba3a54df" />
+      <link rel="stylesheet" type="text/css" href="../_static/style.css?v=bf3fee60" />
 
   
       <script src="../_static/jquery.js?v=5d32c60e"></script>
       <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
-      <script src="../_static/documentation_options.js?v=3377d3ec"></script>
+      <script src="../_static/documentation_options.js?v=d81d3405"></script>
       <script src="../_static/doctools.js?v=fd6eb6e6"></script>
       <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../_static/js/theme.js"></script>
@@ -32,6 +32,7 @@
           
           <a href="../index.html" class="icon icon-home">
             VeraGrid
+              <img src="../_static/veragrid-logo.svg" class="logo" alt="Logo"/>
           </a>
 <div role="search">
   <form id="rtd-search-form" class="wy-form" action="../search.html" method="get">
@@ -44,19 +45,27 @@
               <ul>
 <li class="toctree-l1"><a class="reference internal" href="../md_source/installation.html">💽 Installation</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../md_source/user_interface.html">📊 User interface</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../md_source/veragrid_scripting_guide.html">📑 VeraGrid scripting guide</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../md_source/grid_analysis.html">🔎 Grid analysis</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../md_source/structure.html">🌁 Structure of VeraGrid</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../md_source/modelling.html">📐 Grid Modelling</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../md_source/device_relationships.html">🌟 Device Relationship Graph</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../md_source/model_debugging.html">🪲 Model debugging</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../md_source/file_operations.html">💾 File loading and saving</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../md_source/import.html">📥 Importing data</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../md_source/export.html">📤 Exporting data</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../md_source/topology.html">🌵 Topology</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../md_source/clustering.html">🎳 Clustering</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../md_source/grid_reduction.html">👾 Grid Reduction</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../md_source/procedural_grid.html">🕸️ Procedural Grid Expansion</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../md_source/power_flow.html">🔥 Power flow</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../md_source/harmonics.html">🌊 Three-phase harmonics</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../md_source/linear_analysis.html">📏 Linear analysis</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../md_source/optimal_power_flow.html">🏁 Optimal power flow</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../md_source/sddp.html">💧🔋 Stochastic Dual Dynamic Programming (SDDP)</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../md_source/short_circuit.html">⚡ Short-Circuit</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../md_source/protection_coordination.html">🛡️ Protection Coordination</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../md_source/protection_sequence.html">⚡ Protection Operation Sequences</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../md_source/stochastic_power_flow.html">🎲 Stochastic power flow</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../md_source/continuation_power_flow.html">➿ Continuation power flow</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../md_source/sigma_analysis.html">🌘 Sigma analysis</a></li>
@@ -69,11 +78,12 @@
 <li class="toctree-l1"><a class="reference internal" href="../md_source/reliability.html">🚧 Reliability</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../md_source/state_estimation.html">🌀 State estimation</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../md_source/dynamic_simulations.html">🧲 Dynamic simulations</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../md_source/fmu.html">🔌 Functional Mock-up Units (FMUs)</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../md_source/development.html">💻 Development</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../md_source/plugins.html">🧩 Plugins</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../md_source/license.html">📜 License</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../md_source/data_models.html">Data Models</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../rst_source/api/auto/modules.html">VeraGrid</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../rst_source/api/auto/modules.html">VeraGridEngine</a></li>
 </ul>
 
         </div>
@@ -155,9 +165,6 @@
 <span class="sd">    Polynomial tools</span>
 <span class="sd">testing</span>
 <span class="sd">    NumPy testing tools</span>
-<span class="sd">distutils</span>
-<span class="sd">    Enhancements to distutils with support for</span>
-<span class="sd">    Fortran compilers support and more (for Python &lt;= 3.11)</span>
 
 <span class="sd">Utilities</span>
 <span class="sd">---------</span>
@@ -188,19 +195,6 @@
 <span class="sd">Exceptions to this rule are documented.</span>
 
 <span class="sd">&quot;&quot;&quot;</span>
-
-
-<span class="c1"># start delvewheel patch</span>
-<span class="k">def</span><span class="w"> </span><span class="nf">_delvewheel_patch_1_11_0</span><span class="p">():</span>
-    <span class="kn">import</span><span class="w"> </span><span class="nn">os</span>
-    <span class="k">if</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">isdir</span><span class="p">(</span><span class="n">libs_dir</span> <span class="o">:=</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">abspath</span><span class="p">(</span><span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">dirname</span><span class="p">(</span><span class="vm">__file__</span><span class="p">),</span> <span class="n">os</span><span class="o">.</span><span class="n">pardir</span><span class="p">,</span> <span class="s1">&#39;numpy.libs&#39;</span><span class="p">))):</span>
-        <span class="n">os</span><span class="o">.</span><span class="n">add_dll_directory</span><span class="p">(</span><span class="n">libs_dir</span><span class="p">)</span>
-
-
-<span class="n">_delvewheel_patch_1_11_0</span><span class="p">()</span>
-<span class="k">del</span> <span class="n">_delvewheel_patch_1_11_0</span>
-<span class="c1"># end delvewheel patch</span>
-
 <span class="kn">import</span><span class="w"> </span><span class="nn">os</span>
 <span class="kn">import</span><span class="w"> </span><span class="nn">sys</span>
 <span class="kn">import</span><span class="w"> </span><span class="nn">warnings</span>
@@ -227,10 +221,13 @@
     <span class="k">try</span><span class="p">:</span>
         <span class="kn">from</span><span class="w"> </span><span class="nn">numpy.__config__</span><span class="w"> </span><span class="kn">import</span> <span class="n">show_config</span>
     <span class="k">except</span> <span class="ne">ImportError</span> <span class="k">as</span> <span class="n">e</span><span class="p">:</span>
-        <span class="n">msg</span> <span class="o">=</span> <span class="s2">&quot;&quot;&quot;Error importing numpy: you should not try to import numpy from</span>
-<span class="s2">        its source directory; please exit the numpy source tree, and relaunch</span>
-<span class="s2">        your python interpreter from there.&quot;&quot;&quot;</span>
-        <span class="k">raise</span> <span class="ne">ImportError</span><span class="p">(</span><span class="n">msg</span><span class="p">)</span> <span class="kn">from</span><span class="w"> </span><span class="nn">e</span>
+        <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">e</span><span class="p">,</span> <span class="ne">ModuleNotFoundError</span><span class="p">)</span> <span class="ow">and</span> <span class="n">e</span><span class="o">.</span><span class="n">name</span> <span class="o">==</span> <span class="s2">&quot;numpy.__config__&quot;</span><span class="p">:</span>
+            <span class="c1"># The __config__ module itself was not found, so add this info:</span>
+            <span class="n">msg</span> <span class="o">=</span> <span class="s2">&quot;&quot;&quot;Error importing numpy: you should not try to import numpy from</span>
+<span class="s2">            its source directory; please exit the numpy source tree, and relaunch</span>
+<span class="s2">            your python interpreter from there.&quot;&quot;&quot;</span>
+            <span class="k">raise</span> <span class="ne">ImportError</span><span class="p">(</span><span class="n">msg</span><span class="p">)</span> <span class="kn">from</span><span class="w"> </span><span class="nn">e</span>
+        <span class="k">raise</span>
 
     <span class="kn">from</span><span class="w"> </span><span class="nn">.</span><span class="w"> </span><span class="kn">import</span> <span class="n">_core</span>
     <span class="kn">from</span><span class="w"> </span><span class="nn">._core</span><span class="w"> </span><span class="kn">import</span> <span class="p">(</span>
@@ -567,13 +564,11 @@
             <span class="k">pass</span>
     <span class="k">del</span> <span class="n">ta</span>
 
-    <span class="kn">from</span><span class="w"> </span><span class="nn">.</span><span class="w"> </span><span class="kn">import</span> <span class="n">lib</span>
-    <span class="kn">from</span><span class="w"> </span><span class="nn">.</span><span class="w"> </span><span class="kn">import</span> <span class="n">matrixlib</span> <span class="k">as</span> <span class="n">_mat</span>
+    <span class="kn">from</span><span class="w"> </span><span class="nn">.</span><span class="w"> </span><span class="kn">import</span> <span class="n">lib</span><span class="p">,</span> <span class="n">matrixlib</span> <span class="k">as</span> <span class="n">_mat</span>
     <span class="kn">from</span><span class="w"> </span><span class="nn">.lib</span><span class="w"> </span><span class="kn">import</span> <span class="n">scimath</span> <span class="k">as</span> <span class="n">emath</span>
     <span class="kn">from</span><span class="w"> </span><span class="nn">.lib._arraypad_impl</span><span class="w"> </span><span class="kn">import</span> <span class="n">pad</span>
     <span class="kn">from</span><span class="w"> </span><span class="nn">.lib._arraysetops_impl</span><span class="w"> </span><span class="kn">import</span> <span class="p">(</span>
         <span class="n">ediff1d</span><span class="p">,</span>
-        <span class="n">in1d</span><span class="p">,</span>
         <span class="n">intersect1d</span><span class="p">,</span>
         <span class="n">isin</span><span class="p">,</span>
         <span class="n">setdiff1d</span><span class="p">,</span>
@@ -620,7 +615,6 @@
         <span class="n">sinc</span><span class="p">,</span>
         <span class="n">sort_complex</span><span class="p">,</span>
         <span class="n">trapezoid</span><span class="p">,</span>
-        <span class="n">trapz</span><span class="p">,</span>
         <span class="n">trim_zeros</span><span class="p">,</span>
         <span class="n">unwrap</span><span class="p">,</span>
         <span class="n">vectorize</span><span class="p">,</span>
@@ -694,7 +688,6 @@
         <span class="n">hsplit</span><span class="p">,</span>
         <span class="n">kron</span><span class="p">,</span>
         <span class="n">put_along_axis</span><span class="p">,</span>
-        <span class="n">row_stack</span><span class="p">,</span>
         <span class="n">split</span><span class="p">,</span>
         <span class="n">take_along_axis</span><span class="p">,</span>
         <span class="n">tile</span><span class="p">,</span>
@@ -740,8 +733,8 @@
     <span class="kn">from</span><span class="w"> </span><span class="nn">.matrixlib</span><span class="w"> </span><span class="kn">import</span> <span class="n">asmatrix</span><span class="p">,</span> <span class="n">bmat</span><span class="p">,</span> <span class="n">matrix</span>
 
     <span class="c1"># public submodules are imported lazily, therefore are accessible from</span>
-    <span class="c1"># __getattr__. Note that `distutils` (deprecated) and `array_api`</span>
-    <span class="c1"># (experimental label) are not added here, because `from numpy import *`</span>
+    <span class="c1"># __getattr__. Note that `array_api`</span>
+    <span class="c1"># (experimental label) is not added here, because `from numpy import *`</span>
     <span class="c1"># must not raise any warnings - that&#39;s too disruptive.</span>
     <span class="n">__numpy_submodules__</span> <span class="o">=</span> <span class="p">{</span>
         <span class="s2">&quot;linalg&quot;</span><span class="p">,</span> <span class="s2">&quot;fft&quot;</span><span class="p">,</span> <span class="s2">&quot;dtypes&quot;</span><span class="p">,</span> <span class="s2">&quot;random&quot;</span><span class="p">,</span> <span class="s2">&quot;polynomial&quot;</span><span class="p">,</span> <span class="s2">&quot;ma&quot;</span><span class="p">,</span>
@@ -787,12 +780,9 @@
     <span class="c1"># import with `from numpy import *`.</span>
     <span class="n">__future_scalars__</span> <span class="o">=</span> <span class="p">{</span><span class="s2">&quot;str&quot;</span><span class="p">,</span> <span class="s2">&quot;bytes&quot;</span><span class="p">,</span> <span class="s2">&quot;object&quot;</span><span class="p">}</span>
 
-    <span class="n">__array_api_version__</span> <span class="o">=</span> <span class="s2">&quot;2024.12&quot;</span>
+    <span class="n">__array_api_version__</span> <span class="o">=</span> <span class="s2">&quot;2025.12&quot;</span>
 
     <span class="kn">from</span><span class="w"> </span><span class="nn">._array_api_info</span><span class="w"> </span><span class="kn">import</span> <span class="n">__array_namespace_info__</span>
-
-    <span class="c1"># now that numpy core module is imported, can initialize limits</span>
-    <span class="n">_core</span><span class="o">.</span><span class="n">getlimits</span><span class="o">.</span><span class="n">_register_known_types</span><span class="p">()</span>
 
     <span class="n">__all__</span> <span class="o">=</span> <span class="nb">list</span><span class="p">(</span>
         <span class="n">__numpy_submodules__</span> <span class="o">|</span>
@@ -866,23 +856,12 @@
         <span class="k">elif</span> <span class="n">attr</span> <span class="o">==</span> <span class="s2">&quot;char&quot;</span><span class="p">:</span>
             <span class="kn">import</span><span class="w"> </span><span class="nn">numpy.char</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">char</span>
             <span class="k">return</span> <span class="n">char</span>
-        <span class="k">elif</span> <span class="n">attr</span> <span class="o">==</span> <span class="s2">&quot;array_api&quot;</span><span class="p">:</span>
-            <span class="k">raise</span> <span class="ne">AttributeError</span><span class="p">(</span><span class="s2">&quot;`numpy.array_api` is not available from &quot;</span>
-                                 <span class="s2">&quot;numpy 2.0 onwards&quot;</span><span class="p">,</span> <span class="n">name</span><span class="o">=</span><span class="kc">None</span><span class="p">)</span>
         <span class="k">elif</span> <span class="n">attr</span> <span class="o">==</span> <span class="s2">&quot;core&quot;</span><span class="p">:</span>
             <span class="kn">import</span><span class="w"> </span><span class="nn">numpy.core</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">core</span>
             <span class="k">return</span> <span class="n">core</span>
         <span class="k">elif</span> <span class="n">attr</span> <span class="o">==</span> <span class="s2">&quot;strings&quot;</span><span class="p">:</span>
             <span class="kn">import</span><span class="w"> </span><span class="nn">numpy.strings</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">strings</span>
             <span class="k">return</span> <span class="n">strings</span>
-        <span class="k">elif</span> <span class="n">attr</span> <span class="o">==</span> <span class="s2">&quot;distutils&quot;</span><span class="p">:</span>
-            <span class="k">if</span> <span class="s1">&#39;distutils&#39;</span> <span class="ow">in</span> <span class="n">__numpy_submodules__</span><span class="p">:</span>
-                <span class="kn">import</span><span class="w"> </span><span class="nn">numpy.distutils</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">distutils</span>
-                <span class="k">return</span> <span class="n">distutils</span>
-            <span class="k">else</span><span class="p">:</span>
-                <span class="k">raise</span> <span class="ne">AttributeError</span><span class="p">(</span><span class="s2">&quot;`numpy.distutils` is not available from &quot;</span>
-                                     <span class="s2">&quot;Python 3.12 onwards&quot;</span><span class="p">,</span> <span class="n">name</span><span class="o">=</span><span class="kc">None</span><span class="p">)</span>
-
         <span class="k">if</span> <span class="n">attr</span> <span class="ow">in</span> <span class="n">__future_scalars__</span><span class="p">:</span>
             <span class="c1"># And future warnings for those that will change, but also give</span>
             <span class="c1"># the AttributeError</span>
@@ -900,14 +879,6 @@
                 <span class="n">name</span><span class="o">=</span><span class="kc">None</span>
             <span class="p">)</span>
 
-        <span class="k">if</span> <span class="n">attr</span> <span class="o">==</span> <span class="s2">&quot;chararray&quot;</span><span class="p">:</span>
-            <span class="n">warnings</span><span class="o">.</span><span class="n">warn</span><span class="p">(</span>
-                <span class="s2">&quot;`np.chararray` is deprecated and will be removed from &quot;</span>
-                <span class="s2">&quot;the main namespace in the future. Use an array with a string &quot;</span>
-                <span class="s2">&quot;or bytes dtype instead.&quot;</span><span class="p">,</span> <span class="ne">DeprecationWarning</span><span class="p">,</span> <span class="n">stacklevel</span><span class="o">=</span><span class="mi">2</span><span class="p">)</span>
-            <span class="kn">import</span><span class="w"> </span><span class="nn">numpy.char</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">char</span>
-            <span class="k">return</span> <span class="n">char</span><span class="o">.</span><span class="n">chararray</span>
-
         <span class="k">raise</span> <span class="ne">AttributeError</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;module </span><span class="si">{</span><span class="vm">__name__</span><span class="si">!r}</span><span class="s2"> has no attribute </span><span class="si">{</span><span class="n">attr</span><span class="si">!r}</span><span class="s2">&quot;</span><span class="p">)</span>
 
     <span class="k">def</span><span class="w"> </span><span class="fm">__dir__</span><span class="p">():</span>
@@ -916,7 +887,7 @@
         <span class="p">)</span>
         <span class="n">public_symbols</span> <span class="o">-=</span> <span class="p">{</span>
             <span class="s2">&quot;matrixlib&quot;</span><span class="p">,</span> <span class="s2">&quot;matlib&quot;</span><span class="p">,</span> <span class="s2">&quot;tests&quot;</span><span class="p">,</span> <span class="s2">&quot;conftest&quot;</span><span class="p">,</span> <span class="s2">&quot;version&quot;</span><span class="p">,</span>
-            <span class="s2">&quot;distutils&quot;</span><span class="p">,</span> <span class="s2">&quot;array_api&quot;</span>
+            <span class="s2">&quot;array_api&quot;</span>
         <span class="p">}</span>
         <span class="k">return</span> <span class="nb">list</span><span class="p">(</span><span class="n">public_symbols</span><span class="p">)</span>
 
@@ -988,6 +959,30 @@
                 <span class="k">del</span> <span class="n">_wn</span>
             <span class="k">del</span> <span class="n">w</span>
     <span class="k">del</span> <span class="n">_mac_os_check</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">blas_fpe_check</span><span class="p">():</span>
+        <span class="k">if</span> <span class="n">sys</span><span class="o">.</span><span class="n">platform</span> <span class="o">!=</span> <span class="s2">&quot;darwin&quot;</span><span class="p">:</span>
+            <span class="c1"># We currently assume this is limited to MacOS as downstream NumPy</span>
+            <span class="c1"># import during dlopen caused a deadlock regression: gh-31284</span>
+            <span class="k">return</span>
+
+        <span class="c1"># Check if BLAS adds spurious FPEs, seen on M4 arms with Accelerate.</span>
+        <span class="c1"># In this case we disable FPE reporting since the use of SME poisons</span>
+        <span class="c1"># it and Accelerate doesn&#39;t sanitize them.</span>
+        <span class="k">with</span> <span class="n">errstate</span><span class="p">(</span><span class="nb">all</span><span class="o">=</span><span class="s1">&#39;raise&#39;</span><span class="p">):</span>
+            <span class="n">x</span> <span class="o">=</span> <span class="n">ones</span><span class="p">((</span><span class="mi">20</span><span class="p">,</span> <span class="mi">20</span><span class="p">))</span>
+            <span class="k">try</span><span class="p">:</span>
+                <span class="n">x</span> <span class="o">@</span> <span class="n">x</span>
+            <span class="k">except</span> <span class="ne">FloatingPointError</span><span class="p">:</span>
+                <span class="n">res</span> <span class="o">=</span> <span class="n">_core</span><span class="o">.</span><span class="n">_multiarray_umath</span><span class="o">.</span><span class="n">_blas_supports_fpe</span><span class="p">(</span><span class="kc">False</span><span class="p">)</span>
+                <span class="k">if</span> <span class="n">res</span><span class="p">:</span>  <span class="c1"># res was not modified (hardcoded to True for now)</span>
+                    <span class="n">warnings</span><span class="o">.</span><span class="n">warn</span><span class="p">(</span>
+                        <span class="s2">&quot;Spurious warnings given by blas but suppression not &quot;</span>
+                        <span class="s2">&quot;set up on this platform. Please open a NumPy issue.&quot;</span><span class="p">,</span>
+                        <span class="ne">UserWarning</span><span class="p">,</span> <span class="n">stacklevel</span><span class="o">=</span><span class="mi">2</span><span class="p">)</span>
+
+    <span class="n">blas_fpe_check</span><span class="p">()</span>
+    <span class="k">del</span> <span class="n">blas_fpe_check</span>
 
     <span class="k">def</span><span class="w"> </span><span class="nf">hugepage_setup</span><span class="p">():</span>
 <span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>

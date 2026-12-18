@@ -12,6 +12,7 @@ from VeraGridEngine.Devices.Dynamic.var_factory import VarFactory
 from VeraGridEngine.Templates.Rms.governors.ggov1 import (
     GovernorDroopFeedback, FuelFlowCharacteristic, TrackedGovernorParameters, build_ggov1_template,
     bind_ggov1_acceleration_samples)
+from VeraGridEngine.Templates.Rms.governors.ggov1d import build_ggov1d_template
 from VeraGridEngine.Templates.Rms.common.control_realization import ControlRealization
 from VeraGridEngine.Utils.Symbolic.block import Block
 from VeraGridEngine.Utils.Symbolic.jit_compiler import ProceduralExpressionCompiler
@@ -114,6 +115,60 @@ def test_acceleration_override_uses_previous_command_and_trial_interval() -> Non
     block.out_vars[0] = block.out_vars[2]
     assert evaluate_controller(block, values, states, 1.02)[1] == pytest.approx(.581)
     assert evaluate_controller(block, values, states, 1.)[1] == pytest.approx(.601)
+
+
+@pytest.mark.parametrize('filter_time', (0., .1))
+def test_zero_acceleration_setpoint_disables_limiter(filter_time: float) -> None:
+    """A zero setpoint bypasses the acceleration selector even with nonzero gain.
+
+    :param filter_time: Disabled limiter filter time, including the zero-time case.
+    :return: None.
+    """
+    block: Block = build_ggov1_template(VarFactory(), 'zero_setpoint', TrackedGovernorParameters(
+        acceleration=(10., filter_time, 0.), load_gains=(0., 0.))).block
+    assert len(block.in_vars) == 4
+    assert not any(variable.name.startswith('MeasuredAcceleration_') for variable in block.state_vars)
+
+
+@pytest.mark.parametrize('fuel', tuple(FuelFlowCharacteristic))
+@pytest.mark.parametrize('damping', (-2., .2))
+@pytest.mark.parametrize('speed, adjusted_speed', ((1.005, 1.), (1.015, 1.005), (.98, .99)))
+def test_ggov1d_deadband_applies_to_turbine_and_acceleration(
+        fuel: FuelFlowCharacteristic, damping: float, speed: float, adjusted_speed: float) -> None:
+    """GGOV1D uses deadband-adjusted speed in its speed-dependent paths.
+
+    :param fuel: Independent or speed-dependent fuel characteristic.
+    :param damping: Positive mechanical damping or negative load-capability exponent.
+    :param speed: Raw absolute shaft speed.
+    :param adjusted_speed: Absolute speed after the deadband.
+    :return: None.
+    """
+    settings: TrackedGovernorParameters = TrackedGovernorParameters(
+        speed_deadband=(-.01, .01), fuel_characteristic=fuel, damping=damping,
+        turbine_times=(0., 0.), load_gains=(0., 0.), acceleration=(10., .1, .01))
+    block: Block = build_ggov1d_template(VarFactory(), 'deadband', settings).block
+    values: dict[int, float] = initialized_values(block)
+    states: np.ndarray = np.asarray([values[variable.uid] for variable in block.state_vars])
+    values[block.in_vars[2].uid] = 1.
+    values[block.in_vars[4].uid] = .6
+    values[block.in_vars[5].uid] = .01
+    derivative: np.ndarray
+    power: float
+    derivative, power = evaluate_controller(block, values, states, speed)
+    reference_settings: TrackedGovernorParameters = TrackedGovernorParameters(
+        fuel_characteristic=fuel, damping=damping, turbine_times=(0., 0.),
+        load_gains=(0., 0.), acceleration=(10., .1, .01))
+    reference: Block = build_ggov1_template(VarFactory(), 'reference', reference_settings).block
+    reference_values: dict[int, float] = initialized_values(reference)
+    reference_states: np.ndarray = np.asarray([reference_values[variable.uid] for variable in reference.state_vars])
+    reference_values[reference.in_vars[2].uid] = 1.
+    reference_values[reference.in_vars[4].uid] = .6
+    reference_values[reference.in_vars[5].uid] = .01
+    reference_derivative: np.ndarray
+    reference_power: float
+    reference_derivative, reference_power = evaluate_controller(reference, reference_values, reference_states, adjusted_speed)
+    np.testing.assert_allclose(derivative, reference_derivative, atol=1e-12)
+    assert power == pytest.approx(reference_power)
 
 
 def test_acceleration_sample_bindings_initialize_without_clock_dependencies() -> None:

@@ -1704,7 +1704,6 @@ def psse_to_veragrid(psse_circuit: PsseCircuit,
     # scan for missing zones or areas (yes, PSSe is so crappy that can reference areas that do not exist)
     missing_areas = False
     missing_zones = False
-    slack_buses: List[int] = list()
     for psse_bus in psse_circuit.buses:
 
         # replace area idx by area name if available
@@ -1715,11 +1714,6 @@ def psse_to_veragrid(psse_circuit: PsseCircuit,
         if abs(psse_bus.ZONE) not in zones_dict.keys():
             zones_dict[abs(psse_bus.ZONE)] = dev.Zone(name='Z' + str(abs(psse_bus.ZONE)))
             missing_zones = True
-
-        if int(psse_bus.IDE) == 3:
-            slack_buses.append(psse_bus.I)
-        else:
-            slack_buses = slack_buses
 
     if missing_areas:
         circuit.areas = [v for k, v in area_dict.items()]
@@ -1769,10 +1763,18 @@ def psse_to_veragrid(psse_circuit: PsseCircuit,
         logger=logger
     )
 
-    # check that the area slack buses actually make sense
+    # Area interchange control can use a generator bus or no assigned bus.
     for area in psse_circuit.areas:
-        if area.ISW not in slack_buses:
-            logger.add_error('The area slack bus is not marked as slack', str(area.ISW))
+        if area.ISW != 0:
+            area_bus: RawBusLike | None = raw_bus_by_number.get(area.ISW, None)
+            if area_bus is None:
+                logger.add_error('Area interchange bus does not exist', str(area.ISW))
+            elif int(area_bus.IDE) not in (2, 3) or abs(area_bus.AREA) != area.I:
+                logger.add_error('Area interchange bus must be a generator bus in its area', str(area.ISW))
+            else:
+                pass
+        else:
+            pass
 
     # Go through loads
     for psse_load in psse_circuit.loads:

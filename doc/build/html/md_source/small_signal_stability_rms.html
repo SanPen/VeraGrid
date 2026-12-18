@@ -159,38 +159,49 @@
 <p><img alt="" src="../_images/dynamic_settings.png" /></p>
 <section id="small-signal-settings">
 <h3>Small-Signal settings<a class="headerlink" href="#small-signal-settings" title="Link to this heading"></a></h3>
-<ul class="simple">
-<li><p><strong>Assessment time (s)</strong>: Time instant where the linearization is evaluated.</p></li>
-<li><p><strong>Modes</strong>: Number of eigenvalues to compute.</p></li>
-</ul>
+<p>The GUI defaults are the <code class="docutils literal notranslate"><span class="pre">SmallSignalStabilityRmsOptions</span></code> defaults. The page has no advanced settings.</p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>GUI setting</p></th>
+<th class="head"><p>Option</p></th>
+<th class="head"><p>Default</p></th>
+<th class="head"><p>Meaning</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Assessment time</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">ss_assessment_time</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">5</span> <span class="pre">s</span></code></p></td>
+<td><p>Time simulated before the linearization, so the system settles into steady state. With <code class="docutils literal notranslate"><span class="pre">0</span></code>, no simulation runs and the model is linearized at the initialized operating point.</p></td>
+</tr>
+<tr class="row-odd"><td><p>Modes</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">k</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">0</span></code> (all modes)</p></td>
+<td><p>Number of eigenvalues to compute. It also selects the numerical path (see below).</p></td>
+</tr>
+</tbody>
+</table>
 <p>The <code class="docutils literal notranslate"><span class="pre">Modes</span></code> option selects the numerical path used by the driver.</p>
 <ul class="simple">
-<li><p>If <code class="docutils literal notranslate"><span class="pre">k</span> <span class="pre">=</span> <span class="pre">0</span></code>, all available modes are computed with the dense algorithm.</p></li>
+<li><p>If <code class="docutils literal notranslate"><span class="pre">k</span> <span class="pre">=</span> <span class="pre">0</span></code>, all available modes are computed with the dense algorithm. Use it for small and medium systems, where the complete spectrum is affordable.</p></li>
 <li><p>If <code class="docutils literal notranslate"><span class="pre">k</span> <span class="pre">&gt;=</span> <span class="pre">n</span> <span class="pre">-</span> <span class="pre">1</span></code>, where <code class="docutils literal notranslate"><span class="pre">n</span> <span class="pre">=</span> <span class="pre">number</span> <span class="pre">of</span> <span class="pre">states</span> <span class="pre">+</span> <span class="pre">number</span> <span class="pre">of</span> <span class="pre">differential</span> <span class="pre">variables</span></code>, the driver also falls back to the dense algorithm.</p></li>
-<li><p>If <code class="docutils literal notranslate"><span class="pre">0</span> <span class="pre">&lt;</span> <span class="pre">k</span> <span class="pre">&lt;</span> <span class="pre">n</span> <span class="pre">-</span> <span class="pre">1</span></code>, the sparse algorithm is used and returns only <code class="docutils literal notranslate"><span class="pre">k</span></code> modes.</p></li>
+<li><p>If <code class="docutils literal notranslate"><span class="pre">0</span> <span class="pre">&lt;</span> <span class="pre">k</span> <span class="pre">&lt;</span> <span class="pre">n</span> <span class="pre">-</span> <span class="pre">1</span></code>, the sparse algorithm is used. It returns the <code class="docutils literal notranslate"><span class="pre">k</span></code> modes <strong>closest to the origin</strong> of the complex plane, which are not necessarily the least damped ones. Use it for large systems, with a <code class="docutils literal notranslate"><span class="pre">k</span></code> large enough to include the modes of interest.</p></li>
 </ul>
+<p>In the API, <code class="docutils literal notranslate"><span class="pre">k</span> <span class="pre">=</span> <span class="pre">None</span></code> (the <code class="docutils literal notranslate"><span class="pre">SmallSignalStabilityRmsOptions</span></code> default) is equivalent to the GUI value <code class="docutils literal notranslate"><span class="pre">0</span></code>.</p>
 </section>
 <section id="rms-settings-used-by-the-assessment">
 <h3>RMS settings used by the assessment<a class="headerlink" href="#rms-settings-used-by-the-assessment" title="Link to this heading"></a></h3>
-<p>When <code class="docutils literal notranslate"><span class="pre">ss_assessment_time</span> <span class="pre">&gt;</span> <span class="pre">0.0</span></code>, the RMS simulation settings become part of the workflow because the system must first be simulated to the target instant.</p>
+<p>The assessment always builds the standard (<code class="docutils literal notranslate"><span class="pre">PowerBalance</span></code>) RMS problem, whatever <strong>Problem</strong> is selected on the <strong>RMS Dynamics</strong> page. From that page it uses:</p>
 <ul class="simple">
-<li><p><strong>Integration method</strong>: RMS time-domain integrator used before linearization.</p>
-<ul>
-<li><p><code class="docutils literal notranslate"><span class="pre">DynamicIntegrationMethod.DaeBackEuler</span></code></p></li>
+<li><p><strong>Initialization</strong>, <strong>Tolerance</strong>, <strong>Max. iterations</strong> and <strong>Fix power-flow bus voltages</strong>, to build the operating point.</p></li>
 </ul>
-</li>
-<li><p><strong>Time step (s)</strong>: RMS integration step used to reach the assessment time.</p></li>
-<li><p><strong>Maximum iterations</strong>: Nonlinear iterations allowed inside each implicit RMS step.</p></li>
-<li><p><strong>Initialization method</strong>: RMS initialization strategy used to build the operating point before the simulation starts.</p>
-<ul>
-<li><p>For example: <code class="docutils literal notranslate"><span class="pre">RmsInitializationMethod.PseudoTransient</span></code></p></li>
-<li><p>Or: <code class="docutils literal notranslate"><span class="pre">RmsInitializationMethod.Explicit</span></code></p></li>
+<p>When <strong>Assessment time</strong> is greater than zero, the system is first simulated up to that instant with the active RMS event group, and it also uses:</p>
+<ul class="simple">
+<li><p><strong>Integration</strong>: only <strong>implicit euler</strong> is supported for this pre-simulation. Any other method stops the assessment with an error, so select implicit euler when the assessment time is not zero.</p></li>
+<li><p><strong>Time step</strong>: the linearization uses the sample at <code class="docutils literal notranslate"><span class="pre">int(assessment</span> <span class="pre">time</span> <span class="pre">/</span> <span class="pre">time</span> <span class="pre">step)</span></code>.</p></li>
+<li><p><strong>Max. iterations</strong> and <strong>Sparse solver</strong>: Newton limit and LU factorization of each step.</p></li>
 </ul>
-</li>
-<li><p><strong>Simulation time</strong>: Must be consistent with the requested assessment time when the RMS simulation is used.</p></li>
-<li><p><strong>Verbose</strong>: Controls the amount of printed diagnostic information.</p></li>
-</ul>
-<p>The Small-Signal driver currently advances the pre-assessment RMS simulation with the RMS integration method selected in <code class="docutils literal notranslate"><span class="pre">RmsOptions</span></code> and then evaluates the Jacobians at the requested time.</p>
+<p>The pre-simulation keeps its own Newton tolerance (<code class="docutils literal notranslate"><span class="pre">1e-7</span></code>) and does not locate logic events. <strong>Simulation time</strong> is not used: the run always stops at the assessment time.</p>
 </section>
 </section>
 <section id="numerical-formulation">
@@ -986,7 +997,7 @@
                          <span class="n">tolerance</span><span class="o">=</span><span class="mf">1e-6</span><span class="p">,</span>
                          <span class="n">integration_method</span><span class="o">=</span><span class="n">DynamicIntegrationMethod</span><span class="o">.</span><span class="n">DaeBackEuler</span><span class="p">,</span>
                          <span class="n">initialization_method</span><span class="o">=</span><span class="n">RmsInitializationMethod</span><span class="o">.</span><span class="n">Explicit</span><span class="p">,</span>
-                         <span class="n">use_init_values</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span>
+
                          <span class="n">max_iter</span><span class="o">=</span><span class="mi">1000</span><span class="p">,</span>
                          <span class="n">verbose</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span>
 

@@ -80,6 +80,68 @@ def test_reecb1_equilibrium() -> None:
     assert values[block.out_vars[1].uid] == pytest.approx(0.8)
 
 
+@pytest.mark.parametrize('voltage_flag', (False, True))
+def test_reecb1_fixed_q_disables_voltage_regulator_states(voltage_flag: bool) -> None:
+    """With QFLAG zero the two unused PI integrators stay frozen under disturbances.
+
+    :param voltage_flag: VFLAG input, ignored in fixed-Q mode.
+    :return: None.
+    """
+    block: Block = build_reecb1_template(
+        VarFactory(), pfflag=False, vflag=voltage_flag, qflag=False, pqflag=False,
+        Kqp=2., Kqi=3., Kvp=10., Kvi=60., Vdip=.5, Vup=1.5).block
+    values: dict[int, float] = _collect_initialized_values(block)
+    overrides: dict[int, float] = {block.in_vars[5].uid: .95, block.in_vars[7].uid: .2,
+                                   block.in_vars[8].uid: -.1}
+    derivative: np.ndarray
+    iq: float
+    ip: float
+    derivative, iq, ip = _evaluate_composite(block, values, overrides)
+    q_index: int = next(index for index, state in enumerate(block.state_vars) if state.name.startswith('Xq_'))
+    v_index: int = next(index for index, state in enumerate(block.state_vars) if state.name.startswith('Xv_'))
+    assert values[block.state_vars[q_index].uid] == 0.
+    assert values[block.state_vars[v_index].uid] == 0.
+    assert derivative[q_index] == 0.
+    assert derivative[v_index] == 0.
+    assert np.isfinite(iq) and np.isfinite(ip)
+
+
+def test_reecb1_fixed_q_disables_power_factor_measurement() -> None:
+    """The unused power-factor measurement state remains zero in fixed-Q mode.
+
+    :return: None.
+    """
+    block: Block = build_reecb1_template(VarFactory(), pfflag=False, qflag=False, Tp=.1).block
+    values: dict[int, float] = _collect_initialized_values(block)
+    pe_filter: Var = next(state for state in block.state_vars if state.name.startswith('PeFilt_'))
+    derivative: np.ndarray
+    iq: float
+    ip: float
+    derivative, iq, ip = _evaluate_composite(block, values, {block.in_vars[6].uid: 1.})
+    assert values[pe_filter.uid] == 0.
+    assert derivative[block.state_vars.index(pe_filter)] == 0.
+    assert np.isfinite(iq) and np.isfinite(ip)
+
+
+def test_reecb1_voltage_mode_freezes_unused_reactive_pi() -> None:
+    """The outer Q regulator is inactive when VFLAG selects the voltage reference.
+
+    :return: None.
+    """
+    block: Block = build_reecb1_template(
+        VarFactory(), pfflag=False, vflag=False, qflag=True, Kqp=2., Kqi=3.).block
+    values: dict[int, float] = _collect_initialized_values(block)
+    q_state: Var = next(state for state in block.state_vars if state.name.startswith('Xq_'))
+    derivative: np.ndarray
+    iq: float
+    ip: float
+    derivative, iq, ip = _evaluate_composite(block, values, {block.in_vars[7].uid: .2,
+                                                               block.in_vars[8].uid: -.1})
+    assert values[q_state.uid] == 0.
+    assert derivative[block.state_vars.index(q_state)] == 0.
+    assert np.isfinite(iq) and np.isfinite(ip)
+
+
 def test_reecb1_wecc_voltage_integral_releases_at_both_current_bounds() -> None:
     """Block outward integral motion at either current limit and release inward motion.
 

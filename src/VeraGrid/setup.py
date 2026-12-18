@@ -103,7 +103,7 @@ package_data: Dict[str, List[str]] = {
 
 dependencies: List[str] = ["numpy>=2.2.0,<3",
                 "mcp>=2.2.0,<3",
-                "PySide6>=6.10.0",  # Qt 6.10 provides the current proxy-filter APIs used by the GUI
+                "PySide6>=6.11.2",  # Qt 6.10 provides the current proxy-filter APIs used by the GUI
                 "requests>=2.33.0",
                 "urllib3>=2.7.0",
                 "websockets>=9.1",
@@ -133,7 +133,7 @@ setup(
     classifiers=[
         'Programming Language :: Python :: 3.10',
     ],
-    keywords='power systems planning',  # Optional
+    keywords='power systems planning and dynamics',  # Optional
     packages=package_names,  # Required
     package_dir={'VeraGrid': '.'},
     include_package_data=True,

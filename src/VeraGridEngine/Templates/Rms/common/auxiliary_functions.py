@@ -29,6 +29,7 @@ from VeraGridEngine.Templates.Functions.limits_and_nonlinearities.saturation.typ
 from VeraGridEngine.Templates.Functions.limits_and_nonlinearities.saturation.typ_76__lim_const import build_typ_76__lim_const_template
 from VeraGridEngine.Templates.Functions.mathematical_functions.gain.typ_169__multiply_k import build_typ_169__multiply_k_template
 from VeraGridEngine.Templates.Functions.mathematical_functions.gain.typ_179__multiply_k import build_typ_179__multiply_k_template
+from VeraGridEngine.Templates.Rms.synchronous_machines.genrou_exc_gov_rms_template import anti_windup_state_derivative
 from VeraGridEngine.Utils.Symbolic.block import Block
 from VeraGridEngine.Utils.Symbolic.symbolic import CmpOp
 from VeraGridEngine.Utils.Symbolic.symbolic import Comparison
@@ -623,7 +624,7 @@ def build_tgov1(vf: VarFactory, name: str) -> RmsModelTemplate:
     eps: Const = vf.add_const(value=1.0e-9)
     one: Const = vf.add_const(value=1.0)
     speed_error_expr: Expr = omega - one
-    command_expr: Expr = sym.hard_sat(pref - speed_error / sym.max(r, eps), vmin, vmax)
+    command_expr: Expr = pref - speed_error / sym.max(r, eps)
     lead_fraction: Expr = t2 / sym.max(t3, eps)
     pm_expr: Expr = lead_fraction * valve + (one - lead_fraction) * lag - dt * speed_error
     templ.block = Block(
@@ -633,7 +634,7 @@ def build_tgov1(vf: VarFactory, name: str) -> RmsModelTemplate:
             vf.add_diff_var(name=f"d_{lag.name}", base_var=lag),
         ],
         state_eqs=[
-            (command - valve) / sym.max(t1, eps),
+            anti_windup_state_derivative(valve, (command - valve) / sym.max(t1, eps), vmin, vmax),
             (valve - lag) / sym.max(t3, eps),
         ],
         algebraic_vars=[speed_error, command, pm],

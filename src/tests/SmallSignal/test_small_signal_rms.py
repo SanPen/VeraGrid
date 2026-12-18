@@ -490,7 +490,6 @@ def stability_kundur_no_shunt():
                              tolerance=1e-6,
                              integration_method=DynamicIntegrationMethod.DaeBackEuler,
                              initialization_method=RmsInitializationMethod.Explicit,
-                             use_init_values=False,
                              max_iter=1000,
                              verbose=0)
 

@@ -160,14 +160,16 @@ class ShortCircuitDriver(SimulationDriverTemplate):
                                        Zf: complex,
                                        island_bus_index: int,
                                        fault_type: FaultType,
-                                       logger: Logger | None = None) -> ShortCircuitResults:
+                                       logger: Logger | None = None,
+                                       phases: PhasesShortCircuit = PhasesShortCircuit.abc) -> ShortCircuitResults:
         """
         Run a short circuit simulation for a single island
-        :param calculation_inputs:
+        :param nc: NumericalCircuit
         :param Vpf: Power flow voltage vector applicable to the island
         :param Zf: Short circuit impedance vector applicable to the island
         :param island_bus_index: bus index where the fault happens
         :param fault_type: FaultType
+        :param phases: Selected faulted phases.
         :param logger: Logger
         @return: short circuit results
         """
@@ -189,7 +191,8 @@ class ShortCircuitDriver(SimulationDriverTemplate):
                                                 Zf=Zf,
                                                 bus_index=island_bus_index,
                                                 fault_type=fault_type,
-                                                logger=logger)
+                                                logger=logger,
+                                                phases=phases)
 
             else:
                 raise Exception('Unknown fault type!')
@@ -611,7 +614,8 @@ class ShortCircuitDriver(SimulationDriverTemplate):
                                             Zf=Zf[island.bus_data.original_idx],
                                             island_bus_index=island_bus_index,
                                             fault_type=sc_definition.fault_type,
-                                            logger=self.logger
+                                            logger=self.logger,
+                                            phases=sc_definition.phases
                                         )
 
                                         # merge results
@@ -634,7 +638,14 @@ class ShortCircuitDriver(SimulationDriverTemplate):
 
                                 elif sc_definition.method == MethodShortCircuit.sequences_vsc:
 
-                                    if self.pf_results is not None:
+                                    # This converter-limited solver has only a positive-sequence
+                                    # fault shunt. Reject unbalanced faults instead of silently
+                                    # returning a balanced three-phase result for them.
+                                    if sc_definition.fault_type not in (FaultType.LLL, FaultType.LLLG):
+                                        self.logger.add_error(
+                                            "Converter-limited short circuit supports only balanced three-phase faults",
+                                            value=sc_definition.fault_type.name)
+                                    elif self.pf_results is not None:
                                         res = self.single_short_circuit_vsc(
                                             nc=island,
                                             V_pf=self.pf_results.voltage[island.bus_data.original_idx],

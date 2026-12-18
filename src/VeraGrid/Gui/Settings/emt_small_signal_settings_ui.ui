@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <ui version="4.0">
  <class>EmtSmallSignalSettingsWidget</class>
- <widget class="QWidget" name="EmtSmallSignalSettingsWidget">
+ <widget class="QWidget" name="EmtSmallSignalSettingsWidget"><property name="styleSheet"><string notr="true">QComboBox, QAbstractSpinBox { min-height: 1.5em; max-height: 1.5em; padding-top: 3px; padding-bottom: 3px; }</string></property>
   <layout class="QGridLayout" name="outerGrid_EmtSmallSignalSettingsWidget">
    <item row="0" column="0">
     <widget class="QFrame" name="headerFrame_EmtSmallSignalSettingsWidget">
@@ -151,7 +151,7 @@
      </property>
     </widget>
    </item>
-   <item row="2" column="0">
+   <item row="2" column="0" alignment="Qt::AlignmentFlag::AlignTop">
     <widget class="QFrame" name="bodyFrame_EmtSmallSignalSettingsWidget">
      <property name="frameShape">
       <enum>QFrame::Shape::NoFrame</enum>
@@ -161,13 +161,7 @@
      </property>
      <layout class="QGridLayout" name="bodyGrid_EmtSmallSignalSettingsWidget">
       <item row="3" column="1">
-       <widget class="QComboBox" name="emt_sss_build_type_comboBox">
-        <property name="minimumSize">
-         <size>
-          <width>200</width>
-          <height>0</height>
-         </size>
-        </property>
+       <widget class="QComboBox" name="emt_sss_build_type_comboBox"><property name="minimumSize"><size><width>250</width><height>0</height></size></property><property name="maximumSize"><size><width>250</width><height>16777215</height></size></property>
         <property name="toolTip">
          <string>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Subspace build type. &lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</string>
         </property>
@@ -187,9 +181,9 @@
        </widget>
       </item>
       <item row="0" column="1">
-       <widget class="QDoubleSpinBox" name="emt_ss_assessment_time_spinBox">
+       <widget class="QDoubleSpinBox" name="emt_ss_assessment_time_spinBox"><property name="minimumSize"><size><width>250</width><height>0</height></size></property><property name="maximumSize"><size><width>250</width><height>16777215</height></size></property>
         <property name="toolTip">
-         <string>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Initial time for the simulation. &lt;/p&gt;&lt;p&gt;In practice this is used to slow down troublesome solutions.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</string>
+         <string>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Time simulated before the analysis so the system settles into steady state.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</string>
         </property>
         <property name="suffix">
          <string> s</string>
@@ -207,7 +201,7 @@
          <double>0.010000000000000</double>
         </property>
         <property name="value">
-         <double>0.000000000000000</double>
+         <double>0.100000000000000</double>
         </property>
        </widget>
       </item>
@@ -219,12 +213,21 @@
        </widget>
       </item>
       <item row="2" column="1">
-       <widget class="QDoubleSpinBox" name="emt_small_signal_modes_number_spinBox">
+       <widget class="QDoubleSpinBox" name="emt_small_signal_modes_number_spinBox"><property name="minimumSize"><size><width>250</width><height>0</height></size></property><property name="maximumSize"><size><width>250</width><height>16777215</height></size></property>
         <property name="toolTip">
-         <string>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Number of modes.&lt;br/&gt;If zero, all modes are included and the calculation is done using dense matrices.&lt;br/&gt;If a number of modes greater than zero is given the calculation is sparse.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</string>
+         <string>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Number of Floquet multipliers to compute.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</string>
         </property>
         <property name="decimals">
          <number>0</number>
+        </property>
+        <property name="minimum">
+         <double>1.000000000000000</double>
+        </property>
+        <property name="maximum">
+         <double>10000.000000000000000</double>
+        </property>
+        <property name="value">
+         <double>6.000000000000000</double>
         </property>
        </widget>
       </item>
@@ -250,7 +253,7 @@
        </widget>
       </item>
       <item row="1" column="1">
-       <widget class="QDoubleSpinBox" name="emt_sss_target_period_spinBox">
+       <widget class="QDoubleSpinBox" name="emt_sss_target_period_spinBox"><property name="minimumSize"><size><width>250</width><height>0</height></size></property><property name="maximumSize"><size><width>250</width><height>16777215</height></size></property>
         <property name="toolTip">
          <string>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Period of the periodic orbit. &lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</string>
         </property>
@@ -262,6 +265,9 @@
         </property>
         <property name="singleStep">
          <double>0.010000000000000</double>
+        </property>
+        <property name="value">
+         <double>0.020000000000000</double>
         </property>
        </widget>
       </item>
@@ -277,10 +283,12 @@
       <property name="bottomMargin">
        <number>0</number>
       </property>
+<item row="4" column="0"><widget class="QCheckBox" name="emt_sss_target_frequency_checkBox"><property name="toolTip"><string>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Focus the analysis on one oscillation frequency.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</string></property><property name="text"><string>Target frequency</string></property></widget></item><item row="4" column="1"><widget class="QDoubleSpinBox" name="emt_sss_target_frequency_spinBox"><property name="minimumSize"><size><width>250</width><height>0</height></size></property><property name="maximumSize"><size><width>250</width><height>16777215</height></size></property><property name="enabled"><bool>false</bool></property><property name="toolTip"><string>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Oscillation frequency to target.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</string></property><property name="suffix"><string> Hz</string></property><property name="decimals"><number>3</number></property><property name="minimum"><double>0.001</double></property><property name="maximum"><double>100000.0</double></property><property name="value"><double>50.0</double></property></widget></item>
      </layout>
     </widget>
    </item>
-   <item row="2" column="1">
+   <item row="0" column="1" alignment="Qt::AlignmentFlag::AlignLeft|Qt::AlignmentFlag::AlignBottom"><widget class="QToolButton" name="emt_sss_advanced_toolButton"><property name="text"><string>Advanced settings</string></property><property name="checkable"><bool>true</bool></property><property name="checked"><bool>false</bool></property><property name="toolButtonStyle"><enum>Qt::ToolButtonStyle::ToolButtonTextBesideIcon</enum></property><property name="autoRaise"><bool>true</bool></property><property name="arrowType"><enum>Qt::ArrowType::RightArrow</enum></property></widget></item><item row="2" column="1" alignment="Qt::AlignmentFlag::AlignTop"><widget class="QFrame" name="emt_sss_advanced_frame"><property name="frameShape"><enum>QFrame::Shape::NoFrame</enum></property><layout class="QGridLayout" name="emt_sss_advanced_layout"><property name="leftMargin"><number>12</number></property><property name="topMargin"><number>0</number></property><property name="rightMargin"><number>0</number></property><property name="bottomMargin"><number>0</number></property><item row="0" column="0" colspan="2"><widget class="QLabel" name="emt_sss_arnoldi_title_label"><property name="font"><font><bold>true</bold></font></property><property name="text"><string>Arnoldi</string></property></widget></item><item row="1" column="0" colspan="2"><widget class="Line" name="emt_sss_arnoldi_line"><property name="orientation"><enum>Qt::Orientation::Horizontal</enum></property></widget></item><item row="2" column="0"><widget class="QLabel" name="emt_sss_max_krylov_dim_label"> <property name="text"><string>Krylov dimension</string> </property></widget> </item> <item row="2" column="1"><widget class="QSpinBox" name="emt_sss_max_krylov_dim_spinBox"><property name="minimumSize"><size><width>250</width><height>0</height></size></property><property name="maximumSize"><size><width>250</width><height>16777215</height></size></property> <property name="toolTip"><string>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Krylov subspace dimension of each restart cycle.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</string> </property> <property name="minimum"><number>1</number> </property> <property name="maximum"><number>10000</number> </property> <property name="value"><number>30</number> </property></widget> </item> <item row="3" column="0"><widget class="QLabel" name="emt_sss_max_krylov_dim_cap_label"> <property name="text"><string>Max. Krylov dimension</string> </property></widget> </item> <item row="3" column="1"><widget class="QSpinBox" name="emt_sss_max_krylov_dim_cap_spinBox"><property name="minimumSize"><size><width>250</width><height>0</height></size></property><property name="maximumSize"><size><width>250</width><height>16777215</height></size></property> <property name="toolTip"><string>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Upper cap of the adaptive Krylov dimension.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</string> </property> <property name="specialValueText"><string>auto</string> </property> <property name="minimum"><number>0</number> </property> <property name="maximum"><number>100000</number> </property> <property name="value"><number>0</number> </property></widget> </item> <item row="4" column="0"><widget class="QLabel" name="emt_sss_min_block_size_label"> <property name="text"><string>Min. block size</string> </property></widget> </item> <item row="4" column="1"><widget class="QSpinBox" name="emt_sss_min_block_size_spinBox"><property name="minimumSize"><size><width>250</width><height>0</height></size></property><property name="maximumSize"><size><width>250</width><height>16777215</height></size></property> <property name="toolTip"><string>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Smallest block of the restarted block Arnoldi.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</string> </property> <property name="specialValueText"><string>auto</string> </property> <property name="minimum"><number>0</number> </property> <property name="maximum"><number>1000</number> </property> <property name="value"><number>0</number> </property></widget> </item> <item row="5" column="0"><widget class="QLabel" name="emt_sss_max_block_size_label"> <property name="text"><string>Max. block size</string> </property></widget> </item> <item row="5" column="1"><widget class="QSpinBox" name="emt_sss_max_block_size_spinBox"><property name="minimumSize"><size><width>250</width><height>0</height></size></property><property name="maximumSize"><size><width>250</width><height>16777215</height></size></property> <property name="toolTip"><string>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Largest block of the restarted block Arnoldi.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</string> </property> <property name="specialValueText"><string>auto</string> </property> <property name="minimum"><number>0</number> </property> <property name="maximum"><number>1000</number> </property> <property name="value"><number>0</number> </property></widget> </item> <item row="6" column="0"><widget class="QLabel" name="emt_sss_max_restarts_label"> <property name="text"><string>Max. restarts</string> </property></widget> </item> <item row="6" column="1"><widget class="QSpinBox" name="emt_sss_max_restarts_spinBox"><property name="minimumSize"><size><width>250</width><height>0</height></size></property><property name="maximumSize"><size><width>250</width><height>16777215</height></size></property> <property name="toolTip"><string>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Maximum restart cycles.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</string> </property> <property name="minimum"><number>0</number> </property> <property name="maximum"><number>1000</number> </property> <property name="value"><number>4</number> </property></widget> </item> <item row="7" column="0"><widget class="QLabel" name="emt_sss_restart_tol_label"> <property name="text"><string>Restart tolerance</string> </property></widget> </item> <item row="7" column="1"><widget class="QSpinBox" name="emt_sss_restart_tol_spinBox"><property name="minimumSize"><size><width>250</width><height>0</height></size></property><property name="maximumSize"><size><width>250</width><height>16777215</height></size></property> <property name="toolTip"><string>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Relative residual tolerance of a converged Ritz pair.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</string> </property> <property name="prefix"><string>1e-</string> </property> <property name="minimum"><number>1</number> </property> <property name="maximum"><number>15</number> </property> <property name="value"><number>6</number> </property></widget> </item> <item row="8" column="0" colspan="2"><widget class="QCheckBox" name="emt_sss_adaptive_restart_checkBox"> <property name="toolTip"><string>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Adapt the block size and depth when the residual stagnates.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</string> </property> <property name="text"><string>Adaptive restart</string> </property> <property name="checked"><bool>true</bool> </property></widget> </item> <item row="9" column="0" colspan="2"><widget class="QCheckBox" name="emt_sss_use_refined_ritz_checkBox"> <property name="toolTip"><string>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Seed the restarts with refined Ritz vectors.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</string> </property> <property name="text"><string>Refined Ritz vectors</string> </property> <property name="checked"><bool>true</bool> </property></widget> </item> <item row="10" column="0"><widget class="QLabel" name="emt_sss_stagnation_improve_ratio_label"> <property name="text"><string>Stagnation improvement ratio</string> </property></widget> </item> <item row="10" column="1"><widget class="QDoubleSpinBox" name="emt_sss_stagnation_improve_ratio_spinBox"><property name="minimumSize"><size><width>250</width><height>0</height></size></property><property name="maximumSize"><size><width>250</width><height>16777215</height></size></property> <property name="toolTip"><string>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Residual improvement below which the restart adapts.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</string> </property> <property name="decimals"><number>2</number> </property> <property name="minimum"><double>0.0</double> </property> <property name="maximum"><double>1.0</double> </property> <property name="singleStep"><double>0.05</double> </property> <property name="value"><double>0.9</double> </property></widget> </item> <item row="11" column="0"><widget class="QLabel" name="emt_sss_stagnation_patience_label"> <property name="text"><string>Stagnation patience</string> </property></widget> </item> <item row="11" column="1"><widget class="QSpinBox" name="emt_sss_stagnation_patience_spinBox"><property name="minimumSize"><size><width>250</width><height>0</height></size></property><property name="maximumSize"><size><width>250</width><height>16777215</height></size></property> <property name="toolTip"><string>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Cycles observed before declaring stagnation.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</string> </property> <property name="minimum"><number>1</number> </property> <property name="maximum"><number>100</number> </property> <property name="value"><number>2</number> </property></widget> </item></layout></widget></item>
+   <item row="2" column="2">
     <spacer name="hspacer_EmtSmallSignalSettingsWidget">
      <property name="orientation">
       <enum>Qt::Orientation::Horizontal</enum>

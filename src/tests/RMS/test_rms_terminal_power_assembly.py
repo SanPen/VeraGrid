@@ -2714,13 +2714,13 @@ def test_repca1_reactive_plant_freezes_pi_below_vfrz() -> None:
     assert derivative.eval(
         PlantReactiveOrderPu_freeze=.2, FilteredPlantReactivePowerPu_freeze=0.,
         DBD1_freeze=0., DBD2_freeze=0., EMIN_freeze=-1., EMAX_freeze=1.,
-        VFRZ_freeze=.5, MonitoredVoltagePu_freeze=.4, KI_freeze=1.,
+        VFRZ_freeze=.5, MonitoredVoltagePu_freeze=.4, KI_freeze=1., KP_freeze=1.,
         PlantReactiveIntegral_freeze=0., QMIN_freeze=-1.2, QMAX_freeze=1.2,
     ) == pytest.approx(0.)
     assert derivative.eval(
         PlantReactiveOrderPu_freeze=.2, FilteredPlantReactivePowerPu_freeze=0.,
         DBD1_freeze=0., DBD2_freeze=0., EMIN_freeze=-1., EMAX_freeze=1.,
-        VFRZ_freeze=.5, MonitoredVoltagePu_freeze=.6, KI_freeze=1.,
+        VFRZ_freeze=.5, MonitoredVoltagePu_freeze=.6, KI_freeze=1., KP_freeze=1.,
         PlantReactiveIntegral_freeze=0., QMIN_freeze=-1.2, QMAX_freeze=1.2,
     ) == pytest.approx(.2)
 

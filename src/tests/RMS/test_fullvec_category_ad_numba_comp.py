@@ -122,7 +122,7 @@ def ieee14_problems() -> tuple[NativeProblem, LegacyProblem]:
     assert pf.results.converged
     options: RmsOptions = RmsOptions(time_step=0.001, simulation_time=1.0, tolerance=1e-6,
                                      initialization_method=RmsInitializationMethod.Explicit,
-                                     use_init_values=False, max_iter=1000)
+                                     max_iter=1000)
     native: NativeProblem = NativeProblem(grid, options, pf.results, logger=Logger())
     native.set_events_group(RmsEventsGroup(name="native_category_validation"))
     reference: LegacyProblem = LegacyProblem(grid, options, pf.results, logger=Logger())

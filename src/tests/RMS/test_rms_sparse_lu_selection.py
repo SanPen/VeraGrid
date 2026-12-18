@@ -372,7 +372,7 @@ def _base_options(problem_type: RmsProblemTypes, sparse_solver: SparseSolver | N
     :return: RMS options for 0.2 s with a 1 ms step.
     """
     return RmsOptions(time_step=1.0e-3, simulation_time=0.2, tolerance=1.0e-6, integration_method=DynamicIntegrationMethod.DaeBackEuler,
-                      initialization_method=RmsInitializationMethod.Explicit, problem_type=problem_type, use_init_values=False,
+                      initialization_method=RmsInitializationMethod.Explicit, problem_type=problem_type,
                       max_iter=1000, verbose=0,
                       sparse_solver=(sparse_solve.get_default_sparse_lu_solver()
                                      if sparse_solver is None else sparse_solver))
@@ -660,7 +660,7 @@ def test_driver_reports_an_unavailable_selection_once_per_run() -> None:
     options: RmsOptions = RmsOptions(time_step=1.0e-3, simulation_time=0.2, tolerance=1.0e-6,
                                      integration_method=DynamicIntegrationMethod.DaeBackEuler,
                                      initialization_method=RmsInitializationMethod.Explicit,
-                                     use_init_values=False, max_iter=1000, verbose=0, sparse_solver=SparseSolver.UMFPACKTriangular)
+                                     max_iter=1000, verbose=0, sparse_solver=SparseSolver.UMFPACKTriangular)
     driver: RmsSimulationDriver = RmsSimulationDriver(grid=grid, options=options, pf_results=first_run.pf_results)
 
     driver.run()
@@ -681,7 +681,7 @@ def _small_signal_run(grid: MultiCircuit, pf_results: Any, sparse_solver: Sparse
     options: RmsOptions = RmsOptions(time_step=1.0e-3, simulation_time=0.2, tolerance=1.0e-6,
                                      integration_method=DynamicIntegrationMethod.DaeBackEuler,
                                      initialization_method=RmsInitializationMethod.Explicit,
-                                     use_init_values=False, max_iter=1000, verbose=0, sparse_solver=sparse_solver)
+                                     max_iter=1000, verbose=0, sparse_solver=sparse_solver)
     driver: SmallSignalStabilityRmsDriver = SmallSignalStabilityRmsDriver(
         grid=grid,
         rms_options=options,

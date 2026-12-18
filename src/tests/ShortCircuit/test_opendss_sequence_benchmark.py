@@ -6,6 +6,215 @@ import numpy as np
 import pytest
 
 import VeraGridEngine.api as vg
+from VeraGridEngine.Simulations.ShortCircuitStudies.NumericalMethods.short_circuit_sequences import get_fault_equivalent_impedance
+
+
+@pytest.mark.parametrize(
+    'fault_type,phases,reference,reactive_reference',
+    [
+        (vg.FaultType.LG, vg.PhasesShortCircuit.a, ((2.40192, -56.31), (0, 0), (0, 0)), ((2.03771, -61.93), (0, 0), (0, 0))),
+        (vg.FaultType.LG, vg.PhasesShortCircuit.b, ((0, 0), (2.40192, -176.31), (0, 0)), ((0, 0), (2.03771, 178.07), (0, 0))),
+        (vg.FaultType.LG, vg.PhasesShortCircuit.c, ((0, 0), (0, 0), (2.40192, 63.69)), ((0, 0), (0, 0), (2.03771, 58.07))),
+        (vg.FaultType.LL, vg.PhasesShortCircuit.ab, ((2.98142, -33.43), (2.98142, 146.57), (0, 0)), ((2.62613, -36.80), (2.62613, 143.20), (0, 0))),
+        (vg.FaultType.LL, vg.PhasesShortCircuit.bc, ((0, 0), (2.98142, -153.43), (2.98142, 26.57)), ((0, 0), (2.62613, -156.80), (2.62613, 23.20))),
+        (vg.FaultType.LL, vg.PhasesShortCircuit.ca, ((2.98142, -93.43), (0, 0), (2.98142, 86.57)), ((2.62613, -96.80), (0, 0), (2.62613, 83.20))),
+        (vg.FaultType.LLG, vg.PhasesShortCircuit.ab, ((2.57868, -42.74), (2.91267, 179.65), (0, 0)), ((2.19529, -51.17), (2.38405, 173.26), (0, 0))),
+        (vg.FaultType.LLG, vg.PhasesShortCircuit.bc, ((0, 0), (2.57868, -162.74), (2.91267, 59.65)), ((0, 0), (2.19529, -171.17), (2.38405, 53.26))),
+        (vg.FaultType.LLG, vg.PhasesShortCircuit.ca, ((2.91267, -60.35), (0, 0), (2.57868, 77.26)), ((2.38405, -66.74), (0, 0), (2.19529, 68.83))),
+        (vg.FaultType.LLL, vg.PhasesShortCircuit.abc, ((2.95689, -50.19), (2.95689, -170.19), (2.95689, 69.81)), ((2.44796, -57.99), (2.44796, -177.99), (2.44796, 62.01))),
+        (vg.FaultType.LLLG, vg.PhasesShortCircuit.abc, ((2.95689, -50.19), (2.95689, -170.19), (2.95689, 69.81)), ((2.44796, -57.99), (2.44796, -177.99), (2.44796, 62.01))),
+    ],
+)
+@pytest.mark.parametrize('fault_reactance', [0.0, 1.0])
+def test_finite_resistance_faults_against_opendss(
+        fault_type: vg.FaultType, phases: vg.PhasesShortCircuit,
+        reference: tuple[tuple[float, float], tuple[float, float], tuple[float, float]],
+        reactive_reference: tuple[tuple[float, float], tuple[float, float], tuple[float, float]],
+        fault_reactance: float) -> None:
+    """Check every faulted-phase selection against exported OpenDSS-C currents.
+
+    The 20 kV, 100 MVA source and line have impedances (0.2+j2,
+    0.4+j4) and (0.3+j1, 0.6+j2) ohm for positive and zero sequence.
+    OpenDSS Fault uses 2 ohm per ground branch, 2 ohm for LL, and a
+    6 ohm delta for LLL (equivalent to 2 ohm per phase). For complex
+    impedance OpenDSS Reactor supplies 2+j1 ohm, or 6+j3 in the delta.
+    Currents are
+    the feeder's receiving-bus currents into the fault, in kA and degrees.
+
+    :param fault_type: Fault configuration.
+    :param phases: Selected faulted conductors.
+    :param reference: OpenDSS magnitudes and angles for phases A, B and C.
+    :param reactive_reference: OpenDSS values with 1 ohm of fault reactance.
+    :param fault_reactance: Fault reactance in ohm.
+    :return: None.
+    """
+    grid: vg.MultiCircuit = vg.MultiCircuit(Sbase=100.0)
+    source: vg.Bus = grid.add_bus(vg.Bus(name='source', Vnom=20.0, is_slack=True))
+    fault_bus: vg.Bus = grid.add_bus(vg.Bus(name='fault', Vnom=20.0))
+    grid.add_generator(source, vg.Generator(r1=0.2 / 4.0, x1=2.0 / 4.0, r2=0.2 / 4.0,
+                                            x2=2.0 / 4.0, r0=0.4 / 4.0, x0=4.0 / 4.0))
+    grid.add_line(vg.Line(bus_from=source, bus_to=fault_bus, r=0.3 / 4.0, x=1.0 / 4.0,
+                          r2=0.3 / 4.0, x2=1.0 / 4.0, r0=0.6 / 4.0, x0=2.0 / 4.0))
+    options: vg.PowerFlowOptions = vg.PowerFlowOptions(control_q=False)
+    prefault: vg.PowerFlowResults = vg.power_flow(grid, options)
+    prefault_3ph: vg.PowerFlowResults = vg.power_flow3ph(grid, options)
+    assert prefault.converged and prefault_3ph.converged
+    selected_reference: tuple[tuple[float, float], tuple[float, float], tuple[float, float]] = (
+        reference if fault_reactance == 0.0 else reactive_reference)
+    expected: np.ndarray = np.array([magnitude * np.exp(1j * np.deg2rad(angle))
+                                     for magnitude, angle in selected_reference])
+    sequence_voltages: np.ndarray = np.zeros(3, dtype=complex)
+
+    # The DGS/RMS importer uses the equivalent positive-sequence shunt rather
+    # than the steady-state fault solver. Derive its impedance independently
+    # from OpenDSS phase currents and the known source plus line impedance.
+    rotation: complex = np.exp(2j * np.pi / 3.0)
+    positive_current: complex = (expected[0] + rotation * expected[1] + rotation ** 2 * expected[2]) / 3.0
+    positive_current /= 100.0 / (np.sqrt(3.0) * 20.0)
+    reference_equivalent: complex = (1.0 - (0.5 + 3j) / 4.0 * positive_current) / positive_current
+    equivalent: complex = get_fault_equivalent_impedance(z0=(1.0 + 6j) / 4.0,
+        z2=(0.5 + 3j) / 4.0, zf=(2.0 + 1j * fault_reactance) / 4.0, fault_type=fault_type)
+    np.testing.assert_allclose(equivalent, reference_equivalent, rtol=5e-4, atol=5e-4)
+
+    # Compare both user-facing methods against the same physical fault.
+    for method in (vg.MethodShortCircuit.sequences, vg.MethodShortCircuit.phases):
+        event: vg.ShortCircuitEvent = vg.ShortCircuitEvent(
+            device=fault_bus, fault_type=fault_type, method=method, phases=phases,
+            r_fault=2.0 / 4.0, x_fault=fault_reactance / 4.0)
+        grid.add_short_circuit_event(event)
+        study: vg.ShortCircuitDriver = vg.ShortCircuitDriver(grid, vg.ShortCircuitOptions(), options,
+                                                              prefault, prefault_3ph)
+        study.run()
+        assert not study.logger.has_errors(), str(study.logger)
+        assert study.results.fault_solved[0] == 1
+        if method == vg.MethodShortCircuit.sequences:
+            # Sequence results expose the largest faulted-phase current, not all phase currents.
+            largest: int = int(np.argmax(np.abs(expected)))
+            if fault_type == vg.FaultType.LL:
+                largest = {vg.PhasesShortCircuit.ab: 0, vg.PhasesShortCircuit.bc: 1,
+                           vg.PhasesShortCircuit.ca: 2}[phases]
+            elif fault_type in (vg.FaultType.LLL, vg.FaultType.LLLG):
+                largest = 0
+            else:
+                pass
+            np.testing.assert_allclose(study.results.ICurrent[1, 0], expected[largest], rtol=2e-4, atol=2e-4)
+            rotation: complex = np.exp(2j * np.pi / 3.0)
+            v0: complex = study.results.voltage0[1, 0]
+            v1: complex = study.results.voltage1[1, 0]
+            v2: complex = study.results.voltage2[1, 0]
+            sequence_voltages = np.array([v0 + v1 + v2, v0 + rotation ** 2 * v1 + rotation * v2,
+                                          v0 + rotation * v1 + rotation ** 2 * v2])
+        else:
+            phase_currents: np.ndarray = np.array([study.results.ICurrentA[1, 0],
+                                                    study.results.ICurrentB[1, 0],
+                                                    study.results.ICurrentC[1, 0]])
+            phase_voltages: np.ndarray = np.array([study.results.voltageA[1, 0],
+                                                    study.results.voltageB[1, 0],
+                                                    study.results.voltageC[1, 0]])
+            np.testing.assert_allclose(phase_currents, expected, rtol=2e-4, atol=2e-4)
+            np.testing.assert_allclose(phase_voltages, sequence_voltages, atol=2e-5)
+        grid.delete_short_circuit_event(event)
+
+
+def test_sguerrero_ieee9_fault_reference() -> None:
+    """Check the reported IEEE 9-bus case against its published values.
+
+    The electrical parameters and reference numbers come from the public
+    Sguerrero94/veragrid-sistemas-potencia practice 07. The reference uses
+    IEC-style generator corrections and 1.1 pu fault voltage; the user notes
+    that some missing inputs were fitted, so this is not independent validation.
+
+    :return: None.
+    """
+    grid: vg.MultiCircuit = vg.MultiCircuit(Sbase=100.0)
+    buses: list[vg.Bus] = [grid.add_bus(vg.Bus(name=f'N{idx + 1}', Vnom=voltage,
+                                               is_slack=idx == 0))
+                            for idx, voltage in enumerate((16.5, 18.0, 13.8, 230.0, 230.0,
+                                                           230.0, 230.0, 230.0, 230.0))]
+    # Recreate the published sequence network using its numerical parameters.
+    for f, t, resistance, reactance in ((3, 4, .01, .085), (3, 5, .017, .092),
+                                        (4, 6, .032, .161), (5, 8, .039, .17),
+                                        (6, 7, .0085, .072), (8, 7, .0119, .1008)):
+        grid.add_line(vg.Line(bus_from=buses[f], bus_to=buses[t], r=resistance, x=reactance,
+                              r2=resistance, x2=reactance, r0=2.5 * resistance, x0=2.5 * reactance))
+    for high, low, reactance, zero_reactance in ((3, 0, .0576, .0536), (6, 1, .0625, .0575),
+                                                 (8, 2, .0586, .05193333333333333)):
+        grid.add_transformer2w(vg.Transformer2W(bus_from=buses[high], bus_to=buses[low],
+            HV=230.0, LV=buses[low].Vnom, rate=100.0, r=0.0, x=reactance, r2=0.0, x2=reactance,
+            r0=0.0, x0=zero_reactance, conn_f=vg.WindingType.GroundedStar, conn_t=vg.WindingType.Delta))
+    for idx, resistance, reactance, zero_reactance in ((0, .004444444444444446, .0888888888888889, .04040404040404041),
+                                                        (1, .005183093845427054, .10366187690854106, .05208333333333334),
+                                                        (2, .00777464076814058, .15549281536281157, .078125)):
+        grid.add_generator(buses[idx], vg.Generator(P=0.0, vset=1.0, r1=resistance, x1=reactance,
+                                                    r2=resistance, x2=reactance, r0=0.0, x0=zero_reactance))
+    options: vg.PowerFlowOptions = vg.PowerFlowOptions(control_q=False)
+    prefault: vg.PowerFlowResults = vg.power_flow(grid, options)
+    assert prefault.converged
+    # All published values are rounded to 0.001 kA and some inputs were fitted.
+    for fault_type, phases, reference in ((vg.FaultType.LLLG, vg.PhasesShortCircuit.abc, 1.455),
+                                          (vg.FaultType.LG, vg.PhasesShortCircuit.a, 1.404),
+                                          (vg.FaultType.LL, vg.PhasesShortCircuit.bc, 1.633),
+                                          (vg.FaultType.LLG, vg.PhasesShortCircuit.bc, 1.444)):
+        event: vg.ShortCircuitEvent = vg.ShortCircuitEvent(device=buses[7], fault_type=fault_type,
+            method=vg.MethodShortCircuit.sequences, phases=phases, r_fault=50.0 / 529.0, x_fault=25.0 / 529.0)
+        grid.add_short_circuit_event(event)
+        study: vg.ShortCircuitDriver = vg.ShortCircuitDriver(grid, vg.ShortCircuitOptions(), options, prefault, None)
+        study.run()
+        assert not study.logger.has_errors(), str(study.logger)
+        assert study.results.fault_solved[0] == 1
+        current: float = float(abs(study.results.ICurrent[7, 0] * 1.1 / prefault.voltage[7]))
+        assert current == pytest.approx(reference, rel=0.01)
+        if fault_type == vg.FaultType.LLG:
+            # The reported network has exactly two branches feeding N8. Use
+            # their incremental sequence currents, as in the original notebook.
+            branches = grid.get_branches()
+            incident: list[int] = [branches.index(grid.lines[4]), branches.index(grid.lines[5])]
+            scale: float = 100.0 / (np.sqrt(3.0) * 230.0) * abs(1.1 / prefault.voltage[7])
+            i0: float = float(abs(sum(study.results.It0[incident, 0])) * scale)
+            i1: float = float(abs(sum(study.results.It1[incident, 0] - prefault.It[incident])) * scale)
+            i2: float = float(abs(sum(study.results.It2[incident, 0])) * scale)
+            np.testing.assert_allclose([i0, i1, i2], [.450, .954, .504], rtol=0.02)
+            sequence_currents: np.ndarray = np.array([
+                sum(study.results.It0[incident, 0]),
+                sum(study.results.It1[incident, 0] - prefault.It[incident]),
+                sum(study.results.It2[incident, 0])])
+            rotation: complex = np.exp(2j * np.pi / 3.0)
+            transform: np.ndarray = np.array([[1.0, 1.0, 1.0],
+                                              [1.0, rotation ** 2, rotation],
+                                              [1.0, rotation, rotation ** 2]])
+            np.testing.assert_allclose(np.abs(transform @ sequence_currents)[1:] * scale,
+                                       [1.419, 1.444], rtol=0.01)
+        else:
+            pass
+        grid.delete_short_circuit_event(event)
+
+
+@pytest.mark.parametrize('fault_type,phases', [
+    (vg.FaultType.LG, vg.PhasesShortCircuit.a),
+    (vg.FaultType.LL, vg.PhasesShortCircuit.bc),
+    (vg.FaultType.LLG, vg.PhasesShortCircuit.bc),
+])
+def test_converter_limited_method_rejects_unbalanced_faults(
+        fault_type: vg.FaultType, phases: vg.PhasesShortCircuit) -> None:
+    """Prevent a positive-sequence converter model from silently solving the wrong fault.
+
+    :param fault_type: Unsupported unbalanced fault.
+    :param phases: Faulted conductors.
+    :return: None.
+    """
+    grid: vg.MultiCircuit = vg.MultiCircuit(Sbase=100.0)
+    source: vg.Bus = grid.add_bus(vg.Bus(name='source', Vnom=20.0, is_slack=True))
+    fault_bus: vg.Bus = grid.add_bus(vg.Bus(name='fault', Vnom=20.0))
+    grid.add_generator(source, vg.Generator(r1=0.05, x1=0.5))
+    grid.add_line(vg.Line(bus_from=source, bus_to=fault_bus, r=0.075, x=0.25))
+    options: vg.PowerFlowOptions = vg.PowerFlowOptions(control_q=False)
+    prefault: vg.PowerFlowResults = vg.power_flow(grid, options)
+    grid.add_short_circuit_event(vg.ShortCircuitEvent(device=fault_bus, fault_type=fault_type,
+        method=vg.MethodShortCircuit.sequences_vsc, phases=phases, r_fault=0.5))
+    study: vg.ShortCircuitDriver = vg.ShortCircuitDriver(grid, vg.ShortCircuitOptions(), options, prefault, None)
+    study.run()
+    assert study.logger.has_errors()
+    assert study.results.fault_solved[0] == 0
 
 
 def _build_opendss_benchmark_grid() -> tuple[vg.MultiCircuit, vg.Bus, float]:
@@ -214,7 +423,9 @@ def test_sequence_short_circuit_matches_opendss_reference(
     [
         (vg.FaultType.LG, vg.PhasesShortCircuit.a, 0.044816, -80.20, 1e-3, 0.05),
         (vg.FaultType.LL, vg.PhasesShortCircuit.bc, 0.064866, -170.32, 1e-3, 0.05),
-        (vg.FaultType.LLG, vg.PhasesShortCircuit.bc, 0.066696, 176.08, 5e-3, 0.5),
+        # With one resistor per phase C is the larger fault current; the old
+        # common-ground model incorrectly selected phase B for this reference.
+        (vg.FaultType.LLG, vg.PhasesShortCircuit.bc, 0.0668163, 23.80, 5e-3, 0.5),
     ],
 )
 def test_sequence_capacitive_line_with_rf_matches_opendss_reference(

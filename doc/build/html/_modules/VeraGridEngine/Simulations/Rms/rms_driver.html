@@ -9,7 +9,7 @@
       <link rel="stylesheet" type="text/css" href="../../../../_static/pygments.css?v=b86133f3" />
       <link rel="stylesheet" type="text/css" href="../../../../_static/css/theme.css?v=9edc463e" />
       <link rel="stylesheet" type="text/css" href="../../../../_static/graphviz.css?v=4ae1632d" />
-      <link rel="stylesheet" type="text/css" href="../../../../_static/style.css?v=ce5b6787" />
+      <link rel="stylesheet" type="text/css" href="../../../../_static/style.css?v=bf3fee60" />
 
   
       <script src="../../../../_static/jquery.js?v=5d32c60e"></script>
@@ -52,6 +52,8 @@
 <li class="toctree-l1"><a class="reference internal" href="../../../../md_source/device_relationships.html">🌟 Device Relationship Graph</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../../md_source/model_debugging.html">🪲 Model debugging</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../../md_source/file_operations.html">💾 File loading and saving</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/import.html">📥 Importing data</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/export.html">📤 Exporting data</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../../md_source/topology.html">🌵 Topology</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../../md_source/clustering.html">🎳 Clustering</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../../md_source/grid_reduction.html">👾 Grid Reduction</a></li>
@@ -256,8 +258,6 @@
 <span class="sd">        :return: Backward Euler solver for the problem.</span>
 <span class="sd">        :raises ValueError: When the problem type has no Backward Euler solver.</span>
 <span class="sd">        &quot;&quot;&quot;</span>
-        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">options</span><span class="o">.</span><span class="n">use_weighted_newton_correction</span><span class="p">:</span>
-            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">&quot;Backward Euler uses the residual norm for every RMS problem type&quot;</span><span class="p">)</span>
         <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">options</span><span class="o">.</span><span class="n">problem_type</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">RMS_POWER_BALANCE_DAE_TYPES</span><span class="p">:</span>
             <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">&quot;The RMS problem type &quot;</span> <span class="o">+</span> <span class="bp">self</span><span class="o">.</span><span class="n">options</span><span class="o">.</span><span class="n">problem_type</span><span class="o">.</span><span class="n">value</span> <span class="o">+</span> <span class="s2">&quot; has no Backward Euler solver&quot;</span><span class="p">)</span>
         <span class="c1"># Procedural logic conditions place step boundaries where they change; only the</span>

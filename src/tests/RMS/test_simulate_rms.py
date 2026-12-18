@@ -84,7 +84,6 @@ def simulate_imported_rms_grid(
         tolerance=1e-6,
         integration_method=DynamicIntegrationMethod.DaeBackEuler,
         initialization_method=RmsInitializationMethod.Explicit,
-        use_init_values=False,
         max_iter=1000,
         verbose=0,
         # Event cases include faults; bound Newton so it stays off the zero-voltage root.
@@ -325,7 +324,6 @@ def test_simulate_with_event_building_grid(sparse_solver: SparseSolver) -> None:
                          tolerance=1e-6,
                          integration_method=DynamicIntegrationMethod.DaeBackEuler,
                          initialization_method=RmsInitializationMethod.Explicit,
-                         use_init_values=False,
                          max_iter=1000,
                          verbose=0)
 

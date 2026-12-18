@@ -79,8 +79,7 @@ def test_raw_partials_reconstruct_existing_backward_euler_jacobian(problem_class
     problem = problem_class(
         built.grid,
         RmsOptions(time_step=0.01, simulation_time=0.03, tolerance=1e-6,
-                   initialization_method=RmsInitializationMethod.Explicit,
-                   use_init_values=False),
+                   initialization_method=RmsInitializationMethod.Explicit),
         built.pf_results,
     )
     problem.set_events_group(built.grid.rms_events_groups[0])
@@ -134,8 +133,7 @@ def test_vectorized_derivative_function_maps_are_named(problem_class):
     problem = problem_class(
         built.grid,
         RmsOptions(time_step=0.01, simulation_time=0.03,
-                   initialization_method=RmsInitializationMethod.Explicit,
-                   use_init_values=False),
+                   initialization_method=RmsInitializationMethod.Explicit),
         built.pf_results,
     )
     problem.set_events_group(built.grid.rms_events_groups[0])

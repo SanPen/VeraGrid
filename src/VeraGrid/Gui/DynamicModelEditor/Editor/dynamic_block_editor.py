@@ -7600,14 +7600,40 @@ class DynamicBlockEditorGUI(QtWidgets.QMainWindow):
                 pass
         self.mark_unapplied_changes()
 
+    def is_protected_interface_item(self, item: QGraphicsItem) -> bool:
+        """Identify device boundaries that canvas removal must preserve.
+
+        :param item: Canvas item considered for keyboard or context-menu removal.
+        :return: Whether the item represents a mandatory device interface.
+        """
+        if isinstance(item, graph.InterfacePortItem):
+            # Editable subsystem ports retain their own equation-use checks.
+            return False
+        elif isinstance(item, graph.ProtectedConnectionBlockItem):
+            return True
+        elif isinstance(item, graph.MeasurementsItem) and item.subsys is not None:
+            node: BlockDiagramNode | None = self.get_diagram_node_for_block_uid(item.subsys.uid)
+            if node is None:
+                return False
+            else:
+                # Grouped device boundaries share the measurement graphics
+                # class. Library measurements instead persist a measured bus
+                # identity, even when their node type is INPUT_CONN.
+                block_type: BlockType | None = get_node_block_type(node.tpe)
+                return (block_type in (BlockType.INPUT_CONN, BlockType.OUTPUT_CONN)
+                        and node.api_object_name == "")
+        else:
+            return False
+
     @QtCore.Slot()
     def remove_selected_canvas_items(self) -> None:
         """Apply the existing context-menu Remove behavior to canvas selection.
 
         Connections are removed first so a selected block can subsequently use
         its established cleanup path without retaining selected stale arrows.
-        Protected root-interface blocks are excluded because their context menu
-        deliberately does not expose Remove.
+        Library measurements and their InterconnectionItem subclass use that
+        same cleanup path in both RMS and EMT editors. Individual and grouped
+        device boundaries are protected regardless of their graphics class.
 
         :return: None.
         """
@@ -7626,10 +7652,10 @@ class DynamicBlockEditorGUI(QtWidgets.QMainWindow):
                             graph.RectBaseArithmeticOpItem,
                             graph.UnOpItem,
                             graph.PairedItem,
+                            graph.MeasurementsItem,
                     ),
             ):
-                if (isinstance(selected_item, graph.ProtectedConnectionBlockItem)
-                        and not isinstance(selected_item, graph.InterfacePortItem)):
+                if self.is_protected_interface_item(selected_item):
                     pass
                 else:
                     selected_blocks.append(selected_item)
@@ -9384,6 +9410,9 @@ class DynamicBlockEditorGUI(QtWidgets.QMainWindow):
         if isinstance(item, graph.ConnectionItem):
             self.remove_connection_item(item)
             self.mark_unapplied_changes()
+        elif self.is_protected_interface_item(item):
+            # Both keyboard and menu removal must preserve the device contract.
+            pass
         elif isinstance(item, graph.InterfacePortItem) and not self.can_remove_block_port_item(item):
             # The refusal reason was already shown to the user.
             pass

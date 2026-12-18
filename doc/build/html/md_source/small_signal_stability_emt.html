@@ -264,69 +264,147 @@
 <p>Select an integer number of EMT steps per period:</p>
 <div class="math">
 <p><img src="../_images/math/fbbcb59616c929afb3d4d7993bdd4223cfabb74d.svg" alt="h=\frac{T}{N_T}."/></p>
-</div><p>For example, <img class="math" src="../_images/math/96950fa8339754da862863ddcc60d47792a1f454.svg" alt="T/200"/> or <img class="math" src="../_images/math/3a6b9ab3eed937d2a11a673f3cab8f62d070568c.svg" alt="T/400"/> gives exactly 200 or 400 steps per period. Because the current implementation uses integer truncation when calculating <code class="docutils literal notranslate"><span class="pre">target_period</span> <span class="pre">/</span> <span class="pre">time_step</span></code>, a non-integer ratio means that the represented window is shorter than the requested period. This creates a phase-closure error in the monodromy map.</p>
+</div><p>For example, <img class="math" src="../_images/math/96950fa8339754da862863ddcc60d47792a1f454.svg" alt="T/200"/> or <img class="math" src="../_images/math/3a6b9ab3eed937d2a11a673f3cab8f62d070568c.svg" alt="T/400"/> gives exactly 200 or 400 steps per period. The driver rounds <code class="docutils literal notranslate"><span class="pre">target_period</span> <span class="pre">/</span> <span class="pre">time_step</span></code> to the nearest integer, so a non-integer ratio means that the represented window differs from the requested period. This creates a phase-closure error in the monodromy map; the GUI asks for confirmation before running such a case.</p>
 <p>Repeat important studies with a smaller <img class="math" src="../_images/math/4c120f773ab4e1c59ad2bd44aae969ce24dd190a.svg" alt="h"/> and proportionally more steps per period. A physical critical multiplier should converge as the EMT discretization is refined.</p>
 </section>
 </section>
 <section id="id1">
 <h2>Settings<a class="headerlink" href="#id1" title="Link to this heading"></a></h2>
-<p>Floquet-specific settings are stored in <code class="docutils literal notranslate"><span class="pre">SmallSignalStabilityEmtOptions</span></code>. The EMT integrator settings come from <code class="docutils literal notranslate"><span class="pre">EmtOptions</span></code>.</p>
+<p>Floquet-specific settings are stored in <code class="docutils literal notranslate"><span class="pre">SmallSignalStabilityEmtOptions</span></code>; the EMT integration settings come from <code class="docutils literal notranslate"><span class="pre">EmtOptions</span></code>. The <strong>EMT Small-Signal</strong> page shows the main settings on the left; the <strong>Advanced settings</strong> button opens the Arnoldi controls on the right. The GUI defaults are the <code class="docutils literal notranslate"><span class="pre">SmallSignalStabilityEmtOptions</span></code> defaults.</p>
 <section id="main-settings">
 <h3>Main settings<a class="headerlink" href="#main-settings" title="Link to this heading"></a></h3>
 <table class="docutils align-default">
 <thead>
-<tr class="row-odd"><th class="head"><p>Option</p></th>
+<tr class="row-odd"><th class="head"><p>GUI setting</p></th>
+<th class="head"><p>Option</p></th>
 <th class="head text-right"><p>Default</p></th>
 <th class="head"><p>Meaning</p></th>
 </tr>
 </thead>
 <tbody>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">k</span></code></p></td>
-<td class="text-right"><p><code class="docutils literal notranslate"><span class="pre">6</span></code></p></td>
-<td><p>Positive number of multipliers to retain. Unlike the RMS driver, the current EMT implementation does not use <code class="docutils literal notranslate"><span class="pre">k</span> <span class="pre">=</span> <span class="pre">0</span></code> to request the complete spectrum.</p></td>
-</tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">target_period</span></code></p></td>
-<td class="text-right"><p><code class="docutils literal notranslate"><span class="pre">0.02</span></code></p></td>
-<td><p>Full repeat period <img class="math" src="../_images/math/e8dea8254118f111b5fb20895b03528c17566f06.svg" alt="T"/> in <strong>seconds</strong>. It is a duration, not a frequency.</p></td>
-</tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">target_frequency_hz</span></code></p></td>
-<td class="text-right"><p><code class="docutils literal notranslate"><span class="pre">None</span></code></p></td>
-<td><p>Optional modal frequency target for the standard Arnoldi path.</p></td>
-</tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">max_krylov_dim</span></code></p></td>
-<td class="text-right"><p><code class="docutils literal notranslate"><span class="pre">30</span></code></p></td>
-<td><p>Krylov subspace dimension budget.</p></td>
-</tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">ss_assessment_time</span></code></p></td>
-<td class="text-right"><p><code class="docutils literal notranslate"><span class="pre">0.1</span></code></p></td>
+<tr class="row-even"><td><p>Assessment time</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">ss_assessment_time</span></code></p></td>
+<td class="text-right"><p><code class="docutils literal notranslate"><span class="pre">0.1</span> <span class="pre">s</span></code></p></td>
 <td><p>Time simulated before extracting the final period. It must be at least one period and long enough to reach periodic steady state.</p></td>
 </tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">build_type</span></code></p></td>
-<td class="text-right"><p><code class="docutils literal notranslate"><span class="pre">Arnoldi</span></code></p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">SmallSignalEmtBuildTypes.Arnoldi</span></code> or <code class="docutils literal notranslate"><span class="pre">SmallSignalEmtBuildTypes.HybridArnoldi</span></code>.</p></td>
+<tr class="row-odd"><td><p>Target period</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">target_period</span></code></p></td>
+<td class="text-right"><p><code class="docutils literal notranslate"><span class="pre">0.02</span> <span class="pre">s</span></code></p></td>
+<td><p>Full repeat period <img class="math" src="../_images/math/e8dea8254118f111b5fb20895b03528c17566f06.svg" alt="T"/> in <strong>seconds</strong>. It is a duration, not a frequency: enter <code class="docutils literal notranslate"><span class="pre">0.02</span></code> for 50 Hz, not <code class="docutils literal notranslate"><span class="pre">50</span></code>. The run asks for confirmation when it is not an integer number of EMT time steps.</p></td>
 </tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">verbose</span></code></p></td>
-<td class="text-right"><p><code class="docutils literal notranslate"><span class="pre">0</span></code></p></td>
-<td><p>Diagnostic output level.</p></td>
+<tr class="row-even"><td><p>Modes</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">k</span></code></p></td>
+<td class="text-right"><p><code class="docutils literal notranslate"><span class="pre">6</span></code></p></td>
+<td><p>Number of Floquet multipliers to compute. At least 1: unlike the RMS driver, <code class="docutils literal notranslate"><span class="pre">k</span> <span class="pre">=</span> <span class="pre">0</span></code> does not request the complete spectrum.</p></td>
+</tr>
+<tr class="row-odd"><td><p>Build type</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">build_type</span></code></p></td>
+<td class="text-right"><p>Arnoldi</p></td>
+<td><p>How the multipliers are computed. See the build type guide below.</p></td>
+</tr>
+<tr class="row-even"><td><p>Target frequency</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">target_frequency_hz</span></code></p></td>
+<td class="text-right"><p>Off (<code class="docutils literal notranslate"><span class="pre">None</span></code>); <code class="docutils literal notranslate"><span class="pre">50</span> <span class="pre">Hz</span></code> when checked</p></td>
+<td><p>When checked, keeps the <code class="docutils literal notranslate"><span class="pre">k</span></code> multipliers whose frequency is closest to this value instead of the <code class="docutils literal notranslate"><span class="pre">k</span></code> largest. Only the <strong>Arnoldi</strong> build type uses it.</p></td>
 </tr>
 </tbody>
 </table>
-<p>The <code class="docutils literal notranslate"><span class="pre">target_period</span></code> value is expressed in seconds. Enter <code class="docutils literal notranslate"><span class="pre">0.02</span></code> for a 50 Hz fundamental period, not <code class="docutils literal notranslate"><span class="pre">50</span></code>.</p>
+<p><strong>Build type guide</strong></p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Build type</p></th>
+<th class="head"><p>What it does</p></th>
+<th class="head"><p>Use it when</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Arnoldi</p></td>
+<td><p>ARPACK search for the largest-magnitude multipliers of the one-period map. Small systems (up to <code class="docutils literal notranslate"><span class="pre">max(k</span> <span class="pre">+</span> <span class="pre">1,</span> <span class="pre">20)</span></code> states) build the dense monodromy matrix instead.</p></td>
+<td><p>Default. Small and medium systems, and any study that needs <strong>Target frequency</strong>.</p></td>
+</tr>
+<tr class="row-odd"><td><p>Hybrid Arnoldi</p></td>
+<td><p>Restarted block Arnoldi with refined Ritz vectors, adaptive restarts and deflation.</p></td>
+<td><p>Very large systems, or spectra with several multipliers of equal magnitude where the plain Arnoldi search converges poorly. It ignores <strong>Target frequency</strong>.</p></td>
+</tr>
+</tbody>
+</table>
 </section>
 <section id="emt-settings-used-by-the-assessment">
 <h3>EMT settings used by the assessment<a class="headerlink" href="#emt-settings-used-by-the-assessment" title="Link to this heading"></a></h3>
-<p>The most important <code class="docutils literal notranslate"><span class="pre">EmtOptions</span></code> fields are:</p>
+<p>The limit cycle is always captured with the structural AD solver, whatever <strong>Jacobian backend</strong> is selected, and with its own Newton limits. From the <strong>EMT Dynamics</strong> page, the assessment uses:</p>
 <ul class="simple">
-<li><p><code class="docutils literal notranslate"><span class="pre">time_step</span></code>: integration step <img class="math" src="../_images/math/4c120f773ab4e1c59ad2bd44aae969ce24dd190a.svg" alt="h"/> used both to settle the model and to traverse the captured period;</p></li>
-<li><p><code class="docutils literal notranslate"><span class="pre">integration_method</span></code>: normally <code class="docutils literal notranslate"><span class="pre">DynamicIntegrationMethod.DaeTrapezoidal</span></code> for EMT;</p></li>
-<li><p><code class="docutils literal notranslate"><span class="pre">tolerance</span></code>: nonlinear solution tolerance used by the EMT problem;</p></li>
-<li><p>initialization and problem settings used to construct the underlying EMT DAE.</p></li>
+<li><p><strong>Time step</strong>: step <img class="math" src="../_images/math/4c120f773ab4e1c59ad2bd44aae969ce24dd190a.svg" alt="h"/> used both to settle the model and to traverse the captured period;</p></li>
+<li><p><strong>Integration</strong>: normally trapezoid for EMT;</p></li>
+<li><p><strong>Initialization</strong>, <strong>Problem</strong> and the initialization settings, which build the EMT model before the settling run.</p></li>
 </ul>
 <p>The Floquet analysis inherits the numerical model created by these choices. Changing the integration method or time step changes the discrete one-period map and should therefore be included in sensitivity checks.</p>
 </section>
-<section id="hybrid-arnoldi-controls">
-<h3>Hybrid Arnoldi controls<a class="headerlink" href="#hybrid-arnoldi-controls" title="Link to this heading"></a></h3>
-<p>The following advanced settings primarily affect <code class="docutils literal notranslate"><span class="pre">HybridArnoldi</span></code>:</p>
+<section id="advanced-settings-arnoldi">
+<h3>Advanced settings (Arnoldi)<a class="headerlink" href="#advanced-settings-arnoldi" title="Link to this heading"></a></h3>
+<p>All advanced defaults are suitable for normal studies. <strong>Arnoldi</strong> uses only <strong>Krylov dimension</strong>; <strong>Hybrid Arnoldi</strong> uses all of them.</p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>GUI setting</p></th>
+<th class="head"><p>Option</p></th>
+<th class="head text-right"><p>Default</p></th>
+<th class="head"><p>Purpose</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Krylov dimension</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">max_krylov_dim</span></code></p></td>
+<td class="text-right"><p><code class="docutils literal notranslate"><span class="pre">30</span></code></p></td>
+<td><p>Krylov subspace size of each cycle. Raise it if the requested multipliers do not converge.</p></td>
+</tr>
+<tr class="row-odd"><td><p>Max. Krylov dimension</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">max_krylov_dim_cap</span></code></p></td>
+<td class="text-right"><p>auto (<code class="docutils literal notranslate"><span class="pre">None</span></code>)</p></td>
+<td><p>Upper limit of the adaptive Krylov growth. Auto means about 1.8 × <strong>Krylov dimension</strong>.</p></td>
+</tr>
+<tr class="row-even"><td><p>Min. block size</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">min_block_size</span></code></p></td>
+<td class="text-right"><p>auto (<code class="docutils literal notranslate"><span class="pre">None</span></code>)</p></td>
+<td><p>Smallest block. Auto means <code class="docutils literal notranslate"><span class="pre">max(2,</span> <span class="pre">k)</span></code>.</p></td>
+</tr>
+<tr class="row-odd"><td><p>Max. block size</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">max_block_size</span></code></p></td>
+<td class="text-right"><p>auto (<code class="docutils literal notranslate"><span class="pre">None</span></code>)</p></td>
+<td><p>Largest block. Auto means <code class="docutils literal notranslate"><span class="pre">min(n,</span> <span class="pre">k</span> <span class="pre">+</span> <span class="pre">8)</span></code>. Raise it for clusters of multipliers with equal magnitude.</p></td>
+</tr>
+<tr class="row-even"><td><p>Max. restarts</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">max_restarts</span></code></p></td>
+<td class="text-right"><p><code class="docutils literal notranslate"><span class="pre">4</span></code></p></td>
+<td><p>Maximum restart cycles.</p></td>
+</tr>
+<tr class="row-odd"><td><p>Restart tolerance</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">restart_tol</span></code></p></td>
+<td class="text-right"><p><code class="docutils literal notranslate"><span class="pre">1e-6</span></code></p></td>
+<td><p>Relative residual at which a Ritz pair is accepted as converged.</p></td>
+</tr>
+<tr class="row-even"><td><p>Adaptive restart</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">adaptive_restart</span></code></p></td>
+<td class="text-right"><p>On</p></td>
+<td><p>Adapts block size and Krylov depth when the residual stagnates.</p></td>
+</tr>
+<tr class="row-odd"><td><p>Refined Ritz vectors</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">use_refined_ritz</span></code></p></td>
+<td class="text-right"><p>On</p></td>
+<td><p>Seeds each restart with refined Ritz vectors, which converge more reliably.</p></td>
+</tr>
+<tr class="row-even"><td><p>Stagnation improvement ratio</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">stagnation_improve_ratio</span></code></p></td>
+<td class="text-right"><p><code class="docutils literal notranslate"><span class="pre">0.90</span></code></p></td>
+<td><p>A cycle whose residual does not fall below this fraction of the previous one counts as stagnating.</p></td>
+</tr>
+<tr class="row-odd"><td><p>Stagnation patience</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">stagnation_patience</span></code></p></td>
+<td class="text-right"><p><code class="docutils literal notranslate"><span class="pre">2</span></code></p></td>
+<td><p>Stagnating cycles allowed before the restart adapts.</p></td>
+</tr>
+</tbody>
+</table>
+<p>In the GUI, a block or Krylov cap of <code class="docutils literal notranslate"><span class="pre">0</span></code> is shown as <strong>auto</strong> and passed as <code class="docutils literal notranslate"><span class="pre">None</span></code>.</p>
+<p>The following fields are available only through scripting:</p>
 <table class="docutils align-default">
 <thead>
 <tr class="row-odd"><th class="head"><p>Option</p></th>
@@ -335,30 +413,6 @@
 </tr>
 </thead>
 <tbody>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">max_restarts</span></code></p></td>
-<td class="text-right"><p><code class="docutils literal notranslate"><span class="pre">4</span></code></p></td>
-<td><p>Maximum explicit restart cycles.</p></td>
-</tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">restart_tol</span></code></p></td>
-<td class="text-right"><p><code class="docutils literal notranslate"><span class="pre">1e-6</span></code></p></td>
-<td><p>Relative Ritz-pair residual tolerance.</p></td>
-</tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">use_refined_ritz</span></code></p></td>
-<td class="text-right"><p><code class="docutils literal notranslate"><span class="pre">True</span></code></p></td>
-<td><p>Use refined Ritz vectors when restarting.</p></td>
-</tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">adaptive_restart</span></code></p></td>
-<td class="text-right"><p><code class="docutils literal notranslate"><span class="pre">True</span></code></p></td>
-<td><p>Adapt block size or Krylov depth when residuals stagnate.</p></td>
-</tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">stagnation_improve_ratio</span></code></p></td>
-<td class="text-right"><p><code class="docutils literal notranslate"><span class="pre">0.90</span></code></p></td>
-<td><p>Improvement threshold used for stagnation detection.</p></td>
-</tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">stagnation_patience</span></code></p></td>
-<td class="text-right"><p><code class="docutils literal notranslate"><span class="pre">2</span></code></p></td>
-<td><p>Restart cycles observed before adaptation.</p></td>
-</tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">deflation_tol</span></code></p></td>
 <td class="text-right"><p><code class="docutils literal notranslate"><span class="pre">1e-12</span></code></p></td>
 <td><p>Threshold for removing linearly dependent block vectors.</p></td>
@@ -371,21 +425,12 @@
 <td class="text-right"><p><code class="docutils literal notranslate"><span class="pre">True</span></code></p></td>
 <td><p>Use accelerated block propagation and orthogonalization when available.</p></td>
 </tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">min_block_size</span></code></p></td>
-<td class="text-right"><p><code class="docutils literal notranslate"><span class="pre">None</span></code></p></td>
-<td><p>Optional lower block-size bound.</p></td>
-</tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">max_block_size</span></code></p></td>
-<td class="text-right"><p><code class="docutils literal notranslate"><span class="pre">None</span></code></p></td>
-<td><p>Optional upper block-size bound.</p></td>
-</tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">max_krylov_dim_cap</span></code></p></td>
-<td class="text-right"><p><code class="docutils literal notranslate"><span class="pre">None</span></code></p></td>
-<td><p>Optional cap for adaptive Krylov expansion.</p></td>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">verbose</span></code></p></td>
+<td class="text-right"><p><code class="docutils literal notranslate"><span class="pre">0</span></code></p></td>
+<td><p>Diagnostic output level.</p></td>
 </tr>
 </tbody>
 </table>
-<p>These controls are available through scripting even when only the principal settings are exposed in the GUI.</p>
 </section>
 </section>
 <section id="floquet-theory">

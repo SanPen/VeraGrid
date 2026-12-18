@@ -47,6 +47,8 @@ def test_polynomial_stabilizer_transfer(coefficients: tuple[float, float, float,
 
 @pytest.mark.parametrize('voltage,upper,lower,expected', (
     (1.0, 1.1, .9, .1), (.8, 1.1, .9, 0), (1.2, 1.1, .9, 0),
+    (.9, 1.1, .9, .1), (1.1, 1.1, .9, .1),
+    (.9 - 1e-8, 1.1, .9, 0), (1.1 + 1e-8, 1.1, .9, 0),
     (.8, 1.1, 0, .1), (1.2, 0, .9, .1),
 ))
 def test_voltage_supervision_preserves_memory(voltage: float, upper: float, lower: float, expected: float) -> None:
@@ -63,7 +65,24 @@ def test_voltage_supervision_preserves_memory(voltage: float, upper: float, lowe
     assert derivative[0] == pytest.approx(.3/5)
 
 
-@pytest.mark.parametrize('voltage,expected', ((1.05, .1), (.94, 0.), (1.16, 0.)))
+@pytest.mark.parametrize('voltage, expected', ((.9, .1), (1.1, .1), (.9 - 1e-8, 0), (1.1 + 1e-8, 0)))
+def test_iee2st_voltage_threshold_boundaries(voltage: float, expected: float) -> None:
+    """The absolute voltage gate retains its output at either exact threshold."""
+    block: Block = build_iee2st_template(VarFactory(), parameters=Iee2stParameters(
+        gains=(1., 0.), transducer_times=(0., 0.), reset_numerator=0.,
+        phase_times=((0., 0.), (0., 0.), (0., 0.)), voltage_upper=1.1, voltage_lower=.9)).block
+    values: dict[int, float] = initialized_values(block)
+    values[block.in_vars[2].uid] = voltage
+    derivative: np.ndarray
+    output: float
+    derivative, output = evaluate_controller(block, values, np.array([.2]), .5)
+    assert output == pytest.approx(expected)
+    assert np.all(np.isfinite(derivative))
+
+
+@pytest.mark.parametrize('voltage,expected', ((1.05, .1), (.94, 0.), (1.16, 0.),
+                                               (1.05 - .1, .1), (1.05 + .1, .1),
+                                               (1.05 - .1 - 1e-8, 0.), (1.05 + .1 + 1e-8, 0.)))
 def test_relative_voltage_cutoff_uses_initial_voltage(voltage: float, expected: float) -> None:
     """Both cutoff thresholds move with the initial terminal voltage."""
     block: Block = build_iee2st_template(VarFactory(), parameters=Iee2stParameters(

@@ -143,8 +143,6 @@ class RmsSimulationDriver(SimulationDriverTemplate):
         :return: Backward Euler solver for the problem.
         :raises ValueError: When the problem type has no Backward Euler solver.
         """
-        if self.options.use_weighted_newton_correction:
-            raise ValueError("Backward Euler uses the residual norm for every RMS problem type")
         if self.options.problem_type not in RMS_POWER_BALANCE_DAE_TYPES:
             raise ValueError("The RMS problem type " + self.options.problem_type.value + " has no Backward Euler solver")
         # Procedural logic conditions place step boundaries where they change; only the

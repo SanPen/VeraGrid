@@ -6,7 +6,7 @@
 import math
 from typing import Tuple, List
 
-from VeraGridEngine.enumerations import (DynamicIntegrationMethod, RmsInitializationMethod, SubObjectType, RmsProblemTypes,
+from VeraGridEngine.enumerations import (DynamicIntegrationMethod, RmsInitializationMethod, RmsProblemTypes,
                                          SparseSolver)
 from VeraGridEngine.Simulations.options_template import OptionsTemplate
 from VeraGridEngine.Devices.Parents.editable_device import GCProp
@@ -27,9 +27,6 @@ class RmsOptions(OptionsTemplate):
         "time_step",
         "simulation_time",
         "tolerance",
-        "use_weighted_newton_correction",
-        "weighted_newton_absolute_tolerance",
-        "weighted_newton_relative_tolerance",
         "bdf_absolute_tolerance",
         "bdf_relative_tolerance",
         "bdf_linear_solver",
@@ -40,7 +37,6 @@ class RmsOptions(OptionsTemplate):
         "bdf_min_step",
         "bdf_initial_step",
         "bdf_max_step",
-        "use_init_values",
         "max_iter",
         "init_fix_pf_bus_voltages",
         "exclude_ac_deenergised_buses",
@@ -55,7 +51,6 @@ class RmsOptions(OptionsTemplate):
         "fmi_me_max_continuous_states",
         "fmi_me_max_runtime_evaluations_per_step",
         "verbose",
-        "rms_event_groups",
         "use_block_string_cache",
         "block_string_cache_path",
     )
@@ -68,9 +63,6 @@ class RmsOptions(OptionsTemplate):
         GCProp(key="time_step", tpe=float),
         GCProp(key="simulation_time", tpe=float),
         GCProp(key="tolerance", tpe=float),
-        GCProp(key="use_weighted_newton_correction", tpe=bool),
-        GCProp(key="weighted_newton_absolute_tolerance", tpe=float),
-        GCProp(key="weighted_newton_relative_tolerance", tpe=float),
         GCProp(key="bdf_absolute_tolerance", tpe=float),
         GCProp(key="bdf_relative_tolerance", tpe=float),
         GCProp(key="bdf_linear_solver", tpe=str),
@@ -81,7 +73,6 @@ class RmsOptions(OptionsTemplate):
         GCProp(key="bdf_min_step", tpe=float),
         GCProp(key="bdf_initial_step", tpe=float),
         GCProp(key="bdf_max_step", tpe=float),
-        GCProp(key="use_init_values", tpe=bool),
         GCProp(key="max_iter", tpe=int),
         GCProp(key="init_fix_pf_bus_voltages", tpe=bool),
         GCProp(key="exclude_ac_deenergised_buses", tpe=bool),
@@ -95,7 +86,6 @@ class RmsOptions(OptionsTemplate):
         GCProp(key="fmi_me_newton_max_iterations", tpe=int),
         GCProp(key="fmi_me_max_continuous_states", tpe=int),
         GCProp(key="fmi_me_max_runtime_evaluations_per_step", tpe=int),
-        GCProp(key="rms_event_groups", tpe=SubObjectType.ObjectsList),
         GCProp(key="use_block_string_cache", tpe=bool),
         GCProp(key="block_string_cache_path", tpe=str),
     )
@@ -107,7 +97,6 @@ class RmsOptions(OptionsTemplate):
                  integration_method: DynamicIntegrationMethod = DynamicIntegrationMethod.DaeBackEuler,
                  initialization_method: RmsInitializationMethod = RmsInitializationMethod.Explicit,
                  problem_type: RmsProblemTypes = RmsProblemTypes.PowerBalance,
-                 use_init_values: bool = False,
                  max_iter: int = 1000,
                  init_fix_pf_bus_voltages: bool = False,
                  verbose: int = 0,
@@ -119,9 +108,6 @@ class RmsOptions(OptionsTemplate):
                  fmi_me_max_continuous_states: int = 128,
                  fmi_me_max_runtime_evaluations_per_step: int = 100000,
                  sparse_solver: SparseSolver = SparseSolver.CLU_Numba,
-                 use_weighted_newton_correction: bool = False,
-                 weighted_newton_absolute_tolerance: float = 1e-6,
-                 weighted_newton_relative_tolerance: float = 1e-3,
                  bdf_absolute_tolerance: float = 1e-6,
                  bdf_relative_tolerance: float = 1e-3,
                  bdf_max_step: float = 0.01,
@@ -158,12 +144,6 @@ class RmsOptions(OptionsTemplate):
             (one iteration per p.u.), which can exhaust max_iter at small time steps.
         :param tolerance: Absolute Newton residual tolerance in the default
             mode, also used for the initial algebraic projection.
-        :param use_weighted_newton_correction: Legacy setting; Backward Euler now
-            consistently uses the residual norm and rejects this when enabled.
-        :param weighted_newton_absolute_tolerance: Absolute scale for the
-            weighted correction norm.
-        :param weighted_newton_relative_tolerance: Relative scale for the
-            weighted correction norm.
         :param bdf_absolute_tolerance: Absolute scale for adaptive BDF step error.
         :param bdf_relative_tolerance: Relative scale for adaptive BDF step error.
         :param bdf_max_step: Maximum BDF1--5 internal step, also capped by time_step.
@@ -198,15 +178,6 @@ class RmsOptions(OptionsTemplate):
         self.time_step: float = time_step
         self.simulation_time: float = simulation_time
         self.tolerance: float = tolerance
-        for label, value in (
-            ("absolute", weighted_newton_absolute_tolerance),
-            ("relative", weighted_newton_relative_tolerance),
-        ):
-            if not math.isfinite(value) or value <= 0.0:
-                raise ValueError(f"RMS weighted Newton {label} tolerance must be finite and positive")
-        self.use_weighted_newton_correction: bool = bool(use_weighted_newton_correction)
-        self.weighted_newton_absolute_tolerance: float = weighted_newton_absolute_tolerance
-        self.weighted_newton_relative_tolerance: float = weighted_newton_relative_tolerance
         for label, value in (("absolute", bdf_absolute_tolerance),
                              ("relative", bdf_relative_tolerance)):
             if not math.isfinite(value) or value <= 0.0:
@@ -233,7 +204,6 @@ class RmsOptions(OptionsTemplate):
         self.bdf_linear_solver = bdf_linear_solver
         self.use_block_string_cache: bool = use_block_string_cache
         self.block_string_cache_path: str | None = block_string_cache_path
-        self.use_init_values: bool = use_init_values
         self.max_iter: int = max_iter
         self.init_fix_pf_bus_voltages: bool = init_fix_pf_bus_voltages
         self.exclude_ac_deenergised_buses: bool = exclude_ac_deenergised_buses

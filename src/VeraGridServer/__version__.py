@@ -6,7 +6,7 @@ import datetime
 _current_year_ = datetime.datetime.now().year
 
 # remember to keep a three-number version!!!
-__VeraGridServer_VERSION__ = "7.0.3"
+__VeraGridServer_VERSION__ = "7.0.4"
 
 url = 'https://github.com/SanPen/VeraGrid'
 

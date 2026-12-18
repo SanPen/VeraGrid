@@ -5,16 +5,16 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>VeraGridEngine.Simulations.ShortCircuitStudies.NumericalMethods.short_circuit_3p &mdash; VeraGrid 7.0.2 documentation</title>
+  <title>VeraGridEngine.Simulations.ShortCircuitStudies.NumericalMethods.short_circuit_3p &mdash; VeraGrid 7.0.3 documentation</title>
       <link rel="stylesheet" type="text/css" href="../../../../../_static/pygments.css?v=b86133f3" />
       <link rel="stylesheet" type="text/css" href="../../../../../_static/css/theme.css?v=9edc463e" />
       <link rel="stylesheet" type="text/css" href="../../../../../_static/graphviz.css?v=4ae1632d" />
-      <link rel="stylesheet" type="text/css" href="../../../../../_static/style.css?v=ba3a54df" />
+      <link rel="stylesheet" type="text/css" href="../../../../../_static/style.css?v=bf3fee60" />
 
   
       <script src="../../../../../_static/jquery.js?v=5d32c60e"></script>
       <script src="../../../../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
-      <script src="../../../../../_static/documentation_options.js?v=7c65b01c"></script>
+      <script src="../../../../../_static/documentation_options.js?v=d81d3405"></script>
       <script src="../../../../../_static/doctools.js?v=fd6eb6e6"></script>
       <script src="../../../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../../../../_static/js/theme.js"></script>
@@ -32,6 +32,7 @@
           
           <a href="../../../../../index.html" class="icon icon-home">
             VeraGrid
+              <img src="../../../../../_static/veragrid-logo.svg" class="logo" alt="Logo"/>
           </a>
 <div role="search">
   <form id="rtd-search-form" class="wy-form" action="../../../../../search.html" method="get">
@@ -51,6 +52,8 @@
 <li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/device_relationships.html">🌟 Device Relationship Graph</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/model_debugging.html">🪲 Model debugging</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/file_operations.html">💾 File loading and saving</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/import.html">📥 Importing data</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/export.html">📤 Exporting data</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/topology.html">🌵 Topology</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/clustering.html">🎳 Clustering</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/grid_reduction.html">👾 Grid Reduction</a></li>
@@ -398,6 +401,9 @@
     <span class="c1"># Double Line-to-Ground (DLG)</span>
     <span class="k">elif</span> <span class="n">fault_type</span> <span class="o">==</span> <span class="n">FaultType</span><span class="o">.</span><span class="n">LLG</span><span class="p">:</span>
 
+        <span class="c1"># Independent diagonal admittances connect each selected conductor</span>
+        <span class="c1"># directly to ground through Zf. There is no direct B-C connection:</span>
+        <span class="c1"># a single shared impedance to ground would be a different fault.</span>
         <span class="k">if</span> <span class="n">phases</span> <span class="o">==</span> <span class="n">PhasesShortCircuit</span><span class="o">.</span><span class="n">ab</span><span class="p">:</span>
             <span class="n">Yfault</span><span class="p">[</span><span class="n">a</span><span class="p">,</span> <span class="n">a</span><span class="p">]</span> <span class="o">=</span> <span class="mi">1</span> <span class="o">/</span> <span class="n">fault_impedance</span>
             <span class="n">Yfault</span><span class="p">[</span><span class="n">b</span><span class="p">,</span> <span class="n">b</span><span class="p">]</span> <span class="o">=</span> <span class="mi">1</span> <span class="o">/</span> <span class="n">fault_impedance</span>
@@ -413,17 +419,21 @@
     <span class="c1"># Three-Phase Fault (LLL)</span>
     <span class="k">elif</span> <span class="n">fault_type</span> <span class="o">==</span> <span class="n">FaultType</span><span class="o">.</span><span class="n">LLL</span><span class="p">:</span>
 
-        <span class="n">Yfault</span><span class="p">[</span><span class="n">a</span><span class="p">,</span> <span class="n">a</span><span class="p">]</span> <span class="o">=</span> <span class="mi">2</span> <span class="o">/</span> <span class="n">fault_impedance</span>
-        <span class="n">Yfault</span><span class="p">[</span><span class="n">a</span><span class="p">,</span> <span class="n">b</span><span class="p">]</span> <span class="o">=</span> <span class="o">-</span><span class="mi">1</span> <span class="o">/</span> <span class="n">fault_impedance</span>
-        <span class="n">Yfault</span><span class="p">[</span><span class="n">a</span><span class="p">,</span> <span class="n">c</span><span class="p">]</span> <span class="o">=</span> <span class="o">-</span><span class="mi">1</span> <span class="o">/</span> <span class="n">fault_impedance</span>
+        <span class="c1"># The specified Zf is the impedance of each arm of a floating star.</span>
+        <span class="c1"># Its equivalent delta has 3*Zf per branch, so every diagonal receives</span>
+        <span class="c1"># two branch admittances and each off-diagonal receives minus one.</span>
+        <span class="c1"># The floating star/delta carries no zero-sequence current to ground.</span>
+        <span class="n">Yfault</span><span class="p">[</span><span class="n">a</span><span class="p">,</span> <span class="n">a</span><span class="p">]</span> <span class="o">=</span> <span class="mi">2</span> <span class="o">/</span> <span class="p">(</span><span class="mi">3</span> <span class="o">*</span> <span class="n">fault_impedance</span><span class="p">)</span>
+        <span class="n">Yfault</span><span class="p">[</span><span class="n">a</span><span class="p">,</span> <span class="n">b</span><span class="p">]</span> <span class="o">=</span> <span class="o">-</span><span class="mi">1</span> <span class="o">/</span> <span class="p">(</span><span class="mi">3</span> <span class="o">*</span> <span class="n">fault_impedance</span><span class="p">)</span>
+        <span class="n">Yfault</span><span class="p">[</span><span class="n">a</span><span class="p">,</span> <span class="n">c</span><span class="p">]</span> <span class="o">=</span> <span class="o">-</span><span class="mi">1</span> <span class="o">/</span> <span class="p">(</span><span class="mi">3</span> <span class="o">*</span> <span class="n">fault_impedance</span><span class="p">)</span>
 
-        <span class="n">Yfault</span><span class="p">[</span><span class="n">b</span><span class="p">,</span> <span class="n">b</span><span class="p">]</span> <span class="o">=</span> <span class="mi">2</span> <span class="o">/</span> <span class="n">fault_impedance</span>
-        <span class="n">Yfault</span><span class="p">[</span><span class="n">b</span><span class="p">,</span> <span class="n">a</span><span class="p">]</span> <span class="o">=</span> <span class="o">-</span><span class="mi">1</span> <span class="o">/</span> <span class="n">fault_impedance</span>
-        <span class="n">Yfault</span><span class="p">[</span><span class="n">b</span><span class="p">,</span> <span class="n">c</span><span class="p">]</span> <span class="o">=</span> <span class="o">-</span><span class="mi">1</span> <span class="o">/</span> <span class="n">fault_impedance</span>
+        <span class="n">Yfault</span><span class="p">[</span><span class="n">b</span><span class="p">,</span> <span class="n">b</span><span class="p">]</span> <span class="o">=</span> <span class="mi">2</span> <span class="o">/</span> <span class="p">(</span><span class="mi">3</span> <span class="o">*</span> <span class="n">fault_impedance</span><span class="p">)</span>
+        <span class="n">Yfault</span><span class="p">[</span><span class="n">b</span><span class="p">,</span> <span class="n">a</span><span class="p">]</span> <span class="o">=</span> <span class="o">-</span><span class="mi">1</span> <span class="o">/</span> <span class="p">(</span><span class="mi">3</span> <span class="o">*</span> <span class="n">fault_impedance</span><span class="p">)</span>
+        <span class="n">Yfault</span><span class="p">[</span><span class="n">b</span><span class="p">,</span> <span class="n">c</span><span class="p">]</span> <span class="o">=</span> <span class="o">-</span><span class="mi">1</span> <span class="o">/</span> <span class="p">(</span><span class="mi">3</span> <span class="o">*</span> <span class="n">fault_impedance</span><span class="p">)</span>
 
-        <span class="n">Yfault</span><span class="p">[</span><span class="n">c</span><span class="p">,</span> <span class="n">c</span><span class="p">]</span> <span class="o">=</span> <span class="mi">2</span> <span class="o">/</span> <span class="n">fault_impedance</span>
-        <span class="n">Yfault</span><span class="p">[</span><span class="n">c</span><span class="p">,</span> <span class="n">a</span><span class="p">]</span> <span class="o">=</span> <span class="o">-</span><span class="mi">1</span> <span class="o">/</span> <span class="n">fault_impedance</span>
-        <span class="n">Yfault</span><span class="p">[</span><span class="n">c</span><span class="p">,</span> <span class="n">b</span><span class="p">]</span> <span class="o">=</span> <span class="o">-</span><span class="mi">1</span> <span class="o">/</span> <span class="n">fault_impedance</span>
+        <span class="n">Yfault</span><span class="p">[</span><span class="n">c</span><span class="p">,</span> <span class="n">c</span><span class="p">]</span> <span class="o">=</span> <span class="mi">2</span> <span class="o">/</span> <span class="p">(</span><span class="mi">3</span> <span class="o">*</span> <span class="n">fault_impedance</span><span class="p">)</span>
+        <span class="n">Yfault</span><span class="p">[</span><span class="n">c</span><span class="p">,</span> <span class="n">a</span><span class="p">]</span> <span class="o">=</span> <span class="o">-</span><span class="mi">1</span> <span class="o">/</span> <span class="p">(</span><span class="mi">3</span> <span class="o">*</span> <span class="n">fault_impedance</span><span class="p">)</span>
+        <span class="n">Yfault</span><span class="p">[</span><span class="n">c</span><span class="p">,</span> <span class="n">b</span><span class="p">]</span> <span class="o">=</span> <span class="o">-</span><span class="mi">1</span> <span class="o">/</span> <span class="p">(</span><span class="mi">3</span> <span class="o">*</span> <span class="n">fault_impedance</span><span class="p">)</span>
 
     <span class="c1"># Three-Phase-to-Ground (LLLG)</span>
     <span class="k">elif</span> <span class="n">fault_type</span> <span class="o">==</span> <span class="n">FaultType</span><span class="o">.</span><span class="n">LLLG</span><span class="p">:</span>

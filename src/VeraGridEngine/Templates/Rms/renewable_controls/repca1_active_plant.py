@@ -128,7 +128,8 @@ def build_repca1_active_plant_template(
         'PlantPowerCommandPu', sym.hard_sat(kpg * error + pi_memory, pmin, pmax),
         measured_power,
     )
-    control.differential(pi_memory, kig * error, measured_power, pmin, pmax)
+    control.differential(pi_memory, kig * error, measured_power,
+                         pmin - kpg * error, pmax - kpg * error)
     pref: Var = control.lag('PlantPrefPu', pi_output, tg, selected.tg,
                              measured_power, pmin, pmax)
     return control.finish((pref,), 'REPCA1 active-power and frequency-control path')

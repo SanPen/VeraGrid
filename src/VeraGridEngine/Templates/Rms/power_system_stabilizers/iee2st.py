@@ -128,11 +128,11 @@ def build_iee2st_template(vf: VarFactory, name: str | None = None,
         phase = builder.lead_lag('Phase'+str(index+1)+'Pu', phase, lead, lag, lead_value, lag_value, initial)
     enabled: Expr = Const(1.0)
     if settings.voltage_lower != 0:
-        enabled = enabled*sym.heaviside(voltage-voltage_reference-voltage_lower)
+        enabled = enabled * (Const(1.0) - sym.heaviside(voltage_reference + voltage_lower - voltage))
     else:
         pass
     if settings.voltage_upper != 0:
-        enabled = enabled*sym.heaviside(voltage_reference+voltage_upper-voltage)
+        enabled = enabled * (Const(1.0) - sym.heaviside(voltage - (voltage_reference + voltage_upper)))
     else:
         pass
     output: Var = builder.algebraic('VsPu', enabled*sym.hard_sat(phase, lower, upper),

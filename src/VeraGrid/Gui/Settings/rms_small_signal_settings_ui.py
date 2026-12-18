@@ -24,6 +24,7 @@ class Ui_RmsSmallSignalSettingsWidget(object):
     def setupUi(self, RmsSmallSignalSettingsWidget):
         if not RmsSmallSignalSettingsWidget.objectName():
             RmsSmallSignalSettingsWidget.setObjectName(u"RmsSmallSignalSettingsWidget")
+        RmsSmallSignalSettingsWidget.setStyleSheet(u"QComboBox, QAbstractSpinBox { min-height: 1.5em; max-height: 1.5em; padding-top: 3px; padding-bottom: 3px; }")
         self.outerGrid_RmsSmallSignalSettingsWidget = QGridLayout(RmsSmallSignalSettingsWidget)
         self.outerGrid_RmsSmallSignalSettingsWidget.setObjectName(u"outerGrid_RmsSmallSignalSettingsWidget")
         self.outerGrid_RmsSmallSignalSettingsWidget.setContentsMargins(9, 9, 9, 9)
@@ -87,11 +88,13 @@ class Ui_RmsSmallSignalSettingsWidget(object):
         self.bodyGrid_RmsSmallSignalSettingsWidget.setContentsMargins(0, 0, 0, 0)
         self.rms_ss_assessment_time_spinBox = QDoubleSpinBox(self.bodyFrame_RmsSmallSignalSettingsWidget)
         self.rms_ss_assessment_time_spinBox.setObjectName(u"rms_ss_assessment_time_spinBox")
+        self.rms_ss_assessment_time_spinBox.setMinimumSize(QSize(250, 0))
+        self.rms_ss_assessment_time_spinBox.setMaximumSize(QSize(250, 16777215))
         self.rms_ss_assessment_time_spinBox.setDecimals(4)
         self.rms_ss_assessment_time_spinBox.setMinimum(0.000000000000000)
         self.rms_ss_assessment_time_spinBox.setMaximum(1000.000000000000000)
         self.rms_ss_assessment_time_spinBox.setSingleStep(0.010000000000000)
-        self.rms_ss_assessment_time_spinBox.setValue(0.000000000000000)
+        self.rms_ss_assessment_time_spinBox.setValue(5.000000000000000)
 
         self.bodyGrid_RmsSmallSignalSettingsWidget.addWidget(self.rms_ss_assessment_time_spinBox, 0, 1, 1, 1)
 
@@ -107,6 +110,8 @@ class Ui_RmsSmallSignalSettingsWidget(object):
 
         self.rms_small_signal_modes_number_spinBox = QSpinBox(self.bodyFrame_RmsSmallSignalSettingsWidget)
         self.rms_small_signal_modes_number_spinBox.setObjectName(u"rms_small_signal_modes_number_spinBox")
+        self.rms_small_signal_modes_number_spinBox.setMinimumSize(QSize(250, 0))
+        self.rms_small_signal_modes_number_spinBox.setMaximumSize(QSize(250, 16777215))
 
         self.bodyGrid_RmsSmallSignalSettingsWidget.addWidget(self.rms_small_signal_modes_number_spinBox, 1, 1, 1, 1)
 
@@ -131,7 +136,7 @@ class Ui_RmsSmallSignalSettingsWidget(object):
         self.headerIcon_RmsSmallSignalSettingsWidget.setText("")
         self.headerTitle_RmsSmallSignalSettingsWidget.setText(QCoreApplication.translate("RmsSmallSignalSettingsWidget", u"RMS Small-Signal", None))
 #if QT_CONFIG(tooltip)
-        self.rms_ss_assessment_time_spinBox.setToolTip(QCoreApplication.translate("RmsSmallSignalSettingsWidget", u"<html><head/><body><p>Initial time for the simulation. </p><p>In practice this is used to slow down troublesome solutions.</p></body></html>", None))
+        self.rms_ss_assessment_time_spinBox.setToolTip(QCoreApplication.translate("RmsSmallSignalSettingsWidget", u"<html><head/><body><p>Time simulated before the analysis so the system settles into steady state.</p></body></html>", None))
 #endif // QT_CONFIG(tooltip)
         self.rms_ss_assessment_time_spinBox.setSuffix(QCoreApplication.translate("RmsSmallSignalSettingsWidget", u"s", None))
         self.label_54.setText(QCoreApplication.translate("RmsSmallSignalSettingsWidget", u"Modes", None))

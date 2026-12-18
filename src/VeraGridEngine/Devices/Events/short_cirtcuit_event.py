@@ -65,7 +65,8 @@ class ShortCircuitEvent(PointerDeviceParent):
             prop_name='r_fault',
             units='p.u.',
             tpe=float,
-            definition='Resistance of the fault.This is used for short circuit studies.',
+            definition='Fault resistance in p.u.: per phase to ground for LG, LLG and LLLG; '
+                       'between phases for LL; per floating-star arm for LLL.',
             profile_name='',
             cat=[PrpCat.REL],
         ),
@@ -73,7 +74,8 @@ class ShortCircuitEvent(PointerDeviceParent):
             prop_name='x_fault',
             units='p.u.',
             tpe=float,
-            definition='Reactance of the fault.This is used for short circuit studies.',
+            definition='Fault reactance in p.u.: per phase to ground for LG, LLG and LLLG; '
+                       'between phases for LL; per floating-star arm for LLL.',
             profile_name='',
             cat=[PrpCat.REL],
         ),

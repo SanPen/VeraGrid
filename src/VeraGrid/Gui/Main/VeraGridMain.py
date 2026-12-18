@@ -8553,7 +8553,25 @@ class VeraGridMainGUI(QMainWindow):
 
                     _, pf_results = self.session.power_flow_3ph
 
-                    if pf_results is not None:
+                    # The Floquet period is sampled as an integer number of EMT steps, so the
+                    # target period must be a whole multiple of the EMT time step
+                    period_options: sim.SmallSignalStabilityEmtOptions = self.get_selected_emt_small_signal_stability_options()
+                    period_time_step: float = self.get_selected_emt_simulation_options().time_step
+                    period_steps: float = 0.0
+                    if period_time_step > 0.0:
+                        period_steps = period_options.target_period / period_time_step
+                    else:
+                        pass
+                    period_is_multiple: bool = (period_steps >= 1.0
+                                                and abs(period_steps - round(period_steps)) <= 1e-6 * period_steps)
+
+                    if pf_results is not None and not period_is_multiple:
+                        warning_msg(self.tr('The Floquet target period ({0} s) must be a whole multiple '
+                                            'of the EMT time step ({1} s).').format(period_options.target_period,
+                                                                                    period_time_step),
+                                    self.tr('Small-signal stability EMT'))
+
+                    elif pf_results is not None:
 
                         self.add_simulation(SimulationTypes.EmtSmallSignal_run)
 

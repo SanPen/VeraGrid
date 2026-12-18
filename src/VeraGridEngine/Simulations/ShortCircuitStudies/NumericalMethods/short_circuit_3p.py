@@ -277,6 +277,9 @@ def short_circuit_abc(nc: NumericalCircuit,
     # Double Line-to-Ground (DLG)
     elif fault_type == FaultType.LLG:
 
+        # Independent diagonal admittances connect each selected conductor
+        # directly to ground through Zf. There is no direct B-C connection:
+        # a single shared impedance to ground would be a different fault.
         if phases == PhasesShortCircuit.ab:
             Yfault[a, a] = 1 / fault_impedance
             Yfault[b, b] = 1 / fault_impedance
@@ -292,17 +295,21 @@ def short_circuit_abc(nc: NumericalCircuit,
     # Three-Phase Fault (LLL)
     elif fault_type == FaultType.LLL:
 
-        Yfault[a, a] = 2 / fault_impedance
-        Yfault[a, b] = -1 / fault_impedance
-        Yfault[a, c] = -1 / fault_impedance
+        # The specified Zf is the impedance of each arm of a floating star.
+        # Its equivalent delta has 3*Zf per branch, so every diagonal receives
+        # two branch admittances and each off-diagonal receives minus one.
+        # The floating star/delta carries no zero-sequence current to ground.
+        Yfault[a, a] = 2 / (3 * fault_impedance)
+        Yfault[a, b] = -1 / (3 * fault_impedance)
+        Yfault[a, c] = -1 / (3 * fault_impedance)
 
-        Yfault[b, b] = 2 / fault_impedance
-        Yfault[b, a] = -1 / fault_impedance
-        Yfault[b, c] = -1 / fault_impedance
+        Yfault[b, b] = 2 / (3 * fault_impedance)
+        Yfault[b, a] = -1 / (3 * fault_impedance)
+        Yfault[b, c] = -1 / (3 * fault_impedance)
 
-        Yfault[c, c] = 2 / fault_impedance
-        Yfault[c, a] = -1 / fault_impedance
-        Yfault[c, b] = -1 / fault_impedance
+        Yfault[c, c] = 2 / (3 * fault_impedance)
+        Yfault[c, a] = -1 / (3 * fault_impedance)
+        Yfault[c, b] = -1 / (3 * fault_impedance)
 
     # Three-Phase-to-Ground (LLLG)
     elif fault_type == FaultType.LLLG:

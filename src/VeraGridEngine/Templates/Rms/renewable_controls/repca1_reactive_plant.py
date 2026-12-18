@@ -190,7 +190,13 @@ def build_repca1_reactive_plant_template(
     )
     # Freeze state s2 below Vfrz while retaining its initialized Q command.
     hold: Expr = Const(1.) - sym.heaviside(vfrz - monitored_voltage)
-    control.differential(pi_memory, hold * ki * error, measured_q, qmin, qmax)
+    lower: Expr = qmin - kp * error
+    upper: Expr = qmax - kp * error
+    # A voltage freeze also prevents projection onto a newly moved output limit.
+    lower = hold * lower + (Const(1.) - hold) * sym.min(lower, pi_memory)
+    upper = hold * upper + (Const(1.) - hold) * sym.max(upper, pi_memory)
+    control.differential(pi_memory, hold * ki * error, measured_q,
+                         lower, upper)
     qext: Var = control.lead_lag('PlantQextPu', q_command, tft, tfv,
                                   selected.tft, selected.tfv, measured_q)
     return control.finish((qext,), 'REPCA1 Q or local compensated-voltage plant control')

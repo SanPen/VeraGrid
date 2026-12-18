@@ -11,10 +11,58 @@ from scipy import sparse
 from VeraGridEngine.Simulations.Rms.numerical.adaptive_bdf12 import AdaptiveBdf12Integration
 from VeraGridEngine.Simulations.Rms.numerical.adaptive_bdf15 import AdaptiveBdf15Integration
 from VeraGridEngine.Simulations.Rms.numerical.state_limit_residual import StateLimitResidual, StateLimitRow
+from VeraGridEngine.Simulations.Rms.numerical.back_euler_fx import BackEulerImplicitIntegration
+from VeraGridEngine.Devices.Events.rms_event import RmsEvent
+from VeraGridEngine.Devices.Events.rms_events_group import RmsEventsGroup
+from VeraGridEngine.Devices.Dynamic.var_factory import VarFactory
+from VeraGridEngine.Simulations.Rms.problems.rms_problem_dae import RmsProblemDae
+from VeraGridEngine.Simulations.Rms.rms_options import RmsOptions
+from VeraGridEngine.Templates.Rms.common.control_realization import ControlRealization
 from VeraGridEngine.Utils.Sparse.csc_numba import Csc, csc_from_coo
 from VeraGridEngine.Utils.Symbolic.block import Block
 from VeraGridEngine.Utils.Symbolic.symbolic import Const, Var
 from tests.RMS.test_adaptive_bdf15 import DecayDae
+from tests.RMS.test_rms_problem_block_hierarchy_diffvars import _build_minimal_pf_grid_with_generator
+import VeraGridEngine.api as gce
+
+
+def test_nonvectorized_solver_projects_moving_state_bound() -> None:
+    """An event moving a limiter projects the state and permits subsequent recovery.
+
+    :return: None.
+    """
+    vf: VarFactory = VarFactory()
+    vm: Var = vf.add_var('Vm')
+    va: Var = vf.add_var('Va')
+    p: Var = vf.add_var('P')
+    q: Var = vf.add_var('Q')
+    reference: Var = vf.add_var('reference')
+    control: ControlRealization = ControlRealization(vf, 'moving')
+    state: Var = vf.add_var('limited')
+    control.differential(state, -state, Const(0.), reference - Const(.2), reference + Const(.2))
+    model: Block = Block(children=[control.block], in_vars=[vm, va], out_vars=[p, q],
+                         algebraic_vars=[p, q], algebraic_eqs=[p, q],
+                         event_dict={reference: Const(0.)})
+    grid: gce.MultiCircuit
+    pf_results: object
+    grid, pf_results = _build_minimal_pf_grid_with_generator(model)
+    group: RmsEventsGroup = RmsEventsGroup(name='moving limit')
+    grid.add_rms_events_group(group)
+    grid.add_rms_event(RmsEvent(device=grid.generators[0], parameter=reference, time=.02, value=1., group=group))
+    grid.add_rms_event(RmsEvent(device=grid.generators[0], parameter=reference, time=.06, value=0., group=group))
+    problem: RmsProblemDae = RmsProblemDae(grid, RmsOptions(simulation_time=.1, time_step=.01, verbose=0), pf_results)
+    problem.set_events_group(group)
+    problem.reset_boundary_update_state(0.)
+    solver: BackEulerImplicitIntegration = BackEulerImplicitIntegration(
+        problem=problem, t0=0., t_end=.1, h=.01, max_iter=100, tolerance=1e-9)
+    times, values, initialized, converged = solver.simulate()
+    assert initialized and converged
+    samples: np.ndarray = np.asarray(values)
+    sample_times: np.ndarray = np.asarray(times)
+    state_index: int = problem.uid2idx_vars[state.uid]
+    assert samples[np.argmin(np.abs(sample_times - .03)), state_index] == pytest.approx(.8, abs=1e-7)
+    assert samples[np.argmin(np.abs(sample_times - .07)), state_index] == pytest.approx(.2, abs=1e-7)
+    assert samples[np.argmin(np.abs(sample_times - .08)), state_index] < .2
 
 
 class LimitProblem:

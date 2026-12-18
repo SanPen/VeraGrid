@@ -5,16 +5,16 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>VeraGridEngine.Simulations.ShortCircuitStudies.short_circuit_driver &mdash; VeraGrid 7.0.2 documentation</title>
+  <title>VeraGridEngine.Simulations.ShortCircuitStudies.short_circuit_driver &mdash; VeraGrid 7.0.3 documentation</title>
       <link rel="stylesheet" type="text/css" href="../../../../_static/pygments.css?v=b86133f3" />
       <link rel="stylesheet" type="text/css" href="../../../../_static/css/theme.css?v=9edc463e" />
       <link rel="stylesheet" type="text/css" href="../../../../_static/graphviz.css?v=4ae1632d" />
-      <link rel="stylesheet" type="text/css" href="../../../../_static/style.css?v=ba3a54df" />
+      <link rel="stylesheet" type="text/css" href="../../../../_static/style.css?v=bf3fee60" />
 
   
       <script src="../../../../_static/jquery.js?v=5d32c60e"></script>
       <script src="../../../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
-      <script src="../../../../_static/documentation_options.js?v=7c65b01c"></script>
+      <script src="../../../../_static/documentation_options.js?v=d81d3405"></script>
       <script src="../../../../_static/doctools.js?v=fd6eb6e6"></script>
       <script src="../../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../../../_static/js/theme.js"></script>
@@ -32,6 +32,7 @@
           
           <a href="../../../../index.html" class="icon icon-home">
             VeraGrid
+              <img src="../../../../_static/veragrid-logo.svg" class="logo" alt="Logo"/>
           </a>
 <div role="search">
   <form id="rtd-search-form" class="wy-form" action="../../../../search.html" method="get">
@@ -51,6 +52,8 @@
 <li class="toctree-l1"><a class="reference internal" href="../../../../md_source/device_relationships.html">🌟 Device Relationship Graph</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../../md_source/model_debugging.html">🪲 Model debugging</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../../md_source/file_operations.html">💾 File loading and saving</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/import.html">📥 Importing data</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/export.html">📤 Exporting data</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../../md_source/topology.html">🌵 Topology</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../../md_source/clustering.html">🎳 Clustering</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../../md_source/grid_reduction.html">👾 Grid Reduction</a></li>
@@ -280,14 +283,16 @@
                                        <span class="n">Zf</span><span class="p">:</span> <span class="nb">complex</span><span class="p">,</span>
                                        <span class="n">island_bus_index</span><span class="p">:</span> <span class="nb">int</span><span class="p">,</span>
                                        <span class="n">fault_type</span><span class="p">:</span> <span class="n">FaultType</span><span class="p">,</span>
-                                       <span class="n">logger</span><span class="p">:</span> <span class="n">Logger</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">ShortCircuitResults</span><span class="p">:</span>
+                                       <span class="n">logger</span><span class="p">:</span> <span class="n">Logger</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+                                       <span class="n">phases</span><span class="p">:</span> <span class="n">PhasesShortCircuit</span> <span class="o">=</span> <span class="n">PhasesShortCircuit</span><span class="o">.</span><span class="n">abc</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">ShortCircuitResults</span><span class="p">:</span>
 <span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
 <span class="sd">        Run a short circuit simulation for a single island</span>
-<span class="sd">        :param calculation_inputs:</span>
+<span class="sd">        :param nc: NumericalCircuit</span>
 <span class="sd">        :param Vpf: Power flow voltage vector applicable to the island</span>
 <span class="sd">        :param Zf: Short circuit impedance vector applicable to the island</span>
 <span class="sd">        :param island_bus_index: bus index where the fault happens</span>
 <span class="sd">        :param fault_type: FaultType</span>
+<span class="sd">        :param phases: Selected faulted phases.</span>
 <span class="sd">        :param logger: Logger</span>
 <span class="sd">        @return: short circuit results</span>
 <span class="sd">        &quot;&quot;&quot;</span>
@@ -309,7 +314,8 @@
                                                 <span class="n">Zf</span><span class="o">=</span><span class="n">Zf</span><span class="p">,</span>
                                                 <span class="n">bus_index</span><span class="o">=</span><span class="n">island_bus_index</span><span class="p">,</span>
                                                 <span class="n">fault_type</span><span class="o">=</span><span class="n">fault_type</span><span class="p">,</span>
-                                                <span class="n">logger</span><span class="o">=</span><span class="n">logger</span><span class="p">)</span>
+                                                <span class="n">logger</span><span class="o">=</span><span class="n">logger</span><span class="p">,</span>
+                                                <span class="n">phases</span><span class="o">=</span><span class="n">phases</span><span class="p">)</span>
 
             <span class="k">else</span><span class="p">:</span>
                 <span class="k">raise</span> <span class="ne">Exception</span><span class="p">(</span><span class="s1">&#39;Unknown fault type!&#39;</span><span class="p">)</span>
@@ -738,7 +744,8 @@
                                             <span class="n">Zf</span><span class="o">=</span><span class="n">Zf</span><span class="p">[</span><span class="n">island</span><span class="o">.</span><span class="n">bus_data</span><span class="o">.</span><span class="n">original_idx</span><span class="p">],</span>
                                             <span class="n">island_bus_index</span><span class="o">=</span><span class="n">island_bus_index</span><span class="p">,</span>
                                             <span class="n">fault_type</span><span class="o">=</span><span class="n">sc_definition</span><span class="o">.</span><span class="n">fault_type</span><span class="p">,</span>
-                                            <span class="n">logger</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">logger</span>
+                                            <span class="n">logger</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">logger</span><span class="p">,</span>
+                                            <span class="n">phases</span><span class="o">=</span><span class="n">sc_definition</span><span class="o">.</span><span class="n">phases</span>
                                         <span class="p">)</span>
 
                                         <span class="c1"># merge results</span>
@@ -761,7 +768,14 @@
 
                                 <span class="k">elif</span> <span class="n">sc_definition</span><span class="o">.</span><span class="n">method</span> <span class="o">==</span> <span class="n">MethodShortCircuit</span><span class="o">.</span><span class="n">sequences_vsc</span><span class="p">:</span>
 
-                                    <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">pf_results</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+                                    <span class="c1"># This converter-limited solver has only a positive-sequence</span>
+                                    <span class="c1"># fault shunt. Reject unbalanced faults instead of silently</span>
+                                    <span class="c1"># returning a balanced three-phase result for them.</span>
+                                    <span class="k">if</span> <span class="n">sc_definition</span><span class="o">.</span><span class="n">fault_type</span> <span class="ow">not</span> <span class="ow">in</span> <span class="p">(</span><span class="n">FaultType</span><span class="o">.</span><span class="n">LLL</span><span class="p">,</span> <span class="n">FaultType</span><span class="o">.</span><span class="n">LLLG</span><span class="p">):</span>
+                                        <span class="bp">self</span><span class="o">.</span><span class="n">logger</span><span class="o">.</span><span class="n">add_error</span><span class="p">(</span>
+                                            <span class="s2">&quot;Converter-limited short circuit supports only balanced three-phase faults&quot;</span><span class="p">,</span>
+                                            <span class="n">value</span><span class="o">=</span><span class="n">sc_definition</span><span class="o">.</span><span class="n">fault_type</span><span class="o">.</span><span class="n">name</span><span class="p">)</span>
+                                    <span class="k">elif</span> <span class="bp">self</span><span class="o">.</span><span class="n">pf_results</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
                                         <span class="n">res</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">single_short_circuit_vsc</span><span class="p">(</span>
                                             <span class="n">nc</span><span class="o">=</span><span class="n">island</span><span class="p">,</span>
                                             <span class="n">V_pf</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">pf_results</span><span class="o">.</span><span class="n">voltage</span><span class="p">[</span><span class="n">island</span><span class="o">.</span><span class="n">bus_data</span><span class="o">.</span><span class="n">original_idx</span><span class="p">],</span>

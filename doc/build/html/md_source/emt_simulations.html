@@ -207,37 +207,278 @@
 <li><p>Configure the EMT settings and run the simulation.</p></li>
 <li><p>Check initialization, convergence, and phase-domain trajectories for every scenario.</p></li>
 </ol>
+<section id="emt-settings">
+<h3>EMT settings<a class="headerlink" href="#emt-settings" title="Link to this heading"></a></h3>
+<p>The <strong>EMT Dynamics</strong> page shows the main settings on the left. The <strong>Advanced settings</strong> button opens a second column with the solver controls. Every GUI value maps to one <code class="docutils literal notranslate"><span class="pre">EmtOptions</span></code> field, and the GUI defaults are the <code class="docutils literal notranslate"><span class="pre">EmtOptions</span></code> defaults, so a GUI run and a script run with default options solve the same problem.</p>
+<section id="main-settings">
+<h4>Main settings<a class="headerlink" href="#main-settings" title="Link to this heading"></a></h4>
 <table class="docutils align-default">
 <thead>
-<tr class="row-odd"><th class="head"><p>GUI control</p></th>
-<th class="head"><p>Available values or meaning</p></th>
+<tr class="row-odd"><th class="head"><p>GUI setting</p></th>
+<th class="head"><p><code class="docutils literal notranslate"><span class="pre">EmtOptions</span></code> field</p></th>
+<th class="head"><p>Default</p></th>
+<th class="head"><p>Meaning</p></th>
 </tr>
 </thead>
 <tbody>
-<tr class="row-even"><td><p>Time step</p></td>
-<td><p>Interval between integration samples</p></td>
+<tr class="row-even"><td><p>Integration</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">integration_method</span></code></p></td>
+<td><p>trapezoid (<code class="docutils literal notranslate"><span class="pre">DaeTrapezoidal</span></code>)</p></td>
+<td><p>Time-integration method. See the method guide below.</p></td>
 </tr>
-<tr class="row-odd"><td><p>Simulation time</p></td>
-<td><p>End time of the study</p></td>
+<tr class="row-odd"><td><p>Initialization</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">initialization_method</span></code></p></td>
+<td><p>auto (<code class="docutils literal notranslate"><span class="pre">Auto</span></code>)</p></td>
+<td><p>How the periodic steady state is built from the power flow before <img class="math" src="../_images/math/5acac9b3df0b015ff738cfad84e0647c1ef8e31d.svg" alt="t = 0"/>. See the initialization guide below.</p></td>
 </tr>
-<tr class="row-even"><td><p>Tolerance</p></td>
-<td><p>Numerical convergence tolerance, entered as an exponent in the GUI</p></td>
+<tr class="row-even"><td><p>Problem</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">problem_type</span></code></p></td>
+<td><p>standard (<code class="docutils literal notranslate"><span class="pre">CurrentBalance</span></code>)</p></td>
+<td><p>Phase-domain current-balance formulation. It is the only EMT formulation offered.</p></td>
 </tr>
-<tr class="row-odd"><td><p>Integration method</p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">DAE_Trapezoidal</span></code>, <code class="docutils literal notranslate"><span class="pre">DAE_BackEuler</span></code>, or <code class="docutils literal notranslate"><span class="pre">DAE_bdf2</span></code></p></td>
+<tr class="row-odd"><td><p>Tolerance</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">tolerance</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">1e-6</span></code></p></td>
+<td><p>Newton residual tolerance of each time step. Entered as an exponent: <code class="docutils literal notranslate"><span class="pre">6</span></code> means <code class="docutils literal notranslate"><span class="pre">1e-6</span></code>.</p></td>
 </tr>
-<tr class="row-even"><td><p>Initialization method</p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">Explicit</span></code>, <code class="docutils literal notranslate"><span class="pre">ConsistentNewton</span></code>, <code class="docutils literal notranslate"><span class="pre">PseudoTransient</span></code>, or <code class="docutils literal notranslate"><span class="pre">Auto</span></code></p></td>
+<tr class="row-even"><td><p>Simulation time</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">simulation_time</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">0.02</span> <span class="pre">s</span></code></p></td>
+<td><p>Total simulated time.</p></td>
 </tr>
-<tr class="row-odd"><td><p>Solver type</p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">symbolic</span></code>, <code class="docutils literal notranslate"><span class="pre">structuralAD</span></code>, <code class="docutils literal notranslate"><span class="pre">structuralCompiled</span></code>, or <code class="docutils literal notranslate"><span class="pre">automatic</span></code></p></td>
-</tr>
-<tr class="row-even"><td><p>Problem type</p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">CurrentBalance</span></code></p></td>
+<tr class="row-odd"><td><p>Time step</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">time_step</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">5e-6</span> <span class="pre">s</span></code></p></td>
+<td><p>Fixed integration step. Use an integer number of steps per fundamental period, for example 4000 steps for 50 Hz.</p></td>
 </tr>
 </tbody>
 </table>
-<p><code class="docutils literal notranslate"><span class="pre">CurrentBalance</span></code> is the single EMT formulation currently presented to the user; the Python API exposes the same choices via <code class="docutils literal notranslate"><span class="pre">EmtOptions</span></code>.</p>
+<p><strong>Integration method guide</strong></p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Method</p></th>
+<th class="head"><p>Use it when</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>trapezoid</p></td>
+<td><p>Default. Second order and non-damping (A-stable): the reference choice for EMT, as it keeps the amplitude of oscillations. It can show non-physical ringing after switching; procedural logic steps restart with one implicit Euler step.</p></td>
+</tr>
+<tr class="row-odd"><td><p>implicit euler</p></td>
+<td><p>First order and strongly damping (L-stable). Use it to suppress numerical ringing or to check whether an oscillation is numerical, knowing that it also damps real high-frequency content.</p></td>
+</tr>
+<tr class="row-even"><td><p>bdf2</p></td>
+<td><p>Second order and damping (L-stable). A compromise between trapezoid accuracy and implicit Euler robustness. The first step is an implicit Euler step.</p></td>
+</tr>
+</tbody>
+</table>
+<p><strong>Initialization method guide</strong></p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Method</p></th>
+<th class="head"><p>What it does</p></th>
+<th class="head"><p>Use it when</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>explicit</p></td>
+<td><p>Each device solves its own initialization equations. The periodic steady state is not verified.</p></td>
+<td><p>Every model has complete initialization equations. Fastest.</p></td>
+</tr>
+<tr class="row-odd"><td><p>consistent newton</p></td>
+<td><p>Explicit initialization, then a damped Newton solve of the reduced system. If it fails, the explicit start is kept and the failure is reported in the log.</p></td>
+<td><p>The explicit start is close but not exactly consistent.</p></td>
+</tr>
+<tr class="row-even"><td><p>pseudo-transient</p></td>
+<td><p>Each device is relaxed to its periodic steady state with a pseudo-transient continuation, with terminal voltages fixed at the power-flow values, and the assembled system is checked at four phases of the cycle. Explicit initialization is skipped, and the run stops if the check fails.</p></td>
+<td><p>Models without complete initialization equations. Requires a balanced power flow.</p></td>
+</tr>
+<tr class="row-odd"><td><p>auto</p></td>
+<td><p>Default. Explicit initialization; devices without a complete explicit seed get the device pseudo-transient and the four-phase check; otherwise, the reduced Newton and then the reduced pseudo-transient run. If both fail, the explicit start is kept and reported.</p></td>
+<td><p>Mixed or unknown models. The safest choice.</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="advanced-settings">
+<h4>Advanced settings<a class="headerlink" href="#advanced-settings" title="Link to this heading"></a></h4>
+<p>All advanced defaults are suitable for normal studies. Change them only to diagnose or to tune a difficult case.</p>
+<p><strong>Solver</strong></p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>GUI setting</p></th>
+<th class="head"><p><code class="docutils literal notranslate"><span class="pre">EmtOptions</span></code> field</p></th>
+<th class="head"><p>Default</p></th>
+<th class="head"><p>Meaning</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Jacobian backend</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">solver_type</span></code></p></td>
+<td><p>structural AD (<code class="docutils literal notranslate"><span class="pre">StructuralAD</span></code>)</p></td>
+<td><p>How the Jacobian is built. <code class="docutils literal notranslate"><span class="pre">symbolic</span></code>: symbolic differentiation, little setup. <code class="docutils literal notranslate"><span class="pre">structural</span> <span class="pre">AD</span></code>: sparse structural automatic differentiation with vectorized kernels; the general-purpose default. <code class="docutils literal notranslate"><span class="pre">structural</span> <span class="pre">compiled</span></code>: compiled kernels with reusable buffers; more setup, fastest per step, best for long runs and grids with many repeated models. <code class="docutils literal notranslate"><span class="pre">automatic</span> <span class="pre">AD</span></code>: sparse forward-mode automatic differentiation with graph colouring.</p></td>
+</tr>
+<tr class="row-odd"><td><p>Sparse solver</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">sparse_solver</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">CLU_Numba</span></code></p></td>
+<td><p>Sparse LU factorization for systems with more than 100 unknowns; smaller systems use dense LU. <code class="docutils literal notranslate"><span class="pre">CLU_Numba</span></code> and <code class="docutils literal notranslate"><span class="pre">SuperLU</span></code> are always available; <code class="docutils literal notranslate"><span class="pre">KLU</span></code>, <code class="docutils literal notranslate"><span class="pre">CLU</span></code> and <code class="docutils literal notranslate"><span class="pre">Pardiso</span></code> need their native libraries. An unavailable choice is reported and SuperLU is used.</p></td>
+</tr>
+<tr class="row-even"><td><p>Compiled warm-up</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">compiled_warmup_policy</span></code></p></td>
+<td><p>adaptive</p></td>
+<td><p>Enabled only with <strong>structural compiled</strong>. <code class="docutils literal notranslate"><span class="pre">adaptive</span></code> compiles the machine-code kernels before the run when it has at least 100 steps; <code class="docutils literal notranslate"><span class="pre">full</span></code> always compiles them; <code class="docutils literal notranslate"><span class="pre">off</span></code> never does and runs the Python kernels. Compiled kernels are cached, so the compile cost is paid once.</p></td>
+</tr>
+</tbody>
+</table>
+<p><strong>Initialization</strong></p>
+<p>The pseudo-transient settings are enabled with pseudo-transient and auto, and <strong>Newton backtracking</strong> with consistent newton and auto.</p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>GUI setting</p></th>
+<th class="head"><p><code class="docutils literal notranslate"><span class="pre">EmtOptions</span></code> field</p></th>
+<th class="head"><p>Default</p></th>
+<th class="head"><p>Meaning</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Newton tolerance</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">init_newton_tol</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">1e-8</span></code></p></td>
+<td><p>Residual tolerance of the initialization Newton and pseudo-transient solvers.</p></td>
+</tr>
+<tr class="row-odd"><td><p>Newton max. iterations</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">init_newton_max_iter</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">20</span></code></p></td>
+<td><p>Iterations of the initialization Newton. It is also the Newton iteration limit of every time step.</p></td>
+</tr>
+<tr class="row-even"><td><p>Newton backtracking</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">init_newton_backtracking</span></code></p></td>
+<td><p>On</p></td>
+<td><p>Halves the initialization Newton step until the residual decreases.</p></td>
+</tr>
+<tr class="row-odd"><td><p>PTC initial pseudo-time step</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">init_ptc_dtau0</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">1.0</span></code></p></td>
+<td><p>First pseudo-time step of the pseudo-transient continuation. Lower it if the continuation diverges at the start.</p></td>
+</tr>
+<tr class="row-even"><td><p>PTC min. pseudo-time step</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">init_ptc_dtau_min</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">1e-6</span></code></p></td>
+<td><p>Smallest pseudo-time step.</p></td>
+</tr>
+<tr class="row-odd"><td><p>PTC max. pseudo-time step</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">init_ptc_dtau_max</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">10.0</span></code></p></td>
+<td><p>Largest pseudo-time step.</p></td>
+</tr>
+<tr class="row-even"><td><p>PTC max. iterations</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">init_ptc_max_iter</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">60</span></code></p></td>
+<td><p>Pseudo-transient iterations. Raise it if the continuation is still converging when it stops.</p></td>
+</tr>
+<tr class="row-odd"><td><p>PTC backward Euler residual</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">init_ptc_backward_euler_residual</span></code></p></td>
+<td><p>Off</p></td>
+<td><p>Uses a backward Euler pseudo-time residual in the reduced pseudo-transient instead of the default direct form.</p></td>
+</tr>
+<tr class="row-even"><td><p>Allow state equilibrium</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">init_allow_state_equilibrium</span></code></p></td>
+<td><p>On</p></td>
+<td><p>States without an initialization equation use their equilibrium equation <img class="math" src="../_images/math/eb5e546c79039e8477f9b10b11f0977e0f9d6da9.svg" alt="f(x)=0"/>. Reduced Newton and pseudo-transient only.</p></td>
+</tr>
+<tr class="row-odd"><td><p>Fix power-flow bus voltages</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">init_fix_pf_bus_voltages</span></code></p></td>
+<td><p>Off</p></td>
+<td><p>Keeps the bus voltages at the power-flow values. Reduced Newton and pseudo-transient only.</p></td>
+</tr>
+<tr class="row-even"><td><p>Fix seeded states</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">init_fix_seeded_states</span></code></p></td>
+<td><p>On</p></td>
+<td><p>Keeps already seeded states fixed; when off, they become unknowns that start from the seed. Reduced Newton and pseudo-transient only.</p></td>
+</tr>
+</tbody>
+</table>
+<p><strong>Newton robustness</strong></p>
+<p>These settings act on the Newton solve of every time step. Enabling any of them switches to a slower diagnostic solve path, so keep them off unless a run fails to converge.</p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>GUI setting</p></th>
+<th class="head"><p><code class="docutils literal notranslate"><span class="pre">EmtOptions</span></code> field</p></th>
+<th class="head"><p>Default</p></th>
+<th class="head"><p>Meaning</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Backtracking</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">newton_enable_backtracking</span></code></p></td>
+<td><p>Off</p></td>
+<td><p>Tries step fractions 1, β, β², … and accepts the first that lowers the residual. If none does, the full step is applied.</p></td>
+</tr>
+<tr class="row-odd"><td><p>Backtracking factor</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">newton_backtracking_beta</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">0.5</span></code></p></td>
+<td><p>Reduction factor β of each backtracking trial.</p></td>
+</tr>
+<tr class="row-even"><td><p>Backtracking min. step</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">newton_backtracking_min_alpha</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">1e-4</span></code></p></td>
+<td><p>Smallest step fraction tried.</p></td>
+</tr>
+<tr class="row-odd"><td><p>Backtracking max. iterations</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">newton_backtracking_max_iter</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">6</span></code></p></td>
+<td><p>Reductions tried per Newton step.</p></td>
+</tr>
+<tr class="row-even"><td><p>Fallback solver</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">newton_enable_fallback</span></code></p></td>
+<td><p>Off</p></td>
+<td><p>When the LU solve fails or returns non-finite values, solves the Newton system by least squares instead.</p></td>
+</tr>
+</tbody>
+</table>
+<p><strong>FMI</strong></p>
+<p>Used only when the grid contains FMU models in Model Exchange mode, with the same meaning as the RMS FMI settings.</p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>GUI setting</p></th>
+<th class="head"><p><code class="docutils literal notranslate"><span class="pre">EmtOptions</span></code> field</p></th>
+<th class="head"><p>Default</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Event time tolerance</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">fmi_state_event_time_tolerance</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">1e-9</span> <span class="pre">s</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p>Max. event iterations</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">fmi_state_event_max_iterations</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">32</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p>Newton absolute tolerance</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">fmi_me_newton_absolute_tolerance</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">1e-8</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p>Newton relative tolerance</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">fmi_me_newton_relative_tolerance</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">1e-8</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p>Newton max. iterations</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">fmi_me_newton_max_iterations</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">20</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p>Max. continuous states</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">fmi_me_max_continuous_states</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">128</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p>Max. evaluations per step</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">fmi_me_max_runtime_evaluations_per_step</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">100000</span></code></p></td>
+</tr>
+</tbody>
+</table>
+<p>Diagnostic and expert fields such as <code class="docutils literal notranslate"><span class="pre">verbose</span></code>, <code class="docutils literal notranslate"><span class="pre">init_dense_threshold</span></code>, <code class="docutils literal notranslate"><span class="pre">init_periodic_samples</span></code>, the <code class="docutils literal notranslate"><span class="pre">newton_index1_*</span></code> and condition-number diagnostics, and the external sparse-solver plugin are available only through <code class="docutils literal notranslate"><span class="pre">EmtOptions</span></code>.</p>
+</section>
+</section>
 </section>
 <section id="events">
 <h2>Events<a class="headerlink" href="#events" title="Link to this heading"></a></h2>

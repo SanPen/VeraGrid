@@ -1025,6 +1025,10 @@ class AdaptiveBdf15Integration:
                 right_time = trial_time + 32*np.finfo(float).eps*max(1., abs(trial_time))
                 problem.update_variable_params(right_time, x_snapshot=candidate[:self.network_count], scheduled_t=right_time)
                 problem.update(right_time, candidate[:self.network_count], problem._variable_parameters_values)
+                if self._state_limit_residual is not None:
+                    self._state_limit_residual.project_outside_bounds(candidate, right_time)
+                else:
+                    pass
                 if is_rms_template:
                     problem.prepare_internal_trial_samples(trial_time, trial_time, candidate[:self.network_count])
                 else:

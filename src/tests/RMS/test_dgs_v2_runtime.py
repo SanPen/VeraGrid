@@ -134,7 +134,6 @@ def test_dgs_v2_first_rms_step_is_finite_and_converged() -> None:
         tolerance=1.0e-6,
         integration_method=DynamicIntegrationMethod.DaeBackEuler,
         initialization_method=RmsInitializationMethod.Explicit,
-        use_init_values=False,
         max_iter=100,
         verbose=0,
     )

@@ -20,7 +20,7 @@ from VeraGridEngine.Simulations.PowerFlow.NumericalMethods.newton_raphson_fx imp
 from VeraGridEngine.Simulations.PowerFlow.NumericalMethods.common_functions import (
     compute_asynchronous_generator_q, polar_to_rect
 )
-from VeraGridEngine.enumerations import FaultType, ConverterControlType, GeneratorType, WindingType
+from VeraGridEngine.enumerations import FaultType, ConverterControlType, GeneratorType, WindingType, PhasesShortCircuit
 from VeraGridEngine.Simulations.ShortCircuitStudies.short_circuit_results import ShortCircuitResults
 from VeraGridEngine.Topology.admittance_matrices import AdmittanceMatrices
 
@@ -411,7 +411,13 @@ def calc_short_circuit_seq_unbalanced(bus_idx: int,
         I1 = Vpr / denominator
         I2 = - I1
     elif fault_type == FaultType.LLG:  # between phases b and c
-        shunt_denominator = Zth2 + Zth0 + 3 * Zflt
+        # With one Zf from each faulted phase to ground, the three sequence
+        # networks each acquire Zf. Their common fault-point constraint is
+        # I0 + I1 + I2 = 0 because the healthy phase carries no fault current.
+        # Thus Z1 + Zf is in series with the parallel combination of
+        # Z2 + Zf and Z0 + Zf. This is different from a shared ground path,
+        # where only the zero-sequence branch acquires 3*Zf.
+        shunt_denominator = Zth2 + Zth0 + 2 * Zflt
         if not np.isfinite(shunt_denominator) or abs(shunt_denominator) == 0.0:
             if logger is not None:
                 logger.add_error(msg="Invalid short-circuit fault impedance",
@@ -424,7 +430,7 @@ def calc_short_circuit_seq_unbalanced(bus_idx: int,
         else:
             pass
 
-        denominator = Zth1 + Zth2 * (Zth0 + 3 * Zflt) / shunt_denominator
+        denominator = Zth1 + Zflt + (Zth2 + Zflt) * (Zth0 + Zflt) / shunt_denominator
         if not np.isfinite(denominator) or abs(denominator) == 0.0:
             if logger is not None:
                 logger.add_error(msg="Invalid short-circuit fault impedance",
@@ -438,8 +444,8 @@ def calc_short_circuit_seq_unbalanced(bus_idx: int,
             pass
 
         I1 = Vpr / denominator
-        I0 = -I1 * Zth2 / shunt_denominator
-        I2 = -I1 * (Zth0 + 3 * Zflt) / shunt_denominator
+        I0 = -I1 * (Zth2 + Zflt) / shunt_denominator
+        I2 = -I1 * (Zth0 + Zflt) / shunt_denominator
     else:
         raise Exception('Unknown unbalanced fault type')
 
@@ -773,7 +779,10 @@ def get_fault_equivalent_impedance(z0: complex, z2: complex, zf: complex,
     elif fault_type == FaultType.LL:
         return z2 + zf
     elif fault_type == FaultType.LLG:
-        return z2 * (z0 + 3.0 * zf) / (z2 + z0 + 3.0 * zf)
+        # The DGS/RMS equivalent must describe the same separate phase-to-ground
+        # branches as the steady-state solver: series Zf plus the parallel
+        # combination of the zero- and negative-sequence impedances with Zf.
+        return zf + (z2 + zf) * (z0 + zf) / (z2 + z0 + 2.0 * zf)
     else:
         # LLL and LLLG are balanced: only the fault impedance itself.
         return zf
@@ -784,7 +793,8 @@ def short_circuit_unbalanced(nc: NumericalCircuit,
                              Zf: CxVec,
                              bus_index: int,
                              fault_type: FaultType,
-                             logger: Logger | None = None) -> ShortCircuitResults:
+                             logger: Logger | None = None,
+                             phases: PhasesShortCircuit = PhasesShortCircuit.abc) -> ShortCircuitResults:
     """
     Run an unbalanced short circuit simulation for a single island
     :param nc:
@@ -792,6 +802,7 @@ def short_circuit_unbalanced(nc: NumericalCircuit,
     :param Zf: Short circuit impedance vector applicable to the island
     :param bus_index: Index of the failed bus
     :param fault_type: FaultType
+    :param phases: Faulted phases; abc retains the historical A or B-C convention.
     :param logger: Logger object
     :return: short circuit results
     """
@@ -838,6 +849,58 @@ def short_circuit_unbalanced(nc: NumericalCircuit,
                                                              fault_type=fault_type,
                                                              baseMVA=nc.Sbase,
                                                              logger=logger)
+
+    # Symmetrical components let us solve each fault *type* once: the equations
+    # above use phase A for LG and the B-C pair for LL and LLG. These are only
+    # reference conventions. The sequence networks themselves do not need a
+    # separate impedance matrix or a separate solve for every phase selection.
+    #
+    # The physical phase selection still matters when interpreting the answer:
+    # an A-ground fault and a B-ground fault have the same sequence-network
+    # structure, but their zero- and negative-sequence phasors have different
+    # angles relative to the unchanged, pre-fault positive-sequence reference.
+    # Without the rotation below, transforming V0/V1/V2 back to A/B/C would
+    # always show the canonical fault, regardless of the selected phases.
+    #
+    # Let a = exp(j*120 degrees), using the Fortescue convention
+    #   Va = V0 + V1 + V2
+    #   Vb = V0 + a^2*V1 + a*V2
+    #   Vc = V0 + a*V1 + a^2*V2.
+    # Cyclically relabelling the faulted phases and keeping the original V1
+    # reference fixed gives the following multipliers, applied everywhere in
+    # the network (not just at the faulted bus):
+    #
+    #   Canonical -> selected       V0 multiplier   V1 multiplier   V2 multiplier
+    #   LG A -> B, LL/LLG BC -> CA       a^2               1               a
+    #   LG A -> C, LL/LLG BC -> AB        a                1              a^2
+    #   LG A -> A, LL/LLG BC -> BC        1                1               1
+    #
+    # For example, rotating A -> B multiplies V0 by a^2 and V2 by a; then
+    # Vb = a^2*(V0 + V1 + V2), so the faulted-phase voltage is the canonical
+    # A voltage with the appropriate B-phase angle. The healthy-phase and
+    # branch quantities must rotate consistently as well. This relies on the
+    # balanced pre-fault and sequence-network assumptions of this method; it
+    # is not a substitute for a phase-domain solve of an unbalanced network.
+    #
+    # ICC is the reported canonical faulted-phase current, so it receives the
+    # same cyclic rotation. SCC was computed from Vpre * conjugate(ICC), with
+    # Vpre kept as the positive-sequence reference, so it receives the conjugate
+    # multiplier. Branch results below are instead recalculated from the
+    # rotated voltages. Legacy events specifying abc for an unbalanced fault
+    # retain the canonical A or B-C interpretation and need no rotation.
+    phase_rotation: complex = 1.0 + 0.0j
+    if ((fault_type == FaultType.LG and phases == PhasesShortCircuit.b) or
+            (fault_type in (FaultType.LL, FaultType.LLG) and phases == PhasesShortCircuit.ca)):
+        phase_rotation = np.exp(-2.0j * np.pi / 3.0)
+    elif ((fault_type == FaultType.LG and phases == PhasesShortCircuit.c) or
+          (fault_type in (FaultType.LL, FaultType.LLG) and phases == PhasesShortCircuit.ab)):
+        phase_rotation = np.exp(2.0j * np.pi / 3.0)
+    else:
+        pass
+    V0 *= phase_rotation
+    V2 *= np.conj(phase_rotation)
+    ICC *= phase_rotation
+    SCC *= np.conj(phase_rotation)
 
     # process results in the sequences
     (Sfb0, Stb0, If0, It0, Vbranch0,

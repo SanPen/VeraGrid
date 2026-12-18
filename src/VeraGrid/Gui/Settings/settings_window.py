@@ -76,9 +76,11 @@ from VeraGridEngine.enumerations import (
     RmsProblemTypes,
     SmallSignalEmtBuildTypes,
     SolverType,
+    SparseSolver,
     TimeGrouping,
     ZonalGrouping,
 )
+from VeraGridEngine.Simulations.EMT.solvers.structural_compiled_solver import StructuralCompiledWarmupPolicy
 
 if TYPE_CHECKING:
     from VeraGrid.Gui.Main.VeraGridMain import VeraGridMainGUI
@@ -740,8 +742,8 @@ class SettingsWindow(QtWidgets.QWidget):
                 enum_values=[
                     DynamicIntegrationMethod.DaeBackEuler,
                     DynamicIntegrationMethod.DaeTrapezoidal,
-                    DynamicIntegrationMethod.DaeBDF2,
-                    DynamicIntegrationMethod.OdeEuler,
+                    DynamicIntegrationMethod.DaeMidpoint,
+                    DynamicIntegrationMethod.DaeAdaptiveBdf12,
                     DynamicIntegrationMethod.DaeAdaptiveBdf15,
                 ],
                 translate=self.tr,
@@ -764,6 +766,24 @@ class SettingsWindow(QtWidgets.QWidget):
                     RmsProblemTypes.PowerBalance,
                     RmsProblemTypes.PowerBalanceVectorized,
                 ],
+                translate=self.tr,
+            )
+        )
+
+        # Sparse LU solvers with a factorisation-reusing provider for the dynamic Newton corrections
+        dynamic_sparse_solvers: List[SparseSolver] = [
+            SparseSolver.CLU_Numba,
+            SparseSolver.SuperLU,
+            SparseSolver.KLU,
+            SparseSolver.CLU,
+            SparseSolver.Pardiso,
+        ]
+        self.rms_ui.rms_sparse_solver_comboBox.setModel(
+            gf.ComboModel(enum_values=dynamic_sparse_solvers, translate=self.tr)
+        )
+        self.rms_ui.rms_bdf_linear_solver_comboBox.setModel(
+            gf.ComboModel(
+                text_items=[("sparse", "sparse"), ("dense", "dense"), ("gmres", "gmres")],
                 translate=self.tr,
             )
         )
@@ -794,7 +814,6 @@ class SettingsWindow(QtWidgets.QWidget):
             gf.ComboModel(
                 enum_values=[
                     EmtProblemTypes.CurrentBalance,
-                    EmtProblemTypes.CurrentBalance,
                 ],
                 translate=self.tr,
             )
@@ -810,6 +829,26 @@ class SettingsWindow(QtWidgets.QWidget):
                 translate=self.tr,
             )
         )
+        # The EMT combos start on the EmtOptions defaults so GUI and scripting runs match
+        self.emt_ui.emt_initialization_method_comboBox.setCurrentIndex(
+            self.emt_ui.emt_initialization_method_comboBox.findData(EmtInitializationMethod.Auto)
+        )
+        self.emt_ui.emt_solver_type_comboBox.setCurrentIndex(
+            self.emt_ui.emt_solver_type_comboBox.findData(EmtSolverTypes.StructuralAD)
+        )
+        self.emt_ui.emt_sparse_solver_comboBox.setModel(
+            gf.ComboModel(enum_values=dynamic_sparse_solvers, translate=self.tr)
+        )
+        self.emt_ui.emt_compiled_warmup_policy_comboBox.setModel(
+            gf.ComboModel(
+                enum_values=[
+                    StructuralCompiledWarmupPolicy.Adaptive,
+                    StructuralCompiledWarmupPolicy.Off,
+                    StructuralCompiledWarmupPolicy.Full,
+                ],
+                translate=self.tr,
+            )
+        )
         self.emt_small_signal_ui.emt_sss_build_type_comboBox.setModel(
             gf.ComboModel(
                 enum_values=[
@@ -819,6 +858,33 @@ class SettingsWindow(QtWidgets.QWidget):
                 translate=self.tr,
             )
         )
+
+        # Dynamic advanced settings start folded and unfold from their arrow header
+        self.rms_ui.rms_advanced_frame.setVisible(False)
+        self.rms_ui.rms_advanced_toolButton.toggled.connect(self.update_rms_advanced_section)
+        self.emt_ui.emt_advanced_frame.setVisible(False)
+        self.emt_ui.emt_advanced_toolButton.toggled.connect(self.update_emt_advanced_section)
+        self.emt_small_signal_ui.emt_sss_advanced_frame.setVisible(False)
+        self.emt_small_signal_ui.emt_sss_advanced_toolButton.toggled.connect(self.update_emt_sss_advanced_section)
+
+        # The Floquet target frequency is optional: its value only applies when checked
+        self.emt_small_signal_ui.emt_sss_target_frequency_checkBox.toggled.connect(
+            self.emt_small_signal_ui.emt_sss_target_frequency_spinBox.setEnabled
+        )
+
+        # Settings that only apply to one integration method or solver backend follow that selection
+        self.rms_ui.rms_integration_method_comboBox.currentIndexChanged.connect(self.update_rms_bdf_settings_state)
+        self.update_rms_bdf_settings_state()
+        self.emt_ui.emt_solver_type_comboBox.currentIndexChanged.connect(self.update_emt_compiled_warmup_state)
+        self.update_emt_compiled_warmup_state()
+        self.emt_ui.emt_initialization_method_comboBox.currentIndexChanged.connect(
+            self.update_emt_initialization_settings_state
+        )
+        self.update_emt_initialization_settings_state()
+
+        # The adaptive BDF minimum and initial steps may not exceed the maximum step
+        self.rms_ui.rms_bdf_max_step_spinBox.valueChanged.connect(self.update_rms_bdf_step_limits)
+        self.update_rms_bdf_step_limits()
 
         # Grid reduction
         mdl = gf.get_list_model(
@@ -1131,6 +1197,131 @@ class SettingsWindow(QtWidgets.QWidget):
             gf.ComboModel(enum_values=mip_solver_enums, translate=self.tr)
         )
 
+    def update_rms_advanced_section(self, expanded: bool) -> None:
+        """
+        Unfold or fold the RMS advanced settings and point the header arrow accordingly.
+
+        :param expanded: Whether the advanced settings must be visible.
+        :return: None.
+        """
+        if expanded:
+            self.rms_ui.rms_advanced_toolButton.setArrowType(QtCore.Qt.ArrowType.DownArrow)
+        else:
+            self.rms_ui.rms_advanced_toolButton.setArrowType(QtCore.Qt.ArrowType.RightArrow)
+        self.rms_ui.rms_advanced_frame.setVisible(expanded)
+
+    def update_emt_advanced_section(self, expanded: bool) -> None:
+        """
+        Unfold or fold the EMT advanced settings and point the header arrow accordingly.
+
+        :param expanded: Whether the advanced settings must be visible.
+        :return: None.
+        """
+        if expanded:
+            self.emt_ui.emt_advanced_toolButton.setArrowType(QtCore.Qt.ArrowType.DownArrow)
+        else:
+            self.emt_ui.emt_advanced_toolButton.setArrowType(QtCore.Qt.ArrowType.RightArrow)
+        self.emt_ui.emt_advanced_frame.setVisible(expanded)
+
+    def update_emt_sss_advanced_section(self, expanded: bool) -> None:
+        """
+        Unfold or fold the EMT small-signal advanced settings and point the header arrow accordingly.
+
+        :param expanded: Whether the advanced settings must be visible.
+        :return: None.
+        """
+        if expanded:
+            self.emt_small_signal_ui.emt_sss_advanced_toolButton.setArrowType(QtCore.Qt.ArrowType.DownArrow)
+        else:
+            self.emt_small_signal_ui.emt_sss_advanced_toolButton.setArrowType(QtCore.Qt.ArrowType.RightArrow)
+        self.emt_small_signal_ui.emt_sss_advanced_frame.setVisible(expanded)
+
+    def update_rms_bdf_settings_state(self, index: int | None = None) -> None:
+        """
+        Enable the adaptive BDF settings that the selected integration method reads:
+        both adaptive methods read the two error tolerances, only BDF1-5 reads the rest.
+
+        :param index: Selected combo index sent by Qt; unused.
+        :return: None.
+        """
+        method: DynamicIntegrationMethod = self.rms_ui.rms_integration_method_comboBox.currentData()
+        uses_bdf15: bool = method == DynamicIntegrationMethod.DaeAdaptiveBdf15
+        uses_adaptive_bdf: bool = uses_bdf15 or method == DynamicIntegrationMethod.DaeAdaptiveBdf12
+
+        # The adaptive BDF section is a run of grid rows, so each of its widgets follows the selection
+        tolerance_widgets: List[QtWidgets.QWidget] = [
+            self.rms_ui.rms_bdf_title_label,
+            self.rms_ui.rms_bdf_absolute_tolerance_label,
+            self.rms_ui.rms_bdf_absolute_tolerance_spinBox,
+            self.rms_ui.rms_bdf_relative_tolerance_label,
+            self.rms_ui.rms_bdf_relative_tolerance_spinBox,
+        ]
+        widget: QtWidgets.QWidget
+        for widget in tolerance_widgets:
+            widget.setEnabled(uses_adaptive_bdf)
+
+        # The step, order, failure and linear-solver controls are passed only to the BDF1-5 solver
+        bdf15_widgets: List[QtWidgets.QWidget] = [
+            self.rms_ui.rms_bdf_max_step_label,
+            self.rms_ui.rms_bdf_max_step_spinBox,
+            self.rms_ui.rms_bdf_initial_step_label,
+            self.rms_ui.rms_bdf_initial_step_spinBox,
+            self.rms_ui.rms_bdf_min_step_label,
+            self.rms_ui.rms_bdf_min_step_spinBox,
+            self.rms_ui.rms_bdf_max_order_label,
+            self.rms_ui.rms_bdf_max_order_spinBox,
+            self.rms_ui.rms_bdf_max_steps_label,
+            self.rms_ui.rms_bdf_max_steps_spinBox,
+            self.rms_ui.rms_bdf_max_failures_label,
+            self.rms_ui.rms_bdf_max_failures_spinBox,
+            self.rms_ui.rms_bdf_suppress_algebraic_checkBox,
+            self.rms_ui.rms_bdf_linear_solver_label,
+            self.rms_ui.rms_bdf_linear_solver_comboBox,
+        ]
+        for widget in bdf15_widgets:
+            widget.setEnabled(uses_bdf15)
+
+    def update_emt_compiled_warmup_state(self, index: int | None = None) -> None:
+        """
+        Enable the compiled warm-up policy only while the structural compiled backend is selected.
+
+        :param index: Selected combo index sent by Qt; unused.
+        :return: None.
+        """
+        solver_type: EmtSolverTypes = self.emt_ui.emt_solver_type_comboBox.currentData()
+        self.emt_ui.emt_compiled_warmup_policy_comboBox.setEnabled(solver_type == EmtSolverTypes.StructuralCompiled)
+
+    def update_emt_initialization_settings_state(self, index: int | None = None) -> None:
+        """
+        Enable the Newton line search and the pseudo-transient settings only for the
+        initialization methods that run those stages.
+
+        :param index: Selected combo index sent by Qt; unused.
+        :return: None.
+        """
+        method: EmtInitializationMethod = self.emt_ui.emt_initialization_method_comboBox.currentData()
+
+        # ConsistentNewton runs the Newton stage, PseudoTransient the pseudo-transient one, Auto tries both
+        uses_newton: bool = method == EmtInitializationMethod.ConsistentNewton or method == EmtInitializationMethod.Auto
+        uses_ptc: bool = method == EmtInitializationMethod.PseudoTransient or method == EmtInitializationMethod.Auto
+        self.emt_ui.emt_init_newton_backtracking_checkBox.setEnabled(uses_newton)
+        self.emt_ui.emt_init_ptc_dtau0_spinBox.setEnabled(uses_ptc)
+        self.emt_ui.emt_init_ptc_dtau_min_spinBox.setEnabled(uses_ptc)
+        self.emt_ui.emt_init_ptc_dtau_max_spinBox.setEnabled(uses_ptc)
+        self.emt_ui.emt_init_ptc_max_iter_spinBox.setEnabled(uses_ptc)
+        self.emt_ui.emt_init_ptc_backward_euler_residual_checkBox.setEnabled(uses_ptc)
+
+    def update_rms_bdf_step_limits(self, value: float | None = None) -> None:
+        """
+        Cap the adaptive BDF minimum and initial steps at the maximum step, as RmsOptions requires.
+
+        :param value: New maximum step sent by Qt; unused.
+        :return: None.
+        """
+        max_step: float = self.rms_ui.rms_bdf_max_step_spinBox.value()
+        self.rms_ui.rms_bdf_min_step_spinBox.setMaximum(max_step)
+        self.rms_ui.rms_bdf_initial_step_spinBox.setMaximum(max_step)
+
     def adjust_controls_start_tolerance(self, value: int | None = None) -> None:
         """
         Keep the controls activation tolerance consistent with the solver tolerance.
@@ -1265,6 +1456,30 @@ class SettingsWindow(QtWidgets.QWidget):
             integration_method=self.rms_ui.rms_integration_method_comboBox.currentData(),
             initialization_method=self.rms_ui.rms_initialization_method_comboBox.currentData(),
             problem_type=self.rms_ui.rms_problem_comboBox.currentData(),
+            max_iter=self.rms_ui.rms_max_iter_spinBox.value(),
+            limit_newton_correction=self.rms_ui.rms_limit_newton_correction_checkBox.isChecked(),
+            sparse_solver=self.rms_ui.rms_sparse_solver_comboBox.currentData(),
+            init_fix_pf_bus_voltages=self.rms_ui.rms_init_fix_pf_bus_voltages_checkBox.isChecked(),
+            locate_logic_events=self.rms_ui.rms_locate_logic_events_checkBox.isChecked(),
+            logic_event_time_tolerance=1.0 / (10.0 ** self.rms_ui.rms_logic_event_time_tolerance_spinBox.value()),
+            exclude_ac_deenergised_buses=self.rms_ui.rms_exclude_ac_deenergised_buses_checkBox.isChecked(),
+            bdf_absolute_tolerance=1.0 / (10.0 ** self.rms_ui.rms_bdf_absolute_tolerance_spinBox.value()),
+            bdf_relative_tolerance=1.0 / (10.0 ** self.rms_ui.rms_bdf_relative_tolerance_spinBox.value()),
+            bdf_max_step=self.rms_ui.rms_bdf_max_step_spinBox.value(),
+            bdf_initial_step=self.rms_ui.rms_bdf_initial_step_spinBox.value(),
+            bdf_min_step=self.rms_ui.rms_bdf_min_step_spinBox.value(),
+            bdf_max_order=self.rms_ui.rms_bdf_max_order_spinBox.value(),
+            bdf_max_steps=self.rms_ui.rms_bdf_max_steps_spinBox.value(),
+            bdf_max_failures=self.rms_ui.rms_bdf_max_failures_spinBox.value(),
+            bdf_suppress_algebraic=self.rms_ui.rms_bdf_suppress_algebraic_checkBox.isChecked(),
+            bdf_linear_solver=self.rms_ui.rms_bdf_linear_solver_comboBox.currentData(),
+            fmi_state_event_time_tolerance=1.0 / (10.0 ** self.rms_ui.rms_fmi_state_event_time_tolerance_spinBox.value()),
+            fmi_state_event_max_iterations=self.rms_ui.rms_fmi_state_event_max_iterations_spinBox.value(),
+            fmi_me_newton_absolute_tolerance=1.0 / (10.0 ** self.rms_ui.rms_fmi_me_newton_absolute_tolerance_spinBox.value()),
+            fmi_me_newton_relative_tolerance=1.0 / (10.0 ** self.rms_ui.rms_fmi_me_newton_relative_tolerance_spinBox.value()),
+            fmi_me_newton_max_iterations=self.rms_ui.rms_fmi_me_newton_max_iterations_spinBox.value(),
+            fmi_me_max_continuous_states=self.rms_ui.rms_fmi_me_max_continuous_states_spinBox.value(),
+            fmi_me_max_runtime_evaluations_per_step=self.rms_ui.rms_fmi_me_max_runtime_evaluations_per_step_spinBox.value(),
         )
 
     def get_selected_rms_small_signal_stability_options(self) -> sim.RmsSmallSignalStabilityOptions:
@@ -1292,6 +1507,31 @@ class SettingsWindow(QtWidgets.QWidget):
             initialization_method=self.emt_ui.emt_initialization_method_comboBox.currentData(),
             solver_type=self.emt_ui.emt_solver_type_comboBox.currentData(),
             problem_type=self.emt_ui.emt_problem_comboBox.currentData(),
+            sparse_solver=self.emt_ui.emt_sparse_solver_comboBox.currentData(),
+            compiled_warmup_policy=self.emt_ui.emt_compiled_warmup_policy_comboBox.currentData(),
+            init_newton_tol=1.0 / (10.0 ** self.emt_ui.emt_init_newton_tol_spinBox.value()),
+            init_newton_max_iter=self.emt_ui.emt_init_newton_max_iter_spinBox.value(),
+            init_newton_backtracking=self.emt_ui.emt_init_newton_backtracking_checkBox.isChecked(),
+            init_ptc_dtau0=self.emt_ui.emt_init_ptc_dtau0_spinBox.value(),
+            init_ptc_dtau_min=1.0 / (10.0 ** self.emt_ui.emt_init_ptc_dtau_min_spinBox.value()),
+            init_ptc_dtau_max=self.emt_ui.emt_init_ptc_dtau_max_spinBox.value(),
+            init_ptc_max_iter=self.emt_ui.emt_init_ptc_max_iter_spinBox.value(),
+            init_ptc_backward_euler_residual=self.emt_ui.emt_init_ptc_backward_euler_residual_checkBox.isChecked(),
+            init_allow_state_equilibrium=self.emt_ui.emt_init_allow_state_equilibrium_checkBox.isChecked(),
+            init_fix_pf_bus_voltages=self.emt_ui.emt_init_fix_pf_bus_voltages_checkBox.isChecked(),
+            init_fix_seeded_states=self.emt_ui.emt_init_fix_seeded_states_checkBox.isChecked(),
+            newton_enable_backtracking=self.emt_ui.emt_newton_enable_backtracking_checkBox.isChecked(),
+            newton_backtracking_beta=self.emt_ui.emt_newton_backtracking_beta_spinBox.value(),
+            newton_backtracking_min_alpha=1.0 / (10.0 ** self.emt_ui.emt_newton_backtracking_min_alpha_spinBox.value()),
+            newton_backtracking_max_iter=self.emt_ui.emt_newton_backtracking_max_iter_spinBox.value(),
+            newton_enable_fallback=self.emt_ui.emt_newton_enable_fallback_checkBox.isChecked(),
+            fmi_state_event_time_tolerance=1.0 / (10.0 ** self.emt_ui.emt_fmi_state_event_time_tolerance_spinBox.value()),
+            fmi_state_event_max_iterations=self.emt_ui.emt_fmi_state_event_max_iterations_spinBox.value(),
+            fmi_me_newton_absolute_tolerance=1.0 / (10.0 ** self.emt_ui.emt_fmi_me_newton_absolute_tolerance_spinBox.value()),
+            fmi_me_newton_relative_tolerance=1.0 / (10.0 ** self.emt_ui.emt_fmi_me_newton_relative_tolerance_spinBox.value()),
+            fmi_me_newton_max_iterations=self.emt_ui.emt_fmi_me_newton_max_iterations_spinBox.value(),
+            fmi_me_max_continuous_states=self.emt_ui.emt_fmi_me_max_continuous_states_spinBox.value(),
+            fmi_me_max_runtime_evaluations_per_step=self.emt_ui.emt_fmi_me_max_runtime_evaluations_per_step_spinBox.value(),
         )
 
     def get_selected_emt_small_signal_stability_options(self) -> sim.SmallSignalStabilityEmtOptions:
@@ -1300,11 +1540,46 @@ class SettingsWindow(QtWidgets.QWidget):
 
         :return: Configured SmallSignalStabilityEmtOptions.
         """
+        # Unchecked target frequency means the standard analysis without a target
+        target_frequency_hz: float | None = None
+        if self.emt_small_signal_ui.emt_sss_target_frequency_checkBox.isChecked():
+            target_frequency_hz = self.emt_small_signal_ui.emt_sss_target_frequency_spinBox.value()
+        else:
+            pass
+
+        # A zero spin box value is shown as "auto" and leaves the size to the Arnoldi driver
+        max_krylov_dim_cap: int | None = None
+        if self.emt_small_signal_ui.emt_sss_max_krylov_dim_cap_spinBox.value() > 0:
+            max_krylov_dim_cap = self.emt_small_signal_ui.emt_sss_max_krylov_dim_cap_spinBox.value()
+        else:
+            pass
+        min_block_size: int | None = None
+        if self.emt_small_signal_ui.emt_sss_min_block_size_spinBox.value() > 0:
+            min_block_size = self.emt_small_signal_ui.emt_sss_min_block_size_spinBox.value()
+        else:
+            pass
+        max_block_size: int | None = None
+        if self.emt_small_signal_ui.emt_sss_max_block_size_spinBox.value() > 0:
+            max_block_size = self.emt_small_signal_ui.emt_sss_max_block_size_spinBox.value()
+        else:
+            pass
+
         return sim.SmallSignalStabilityEmtOptions(
             k=int(self.emt_small_signal_ui.emt_small_signal_modes_number_spinBox.value()),
             target_period=self.emt_small_signal_ui.emt_sss_target_period_spinBox.value(),
+            target_frequency_hz=target_frequency_hz,
             ss_assessment_time=self.emt_small_signal_ui.emt_ss_assessment_time_spinBox.value(),
             build_type=self.emt_small_signal_ui.emt_sss_build_type_comboBox.currentData(),
+            max_krylov_dim=self.emt_small_signal_ui.emt_sss_max_krylov_dim_spinBox.value(),
+            max_krylov_dim_cap=max_krylov_dim_cap,
+            min_block_size=min_block_size,
+            max_block_size=max_block_size,
+            max_restarts=self.emt_small_signal_ui.emt_sss_max_restarts_spinBox.value(),
+            restart_tol=1.0 / (10.0 ** self.emt_small_signal_ui.emt_sss_restart_tol_spinBox.value()),
+            adaptive_restart=self.emt_small_signal_ui.emt_sss_adaptive_restart_checkBox.isChecked(),
+            use_refined_ritz=self.emt_small_signal_ui.emt_sss_use_refined_ritz_checkBox.isChecked(),
+            stagnation_improve_ratio=self.emt_small_signal_ui.emt_sss_stagnation_improve_ratio_spinBox.value(),
+            stagnation_patience=self.emt_small_signal_ui.emt_sss_stagnation_patience_spinBox.value(),
         )
 
     def get_se_options(self) -> sim.StateEstimationOptions:
@@ -2141,6 +2416,30 @@ class SettingsWindow(QtWidgets.QWidget):
                 "sim_time_spinBox": self.rms_ui.rms_sim_time_spinBox,
                 "h_spinBox": self.rms_ui.rms_h_spinBox,
                 "ss_assessment_time_spinBox_2": self.rms_small_signal_ui.rms_ss_assessment_time_spinBox,
+                "max_iter": self.rms_ui.rms_max_iter_spinBox,
+                "limit_newton_correction": self.rms_ui.rms_limit_newton_correction_checkBox,
+                "sparse_solver": self.rms_ui.rms_sparse_solver_comboBox,
+                "init_fix_pf_bus_voltages": self.rms_ui.rms_init_fix_pf_bus_voltages_checkBox,
+                "locate_logic_events": self.rms_ui.rms_locate_logic_events_checkBox,
+                "logic_event_time_tolerance": self.rms_ui.rms_logic_event_time_tolerance_spinBox,
+                "exclude_ac_deenergised_buses": self.rms_ui.rms_exclude_ac_deenergised_buses_checkBox,
+                "bdf_absolute_tolerance": self.rms_ui.rms_bdf_absolute_tolerance_spinBox,
+                "bdf_relative_tolerance": self.rms_ui.rms_bdf_relative_tolerance_spinBox,
+                "bdf_max_step": self.rms_ui.rms_bdf_max_step_spinBox,
+                "bdf_initial_step": self.rms_ui.rms_bdf_initial_step_spinBox,
+                "bdf_min_step": self.rms_ui.rms_bdf_min_step_spinBox,
+                "bdf_max_order": self.rms_ui.rms_bdf_max_order_spinBox,
+                "bdf_max_steps": self.rms_ui.rms_bdf_max_steps_spinBox,
+                "bdf_max_failures": self.rms_ui.rms_bdf_max_failures_spinBox,
+                "bdf_suppress_algebraic": self.rms_ui.rms_bdf_suppress_algebraic_checkBox,
+                "bdf_linear_solver": self.rms_ui.rms_bdf_linear_solver_comboBox,
+                "fmi_state_event_time_tolerance": self.rms_ui.rms_fmi_state_event_time_tolerance_spinBox,
+                "fmi_state_event_max_iterations": self.rms_ui.rms_fmi_state_event_max_iterations_spinBox,
+                "fmi_me_newton_absolute_tolerance": self.rms_ui.rms_fmi_me_newton_absolute_tolerance_spinBox,
+                "fmi_me_newton_relative_tolerance": self.rms_ui.rms_fmi_me_newton_relative_tolerance_spinBox,
+                "fmi_me_newton_max_iterations": self.rms_ui.rms_fmi_me_newton_max_iterations_spinBox,
+                "fmi_me_max_continuous_states": self.rms_ui.rms_fmi_me_max_continuous_states_spinBox,
+                "fmi_me_max_runtime_evaluations_per_step": self.rms_ui.rms_fmi_me_max_runtime_evaluations_per_step_spinBox,
             },
             "emt": {
                 "integration_method": self.emt_ui.emt_integration_method_comboBox,
@@ -2154,6 +2453,43 @@ class SettingsWindow(QtWidgets.QWidget):
                 "small_signal_modes_number": self.emt_small_signal_ui.emt_small_signal_modes_number_spinBox,
                 "sss_target_period": self.emt_small_signal_ui.emt_sss_target_period_spinBox,
                 "sss_build_type": self.emt_small_signal_ui.emt_sss_build_type_comboBox,
+                "sparse_solver": self.emt_ui.emt_sparse_solver_comboBox,
+                "compiled_warmup_policy": self.emt_ui.emt_compiled_warmup_policy_comboBox,
+                "init_newton_tol": self.emt_ui.emt_init_newton_tol_spinBox,
+                "init_newton_max_iter": self.emt_ui.emt_init_newton_max_iter_spinBox,
+                "init_newton_backtracking": self.emt_ui.emt_init_newton_backtracking_checkBox,
+                "init_ptc_dtau0": self.emt_ui.emt_init_ptc_dtau0_spinBox,
+                "init_ptc_dtau_min": self.emt_ui.emt_init_ptc_dtau_min_spinBox,
+                "init_ptc_dtau_max": self.emt_ui.emt_init_ptc_dtau_max_spinBox,
+                "init_ptc_max_iter": self.emt_ui.emt_init_ptc_max_iter_spinBox,
+                "init_ptc_backward_euler_residual": self.emt_ui.emt_init_ptc_backward_euler_residual_checkBox,
+                "init_allow_state_equilibrium": self.emt_ui.emt_init_allow_state_equilibrium_checkBox,
+                "init_fix_pf_bus_voltages": self.emt_ui.emt_init_fix_pf_bus_voltages_checkBox,
+                "init_fix_seeded_states": self.emt_ui.emt_init_fix_seeded_states_checkBox,
+                "newton_enable_backtracking": self.emt_ui.emt_newton_enable_backtracking_checkBox,
+                "newton_backtracking_beta": self.emt_ui.emt_newton_backtracking_beta_spinBox,
+                "newton_backtracking_min_alpha": self.emt_ui.emt_newton_backtracking_min_alpha_spinBox,
+                "newton_backtracking_max_iter": self.emt_ui.emt_newton_backtracking_max_iter_spinBox,
+                "newton_enable_fallback": self.emt_ui.emt_newton_enable_fallback_checkBox,
+                "fmi_state_event_time_tolerance": self.emt_ui.emt_fmi_state_event_time_tolerance_spinBox,
+                "fmi_state_event_max_iterations": self.emt_ui.emt_fmi_state_event_max_iterations_spinBox,
+                "fmi_me_newton_absolute_tolerance": self.emt_ui.emt_fmi_me_newton_absolute_tolerance_spinBox,
+                "fmi_me_newton_relative_tolerance": self.emt_ui.emt_fmi_me_newton_relative_tolerance_spinBox,
+                "fmi_me_newton_max_iterations": self.emt_ui.emt_fmi_me_newton_max_iterations_spinBox,
+                "fmi_me_max_continuous_states": self.emt_ui.emt_fmi_me_max_continuous_states_spinBox,
+                "fmi_me_max_runtime_evaluations_per_step": self.emt_ui.emt_fmi_me_max_runtime_evaluations_per_step_spinBox,
+                "sss_target_frequency_enabled": self.emt_small_signal_ui.emt_sss_target_frequency_checkBox,
+                "sss_target_frequency": self.emt_small_signal_ui.emt_sss_target_frequency_spinBox,
+                "sss_max_krylov_dim": self.emt_small_signal_ui.emt_sss_max_krylov_dim_spinBox,
+                "sss_max_krylov_dim_cap": self.emt_small_signal_ui.emt_sss_max_krylov_dim_cap_spinBox,
+                "sss_min_block_size": self.emt_small_signal_ui.emt_sss_min_block_size_spinBox,
+                "sss_max_block_size": self.emt_small_signal_ui.emt_sss_max_block_size_spinBox,
+                "sss_max_restarts": self.emt_small_signal_ui.emt_sss_max_restarts_spinBox,
+                "sss_restart_tol": self.emt_small_signal_ui.emt_sss_restart_tol_spinBox,
+                "sss_adaptive_restart": self.emt_small_signal_ui.emt_sss_adaptive_restart_checkBox,
+                "sss_use_refined_ritz": self.emt_small_signal_ui.emt_sss_use_refined_ritz_checkBox,
+                "sss_stagnation_improve_ratio": self.emt_small_signal_ui.emt_sss_stagnation_improve_ratio_spinBox,
+                "sss_stagnation_patience": self.emt_small_signal_ui.emt_sss_stagnation_patience_spinBox,
             },
             "topology": {
                 "use_rx_threshold": self.grid_reduction_ui.rxThresholdCheckBox,

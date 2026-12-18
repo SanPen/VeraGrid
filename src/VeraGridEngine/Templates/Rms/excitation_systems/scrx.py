@@ -33,10 +33,11 @@ def build_scrx_template(vf: VarFactory, name: str | None = None,
 
     A zero crowbar-to-field resistance ratio enables bidirectional field current.
     With a positive ratio, positive current uses the controlled bridge, while
-    nonpositive current selects the reverse-discharge voltage minus the ratio
-    times the air-gap field-current equivalent. This discharge path bypasses
-    regulator voltage limits. Current is the field-current equivalent, not a
-    stator d-axis current.
+    negative current introduces a reverse-discharge voltage equal to minus the
+    ratio times the air-gap field-current equivalent. The field receives the
+    greater of this discharge voltage and the bridge output. The discharge path
+    bypasses regulator voltage limits. Current is the field-current equivalent,
+    not a stator d-axis current.
 
     The seven inputs are field current, overexcitation voltage, stabilizing
     voltage, voltage reference, sensed voltage, underexcitation voltage and
@@ -169,10 +170,11 @@ def build_scrx_template(vf: VarFactory, name: str | None = None,
     # Keep terminal supply and reverse-current discharge live rather than
     # replacing either signal by its operating-point parameter alias.
     supply_voltage: Expr = avr_CSwitch + (sym.Const(1.0)-avr_CSwitch)*avr_UtPu
-    bidirectional: Expr = sym.Const(1.0)-sym.heaviside(avr_RcToRfd)
-    bridge_selected: Expr = bidirectional+(sym.Const(1.0)-bidirectional)*sym.heaviside(avr_IRotorPu)
-    algebraic_equations.append(avr_EfdPu-(bridge_selected*supply_voltage*avr_switch1_y
-        -(sym.Const(1.0)-bridge_selected)*avr_RcToRfd*avr_IRotorPu))
+    bridge_voltage: Expr = supply_voltage * avr_switch1_y
+    discharge_voltage: Expr = -avr_RcToRfd * avr_IRotorPu
+    discharge_active: Expr = sym.heaviside(discharge_voltage)
+    algebraic_equations.append(avr_EfdPu - (bridge_voltage + discharge_active *
+        (sym.max(bridge_voltage, discharge_voltage) - bridge_voltage)))
     algebraic_equations.append((avr_transferFunction_x_1 - (avr_transferFunction_x_scaled_1 / avr_transferFunction_a_end)))
     algebraic_equations.append((avr_transferFunction_y - (((avr_transferFunction_bb_2 - (avr_transferFunction_d * avr_transferFunction_a_2)) * avr_transferFunction_x_1) + (avr_transferFunction_d * avr_sum1_y))))
     algebraic_equations.append((avr_limitedFirstOrder_Gk_y - (avr_limitedFirstOrder_Gk_k * avr_transferFunction_y)))

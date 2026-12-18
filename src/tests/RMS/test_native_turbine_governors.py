@@ -13,6 +13,7 @@ from VeraGridEngine.Devices.Dynamic.var_factory import VarFactory
 from VeraGridEngine.Templates.Rms import build_international_standard_template
 from VeraGridEngine.Templates.Rms.governors.gast import GasGovernorParameters, build_gast_template
 from VeraGridEngine.Templates.Rms.governors.ieesgo import SteamGovernorParameters, build_ieesgo_template
+from VeraGridEngine.Templates.Rms.governors.ieesgod import build_ieesgod_template
 from VeraGridEngine.Utils.Symbolic.block import Block
 from VeraGridEngine.Utils.Symbolic.symbolic import Const, Var, Expr, BinOp
 from VeraGridEngine.enumerations import InternationalStandardModel
@@ -90,6 +91,19 @@ def linearized_response(block: Block, values: dict[int,float], input_equilibrium
     return c@np.linalg.solve(s*np.eye(states.size)-a,b)+d
 
 
+@pytest.mark.parametrize('valve, command, expected', ((.5, 2.0, 15.0), (1.2, 2.0, 0.0), (1.2, 0.0, -12.0),
+                                                      (0.0, -1.0, 0.0), (0.0, .5, 5.0)))
+def test_tgov1_valve_limit_retains_unclipped_demand(valve: float, command: float, expected: float) -> None:
+    """The valve responds to demand until it reaches its directional stops."""
+    block: Block = build_international_standard_template(InternationalStandardModel.TGOV1, VarFactory(), 'valve').block
+    values: dict[int, float] = initialized_values(block)
+    values[block.in_vars[1].uid] = command
+    states: np.ndarray = np.asarray([valve, .5])
+    derivative, output = evaluate_controller(block, values, states, 1.0)
+    assert derivative[0] == pytest.approx(expected)
+    assert np.isfinite(output)
+
+
 @pytest.mark.parametrize('model,state_count', ((InternationalStandardModel.GAST, 3), (InternationalStandardModel.IEESGO, 5)))
 def test_governor_catalogue_equilibrium(model: InternationalStandardModel, state_count: int) -> None:
     """Catalogue dispatch returns square native graphs at physical equilibrium."""
@@ -138,6 +152,28 @@ def test_steam_zero_time_stages_are_algebraic() -> None:
     derivative, power = evaluate_controller(block, values, np.array([0.0]), 1.01)
     assert derivative[0] == pytest.approx(1.0)
     assert power == pytest.approx(.5)
+
+
+@pytest.mark.parametrize('correction, speed, expected', (
+    (-.7, .94, 0.0), (-.7, 1.0, 3.5),
+    (.5, 1.04, 0.0), (.5, 1.0, -2.5),
+))
+@pytest.mark.parametrize('deadband_model', (False, True))
+def test_steam_governor_limit_tracks_and_recovers(correction: float, speed: float, expected: float,
+                                                  deadband_model: bool) -> None:
+    """The governor correction stops at each valve limit and can move inward."""
+    settings: SteamGovernorParameters = SteamGovernorParameters(t1=0, t2=0, t4=0, t5=0, t6=0)
+    if deadband_model:
+        block: Block = build_ieesgod_template(VarFactory(), parameters=settings).block
+    else:
+        block = build_ieesgo_template(VarFactory(), parameters=settings).block
+    assert block.state_vars[0] in block.state_limits
+    values: dict[int, float] = initialized_values(block)
+    derivative: np.ndarray
+    power: float
+    derivative, power = evaluate_controller(block, values, np.asarray([correction]), speed)
+    assert derivative[0] == pytest.approx(expected)
+    assert 0.0 <= power <= 1.2
 
 
 @pytest.mark.parametrize('frequency', (.01, .3, 2.0))

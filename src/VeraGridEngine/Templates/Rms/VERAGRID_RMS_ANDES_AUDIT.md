@@ -470,6 +470,19 @@ At the singular case `T2=T3>0`, ANDES `F2_y=F1_y` independently of `F2_x`; never
 
 The separate `IEESGO_zero_time/check_connected_case.py` attaches the positive-time VeraGrid IEESGO to the first Kundur GENCLS, saves and reopens `kundur_ieesgo.veragrid`, and runs a 0.1 s equilibrium case. The ANDES input's 2 pu governor upper limit on a 900 MVA machine becomes 18 pu on the 100 MVA system base; the VeraGrid fixture uses 18 pu and a held 7 pu initial reference, matching the initialized ANDES case. VeraGrid's initial controller states are `[0, 0, 7, 4.2, 2.1]` and remain constant to within `1e-7`, with successful initialization and convergence. ANDES initialization reports corresponding F1, F2 memory and F3–F5 values of `[0, 0, 7, 4.2, 2.1]`. This verifies the saved VeraGrid fixture's equilibrium and the selected initial state values; it is not an ANDES trajectory comparison, a disturbance test, or a general proof of parameter-base equivalence.
 
+The following IEESGO trajectory results predate the later PSS/E governor-state limiter change. A rerun with a rebuilt model found that the vectorized projected solver produces different limit-release trajectories. A subsequent fix enabled the same projection in non-vectorized backward Euler, and the two paths now agree on the tested limit-release sequence. The unconstrained reference-step rerun also differs from ANDES by up to 0.0001352 pu among the tested states even with projection metadata removed. These historical figures therefore do not validate the current implementation; the cause of the unconstrained discrepancy remains open.
+
+```mermaid
+flowchart LR
+    S[Speed deviation] --> F[Speed compensation]
+    F --> G[Governor correction state]
+    R[Reference] --> V[Valve demand and limits]
+    G --> V
+    V -. PSS/E state tracking .-> G
+    V --> T[Steam chest, reheat and crossover]
+    T --> P[Mechanical power]
+```
+
 `IEESGO_zero_time/run_reference_step.py` extends that fixture with a saved 0.05 pu system-base reference step at 0.2 s, and applies the same ANDES `paux0` change between integration segments. Both 2 s, 0.01 s backward-Euler simulations converge. All five ANDES IEESGO differential states are accounted for: F1_y and F3_y–F5_y map to coupled VeraGrid states, and F2_x maps to a coupled algebraic observer `2*GovernorCorrectionPu - SpeedCompensatedPuState` added for the tested T2/T3=0.5. The observer's saved values also agree with that transformation of the coupled states. Excluding the event instant, individual maximum errors range from `4.31e-12` to `1.24e-9` pu. The case, trajectories, five-row mapping and metrics, plot and log are saved under `IEESGO_zero_time/`; no ANDES IEESGO state is unpaired in this case. This small reference step leaves limits inactive and does not test T2=T3, other parameter values or model families.
 
 The same script also saves and runs `kundur_ieesgo_upper_limit.veragrid` and `andes_upper_limit.json` with the upper valve limit reduced to 7.02 pu on the 100 MVA system base (0.78 pu on the ANDES governor's 900 MVA base). The same 0.05 pu reference step drives both to the upper limit, and both runs converge. All five ANDES states are again accounted for by four coupled states and the coupled F2 observer; the largest state difference is `4.99e-10` pu excluding the event instant. The saved VeraGrid valve reaches 7.02 pu and agrees at the saved samples with the ANDES valve reconstructed from its documented clamp and saved controller states. ANDES `HL_y` is an observable rather than a saved algebraic trajectory in this experiment, so that valve comparison is reconstructed, not a direct recorded ANDES output. The case does not test exit from the limit or the lower limit.
@@ -2380,6 +2393,8 @@ The generated graph is exposed through the `InternationalStandardModel.REPCA` di
 The standalone VeraGrid `build_tgov1_template` valve equation was evaluated and integrated for an effective command step from its initial valve value 0.5 to 2.0 pu, with bounds [0,1], T1=0.1 s and zero speed error. VeraGrid clips the command to 1, giving an initial valve derivative of 5 pu/s. The analytical solution of the ANDES `LagAntiWindup` equation with the same effective command starts at 15 pu/s and reaches the upper bound after `0.1*ln(1.5) = 0.0405465` s. The maximum sampled valve-position difference over 0.5 s is approximately 0.331825 pu. The VeraGrid numerical trajectory agreed with its own analytical solution within 1e-9.
 
 The inputs, numerical method, CSV and figure are in `benchmarks/andes_rms/TGOV1_limit/`. The ANDES trace is calculated from the displayed ANDES equation and limiter behavior, not from an ANDES software run; the test does not include turbine output, limit recovery or a connected network. The difference does not determine which limiter realization follows the governing specification.
+
+This is a historical measurement of the earlier implementation. The standalone valve now uses directional anti-windup on the unclipped demand, consistent with the inspected PSS/E TGOV1Z derivative branch. The historical CSV and figure have not been regenerated for the corrected implementation.
 
 **REECB limit sweep:** The actual generated symbolic residual was additionally evaluated at 1,201 reactive requests from -1.2 to +1.2 pu with the positive capability fixed at 0.8 pu. The related ANDES ascending-limit expression was evaluated analytically as `clip(request,-0.8,0.8)`. The zero-request result remains -0.8 versus 0; maximum sampled difference is 1.6 pu. Data, figure and assumptions are in `benchmarks/andes_rms/REECB_limit/`. This is an isolated equation sweep, not an ANDES software execution or a reachable connected-system trajectory.
 

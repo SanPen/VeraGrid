@@ -5,16 +5,16 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>VeraGridEngine.Simulations.Rms.rms_options &mdash; VeraGrid 7.0.2 documentation</title>
+  <title>VeraGridEngine.Simulations.Rms.rms_options &mdash; VeraGrid 7.0.3 documentation</title>
       <link rel="stylesheet" type="text/css" href="../../../../_static/pygments.css?v=b86133f3" />
       <link rel="stylesheet" type="text/css" href="../../../../_static/css/theme.css?v=9edc463e" />
       <link rel="stylesheet" type="text/css" href="../../../../_static/graphviz.css?v=4ae1632d" />
-      <link rel="stylesheet" type="text/css" href="../../../../_static/style.css?v=ba3a54df" />
+      <link rel="stylesheet" type="text/css" href="../../../../_static/style.css?v=bf3fee60" />
 
   
       <script src="../../../../_static/jquery.js?v=5d32c60e"></script>
       <script src="../../../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
-      <script src="../../../../_static/documentation_options.js?v=7c65b01c"></script>
+      <script src="../../../../_static/documentation_options.js?v=d81d3405"></script>
       <script src="../../../../_static/doctools.js?v=fd6eb6e6"></script>
       <script src="../../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../../../_static/js/theme.js"></script>
@@ -32,6 +32,7 @@
           
           <a href="../../../../index.html" class="icon icon-home">
             VeraGrid
+              <img src="../../../../_static/veragrid-logo.svg" class="logo" alt="Logo"/>
           </a>
 <div role="search">
   <form id="rtd-search-form" class="wy-form" action="../../../../search.html" method="get">
@@ -51,6 +52,8 @@
 <li class="toctree-l1"><a class="reference internal" href="../../../../md_source/device_relationships.html">🌟 Device Relationship Graph</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../../md_source/model_debugging.html">🪲 Model debugging</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../../md_source/file_operations.html">💾 File loading and saving</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/import.html">📥 Importing data</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../md_source/export.html">📤 Exporting data</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../../md_source/topology.html">🌵 Topology</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../../md_source/clustering.html">🎳 Clustering</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../../md_source/grid_reduction.html">👾 Grid Reduction</a></li>
@@ -116,7 +119,7 @@
 <span class="kn">import</span><span class="w"> </span><span class="nn">math</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">typing</span><span class="w"> </span><span class="kn">import</span> <span class="n">Tuple</span><span class="p">,</span> <span class="n">List</span>
 
-<span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.enumerations</span><span class="w"> </span><span class="kn">import</span> <span class="p">(</span><span class="n">DynamicIntegrationMethod</span><span class="p">,</span> <span class="n">RmsInitializationMethod</span><span class="p">,</span> <span class="n">SubObjectType</span><span class="p">,</span> <span class="n">RmsProblemTypes</span><span class="p">,</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.enumerations</span><span class="w"> </span><span class="kn">import</span> <span class="p">(</span><span class="n">DynamicIntegrationMethod</span><span class="p">,</span> <span class="n">RmsInitializationMethod</span><span class="p">,</span> <span class="n">RmsProblemTypes</span><span class="p">,</span>
                                          <span class="n">SparseSolver</span><span class="p">)</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.Simulations.options_template</span><span class="w"> </span><span class="kn">import</span> <span class="n">OptionsTemplate</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.Devices.Parents.editable_device</span><span class="w"> </span><span class="kn">import</span> <span class="n">GCProp</span>
@@ -139,9 +142,6 @@
         <span class="s2">&quot;time_step&quot;</span><span class="p">,</span>
         <span class="s2">&quot;simulation_time&quot;</span><span class="p">,</span>
         <span class="s2">&quot;tolerance&quot;</span><span class="p">,</span>
-        <span class="s2">&quot;use_weighted_newton_correction&quot;</span><span class="p">,</span>
-        <span class="s2">&quot;weighted_newton_absolute_tolerance&quot;</span><span class="p">,</span>
-        <span class="s2">&quot;weighted_newton_relative_tolerance&quot;</span><span class="p">,</span>
         <span class="s2">&quot;bdf_absolute_tolerance&quot;</span><span class="p">,</span>
         <span class="s2">&quot;bdf_relative_tolerance&quot;</span><span class="p">,</span>
         <span class="s2">&quot;bdf_linear_solver&quot;</span><span class="p">,</span>
@@ -152,7 +152,6 @@
         <span class="s2">&quot;bdf_min_step&quot;</span><span class="p">,</span>
         <span class="s2">&quot;bdf_initial_step&quot;</span><span class="p">,</span>
         <span class="s2">&quot;bdf_max_step&quot;</span><span class="p">,</span>
-        <span class="s2">&quot;use_init_values&quot;</span><span class="p">,</span>
         <span class="s2">&quot;max_iter&quot;</span><span class="p">,</span>
         <span class="s2">&quot;init_fix_pf_bus_voltages&quot;</span><span class="p">,</span>
         <span class="s2">&quot;exclude_ac_deenergised_buses&quot;</span><span class="p">,</span>
@@ -167,7 +166,6 @@
         <span class="s2">&quot;fmi_me_max_continuous_states&quot;</span><span class="p">,</span>
         <span class="s2">&quot;fmi_me_max_runtime_evaluations_per_step&quot;</span><span class="p">,</span>
         <span class="s2">&quot;verbose&quot;</span><span class="p">,</span>
-        <span class="s2">&quot;rms_event_groups&quot;</span><span class="p">,</span>
         <span class="s2">&quot;use_block_string_cache&quot;</span><span class="p">,</span>
         <span class="s2">&quot;block_string_cache_path&quot;</span><span class="p">,</span>
     <span class="p">)</span>
@@ -180,9 +178,6 @@
         <span class="n">GCProp</span><span class="p">(</span><span class="n">key</span><span class="o">=</span><span class="s2">&quot;time_step&quot;</span><span class="p">,</span> <span class="n">tpe</span><span class="o">=</span><span class="nb">float</span><span class="p">),</span>
         <span class="n">GCProp</span><span class="p">(</span><span class="n">key</span><span class="o">=</span><span class="s2">&quot;simulation_time&quot;</span><span class="p">,</span> <span class="n">tpe</span><span class="o">=</span><span class="nb">float</span><span class="p">),</span>
         <span class="n">GCProp</span><span class="p">(</span><span class="n">key</span><span class="o">=</span><span class="s2">&quot;tolerance&quot;</span><span class="p">,</span> <span class="n">tpe</span><span class="o">=</span><span class="nb">float</span><span class="p">),</span>
-        <span class="n">GCProp</span><span class="p">(</span><span class="n">key</span><span class="o">=</span><span class="s2">&quot;use_weighted_newton_correction&quot;</span><span class="p">,</span> <span class="n">tpe</span><span class="o">=</span><span class="nb">bool</span><span class="p">),</span>
-        <span class="n">GCProp</span><span class="p">(</span><span class="n">key</span><span class="o">=</span><span class="s2">&quot;weighted_newton_absolute_tolerance&quot;</span><span class="p">,</span> <span class="n">tpe</span><span class="o">=</span><span class="nb">float</span><span class="p">),</span>
-        <span class="n">GCProp</span><span class="p">(</span><span class="n">key</span><span class="o">=</span><span class="s2">&quot;weighted_newton_relative_tolerance&quot;</span><span class="p">,</span> <span class="n">tpe</span><span class="o">=</span><span class="nb">float</span><span class="p">),</span>
         <span class="n">GCProp</span><span class="p">(</span><span class="n">key</span><span class="o">=</span><span class="s2">&quot;bdf_absolute_tolerance&quot;</span><span class="p">,</span> <span class="n">tpe</span><span class="o">=</span><span class="nb">float</span><span class="p">),</span>
         <span class="n">GCProp</span><span class="p">(</span><span class="n">key</span><span class="o">=</span><span class="s2">&quot;bdf_relative_tolerance&quot;</span><span class="p">,</span> <span class="n">tpe</span><span class="o">=</span><span class="nb">float</span><span class="p">),</span>
         <span class="n">GCProp</span><span class="p">(</span><span class="n">key</span><span class="o">=</span><span class="s2">&quot;bdf_linear_solver&quot;</span><span class="p">,</span> <span class="n">tpe</span><span class="o">=</span><span class="nb">str</span><span class="p">),</span>
@@ -193,7 +188,6 @@
         <span class="n">GCProp</span><span class="p">(</span><span class="n">key</span><span class="o">=</span><span class="s2">&quot;bdf_min_step&quot;</span><span class="p">,</span> <span class="n">tpe</span><span class="o">=</span><span class="nb">float</span><span class="p">),</span>
         <span class="n">GCProp</span><span class="p">(</span><span class="n">key</span><span class="o">=</span><span class="s2">&quot;bdf_initial_step&quot;</span><span class="p">,</span> <span class="n">tpe</span><span class="o">=</span><span class="nb">float</span><span class="p">),</span>
         <span class="n">GCProp</span><span class="p">(</span><span class="n">key</span><span class="o">=</span><span class="s2">&quot;bdf_max_step&quot;</span><span class="p">,</span> <span class="n">tpe</span><span class="o">=</span><span class="nb">float</span><span class="p">),</span>
-        <span class="n">GCProp</span><span class="p">(</span><span class="n">key</span><span class="o">=</span><span class="s2">&quot;use_init_values&quot;</span><span class="p">,</span> <span class="n">tpe</span><span class="o">=</span><span class="nb">bool</span><span class="p">),</span>
         <span class="n">GCProp</span><span class="p">(</span><span class="n">key</span><span class="o">=</span><span class="s2">&quot;max_iter&quot;</span><span class="p">,</span> <span class="n">tpe</span><span class="o">=</span><span class="nb">int</span><span class="p">),</span>
         <span class="n">GCProp</span><span class="p">(</span><span class="n">key</span><span class="o">=</span><span class="s2">&quot;init_fix_pf_bus_voltages&quot;</span><span class="p">,</span> <span class="n">tpe</span><span class="o">=</span><span class="nb">bool</span><span class="p">),</span>
         <span class="n">GCProp</span><span class="p">(</span><span class="n">key</span><span class="o">=</span><span class="s2">&quot;exclude_ac_deenergised_buses&quot;</span><span class="p">,</span> <span class="n">tpe</span><span class="o">=</span><span class="nb">bool</span><span class="p">),</span>
@@ -207,7 +201,6 @@
         <span class="n">GCProp</span><span class="p">(</span><span class="n">key</span><span class="o">=</span><span class="s2">&quot;fmi_me_newton_max_iterations&quot;</span><span class="p">,</span> <span class="n">tpe</span><span class="o">=</span><span class="nb">int</span><span class="p">),</span>
         <span class="n">GCProp</span><span class="p">(</span><span class="n">key</span><span class="o">=</span><span class="s2">&quot;fmi_me_max_continuous_states&quot;</span><span class="p">,</span> <span class="n">tpe</span><span class="o">=</span><span class="nb">int</span><span class="p">),</span>
         <span class="n">GCProp</span><span class="p">(</span><span class="n">key</span><span class="o">=</span><span class="s2">&quot;fmi_me_max_runtime_evaluations_per_step&quot;</span><span class="p">,</span> <span class="n">tpe</span><span class="o">=</span><span class="nb">int</span><span class="p">),</span>
-        <span class="n">GCProp</span><span class="p">(</span><span class="n">key</span><span class="o">=</span><span class="s2">&quot;rms_event_groups&quot;</span><span class="p">,</span> <span class="n">tpe</span><span class="o">=</span><span class="n">SubObjectType</span><span class="o">.</span><span class="n">ObjectsList</span><span class="p">),</span>
         <span class="n">GCProp</span><span class="p">(</span><span class="n">key</span><span class="o">=</span><span class="s2">&quot;use_block_string_cache&quot;</span><span class="p">,</span> <span class="n">tpe</span><span class="o">=</span><span class="nb">bool</span><span class="p">),</span>
         <span class="n">GCProp</span><span class="p">(</span><span class="n">key</span><span class="o">=</span><span class="s2">&quot;block_string_cache_path&quot;</span><span class="p">,</span> <span class="n">tpe</span><span class="o">=</span><span class="nb">str</span><span class="p">),</span>
     <span class="p">)</span>
@@ -219,7 +212,6 @@
                  <span class="n">integration_method</span><span class="p">:</span> <span class="n">DynamicIntegrationMethod</span> <span class="o">=</span> <span class="n">DynamicIntegrationMethod</span><span class="o">.</span><span class="n">DaeBackEuler</span><span class="p">,</span>
                  <span class="n">initialization_method</span><span class="p">:</span> <span class="n">RmsInitializationMethod</span> <span class="o">=</span> <span class="n">RmsInitializationMethod</span><span class="o">.</span><span class="n">Explicit</span><span class="p">,</span>
                  <span class="n">problem_type</span><span class="p">:</span> <span class="n">RmsProblemTypes</span> <span class="o">=</span> <span class="n">RmsProblemTypes</span><span class="o">.</span><span class="n">PowerBalance</span><span class="p">,</span>
-                 <span class="n">use_init_values</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">False</span><span class="p">,</span>
                  <span class="n">max_iter</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">1000</span><span class="p">,</span>
                  <span class="n">init_fix_pf_bus_voltages</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">False</span><span class="p">,</span>
                  <span class="n">verbose</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">0</span><span class="p">,</span>
@@ -231,9 +223,6 @@
                  <span class="n">fmi_me_max_continuous_states</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">128</span><span class="p">,</span>
                  <span class="n">fmi_me_max_runtime_evaluations_per_step</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">100000</span><span class="p">,</span>
                  <span class="n">sparse_solver</span><span class="p">:</span> <span class="n">SparseSolver</span> <span class="o">=</span> <span class="n">SparseSolver</span><span class="o">.</span><span class="n">CLU_Numba</span><span class="p">,</span>
-                 <span class="n">use_weighted_newton_correction</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">False</span><span class="p">,</span>
-                 <span class="n">weighted_newton_absolute_tolerance</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">1e-6</span><span class="p">,</span>
-                 <span class="n">weighted_newton_relative_tolerance</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">1e-3</span><span class="p">,</span>
                  <span class="n">bdf_absolute_tolerance</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">1e-6</span><span class="p">,</span>
                  <span class="n">bdf_relative_tolerance</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">1e-3</span><span class="p">,</span>
                  <span class="n">bdf_max_step</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">0.01</span><span class="p">,</span>
@@ -270,12 +259,6 @@
 <span class="sd">            (one iteration per p.u.), which can exhaust max_iter at small time steps.</span>
 <span class="sd">        :param tolerance: Absolute Newton residual tolerance in the default</span>
 <span class="sd">            mode, also used for the initial algebraic projection.</span>
-<span class="sd">        :param use_weighted_newton_correction: Legacy setting; Backward Euler now</span>
-<span class="sd">            consistently uses the residual norm and rejects this when enabled.</span>
-<span class="sd">        :param weighted_newton_absolute_tolerance: Absolute scale for the</span>
-<span class="sd">            weighted correction norm.</span>
-<span class="sd">        :param weighted_newton_relative_tolerance: Relative scale for the</span>
-<span class="sd">            weighted correction norm.</span>
 <span class="sd">        :param bdf_absolute_tolerance: Absolute scale for adaptive BDF step error.</span>
 <span class="sd">        :param bdf_relative_tolerance: Relative scale for adaptive BDF step error.</span>
 <span class="sd">        :param bdf_max_step: Maximum BDF1--5 internal step, also capped by time_step.</span>
@@ -310,15 +293,6 @@
         <span class="bp">self</span><span class="o">.</span><span class="n">time_step</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="n">time_step</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">simulation_time</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="n">simulation_time</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">tolerance</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="n">tolerance</span>
-        <span class="k">for</span> <span class="n">label</span><span class="p">,</span> <span class="n">value</span> <span class="ow">in</span> <span class="p">(</span>
-            <span class="p">(</span><span class="s2">&quot;absolute&quot;</span><span class="p">,</span> <span class="n">weighted_newton_absolute_tolerance</span><span class="p">),</span>
-            <span class="p">(</span><span class="s2">&quot;relative&quot;</span><span class="p">,</span> <span class="n">weighted_newton_relative_tolerance</span><span class="p">),</span>
-        <span class="p">):</span>
-            <span class="k">if</span> <span class="ow">not</span> <span class="n">math</span><span class="o">.</span><span class="n">isfinite</span><span class="p">(</span><span class="n">value</span><span class="p">)</span> <span class="ow">or</span> <span class="n">value</span> <span class="o">&lt;=</span> <span class="mf">0.0</span><span class="p">:</span>
-                <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;RMS weighted Newton </span><span class="si">{</span><span class="n">label</span><span class="si">}</span><span class="s2"> tolerance must be finite and positive&quot;</span><span class="p">)</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">use_weighted_newton_correction</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="nb">bool</span><span class="p">(</span><span class="n">use_weighted_newton_correction</span><span class="p">)</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">weighted_newton_absolute_tolerance</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="n">weighted_newton_absolute_tolerance</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">weighted_newton_relative_tolerance</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="n">weighted_newton_relative_tolerance</span>
         <span class="k">for</span> <span class="n">label</span><span class="p">,</span> <span class="n">value</span> <span class="ow">in</span> <span class="p">((</span><span class="s2">&quot;absolute&quot;</span><span class="p">,</span> <span class="n">bdf_absolute_tolerance</span><span class="p">),</span>
                              <span class="p">(</span><span class="s2">&quot;relative&quot;</span><span class="p">,</span> <span class="n">bdf_relative_tolerance</span><span class="p">)):</span>
             <span class="k">if</span> <span class="ow">not</span> <span class="n">math</span><span class="o">.</span><span class="n">isfinite</span><span class="p">(</span><span class="n">value</span><span class="p">)</span> <span class="ow">or</span> <span class="n">value</span> <span class="o">&lt;=</span> <span class="mf">0.0</span><span class="p">:</span>
@@ -345,7 +319,6 @@
         <span class="bp">self</span><span class="o">.</span><span class="n">bdf_linear_solver</span> <span class="o">=</span> <span class="n">bdf_linear_solver</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">use_block_string_cache</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="n">use_block_string_cache</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">block_string_cache_path</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="n">block_string_cache_path</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">use_init_values</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="n">use_init_values</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">max_iter</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="n">max_iter</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">init_fix_pf_bus_voltages</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="n">init_fix_pf_bus_voltages</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">exclude_ac_deenergised_buses</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="n">exclude_ac_deenergised_buses</span>

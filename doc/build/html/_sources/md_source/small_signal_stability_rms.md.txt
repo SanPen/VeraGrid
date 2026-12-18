@@ -32,30 +32,34 @@ This is the Small-Signal settings page:
 
 ### Small-Signal settings
 
-- **Assessment time (s)**: Time instant where the linearization is evaluated.
-- **Modes**: Number of eigenvalues to compute.
+The GUI defaults are the `SmallSignalStabilityRmsOptions` defaults. The page has no advanced settings.
+
+| GUI setting | Option | Default | Meaning |
+|---|---|---|---|
+| Assessment time | `ss_assessment_time` | `5 s` | Time simulated before the linearization, so the system settles into steady state. With `0`, no simulation runs and the model is linearized at the initialized operating point. |
+| Modes | `k` | `0` (all modes) | Number of eigenvalues to compute. It also selects the numerical path (see below). |
 
 The `Modes` option selects the numerical path used by the driver.
 
-- If `k = 0`, all available modes are computed with the dense algorithm.
+- If `k = 0`, all available modes are computed with the dense algorithm. Use it for small and medium systems, where the complete spectrum is affordable.
 - If `k >= n - 1`, where `n = number of states + number of differential variables`, the driver also falls back to the dense algorithm.
-- If `0 < k < n - 1`, the sparse algorithm is used and returns only `k` modes.
+- If `0 < k < n - 1`, the sparse algorithm is used. It returns the `k` modes **closest to the origin** of the complex plane, which are not necessarily the least damped ones. Use it for large systems, with a `k` large enough to include the modes of interest.
+
+In the API, `k = None` (the `SmallSignalStabilityRmsOptions` default) is equivalent to the GUI value `0`.
 
 ### RMS settings used by the assessment
 
-When `ss_assessment_time > 0.0`, the RMS simulation settings become part of the workflow because the system must first be simulated to the target instant.
+The assessment always builds the standard (`PowerBalance`) RMS problem, whatever **Problem** is selected on the **RMS Dynamics** page. From that page it uses:
 
-- **Integration method**: RMS time-domain integrator used before linearization.
-  - `DynamicIntegrationMethod.DaeBackEuler`
-- **Time step (s)**: RMS integration step used to reach the assessment time.
-- **Maximum iterations**: Nonlinear iterations allowed inside each implicit RMS step.
-- **Initialization method**: RMS initialization strategy used to build the operating point before the simulation starts.
-  - For example: `RmsInitializationMethod.PseudoTransient`
-  - Or: `RmsInitializationMethod.Explicit`
-- **Simulation time**: Must be consistent with the requested assessment time when the RMS simulation is used.
-- **Verbose**: Controls the amount of printed diagnostic information.
+- **Initialization**, **Tolerance**, **Max. iterations** and **Fix power-flow bus voltages**, to build the operating point.
 
-The Small-Signal driver currently advances the pre-assessment RMS simulation with the RMS integration method selected in `RmsOptions` and then evaluates the Jacobians at the requested time.
+When **Assessment time** is greater than zero, the system is first simulated up to that instant with the active RMS event group, and it also uses:
+
+- **Integration**: only **implicit euler** is supported for this pre-simulation. Any other method stops the assessment with an error, so select implicit euler when the assessment time is not zero.
+- **Time step**: the linearization uses the sample at `int(assessment time / time step)`.
+- **Max. iterations** and **Sparse solver**: Newton limit and LU factorization of each step.
+
+The pre-simulation keeps its own Newton tolerance (`1e-7`) and does not locate logic events. **Simulation time** is not used: the run always stops at the assessment time.
 
 ## Numerical Formulation
 
@@ -740,8 +744,7 @@ rms_options = RmsOptions(time_step=0.001,
                          simulation_time=10,
                          tolerance=1e-6,
                          integration_method=DynamicIntegrationMethod.DaeBackEuler,
-                         initialization_method=RmsInitializationMethod.Explicit,
-                         use_init_values=False,
+                         initialization_method=RmsInitializationMethod.Explicit,
                          max_iter=1000,
                          verbose=0)
 

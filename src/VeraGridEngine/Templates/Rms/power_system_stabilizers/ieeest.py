@@ -183,11 +183,11 @@ def build_ieeest_template(vf: VarFactory, name: str | None = None,
         initial = Const(0.0)
     enabled: Expr = Const(1.0)
     if settings.voltage_lower != 0:
-        enabled = enabled*sym.heaviside(voltage-voltage_lower)
+        enabled = enabled * (Const(1.0) - sym.heaviside(voltage_lower - voltage))
     else:
         pass
     if settings.voltage_upper != 0:
-        enabled = enabled*sym.heaviside(voltage_upper-voltage)
+        enabled = enabled * (Const(1.0) - sym.heaviside(voltage - voltage_upper))
     else:
         pass
     output: Var = builder.algebraic('VsPu', enabled*sym.hard_sat(reset, lower, upper),

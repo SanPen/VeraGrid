@@ -265,7 +265,6 @@ def test_rms_catalog_procedural_logic_changes_load_output_during_real_simulation
         tolerance=1e-6,
         integration_method=DynamicIntegrationMethod.DaeBackEuler,
         initialization_method=RmsInitializationMethod.Explicit,
-        use_init_values=False,
         max_iter=1000,
         verbose=0,
     )

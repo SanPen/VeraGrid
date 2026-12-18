@@ -45,7 +45,7 @@ $$
 #### Level 3 — Phase Reference Frame vs. Sequence Components in VeraGrid
 VeraGrid supports two complementary formulations:
 - **Phase Reference Frame (`MethodShortCircuit.phases`):** Models the $3 \times 3$ $abc$ phase network directly without sequence transformations. Sequence generator impedances $Z_0, Z_1, Z_2$ are mapped into the $3 \times 3$ $\vec{Z}_{gen_{abc}}$ matrix via Fortescue's $\vec{a} = e^{j2\pi/3}$, and the fault is stamped directly as $\vec{Y}_f$ on the faulted phase(s) (e.g., only the $(a, a)$ entry $\vec{Y}_f^a$ is nonzero for an `LG` fault on phase `a`). Ideal for unbalanced distribution feeders and arbitrary fault types.
-- **Sequence Components:** Classical symmetrical-component formulation for balanced and unbalanced faults (`FaultType.LG`, `LL`, `DLG`, `LLL`, `LLLG`) using positive ($1$), negative ($2$), and zero ($0$) sequence impedance matrices $\mathbf{Z}$. For a 3-phase fault at bus $i$, the fault current and post-fault voltage vector are:
+- **Sequence Components:** Classical symmetrical-component formulation for balanced and unbalanced faults (`FaultType.LG`, `LL`, `LLG`, `LLL`, `LLLG`) using positive ($1$), negative ($2$), and zero ($0$) sequence impedance matrices $\mathbf{Z}$. For a 3-phase fault at bus $i$, the fault current and post-fault voltage vector are:
 
 $$
 \mathbf{I}_i = -\frac{\mathbf{V}_{\text{pre-failure}, i}}{\mathbf{Z}_{i, i} + z_f}, \qquad \mathbf{V}_{\text{post-failure}} = \mathbf{V}_{\text{pre-failure}} + \mathbf{Z} \mathbf{I}
@@ -67,10 +67,10 @@ $$
 Before running a short-circuit study, verify your `MultiCircuit` contains:
 1. **Solvable Base AC Grid**: At least one Slack bus, valid branch impedances, and loads/generators so the pre-fault power flow converges.
 2. **Generator Short-Circuit Impedances**: Sequence impedances ($Z_0, Z_1, Z_2$) or $3 \times 3$ $abc$ impedance matrices on generators/sources (and zero-sequence branch/transformer parameters for ground faults).
-3. **Fault Definition (`ShortCircuitEvent`)**: Target bus (`device`), `fault_type` (`FaultType.LG`, `LL`, `DLG`, `LLL`, `LLLG`), `method` (`MethodShortCircuit.phases` or sequence), `phases` (e.g., `PhasesShortCircuit.a`), and optional fault impedance $z_f$.
+3. **Fault Definition (`ShortCircuitEvent`)**: Target bus (`device`), `fault_type` (`FaultType.LG`, `LL`, `LLG`, `LLL`, `LLLG`), `method` (`MethodShortCircuit.phases` or sequence), `phases` (e.g., `PhasesShortCircuit.a`), and optional fault impedance $z_f$.
 
 #### Step 2 — Path A: Running Short-Circuit via the VeraGrid GUI
-1. **Attach a Fault Event**: Right-click or select the target bus and attach a **Short-Circuit Event**, specifying the **Fault type** (`LG`, `LL`, `DLG`, `LLL`, `LLLG`), **Method** (phase frame or sequence), affected **Phases**, and fault impedance.
+1. **Attach a Fault Event**: Right-click or select the target bus and attach a **Short-Circuit Event**, specifying the **Fault type** (`LG`, `LL`, `LLG`, `LLL`, `LLLG`), **Method** (phase frame or sequence), affected **Phases**, and fault impedance.
 2. **Run Simulation**: Click **Short-Circuit** on the simulation toolbar (VeraGrid automatically runs the pre-fault power flow if needed).
 3. **Inspect Results**: View post-fault bus voltages, short-circuit power (`SCpower`), and branch fault currents across phases $a, b, c$ or sequences $0, 1, 2$.
 
@@ -252,6 +252,149 @@ resulting in the short-circuit voltage vector for the different buses:
 $$
 \vec{U}_{sc} = \vec{Y}_{\text{linear}}^{-1} \cdot \vec{I}_{N}
 $$
+
+### Fault connections and the meaning of fault impedance
+
+`ShortCircuitEvent.r_fault` and `x_fault` define **one complex impedance**
+$z_f=r_f+jx_f$ in per unit on the system MVA base and the faulted bus's
+line-to-line voltage base. For values in ohms, use
+$Z_{\rm base}=V_{\rm LL,kV}^2/S_{\rm base,MVA}$ and
+$z_f=Z_{f,\Omega}/Z_{\rm base}$. For example, on a 100 MVA, 20 kV base,
+$Z_{\rm base}=4\ \Omega$, so $2+j1\ \Omega$ is $0.5+j0.25$ p.u.
+
+The position of $z_f$ matters. The sketches below show **the fault network
+connected at the faulted bus**, not the source or transmission network. A,
+B and C are conductors; `G` is the ground reference; `o` is an isolated
+connection point. The same $z_f$ is used in each marked branch:
+
+```text
+LG: one phase to ground               LL: two phases connected together
+
+  A ----[ zf ]---- G                   B ----[ zf ]---- C
+  B   (healthy)                        A   (healthy)
+  C   (healthy)
+
+LLG: two separate phase-ground impedances
+
+  B ----[ zf ]---- G
+  C ----[ zf ]---- G                  A   (healthy)
+
+  NOT this different circuit:          B ----+
+                                               +----[ zf ]---- G
+                                       C ----+
+
+LLL: three phases, no ground            LLLG: three phase-ground branches
+
+          A                                  A ----[ zf ]---- G
+         / \                                 B ----[ zf ]---- G
+      [3zf] [3zf]                            C ----[ zf ]---- G
+       /       \
+      B--[3zf]--C
+
+  Equivalent floating star: A, B and C each connect through zf to o;
+  o is NOT connected to ground. Every side of the equivalent delta is 3zf.
+```
+
+For `LLG`, $z_f$ is **not** a single impedance shared by two directly
+shorted phases. For `LLL`, it is the **per-phase star-equivalent impedance**,
+not the impedance of each side of the delta. Confusing these definitions
+changes results for finite impedance. In particular, a delta with $z_f$ per
+side is a different circuit, equivalent to $z_f/3$ per star arm.
+
+For balanced source and network impedances, `LLL` and `LLLG` have the same
+positive-sequence current for the same $z_f$. They are still different physical
+networks: the floating LLL star has no ground connection, while LLLG does.
+For an unbalanced phase-domain network their results need not coincide.
+
+The sequence method computes LG for phase A and LL/LLG for B-C internally,
+then rotates zero- and negative-sequence quantities and the reported current
+to the selected phases. For legacy events with `phases=abc` on an unbalanced
+fault, the historical A or B-C convention remains in effect. The phase method
+requires a phase selection consistent with the fault. The sequence method
+assumes a sequence-model network and a balanced pre-fault state; use the phase
+method for intrinsically unbalanced networks.
+`MethodShortCircuit.sequences_vsc` is a separate converter-limited,
+positive-sequence solver. It supports balanced `LLL` and `LLLG` only; it
+rejects `LG`, `LL`, and `LLG` rather than modelling an unbalanced fault as a
+three-phase fault. The comparisons below concern `sequences` and `phases`.
+
+**Compatibility:** LLG sequence calculations previously put $z_f$ in the
+common ground path; LLL phase calculations previously put $z_f$ on each delta
+side. Those results change when $z_f$ is non-negligible. Existing saved events
+retain their data but now use the connections shown above. A common-ground LLG
+is a different topology and is not represented by these LLG event parameters.
+
+#### Reproducing the OpenDSS comparison
+
+OpenDSS `Fault` is a resistive element. In the following no-load example, the
+20 kV source and feeder use the indicated sequence impedances in ohms. The
+fault is at `F`; export currents after selecting one of the fault statements.
+Phase A is node 1, B is node 2, C is node 3, and node 0 is ground.
+
+```text
+Clear
+New Circuit.FaultComparison basekv=20 pu=1 phases=3 bus1=Source R1=0.2 X1=2 R0=0.4 X0=4
+New Line.Feeder bus1=Source bus2=F phases=3 length=1 units=km R1=0.3 X1=1 R0=0.6 X0=2 C1=0 C0=0
+! Insert exactly one statement from the table below here.
+Set controlmode=off
+Solve
+Export currents fault_currents.csv
+```
+
+| Fault | Example OpenDSS statement for $z_f=2\ \Omega$ |
+|---|---|
+| LG A | `New Fault.Test phases=1 bus1=F.1 r=2` |
+| LL B-C | `New Fault.Test phases=1 bus1=F.2 bus2=F.3 r=2` |
+| LLG B-C | `New Fault.Test phases=2 bus1=F.2.3 r=2` |
+| LLL | `New Fault.Test phases=3 bus1=F.1.2.3 bus2=F.2.3.1 r=6` |
+| LLLG | `New Fault.Test phases=3 bus1=F.1.2.3 r=2` |
+
+Change node numbers to select other phases. In LLL, `r=6` places 6 ohms on
+each delta side, giving the requested 2 ohms per equivalent star arm. The
+exported **receiving-end feeder currents into the fault**, in kA, include
+2.40192 at −56.31° for LG A, 2.98142 at −153.43° for LL B, and 2.57868 at
+−162.74° / 2.91267 at 59.65° for LLG B/C. LLL and LLLG each give 2.95689
+at −50.19° in phase A. The automated test checks all three conductor choices,
+both methods, the phase voltages, and all three OpenDSS phase currents.
+
+For a complex impedance, use an OpenDSS `Reactor` instead of `Fault`, with the
+same bus connections and `R=2 X=1`; use `R=6 X=3` for the LLL delta. The tests
+also compare those independently exported values. OpenDSS cannot stamp a
+zero-ohm `Fault`; VeraGrid's phase method bounds very small impedances at
+$10^{-8}$ p.u. and its driver represents an exact zero by a small finite value.
+
+For reproducibility, these are the OpenDSS feeder currents **into the fault**
+for $z_f=2+j1\ \Omega$. Entries show magnitude in kA and angle in degrees;
+`–` is zero. The test stores both magnitude and angle rather than comparing
+only magnitudes, so an incorrect phase rotation cannot pass unnoticed.
+
+| Fault | A | B | C |
+|---|---:|---:|---:|
+| LG A | 2.03771 ∠ −61.93° | – | – |
+| LG B | – | 2.03771 ∠ 178.07° | – |
+| LG C | – | – | 2.03771 ∠ 58.07° |
+| LL AB | 2.62613 ∠ −36.80° | 2.62613 ∠ 143.20° | – |
+| LL BC | – | 2.62613 ∠ −156.80° | 2.62613 ∠ 23.20° |
+| LL CA | 2.62613 ∠ −96.80° | – | 2.62613 ∠ 83.20° |
+| LLG AB | 2.19529 ∠ −51.17° | 2.38405 ∠ 173.26° | – |
+| LLG BC | – | 2.19529 ∠ −171.17° | 2.38405 ∠ 53.26° |
+| LLG CA | 2.38405 ∠ −66.74° | – | 2.19529 ∠ 68.83° |
+| LLL | 2.44796 ∠ −57.99° | 2.44796 ∠ −177.99° | 2.44796 ∠ 62.01° |
+| LLLG | 2.44796 ∠ −57.99° | 2.44796 ∠ −177.99° | 2.44796 ∠ 62.01° |
+
+The sequence result `ICurrent` reports a single phasor: the affected phase
+for LG, the first phase in the selected cyclic pair for LL, and the affected
+phase with the greatest magnitude for LLG. For LLL/LLLG it reports phase A.
+The phase method also exposes `ICurrentA`, `ICurrentB`, and `ICurrentC`.
+
+The published [Sguerrero94 IEEE 9-bus exercise](https://github.com/Sguerrero94/veragrid-sistemas-potencia/tree/main/07-cortocircuito)
+provides a further regression case: $Z_f=50+j25\ \Omega$ at 230 kV, and
+1.1 p.u. equivalent voltage. It reports 1.455 kA for LLLG, 1.404 kA for LG,
+1.633 kA for LL and 1.444 kA for the larger LLG phase current. Some missing
+parameters were fitted to the reference, so agreement is **not independent
+validation**. VeraGrid uses pre-fault power-flow voltage rather than directly
+implementing the IEC 60909 equivalent-voltage procedure; the test scales the
+linear fault solution to 1.1 p.u. as in the exercise.
 
 ### Single Line-to-Ground Fault (SLG)
 
@@ -1007,10 +1150,14 @@ For `FaultType.LG`, `FaultType.LL`, and `FaultType.LLG` at bus $i$ with fault im
      I_0 = 0, \qquad I_1 = \frac{V_{\text{pre}, i}}{Z_{\text{th}1} + Z_{\text{th}2} + z_f}, \qquad I_2 = -I_1
      $$
    - **Double Line-to-Ground (`LLG`, phases $b$–$c$–ground):**
+     Each faulted conductor has its own $z_f$ to ground. Since $I_a=0$,
+     $I_0+I_1+I_2=0$. Eliminating the fault-point voltages gives the positive
+     sequence $Z_{\rm th1}+z_f$ in series with the parallel combination of
+     $Z_{\rm th2}+z_f$ and $Z_{\rm th0}+z_f$:
      $$
-     I_1 = \frac{V_{\text{pre}, i}}{Z_{\text{th}1} + \dfrac{Z_{\text{th}2}(Z_{\text{th}0} + 3 z_f)}{Z_{\text{th}2} + Z_{\text{th}0} + 3 z_f}}, \qquad
-     I_0 = -I_1 \frac{Z_{\text{th}2}}{Z_{\text{th}2} + Z_{\text{th}0} + 3 z_f}, \qquad
-     I_2 = -I_1 \frac{Z_{\text{th}0} + 3 z_f}{Z_{\text{th}2} + Z_{\text{th}0} + 3 z_f}
+     I_1 = \frac{V_{\text{pre}, i}}{Z_{\text{th}1}+z_f + \dfrac{(Z_{\text{th}2}+z_f)(Z_{\text{th}0}+z_f)}{Z_{\text{th}2} + Z_{\text{th}0} + 2 z_f}}, \qquad
+     I_0 = -I_1 \frac{Z_{\text{th}2}+z_f}{Z_{\text{th}2} + Z_{\text{th}0} + 2 z_f}, \qquad
+     I_2 = -I_1 \frac{Z_{\text{th}0}+z_f}{Z_{\text{th}2} + Z_{\text{th}0} + 2 z_f}
      $$
 3. **Post-Fault Sequence Voltages:**
    Solve $Y_0 \Delta \mathbf{V}_0 = \mathbf{I}_{0,\text{vec}}$, $Y_1 \Delta \mathbf{V}_1 = \mathbf{I}_{1,\text{vec}}$, $Y_2 \Delta \mathbf{V}_2 = \mathbf{I}_{2,\text{vec}}$, then:
@@ -1075,7 +1222,7 @@ Solve
 | :--- | :---: | :---: |
 | `LG` (phase $a$) | $44.816\ \angle -80.20^\circ$ | $44.796\ \angle -80.20^\circ$ |
 | `LL` (phases $b$–$c$) | $64.866\ \angle -170.32^\circ$ | $64.836\ \angle -170.32^\circ$ |
-| `LLG` (phases $b$–$c$–g) | $66.696\ \angle\ 176.08^\circ$ | $66.974\ \angle\ 175.62^\circ$ |
+| `LLG` (phase $c$ is largest) | $66.816\ \angle\ 23.80^\circ$ | Within 0.5% and 0.5° |
 
 #### Example 3 — 138 kV Meshed 3-Bus, 2-Source Ring
 

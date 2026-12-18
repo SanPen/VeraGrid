@@ -189,7 +189,7 @@ not modified by import.
 | HYGOV2 / HYGOV2D / HYGOV2DU | Cascaded-PI hydraulic governor | Explicit speed PI, governor PI, gate-velocity compensation, permanent/transient gate droop, rate/travel stops and linear inverse-response water column. Six states with enabled speed integral gain; zero permanent droop is supported. Direct parent in 33–35; direct deadband variant in 35; exact 33 wrapper allocation is NI=0/NC=19/NS=6/NV=2. Turbine rating/base and actual initial power are explicit. Water constants remain operating-point-specific. |
 | PIDGOV / PIDGOVD / PIDGOVDU | Hydraulic PID with calibrated gate/power characteristic | Electrical-power or gate feedback, droop-path transducer, separately filtered PI/derivative, two controller filters, signed gate velocities/travel stops, monotone four-point characteristic/inverse, fixed water-column response and raw-speed damping. Direct parent retains one feedback ICON; 35 deadband variant retains it and adds three CONs; exact 33 wrapper allocation is NI=1/NC=23/NS=7/NV=2. Native curve extends its outer linear segments; runtime equivalence of extrapolation remains unverified. |
 | GASTD / IEESGOD / HYGOVD / TGOV1D | Asymmetric-deadband gas, steam and hydro governors | Direct layouts are reviewed in 35 and provisionally inherited by 36; profile-33 GASTDU/IEESGODU/HYGOVDU/TGOV1DU have distinct exact user-allocation contracts. Positive TRATE selects turbine base, zero machine base. Raw-speed damping remains outside control deadbands. See the family note for hydraulic correction and TGOV1D base-footnote interpretation. |
-| GGOV1 / GGOV1D | Tracked fuel-valve governor and turbine | Explicit signed droop selection, fuel-speed scaling, PID/tracked load PI, finite valve/load-output slew limits, electrical reset and turbine-base conversion. GGOV1D direct layout is reviewed for 35 and provisionally inherited by 36; older wrappers remain distinct. Zero TENG/KA, positive KPGOV/KPLOAD/KILOAD/TFLOAD, and fixed load cap are required. Unsupported configurations block the complete host. Native builder now exposes four physical inputs; old saved graphs retain their prior equations. |
+| GGOV1 / GGOV1D | Tracked fuel-valve governor and turbine | Explicit signed droop selection, fuel-speed scaling, PID/tracked load PI, finite valve/load-output slew limits, electrical reset and turbine-base conversion. GGOV1D applies its speed-deadband output to acceleration, fuel and damping, as observed in the 35.5 binary; threshold behavior remains unverified. The direct layout is reviewed for 35 and provisionally inherited by 36; older wrappers remain distinct. Nonnegative TENG uses sampled delay; positive KA and ASET enable trial-sampled acceleration limiting, while either zero bypasses it. Positive KPGOV/KPLOAD/TFLOAD, nonnegative KILOAD and a fixed load cap are required. Finite-step PSS/E trajectory agreement remains unverified. Old saved graphs retain their prior equations. |
 | IEEEG1 | Multi-stage steam turbine governor | Twenty constants plus an explicit second-machine bus/character-ID header. Valve rate and position stops, exact zero-time steam stages and separate shaft outputs. Import currently requires JBUS=0 and zero second-shaft fractions; cross-compound records inhibit activation of both exact machine identities. |
 | IEEEG1D | Steam governor with asymmetric speed deadband | Direct 35 layout adds deadband and turbine rating; 36 inherits this profile provisionally. The 33.10 IEEEG1SDU wrapper is reviewed separately; other wrappers remain unsupported. Same single-shaft restriction; positive TRATE selects turbine MW base, zero selects machine MVA base. |
 | GGOV1DU / IEEEG1SDU / IEEEG3DU | Release-owned legacy governor bindings | Profile 33 only: exact USRMDL calling/allocation contracts, named payloads and preserved source headers. Reuses the corresponding physical governor equations with existing rating/base conversions. Unknown native-looking user names and changed allocations never acquire a binding implicitly. Later wrapper profiles remain unreviewed. See the legacy research note for source-table discrepancies and inherited restrictions. |
@@ -228,7 +228,7 @@ not modified by import.
 | DC3A | Motor-driven rheostat excitation | Twelve ordered constants agree in versions 33/35. Range-normalized bounded rheostat travel and parallel strict-threshold rapid forcing feed a saturated rotating field with a separate VEMIN memory stop. Positive sensing time adds a third state; TR=0 removes sensing memory exactly. |
 | IEEET3 / IEEEX3 | Loaded compound-transformer excitation | Twelve constants with explicit KP/KI, the phasor transformer source and square-root field-current loading. IEEET3 clips total forcing; IEEEX3 clips transformer supply before adding regulator forcing. Four states with positive sensing/regulator times; exact zero-time stages, field washout and lower field stop. Source KI=0 requests unreviewed design calibration and remains unsupported. |
 | ESAC8B | PID-controlled rotating exciter | Fifteen ordered constants; parallel PID, limited amplifier, saturated nonnegative field circuit, explicit KE/VRMAX only. Zero KE/VRMAX source calibration selectors remain unsupported. PID integral windup is retained; zero KI/KD/TR/TA select exact structural bypasses. This is distinct from native AC8B. |
-| SCRX | Controlled-rectifier exciter | Live terminal-bus or independent supply and reverse-current crowbar discharge, with separate sensed/terminal voltages. Zero TE removes the regulator state exactly; TB must remain positive. |
+| SCRX | Controlled-rectifier exciter | Live terminal-bus or independent supply and reverse-current crowbar discharge, with separate sensed/terminal voltages. For positive discharge voltage, the output is the greater of bridge and discharge voltages, matching the inspected PSS/E SCRXZ output branch. Zero TE removes the regulator state exactly; TB must remain positive. PSS/E also uses an algebraic regulator for some positive TE values depending on timestep; that finite-step behavior remains unverified in VeraGrid. |
 | ESST3A | Static exciter | Only the reviewed `TA=0` structure is activated; the adapter supplies the required regulator limits and current scaling. |
 | EXAC1 | AC exciter | Explicitly binds live field-current terms and initialization to the host machine. |
 | EXAC1A | AC exciter with output-voltage rate feedback | Reuses the reviewed forward winding/rectifier equations but senses rectified Efd in the stabilizing loop. Its feedback memory initializes to Efd, not the internal exciter field-current equivalent. Positive TR/TB/TA/TE/TF realization only. |
@@ -255,16 +255,16 @@ not modified by import.
 | EXAC4 | Alternator-fed controlled bridge | Input voltage-error clipping, phase compensation and unrestricted amplifier memory followed by external field-voltage clipping. Both output limits shift with live generator field current. |
 | ESAC4A | Alternator-fed controlled bridge | UEL high-value gate after phase compensation and non-windup amplifier limits. Only the upper capability shifts with field current; a moving bound is enforced immediately at the output. |
 | GAST | Gas-turbine governor | Three-state fuel-valve, fuel-flow and exhaust-temperature dynamics; a thermal low-value gate and non-windup valve limits precede mechanical-power output. |
-| IEESGO | Steam-turbine governor | Speed compensation and weighted steam-chest/reheater/crossover stages. Reviewed zero-time stages become algebraic. |
+| IEESGO | Steam-turbine governor | Speed compensation and weighted steam-chest/reheater/crossover stages. Governor correction declares valve-tracking limits; backward Euler and adaptive BDF project these in vectorized and non-vectorized RMS problems. Aligned reference steps were tested; unaligned discontinuities and other solver paths need validation. Exact zero-time stages become algebraic; small positive time constants and PSS/E limiter trajectories remain to be validated. |
 | IEEEG2 | Linear hydro governor | Retains speed-reference, droop and the nonminimum-phase water-column response; supports an algebraic zero-T1 speed filter. |
 | STAB1 | Speed stabilizer | Washout plus two lead-lag compensators, with explicit K/T and lead/lag ratio semantics. |
 | STAB2A | Power stabilizer | Full triple-washout and parallel/output-filter transfer function; uses machine-base electrical power. |
 | STAB3 | Power-reference stabilizer | Watt transducer, reference subtraction and filtered negative derivative. |
 | STAB4 | Power stabilizer | Derivative reset, two phase compensators, output filters and asymmetric voltage limits. |
 | STABNI | Power stabilizer | Double reset and fourth-order shaping; zero transducer time removes that state. |
-| IEEEST | Single-input stabilizer | Full quadratic-over-fourth-order input filter, two phase stages, reset or unity-numerator mode, output saturation and compensated-voltage supervision. Reviewed selectors: rotor speed deviation, machine-base electrical power, local/remote bus voltage. |
-| IEE2ST | Dual-input stabilizer | Two signed-gain transducers add before reset and three phase stages. Each selector independently supports the reviewed measurements above, including two remote bus voltages. |
-| ST2CUT | Dual-input stabilizer | Revisions 33–36 import both selected transducers, three phase stages and cutoffs relative to initialized terminal voltage. Each input supports disabled, local speed, machine-base electromagnetic torque or accelerating power, and local/remote AC voltage; frequency and voltage derivative remain rejected. A loaded-network disturbance has been exercised. |
+| IEEEST | Single-input stabilizer | Full quadratic-over-fourth-order input filter, two phase stages, reset or unity-numerator mode, output saturation and compensated-voltage supervision. Enabled voltage limits include equality, matching the inspected PSS/E output branch. Reviewed selectors: rotor speed deviation, machine-base electrical power, local/remote bus voltage. |
+| IEE2ST | Dual-input stabilizer | Two signed-gain transducers add before reset and three phase stages. Absolute supervisory voltage limits include equality, matching the inspected PSS/E branch. Each selector independently supports the reviewed measurements above, including two remote bus voltages. |
+| ST2CUT | Dual-input stabilizer | Revisions 33–36 import both selected transducers, three phase stages and cutoffs relative to initialized terminal voltage. The inspected PSS/E voltage-gate branch remains enabled at equality. Each input supports disabled, local speed, machine-base electromagnetic torque or accelerating power, and local/remote AC voltage; frequency and voltage derivative remain rejected. A loaded-network disturbance has been exercised. |
 | OSTB2T | Ontario Hydro delta-omega stabilizer | Speed washout and two lead-lag stages, TANG-filtered terminal-voltage path, output limits and TSEAL/T-ON/T-OFF S1 switching. Reviewed 33.10/35.2 local speed, terminal-voltage and field-voltage host inputs. |
 | COMP | Reactive voltage compensator | Uses the signed convention `Vc = abs(Vt - j*Xe*It)` with machine-base current. |
 | IEEEVC | Complex voltage compensator | Uses the existing rectangular `abs(Vt + (Rc+j*Xc)*It)` component with explicit machine-base current conversion. |
@@ -607,13 +607,13 @@ The binding has not yet been validated against an independent trajectory.
 | Multi-Terminal dc Line Models | — | `MTDC1T`, `MTDC2T`, `MTDC3T` |
 | VSC dc Line Models | — | `HVDCPL1`, `VSCDCT` |
 | FACTS Device Models | — | `CSTCNT`, `SVSMO3T2` |
-| Generic Renewable Generator Models | `REGCA1` (restricted paired assemblies), `DERA1` (35.2; reviewed local configuration), `WT3G1` (33; restricted four-record single-turbine assembly), `WT4G1` (33; restricted WT4G1/WT4E1 pair) | `PVGU1`, `REGCAU2`, `REGCBU1`, `WT1G1`, `WT2G1`, `WT3G2`, `WT4G2` |
-| Generic Renewable Electrical Control Models | `REECA1` (restricted REGCA1 pair; ambiguous zero VDL curves unresolved), `REECB1`/`REECBU1` (33; restricted local REGCA1/REGCAU1 pair), `REECC1` (35.2) / `REECCU1` (33; restricted local converter pair), `WT3E1` (33; restricted WT3 assembly), `WT4E1` (33; restricted WT4 pair) | `PVEU1`, `REECDU1`, `WT2E1`, `WT4E2` |
+| Generic Renewable Generator Models | `REGCA1` (restricted paired assemblies; 34 schema only), `DERA1` (35.2; reviewed local configuration), `WT3G1` (33; restricted four-record single-turbine assembly), `WT4G1` (33; restricted WT4G1/WT4E1 pair) | `PVGU1`, `REGCAU2`, `REGCBU1`, `WT1G1`, `WT2G1`, `WT3G2`, `WT4G2` |
+| Generic Renewable Electrical Control Models | `REECA1` (restricted REGCA1 pair; ambiguous zero VDL curves unresolved), `REECB1` (33 and restricted 35 fixed-Q mode) / `REECBU1` (33; restricted local converter pair), `REECC1` (35.2) / `REECCU1` (33; restricted local converter pair), `WT3E1` (33; restricted WT3 assembly), `WT4E1` (33; restricted WT4 pair) | `PVEU1`, `REECDU1`, `WT2E1`, `WT4E2` |
 | Generic Renewable Drive Train Models | `WT3T1` (33; restricted WT3 assembly), `WTDTA1` (35.2; restricted renewable assembly) | `PANELU1`, `WT12T1` |
 | Generic Renewable Pitch Control Models | `WT3P1` (33; restricted WT3 assembly), `WTPTA1` (35.2; restricted renewable assembly) | `IRRADU1` |
 | Generic Renewable Aerodynamic Models | `WTARA1` (35.2; restricted renewable assembly) | `WT12A1`, `WT12A1U_B` |
 | Generic Renewable Torque Control Models | `WTTQA1` (35.2; restricted renewable assembly) | — |
-| Generic Renewable Plant Control Models | — | `REAX4BU1`, `REAX3BU1`, `REPCA1`, `REPCTA1` |
+| Generic Renewable Plant Control Models | `REPCA1` (34 schema only; 35 restricted local Q control, Fflag 0 or zero-droop Fflag 1 with REECB1) | `REAX4BU1`, `REAX3BU1`, `REPCTA1` |
 | Switched Shunt Models | — | `ABBSVC1`, `ABBSVC2`, `CHSVCT`, `CHSVCT2`, `CSSCST`, `SVSMO1T2`, `SVSMO1T3`, `SVSMO2T2`, `SVSMO2T3`, `SWSHNT`, `SWSHNT2` |
 | Branch Device Models | — | `CRANIT` |
 | Machine and Wind Machine Protection Models | — | `LOEXR1T`, `MCREPWU1`, `NRCGP3U`, `VPERHZU1` |
@@ -636,11 +636,11 @@ action semantics are not yet connected to the PSS/E machine host.
 
 `REECB1` and version-33 direct or reviewed `USRMDL` `REECBU1` records retain five ICONs and 25 CONs. A restricted version-33 local
 `REGCA1` or `REGCAU1` / `REECB1` or `REECBU1` assembly supports local fixed-Q or power-factor mode with
-`VFLAG=QFLAG=0` and all PI gains zero, and proportional voltage mode with
+`QFLAG=0` and either VFLAG with inactive, nonnegative PI gains, and proportional voltage mode with
 `VFLAG=QFLAG=1`, `PFFLAG=0`, nonnegative `KQP,KQI,KVI` and live `KVP`,
 with either current priority. Nonzero integral states use hard-clamped WECC-style
 nonwindup bounds and linked antiwindup; active priority uses the moving reactive
-current-circle bounds. Both modes require
+current-circle bounds. Direct profile-35 REECB1 is restricted to local PFFLAG=QFLAG=0; the version-35 binary freezes its unused PI and power-factor filter states. Both modes require
 `BUSR=0` and binary current priority. Power-factor mode requires positive source
 active power. `TRV` must be nonnegative, and nonzero `KQV`
 requires automatic initial voltage reference (`VREF0=0`). The injection deadband and limits must contain zero; `TIQ`, `TPORD`
@@ -649,6 +649,12 @@ limits must contain zero. The DYR path uses WECC derivative-rate limits and
 has a connected reference-step test. The fixed-Q path also accepts local
 `REPCAU1` Q control with `VCFLAG=REFFLAG=FFLAG=0`, no remote measurement and
 `KI=KPG=KIG=0`; its connected reactive-reference step has been exercised.
+Direct profile-35 `REPCA1` also connects local reactive control and, for Fflag 1,
+active-power control when both frequency-droop gains are zero. Nonzero droop
+remains rejected until live bus frequency is available. Positive source reactive
+KI and, when Fflag 1, active KIG are required because zero-gain fallback is
+not yet reproduced. A two-bus reference-step test covers scalar and vectorized
+RMS problems; independent PSS/E trajectories remain unavailable.
 Other settings, mechanical controls and other conversion profiles remain
 unresolved. Both current priorities and Q signs have equilibrium coverage; a
 connected load-change test exercises the current response. A separate connected

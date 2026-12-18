@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <ui version="4.0">
  <class>EmtSettingsWidget</class>
- <widget class="QWidget" name="EmtSettingsWidget">
+ <widget class="QWidget" name="EmtSettingsWidget"><property name="styleSheet"><string notr="true">QComboBox, QAbstractSpinBox { min-height: 1.5em; max-height: 1.5em; padding-top: 3px; padding-bottom: 3px; }</string></property>
   <layout class="QGridLayout" name="gridLayout_41">
    <item row="1" column="0" colspan="3">
     <widget class="Line" name="line_67">
@@ -154,7 +154,7 @@
      </property>
     </widget>
    </item>
-   <item row="2" column="0" rowspan="2" colspan="3">
+   <item row="2" column="0" rowspan="2" colspan="3" alignment="Qt::AlignmentFlag::AlignTop">
     <widget class="QFrame" name="frame_116">
      <property name="frameShape">
       <enum>QFrame::Shape::NoFrame</enum>
@@ -163,10 +163,10 @@
       <enum>QFrame::Shadow::Raised</enum>
      </property>
      <layout class="QGridLayout" name="gridLayout_5">
-      <item row="5" column="3">
-       <widget class="QDoubleSpinBox" name="emt_sim_time_spinBox">
+      <item row="4" column="3">
+       <widget class="QDoubleSpinBox" name="emt_sim_time_spinBox"><property name="minimumSize"><size><width>250</width><height>0</height></size></property><property name="maximumSize"><size><width>250</width><height>16777215</height></size></property>
         <property name="toolTip">
-         <string>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Initial time for the simulation. &lt;/p&gt;&lt;p&gt;In practice this is used to slow down troublesome solutions.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</string>
+         <string>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Total simulated time.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</string>
         </property>
         <property name="suffix">
          <string> s</string>
@@ -184,12 +184,12 @@
          <double>0.010000000000000</double>
         </property>
         <property name="value">
-         <double>0.010000000000000</double>
+         <double>0.020000000000000</double>
         </property>
        </widget>
       </item>
-      <item row="4" column="3">
-       <widget class="QSpinBox" name="tolerance_emt_spinBox">
+      <item row="3" column="3">
+       <widget class="QSpinBox" name="tolerance_emt_spinBox"><property name="minimumSize"><size><width>250</width><height>0</height></size></property><property name="maximumSize"><size><width>250</width><height>16777215</height></size></property>
         <property name="toolTip">
          <string>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Error tolerance of the method&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</string>
         </property>
@@ -203,7 +203,7 @@
          <number>15</number>
         </property>
         <property name="value">
-         <number>4</number>
+         <number>6</number>
         </property>
        </widget>
       </item>
@@ -214,7 +214,7 @@
         </property>
        </widget>
       </item>
-      <item row="4" column="0" colspan="2">
+      <item row="3" column="0" colspan="2">
        <widget class="QLabel" name="label_434">
         <property name="text">
          <string>Tolerance</string>
@@ -222,13 +222,7 @@
        </widget>
       </item>
       <item row="0" column="3">
-       <widget class="QComboBox" name="emt_integration_method_comboBox">
-        <property name="minimumSize">
-         <size>
-          <width>200</width>
-          <height>0</height>
-         </size>
-        </property>
+       <widget class="QComboBox" name="emt_integration_method_comboBox"><property name="minimumSize"><size><width>250</width><height>0</height></size></property><property name="maximumSize"><size><width>250</width><height>16777215</height></size></property>
         <property name="editable">
          <bool>false</bool>
         </property>
@@ -253,30 +247,44 @@
        </widget>
       </item>
       <item row="1" column="3">
-       <widget class="QComboBox" name="emt_initialization_method_comboBox" />
-      </item>
-      <item row="3" column="0">
-       <widget class="QLabel" name="label_438">
-        <property name="text">
-         <string>Solver</string>
-        </property>
+       <widget class="QComboBox" name="emt_initialization_method_comboBox"><property name="minimumSize"><size><width>250</width><height>0</height></size></property><property name="maximumSize"><size><width>250</width><height>16777215</height></size></property>
+        <item>
+         <property name="text">
+          <string>explicit</string>
+         </property>
+        </item>
+        <item>
+         <property name="text">
+          <string>consistent newton</string>
+         </property>
+        </item>
+        <item>
+         <property name="text">
+          <string>pseudo-transient</string>
+         </property>
+        </item>
+        <item>
+         <property name="text">
+          <string>auto</string>
+         </property>
+        </item>
        </widget>
       </item>
-      <item row="0" column="0" colspan="2">
+            <item row="0" column="0" colspan="2">
        <widget class="QLabel" name="label_432">
         <property name="text">
          <string>Integration</string>
         </property>
        </widget>
       </item>
-      <item row="5" column="0" colspan="3">
+      <item row="4" column="0" colspan="3">
        <widget class="QLabel" name="label_435">
         <property name="text">
          <string>Simulation time</string>
         </property>
        </widget>
       </item>
-      <item row="6" column="0" colspan="2">
+      <item row="5" column="0" colspan="2">
        <widget class="QLabel" name="label_436">
         <property name="text">
          <string>Time step</string>
@@ -284,23 +292,18 @@
        </widget>
       </item>
       <item row="2" column="3">
-       <widget class="QComboBox" name="emt_problem_comboBox">
+       <widget class="QComboBox" name="emt_problem_comboBox"><property name="minimumSize"><size><width>250</width><height>0</height></size></property><property name="maximumSize"><size><width>250</width><height>16777215</height></size></property>
         <item>
          <property name="text">
           <string>standard</string>
          </property>
         </item>
-        <item>
-         <property name="text">
-          <string>vectorized</string>
-         </property>
-        </item>
        </widget>
       </item>
-      <item row="6" column="3">
-       <widget class="QDoubleSpinBox" name="emt_h_spinBox">
+      <item row="5" column="3">
+       <widget class="QDoubleSpinBox" name="emt_h_spinBox"><property name="minimumSize"><size><width>250</width><height>0</height></size></property><property name="maximumSize"><size><width>250</width><height>16777215</height></size></property>
         <property name="toolTip">
-         <string>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Initial time for the simulation. &lt;/p&gt;&lt;p&gt;In practice this is used to slow down troublesome solutions.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</string>
+         <string>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Integration time step.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</string>
         </property>
         <property name="suffix">
          <string> s</string>
@@ -318,7 +321,7 @@
          <double>0.001000000000000</double>
         </property>
         <property name="value">
-         <double>0.000001000000000</double>
+         <double>0.000005000000000</double>
         </property>
        </widget>
       </item>
@@ -328,9 +331,6 @@
          <string>Initialization</string>
         </property>
        </widget>
-      </item>
-      <item row="3" column="3">
-       <widget class="QComboBox" name="emt_solver_type_comboBox" />
       </item>
       <property name="leftMargin">
        <number>0</number>
@@ -360,7 +360,8 @@
      </widget>
     </widget>
    </item>
-   <item row="0" column="3">
+   <item row="0" column="3" alignment="Qt::AlignmentFlag::AlignLeft|Qt::AlignmentFlag::AlignBottom"><widget class="QToolButton" name="emt_advanced_toolButton"><property name="text"><string>Advanced settings</string></property><property name="checkable"><bool>true</bool></property><property name="checked"><bool>false</bool></property><property name="toolButtonStyle"><enum>Qt::ToolButtonStyle::ToolButtonTextBesideIcon</enum></property><property name="autoRaise"><bool>true</bool></property><property name="arrowType"><enum>Qt::ArrowType::RightArrow</enum></property></widget></item><item row="2" rowspan="2" column="3" alignment="Qt::AlignmentFlag::AlignTop"><widget class="QFrame" name="emt_advanced_frame"><property name="frameShape"><enum>QFrame::Shape::NoFrame</enum></property><layout class="QGridLayout" name="emt_advanced_layout"><property name="leftMargin"><number>12</number></property><property name="topMargin"><number>0</number></property><property name="rightMargin"><number>0</number></property><property name="bottomMargin"><number>0</number></property><item row="0" column="0" colspan="2"><widget class="QLabel" name="emt_solver_title_label"><property name="font"><font><bold>true</bold></font></property><property name="text"><string>Solver</string></property></widget></item><item row="1" column="0" colspan="2"><widget class="Line" name="emt_solver_line"><property name="orientation"><enum>Qt::Orientation::Horizontal</enum></property></widget></item><item row="2" column="0"><widget class="QLabel" name="emt_solver_type_label"> <property name="text"><string>Jacobian backend</string> </property></widget> </item> <item row="2" column="1"><widget class="QComboBox" name="emt_solver_type_comboBox"><property name="minimumSize"><size><width>250</width><height>0</height></size></property><property name="maximumSize"><size><width>250</width><height>16777215</height></size></property> <item><property name="text"> <string>symbolic</string></property> </item> <item><property name="text"> <string>structural AD</string></property> </item> <item><property name="text"> <string>structural compiled</string></property> </item> <item><property name="text"> <string>automatic AD</string></property> </item></widget> </item> <item row="3" column="0"><widget class="QLabel" name="emt_sparse_solver_label"> <property name="text"><string>Sparse solver</string> </property></widget> </item> <item row="3" column="1"><widget class="QComboBox" name="emt_sparse_solver_comboBox"><property name="minimumSize"><size><width>250</width><height>0</height></size></property><property name="maximumSize"><size><width>250</width><height>16777215</height></size></property> <property name="toolTip"><string>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Sparse LU used by the Newton corrections. An unavailable solver falls back to SuperLU.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</string> </property></widget> </item> <item row="4" column="0"><widget class="QLabel" name="emt_compiled_warmup_policy_label"> <property name="text"><string>Compiled warm-up</string> </property></widget> </item> <item row="4" column="1"><widget class="QComboBox" name="emt_compiled_warmup_policy_comboBox"><property name="minimumSize"><size><width>250</width><height>0</height></size></property><property name="maximumSize"><size><width>250</width><height>16777215</height></size></property> <property name="toolTip"><string>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Kernel warm-up policy. Only used by the structural compiled backend.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</string> </property></widget> </item><item row="5" column="0" colspan="2"><spacer name="emt_initialization_spacer"><property name="orientation"><enum>Qt::Orientation::Vertical</enum></property><property name="sizeType"><enum>QSizePolicy::Policy::Fixed</enum></property><property name="sizeHint" stdset="0"><size><width>0</width><height>10</height></size></property></spacer></item><item row="6" column="0" colspan="2"><widget class="QLabel" name="emt_initialization_title_label"><property name="font"><font><bold>true</bold></font></property><property name="text"><string>Initialization</string></property></widget></item><item row="7" column="0" colspan="2"><widget class="Line" name="emt_initialization_line"><property name="orientation"><enum>Qt::Orientation::Horizontal</enum></property></widget></item><item row="8" column="0"><widget class="QLabel" name="emt_init_newton_tol_label"> <property name="text"><string>Newton tolerance</string> </property></widget> </item> <item row="8" column="1"><widget class="QSpinBox" name="emt_init_newton_tol_spinBox"><property name="minimumSize"><size><width>250</width><height>0</height></size></property><property name="maximumSize"><size><width>250</width><height>16777215</height></size></property> <property name="toolTip"><string>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Residual tolerance of the initialization Newton and PTC solvers.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</string> </property> <property name="prefix"><string>1e-</string> </property> <property name="minimum"><number>1</number> </property> <property name="maximum"><number>15</number> </property> <property name="value"><number>8</number> </property></widget> </item> <item row="9" column="0"><widget class="QLabel" name="emt_init_newton_max_iter_label"> <property name="text"><string>Newton max. iterations</string> </property></widget> </item> <item row="9" column="1"><widget class="QSpinBox" name="emt_init_newton_max_iter_spinBox"><property name="minimumSize"><size><width>250</width><height>0</height></size></property><property name="maximumSize"><size><width>250</width><height>16777215</height></size></property> <property name="toolTip"><string>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Maximum initialization Newton iterations.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</string> </property> <property name="minimum"><number>1</number> </property> <property name="maximum"><number>1000</number> </property> <property name="value"><number>20</number> </property></widget> </item> <item row="10" column="0" colspan="2"><widget class="QCheckBox" name="emt_init_newton_backtracking_checkBox"> <property name="toolTip"><string>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Use backtracking in the initialization Newton solver.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</string> </property> <property name="text"><string>Newton backtracking</string> </property> <property name="checked"><bool>true</bool> </property></widget> </item> <item row="11" column="0"><widget class="QLabel" name="emt_init_ptc_dtau0_label"> <property name="text"><string>PTC initial pseudo-time step</string> </property></widget> </item> <item row="11" column="1"><widget class="QDoubleSpinBox" name="emt_init_ptc_dtau0_spinBox"><property name="minimumSize"><size><width>250</width><height>0</height></size></property><property name="maximumSize"><size><width>250</width><height>16777215</height></size></property> <property name="toolTip"><string>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Initial pseudo-transient continuation step.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</string> </property> <property name="decimals"><number>6</number> </property> <property name="minimum"><double>1e-06</double> </property> <property name="maximum"><double>1000000.0</double> </property> <property name="singleStep"><double>0.1</double> </property> <property name="value"><double>1.0</double> </property></widget> </item> <item row="12" column="0"><widget class="QLabel" name="emt_init_ptc_dtau_min_label"> <property name="text"><string>PTC min. pseudo-time step</string> </property></widget> </item> <item row="12" column="1"><widget class="QSpinBox" name="emt_init_ptc_dtau_min_spinBox"><property name="minimumSize"><size><width>250</width><height>0</height></size></property><property name="maximumSize"><size><width>250</width><height>16777215</height></size></property> <property name="toolTip"><string>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Smallest pseudo-transient continuation step.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</string> </property> <property name="prefix"><string>1e-</string> </property> <property name="minimum"><number>1</number> </property> <property name="maximum"><number>15</number> </property> <property name="value"><number>6</number> </property></widget> </item> <item row="13" column="0"><widget class="QLabel" name="emt_init_ptc_dtau_max_label"> <property name="text"><string>PTC max. pseudo-time step</string> </property></widget> </item> <item row="13" column="1"><widget class="QDoubleSpinBox" name="emt_init_ptc_dtau_max_spinBox"><property name="minimumSize"><size><width>250</width><height>0</height></size></property><property name="maximumSize"><size><width>250</width><height>16777215</height></size></property> <property name="toolTip"><string>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Largest pseudo-transient continuation step.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</string> </property> <property name="decimals"><number>6</number> </property> <property name="minimum"><double>1e-06</double> </property> <property name="maximum"><double>1000000.0</double> </property> <property name="singleStep"><double>1.0</double> </property> <property name="value"><double>10.0</double> </property></widget> </item> <item row="14" column="0"><widget class="QLabel" name="emt_init_ptc_max_iter_label"> <property name="text"><string>PTC max. iterations</string> </property></widget> </item> <item row="14" column="1"><widget class="QSpinBox" name="emt_init_ptc_max_iter_spinBox"><property name="minimumSize"><size><width>250</width><height>0</height></size></property><property name="maximumSize"><size><width>250</width><height>16777215</height></size></property> <property name="toolTip"><string>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Maximum pseudo-transient continuation iterations.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</string> </property> <property name="minimum"><number>1</number> </property> <property name="maximum"><number>100000</number> </property> <property name="value"><number>60</number> </property></widget> </item> <item row="15" column="0" colspan="2"><widget class="QCheckBox" name="emt_init_ptc_backward_euler_residual_checkBox"> <property name="toolTip"><string>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Use the backward Euler residual in the pseudo-transient continuation.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</string> </property> <property name="text"><string>PTC backward Euler residual</string> </property> <property name="checked"><bool>false</bool> </property></widget> </item> <item row="16" column="0" colspan="2"><widget class="QCheckBox" name="emt_init_allow_state_equilibrium_checkBox"> <property name="toolTip"><string>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Use equilibrium equations for states without an initialization equation.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</string> </property> <property name="text"><string>Allow state equilibrium</string> </property> <property name="checked"><bool>true</bool> </property></widget> </item> <item row="17" column="0" colspan="2"><widget class="QCheckBox" name="emt_init_fix_pf_bus_voltages_checkBox"> <property name="toolTip"><string>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Keep the bus voltages at their power-flow values during initialization.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</string> </property> <property name="text"><string>Fix power-flow bus voltages</string> </property> <property name="checked"><bool>false</bool> </property></widget> </item> <item row="18" column="0" colspan="2"><widget class="QCheckBox" name="emt_init_fix_seeded_states_checkBox"> <property name="toolTip"><string>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Keep seeded differential states fixed in the global initializer.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</string> </property> <property name="text"><string>Fix seeded states</string> </property> <property name="checked"><bool>true</bool> </property></widget> </item><item row="19" column="0" colspan="2"><spacer name="emt_newton_spacer"><property name="orientation"><enum>Qt::Orientation::Vertical</enum></property><property name="sizeType"><enum>QSizePolicy::Policy::Fixed</enum></property><property name="sizeHint" stdset="0"><size><width>0</width><height>10</height></size></property></spacer></item><item row="20" column="0" colspan="2"><widget class="QLabel" name="emt_newton_title_label"><property name="font"><font><bold>true</bold></font></property><property name="text"><string>Newton robustness</string></property></widget></item><item row="21" column="0" colspan="2"><widget class="Line" name="emt_newton_line"><property name="orientation"><enum>Qt::Orientation::Horizontal</enum></property></widget></item><item row="22" column="0" colspan="2"><widget class="QCheckBox" name="emt_newton_enable_backtracking_checkBox"> <property name="toolTip"><string>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Use backtracking line search in the time-step Newton solver.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</string> </property> <property name="text"><string>Backtracking</string> </property> <property name="checked"><bool>false</bool> </property></widget> </item> <item row="23" column="0"><widget class="QLabel" name="emt_newton_backtracking_beta_label"> <property name="text"><string>Backtracking factor</string> </property></widget> </item> <item row="23" column="1"><widget class="QDoubleSpinBox" name="emt_newton_backtracking_beta_spinBox"><property name="minimumSize"><size><width>250</width><height>0</height></size></property><property name="maximumSize"><size><width>250</width><height>16777215</height></size></property> <property name="toolTip"><string>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Step reduction factor of each backtracking iteration.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</string> </property> <property name="decimals"><number>2</number> </property> <property name="minimum"><double>0.01</double> </property> <property name="maximum"><double>0.99</double> </property> <property name="singleStep"><double>0.05</double> </property> <property name="value"><double>0.5</double> </property></widget> </item> <item row="24" column="0"><widget class="QLabel" name="emt_newton_backtracking_min_alpha_label"> <property name="text"><string>Backtracking min. step</string> </property></widget> </item> <item row="24" column="1"><widget class="QSpinBox" name="emt_newton_backtracking_min_alpha_spinBox"><property name="minimumSize"><size><width>250</width><height>0</height></size></property><property name="maximumSize"><size><width>250</width><height>16777215</height></size></property> <property name="toolTip"><string>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Smallest backtracking step fraction.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</string> </property> <property name="prefix"><string>1e-</string> </property> <property name="minimum"><number>1</number> </property> <property name="maximum"><number>15</number> </property> <property name="value"><number>4</number> </property></widget> </item> <item row="25" column="0"><widget class="QLabel" name="emt_newton_backtracking_max_iter_label"> <property name="text"><string>Backtracking max. iterations</string> </property></widget> </item> <item row="25" column="1"><widget class="QSpinBox" name="emt_newton_backtracking_max_iter_spinBox"><property name="minimumSize"><size><width>250</width><height>0</height></size></property><property name="maximumSize"><size><width>250</width><height>16777215</height></size></property> <property name="toolTip"><string>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Maximum backtracking iterations per Newton step.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</string> </property> <property name="minimum"><number>1</number> </property> <property name="maximum"><number>100</number> </property> <property name="value"><number>6</number> </property></widget> </item> <item row="26" column="0" colspan="2"><widget class="QCheckBox" name="emt_newton_enable_fallback_checkBox"> <property name="toolTip"><string>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Retry a failed Newton step with the fallback solver.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</string> </property> <property name="text"><string>Fallback solver</string> </property> <property name="checked"><bool>false</bool> </property></widget> </item><item row="27" column="0" colspan="2"><spacer name="emt_fmi_spacer"><property name="orientation"><enum>Qt::Orientation::Vertical</enum></property><property name="sizeType"><enum>QSizePolicy::Policy::Fixed</enum></property><property name="sizeHint" stdset="0"><size><width>0</width><height>10</height></size></property></spacer></item><item row="28" column="0" colspan="2"><widget class="QLabel" name="emt_fmi_title_label"><property name="font"><font><bold>true</bold></font></property><property name="text"><string>FMI</string></property></widget></item><item row="29" column="0" colspan="2"><widget class="Line" name="emt_fmi_line"><property name="orientation"><enum>Qt::Orientation::Horizontal</enum></property></widget></item><item row="30" column="0"><widget class="QLabel" name="emt_fmi_state_event_time_tolerance_label"> <property name="text"><string>Event time tolerance</string> </property></widget> </item> <item row="30" column="1"><widget class="QSpinBox" name="emt_fmi_state_event_time_tolerance_spinBox"><property name="minimumSize"><size><width>250</width><height>0</height></size></property><property name="maximumSize"><size><width>250</width><height>16777215</height></size></property> <property name="toolTip"><string>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;FMI model-exchange state-event time tolerance.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</string> </property> <property name="prefix"><string>1e-</string> </property> <property name="suffix"><string> s</string> </property> <property name="minimum"><number>1</number> </property> <property name="maximum"><number>15</number> </property> <property name="value"><number>9</number> </property></widget> </item> <item row="31" column="0"><widget class="QLabel" name="emt_fmi_state_event_max_iterations_label"> <property name="text"><string>Max. event iterations</string> </property></widget> </item> <item row="31" column="1"><widget class="QSpinBox" name="emt_fmi_state_event_max_iterations_spinBox"><property name="minimumSize"><size><width>250</width><height>0</height></size></property><property name="maximumSize"><size><width>250</width><height>16777215</height></size></property> <property name="toolTip"><string>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Maximum FMI state-event bisections.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</string> </property> <property name="minimum"><number>1</number> </property> <property name="maximum"><number>10000</number> </property> <property name="value"><number>32</number> </property></widget> </item> <item row="32" column="0"><widget class="QLabel" name="emt_fmi_me_newton_absolute_tolerance_label"> <property name="text"><string>Newton absolute tolerance</string> </property></widget> </item> <item row="32" column="1"><widget class="QSpinBox" name="emt_fmi_me_newton_absolute_tolerance_spinBox"><property name="minimumSize"><size><width>250</width><height>0</height></size></property><property name="maximumSize"><size><width>250</width><height>16777215</height></size></property> <property name="toolTip"><string>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Absolute scale of the FMI model-exchange Newton residual.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</string> </property> <property name="prefix"><string>1e-</string> </property> <property name="minimum"><number>1</number> </property> <property name="maximum"><number>15</number> </property> <property name="value"><number>8</number> </property></widget> </item> <item row="33" column="0"><widget class="QLabel" name="emt_fmi_me_newton_relative_tolerance_label"> <property name="text"><string>Newton relative tolerance</string> </property></widget> </item> <item row="33" column="1"><widget class="QSpinBox" name="emt_fmi_me_newton_relative_tolerance_spinBox"><property name="minimumSize"><size><width>250</width><height>0</height></size></property><property name="maximumSize"><size><width>250</width><height>16777215</height></size></property> <property name="toolTip"><string>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Relative scale of the FMI model-exchange Newton residual.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</string> </property> <property name="prefix"><string>1e-</string> </property> <property name="minimum"><number>1</number> </property> <property name="maximum"><number>15</number> </property> <property name="value"><number>8</number> </property></widget> </item> <item row="34" column="0"><widget class="QLabel" name="emt_fmi_me_newton_max_iterations_label"> <property name="text"><string>Newton max. iterations</string> </property></widget> </item> <item row="34" column="1"><widget class="QSpinBox" name="emt_fmi_me_newton_max_iterations_spinBox"><property name="minimumSize"><size><width>250</width><height>0</height></size></property><property name="maximumSize"><size><width>250</width><height>16777215</height></size></property> <property name="toolTip"><string>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Maximum FMI model-exchange Newton updates per step.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</string> </property> <property name="minimum"><number>1</number> </property> <property name="maximum"><number>100</number> </property> <property name="value"><number>20</number> </property></widget> </item> <item row="35" column="0"><widget class="QLabel" name="emt_fmi_me_max_continuous_states_label"> <property name="text"><string>Max. continuous states</string> </property></widget> </item> <item row="35" column="1"><widget class="QSpinBox" name="emt_fmi_me_max_continuous_states_spinBox"><property name="minimumSize"><size><width>250</width><height>0</height></size></property><property name="maximumSize"><size><width>250</width><height>16777215</height></size></property> <property name="toolTip"><string>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Maximum FMI model-exchange state dimension.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</string> </property> <property name="minimum"><number>1</number> </property> <property name="maximum"><number>128</number> </property> <property name="value"><number>128</number> </property></widget> </item> <item row="36" column="0"><widget class="QLabel" name="emt_fmi_me_max_runtime_evaluations_per_step_label"> <property name="text"><string>Max. evaluations per step</string> </property></widget> </item> <item row="36" column="1"><widget class="QSpinBox" name="emt_fmi_me_max_runtime_evaluations_per_step_spinBox"><property name="minimumSize"><size><width>250</width><height>0</height></size></property><property name="maximumSize"><size><width>250</width><height>16777215</height></size></property> <property name="toolTip"><string>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Runtime call limit for one FMI model-exchange step.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</string> </property> <property name="minimum"><number>1</number> </property> <property name="maximum"><number>10000000</number> </property> <property name="value"><number>100000</number> </property></widget> </item></layout></widget></item>
+   <item row="0" column="4">
     <spacer name="hspacer_EmtSettingsWidget">
      <property name="orientation">
       <enum>Qt::Orientation::Horizontal</enum>

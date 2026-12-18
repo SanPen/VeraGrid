@@ -175,7 +175,7 @@ def test_imported_acceleration_governor_runs_connected_rms(enabled: bool, solver
     tokens: list[str] = fuel_governor_record('GGOV1').split()
     tokens[3 + 27] = '10' if enabled else '0'
     tokens[3 + 28] = '.1'
-    tokens[3 + 26] = '0'
+    tokens[3 + 26] = '.00001'
     assert source.add_auxiliary(parse_dyr(
         "1 'GENROU' '01' 8 .03 .4 .05 4 2 1.8 1.7 .3 .55 .25 .2 0 0 /\n" + ' '.join(tokens), version=35))
     grid: gce.MultiCircuit = psse_to_veragrid(source, logger=Logger())

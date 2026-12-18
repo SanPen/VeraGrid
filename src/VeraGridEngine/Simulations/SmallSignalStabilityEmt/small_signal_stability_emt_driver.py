@@ -343,7 +343,7 @@ class SmallSignalStabilityEmtDriver(SimulationDriverTemplate):
         t_full: Vec = sim_result[0]
         y_full: Mat = sim_result[1]
 
-        steps_per_period: int = int(self.sss_options.target_period / h)
+        steps_per_period: int = int(round(self.sss_options.target_period / h))
         expected_samples: int = int(np.ceil(self.sss_options.ss_assessment_time / h)) + 1
         static_params: Vec = np.array([c.value for c in params_values], dtype=np.float64)
         # A completed period must belong to a finite, fully converged assessment.

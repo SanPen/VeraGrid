@@ -168,6 +168,8 @@ class RmsProblemDae(RmsProblemTemplate):
         - Store residual equations
         - Store sparsity patterns
     """
+    supports_state_limit_projection: bool = True
+
     VARS_NAME = "vrs"
     VARIABLE_PARAMS_NAME = "vprms"
     CONSTANT_PARAMS_NAME = "cprms"
@@ -200,6 +202,7 @@ class RmsProblemDae(RmsProblemTemplate):
         "_small_signal_reference_column",
         "_state_vars",
         "_state_eqs",
+        "_model_state_eq_start_idx",
         "_state_eq_source_ids",
         "_diff_vars",
         "_variable_parameters",
@@ -330,6 +333,7 @@ class RmsProblemDae(RmsProblemTemplate):
         # when vectorizing this will be a list of lists
         self._state_vars: List[Var] = list()
         self._state_eqs: List[Expr] = list()
+        self._model_state_eq_start_idx: Dict[int, int] = dict()
         self._state_eq_source_ids: List[str | None] = list()
         self._diff_vars: List[Var] = list()
         # when vectorizing this will be a list of lists
@@ -2555,6 +2559,7 @@ class RmsProblemDae(RmsProblemTemplate):
             self._diff_vars.append(v)
             self._n_diff += 1
 
+        self._model_state_eq_start_idx[mdl.uid] = len(self._state_eqs)
         self._state_eqs.extend(mdl.state_eqs)
         self._algebraic_eqs.extend(mdl.algebraic_eqs)
         # Cache identities are optional metadata. An uncached simulation must

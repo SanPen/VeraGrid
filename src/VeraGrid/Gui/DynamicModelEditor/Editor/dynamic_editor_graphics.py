@@ -6203,11 +6203,10 @@ class DiagramScene(QGraphicsScene):
                     copy_action = None
                     paste_action = None
 
-                # Root interface ovals are part of the device contract and can
-                # only be renamed from this menu.
-                if is_variable_item:
+                # Individual and grouped device boundaries share the editor's
+                # removal protection, including when drawn as measurements.
+                if self.editor is not None and self.editor.is_protected_interface_item(item):
                     remove_action = None
-                    color_action = None
                 else:
                     remove_action = gf.add_menu_entry(
                         menu=menu,
@@ -6215,6 +6214,10 @@ class DiagramScene(QGraphicsScene):
                         icon_path=":/Icons/icons/delete.png",
                     )
                     show_menu_shortcut(remove_action, QtGui.QKeySequence(Qt.Key.Key_Delete))
+
+                if is_variable_item:
+                    color_action = None
+                else:
                     color_action = gf.add_menu_entry(
                         menu=menu,
                         text=self.tr("Change Color"),

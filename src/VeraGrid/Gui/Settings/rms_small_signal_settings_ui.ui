@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <ui version="4.0">
  <class>RmsSmallSignalSettingsWidget</class>
- <widget class="QWidget" name="RmsSmallSignalSettingsWidget">
+ <widget class="QWidget" name="RmsSmallSignalSettingsWidget"><property name="styleSheet"><string notr="true">QComboBox, QAbstractSpinBox { min-height: 1.5em; max-height: 1.5em; padding-top: 3px; padding-bottom: 3px; }</string></property>
   <layout class="QGridLayout" name="outerGrid_RmsSmallSignalSettingsWidget">
    <item row="0" column="0">
     <widget class="QFrame" name="headerFrame_RmsSmallSignalSettingsWidget">
@@ -161,9 +161,9 @@
      </property>
      <layout class="QGridLayout" name="bodyGrid_RmsSmallSignalSettingsWidget">
       <item row="0" column="1">
-       <widget class="QDoubleSpinBox" name="rms_ss_assessment_time_spinBox">
+       <widget class="QDoubleSpinBox" name="rms_ss_assessment_time_spinBox"><property name="minimumSize"><size><width>250</width><height>0</height></size></property><property name="maximumSize"><size><width>250</width><height>16777215</height></size></property>
         <property name="toolTip">
-         <string>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Initial time for the simulation. &lt;/p&gt;&lt;p&gt;In practice this is used to slow down troublesome solutions.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</string>
+         <string>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Time simulated before the analysis so the system settles into steady state.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</string>
         </property>
         <property name="suffix">
          <string>s</string>
@@ -181,7 +181,7 @@
          <double>0.010000000000000</double>
         </property>
         <property name="value">
-         <double>0.000000000000000</double>
+         <double>5.000000000000000</double>
         </property>
        </widget>
       </item>
@@ -200,7 +200,7 @@
        </widget>
       </item>
       <item row="1" column="1">
-       <widget class="QSpinBox" name="rms_small_signal_modes_number_spinBox">
+       <widget class="QSpinBox" name="rms_small_signal_modes_number_spinBox"><property name="minimumSize"><size><width>250</width><height>0</height></size></property><property name="maximumSize"><size><width>250</width><height>16777215</height></size></property>
         <property name="toolTip">
          <string>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Number of modes.&lt;br/&gt;If zero, all modes are included and the calculation is done using dense matrices.&lt;br/&gt;If a number of modes greater than zero is given the calculation is sparse.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</string>
         </property>

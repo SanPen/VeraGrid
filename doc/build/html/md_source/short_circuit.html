@@ -10,7 +10,7 @@
       <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=b86133f3" />
       <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=9edc463e" />
       <link rel="stylesheet" type="text/css" href="../_static/graphviz.css?v=4ae1632d" />
-      <link rel="stylesheet" type="text/css" href="../_static/style.css?v=551622eb" />
+      <link rel="stylesheet" type="text/css" href="../_static/style.css?v=bf3fee60" />
 
   
       <script src="../_static/jquery.js?v=5d32c60e"></script>
@@ -55,6 +55,8 @@
 <li class="toctree-l1"><a class="reference internal" href="device_relationships.html">🌟 Device Relationship Graph</a></li>
 <li class="toctree-l1"><a class="reference internal" href="model_debugging.html">🪲 Model debugging</a></li>
 <li class="toctree-l1"><a class="reference internal" href="file_operations.html">💾 File loading and saving</a></li>
+<li class="toctree-l1"><a class="reference internal" href="import.html">📥 Importing data</a></li>
+<li class="toctree-l1"><a class="reference internal" href="export.html">📤 Exporting data</a></li>
 <li class="toctree-l1"><a class="reference internal" href="topology.html">🌵 Topology</a></li>
 <li class="toctree-l1"><a class="reference internal" href="clustering.html">🎳 Clustering</a></li>
 <li class="toctree-l1"><a class="reference internal" href="grid_reduction.html">👾 Grid Reduction</a></li>
@@ -86,6 +88,10 @@
 <li class="toctree-l3"><a class="reference internal" href="#linearisation">Linearisation</a></li>
 <li class="toctree-l3"><a class="reference internal" href="#induced-electromotive-force">Induced Electromotive Force</a></li>
 <li class="toctree-l3"><a class="reference internal" href="#norton-current-and-short-circuit-voltage">Norton Current and Short-Circuit Voltage</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#fault-connections-and-the-meaning-of-fault-impedance">Fault connections and the meaning of fault impedance</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#reproducing-the-opendss-comparison">Reproducing the OpenDSS comparison</a></li>
+</ul>
+</li>
 <li class="toctree-l3"><a class="reference internal" href="#single-line-to-ground-fault-slg">Single Line-to-Ground Fault (SLG)</a></li>
 <li class="toctree-l3"><a class="reference internal" href="#line-to-line-fault-ll">Line-to-Line Fault (LL)</a></li>
 <li class="toctree-l3"><a class="reference internal" href="#double-line-to-ground-fault-dlg">Double Line-to-Ground Fault (DLG)</a></li>
@@ -209,7 +215,7 @@ equipment failures and human error.</p>
 <p>VeraGrid supports two complementary formulations:</p>
 <ul class="simple">
 <li><p><strong>Phase Reference Frame (<code class="docutils literal notranslate"><span class="pre">MethodShortCircuit.phases</span></code>):</strong> Models the <img class="math" src="../_images/math/679c5d9dbdc2f5079c0c554856efdae3d27b5d80.svg" alt="3 \times 3"/> <img class="math" src="../_images/math/a5c37ff3d40bfb398ee50cc7c5011eacc70d35c4.svg" alt="abc"/> phase network directly without sequence transformations. Sequence generator impedances <img class="math" src="../_images/math/e6843065ef82df9fc2dac349182cc6d7817ec5ee.svg" alt="Z_0, Z_1, Z_2"/> are mapped into the <img class="math" src="../_images/math/679c5d9dbdc2f5079c0c554856efdae3d27b5d80.svg" alt="3 \times 3"/> <img class="math" src="../_images/math/cfcb28303e98b9afd7bdb4079f3bf3ddbf1f785c.svg" alt="\vec{Z}_{gen_{abc}}"/> matrix via Fortescue’s <img class="math" src="../_images/math/d3a35dc49c08891370ba54633c7adbb81bea56ff.svg" alt="\vec{a} = e^{j2\pi/3}"/>, and the fault is stamped directly as <img class="math" src="../_images/math/c07ed3c76f76810638982ee85b063b6f1d95bc77.svg" alt="\vec{Y}_f"/> on the faulted phase(s) (e.g., only the <img class="math" src="../_images/math/ecb258970b60dd294bdac636fc6a461e6496c935.svg" alt="(a, a)"/> entry <img class="math" src="../_images/math/61b7389e546d3637c64bb8177b02c5dbad4d2d04.svg" alt="\vec{Y}_f^a"/> is nonzero for an <code class="docutils literal notranslate"><span class="pre">LG</span></code> fault on phase <code class="docutils literal notranslate"><span class="pre">a</span></code>). Ideal for unbalanced distribution feeders and arbitrary fault types.</p></li>
-<li><p><strong>Sequence Components:</strong> Classical symmetrical-component formulation for balanced and unbalanced faults (<code class="docutils literal notranslate"><span class="pre">FaultType.LG</span></code>, <code class="docutils literal notranslate"><span class="pre">LL</span></code>, <code class="docutils literal notranslate"><span class="pre">DLG</span></code>, <code class="docutils literal notranslate"><span class="pre">LLL</span></code>, <code class="docutils literal notranslate"><span class="pre">LLLG</span></code>) using positive (<img class="math" src="../_images/math/ec830c85a5fbb48028fe797044da6bdfb924c2fa.svg" alt="1"/>), negative (<img class="math" src="../_images/math/d94997a2318fec7e8e5bc4d8d79bb633675f9411.svg" alt="2"/>), and zero (<img class="math" src="../_images/math/31fdf41b39df23c95e52c5aef07f59d9adf82f3c.svg" alt="0"/>) sequence impedance matrices <img class="math" src="../_images/math/69abb7c4c81274d1d404c2b0eaeb56326c905715.svg" alt="\mathbf{Z}"/>. For a 3-phase fault at bus <img class="math" src="../_images/math/5aa339d4daf45a810dda332e3c80a0698e526e04.svg" alt="i"/>, the fault current and post-fault voltage vector are:</p></li>
+<li><p><strong>Sequence Components:</strong> Classical symmetrical-component formulation for balanced and unbalanced faults (<code class="docutils literal notranslate"><span class="pre">FaultType.LG</span></code>, <code class="docutils literal notranslate"><span class="pre">LL</span></code>, <code class="docutils literal notranslate"><span class="pre">LLG</span></code>, <code class="docutils literal notranslate"><span class="pre">LLL</span></code>, <code class="docutils literal notranslate"><span class="pre">LLLG</span></code>) using positive (<img class="math" src="../_images/math/ec830c85a5fbb48028fe797044da6bdfb924c2fa.svg" alt="1"/>), negative (<img class="math" src="../_images/math/d94997a2318fec7e8e5bc4d8d79bb633675f9411.svg" alt="2"/>), and zero (<img class="math" src="../_images/math/31fdf41b39df23c95e52c5aef07f59d9adf82f3c.svg" alt="0"/>) sequence impedance matrices <img class="math" src="../_images/math/69abb7c4c81274d1d404c2b0eaeb56326c905715.svg" alt="\mathbf{Z}"/>. For a 3-phase fault at bus <img class="math" src="../_images/math/5aa339d4daf45a810dda332e3c80a0698e526e04.svg" alt="i"/>, the fault current and post-fault voltage vector are:</p></li>
 </ul>
 <div class="math">
 <p><img src="../_images/math/683ba688f729f447f768ad15c30ffbfe0cf49800.svg" alt="\mathbf{I}_i = -\frac{\mathbf{V}_{\text{pre-failure}, i}}{\mathbf{Z}_{i, i} + z_f}, \qquad \mathbf{V}_{\text{post-failure}} = \mathbf{V}_{\text{pre-failure}} + \mathbf{Z} \mathbf{I}"/></p>
@@ -253,13 +259,13 @@ equipment failures and human error.</p>
 <ol class="arabic simple">
 <li><p><strong>Solvable Base AC Grid</strong>: At least one Slack bus, valid branch impedances, and loads/generators so the pre-fault power flow converges.</p></li>
 <li><p><strong>Generator Short-Circuit Impedances</strong>: Sequence impedances (<img class="math" src="../_images/math/e6843065ef82df9fc2dac349182cc6d7817ec5ee.svg" alt="Z_0, Z_1, Z_2"/>) or <img class="math" src="../_images/math/679c5d9dbdc2f5079c0c554856efdae3d27b5d80.svg" alt="3 \times 3"/> <img class="math" src="../_images/math/a5c37ff3d40bfb398ee50cc7c5011eacc70d35c4.svg" alt="abc"/> impedance matrices on generators/sources (and zero-sequence branch/transformer parameters for ground faults).</p></li>
-<li><p><strong>Fault Definition (<code class="docutils literal notranslate"><span class="pre">ShortCircuitEvent</span></code>)</strong>: Target bus (<code class="docutils literal notranslate"><span class="pre">device</span></code>), <code class="docutils literal notranslate"><span class="pre">fault_type</span></code> (<code class="docutils literal notranslate"><span class="pre">FaultType.LG</span></code>, <code class="docutils literal notranslate"><span class="pre">LL</span></code>, <code class="docutils literal notranslate"><span class="pre">DLG</span></code>, <code class="docutils literal notranslate"><span class="pre">LLL</span></code>, <code class="docutils literal notranslate"><span class="pre">LLLG</span></code>), <code class="docutils literal notranslate"><span class="pre">method</span></code> (<code class="docutils literal notranslate"><span class="pre">MethodShortCircuit.phases</span></code> or sequence), <code class="docutils literal notranslate"><span class="pre">phases</span></code> (e.g., <code class="docutils literal notranslate"><span class="pre">PhasesShortCircuit.a</span></code>), and optional fault impedance <img class="math" src="../_images/math/78c9fefbebc66dd69176261fcf372327f7d494b9.svg" alt="z_f"/>.</p></li>
+<li><p><strong>Fault Definition (<code class="docutils literal notranslate"><span class="pre">ShortCircuitEvent</span></code>)</strong>: Target bus (<code class="docutils literal notranslate"><span class="pre">device</span></code>), <code class="docutils literal notranslate"><span class="pre">fault_type</span></code> (<code class="docutils literal notranslate"><span class="pre">FaultType.LG</span></code>, <code class="docutils literal notranslate"><span class="pre">LL</span></code>, <code class="docutils literal notranslate"><span class="pre">LLG</span></code>, <code class="docutils literal notranslate"><span class="pre">LLL</span></code>, <code class="docutils literal notranslate"><span class="pre">LLLG</span></code>), <code class="docutils literal notranslate"><span class="pre">method</span></code> (<code class="docutils literal notranslate"><span class="pre">MethodShortCircuit.phases</span></code> or sequence), <code class="docutils literal notranslate"><span class="pre">phases</span></code> (e.g., <code class="docutils literal notranslate"><span class="pre">PhasesShortCircuit.a</span></code>), and optional fault impedance <img class="math" src="../_images/math/78c9fefbebc66dd69176261fcf372327f7d494b9.svg" alt="z_f"/>.</p></li>
 </ol>
 </section>
 <section id="step-2-path-a-running-short-circuit-via-the-veragrid-gui">
 <h4>Step 2 — Path A: Running Short-Circuit via the VeraGrid GUI<a class="headerlink" href="#step-2-path-a-running-short-circuit-via-the-veragrid-gui" title="Link to this heading"></a></h4>
 <ol class="arabic simple">
-<li><p><strong>Attach a Fault Event</strong>: Right-click or select the target bus and attach a <strong>Short-Circuit Event</strong>, specifying the <strong>Fault type</strong> (<code class="docutils literal notranslate"><span class="pre">LG</span></code>, <code class="docutils literal notranslate"><span class="pre">LL</span></code>, <code class="docutils literal notranslate"><span class="pre">DLG</span></code>, <code class="docutils literal notranslate"><span class="pre">LLL</span></code>, <code class="docutils literal notranslate"><span class="pre">LLLG</span></code>), <strong>Method</strong> (phase frame or sequence), affected <strong>Phases</strong>, and fault impedance.</p></li>
+<li><p><strong>Attach a Fault Event</strong>: Right-click or select the target bus and attach a <strong>Short-Circuit Event</strong>, specifying the <strong>Fault type</strong> (<code class="docutils literal notranslate"><span class="pre">LG</span></code>, <code class="docutils literal notranslate"><span class="pre">LL</span></code>, <code class="docutils literal notranslate"><span class="pre">LLG</span></code>, <code class="docutils literal notranslate"><span class="pre">LLL</span></code>, <code class="docutils literal notranslate"><span class="pre">LLLG</span></code>), <strong>Method</strong> (phase frame or sequence), affected <strong>Phases</strong>, and fault impedance.</p></li>
 <li><p><strong>Run Simulation</strong>: Click <strong>Short-Circuit</strong> on the simulation toolbar (VeraGrid automatically runs the pre-fault power flow if needed).</p></li>
 <li><p><strong>Inspect Results</strong>: View post-fault bus voltages, short-circuit power (<code class="docutils literal notranslate"><span class="pre">SCpower</span></code>), and branch fault currents across phases <img class="math" src="../_images/math/f3e9c0f8802f9478f66d29f8d7f658d87ab684a1.svg" alt="a, b, c"/> or sequences <img class="math" src="../_images/math/0b9c5af8fc91a5c6f8d301d97531027bd56d6e87.svg" alt="0, 1, 2"/>.</p></li>
 </ol>
@@ -414,6 +420,205 @@ resulting in the short-circuit voltage vector for the different buses:</p>
 <div class="math">
 <p><img src="../_images/math/2fb267b5cb23d7710bea1526ca1785188edb8b40.svg" alt="\vec{U}_{sc} = \vec{Y}_{\text{linear}}^{-1} \cdot \vec{I}_{N}"/></p>
 </div></section>
+<section id="fault-connections-and-the-meaning-of-fault-impedance">
+<h3>Fault connections and the meaning of fault impedance<a class="headerlink" href="#fault-connections-and-the-meaning-of-fault-impedance" title="Link to this heading"></a></h3>
+<p><code class="docutils literal notranslate"><span class="pre">ShortCircuitEvent.r_fault</span></code> and <code class="docutils literal notranslate"><span class="pre">x_fault</span></code> define <strong>one complex impedance</strong>
+<img class="math" src="../_images/math/266208296687eda9a0f56af00d9d42b3f510560c.svg" alt="z_f=r_f+jx_f"/> in per unit on the system MVA base and the faulted bus’s
+line-to-line voltage base. For values in ohms, use
+<img class="math" src="../_images/math/687b61dcb3eba643cec19d73652f635760510d70.svg" alt="Z_{\rm base}=V_{\rm LL,kV}^2/S_{\rm base,MVA}"/> and
+<img class="math" src="../_images/math/60579fed5bc640ca78ed03b4a7d0eb4f8809d974.svg" alt="z_f=Z_{f,\Omega}/Z_{\rm base}"/>. For example, on a 100 MVA, 20 kV base,
+<img class="math" src="../_images/math/10759d50496338742d0bdbf1a52e3c2781fe5188.svg" alt="Z_{\rm base}=4\ \Omega"/>, so <img class="math" src="../_images/math/8db9f6e8891f5a628c94e7e0ef49446165cff6f3.svg" alt="2+j1\ \Omega"/> is <img class="math" src="../_images/math/7e9ff576003abb3ef315ad81bcf52db4a97cc2e3.svg" alt="0.5+j0.25"/> p.u.</p>
+<p>The position of <img class="math" src="../_images/math/78c9fefbebc66dd69176261fcf372327f7d494b9.svg" alt="z_f"/> matters. The sketches below show <strong>the fault network
+connected at the faulted bus</strong>, not the source or transmission network. A,
+B and C are conductors; <code class="docutils literal notranslate"><span class="pre">G</span></code> is the ground reference; <code class="docutils literal notranslate"><span class="pre">o</span></code> is an isolated
+connection point. The same <img class="math" src="../_images/math/78c9fefbebc66dd69176261fcf372327f7d494b9.svg" alt="z_f"/> is used in each marked branch:</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>LG: one phase to ground               LL: two phases connected together
+
+  A ----[ zf ]---- G                   B ----[ zf ]---- C
+  B   (healthy)                        A   (healthy)
+  C   (healthy)
+
+LLG: two separate phase-ground impedances
+
+  B ----[ zf ]---- G
+  C ----[ zf ]---- G                  A   (healthy)
+
+  NOT this different circuit:          B ----+
+                                               +----[ zf ]---- G
+                                       C ----+
+
+LLL: three phases, no ground            LLLG: three phase-ground branches
+
+          A                                  A ----[ zf ]---- G
+         / \                                 B ----[ zf ]---- G
+      [3zf] [3zf]                            C ----[ zf ]---- G
+       /       \
+      B--[3zf]--C
+
+  Equivalent floating star: A, B and C each connect through zf to o;
+  o is NOT connected to ground. Every side of the equivalent delta is 3zf.
+</pre></div>
+</div>
+<p>For <code class="docutils literal notranslate"><span class="pre">LLG</span></code>, <img class="math" src="../_images/math/78c9fefbebc66dd69176261fcf372327f7d494b9.svg" alt="z_f"/> is <strong>not</strong> a single impedance shared by two directly
+shorted phases. For <code class="docutils literal notranslate"><span class="pre">LLL</span></code>, it is the <strong>per-phase star-equivalent impedance</strong>,
+not the impedance of each side of the delta. Confusing these definitions
+changes results for finite impedance. In particular, a delta with <img class="math" src="../_images/math/78c9fefbebc66dd69176261fcf372327f7d494b9.svg" alt="z_f"/> per
+side is a different circuit, equivalent to <img class="math" src="../_images/math/987e8f294c5cc497bd0ec5a91d51bd8833f7e245.svg" alt="z_f/3"/> per star arm.</p>
+<p>For balanced source and network impedances, <code class="docutils literal notranslate"><span class="pre">LLL</span></code> and <code class="docutils literal notranslate"><span class="pre">LLLG</span></code> have the same
+positive-sequence current for the same <img class="math" src="../_images/math/78c9fefbebc66dd69176261fcf372327f7d494b9.svg" alt="z_f"/>. They are still different physical
+networks: the floating LLL star has no ground connection, while LLLG does.
+For an unbalanced phase-domain network their results need not coincide.</p>
+<p>The sequence method computes LG for phase A and LL/LLG for B-C internally,
+then rotates zero- and negative-sequence quantities and the reported current
+to the selected phases. For legacy events with <code class="docutils literal notranslate"><span class="pre">phases=abc</span></code> on an unbalanced
+fault, the historical A or B-C convention remains in effect. The phase method
+requires a phase selection consistent with the fault. The sequence method
+assumes a sequence-model network and a balanced pre-fault state; use the phase
+method for intrinsically unbalanced networks.
+<code class="docutils literal notranslate"><span class="pre">MethodShortCircuit.sequences_vsc</span></code> is a separate converter-limited,
+positive-sequence solver. It supports balanced <code class="docutils literal notranslate"><span class="pre">LLL</span></code> and <code class="docutils literal notranslate"><span class="pre">LLLG</span></code> only; it
+rejects <code class="docutils literal notranslate"><span class="pre">LG</span></code>, <code class="docutils literal notranslate"><span class="pre">LL</span></code>, and <code class="docutils literal notranslate"><span class="pre">LLG</span></code> rather than modelling an unbalanced fault as a
+three-phase fault. The comparisons below concern <code class="docutils literal notranslate"><span class="pre">sequences</span></code> and <code class="docutils literal notranslate"><span class="pre">phases</span></code>.</p>
+<p><strong>Compatibility:</strong> LLG sequence calculations previously put <img class="math" src="../_images/math/78c9fefbebc66dd69176261fcf372327f7d494b9.svg" alt="z_f"/> in the
+common ground path; LLL phase calculations previously put <img class="math" src="../_images/math/78c9fefbebc66dd69176261fcf372327f7d494b9.svg" alt="z_f"/> on each delta
+side. Those results change when <img class="math" src="../_images/math/78c9fefbebc66dd69176261fcf372327f7d494b9.svg" alt="z_f"/> is non-negligible. Existing saved events
+retain their data but now use the connections shown above. A common-ground LLG
+is a different topology and is not represented by these LLG event parameters.</p>
+<section id="reproducing-the-opendss-comparison">
+<h4>Reproducing the OpenDSS comparison<a class="headerlink" href="#reproducing-the-opendss-comparison" title="Link to this heading"></a></h4>
+<p>OpenDSS <code class="docutils literal notranslate"><span class="pre">Fault</span></code> is a resistive element. In the following no-load example, the
+20 kV source and feeder use the indicated sequence impedances in ohms. The
+fault is at <code class="docutils literal notranslate"><span class="pre">F</span></code>; export currents after selecting one of the fault statements.
+Phase A is node 1, B is node 2, C is node 3, and node 0 is ground.</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>Clear
+New Circuit.FaultComparison basekv=20 pu=1 phases=3 bus1=Source R1=0.2 X1=2 R0=0.4 X0=4
+New Line.Feeder bus1=Source bus2=F phases=3 length=1 units=km R1=0.3 X1=1 R0=0.6 X0=2 C1=0 C0=0
+! Insert exactly one statement from the table below here.
+Set controlmode=off
+Solve
+Export currents fault_currents.csv
+</pre></div>
+</div>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Fault</p></th>
+<th class="head"><p>Example OpenDSS statement for <img class="math" src="../_images/math/61640e3e896c04351c4ba19b990937873d10ea1d.svg" alt="z_f=2\ \Omega"/></p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>LG A</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">New</span> <span class="pre">Fault.Test</span> <span class="pre">phases=1</span> <span class="pre">bus1=F.1</span> <span class="pre">r=2</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p>LL B-C</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">New</span> <span class="pre">Fault.Test</span> <span class="pre">phases=1</span> <span class="pre">bus1=F.2</span> <span class="pre">bus2=F.3</span> <span class="pre">r=2</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p>LLG B-C</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">New</span> <span class="pre">Fault.Test</span> <span class="pre">phases=2</span> <span class="pre">bus1=F.2.3</span> <span class="pre">r=2</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p>LLL</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">New</span> <span class="pre">Fault.Test</span> <span class="pre">phases=3</span> <span class="pre">bus1=F.1.2.3</span> <span class="pre">bus2=F.2.3.1</span> <span class="pre">r=6</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p>LLLG</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">New</span> <span class="pre">Fault.Test</span> <span class="pre">phases=3</span> <span class="pre">bus1=F.1.2.3</span> <span class="pre">r=2</span></code></p></td>
+</tr>
+</tbody>
+</table>
+<p>Change node numbers to select other phases. In LLL, <code class="docutils literal notranslate"><span class="pre">r=6</span></code> places 6 ohms on
+each delta side, giving the requested 2 ohms per equivalent star arm. The
+exported <strong>receiving-end feeder currents into the fault</strong>, in kA, include
+2.40192 at −56.31° for LG A, 2.98142 at −153.43° for LL B, and 2.57868 at
+−162.74° / 2.91267 at 59.65° for LLG B/C. LLL and LLLG each give 2.95689
+at −50.19° in phase A. The automated test checks all three conductor choices,
+both methods, the phase voltages, and all three OpenDSS phase currents.</p>
+<p>For a complex impedance, use an OpenDSS <code class="docutils literal notranslate"><span class="pre">Reactor</span></code> instead of <code class="docutils literal notranslate"><span class="pre">Fault</span></code>, with the
+same bus connections and <code class="docutils literal notranslate"><span class="pre">R=2</span> <span class="pre">X=1</span></code>; use <code class="docutils literal notranslate"><span class="pre">R=6</span> <span class="pre">X=3</span></code> for the LLL delta. The tests
+also compare those independently exported values. OpenDSS cannot stamp a
+zero-ohm <code class="docutils literal notranslate"><span class="pre">Fault</span></code>; VeraGrid’s phase method bounds very small impedances at
+<img class="math" src="../_images/math/3fd267adc4782f49b8d2cbde7ab5c56980452087.svg" alt="10^{-8}"/> p.u. and its driver represents an exact zero by a small finite value.</p>
+<p>For reproducibility, these are the OpenDSS feeder currents <strong>into the fault</strong>
+for <img class="math" src="../_images/math/013e42ba52177c6d2e4cc4da1638c94ed980c2b3.svg" alt="z_f=2+j1\ \Omega"/>. Entries show magnitude in kA and angle in degrees;
+<code class="docutils literal notranslate"><span class="pre">–</span></code> is zero. The test stores both magnitude and angle rather than comparing
+only magnitudes, so an incorrect phase rotation cannot pass unnoticed.</p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Fault</p></th>
+<th class="head text-right"><p>A</p></th>
+<th class="head text-right"><p>B</p></th>
+<th class="head text-right"><p>C</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>LG A</p></td>
+<td class="text-right"><p>2.03771 ∠ −61.93°</p></td>
+<td class="text-right"><p>–</p></td>
+<td class="text-right"><p>–</p></td>
+</tr>
+<tr class="row-odd"><td><p>LG B</p></td>
+<td class="text-right"><p>–</p></td>
+<td class="text-right"><p>2.03771 ∠ 178.07°</p></td>
+<td class="text-right"><p>–</p></td>
+</tr>
+<tr class="row-even"><td><p>LG C</p></td>
+<td class="text-right"><p>–</p></td>
+<td class="text-right"><p>–</p></td>
+<td class="text-right"><p>2.03771 ∠ 58.07°</p></td>
+</tr>
+<tr class="row-odd"><td><p>LL AB</p></td>
+<td class="text-right"><p>2.62613 ∠ −36.80°</p></td>
+<td class="text-right"><p>2.62613 ∠ 143.20°</p></td>
+<td class="text-right"><p>–</p></td>
+</tr>
+<tr class="row-even"><td><p>LL BC</p></td>
+<td class="text-right"><p>–</p></td>
+<td class="text-right"><p>2.62613 ∠ −156.80°</p></td>
+<td class="text-right"><p>2.62613 ∠ 23.20°</p></td>
+</tr>
+<tr class="row-odd"><td><p>LL CA</p></td>
+<td class="text-right"><p>2.62613 ∠ −96.80°</p></td>
+<td class="text-right"><p>–</p></td>
+<td class="text-right"><p>2.62613 ∠ 83.20°</p></td>
+</tr>
+<tr class="row-even"><td><p>LLG AB</p></td>
+<td class="text-right"><p>2.19529 ∠ −51.17°</p></td>
+<td class="text-right"><p>2.38405 ∠ 173.26°</p></td>
+<td class="text-right"><p>–</p></td>
+</tr>
+<tr class="row-odd"><td><p>LLG BC</p></td>
+<td class="text-right"><p>–</p></td>
+<td class="text-right"><p>2.19529 ∠ −171.17°</p></td>
+<td class="text-right"><p>2.38405 ∠ 53.26°</p></td>
+</tr>
+<tr class="row-even"><td><p>LLG CA</p></td>
+<td class="text-right"><p>2.38405 ∠ −66.74°</p></td>
+<td class="text-right"><p>–</p></td>
+<td class="text-right"><p>2.19529 ∠ 68.83°</p></td>
+</tr>
+<tr class="row-odd"><td><p>LLL</p></td>
+<td class="text-right"><p>2.44796 ∠ −57.99°</p></td>
+<td class="text-right"><p>2.44796 ∠ −177.99°</p></td>
+<td class="text-right"><p>2.44796 ∠ 62.01°</p></td>
+</tr>
+<tr class="row-even"><td><p>LLLG</p></td>
+<td class="text-right"><p>2.44796 ∠ −57.99°</p></td>
+<td class="text-right"><p>2.44796 ∠ −177.99°</p></td>
+<td class="text-right"><p>2.44796 ∠ 62.01°</p></td>
+</tr>
+</tbody>
+</table>
+<p>The sequence result <code class="docutils literal notranslate"><span class="pre">ICurrent</span></code> reports a single phasor: the affected phase
+for LG, the first phase in the selected cyclic pair for LL, and the affected
+phase with the greatest magnitude for LLG. For LLL/LLLG it reports phase A.
+The phase method also exposes <code class="docutils literal notranslate"><span class="pre">ICurrentA</span></code>, <code class="docutils literal notranslate"><span class="pre">ICurrentB</span></code>, and <code class="docutils literal notranslate"><span class="pre">ICurrentC</span></code>.</p>
+<p>The published <a class="reference external" href="https://github.com/Sguerrero94/veragrid-sistemas-potencia/tree/main/07-cortocircuito">Sguerrero94 IEEE 9-bus exercise</a>
+provides a further regression case: <img class="math" src="../_images/math/2bcdc78f47ecf4f43df3cf47bd867d6da504ea5d.svg" alt="Z_f=50+j25\ \Omega"/> at 230 kV, and
+1.1 p.u. equivalent voltage. It reports 1.455 kA for LLLG, 1.404 kA for LG,
+1.633 kA for LL and 1.444 kA for the larger LLG phase current. Some missing
+parameters were fitted to the reference, so agreement is <strong>not independent
+validation</strong>. VeraGrid uses pre-fault power-flow voltage rather than directly
+implementing the IEC 60909 equivalent-voltage procedure; the test scales the
+linear fault solution to 1.1 p.u. as in the exercise.</p>
+</section>
+</section>
 <section id="single-line-to-ground-fault-slg">
 <h3>Single Line-to-Ground Fault (SLG)<a class="headerlink" href="#single-line-to-ground-fault-slg" title="Link to this heading"></a></h3>
 <p>A single line-to-ground fault (SLG) occurs when one phase conductor accidentally makes contact with the ground.
@@ -1136,9 +1341,13 @@ $<img class="math" src="../_images/math/a2f34866a5fb83e4edf4da6ab8477d719fc1485b
 <li><p><strong>Line-to-Line (<code class="docutils literal notranslate"><span class="pre">LL</span></code>, phases <img class="math" src="../_images/math/68c7c8c65602677ab56cf7fd88002023f0edc575.svg" alt="b"/>–<img class="math" src="../_images/math/d520a12f1579170834c32ad5f656de081bbb36fe.svg" alt="c"/>):</strong>
 $<img class="math" src="../_images/math/e4978cbac3ef367f83b5cc602ae4d102f6b086ad.svg" alt="I_0 = 0, \qquad I_1 = \frac{V_{\text{pre}, i}}{Z_{\text{th}1} + Z_{\text{th}2} + z_f}, \qquad I_2 = -I_1"/>$</p></li>
 <li><p><strong>Double Line-to-Ground (<code class="docutils literal notranslate"><span class="pre">LLG</span></code>, phases <img class="math" src="../_images/math/68c7c8c65602677ab56cf7fd88002023f0edc575.svg" alt="b"/>–<img class="math" src="../_images/math/d520a12f1579170834c32ad5f656de081bbb36fe.svg" alt="c"/>–ground):</strong>
-$<img class="math" src="../_images/math/14f6798b9454571f75ac09d8124f396483fafe6b.svg" alt="I_1 = \frac{V_{\text{pre}, i}}{Z_{\text{th}1} + \dfrac{Z_{\text{th}2}(Z_{\text{th}0} + 3 z_f)}{Z_{\text{th}2} + Z_{\text{th}0} + 3 z_f}}, \qquad
-I_0 = -I_1 \frac{Z_{\text{th}2}}{Z_{\text{th}2} + Z_{\text{th}0} + 3 z_f}, \qquad
-I_2 = -I_1 \frac{Z_{\text{th}0} + 3 z_f}{Z_{\text{th}2} + Z_{\text{th}0} + 3 z_f}"/>$</p></li>
+Each faulted conductor has its own <img class="math" src="../_images/math/78c9fefbebc66dd69176261fcf372327f7d494b9.svg" alt="z_f"/> to ground. Since <img class="math" src="../_images/math/a4680711b1905ba6f33754372007a364e6eb4ba6.svg" alt="I_a=0"/>,
+<img class="math" src="../_images/math/1d382ad49346bdb28eb00d9986a6f703040343c8.svg" alt="I_0+I_1+I_2=0"/>. Eliminating the fault-point voltages gives the positive
+sequence <img class="math" src="../_images/math/30db14d5b8e0f1f8d5cb9711e59be44aafeb1fa1.svg" alt="Z_{\rm th1}+z_f"/> in series with the parallel combination of
+<img class="math" src="../_images/math/1bef8e257f14d17d7ad917cce0e0e8d169953ce1.svg" alt="Z_{\rm th2}+z_f"/> and <img class="math" src="../_images/math/5ee5cc45781fccd1301ea63bcfb0e2327094830d.svg" alt="Z_{\rm th0}+z_f"/>:
+$<img class="math" src="../_images/math/8fb3ab1deba3ad6af65601077146289c6f9040fd.svg" alt="I_1 = \frac{V_{\text{pre}, i}}{Z_{\text{th}1}+z_f + \dfrac{(Z_{\text{th}2}+z_f)(Z_{\text{th}0}+z_f)}{Z_{\text{th}2} + Z_{\text{th}0} + 2 z_f}}, \qquad
+I_0 = -I_1 \frac{Z_{\text{th}2}+z_f}{Z_{\text{th}2} + Z_{\text{th}0} + 2 z_f}, \qquad
+I_2 = -I_1 \frac{Z_{\text{th}0}+z_f}{Z_{\text{th}2} + Z_{\text{th}0} + 2 z_f}"/>$</p></li>
 </ul>
 </li>
 <li><p><strong>Post-Fault Sequence Voltages:</strong>
@@ -1233,9 +1442,9 @@ Solve
 <td class="text-center"><p><img class="math" src="../_images/math/efa61500edbcea42002b74980fbce4e86e082516.svg" alt="64.866\ \angle -170.32^\circ"/></p></td>
 <td class="text-center"><p><img class="math" src="../_images/math/c0ef5aef2642ec59f98230314f29f90a1a40acf0.svg" alt="64.836\ \angle -170.32^\circ"/></p></td>
 </tr>
-<tr class="row-even"><td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">LLG</span></code> (phases <img class="math" src="../_images/math/68c7c8c65602677ab56cf7fd88002023f0edc575.svg" alt="b"/>–<img class="math" src="../_images/math/d520a12f1579170834c32ad5f656de081bbb36fe.svg" alt="c"/>–g)</p></td>
-<td class="text-center"><p><img class="math" src="../_images/math/920c3a9f638c7bc4beafff2cbb7685133766a171.svg" alt="66.696\ \angle\ 176.08^\circ"/></p></td>
-<td class="text-center"><p><img class="math" src="../_images/math/1e22ec911d68c080f5871ee488eb9e998bf8a6d3.svg" alt="66.974\ \angle\ 175.62^\circ"/></p></td>
+<tr class="row-even"><td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">LLG</span></code> (phase <img class="math" src="../_images/math/d520a12f1579170834c32ad5f656de081bbb36fe.svg" alt="c"/> is largest)</p></td>
+<td class="text-center"><p><img class="math" src="../_images/math/b6a78bdb7e199562258783d138db8f4465d825db.svg" alt="66.816\ \angle\ 23.80^\circ"/></p></td>
+<td class="text-center"><p>Within 0.5% and 0.5°</p></td>
 </tr>
 </tbody>
 </table>

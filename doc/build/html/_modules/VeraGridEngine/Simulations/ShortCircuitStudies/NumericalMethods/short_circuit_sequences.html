@@ -5,16 +5,16 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>VeraGridEngine.Simulations.ShortCircuitStudies.NumericalMethods.short_circuit_sequences &mdash; VeraGrid 7.0.2 documentation</title>
+  <title>VeraGridEngine.Simulations.ShortCircuitStudies.NumericalMethods.short_circuit_sequences &mdash; VeraGrid 7.0.3 documentation</title>
       <link rel="stylesheet" type="text/css" href="../../../../../_static/pygments.css?v=b86133f3" />
       <link rel="stylesheet" type="text/css" href="../../../../../_static/css/theme.css?v=9edc463e" />
       <link rel="stylesheet" type="text/css" href="../../../../../_static/graphviz.css?v=4ae1632d" />
-      <link rel="stylesheet" type="text/css" href="../../../../../_static/style.css?v=ba3a54df" />
+      <link rel="stylesheet" type="text/css" href="../../../../../_static/style.css?v=bf3fee60" />
 
   
       <script src="../../../../../_static/jquery.js?v=5d32c60e"></script>
       <script src="../../../../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
-      <script src="../../../../../_static/documentation_options.js?v=7c65b01c"></script>
+      <script src="../../../../../_static/documentation_options.js?v=d81d3405"></script>
       <script src="../../../../../_static/doctools.js?v=fd6eb6e6"></script>
       <script src="../../../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../../../../_static/js/theme.js"></script>
@@ -32,6 +32,7 @@
           
           <a href="../../../../../index.html" class="icon icon-home">
             VeraGrid
+              <img src="../../../../../_static/veragrid-logo.svg" class="logo" alt="Logo"/>
           </a>
 <div role="search">
   <form id="rtd-search-form" class="wy-form" action="../../../../../search.html" method="get">
@@ -51,6 +52,8 @@
 <li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/device_relationships.html">🌟 Device Relationship Graph</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/model_debugging.html">🪲 Model debugging</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/file_operations.html">💾 File loading and saving</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/import.html">📥 Importing data</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/export.html">📤 Exporting data</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/topology.html">🌵 Topology</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/clustering.html">🎳 Clustering</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../../../md_source/grid_reduction.html">👾 Grid Reduction</a></li>
@@ -130,7 +133,7 @@
 <span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.Simulations.PowerFlow.NumericalMethods.common_functions</span><span class="w"> </span><span class="kn">import</span> <span class="p">(</span>
     <span class="n">compute_asynchronous_generator_q</span><span class="p">,</span> <span class="n">polar_to_rect</span>
 <span class="p">)</span>
-<span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.enumerations</span><span class="w"> </span><span class="kn">import</span> <span class="n">FaultType</span><span class="p">,</span> <span class="n">ConverterControlType</span><span class="p">,</span> <span class="n">GeneratorType</span><span class="p">,</span> <span class="n">WindingType</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.enumerations</span><span class="w"> </span><span class="kn">import</span> <span class="n">FaultType</span><span class="p">,</span> <span class="n">ConverterControlType</span><span class="p">,</span> <span class="n">GeneratorType</span><span class="p">,</span> <span class="n">WindingType</span><span class="p">,</span> <span class="n">PhasesShortCircuit</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.Simulations.ShortCircuitStudies.short_circuit_results</span><span class="w"> </span><span class="kn">import</span> <span class="n">ShortCircuitResults</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">VeraGridEngine.Topology.admittance_matrices</span><span class="w"> </span><span class="kn">import</span> <span class="n">AdmittanceMatrices</span>
 
@@ -532,7 +535,13 @@
         <span class="n">I1</span> <span class="o">=</span> <span class="n">Vpr</span> <span class="o">/</span> <span class="n">denominator</span>
         <span class="n">I2</span> <span class="o">=</span> <span class="o">-</span> <span class="n">I1</span>
     <span class="k">elif</span> <span class="n">fault_type</span> <span class="o">==</span> <span class="n">FaultType</span><span class="o">.</span><span class="n">LLG</span><span class="p">:</span>  <span class="c1"># between phases b and c</span>
-        <span class="n">shunt_denominator</span> <span class="o">=</span> <span class="n">Zth2</span> <span class="o">+</span> <span class="n">Zth0</span> <span class="o">+</span> <span class="mi">3</span> <span class="o">*</span> <span class="n">Zflt</span>
+        <span class="c1"># With one Zf from each faulted phase to ground, the three sequence</span>
+        <span class="c1"># networks each acquire Zf. Their common fault-point constraint is</span>
+        <span class="c1"># I0 + I1 + I2 = 0 because the healthy phase carries no fault current.</span>
+        <span class="c1"># Thus Z1 + Zf is in series with the parallel combination of</span>
+        <span class="c1"># Z2 + Zf and Z0 + Zf. This is different from a shared ground path,</span>
+        <span class="c1"># where only the zero-sequence branch acquires 3*Zf.</span>
+        <span class="n">shunt_denominator</span> <span class="o">=</span> <span class="n">Zth2</span> <span class="o">+</span> <span class="n">Zth0</span> <span class="o">+</span> <span class="mi">2</span> <span class="o">*</span> <span class="n">Zflt</span>
         <span class="k">if</span> <span class="ow">not</span> <span class="n">np</span><span class="o">.</span><span class="n">isfinite</span><span class="p">(</span><span class="n">shunt_denominator</span><span class="p">)</span> <span class="ow">or</span> <span class="nb">abs</span><span class="p">(</span><span class="n">shunt_denominator</span><span class="p">)</span> <span class="o">==</span> <span class="mf">0.0</span><span class="p">:</span>
             <span class="k">if</span> <span class="n">logger</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
                 <span class="n">logger</span><span class="o">.</span><span class="n">add_error</span><span class="p">(</span><span class="n">msg</span><span class="o">=</span><span class="s2">&quot;Invalid short-circuit fault impedance&quot;</span><span class="p">,</span>
@@ -545,7 +554,7 @@
         <span class="k">else</span><span class="p">:</span>
             <span class="k">pass</span>
 
-        <span class="n">denominator</span> <span class="o">=</span> <span class="n">Zth1</span> <span class="o">+</span> <span class="n">Zth2</span> <span class="o">*</span> <span class="p">(</span><span class="n">Zth0</span> <span class="o">+</span> <span class="mi">3</span> <span class="o">*</span> <span class="n">Zflt</span><span class="p">)</span> <span class="o">/</span> <span class="n">shunt_denominator</span>
+        <span class="n">denominator</span> <span class="o">=</span> <span class="n">Zth1</span> <span class="o">+</span> <span class="n">Zflt</span> <span class="o">+</span> <span class="p">(</span><span class="n">Zth2</span> <span class="o">+</span> <span class="n">Zflt</span><span class="p">)</span> <span class="o">*</span> <span class="p">(</span><span class="n">Zth0</span> <span class="o">+</span> <span class="n">Zflt</span><span class="p">)</span> <span class="o">/</span> <span class="n">shunt_denominator</span>
         <span class="k">if</span> <span class="ow">not</span> <span class="n">np</span><span class="o">.</span><span class="n">isfinite</span><span class="p">(</span><span class="n">denominator</span><span class="p">)</span> <span class="ow">or</span> <span class="nb">abs</span><span class="p">(</span><span class="n">denominator</span><span class="p">)</span> <span class="o">==</span> <span class="mf">0.0</span><span class="p">:</span>
             <span class="k">if</span> <span class="n">logger</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
                 <span class="n">logger</span><span class="o">.</span><span class="n">add_error</span><span class="p">(</span><span class="n">msg</span><span class="o">=</span><span class="s2">&quot;Invalid short-circuit fault impedance&quot;</span><span class="p">,</span>
@@ -559,8 +568,8 @@
             <span class="k">pass</span>
 
         <span class="n">I1</span> <span class="o">=</span> <span class="n">Vpr</span> <span class="o">/</span> <span class="n">denominator</span>
-        <span class="n">I0</span> <span class="o">=</span> <span class="o">-</span><span class="n">I1</span> <span class="o">*</span> <span class="n">Zth2</span> <span class="o">/</span> <span class="n">shunt_denominator</span>
-        <span class="n">I2</span> <span class="o">=</span> <span class="o">-</span><span class="n">I1</span> <span class="o">*</span> <span class="p">(</span><span class="n">Zth0</span> <span class="o">+</span> <span class="mi">3</span> <span class="o">*</span> <span class="n">Zflt</span><span class="p">)</span> <span class="o">/</span> <span class="n">shunt_denominator</span>
+        <span class="n">I0</span> <span class="o">=</span> <span class="o">-</span><span class="n">I1</span> <span class="o">*</span> <span class="p">(</span><span class="n">Zth2</span> <span class="o">+</span> <span class="n">Zflt</span><span class="p">)</span> <span class="o">/</span> <span class="n">shunt_denominator</span>
+        <span class="n">I2</span> <span class="o">=</span> <span class="o">-</span><span class="n">I1</span> <span class="o">*</span> <span class="p">(</span><span class="n">Zth0</span> <span class="o">+</span> <span class="n">Zflt</span><span class="p">)</span> <span class="o">/</span> <span class="n">shunt_denominator</span>
     <span class="k">else</span><span class="p">:</span>
         <span class="k">raise</span> <span class="ne">Exception</span><span class="p">(</span><span class="s1">&#39;Unknown unbalanced fault type&#39;</span><span class="p">)</span>
 
@@ -918,7 +927,10 @@
     <span class="k">elif</span> <span class="n">fault_type</span> <span class="o">==</span> <span class="n">FaultType</span><span class="o">.</span><span class="n">LL</span><span class="p">:</span>
         <span class="k">return</span> <span class="n">z2</span> <span class="o">+</span> <span class="n">zf</span>
     <span class="k">elif</span> <span class="n">fault_type</span> <span class="o">==</span> <span class="n">FaultType</span><span class="o">.</span><span class="n">LLG</span><span class="p">:</span>
-        <span class="k">return</span> <span class="n">z2</span> <span class="o">*</span> <span class="p">(</span><span class="n">z0</span> <span class="o">+</span> <span class="mf">3.0</span> <span class="o">*</span> <span class="n">zf</span><span class="p">)</span> <span class="o">/</span> <span class="p">(</span><span class="n">z2</span> <span class="o">+</span> <span class="n">z0</span> <span class="o">+</span> <span class="mf">3.0</span> <span class="o">*</span> <span class="n">zf</span><span class="p">)</span>
+        <span class="c1"># The DGS/RMS equivalent must describe the same separate phase-to-ground</span>
+        <span class="c1"># branches as the steady-state solver: series Zf plus the parallel</span>
+        <span class="c1"># combination of the zero- and negative-sequence impedances with Zf.</span>
+        <span class="k">return</span> <span class="n">zf</span> <span class="o">+</span> <span class="p">(</span><span class="n">z2</span> <span class="o">+</span> <span class="n">zf</span><span class="p">)</span> <span class="o">*</span> <span class="p">(</span><span class="n">z0</span> <span class="o">+</span> <span class="n">zf</span><span class="p">)</span> <span class="o">/</span> <span class="p">(</span><span class="n">z2</span> <span class="o">+</span> <span class="n">z0</span> <span class="o">+</span> <span class="mf">2.0</span> <span class="o">*</span> <span class="n">zf</span><span class="p">)</span>
     <span class="k">else</span><span class="p">:</span>
         <span class="c1"># LLL and LLLG are balanced: only the fault impedance itself.</span>
         <span class="k">return</span> <span class="n">zf</span></div>
@@ -932,7 +944,8 @@
                              <span class="n">Zf</span><span class="p">:</span> <span class="n">CxVec</span><span class="p">,</span>
                              <span class="n">bus_index</span><span class="p">:</span> <span class="nb">int</span><span class="p">,</span>
                              <span class="n">fault_type</span><span class="p">:</span> <span class="n">FaultType</span><span class="p">,</span>
-                             <span class="n">logger</span><span class="p">:</span> <span class="n">Logger</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">ShortCircuitResults</span><span class="p">:</span>
+                             <span class="n">logger</span><span class="p">:</span> <span class="n">Logger</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+                             <span class="n">phases</span><span class="p">:</span> <span class="n">PhasesShortCircuit</span> <span class="o">=</span> <span class="n">PhasesShortCircuit</span><span class="o">.</span><span class="n">abc</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">ShortCircuitResults</span><span class="p">:</span>
 <span class="w">    </span><span class="sd">&quot;&quot;&quot;</span>
 <span class="sd">    Run an unbalanced short circuit simulation for a single island</span>
 <span class="sd">    :param nc:</span>
@@ -940,6 +953,7 @@
 <span class="sd">    :param Zf: Short circuit impedance vector applicable to the island</span>
 <span class="sd">    :param bus_index: Index of the failed bus</span>
 <span class="sd">    :param fault_type: FaultType</span>
+<span class="sd">    :param phases: Faulted phases; abc retains the historical A or B-C convention.</span>
 <span class="sd">    :param logger: Logger object</span>
 <span class="sd">    :return: short circuit results</span>
 <span class="sd">    &quot;&quot;&quot;</span>
@@ -986,6 +1000,58 @@
                                                              <span class="n">fault_type</span><span class="o">=</span><span class="n">fault_type</span><span class="p">,</span>
                                                              <span class="n">baseMVA</span><span class="o">=</span><span class="n">nc</span><span class="o">.</span><span class="n">Sbase</span><span class="p">,</span>
                                                              <span class="n">logger</span><span class="o">=</span><span class="n">logger</span><span class="p">)</span>
+
+    <span class="c1"># Symmetrical components let us solve each fault *type* once: the equations</span>
+    <span class="c1"># above use phase A for LG and the B-C pair for LL and LLG. These are only</span>
+    <span class="c1"># reference conventions. The sequence networks themselves do not need a</span>
+    <span class="c1"># separate impedance matrix or a separate solve for every phase selection.</span>
+    <span class="c1">#</span>
+    <span class="c1"># The physical phase selection still matters when interpreting the answer:</span>
+    <span class="c1"># an A-ground fault and a B-ground fault have the same sequence-network</span>
+    <span class="c1"># structure, but their zero- and negative-sequence phasors have different</span>
+    <span class="c1"># angles relative to the unchanged, pre-fault positive-sequence reference.</span>
+    <span class="c1"># Without the rotation below, transforming V0/V1/V2 back to A/B/C would</span>
+    <span class="c1"># always show the canonical fault, regardless of the selected phases.</span>
+    <span class="c1">#</span>
+    <span class="c1"># Let a = exp(j*120 degrees), using the Fortescue convention</span>
+    <span class="c1">#   Va = V0 + V1 + V2</span>
+    <span class="c1">#   Vb = V0 + a^2*V1 + a*V2</span>
+    <span class="c1">#   Vc = V0 + a*V1 + a^2*V2.</span>
+    <span class="c1"># Cyclically relabelling the faulted phases and keeping the original V1</span>
+    <span class="c1"># reference fixed gives the following multipliers, applied everywhere in</span>
+    <span class="c1"># the network (not just at the faulted bus):</span>
+    <span class="c1">#</span>
+    <span class="c1">#   Canonical -&gt; selected       V0 multiplier   V1 multiplier   V2 multiplier</span>
+    <span class="c1">#   LG A -&gt; B, LL/LLG BC -&gt; CA       a^2               1               a</span>
+    <span class="c1">#   LG A -&gt; C, LL/LLG BC -&gt; AB        a                1              a^2</span>
+    <span class="c1">#   LG A -&gt; A, LL/LLG BC -&gt; BC        1                1               1</span>
+    <span class="c1">#</span>
+    <span class="c1"># For example, rotating A -&gt; B multiplies V0 by a^2 and V2 by a; then</span>
+    <span class="c1"># Vb = a^2*(V0 + V1 + V2), so the faulted-phase voltage is the canonical</span>
+    <span class="c1"># A voltage with the appropriate B-phase angle. The healthy-phase and</span>
+    <span class="c1"># branch quantities must rotate consistently as well. This relies on the</span>
+    <span class="c1"># balanced pre-fault and sequence-network assumptions of this method; it</span>
+    <span class="c1"># is not a substitute for a phase-domain solve of an unbalanced network.</span>
+    <span class="c1">#</span>
+    <span class="c1"># ICC is the reported canonical faulted-phase current, so it receives the</span>
+    <span class="c1"># same cyclic rotation. SCC was computed from Vpre * conjugate(ICC), with</span>
+    <span class="c1"># Vpre kept as the positive-sequence reference, so it receives the conjugate</span>
+    <span class="c1"># multiplier. Branch results below are instead recalculated from the</span>
+    <span class="c1"># rotated voltages. Legacy events specifying abc for an unbalanced fault</span>
+    <span class="c1"># retain the canonical A or B-C interpretation and need no rotation.</span>
+    <span class="n">phase_rotation</span><span class="p">:</span> <span class="nb">complex</span> <span class="o">=</span> <span class="mf">1.0</span> <span class="o">+</span> <span class="mf">0.0</span><span class="n">j</span>
+    <span class="k">if</span> <span class="p">((</span><span class="n">fault_type</span> <span class="o">==</span> <span class="n">FaultType</span><span class="o">.</span><span class="n">LG</span> <span class="ow">and</span> <span class="n">phases</span> <span class="o">==</span> <span class="n">PhasesShortCircuit</span><span class="o">.</span><span class="n">b</span><span class="p">)</span> <span class="ow">or</span>
+            <span class="p">(</span><span class="n">fault_type</span> <span class="ow">in</span> <span class="p">(</span><span class="n">FaultType</span><span class="o">.</span><span class="n">LL</span><span class="p">,</span> <span class="n">FaultType</span><span class="o">.</span><span class="n">LLG</span><span class="p">)</span> <span class="ow">and</span> <span class="n">phases</span> <span class="o">==</span> <span class="n">PhasesShortCircuit</span><span class="o">.</span><span class="n">ca</span><span class="p">)):</span>
+        <span class="n">phase_rotation</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">exp</span><span class="p">(</span><span class="o">-</span><span class="mf">2.0</span><span class="n">j</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">pi</span> <span class="o">/</span> <span class="mf">3.0</span><span class="p">)</span>
+    <span class="k">elif</span> <span class="p">((</span><span class="n">fault_type</span> <span class="o">==</span> <span class="n">FaultType</span><span class="o">.</span><span class="n">LG</span> <span class="ow">and</span> <span class="n">phases</span> <span class="o">==</span> <span class="n">PhasesShortCircuit</span><span class="o">.</span><span class="n">c</span><span class="p">)</span> <span class="ow">or</span>
+          <span class="p">(</span><span class="n">fault_type</span> <span class="ow">in</span> <span class="p">(</span><span class="n">FaultType</span><span class="o">.</span><span class="n">LL</span><span class="p">,</span> <span class="n">FaultType</span><span class="o">.</span><span class="n">LLG</span><span class="p">)</span> <span class="ow">and</span> <span class="n">phases</span> <span class="o">==</span> <span class="n">PhasesShortCircuit</span><span class="o">.</span><span class="n">ab</span><span class="p">)):</span>
+        <span class="n">phase_rotation</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">exp</span><span class="p">(</span><span class="mf">2.0</span><span class="n">j</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">pi</span> <span class="o">/</span> <span class="mf">3.0</span><span class="p">)</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="k">pass</span>
+    <span class="n">V0</span> <span class="o">*=</span> <span class="n">phase_rotation</span>
+    <span class="n">V2</span> <span class="o">*=</span> <span class="n">np</span><span class="o">.</span><span class="n">conj</span><span class="p">(</span><span class="n">phase_rotation</span><span class="p">)</span>
+    <span class="n">ICC</span> <span class="o">*=</span> <span class="n">phase_rotation</span>
+    <span class="n">SCC</span> <span class="o">*=</span> <span class="n">np</span><span class="o">.</span><span class="n">conj</span><span class="p">(</span><span class="n">phase_rotation</span><span class="p">)</span>
 
     <span class="c1"># process results in the sequences</span>
     <span class="p">(</span><span class="n">Sfb0</span><span class="p">,</span> <span class="n">Stb0</span><span class="p">,</span> <span class="n">If0</span><span class="p">,</span> <span class="n">It0</span><span class="p">,</span> <span class="n">Vbranch0</span><span class="p">,</span>

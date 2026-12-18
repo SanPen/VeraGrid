@@ -108,8 +108,10 @@ def build_ieesgo_template(vf: VarFactory, name: str | None = None,
     controlled_speed: Var = builder.speed_deviation(omega,settings.deadband_low,settings.deadband_high)
     speed: Var = builder.lead_lag('SpeedCompensatedPu', gain * controlled_speed,
         t2, t1, settings.t2, settings.t1, Const(0.0))
-    correction: Var = builder.lag('GovernorCorrectionPu', speed, t3, settings.t3, Const(0.0))
     valve_initial: Expr = sym.hard_sat(pref, pmin, pmax)
+    # Tracking the valve limits prevents hidden governor-state windup.
+    correction: Var = builder.lag('GovernorCorrectionPu', speed, t3, settings.t3,
+                                  pref - valve_initial, pref - pmax, pref - pmin)
     valve: Var = builder.algebraic('ValvePu', sym.hard_sat(pref - correction, pmin, pmax), valve_initial)
     chest: Var = builder.lag('SteamChestPu', valve, t4, settings.t4, valve_initial)
     reheat: Var = builder.lag('ReheatPu', k2 * chest, t5, settings.t5, k2 * valve_initial)

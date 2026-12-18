@@ -595,7 +595,7 @@ def test_kundur_trajectory_matches_sparse_reference() -> None:
     # 1.0 s with a 1 ms step, as in the case lab and benchmark.
     options: RmsOptions = RmsOptions(time_step=1.0e-3, simulation_time=1.0, tolerance=1.0e-6,
                                      integration_method=DynamicIntegrationMethod.DaeBackEuler,
-                                     initialization_method=RmsInitializationMethod.Explicit, use_init_values=False,
+                                     initialization_method=RmsInitializationMethod.Explicit,
                                      max_iter=1000, verbose=0)
     production: BackEulerImplicitIntegration = BackEulerImplicitIntegration(problem=_kundur_problem(options), t0=0, t_end=options.simulation_time,
                                                                             h=options.time_step, max_iter=options.max_iter, tolerance=options.tolerance)

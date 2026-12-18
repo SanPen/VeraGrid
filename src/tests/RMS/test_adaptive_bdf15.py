@@ -9,10 +9,62 @@ from scipy import sparse
 from scipy.sparse.linalg import LinearOperator
 
 from VeraGridEngine.Simulations.Rms.numerical.adaptive_bdf15 import AdaptiveBdf15Integration
+from VeraGridEngine.Simulations.Rms.numerical.adaptive_bdf12 import AdaptiveBdf12Integration
+from VeraGridEngine.Devices.Events.rms_event import RmsEvent
+from VeraGridEngine.Devices.Events.rms_events_group import RmsEventsGroup
+from VeraGridEngine.Devices.Injections.generator import Generator
+from VeraGridEngine.Devices.multi_circuit import MultiCircuit
+from VeraGridEngine.Simulations.Rms.problems.rms_problem_template import RmsProblemTemplate
+from VeraGridEngine.Simulations.Rms.rms_driver import RmsSimulationDriver
+from VeraGridEngine.Templates.Rms.common.control_realization import ControlRealization
+from VeraGridEngine.Utils.Symbolic.symbolic import Const, Var
 from VeraGridEngine.Simulations.Rms.rms_options import RmsOptions
 from VeraGridEngine.Simulations.Rms.rms_problem_factory import build_rms_problem
 from VeraGridEngine.enumerations import RmsInitializationMethod, RmsProblemTypes
 from tests.Base.test_dynamic_results_save_load import _build_rms_driver
+
+
+@pytest.mark.parametrize('problem_type', (RmsProblemTypes.PowerBalance, RmsProblemTypes.PowerBalanceVectorized))
+@pytest.mark.parametrize('solver_cls', (AdaptiveBdf12Integration, AdaptiveBdf15Integration))
+def test_bdf_projects_state_when_an_event_moves_its_bounds(
+        problem_type: RmsProblemTypes,
+        solver_cls: type[AdaptiveBdf12Integration] | type[AdaptiveBdf15Integration]) -> None:
+    """Project a moving limit at a scheduled event, then release the state.
+
+    :param problem_type: Vectorized or non-vectorized RMS problem.
+    :param solver_cls: Adaptive BDF integrator.
+    :return: None.
+    """
+    built: RmsSimulationDriver = _build_rms_driver()
+    grid: MultiCircuit = built.grid
+    generator: Generator = grid.generators[0]
+    control: ControlRealization = ControlRealization(grid.var_factory, 'event_limit')
+    reference: Var = control.parameter('reference', 0.)
+    state: Var = grid.var_factory.add_var('event_limit_state')
+    control.differential(state, -state, Const(0.), reference - Const(.2), reference + Const(.2))
+    generator.rms_model.children.append(control.block)
+    group: RmsEventsGroup = RmsEventsGroup(name='moving state limit')
+    grid.add_rms_events_group(group)
+    grid.add_rms_event(RmsEvent(device=generator, parameter=reference, time=.02, value=1.,
+                                group=group, force_step_alignment=True))
+    grid.add_rms_event(RmsEvent(device=generator, parameter=reference, time=.06, value=0.,
+                                group=group, force_step_alignment=True))
+    options: RmsOptions = RmsOptions(time_step=.01, simulation_time=.1, tolerance=1e-8,
+                                     problem_type=problem_type, initialization_method=RmsInitializationMethod.Explicit)
+    problem: RmsProblemTemplate = build_rms_problem(grid, options, built.pf_results)
+    problem.set_events_group(group)
+    problem.reset_boundary_update_state(0.)
+    solver: AdaptiveBdf12Integration | AdaptiveBdf15Integration = solver_cls(
+        problem, 0., .1, .01, 100, tolerance=1e-8)
+    times: np.ndarray
+    values: np.ndarray
+    initialized: bool
+    converged: bool
+    times, values, initialized, converged = solver.simulate()
+    assert initialized and converged
+    index: int = problem.uid2idx_vars[state.uid]
+    assert values[np.argmin(np.abs(times - .03)), index] == pytest.approx(.8, abs=1e-6)
+    assert .19 < values[np.argmin(np.abs(times - .07)), index] < .2
 
 
 class DecayDae:
@@ -98,7 +150,6 @@ def test_vectorized_rms_derivative_variables_use_the_bdf_coefficient():
             time_step=0.01, simulation_time=0.03, tolerance=1e-6,
             problem_type=problem_type,
             initialization_method=RmsInitializationMethod.Explicit,
-            use_init_values=False,
         )
         problem = build_rms_problem(built.grid, options, built.pf_results)
         problem.set_events_group(built.grid.rms_events_groups[0])

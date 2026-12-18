@@ -173,6 +173,23 @@ class StateLimitResidual:
             else:
                 pass
 
+    def project_outside_bounds(self, x: np.ndarray, time: float) -> None:
+        """Project states made inadmissible by an instantaneous bound change.
+
+        :param x: State vector modified in place.
+        :param time: Time at which the updated bounds are evaluated.
+        :return: None.
+        """
+        runtime: np.ndarray = self.problem.variable_parameters_values
+        limit: StateLimitRow
+        for limit in self.rows:
+            lower: float = limit.lower(x, runtime, self.fixed_values, time, time)
+            upper: float = limit.upper(x, runtime, self.fixed_values, time, time)
+            if not (np.isfinite(lower) and np.isfinite(upper)) or lower > upper:
+                raise ValueError('Invalid differential state limits')
+            else:
+                x[limit.state] = min(upper, max(lower, float(x[limit.state])))
+
     def apply_jacobian(self, matrix: Csc, x: np.ndarray, previous: np.ndarray,
                        h: float, time: float, scale: float = 1.) -> Csc:
         """Replace constrained rows with analytic sparse derivatives of the defect.

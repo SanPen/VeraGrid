@@ -205,7 +205,7 @@ def build_reecb1_template(
     )
 
     # Power-factor or external Q reference selection; tan(pfangle) equals q0 / p0.
-    pe_filt: Var = c.lag('PeFilt', pe, p_tp, Tp, p0)
+    pe_filt: Var = c.lag('PeFilt', pe if pfflag else Const(0.), p_tp, Tp, p0 if pfflag else Const(0.))
     tan_pf: Expr = sym.safe_divide(q0, p0, Const(1.0))
     q_pf: Expr = pe_filt * tan_pf
     q_ref_unlim: Expr = q_pf if pfflag else qext
@@ -237,8 +237,9 @@ def build_reecb1_template(
     v_cmd: Expr = sym.hard_sat(v_cmd_raw, p_vmin, p_vmax)
     v_err: Expr = v_cmd - vt_filt
     v_err_frozen: Expr = v_err * not_frozen
-    q_derivative: Expr = p_kqi * q_err_frozen
-    v_derivative: Expr = p_kvi * v_err_frozen
+    # The source freezes both PI states when the direct Q/current path is selected.
+    q_derivative: Expr = p_kqi * q_err_frozen if qflag and vflag else Const(0.)
+    v_derivative: Expr = p_kvi * v_err_frozen if qflag else Const(0.)
     if (reactive_pi_convention is Reecb1ReactivePiConvention.WECC_NON_WINDUP
             and voltage_pi_convention is Reecb1VoltagePiConvention.WECC_NON_WINDUP):
         # A saturated inner integral blocks the outer integral only while both
@@ -250,10 +251,10 @@ def build_reecb1_template(
         q_derivative = q_derivative * (Const(1.) - upper_block) * (Const(1.) - lower_block)
     else:
         pass
-    if reactive_pi_convention is Reecb1ReactivePiConvention.WECC_NON_WINDUP:
+    if qflag and vflag and reactive_pi_convention is Reecb1ReactivePiConvention.WECC_NON_WINDUP:
         c.differential(x_q, q_derivative, v0, p_vmin, p_vmax)
     else:
-        c.differential(x_q, q_derivative, v0)
+        c.differential(x_q, q_derivative, v0 if qflag and vflag else Const(0.))
     iq_start: Expr
     if qflag:
         # Preserve the solved current even when the initial voltage command
@@ -261,10 +262,10 @@ def build_reecb1_template(
         iq_start = -iq0 - iq_inj - p_kvp * (v_cmd - v0)
     else:
         iq_start = -iq0 - (-v0 + v_ref0) * p_kqv
-    if voltage_pi_convention is Reecb1VoltagePiConvention.WECC_NON_WINDUP:
+    if qflag and voltage_pi_convention is Reecb1VoltagePiConvention.WECC_NON_WINDUP:
         c.differential(x_v, v_derivative, iq_start, voltage_integral_lower, voltage_integral_upper)
     else:
-        c.differential(x_v, v_derivative, iq_start)
+        c.differential(x_v, v_derivative, iq_start if qflag else Const(0.))
     iq_v_out: Expr = sym.hard_sat(p_kvp * v_err + x_v, iq_min_ccl, iq_max_ccl)
 
     # Direct Q/V lag path (active when QFlag is False).

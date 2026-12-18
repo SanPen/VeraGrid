@@ -62,18 +62,100 @@ Use [EMT simulation](emt_simulations.md) when instantaneous phase waveforms, swi
 7. Configure the RMS settings and run the simulation.
 8. Check initialization, convergence, and trajectories for every scenario.
 
-| GUI control | Meaning |
-|---|---|
-| Time step | Interval between integration samples |
-| Simulation time | End time of the study |
-| Tolerance | Numerical convergence tolerance, entered as an exponent in the GUI |
-| Integration method | Time-integration method used by the RMS driver (e.g., `DAE_BackEuler`) |
-| Initialization method | `Explicit` or `PseudoTransient` |
-| Problem type | `PowerBalance` or `PowerBalanceVectorized` |
+### RMS settings
 
-The API uses `RmsOptions` and additionally permits script-level controls such as stored initialization values (`use_init_values`), iteration limits (`max_iter`), verbosity, and FMI configuration. As a starting point, RMS studies commonly use a millisecond-scale time step (`1e-3 s`); repeat sensitive cases with a smaller step to verify numerical convergence.
+The **RMS Dynamics** page shows the main settings on the left. The **Advanced settings** button opens a second column with the solver controls. Every GUI value maps to one `RmsOptions` field, and the GUI defaults are the `RmsOptions` defaults, so a GUI run and a script run with default options solve the same problem.
 
-For event-free power-balance DAE startup, API callers may opt in with `RmsOptions(exclude_ac_deenergised_buses=True)` when supplying a converged AC snapshot that uses zero voltage to mark de-energised buses. The reduced problem omits the injection models on those buses and reports the count and all their names in one warning. It cannot accept RMS events; rebuild with the option disabled before adding or selecting events. The default is `False`, and CurrentBalance and Multilinear do not use this option.
+#### Main settings
+
+| GUI setting | `RmsOptions` field | Default | Meaning |
+|---|---|---|---|
+| Integration | `integration_method` | implicit euler (`DaeBackEuler`) | Time-integration method. See the method guide below. |
+| Initialization | `initialization_method` | explicit (`Explicit`) | How the dynamic state is built from the power flow before $t = 0$. See the initialization guide below. |
+| Problem | `problem_type` | standard (`PowerBalance`) | Formulation of the DAE. `vectorized` (`PowerBalanceVectorized`) solves the same equations but evaluates identical models together, which is faster on grids with many identical devices. It does not locate logic events, and a failed device pseudo-transient initialization stops the run instead of keeping the declared values. |
+| Tolerance | `tolerance` | `1e-6` | Absolute Newton residual tolerance of each step and of the consistent initialization. Entered as an exponent: `6` means `1e-6`. |
+| Simulation time | `simulation_time` | `5 s` | Total simulated time. |
+| Time step | `time_step` | `0.001 s` | Fixed step of the fixed-step methods. For the adaptive BDF methods, it is the output interval and the largest internal step. |
+
+**Integration method guide**
+
+| Method | Step | Use it when |
+|---|---|---|
+| implicit euler | Fixed | Default. First order and strongly damping (L-stable): numerical oscillations after faults and switching die out. The most robust choice, at the cost of some numerical damping of real oscillations. |
+| trapezoid | Fixed | Second order without numerical damping (A-stable). Better for accurate oscillation amplitudes and damping ratios, but it can show non-physical ringing after discontinuities. |
+| midpoint | Fixed | Second order and non-damping, like trapezoid, with the equations evaluated at the middle of the step. Use it as a cross-check of trapezoid results. |
+| adaptive bdf1-2 | Adaptive | Variable step with orders 1 and 2. Fewer steps in quiet periods. It uses only the BDF absolute and relative tolerances of the **Adaptive BDF** section; the other BDF settings do not apply to it. |
+| adaptive bdf1-5 | Adaptive | Variable step and variable order up to 5. The most efficient method for long, smooth studies. All the **Adaptive BDF** settings apply. |
+
+The adaptive methods require the standard or vectorized problem. Procedural logic events (relays, latches, timers) are located inside the step only by the fixed-step methods with the standard problem (see **Locate logic events**).
+
+**Initialization method guide**
+
+| Method | What it does | Use it when |
+|---|---|---|
+| explicit | Each device solves its own initialization equations from the power-flow voltages. No global consistency check follows. | Default. Every model has complete initialization equations. Fastest. |
+| pseudo-transient | Each device is relaxed to equilibrium with a pseudo-transient continuation. A whole-system consistency solve then follows, with the bus voltages fixed at the power-flow values. | Models lack initialization equations, or the explicit start leaves residuals that make the first steps jump. |
+| consistent newton | Explicit device initialization, then a damped Newton solve of the whole system so all algebraic equations hold at $t = 0$. | The explicit start is close but not exactly consistent. |
+| auto | Explicit per device when the model is fully seeded, pseudo-transient otherwise; then consistent Newton, a reduced pseudo-transient retry, and finally a whole-system pseudo-transient. The run stops if none converges. | Mixed or unknown models. The safest choice; slower than explicit. |
+
+#### Advanced settings
+
+All advanced defaults are suitable for normal studies. Change them only to diagnose or to tune a difficult case.
+
+**Newton**
+
+| GUI setting | `RmsOptions` field | Default | Meaning |
+|---|---|---|---|
+| Max. iterations | `max_iter` | `1000` | Newton corrections allowed in each step, and in the consistent initialization. The adaptive BDF1-2 method caps it at 30. |
+| Limit Newton correction | `limit_newton_correction` | On | Scales each Newton correction so no entry exceeds 1 p.u. It keeps faulted networks from jumping to the zero-voltage solution, but large legitimate moves take one iteration per p.u. Fixed-step methods only. Turn it off if a step exhausts **Max. iterations** with a small time step. |
+| Sparse solver | `sparse_solver` | `CLU_Numba` | Sparse LU factorization of the Newton system. `CLU_Numba` and `SuperLU` are always available; `KLU`, `CLU` and `Pardiso` need their native libraries. An unavailable choice is reported and SuperLU is used. |
+
+**Initialization**
+
+| GUI setting | `RmsOptions` field | Default | Meaning |
+|---|---|---|---|
+| Fix power-flow bus voltages | `init_fix_pf_bus_voltages` | Off | Keeps the bus voltages at the power-flow values during the whole-system consistency solve. Applies to consistent newton and auto (pseudo-transient always fixes them; explicit has no such solve). Use it when the solve drifts away from the power-flow operating point. |
+
+**Events**
+
+| GUI setting | `RmsOptions` field | Default | Meaning |
+|---|---|---|---|
+| Locate logic events | `locate_logic_events` | On | Places a step boundary where a threshold read by procedural logic changes inside a step, so the logic acts right after the crossing instead of at the next step. Fixed-step methods with the standard problem only. |
+| Logic event time tolerance | `logic_event_time_tolerance` | `1e-6 s` | Time between a located crossing and its step boundary. |
+| Exclude de-energised AC buses | `exclude_ac_deenergised_buses` | Off | For an event-free power-balance start from an AC snapshot that marks de-energised buses with zero voltage, omits the injections on those buses and lists them in one warning. The reduced problem cannot take RMS events. |
+
+**Adaptive BDF**
+
+Enabled only when an adaptive BDF method is selected. adaptive bdf1-2 uses only the two tolerances; adaptive bdf1-5 uses every setting.
+
+| GUI setting | `RmsOptions` field | Default | Meaning |
+|---|---|---|---|
+| Absolute tolerance | `bdf_absolute_tolerance` | `1e-6` | Absolute scale of the local step-error estimate. |
+| Relative tolerance | `bdf_relative_tolerance` | `1e-3` | Relative scale of the local step-error estimate. Tighten it (for example to `1e-5`) for accurate damping studies. |
+| Max. step | `bdf_max_step` | `0.01 s` | Largest internal step. The effective limit is the smaller of this and **Time step**. |
+| Initial step | `bdf_initial_step` | `0` | First internal step. `0` selects it automatically. |
+| Min. step | `bdf_min_step` | `0` | Smallest permitted internal step. `0` means no lower limit. It cannot exceed **Max. step**. |
+| Max. order | `bdf_max_order` | `5` | Highest BDF order. Lower it to 2 for stiff cases with frequent discontinuities. |
+| Max. steps | `bdf_max_steps` | `100000` | Total accepted-step limit of the run. |
+| Max. consecutive failures | `bdf_max_failures` | `10` | Consecutive error-test or Newton failures before the run stops. |
+| Exclude algebraic variables from the error | `bdf_suppress_algebraic` | Off | Leaves algebraic variables out of the step-error norm. The algebraic equations are still solved. Useful when algebraic jumps force needlessly small steps. |
+| Linear solver | `bdf_linear_solver` | `sparse` | `sparse` uses the **Sparse solver** setting, `dense` uses dense LU for small systems, `gmres` uses an iterative solver. |
+
+**FMI**
+
+Used only when the grid contains FMU models in Model Exchange mode; otherwise these settings have no effect.
+
+| GUI setting | `RmsOptions` field | Default | Meaning |
+|---|---|---|---|
+| Event time tolerance | `fmi_state_event_time_tolerance` | `1e-9 s` | Time accuracy of FMU state-event location. |
+| Max. event iterations | `fmi_state_event_max_iterations` | `32` | Bisections allowed to locate one state event. |
+| Newton absolute tolerance | `fmi_me_newton_absolute_tolerance` | `1e-8` | Absolute scale of the FMU Newton residual. |
+| Newton relative tolerance | `fmi_me_newton_relative_tolerance` | `1e-8` | Relative scale of the FMU Newton residual. |
+| Newton max. iterations | `fmi_me_newton_max_iterations` | `20` | Newton updates per FMU step. |
+| Max. continuous states | `fmi_me_max_continuous_states` | `128` | Largest FMU state dimension accepted. |
+| Max. evaluations per step | `fmi_me_max_runtime_evaluations_per_step` | `100000` | FMU runtime-call budget of one step. |
+
+`verbose`, `use_block_string_cache` and `block_string_cache_path` are available only through `RmsOptions`. As a starting point, RMS studies use a millisecond-scale time step (`1e-3 s`); repeat sensitive cases with a smaller step to check that the result has converged numerically.
 
 ## Events
 
@@ -291,8 +373,7 @@ rms_options: RmsOptions = RmsOptions(
     simulation_time=1.0,
     tolerance=1e-6,
     integration_method=DynamicIntegrationMethod.DaeBackEuler,
-    initialization_method=RmsInitializationMethod.Explicit,
-    use_init_values=False,
+    initialization_method=RmsInitializationMethod.Explicit,
     max_iter=1000,
     verbose=0,
 )

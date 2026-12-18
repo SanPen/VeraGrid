@@ -36,7 +36,7 @@ def build_reecb1_local_assembly(vf: VarFactory, electrical: RmsModelTemplate,
     :param converter_settings: REGCA1 converter settings.
     :param name: Assembly name.
     :param plant_settings: Optional local reactive plant controller.
-    :param plant_active_settings: Optional inactive-frequency plant path retained for observation.
+    :param plant_active_settings: Optional plant active path; nonzero frequency droop is not connected.
     :return: Connected current-source template.
     :raises ValueError: Unexpected controller interface.
     """
@@ -82,7 +82,12 @@ def build_reecb1_local_assembly(vf: VarFactory, electrical: RmsModelTemplate,
         reactive_reference = plant.block.out_vars[0]
     else:
         pass
+    active_reference: Expr = power_reference
     if plant_active_settings is not None:
+        if plant_active_settings.frequency_enabled and (plant_active_settings.ddn != 0. or plant_active_settings.dup != 0.):
+            raise ValueError('REECB1 plant frequency control requires a live bus-frequency measurement')
+        else:
+            pass
         active_plant: RmsModelTemplate = build_repca1_active_plant_template(
             vf, name + ' plant active', plant_active_settings)
         active_ports: list[Var] = list(active_plant.block.in_vars)
@@ -90,11 +95,15 @@ def build_reecb1_local_assembly(vf: VarFactory, electrical: RmsModelTemplate,
         for port, signal in zip(active_ports, active_signals, strict=True):
             substitute_component_input(active_plant.block, port, signal)
         host.add(active_plant.block)
+        if plant_active_settings.frequency_enabled:
+            active_reference = active_plant.block.out_vars[0]
+        else:
+            pass
     else:
         pass
     ports: list[Var] = list(controller.in_vars)
     signals: tuple[Expr, ...] = (p_initial, q_initial, v_initial, ip_initial, -iq_initial,
-                                  voltage, power * ratio, reactive_reference, reactive * ratio, power_reference)
+                                  voltage, power * ratio, reactive_reference, reactive * ratio, active_reference)
     for port, signal in zip(ports, signals, strict=True):
         substitute_component_input(controller, port, signal)
     host.event_dict.pop(commands[0])

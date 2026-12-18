@@ -17,15 +17,17 @@ from tests.RMS.test_native_turbine_governors import initialized_values, evaluate
 
 @pytest.mark.parametrize('independent', (0.0,1.0))
 @pytest.mark.parametrize('terminal_voltage', (0.0,.6,1.3))
-@pytest.mark.parametrize('field_current,resistance', ((1.0,0.0),(-.2,0.0),(1.0,10.0),(-.2,10.0),(0.0,10.0)))
+@pytest.mark.parametrize('field_current,resistance', ((1.0,0.0),(-.2,0.0),(1.0,10.0),(-.02,10.0),(-.2,10.0),(0.0,10.0)))
+@pytest.mark.parametrize('regulator', (-1.0, 1.0))
 def test_rectifier_source_selection_and_crowbar(independent: float, terminal_voltage: float,
-                                               field_current: float, resistance: float) -> None:
-    """Supply sag scales the bridge, while negative current selects the discharge path.
+                                               field_current: float, resistance: float, regulator: float) -> None:
+    """Supply sag scales the bridge and reverse current may activate discharge.
 
     :param independent: Unity for independent supply; zero for terminal-bus supply.
     :param terminal_voltage: Live terminal voltage, including complete collapse.
     :param field_current: Air-gap field-current equivalent.
     :param resistance: Crowbar-to-field resistance ratio; zero allows reverse current.
+    :param regulator: Bounded amplifier state.
     """
     block: Block = build_scrx_template(VarFactory(),'bridge').block
     values: dict[int,float] = initialized_values(block)
@@ -38,12 +40,14 @@ def test_rectifier_source_selection_and_crowbar(independent: float, terminal_vol
             pass
     values[block.in_vars[6].uid] = terminal_voltage
     states: np.ndarray = np.asarray([values[variable.uid] for variable in block.state_vars])
+    states[0] = regulator
     derivative, output = evaluate_controller(block,values,states,field_current)
     expected: float
-    if resistance > 0 and field_current <= 0:
-        expected = -resistance*field_current
+    bridge: float = states[0]*(independent+(1-independent)*terminal_voltage)
+    if resistance > 0 and field_current < 0:
+        expected = max(bridge, -resistance*field_current)
     else:
-        expected = states[0]*(independent+(1-independent)*terminal_voltage)
+        expected = bridge
     assert output == pytest.approx(expected)
     assert np.all(np.isfinite(derivative))
 

@@ -65,17 +65,95 @@ Use [RMS simulation](rms_simulations.md) when the main interest is electromechan
 7. Configure the EMT settings and run the simulation.
 8. Check initialization, convergence, and phase-domain trajectories for every scenario.
 
-| GUI control | Available values or meaning |
-|---|---|
-| Time step | Interval between integration samples |
-| Simulation time | End time of the study |
-| Tolerance | Numerical convergence tolerance, entered as an exponent in the GUI |
-| Integration method | `DAE_Trapezoidal`, `DAE_BackEuler`, or `DAE_bdf2` |
-| Initialization method | `Explicit`, `ConsistentNewton`, `PseudoTransient`, or `Auto` |
-| Solver type | `symbolic`, `structuralAD`, `structuralCompiled`, or `automatic` |
-| Problem type | `CurrentBalance` |
+### EMT settings
 
-`CurrentBalance` is the single EMT formulation currently presented to the user; the Python API exposes the same choices via `EmtOptions`.
+The **EMT Dynamics** page shows the main settings on the left. The **Advanced settings** button opens a second column with the solver controls. Every GUI value maps to one `EmtOptions` field, and the GUI defaults are the `EmtOptions` defaults, so a GUI run and a script run with default options solve the same problem.
+
+#### Main settings
+
+| GUI setting | `EmtOptions` field | Default | Meaning |
+|---|---|---|---|
+| Integration | `integration_method` | trapezoid (`DaeTrapezoidal`) | Time-integration method. See the method guide below. |
+| Initialization | `initialization_method` | auto (`Auto`) | How the periodic steady state is built from the power flow before $t = 0$. See the initialization guide below. |
+| Problem | `problem_type` | standard (`CurrentBalance`) | Phase-domain current-balance formulation. It is the only EMT formulation offered. |
+| Tolerance | `tolerance` | `1e-6` | Newton residual tolerance of each time step. Entered as an exponent: `6` means `1e-6`. |
+| Simulation time | `simulation_time` | `0.02 s` | Total simulated time. |
+| Time step | `time_step` | `5e-6 s` | Fixed integration step. Use an integer number of steps per fundamental period, for example 4000 steps for 50 Hz. |
+
+**Integration method guide**
+
+| Method | Use it when |
+|---|---|
+| trapezoid | Default. Second order and non-damping (A-stable): the reference choice for EMT, as it keeps the amplitude of oscillations. It can show non-physical ringing after switching; procedural logic steps restart with one implicit Euler step. |
+| implicit euler | First order and strongly damping (L-stable). Use it to suppress numerical ringing or to check whether an oscillation is numerical, knowing that it also damps real high-frequency content. |
+| bdf2 | Second order and damping (L-stable). A compromise between trapezoid accuracy and implicit Euler robustness. The first step is an implicit Euler step. |
+
+**Initialization method guide**
+
+| Method | What it does | Use it when |
+|---|---|---|
+| explicit | Each device solves its own initialization equations. The periodic steady state is not verified. | Every model has complete initialization equations. Fastest. |
+| consistent newton | Explicit initialization, then a damped Newton solve of the reduced system. If it fails, the explicit start is kept and the failure is reported in the log. | The explicit start is close but not exactly consistent. |
+| pseudo-transient | Each device is relaxed to its periodic steady state with a pseudo-transient continuation, with terminal voltages fixed at the power-flow values, and the assembled system is checked at four phases of the cycle. Explicit initialization is skipped, and the run stops if the check fails. | Models without complete initialization equations. Requires a balanced power flow. |
+| auto | Default. Explicit initialization; devices without a complete explicit seed get the device pseudo-transient and the four-phase check; otherwise, the reduced Newton and then the reduced pseudo-transient run. If both fail, the explicit start is kept and reported. | Mixed or unknown models. The safest choice. |
+
+#### Advanced settings
+
+All advanced defaults are suitable for normal studies. Change them only to diagnose or to tune a difficult case.
+
+**Solver**
+
+| GUI setting | `EmtOptions` field | Default | Meaning |
+|---|---|---|---|
+| Jacobian backend | `solver_type` | structural AD (`StructuralAD`) | How the Jacobian is built. `symbolic`: symbolic differentiation, little setup. `structural AD`: sparse structural automatic differentiation with vectorized kernels; the general-purpose default. `structural compiled`: compiled kernels with reusable buffers; more setup, fastest per step, best for long runs and grids with many repeated models. `automatic AD`: sparse forward-mode automatic differentiation with graph colouring. |
+| Sparse solver | `sparse_solver` | `CLU_Numba` | Sparse LU factorization for systems with more than 100 unknowns; smaller systems use dense LU. `CLU_Numba` and `SuperLU` are always available; `KLU`, `CLU` and `Pardiso` need their native libraries. An unavailable choice is reported and SuperLU is used. |
+| Compiled warm-up | `compiled_warmup_policy` | adaptive | Enabled only with **structural compiled**. `adaptive` compiles the machine-code kernels before the run when it has at least 100 steps; `full` always compiles them; `off` never does and runs the Python kernels. Compiled kernels are cached, so the compile cost is paid once. |
+
+**Initialization**
+
+The pseudo-transient settings are enabled with pseudo-transient and auto, and **Newton backtracking** with consistent newton and auto.
+
+| GUI setting | `EmtOptions` field | Default | Meaning |
+|---|---|---|---|
+| Newton tolerance | `init_newton_tol` | `1e-8` | Residual tolerance of the initialization Newton and pseudo-transient solvers. |
+| Newton max. iterations | `init_newton_max_iter` | `20` | Iterations of the initialization Newton. It is also the Newton iteration limit of every time step. |
+| Newton backtracking | `init_newton_backtracking` | On | Halves the initialization Newton step until the residual decreases. |
+| PTC initial pseudo-time step | `init_ptc_dtau0` | `1.0` | First pseudo-time step of the pseudo-transient continuation. Lower it if the continuation diverges at the start. |
+| PTC min. pseudo-time step | `init_ptc_dtau_min` | `1e-6` | Smallest pseudo-time step. |
+| PTC max. pseudo-time step | `init_ptc_dtau_max` | `10.0` | Largest pseudo-time step. |
+| PTC max. iterations | `init_ptc_max_iter` | `60` | Pseudo-transient iterations. Raise it if the continuation is still converging when it stops. |
+| PTC backward Euler residual | `init_ptc_backward_euler_residual` | Off | Uses a backward Euler pseudo-time residual in the reduced pseudo-transient instead of the default direct form. |
+| Allow state equilibrium | `init_allow_state_equilibrium` | On | States without an initialization equation use their equilibrium equation $f(x)=0$. Reduced Newton and pseudo-transient only. |
+| Fix power-flow bus voltages | `init_fix_pf_bus_voltages` | Off | Keeps the bus voltages at the power-flow values. Reduced Newton and pseudo-transient only. |
+| Fix seeded states | `init_fix_seeded_states` | On | Keeps already seeded states fixed; when off, they become unknowns that start from the seed. Reduced Newton and pseudo-transient only. |
+
+**Newton robustness**
+
+These settings act on the Newton solve of every time step. Enabling any of them switches to a slower diagnostic solve path, so keep them off unless a run fails to converge.
+
+| GUI setting | `EmtOptions` field | Default | Meaning |
+|---|---|---|---|
+| Backtracking | `newton_enable_backtracking` | Off | Tries step fractions 1, β, β², … and accepts the first that lowers the residual. If none does, the full step is applied. |
+| Backtracking factor | `newton_backtracking_beta` | `0.5` | Reduction factor β of each backtracking trial. |
+| Backtracking min. step | `newton_backtracking_min_alpha` | `1e-4` | Smallest step fraction tried. |
+| Backtracking max. iterations | `newton_backtracking_max_iter` | `6` | Reductions tried per Newton step. |
+| Fallback solver | `newton_enable_fallback` | Off | When the LU solve fails or returns non-finite values, solves the Newton system by least squares instead. |
+
+**FMI**
+
+Used only when the grid contains FMU models in Model Exchange mode, with the same meaning as the RMS FMI settings.
+
+| GUI setting | `EmtOptions` field | Default |
+|---|---|---|
+| Event time tolerance | `fmi_state_event_time_tolerance` | `1e-9 s` |
+| Max. event iterations | `fmi_state_event_max_iterations` | `32` |
+| Newton absolute tolerance | `fmi_me_newton_absolute_tolerance` | `1e-8` |
+| Newton relative tolerance | `fmi_me_newton_relative_tolerance` | `1e-8` |
+| Newton max. iterations | `fmi_me_newton_max_iterations` | `20` |
+| Max. continuous states | `fmi_me_max_continuous_states` | `128` |
+| Max. evaluations per step | `fmi_me_max_runtime_evaluations_per_step` | `100000` |
+
+Diagnostic and expert fields such as `verbose`, `init_dense_threshold`, `init_periodic_samples`, the `newton_index1_*` and condition-number diagnostics, and the external sparse-solver plugin are available only through `EmtOptions`.
 
 ## Events
 

@@ -2044,7 +2044,9 @@ def test_three_phase_fault():
             fault_type=FaultType.LLL,
             method=MethodShortCircuit.phases,
             phases=PhasesShortCircuit.abc,
-            r_fault=0.1
+            # The reference uses 0.1 p.u. on each side of the fault delta.
+            # LLL events specify the equivalent floating-star impedance.
+            r_fault=0.1 / 3.0
         )
     )
 

@@ -163,59 +163,68 @@ $$
 h=\frac{T}{N_T}.
 $$
 
-For example, $T/200$ or $T/400$ gives exactly 200 or 400 steps per period. Because the current implementation uses integer truncation when calculating `target_period / time_step`, a non-integer ratio means that the represented window is shorter than the requested period. This creates a phase-closure error in the monodromy map.
+For example, $T/200$ or $T/400$ gives exactly 200 or 400 steps per period. The driver rounds `target_period / time_step` to the nearest integer, so a non-integer ratio means that the represented window differs from the requested period. This creates a phase-closure error in the monodromy map; the GUI asks for confirmation before running such a case.
 
 Repeat important studies with a smaller $h$ and proportionally more steps per period. A physical critical multiplier should converge as the EMT discretization is refined.
 
 ## Settings
 
-Floquet-specific settings are stored in `SmallSignalStabilityEmtOptions`. The EMT integrator settings come from `EmtOptions`.
+Floquet-specific settings are stored in `SmallSignalStabilityEmtOptions`; the EMT integration settings come from `EmtOptions`. The **EMT Small-Signal** page shows the main settings on the left; the **Advanced settings** button opens the Arnoldi controls on the right. The GUI defaults are the `SmallSignalStabilityEmtOptions` defaults.
 
 ### Main settings
 
-| Option | Default | Meaning |
-| --- | ---: | --- |
-| `k` | `6` | Positive number of multipliers to retain. Unlike the RMS driver, the current EMT implementation does not use `k = 0` to request the complete spectrum. |
-| `target_period` | `0.02` | Full repeat period $T$ in **seconds**. It is a duration, not a frequency. |
-| `target_frequency_hz` | `None` | Optional modal frequency target for the standard Arnoldi path. |
-| `max_krylov_dim` | `30` | Krylov subspace dimension budget. |
-| `ss_assessment_time` | `0.1` | Time simulated before extracting the final period. It must be at least one period and long enough to reach periodic steady state. |
-| `build_type` | `Arnoldi` | `SmallSignalEmtBuildTypes.Arnoldi` or `SmallSignalEmtBuildTypes.HybridArnoldi`. |
-| `verbose` | `0` | Diagnostic output level. |
+| GUI setting | Option | Default | Meaning |
+| --- | --- | ---: | --- |
+| Assessment time | `ss_assessment_time` | `0.1 s` | Time simulated before extracting the final period. It must be at least one period and long enough to reach periodic steady state. |
+| Target period | `target_period` | `0.02 s` | Full repeat period $T$ in **seconds**. It is a duration, not a frequency: enter `0.02` for 50 Hz, not `50`. The run asks for confirmation when it is not an integer number of EMT time steps. |
+| Modes | `k` | `6` | Number of Floquet multipliers to compute. At least 1: unlike the RMS driver, `k = 0` does not request the complete spectrum. |
+| Build type | `build_type` | Arnoldi | How the multipliers are computed. See the build type guide below. |
+| Target frequency | `target_frequency_hz` | Off (`None`); `50 Hz` when checked | When checked, keeps the `k` multipliers whose frequency is closest to this value instead of the `k` largest. Only the **Arnoldi** build type uses it. |
 
-The `target_period` value is expressed in seconds. Enter `0.02` for a 50 Hz fundamental period, not `50`.
+**Build type guide**
+
+| Build type | What it does | Use it when |
+| --- | --- | --- |
+| Arnoldi | ARPACK search for the largest-magnitude multipliers of the one-period map. Small systems (up to `max(k + 1, 20)` states) build the dense monodromy matrix instead. | Default. Small and medium systems, and any study that needs **Target frequency**. |
+| Hybrid Arnoldi | Restarted block Arnoldi with refined Ritz vectors, adaptive restarts and deflation. | Very large systems, or spectra with several multipliers of equal magnitude where the plain Arnoldi search converges poorly. It ignores **Target frequency**. |
 
 ### EMT settings used by the assessment
 
-The most important `EmtOptions` fields are:
+The limit cycle is always captured with the structural AD solver, whatever **Jacobian backend** is selected, and with its own Newton limits. From the **EMT Dynamics** page, the assessment uses:
 
-- `time_step`: integration step $h$ used both to settle the model and to traverse the captured period;
-- `integration_method`: normally `DynamicIntegrationMethod.DaeTrapezoidal` for EMT;
-- `tolerance`: nonlinear solution tolerance used by the EMT problem;
-- initialization and problem settings used to construct the underlying EMT DAE.
+- **Time step**: step $h$ used both to settle the model and to traverse the captured period;
+- **Integration**: normally trapezoid for EMT;
+- **Initialization**, **Problem** and the initialization settings, which build the EMT model before the settling run.
 
 The Floquet analysis inherits the numerical model created by these choices. Changing the integration method or time step changes the discrete one-period map and should therefore be included in sensitivity checks.
 
-### Hybrid Arnoldi controls
+### Advanced settings (Arnoldi)
 
-The following advanced settings primarily affect `HybridArnoldi`:
+All advanced defaults are suitable for normal studies. **Arnoldi** uses only **Krylov dimension**; **Hybrid Arnoldi** uses all of them.
+
+| GUI setting | Option | Default | Purpose |
+| --- | --- | ---: | --- |
+| Krylov dimension | `max_krylov_dim` | `30` | Krylov subspace size of each cycle. Raise it if the requested multipliers do not converge. |
+| Max. Krylov dimension | `max_krylov_dim_cap` | auto (`None`) | Upper limit of the adaptive Krylov growth. Auto means about 1.8 × **Krylov dimension**. |
+| Min. block size | `min_block_size` | auto (`None`) | Smallest block. Auto means `max(2, k)`. |
+| Max. block size | `max_block_size` | auto (`None`) | Largest block. Auto means `min(n, k + 8)`. Raise it for clusters of multipliers with equal magnitude. |
+| Max. restarts | `max_restarts` | `4` | Maximum restart cycles. |
+| Restart tolerance | `restart_tol` | `1e-6` | Relative residual at which a Ritz pair is accepted as converged. |
+| Adaptive restart | `adaptive_restart` | On | Adapts block size and Krylov depth when the residual stagnates. |
+| Refined Ritz vectors | `use_refined_ritz` | On | Seeds each restart with refined Ritz vectors, which converge more reliably. |
+| Stagnation improvement ratio | `stagnation_improve_ratio` | `0.90` | A cycle whose residual does not fall below this fraction of the previous one counts as stagnating. |
+| Stagnation patience | `stagnation_patience` | `2` | Stagnating cycles allowed before the restart adapts. |
+
+In the GUI, a block or Krylov cap of `0` is shown as **auto** and passed as `None`.
+
+The following fields are available only through scripting:
 
 | Option | Default | Purpose |
 | --- | ---: | --- |
-| `max_restarts` | `4` | Maximum explicit restart cycles. |
-| `restart_tol` | `1e-6` | Relative Ritz-pair residual tolerance. |
-| `use_refined_ritz` | `True` | Use refined Ritz vectors when restarting. |
-| `adaptive_restart` | `True` | Adapt block size or Krylov depth when residuals stagnate. |
-| `stagnation_improve_ratio` | `0.90` | Improvement threshold used for stagnation detection. |
-| `stagnation_patience` | `2` | Restart cycles observed before adaptation. |
 | `deflation_tol` | `1e-12` | Threshold for removing linearly dependent block vectors. |
 | `prefer_ak_operator` | `True` | Prefer the explicit per-step transition stack when available. |
 | `use_numba_kernels` | `True` | Use accelerated block propagation and orthogonalization when available. |
-| `min_block_size` | `None` | Optional lower block-size bound. |
-| `max_block_size` | `None` | Optional upper block-size bound. |
-| `max_krylov_dim_cap` | `None` | Optional cap for adaptive Krylov expansion. |
-
-These controls are available through scripting even when only the principal settings are exposed in the GUI.
+| `verbose` | `0` | Diagnostic output level. |
 
 ## Floquet theory
 
